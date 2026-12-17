@@ -1,0 +1,317 @@
+// Hot spot scoring engine (pure functions, no DOM). Used by js/hotspot-worker.js
+// and by the unit checks in dev/hotspots.html.
+//
+// Implements the Habitat Suitability Index described in data/hotspot-rules.json
+// (see hotspot-rules-README.md): season x gates x weighted geometric mean of
+// SST, front, chlorophyll, depth and structure factors, scaled to 0..100.
+// Scores are relative habitat suitability, not catch predictions.
+
+export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
+
+const CONF_NAMES = ['low', 'medium', 'high'];
+const CONF_LEVEL = { low: 0, medium: 1, high: 2 };
+const FACTOR_KEYS = ['sst', 'front', 'chl', 'depth', 'struct'];
+const WHY_KEY = { sst: 'sst', front: 'front', chl: 'chlorophyll', depth: 'depth', struct: 'structure' };
+const NOTAKE_RE = /no-take|no take|no fishing|fishing is prohibited/i;
+
+export const confName = (lvl) => CONF_NAMES[Math.max(0, Math.min(2, lvl))];
+
+/** Linear trapezoid r in 0..1 (README trap without the edge scaling). */
+export function trapR(x, min, optMin, optMax, max) {
+  if (!(x > min) || !(x < max)) {
+    // x exactly at an open edge with a zero-width ramp counts as inside
+    if (x === min && optMin === min) return 1;
+    if (x === max && optMax === max) return 1;
+    return 0;
+  }
+  if (x < optMin) return (x - min) / (optMin - min);
+  if (x <= optMax) return 1;
+  return (max - x) / (max - optMax);
+}
+export function trap(x, p, edge) {
+  return edge + (1 - edge) * trapR(x, p.min, p.opt_min, p.opt_max, p.max);
+}
+
+/** README logTrap: 1 inside [lo, hi]; linear in log10 down to 0 at lo/4 and hi*4. Returns r (0..1). */
+export function logTrapR(chl, lo, hi) {
+  if (chl >= lo && chl <= hi) return 1;
+  const x = Math.log10(chl);
+  if (chl < lo) {
+    const a = Math.log10(lo / 4), b = Math.log10(lo);
+    return Math.max(0, (x - a) / (b - a));
+  }
+  const a = Math.log10(hi), b = Math.log10(hi * 4);
+  return Math.max(0, (b - x) / (b - a));
+}
+
+/** Compile the rules file into fast per-species objects. */
+export function compileRules(rules) {
+  const sc = rules.scoring;
+  const regions = rules.regions.map((r) => ({ id: r.id, name: r.name, bbox: r.bbox }));
+  const order = (rules.region_assignment?.priority_order || regions.map((r) => r.id)).map((id) => regions.findIndex((r) => r.id === id)).filter((i) => i >= 0);
+  const structCfg = sc.structure_scoring;
+  const species = rules.species.map((sp) => {
+    const w = { ...(sc.group_default_weights?.[sp.group] || {}), ...(sp.weights || {}) };
+    const usesSst = sp.uses_sst_for_scoring !== false && sp.sst_c && sp.sst_c.min != null;
+    const st = sp.structure || {};
+    const seasonByRegion = regions.map((r) => (sp.season && sp.season[r.id]) || new Array(12).fill(0));
+    const infoOnly = !!sp.info_only_note;
+    return {
+      id: sp.id, raw: sp, common: sp.common_name, group: sp.group, zones: sp.zones || [],
+      inshore: (sp.zones || []).includes('inshore'),
+      w: { sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0 },
+      sst: usesSst ? sp.sst_c : null,
+      lethal: sp.sst_c?.lethal_min ?? null,
+      coldRule: !!sp.cold_rule,
+      depth: sp.depth_ft,
+      seasonalDepth: sp.seasonal_depth || null,
+      frontSide: sp.front?.side || 'any',
+      chlPref: sp.chlorophyll?.preferred_mg_m3 || null,
+      chlEdgeW: sp.chlorophyll?.edge_weight || 0,
+      struct: {
+        preferred: new Set(st.preferred_types || []), avoid: new Set(st.avoid_types || []),
+        maxNm: st.max_distance_nm || 0, decayNm: st.decay_nm || (st.max_distance_nm ? st.max_distance_nm / 3 : 0),
+        floor: st.floor ?? 0.3,
+      },
+      season: seasonByRegion,
+      conf: CONF_LEVEL[sp.overall_confidence] ?? 1,
+      seasonEstimate: sp.season_basis === 'estimate',
+      infoOnly,
+    };
+  });
+  return {
+    regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
+    typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
+    minScore: sc.display?.min_score_to_show ?? 40,
+    classes: sc.display?.classes || [{ min: 40, label: 'fair' }, { min: 60, label: 'good' }, { min: 75, label: 'very good' }],
+    coldRefugeFt: sc.gates?.cold_refuge_depth_ft ?? 6,
+    chlMaskFt: sc.coastal_chl_mask?.inside_depth_ft ?? 66,
+  };
+}
+
+/** Region index for a point: first bbox in priority order, else the nearest bbox edge. */
+export function regionOf(C, lon, lat) {
+  for (const i of C.order) {
+    const [w, s, e, n] = C.regions[i].bbox;
+    if (lon >= w && lon <= e && lat >= s && lat <= n) return i;
+  }
+  let best = 0, bd = Infinity;
+  C.regions.forEach((r, i) => {
+    const [w, s, e, n] = r.bbox;
+    const dx = lon < w ? w - lon : lon > e ? lon - e : 0;
+    const dy = lat < s ? s - lat : lat > n ? lat - n : 0;
+    const d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+
+export function classOf(C, score) {
+  let label = null;
+  for (const c of C.classes) if (score >= c.min) label = c.label;
+  return label;
+}
+
+// ---------------------------------------------------------------------------
+// Structures
+// ---------------------------------------------------------------------------
+const TYPE_ALIAS = { mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef' };
+
+/** Turn the structures GeoJSON into compact arrays (done once, on the main thread). */
+export function packStructures(fc) {
+  const n = fc.features.length;
+  const lon = new Float32Array(n), lat = new Float32Array(n), depth = new Float32Array(n);
+  const type = new Uint8Array(n), conf = new Uint8Array(n), notake = new Uint8Array(n);
+  const typeNames = [];
+  const typeIdx = new Map();
+  const names = new Array(n);
+  fc.features.forEach((f, i) => {
+    const p = f.properties || {};
+    const [x, y] = f.geometry.coordinates;
+    lon[i] = x; lat[i] = y;
+    const d = p.depth_ft ?? p.depth_est_ft;
+    depth[i] = d == null ? NaN : d;
+    const t = TYPE_ALIAS[p.structure_type] || p.structure_type || 'other';
+    if (!typeIdx.has(t)) { typeIdx.set(t, typeNames.length); typeNames.push(t); }
+    type[i] = typeIdx.get(t);
+    conf[i] = CONF_LEVEL[p.confidence] ?? 1;
+    notake[i] = p.regulation_note && NOTAKE_RE.test(p.regulation_note) ? 1 : 0;
+    names[i] = p.name || '';
+  });
+  return { n, lon, lat, depth, type, conf, notake, typeNames, names };
+}
+
+const BUCKET = 0.02;
+/** Bucket index of the candidate structures for one species. */
+export function buildStructIndex(C, sp, S) {
+  const st = sp.struct;
+  if (!(sp.w.struct > 0) || !(st.maxNm > 0)) return null;
+  const confByLevel = [C.confFactor.low ?? 0.6, C.confFactor.medium ?? 0.85, C.confFactor.high ?? 1];
+  const keep = [];
+  for (let i = 0; i < S.n; i++) {
+    const t = S.typeNames[S.type[i]];
+    if (!st.preferred.has(t) || st.avoid.has(t) || S.notake[i]) continue;
+    const d = S.depth[i];
+    if (Number.isFinite(d) && (d < sp.depth.min || d > sp.depth.max)) continue;
+    keep.push(i);
+  }
+  const bw = Math.ceil((GRID.east - GRID.west) / BUCKET) + 1, bh = Math.ceil((GRID.north - GRID.south) / BUCKET) + 1;
+  const counts = new Uint32Array(bw * bh + 1);
+  const key = new Int32Array(keep.length);
+  keep.forEach((i, j) => {
+    const bx = Math.floor((S.lon[i] - GRID.west) / BUCKET), by = Math.floor((S.lat[i] - GRID.south) / BUCKET);
+    key[j] = bx < 0 || by < 0 || bx >= bw || by >= bh ? -1 : by * bw + bx;
+    if (key[j] >= 0) counts[key[j] + 1]++;
+  });
+  for (let k = 1; k < counts.length; k++) counts[k] += counts[k - 1];
+  const fill = counts.slice(0, -1);
+  const items = new Int32Array(keep.length);
+  keep.forEach((i, j) => { if (key[j] >= 0) items[fill[key[j]]++] = i; });
+  const k0 = new Float32Array(S.n);
+  for (const i of keep) k0[i] = (C.typeQuality[S.typeNames[S.type[i]]] ?? 0.5) * confByLevel[S.conf[i]];
+  return { bw, bh, start: counts, items, k0, maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3 };
+}
+
+/** K (0..1) and the best structure index near lon/lat. */
+export function structK(idx, S, lon, lat, out) {
+  out.k = 0; out.best = -1; out.d = Infinity;
+  if (!idx) return 0;
+  const cosl = Math.cos(lat * Math.PI / 180);
+  const rLat = idx.maxNm / 60, rLon = rLat / cosl;
+  const bx0 = Math.max(0, Math.floor((lon - rLon - GRID.west) / BUCKET)), bx1 = Math.min(idx.bw - 1, Math.floor((lon + rLon - GRID.west) / BUCKET));
+  const by0 = Math.max(0, Math.floor((lat - rLat - GRID.south) / BUCKET)), by1 = Math.min(idx.bh - 1, Math.floor((lat + rLat - GRID.south) / BUCKET));
+  let kmax = 0, count = 0;
+  for (let by = by0; by <= by1; by++) {
+    for (let bx = bx0; bx <= bx1; bx++) {
+      const b = by * idx.bw + bx;
+      for (let p = idx.start[b]; p < idx.start[b + 1]; p++) {
+        const i = idx.items[p];
+        const dy = (S.lat[i] - lat) * 60, dx = (S.lon[i] - lon) * 60 * cosl;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d > idx.maxNm) continue;
+        count++;
+        const k = idx.k0[i] * Math.exp(-d / idx.L);
+        if (k > kmax) { kmax = k; out.best = i; out.d = d; }
+      }
+    }
+  }
+  const K = count ? Math.min(1, kmax + Math.min(0.15, 0.05 * (count - 1))) : 0;
+  out.k = K;
+  return K;
+}
+
+// ---------------------------------------------------------------------------
+// One cell, one species
+// ---------------------------------------------------------------------------
+/**
+ * Evaluate one species at one cell. env = {lon, lat, region, depth (ft or NaN),
+ * sstF (NaN = none), front (-1..1 signed, NaN = none), chl (mg/m3, NaN = none),
+ * edge (0..1 S_edge, NaN = none), chlAgeDays}. month 1..12.
+ * Returns null when gated out, else a detail object.
+ */
+export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
+  if (sp.infoOnly) return null;
+  const season = sp.season[env.region][month - 1] || 0;
+  if (season <= 0) return null;
+  const depth = env.depth;
+  if (!(depth > 0)) return null;
+  const D = sp.depth;
+  if (depth < D.min || depth > D.max) {
+    if (!(sp.inshore && depth <= D.max + 20)) return null;
+  }
+  let conf = sp.conf;
+  let dropped = false;
+  const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN };
+  const sstC = Number.isFinite(env.sstF) ? (env.sstF - 32) * 5 / 9 : NaN;
+
+  let gateLethal = 1;
+  if (sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal) gateLethal = depth > C.coldRefugeFt ? 0.5 : 0;
+  if (gateLethal === 0) return null;
+
+  if (sp.w.sst > 0) {
+    if (Number.isFinite(sstC)) {
+      let s = trap(sstC, sp.sst, 0);
+      if (sp.coldRule && depth > C.coldRefugeFt) s = Math.max(s, 0.3);
+      S_.sst = s;
+    } else dropped = true;
+  }
+  if (sp.w.front > 0) {
+    if (Number.isFinite(env.front)) {
+      let F = Math.abs(env.front);
+      if ((sp.frontSide === 'warm' && env.front < 0) || (sp.frontSide === 'cold' && env.front > 0)) F *= 0.6;
+      S_.front = 0.5 + 0.5 * F;
+    } else dropped = true;
+  }
+  let inMask = false;
+  if (sp.w.chl > 0) {
+    if (depth < C.chlMaskFt) {
+      inMask = true; // coastal mask: chlorophyll not trusted, term dropped
+      if (sp.chlEdgeW > 0) conf--;
+    } else if (Number.isFinite(env.chl) && env.chl > 0) {
+      const lvl = 0.3 + 0.7 * logTrapR(env.chl, sp.chlPref[0], sp.chlPref[1]);
+      const e = sp.chlEdgeW;
+      S_.chl = Number.isFinite(env.edge) ? (1 - e) * lvl + e * env.edge : lvl;
+      if (sp.w.chl >= 0.1 && env.chlAgeDays > 3) conf--;
+    } else dropped = true;
+  }
+  let opt = D;
+  if (sp.seasonalDepth) {
+    const sd = sp.seasonalDepth.find((x) => x.months.includes(month));
+    if (sd) opt = { min: D.min, opt_min: sd.opt_min, opt_max: sd.opt_max, max: D.max };
+  }
+  if (sp.w.depth > 0) S_.depth = trap(depth, opt, 0.2);
+  const so = { k: 0, best: -1, d: Infinity };
+  if (sp.w.struct > 0) {
+    const K = structK(structIdx, S, env.lon, env.lat, so);
+    S_.struct = sp.struct.floor + (1 - sp.struct.floor) * K;
+  }
+  let W = 0, acc = 0;
+  for (const k of FACTOR_KEYS) {
+    const v = S_[k];
+    if (!Number.isFinite(v) || !(sp.w[k] > 0)) continue;
+    W += sp.w[k];
+    acc += sp.w[k] * Math.log(Math.max(v, 1e-6));
+  }
+  const hsi = W > 0 ? Math.exp(acc / W) : 0;
+  const score = Math.round(100 * season * gateLethal * hsi);
+  if (dropped) conf--;
+  if (sp.seasonEstimate) conf--;
+  conf = Math.max(0, Math.min(sp.conf, conf));
+  if (!detail) return { score, conf };
+  return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped };
+}
+
+// ---------------------------------------------------------------------------
+// Explanation text (README "why" panel)
+// ---------------------------------------------------------------------------
+function limitingText(sp, k, r) {
+  switch (k) {
+    case 'sst':
+      if (!Number.isFinite(r.sstC) || !sp.sst) return 'water temperature unknown';
+      return r.sstC < sp.sst.opt_min ? 'water a bit cool for them' : r.sstC > sp.sst.opt_max ? 'water a bit warm for them' : 'water temperature';
+    case 'depth':
+      return r.depth < r.opt.opt_min ? 'shallower than they usually like' : r.depth > r.opt.opt_max ? 'deeper than they usually like' : 'depth';
+    case 'struct': return 'no mapped structure right here';
+    case 'front': return 'no strong temperature break nearby';
+    case 'chl': return 'water color not ideal for them';
+    default: return k;
+  }
+}
+
+/** Plain-language pieces for one evaluated species (no HTML). */
+export function explainParts(C, sp, r) {
+  const raw = sp.raw;
+  const terms = FACTOR_KEYS.filter((k) => Number.isFinite(r.S[k]) && sp.w[k] > 0 && !(k === 'chl' && r.inMask));
+  const top = [...terms].sort((a, b) => sp.w[b] * r.S[b] - sp.w[a] * r.S[a]).slice(0, 2);
+  const weakest = [...terms].sort((a, b) => r.S[a] - r.S[b])[0];
+  return {
+    name: raw.common_name,
+    score: r.score,
+    cls: classOf(C, r.score),
+    confidence: confName(r.conf),
+    why: top.map((k) => raw.why?.[WHY_KEY[k]]).filter(Boolean),
+    limiting: weakest && r.S[weakest] < 0.95 ? limitingText(sp, weakest, r) : null,
+    season: raw.why?.season || '',
+    cold: r.gateLethal < 1,
+  };
+}

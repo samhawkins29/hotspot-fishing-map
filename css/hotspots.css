@@ -1,0 +1,19 @@
+/* Hot spot explanation cards (inside the tap info sheet) */
+.hs-card { border-left: 6px solid #f06cf5; padding: 4px 0 4px 10px; margin: 10px 0; }
+.hs-card.hs-good { border-color: #c000e0; }
+.hs-card.hs-very-good { border-color: #5c0080; }
+.hs-card.hs-info { border-color: #5c6770; }
+.hs-card h3 { margin: 4px 0; font-size: 1.1rem; }
+.hs-card p { margin: 5px 0; }
+.hs-badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #ffe0b2; color: #5a2d00; font-size: .8rem; vertical-align: middle; }
+.hs-conf { font-size: .8rem; color: #5a6b75; font-weight: 400; }
+.hs-small { font-size: .85rem; color: #5a6b75; }
+.hs-warn { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 6px 10px; }
+.hs-reg { background: #fff3cd; border-left: 4px solid #e0a800; padding: 6px 10px; font-size: .9rem; }
+.hs-rules { font-size: .85rem; border-top: 1px solid #d5dde2; padding-top: 6px; }
+.hs-rules a { color: #0a58a8; }
+.hs-more summary { cursor: pointer; font-size: .9rem; min-height: 36px; }
+body.hc .hs-badge { background: #ffff00; color: #000; }
+body.hc .hs-conf, body.hc .hs-small { color: #d0d0d0; }
+body.hc .hs-warn, body.hc .hs-reg { background: #222; color: #fff; }
+body.hc .hs-rules a { color: #7fd4ff; }

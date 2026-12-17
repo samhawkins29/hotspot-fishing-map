@@ -1,0 +1,132 @@
+// Module worker: scores every 0.01° cell over Florida for the selected species.
+import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hotspot-engine.js';
+
+let C = null;          // compiled rules
+let S = null;          // packed structures
+let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
+let regionCell = null; // Uint8Array per GRID cell
+let lonCol = null, latRow = null;
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
+const structCache = new Map();
+
+function mapGrid(g) {
+  // nearest source index for each GRID cell (-1 = outside)
+  const map = new Int32Array(GRID.width * GRID.height).fill(-1);
+  const sx = (g.width - 1) / (g.east - g.west), sy = (g.height - 1) / (g.north - g.south);
+  const cols = new Int32Array(GRID.width);
+  for (let x = 0; x < GRID.width; x++) {
+    const c = Math.round((lonCol[x] - g.west) * sx);
+    cols[x] = c >= 0 && c < g.width ? c : -1;
+  }
+  for (let y = 0; y < GRID.height; y++) {
+    const r = Math.round((g.north - latRow[y]) * sy);
+    if (r < 0 || r >= g.height) continue;
+    const o = y * GRID.width;
+    for (let x = 0; x < GRID.width; x++) if (cols[x] >= 0) map[o + x] = r * g.width + cols[x];
+  }
+  return map;
+}
+
+function init(msg) {
+  C = compileRules(msg.rules);
+  S = msg.structures;
+  lonCol = new Float64Array(GRID.width);
+  latRow = new Float64Array(GRID.height);
+  for (let x = 0; x < GRID.width; x++) lonCol[x] = GRID.west + x * GRID.step;
+  for (let y = 0; y < GRID.height; y++) latRow[y] = GRID.north - y * GRID.step;
+  const dh = msg.depth.hdr, dd = msg.depth.data;
+  depthCell = new Float32Array(GRID.width * GRID.height);
+  regionCell = new Uint8Array(GRID.width * GRID.height);
+  const dsx = (dh.width - 1) / (dh.east - dh.west), dsy = (dh.height - 1) / (dh.north - dh.south);
+  for (let y = 0; y < GRID.height; y++) {
+    const r = Math.round((dh.north - latRow[y]) * dsy);
+    for (let x = 0; x < GRID.width; x++) {
+      const i = y * GRID.width + x;
+      const c = Math.round((lonCol[x] - dh.west) * dsx);
+      const v = r >= 0 && r < dh.height && c >= 0 && c < dh.width ? dd[r * dh.width + c] : 0;
+      depthCell[i] = v > 0 ? v : NaN;
+      regionCell[i] = regionOf(C, lonCol[x], latRow[y]);
+    }
+  }
+}
+
+function setInputs(msg) {
+  for (const k of ['sst', 'front', 'chl', 'edge']) {
+    const g = msg[k];
+    inputs[k] = g ? { g, map: mapGrid(g) } : null;
+  }
+  inputs.chlAgeDays = msg.chlAgeDays || 0;
+}
+
+function envAt(i, x, y, env) {
+  env.lon = lonCol[x]; env.lat = latRow[y];
+  env.region = regionCell[i]; env.depth = depthCell[i];
+  env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN;
+  let j;
+  if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];
+  if (inputs.front && (j = inputs.front.map[i]) >= 0) {
+    const v = inputs.front.g.data[j];
+    // 0 can mean "no front" or "no data"; treat as no front when SST exists
+    env.front = v === 0 && !Number.isFinite(env.sstF) ? NaN : v / 100;
+  }
+  if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
+  if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
+  env.chlAgeDays = inputs.chlAgeDays;
+  return env;
+}
+
+function structIdx(sp) {
+  if (!structCache.has(sp.id)) structCache.set(sp.id, buildStructIndex(C, sp, S));
+  return structCache.get(sp.id);
+}
+
+function score(msg) {
+  const t0 = performance.now();
+  const sps = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly);
+  const n = GRID.width * GRID.height;
+  const out = new Uint8Array(n), conf = new Uint8Array(n), best = new Uint8Array(n).fill(255);
+  const env = {};
+  const idxs = sps.map(structIdx);
+  for (let y = 0; y < GRID.height; y++) {
+    for (let x = 0; x < GRID.width; x++) {
+      const i = y * GRID.width + x;
+      if (!(depthCell[i] > 0)) continue;
+      envAt(i, x, y, env);
+      for (let s = 0; s < sps.length; s++) {
+        const r = evalCell(C, sps[s], env, msg.month, idxs[s], S);
+        if (r && r.score > out[i]) { out[i] = Math.min(100, r.score); conf[i] = r.conf; best[i] = s; }
+      }
+    }
+  }
+  for (let i = 0; i < n; i++) if (out[i] < C.minScore) { out[i] = 0; best[i] = 255; }
+  postMessage({ type: 'scored', reqId: msg.reqId, score: out, conf, best, ids: sps.map((s) => s.id), ms: Math.round(performance.now() - t0) },
+    [out.buffer, conf.buffer, best.buffer]);
+}
+
+function explain(msg) {
+  const x = Math.round((msg.lon - GRID.west) / GRID.step), y = Math.round((GRID.north - msg.lat) / GRID.step);
+  if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) return postMessage({ type: 'explained', reqId: msg.reqId, results: [], region: null });
+  const i = y * GRID.width + x;
+  const env = envAt(i, x, y, {});
+  const results = [];
+  for (const id of msg.ids) {
+    const sp = C.byId[id];
+    if (!sp) continue;
+    const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
+    if (r) results.push({ id, ...r, structName: r.structBest >= 0 ? S.names?.[r.structBest] || '' : '' });
+  }
+  results.sort((a, b) => b.score - a.score);
+  postMessage({ type: 'explained', reqId: msg.reqId, results, region: C.regions[env.region]?.id || null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
+}
+
+onmessage = (e) => {
+  const m = e.data;
+  try {
+    if (m.type === 'init') { init(m); postMessage({ type: 'ready' }); }
+    else if (m.type === 'inputs') { setInputs(m); postMessage({ type: 'inputs-ok', reqId: m.reqId }); }
+    else if (m.type === 'score') score(m);
+    else if (m.type === 'explain') explain(m);
+  } catch (err) {
+    postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
+  }
+};

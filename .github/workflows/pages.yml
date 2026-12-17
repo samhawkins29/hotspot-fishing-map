@@ -1,0 +1,65 @@
+name: Build data and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours: fresh hourly SST, daily SST and chlorophyll
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install Python packages
+        run: pip install -r tools/requirements.txt
+
+      - name: Fetch satellite data (SST, chlorophyll, fronts)
+        id: fetch
+        continue-on-error: true
+        run: python tools/fetch_satellite.py --out data/sat --goes-hours 12
+
+      - name: Restore any product that failed from the live site
+        continue-on-error: true
+        run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat
+
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'dev' --exclude 'tools' ./ _site/
+          touch _site/.nojekyll
+          ls -la _site/data/sat | head -20 || true
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

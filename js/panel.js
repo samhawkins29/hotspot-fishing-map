@@ -1,0 +1,202 @@
+// Searchable layers / species panel.
+// createSearchPanel(containerEl, { sections }) -> controller
+//   sections: [{ id, title, collapsed?, limit?, items: [{ id, label, keywords?, on, opacity?, swatches?, note?,
+//               onToggle(on), onOpacity?(x) }] }]
+
+const SYNONYMS = {
+  mahi: ['dolphinfish', 'dolphin', 'dorado'],
+  dolphin: ['dolphinfish', 'mahi'],
+  kings: ['king mackerel', 'kingfish'],
+  king: ['king mackerel', 'kingfish'],
+  kingfish: ['king mackerel'],
+  ajs: ['amberjack'],
+  aj: ['amberjack'],
+  ono: ['wahoo'],
+  sails: ['sailfish'],
+  temp: ['sea surface temperature', 'sst', 'temperature', 'water temp'],
+  temperature: ['sst', 'sea surface temperature'],
+  sst: ['sea surface temperature', 'temperature'],
+  water: ['sea surface temperature', 'sst'],
+  chloro: ['chlorophyll'],
+  chl: ['chlorophyll'],
+  color: ['chlorophyll', 'water color'],
+  green: ['chlorophyll'],
+  reef: ['structure', 'reefs', 'artificial reef', 'wreck'],
+  reefs: ['structure', 'reef'],
+  wreck: ['wrecks', 'structure'],
+  wrecks: ['wreck', 'structure'],
+  structure: ['reef', 'wreck', 'hard bottom'],
+  bottom: ['hard bottom', 'reef'],
+  depth: ['contours', 'bathymetry'],
+  contour: ['contours', 'depth'],
+  chart: ['nautical chart', 'noaa'],
+  map: ['nautical chart'],
+  snapper: ['red snapper', 'mangrove snapper', 'vermilion snapper'],
+  grouper: ['gag', 'red grouper', 'scamp'],
+  tuna: ['blackfin tuna', 'yellowfin tuna'],
+  marlin: ['blue marlin', 'white marlin'],
+  waypoints: ['gpx', 'marks'],
+  marks: ['waypoints', 'gpx'],
+  gpx: ['waypoints'],
+  hotspot: ['hot spots', 'fish'],
+  hotspots: ['hot spots', 'fish'],
+  front: ['temperature break', 'fronts', 'break'],
+  break: ['front', 'temperature break'],
+};
+
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function haystack(item, section) {
+  return ' ' + norm([item.label, ...(item.keywords || []), section.title].join(' ')) + ' ';
+}
+
+/** True when every query word (or one of its synonyms) matches a word prefix in the haystack. */
+function matches(hay, qWords) {
+  return qWords.every((w) => {
+    const alts = [w, ...(SYNONYMS[w] || [])].map(norm);
+    return alts.some((a) => hay.includes(' ' + a) || (a.length >= 4 && hay.includes(a)));
+  });
+}
+
+export function createSearchPanel(containerEl, { sections = [] } = {}) {
+  let data = sections;
+  let query = '';
+  const expanded = new Set();   // sections with "show all"
+  const collapsed = new Set(data.filter((s) => s.collapsed).map((s) => s.id));
+  const openMore = new Set();   // items with opacity row open
+
+  containerEl.classList.add('sp');
+  containerEl.innerHTML = `
+    <div class="sp-search">
+      <input type="search" class="sp-input" placeholder="Search layers or fish (e.g. mahi, temp, reef)" aria-label="Search layers and species" autocomplete="off">
+      <button type="button" class="sp-clear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <div class="sp-body"></div>`;
+  const input = containerEl.querySelector('.sp-input');
+  const clearBtn = containerEl.querySelector('.sp-clear');
+  const body = containerEl.querySelector('.sp-body');
+
+  input.addEventListener('input', () => { query = input.value; clearBtn.hidden = !query; render(); });
+  clearBtn.addEventListener('click', () => { input.value = ''; query = ''; clearBtn.hidden = true; render(); input.focus(); });
+
+  function findItem(id) {
+    for (const s of data) for (const it of s.items) if (it.id === id) return it;
+    return null;
+  }
+
+  function itemHTML(it) {
+    const sw = (it.swatches || []).map((s) =>
+      `<span class="sp-swatch"><i class="${s.line ? 'line' : ''}" style="background:${esc(s.color)}"></i>${esc(s.label)}</span>`).join('');
+    const hasOpacity = typeof it.opacity === 'number' && it.onOpacity;
+    const more = openMore.has(it.id);
+    const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
+    return `<div class="sp-item${it.on ? ' on' : ''}" data-id="${esc(it.id)}">
+      <div class="sp-row">
+        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}><span class="sp-label">${esc(it.label)}</span></label>
+        ${hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : ''}
+      </div>
+      ${more ? `<div class="sp-extra">
+        ${hasOpacity ? `<div class="sp-opacity"><span>Opacity</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.label)} opacity"><output>${pct}%</output></div>` : ''}
+        ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
+        ${it.note ? `<div class="sp-note">${esc(it.note)}</div>` : ''}
+      </div>` : ''}
+    </div>`;
+  }
+
+  function render() {
+    const qWords = norm(query).split(' ').filter(Boolean);
+    let html = '';
+    let total = 0;
+    for (const s of data) {
+      let items = s.items;
+      if (qWords.length) items = items.filter((it) => matches(haystack(it, s), qWords));
+      if (qWords.length && !items.length) continue;
+      total += items.length;
+      const isCollapsed = !qWords.length && collapsed.has(s.id);
+      const limit = s.limit ?? 6;
+      // when not searching: show items that are on first, then the rest
+      if (!qWords.length) items = [...items.filter((i) => i.on), ...items.filter((i) => !i.on)];
+      const showAll = qWords.length || expanded.has(s.id) || items.length <= limit + 1;
+      const shown = showAll ? items : items.slice(0, limit);
+      const onCount = s.items.filter((i) => i.on).length;
+      html += `<section class="sp-section" data-sid="${esc(s.id)}">
+        <button type="button" class="sp-head" aria-expanded="${!isCollapsed}">
+          <span>${esc(s.title)}</span>${onCount ? `<span class="sp-count">${onCount} on</span>` : ''}<span class="sp-chev">${isCollapsed ? '▸' : '▾'}</span>
+        </button>
+        ${isCollapsed ? '' : `<div class="sp-items">${shown.map(itemHTML).join('')}
+          ${!showAll ? `<button type="button" class="sp-showall">Show all ${items.length}</button>` : ''}
+          ${!qWords.length && expanded.has(s.id) && items.length > limit + 1 ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}
+        </div>`}
+      </section>`;
+    }
+    if (qWords.length && !total) html = `<p class="sp-empty">Nothing matches “${esc(query)}”.</p>`;
+    body.innerHTML = html;
+  }
+
+  body.addEventListener('click', (e) => {
+    const head = e.target.closest('.sp-head');
+    if (head) {
+      const sid = head.parentElement.dataset.sid;
+      collapsed.has(sid) ? collapsed.delete(sid) : collapsed.add(sid);
+      render();
+      return;
+    }
+    const all = e.target.closest('.sp-showall');
+    if (all) {
+      const sid = all.closest('.sp-section').dataset.sid;
+      all.classList.contains('less') ? expanded.delete(sid) : expanded.add(sid);
+      render();
+      return;
+    }
+    const more = e.target.closest('.sp-more');
+    if (more) {
+      const id = more.closest('.sp-item').dataset.id;
+      openMore.has(id) ? openMore.delete(id) : openMore.add(id);
+      render();
+    }
+  });
+  body.addEventListener('change', (e) => {
+    if (e.target.type !== 'checkbox') return;
+    const el = e.target.closest('.sp-item');
+    const it = findItem(el.dataset.id);
+    if (!it) return;
+    it.on = e.target.checked;
+    el.classList.toggle('on', it.on);
+    try { it.onToggle?.(it.on); } catch (err) { console.error(err); }
+    // update section count without re-rendering (keeps focus and scroll)
+    const sec = el.closest('.sp-section');
+    const s = data.find((x) => x.id === sec.dataset.sid);
+    const n = s.items.filter((i) => i.on).length;
+    let c = sec.querySelector('.sp-count');
+    if (n && !c) { c = document.createElement('span'); c.className = 'sp-count'; sec.querySelector('.sp-head').insertBefore(c, sec.querySelector('.sp-chev')); }
+    if (c) { if (n) c.textContent = `${n} on`; else c.remove(); }
+  });
+  body.addEventListener('input', (e) => {
+    if (e.target.type !== 'range') return;
+    const it = findItem(e.target.closest('.sp-item').dataset.id);
+    if (!it) return;
+    it.opacity = Number(e.target.value) / 100;
+    e.target.nextElementSibling.textContent = `${e.target.value}%`;
+    try { it.onOpacity?.(it.opacity); } catch (err) { console.error(err); }
+  });
+
+  render();
+
+  return {
+    setSections(next) {
+      data = next;
+      for (const s of data) if (s.collapsed && !collapsed.has(s.id) && !s._seen) collapsed.add(s.id);
+      data.forEach((s) => { s._seen = true; });
+      render();
+    },
+    updateItem(id, patch) {
+      const it = findItem(id);
+      if (!it) return;
+      Object.assign(it, patch);
+      render();
+    },
+    focusSearch() { input.focus(); },
+    render,
+  };
+}

@@ -1,0 +1,79 @@
+/* Searchable layers / species panel (js/panel.js) */
+.sp { --sp-touch: 52px; }
+.sp-search { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 4px 0 8px; background: var(--panel, #fff); }
+.sp-input {
+  flex: 1; min-height: var(--sp-touch); padding: 0 14px; font: inherit; font-size: 1.05rem;
+  border: 2px solid #9fb3bf; border-radius: 10px; background: #fff; color: #10212b;
+}
+.sp-input:focus { outline: none; border-color: var(--accent, #ff7a00); }
+.sp-clear { min-width: var(--sp-touch); border: none; background: transparent; font-size: 1.3rem; cursor: pointer; color: inherit; }
+
+.sp-section { border-top: 1px solid #d5dde2; }
+.sp-head {
+  width: 100%; display: flex; align-items: center; gap: 8px; min-height: var(--sp-touch);
+  border: none; background: transparent; color: inherit; font: inherit; font-weight: 700; font-size: 1.05rem;
+  text-align: left; cursor: pointer; padding: 0 2px;
+}
+.sp-head > span:first-child { flex: 1; }
+.sp-count { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--accent, #ff7a00); color: #000; }
+.sp-chev { width: 1.2em; text-align: center; color: var(--muted, #5a6b75); }
+
+.sp-item { border-radius: 8px; }
+.sp-item.on .sp-label { font-weight: 700; }
+.sp-row { display: flex; align-items: center; gap: 4px; }
+.sp-toggle { flex: 1; display: flex; align-items: center; gap: 12px; min-height: var(--sp-touch); cursor: pointer; }
+.sp-toggle input { width: 30px; height: 30px; accent-color: var(--accent, #ff7a00); flex: none; margin: 0; }
+.sp-more {
+  min-width: var(--sp-touch); min-height: 44px; border: none; border-radius: 8px; background: transparent;
+  font-size: 1.5rem; line-height: 1; color: var(--muted, #5a6b75); cursor: pointer;
+}
+.sp-more[aria-expanded="true"] { background: #e6eef3; color: #10212b; }
+.sp-extra { padding: 0 0 10px 42px; }
+.sp-opacity { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted, #5a6b75); }
+.sp-opacity input { flex: 1; height: 36px; accent-color: var(--accent, #ff7a00); }
+.sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+.sp-swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .85rem; margin-top: 4px; }
+.sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
+.sp-swatch i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid #000; }
+.sp-swatch i.line { border-radius: 0; height: 4px; width: 20px; border: none; }
+.sp-note { font-size: .85rem; color: var(--muted, #5a6b75); margin-top: 4px; }
+.sp-showall {
+  width: 100%; min-height: 46px; margin: 4px 0 8px; border: 2px dashed #9fb3bf; border-radius: 10px;
+  background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+.sp-empty { color: var(--muted, #5a6b75); padding: 8px 2px; }
+
+body.hc .sp-input { background: #000; color: #fff; border-color: #ffff00; border-width: 3px; }
+body.hc .sp-section { border-color: #555; }
+body.hc .sp-more[aria-expanded="true"] { background: #333; color: #ffff00; }
+body.hc .sp-showall { border-color: #ffff00; }
+body.hc .sp-count { background: #ffff00; }
+
+/* Tool buttons and measure readout (js/gpx.js, js/measure.js) */
+.tool-btn {
+  min-height: 52px; padding: 0 16px; border-radius: 10px; border: 2px solid var(--bg, #0b3d5c);
+  background: #fff; color: var(--bg, #0b3d5c); font: inherit; font-weight: 700; cursor: pointer;
+}
+.tool-btn[aria-pressed="true"] { background: var(--accent, #ff7a00); border-color: var(--accent, #ff7a00); color: #000; }
+body.hc .tool-btn { background: #000; color: #ffff00; border-color: #ffff00; border-width: 3px; }
+body.hc .tool-btn[aria-pressed="true"] { background: #ffff00; color: #000; }
+.gpx-status { font-size: .85rem; color: var(--muted, #5a6b75); margin-top: 6px; }
+
+.measure-box {
+  position: absolute; z-index: 8; left: 50%; transform: translateX(-50%);
+  top: calc(76px + env(safe-area-inset-top)); width: min(560px, calc(100% - 16px));
+  background: var(--panel, #fff); color: var(--panel-fg, #10212b); border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35); padding: 10px 12px;
+}
+.measure-box .m-total { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.measure-box .m-hint { font-size: .9rem; color: var(--muted, #5a6b75); }
+.measure-box .m-legs { max-height: 120px; overflow-y: auto; font-size: .9rem; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.measure-box .m-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.measure-box .m-actions button {
+  flex: 1; min-height: 50px; border-radius: 10px; border: 2px solid var(--bg, #0b3d5c);
+  background: #fff; color: var(--bg, #0b3d5c); font: inherit; font-weight: 700; cursor: pointer;
+}
+.measure-box .m-actions button.primary { background: var(--bg, #0b3d5c); color: #fff; }
+body.hc .measure-box { border: 3px solid #ffff00; }
+body.hc .measure-box .m-actions button { background: #000; color: #ffff00; border-color: #ffff00; }
+body.hc .measure-box .m-actions button.primary { background: #ffff00; color: #000; }
