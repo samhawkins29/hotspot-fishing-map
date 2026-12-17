@@ -47,8 +47,9 @@ export function initSatellite(map, opts = {}) {
   const controlEls = new Set();
 
   const layerState = {
-    sst: { on: saved.sst?.on ?? true, opacity: saved.sst?.opacity ?? 0.85 },
-    chl: { on: saved.chl?.on ?? false, opacity: saved.chl?.opacity ?? 0.85 },
+    // v2: more see-through default so contours, reefs and chart detail show through
+    sst: { on: saved.sst?.on ?? true, opacity: saved.v === 2 ? (saved.sst?.opacity ?? 0.55) : 0.55 },
+    chl: { on: saved.chl?.on ?? false, opacity: saved.v === 2 ? (saved.chl?.opacity ?? 0.55) : 0.55 },
     filled: { on: saved.filled?.on ?? false, opacity: saved.filled?.opacity ?? 1 },
   };
 
@@ -57,7 +58,7 @@ export function initSatellite(map, opts = {}) {
   }
   function save() {
     try {
-      localStorage.setItem('hotspot.sat.v1', JSON.stringify({ choice: state.choice === 'latest' ? 'latest' : undefined, daily: state.daily, ...layerState }));
+      localStorage.setItem('hotspot.sat.v1', JSON.stringify({ v: 2, choice: state.choice === 'latest' ? 'latest' : undefined, daily: state.daily, ...layerState }));
     } catch { /* ignore */ }
   }
 
@@ -372,6 +373,27 @@ export function initSatellite(map, opts = {}) {
     }
     const t = badgeText();
     for (const el of badges) { el.textContent = t; el.hidden = !t; }
+    for (const el of fadeEls) renderFade(el);
+  }
+
+  // Small on-map "see-through" slider for whichever water layers are on.
+  const fadeEls = new Set();
+  function renderFade(el) {
+    const rows = [['sst', 'Temp'], ['chl', 'Color']].filter(([id]) => layerState[id].on);
+    el.hidden = !rows.length;
+    const key = rows.map(([id]) => id).join(',');
+    if (el.dataset.key === key) {
+      for (const [id] of rows) { const r = el.querySelector(`input[data-id="${id}"]`); if (r && document.activeElement !== r) r.value = Math.round(layerState[id].opacity * 100); }
+      return;
+    }
+    el.dataset.key = key;
+    el.innerHTML = rows.map(([id, label]) => `
+      <label class="sat-fade-row"><span>${label}</span>
+        <input type="range" min="10" max="100" step="5" data-id="${id}" value="${Math.round(layerState[id].opacity * 100)}" aria-label="${label} layer strength"></label>`).join('');
+    el.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
+      layerState[r.dataset.id].opacity = Number(r.value) / 100; save(); applyVisibility();
+      opts.onOpacity?.(r.dataset.id, layerState[r.dataset.id].opacity);
+    }));
   }
   setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; }, 60000);
 
@@ -388,7 +410,7 @@ export function initSatellite(map, opts = {}) {
         else { applyVisibility(); refreshUI(); }
         if (id === 'chl' || id === 'sst') renderOutline();
       },
-      setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); },
+      setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); for (const el of fadeEls) renderFade(el); },
     };
   }
 
@@ -400,6 +422,7 @@ export function initSatellite(map, opts = {}) {
     ],
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
+    renderFadeSlider(el) { fadeEls.add(el); renderFade(el); },
     valueAt(lon, lat) {
       const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {

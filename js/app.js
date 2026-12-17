@@ -46,7 +46,7 @@ const LAYERS = [
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
     note: '100, 200, 600, 1000 and 1500 ft lines.',
     swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
-    parts: [['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
+    parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
@@ -124,6 +124,11 @@ const map = new maplibregl.Map({
       { id: 'reefzones-fill', type: 'fill', source: 'reefzones', paint: { 'fill-color': '#d81b60', 'fill-opacity': 0.2 } },
       { id: 'reefzones-line', type: 'line', source: 'reefzones', paint: { 'line-color': '#ad1457', 'line-width': 1.5, 'line-dasharray': [3, 2] } },
       {
+        id: 'contours-casing', type: 'line', source: 'contours',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3, 9, 4.2, 13, 5.6] },
+      },
+      {
         id: 'contours-line', type: 'line', source: 'contours',
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: { 'line-color': contourColorExpr(CONTOUR_COLORS), 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6] },
@@ -192,11 +197,12 @@ map.on('load', async () => {
   loadData();
 
   sat = initSatellite(map, {
-    beforeLayerId: 'contours-line',
+    beforeLayerId: 'contours-casing',
     onChange: () => { hotspots?.refresh?.(); },
   });
   sat.renderControls($('#sat-controls'));
   sat.renderAgeBadge($('#sat-badge'));
+  sat.renderFadeSlider($('#sat-fade'));
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
   measure = initMeasure(map, { getMyPosition: () => myPosition });
