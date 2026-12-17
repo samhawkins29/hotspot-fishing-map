@@ -11,6 +11,9 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/satellite.css">
+  <link rel="stylesheet" href="css/hotspots.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -19,11 +22,14 @@
     <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel">☰ Layers</button>
     <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
     <div class="tb-right">
+      <span id="measure-slot"></span>
       <button id="btn-gps" class="tb-btn" aria-pressed="false" title="Show my position">◎ GPS</button>
       <button id="btn-follow" class="tb-btn" aria-pressed="false" title="Keep map centered on me">⇱ Follow</button>
       <button id="btn-contrast" class="tb-btn" aria-pressed="false" title="High contrast for sunlight">☀ Sun</button>
     </div>
   </header>
+
+  <div id="sat-badge" class="sat-badge" hidden></div>
 
   <aside id="layers-panel" class="panel" hidden>
     <div class="panel-head">
@@ -31,6 +37,8 @@
       <button class="close-btn" data-close="layers-panel" aria-label="Close layers">✕</button>
     </div>
     <div id="layer-list"></div>
+    <div class="panel-section" id="sat-controls"></div>
+    <div class="panel-section" id="gpx-slot"></div>
     <div class="panel-section">
       <label class="row-toggle"><input type="checkbox" id="opt-wakelock"> Keep screen on</label>
     </div>

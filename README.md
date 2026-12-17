@@ -17,7 +17,21 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 - Toggle and opacity slider for every layer, high-contrast "Sun" mode, keep-screen-on option
 - Fishing rules reminder linking to FWC and NOAA Fisheries
 
-Coming next: SST and chlorophyll with date picker (step 3), GPX waypoints and measure tool (step 3), hot spots, and draw-a-box offline download (step 4).
+## Step 3: fishing layers and tools
+
+- Sea surface temperature: Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen age badge
+- Chlorophyll (NOAA-21 VIIRS, Sentinel-3A backup), same date chips
+- Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud-filled areas" outline layer
+- The app checks for newer data every time it opens or comes back online
+- Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
+- One searchable panel for every layer and species
+- GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
+
+Coming next: draw-a-box offline download and install steps (step 4).
+
+## Satellite data job
+
+`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.
 
 ## Data
 

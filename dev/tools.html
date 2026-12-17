@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev harness: panel, GPX, measure</title>
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/panel.css">
+</head><body>
+<div id="map"></div>
+<aside id="layers-panel" class="panel"><div id="sp"></div><div class="panel-section"><h3>Tools</h3><div id="tools" style="display:flex;flex-direction:column;gap:8px"></div></div></aside>
+<script type="module">
+import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
+import { createSearchPanel } from '../js/panel.js';
+import { initGPX } from '../js/gpx.js';
+import { initMeasure } from '../js/measure.js';
+const base = new URL('..', document.baseURI).href;
+const map = new maplibregl.Map({ container: 'map', center: [-80.9, 30.35], zoom: 8.5, style: { version: 8, glyphs: base + 'vendor/fonts/{fontstack}/{range}.pbf',
+  sources: { chart: { type: 'raster', tiles: ['https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=false&STYLES=&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}'], tileSize: 256 } },
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#cfe3ee' } }, { id: 'chart', type: 'raster', source: 'chart' }] } });
+window.toggled = [];
+const me = { lon: -81.30, lat: 30.39 };
+const gpx = initGPX(map, {});
+const measure = initMeasure(map, { getMyPosition: () => me });
+window.T = { map, gpx, measure };
+const rules = await (await fetch('../data/hotspot-rules.json')).json();
+const species = rules.species.map((s) => ({ id: 'sp-' + s.id, label: s.common_name, keywords: [s.scientific_name, s.group.replace('_', ' ')], on: false, onToggle: (on) => window.toggled.push([s.id, on]) }));
+const panel = createSearchPanel(document.getElementById('sp'), { sections: [
+  { id: 'layers', title: 'Map layers', items: [
+    { id: 'chart', label: 'NOAA nautical chart', on: true, opacity: 1, onToggle: (on) => map.setLayoutProperty('chart', 'visibility', on ? 'visible' : 'none'), onOpacity: (x) => map.setPaintProperty('chart', 'raster-opacity', x), note: 'Soundings in feet.' },
+    { id: 'sst', label: 'Water temperature (SST)', keywords: ['sea surface temperature'], on: true, opacity: 0.8, onToggle() {}, onOpacity() {} },
+    { id: 'chl', label: 'Chlorophyll (water color)', on: false, opacity: 0.8, onToggle() {}, onOpacity() {} },
+    { id: 'contours', label: 'Depth contours', on: true, opacity: 1, swatches: [{ label: '100 ft', color: '#1f9e89', line: true }], onToggle() {}, onOpacity() {} },
+    { id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1, onToggle() {}, onOpacity() {} },
+    gpx.item,
+  ] },
+  { id: 'species', title: 'Hot spots by fish', items: species },
+] });
+window.T.panel = panel;
+gpx.renderImportButton(document.getElementById('tools'));
+measure.renderButton(document.getElementById('tools'));
+map.on('click', (e) => { if (measure.isActive()) return; window.appClicks = (window.appClicks || 0) + 1; });
+</script></body></html>

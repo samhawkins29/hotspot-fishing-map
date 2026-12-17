@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Garmin ActiveCaptain (sample for testing)" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Sample waypoints (Mayport)</name><time>2026-12-17T12:00:00Z</time></metadata>
+  <wpt lat="30.400500" lon="-81.386200">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Mayport Inlet</name>
+    <desc>Jetties at the St. Johns River mouth</desc>
+    <sym>Flag, Green</sym>
+  </wpt>
+  <wpt lat="30.315000" lon="-80.321000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Ledge 1</name>
+    <desc>Shelf edge ledge, check 120-140 ft</desc>
+    <sym>Fishing Area 1</sym>
+  </wpt>
+  <wpt lat="30.248000" lon="-80.265000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Ledge 2</name>
+    <desc>Broken bottom along the drop</desc>
+    <sym>Fishing Area 1</sym>
+  </wpt>
+  <wpt lat="30.390000" lon="-79.950000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Gulf Stream Edge</name>
+    <desc>Typical west wall area, moves day to day</desc>
+    <sym>Fishing Area 2</sym>
+  </wpt>
+  <wpt lat="30.520000" lon="-80.080000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Weedline Spot</name>
+    <sym>Fishing Hot Spot Facility</sym>
+  </wpt>
+  <wpt lat="30.440000" lon="-80.700000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Trolling Start</name>
+    <desc>Start of the troll east</desc>
+    <sym>Flag, Blue</sym>
+  </wpt>
+  <wpt lat="30.110000" lon="-80.840000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Live Bottom 1</name>
+    <desc>Hard bottom patch</desc>
+    <sym>Reef</sym>
+  </wpt>
+  <wpt lat="30.370000" lon="-81.280000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Bait Spot</name>
+    <desc>Menhaden and threadfin schools</desc>
+    <sym>Fishing Area 3</sym>
+  </wpt>
+  <wpt lat="30.392500" lon="-81.428000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Home Dock</name>
+    <sym>Marina</sym>
+  </wpt>
+  <wpt lat="30.126800" lon="-80.559500">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Navy  Drydock</name>
+    <desc>FWC artificial reef, about 125 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+  <wpt lat="30.117667" lon="-80.559500">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>OSJ Site - Drydocks</name>
+    <desc>FWC artificial reef, about 125 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+  <wpt lat="30.374889" lon="-80.894986">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Spike Reef</name>
+    <desc>FWC artificial reef, about 110 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+  <wpt lat="30.362333" lon="-80.833000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>BR Site - Ferry</name>
+    <desc>FWC artificial reef, about 106 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+  <wpt lat="30.291833" lon="-80.822000">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>Casablanca</name>
+    <desc>FWC artificial reef, about 105 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+  <wpt lat="30.463000" lon="-80.929500">
+    <time>2026-06-01T12:00:00Z</time>
+    <name>TR Site - Anna</name>
+    <desc>FWC artificial reef, about 100 ft</desc>
+    <sym>Shipwreck</sym>
+  </wpt>
+</gpx>

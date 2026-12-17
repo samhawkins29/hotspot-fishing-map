@@ -1,6 +1,11 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { initSatellite } from './satellite.js';
+import { initHotspots } from './hotspots.js';
+import { createSearchPanel } from './panel.js';
+import { initGPX } from './gpx.js';
+import { initMeasure } from './measure.js';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -178,11 +183,44 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
+let sat = null, hotspots = null, gpx = null, measure = null, panel = null;
+
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
   applyAllLayers();
   applyContrast();
   loadData();
+
+  sat = initSatellite(map, {
+    beforeLayerId: 'contours-line',
+    onChange: () => { hotspots?.refresh?.(); },
+  });
+  sat.renderControls($('#sat-controls'));
+  sat.renderAgeBadge($('#sat-badge'));
+  gpx = initGPX(map, {});
+  gpx.renderImportButton($('#gpx-slot'));
+  measure = initMeasure(map, { getMyPosition: () => myPosition });
+  const mb = measure.renderButton($('#measure-slot'));
+  mb.classList.add('tb-btn');
+  buildPanel();
+  try {
+    hotspots = await initHotspots(map, {
+      beforeLayerId: 'tap-point',
+      getInputs: async () => {
+        const r = await sat.getHotspotInputs();
+        return {
+          sst: r.sst?.grid || null,
+          front: r.front?.grid || null,
+          chl: r.chl?.grid || null,
+          edge: r.edge?.grid || null,
+          chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
+        };
+      },
+    });
+    buildPanel();
+  } catch (e) {
+    console.error('hot spots unavailable', e);
+  }
 });
 
 async function loadData() {
@@ -223,36 +261,6 @@ async function loadLazy(layer) {
 // ---------------------------------------------------------------------------
 // Layers panel
 // ---------------------------------------------------------------------------
-function buildLayerPanel() {
-  const list = $('#layer-list');
-  list.innerHTML = '';
-  for (const l of LAYERS) {
-    const div = document.createElement('div');
-    div.className = 'layer';
-    const sw = (l.swatches || []).map((s) =>
-      `<span class="swatch"><i class="${s.line ? 'line' : ''}" style="background:${s.color}"></i>${esc(s.label)}</span>`).join('');
-    div.innerHTML = `
-      <label class="row-toggle"><input type="checkbox" ${l.on ? 'checked' : ''}> ${esc(l.label)}</label>
-      <div class="opacity-row"><input type="range" min="0" max="100" step="5" value="${Math.round(l.opacity * 100)}" aria-label="${esc(l.label)} opacity"><span>${Math.round(l.opacity * 100)}%</span></div>
-      ${sw ? `<div class="swatches">${sw}</div>` : ''}
-      ${l.note ? `<div class="layer-note">${esc(l.note)}</div>` : ''}`;
-    const cb = div.querySelector('input[type=checkbox]');
-    const range = div.querySelector('input[type=range]');
-    const pct = div.querySelector('.opacity-row span');
-    cb.addEventListener('change', () => {
-      l.on = cb.checked;
-      if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
-      applyLayer(l); persistLayer(l);
-    });
-    range.addEventListener('input', () => {
-      l.opacity = Number(range.value) / 100;
-      pct.textContent = `${range.value}%`;
-      applyLayer(l); persistLayer(l);
-    });
-    list.appendChild(div);
-  }
-}
-
 function persistLayer(l) {
   settings.layers[l.id] = { on: l.on, opacity: l.opacity };
   saveSettings();
@@ -270,7 +278,53 @@ function applyLayer(l) {
 }
 function applyAllLayers() { LAYERS.forEach(applyLayer); }
 
-buildLayerPanel();
+function satItem(it, extra = {}) {
+  return {
+    id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
+    onToggle: (on) => it.setOn(on), onOpacity: (x) => it.setOpacity(x),
+  };
+}
+
+function buildPanel() {
+  const mapItems = LAYERS.map((l) => ({
+    id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : '',
+    onToggle: (on) => {
+      l.on = on;
+      if (on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+      applyLayer(l); persistLayer(l);
+    },
+    onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
+  }));
+  if (gpx) mapItems.push(gpx.item);
+
+  const water = sat ? sat.items.map((it) => satItem(it, {
+    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
+  })) : [];
+
+  const sections = [{ id: 'water', title: 'Water', items: water }];
+  if (hotspots) {
+    const c = map.getCenter();
+    const suggested = new Set(hotspots.suggestedSpecies(c.lng, c.lat).map((s) => s.id));
+    const species = hotspots.speciesItems()
+      .sort((a, b) => (suggested.has(b.id) - suggested.has(a.id)) || a.label.localeCompare(b.label))
+      .map((it) => ({
+        id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on,
+        note: it.infoOnly ? 'Protected: shown for information only.' : it.groupLabel,
+        onToggle: (on) => {
+          it.setOn(on);
+          if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
+        },
+      }));
+    sections.push({
+      id: 'fish', title: 'Fish hot spots', limit: 8,
+      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }), ...species],
+    });
+  }
+  sections.push({ id: 'map', title: 'Map', items: mapItems });
+  if (panel) panel.setSections(sections);
+  else panel = createSearchPanel($('#layer-list'), { sections });
+}
 
 // ---------------------------------------------------------------------------
 // Panels and buttons
@@ -440,35 +494,46 @@ function makeArrowImage() {
 // Tap to read
 // ---------------------------------------------------------------------------
 map.on('click', (e) => {
+  if (measure?.isActive()) return;
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
   let nearest = null, best = Infinity;
   for (const f of hits) {
-    if (f.layer.id !== 'structures-circle') continue;
+    if (f.layer.id !== 'structures-circle' && f.layer.id !== 'gpx-icon') continue;
     const p = map.project(f.geometry.coordinates);
     const dd = (p.x - e.point.x) ** 2 + (p.y - e.point.y) ** 2;
     if (dd < best) { best = dd; nearest = f; }
   }
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
+  const wpt = hits.find((f) => f.layer.id === 'gpx-icon');
   const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
-  showInfo(at, nearest, zone, hard);
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt);
 });
 
-function showInfo(at, structure, zone, hard) {
+const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
+
+async function showInfo(at, structure, zone, hard, wpt) {
   const depth = depthAt(at.lon, at.lat);
+  const v = sat ? sat.valueAt(at.lon, at.lat) : {};
+  const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
+    : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
+  const chlTxt = v?.chl != null && (depth == null || depth >= 66)
+    ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
       <dt>Depth</dt><dd>${depth ? `~${depth.toLocaleString()} ft` : 'Land or no data'}</dd>
-      <dt>Water temp</dt><dd class="muted">SST layer comes in step 3</dd>
+      <dt>Water temp</dt><dd>${sstTxt}</dd>
+      ${chlTxt}
     </dl>`;
+  if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
   if (myPosition) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
     html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
@@ -485,6 +550,12 @@ function showInfo(at, structure, zone, hard) {
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
   togglePanel('info-sheet', true);
+  if (hotspots) {
+    try {
+      const hs = await hotspots.explainAt(at.lon, at.lat);
+      if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
+    } catch (e) { console.warn('hot spot explain failed', e); }
+  }
 }
 
 function structureHTML(p) {

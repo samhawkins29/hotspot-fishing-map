@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Hot spots harness</title>
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../css/hotspots.css">
+<style>html,body{margin:0;height:100%;font:15px system-ui}#map{position:absolute;inset:0}#out{position:absolute;right:0;top:0;width:420px;max-height:100%;overflow:auto;background:#fff;padding:8px;z-index:2}</style>
+</head><body><div id="map"></div><div id="out"></div>
+<script type="module">
+// Dev harness for js/hotspots.js (not part of the app). Serve the repo root and open /dev/hotspots.html
+import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
+import { initHotspots } from '../js/hotspots.js';
+import { fetchArray } from '../js/raster.js';
+const map = new maplibregl.Map({ container: 'map', bounds: [[-88.5, 23.5], [-78.5, 31.5]],
+  style: { version: 8, sources: { chart: { type: 'raster', tileSize: 256, tiles: ['https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=false&STYLES=&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}'] } },
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#cfe3ee' } }, { id: 'chart', type: 'raster', source: 'chart', paint: { 'raster-opacity': 0.6 } }] } });
+async function getInputs() {
+  const m = await fetch('../data/sat/manifest.json').then((r) => r.json());
+  const P = m.products, gs = m.grids.sst, gc = m.grids.chl;
+  const dec = (arr, f) => { const o = new Float32Array(arr.length); for (let i = 0; i < arr.length; i++) o[i] = arr[i] ? f(arr[i]) : NaN; return o; };
+  const sstItem = (P.sst_latest || P.sst_pass || P.sst_blend)?.items.at(-1);
+  const out = {};
+  if (sstItem) out.sst = { ...gs, data: dec(await fetchArray('../data/sat/' + sstItem.file, Uint16Array), (v) => v / 100) };
+  if (P.front) out.front = { ...gs, data: await fetchArray('../data/sat/' + P.front.items[0].file, Int8Array) };
+  const ci = P.chl?.items.at(-1);
+  if (ci) {
+    out.chl = { ...gc, data: dec(await fetchArray('../data/sat/' + ci.file, Uint16Array), (v) => 10 ** (v / 10000 - 3)) };
+    out.chlAgeDays = (Date.now() - Date.parse(ci.time)) / 864e5;
+  }
+  if (P.chledge) out.edge = { ...gc, data: await fetchArray('../data/sat/' + P.chledge.items[0].file, Uint8Array) };
+  return out;
+}
+map.on('load', async () => {
+  const t0 = performance.now();
+  const hs = await initHotspots(map, { getInputs, base: '../data/' });
+  window.hs = hs; window.map = map;
+  window.initMs = Math.round(performance.now() - t0);
+  map.on('click', async (e) => { document.getElementById('out').innerHTML = (await hs.explainAt(e.lngLat.lng, e.lngLat.lat)) || 'no hot spot here'; });
+  window.ready = true;
+});
+</script></body></html>

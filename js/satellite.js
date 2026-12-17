@@ -1,0 +1,462 @@
+// Sea surface temperature and chlorophyll layers.
+// Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
+// so the browser never talks to NOAA directly and everything works offline once cached.
+import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
+
+const SST_IDS = { latest: 'sst_latest', pass: 'sst_pass', blend: 'sst_blend' };
+const SST_NAMES = { sst_latest: 'Latest hourly', sst_pass: 'single pass', sst_blend: 'cloud-free blend' };
+
+// Fishing-style SST ramp: purple/blue (cold) -> green -> yellow -> red (warm)
+const SST_STOPS = [[0, '#2b0a6b'], [0.15, '#1f3fbf'], [0.32, '#1aa3d9'], [0.48, '#2fcf8a'], [0.62, '#c8e63c'], [0.76, '#ffc21a'], [0.88, '#ff6a00'], [1, '#c8102e']];
+// Chlorophyll ramp: deep blue (clear) -> teal -> green -> olive/brown (turbid)
+const CHL_STOPS = [[0, '#081d58'], [0.25, '#225ea8'], [0.45, '#1d91c0'], [0.6, '#41b6c4'], [0.72, '#7fcdbb'], [0.84, '#9ccc3c'], [0.93, '#a8a032'], [1, '#7a4f1e']];
+const CHL_MIN_LOG = -2, CHL_MAX_LOG = 1; // 0.01 .. 10 mg/m3
+
+const SST_LUT = makeLUT(SST_STOPS);
+const CHL_LUT = makeLUT(CHL_STOPS);
+const emptyFC = { type: 'FeatureCollection', features: [] };
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function fmtAge(h) {
+  if (h == null || !isFinite(h)) return '';
+  if (h < 1) return 'under 1 h old';
+  if (h < 48) return `${Math.round(h)} h old`;
+  return `${Math.round(h / 24)} days old`;
+}
+function fmtDay(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00Z');
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+export function initSatellite(map, opts = {}) {
+  const beforeId = opts.beforeLayerId;
+  const BASE = opts.base || 'data/sat/';
+  const saved = loadSaved();
+  const state = {
+    manifest: null,
+    choice: saved.choice || 'latest', // 'latest' or a YYYY-MM-DD date
+    daily: saved.daily || 'pass',      // 'pass' | 'blend' when a date is chosen
+    range: { auto: true, min: 60, max: 80 },
+    sst: null,  // {grid, age, item, productId}
+    chl: null,  // {grid, age, item}
+    outline: null,
+  };
+  const cache = new Map();
+  const badges = new Set();
+  const controlEls = new Set();
+
+  const layerState = {
+    sst: { on: saved.sst?.on ?? true, opacity: saved.sst?.opacity ?? 0.85 },
+    chl: { on: saved.chl?.on ?? false, opacity: saved.chl?.opacity ?? 0.85 },
+    filled: { on: saved.filled?.on ?? false, opacity: saved.filled?.opacity ?? 1 },
+  };
+
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem('hotspot.sat.v1')) || {}; } catch { return {}; }
+  }
+  function save() {
+    try {
+      localStorage.setItem('hotspot.sat.v1', JSON.stringify({ choice: state.choice === 'latest' ? 'latest' : undefined, daily: state.daily, ...layerState }));
+    } catch { /* ignore */ }
+  }
+
+  // ---------- data loading ----------
+  function get(url, Type) {
+    if (!cache.has(url)) cache.set(url, fetchArray(BASE + url, Type).catch((e) => { cache.delete(url); throw e; }));
+    return cache.get(url);
+  }
+  async function getJSON(url) {
+    const key = 'json:' + url;
+    if (!cache.has(key)) cache.set(key, fetch(BASE + url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); }).catch((e) => { cache.delete(key); throw e; }));
+    return cache.get(key);
+  }
+  function gridDef(kind) {
+    return state.manifest.grids[kind === 'chl' ? 'chl' : 'sst'];
+  }
+  async function loadSST(productId, item) {
+    const raw = await get(item.file, Uint16Array);
+    const data = new Float32Array(raw.length);
+    for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : raw[i] / 100;
+    const age = item.age ? await get(item.age, Uint8Array) : null;
+    return { grid: { ...gridDef('sst'), data }, age, item, productId };
+  }
+  async function loadCHL(item) {
+    const raw = await get(item.file, Uint16Array);
+    const data = new Float32Array(raw.length);
+    for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : Math.pow(10, raw[i] / 10000 - 3);
+    const age = item.age ? await get(item.age, Uint8Array) : null;
+    return { grid: { ...gridDef('chl'), data }, age, item };
+  }
+
+  function products() { return state.manifest?.products || {}; }
+  function dates() {
+    const p = products();
+    const set = new Set();
+    for (const id of ['sst_pass', 'sst_blend', 'chl']) for (const it of p[id]?.items || []) set.add(it.date);
+    return [...set].sort().reverse().slice(0, 7);
+  }
+  function pickSST() {
+    const p = products();
+    if (state.choice === 'latest') {
+      if (p.sst_latest?.items?.length) return ['sst_latest', p.sst_latest.items[0]];
+      // fall back to newest daily
+      for (const id of ['sst_pass', 'sst_blend']) { const it = p[id]?.items; if (it?.length) return [id, it[it.length - 1]]; }
+      return [null, null];
+    }
+    const order = state.daily === 'blend' ? ['sst_blend', 'sst_pass'] : ['sst_pass', 'sst_blend'];
+    for (const id of order) {
+      const it = (p[id]?.items || []).find((x) => x.date === state.choice);
+      if (it) return [id, it];
+    }
+    return [null, null];
+  }
+  function pickCHL() {
+    const items = products().chl?.items || [];
+    if (!items.length) return null;
+    if (state.choice === 'latest') return items[items.length - 1];
+    // same day, else the newest earlier day
+    let best = null;
+    for (const it of items) if (it.date <= state.choice) best = it;
+    return best || items[0];
+  }
+
+  // ---------- rendering ----------
+  function autoRange() {
+    if (!state.sst) return;
+    const g = state.sst.grid;
+    const b = map.getBounds();
+    const vals = [];
+    const x0 = Math.max(0, Math.floor((b.getWest() - g.west) / (g.east - g.west) * (g.width - 1)));
+    const x1 = Math.min(g.width - 1, Math.ceil((b.getEast() - g.west) / (g.east - g.west) * (g.width - 1)));
+    const y0 = Math.max(0, Math.floor((g.north - b.getNorth()) / (g.north - g.south) * (g.height - 1)));
+    const y1 = Math.min(g.height - 1, Math.ceil((g.north - b.getSouth()) / (g.north - g.south) * (g.height - 1)));
+    const step = Math.max(1, Math.floor(Math.sqrt(((x1 - x0 + 1) * (y1 - y0 + 1)) / 40000)));
+    for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) {
+      const v = g.data[y * g.width + x];
+      if (v === v) vals.push(v);
+    }
+    if (vals.length < 50) { // view has little water data: use the whole grid
+      for (let i = 0; i < g.data.length; i += 7) { const v = g.data[i]; if (v === v) vals.push(v); }
+    }
+    if (!vals.length) return;
+    vals.sort((a, b) => a - b);
+    let lo = Math.floor(vals[Math.floor(vals.length * 0.02)]);
+    let hi = Math.ceil(vals[Math.floor(vals.length * 0.98)]);
+    if (hi - lo < 4) { const m = (hi + lo) / 2; lo = Math.floor(m - 2); hi = Math.ceil(m + 2); }
+    state.range.min = lo; state.range.max = hi;
+  }
+
+  function renderSST() {
+    if (!state.sst) { removeLayer('sat-sst'); return; }
+    const { min, max } = state.range;
+    const g = state.sst.grid, span = max - min || 1;
+    const r = renderMercator(g, (i) => {
+      const v = g.data[i];
+      if (v !== v) return 0;
+      const t = Math.max(0, Math.min(255, Math.round((v - min) / span * 255)));
+      return SST_LUT[t];
+    });
+    showCanvas(map, 'sat-sst', r, beforeId, { 'raster-opacity': layerState.sst.opacity, 'raster-resampling': 'linear' });
+    applyVisibility();
+  }
+  function renderCHL() {
+    if (!state.chl) { removeLayer('sat-chl'); return; }
+    const g = state.chl.grid;
+    const r = renderMercator(g, (i) => {
+      const v = g.data[i];
+      if (v !== v) return 0;
+      const t = Math.max(0, Math.min(255, Math.round((Math.log10(v) - CHL_MIN_LOG) / (CHL_MAX_LOG - CHL_MIN_LOG) * 255)));
+      return CHL_LUT[t];
+    });
+    showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity, 'raster-resampling': 'linear' });
+    applyVisibility();
+  }
+  function removeLayer(id) {
+    if (map.getLayer(id)) map.removeLayer(id);
+    if (map.getSource(id)) map.removeSource(id);
+  }
+
+  function ensureOutlineLayers() {
+    if (map.getSource('sat-filled')) return;
+    map.addSource('sat-filled', { type: 'geojson', data: emptyFC });
+    const b = map.getLayer(beforeId) ? beforeId : undefined;
+    map.addLayer({
+      id: 'sat-filled-line', type: 'line', source: 'sat-filled',
+      paint: { 'line-color': '#111111', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': layerState.filled.opacity },
+    }, b);
+    map.addLayer({
+      id: 'sat-filled-label', type: 'symbol', source: 'sat-filled', minzoom: 6,
+      layout: {
+        'symbol-placement': 'line', 'symbol-spacing': 400, 'text-font': ['Noto Sans Regular'], 'text-size': 12,
+        'text-field': ['case', ['<', ['get', 'age_h'], 48],
+          ['concat', 'filled · ', ['to-string', ['get', 'age_h']], ' h old'],
+          ['concat', 'filled · ', ['to-string', ['round', ['/', ['get', 'age_h'], 24]]], ' days old']],
+      },
+      paint: { 'text-color': '#111111', 'text-halo-color': '#ffffff', 'text-halo-width': 2, 'text-opacity': layerState.filled.opacity },
+    }, b);
+  }
+  async function renderOutline() {
+    ensureOutlineLayers();
+    const src = state.sst?.item?.outline ? state.sst.item.outline : (layerState.chl.on && state.chl?.item?.outline) || null;
+    let data = emptyFC;
+    if (src && layerState.filled.on) {
+      try { data = await getJSON(src); } catch { data = emptyFC; }
+    }
+    map.getSource('sat-filled')?.setData(data);
+    applyVisibility();
+  }
+
+  function applyVisibility() {
+    const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
+    vis('sat-sst', layerState.sst.on);
+    vis('sat-chl', layerState.chl.on);
+    vis('sat-filled-line', layerState.filled.on);
+    vis('sat-filled-label', layerState.filled.on);
+    if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity);
+    if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity);
+    if (map.getLayer('sat-filled-line')) map.setPaintProperty('sat-filled-line', 'line-opacity', layerState.filled.opacity);
+    if (map.getLayer('sat-filled-label')) map.setPaintProperty('sat-filled-label', 'text-opacity', layerState.filled.opacity);
+  }
+
+  let loadSeq = 0;
+  async function loadView({ keepRange = false } = {}) {
+    if (!state.manifest) return;
+    const seq = ++loadSeq;
+    const [pid, item] = pickSST();
+    const chlItem = pickCHL();
+    try {
+      const sst = pid && layerState.sst.on ? await loadSST(pid, item) : (pid ? { lazy: true, productId: pid, item } : null);
+      const chl = chlItem && layerState.chl.on ? await loadCHL(chlItem) : (chlItem ? { lazy: true, item: chlItem } : null);
+      if (seq !== loadSeq) return;
+      state.sst = sst && !sst.lazy ? sst : null;
+      state.sstPick = pid ? { productId: pid, item } : null;
+      state.chl = chl && !chl.lazy ? chl : null;
+      state.chlPick = chlItem;
+      if (state.range.auto && !keepRange) autoRange();
+      renderSST();
+      renderCHL();
+      await renderOutline();
+    } catch (e) {
+      console.warn('satellite load failed', e);
+    }
+    refreshUI();
+  }
+
+  // ---------- manifest / auto refresh ----------
+  let lastGenerated = null;
+  async function refreshManifest() {
+    try {
+      const res = await fetch(BASE + 'manifest.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const m = await res.json();
+      if (m.generated !== lastGenerated) {
+        const first = lastGenerated === null;
+        lastGenerated = m.generated;
+        state.manifest = m;
+        cache.clear();
+        if (state.choice !== 'latest' && !dates().includes(state.choice)) state.choice = 'latest';
+        await loadView();
+        if (!first) opts.onChange?.('refresh');
+        else opts.onChange?.('init');
+      }
+    } catch (e) {
+      if (!state.manifest) refreshUI('Satellite data not available offline yet.');
+    }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshManifest(); });
+  window.addEventListener('online', refreshManifest);
+
+  let moveTimer = null;
+  map.on('moveend', () => {
+    if (!state.range.auto || !state.sst) return;
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(() => {
+      const { min, max } = state.range;
+      autoRange();
+      if (min !== state.range.min || max !== state.range.max) { renderSST(); refreshUI(); }
+    }, 350);
+  });
+
+  // ---------- UI ----------
+  function badgeText() {
+    if (!state.manifest) return '';
+    const parts = [];
+    if (layerState.sst.on && state.sstPick) {
+      const { productId, item } = state.sstPick;
+      const ageH = (Date.now() - Date.parse(item.time)) / 3600000;
+      parts.push(productId === 'sst_latest'
+        ? `SST: Latest hourly · ${fmtAge(ageH)}`
+        : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}`);
+    }
+    if (layerState.chl.on && state.chlPick) {
+      const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
+      parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}`);
+    }
+    return parts.join('   |   ');
+  }
+
+  function legendGradient(stops) {
+    return `linear-gradient(to right, ${stops.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ')})`;
+  }
+
+  function controlsHTML(note) {
+    if (!state.manifest) return `<p class="sat-note">${esc(note || 'Loading satellite data…')}</p>`;
+    const ds = dates();
+    const chips = [`<button class="sat-chip" data-choice="latest" aria-pressed="${state.choice === 'latest'}">Latest</button>`]
+      .concat(ds.map((d) => `<button class="sat-chip" data-choice="${d}" aria-pressed="${state.choice === d}">${esc(fmtDay(d))}</button>`)).join('');
+    const p = products();
+    const hasPass = (p.sst_pass?.items || []).some((x) => x.date === state.choice);
+    const hasBlend = (p.sst_blend?.items || []).some((x) => x.date === state.choice);
+    const dailyToggle = state.choice !== 'latest' && (hasPass || hasBlend) ? `
+      <div class="sat-seg" role="group" aria-label="SST product">
+        <button data-daily="pass" aria-pressed="${state.daily === 'pass' || !hasBlend}" ${hasPass ? '' : 'disabled'}>Single pass</button>
+        <button data-daily="blend" aria-pressed="${state.daily === 'blend' || !hasPass}" ${hasBlend ? '' : 'disabled'}>Cloud-free</button>
+      </div>` : '';
+    const { min, max } = state.range;
+    const mid = Math.round((min + max) / 2);
+    const sstLegend = `
+      <div class="sat-legend">
+        <div class="sat-bar" style="background:${legendGradient(SST_STOPS)}"></div>
+        <div class="sat-ticks"><span>${min}°F</span><span>${mid}°F</span><span>${max}°F</span></div>
+      </div>
+      <details class="sat-adjust" ${state.range.auto ? '' : 'open'}>
+        <summary>Adjust colors</summary>
+        <div class="sat-range">
+          <label>Min <input type="number" inputmode="numeric" data-r="min" value="${min}" step="1"></label>
+          <label>Max <input type="number" inputmode="numeric" data-r="max" value="${max}" step="1"></label>
+          <button data-r="auto" ${state.range.auto ? 'disabled' : ''}>Auto</button>
+        </div>
+        <p class="sat-note">Narrow the range to make temperature breaks stand out.</p>
+      </details>`;
+    const chlLegend = layerState.chl.on ? `
+      <div class="sat-legend">
+        <div class="sat-bar" style="background:${legendGradient(CHL_STOPS)}"></div>
+        <div class="sat-ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10 mg/m³</span></div>
+        <p class="sat-note">Blue = clear offshore water, green/brown = greener coastal water.</p>
+      </div>` : '';
+    return `
+      <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
+      ${dailyToggle}
+      ${layerState.sst.on ? sstLegend : ''}
+      ${chlLegend}
+      <p class="sat-note">${esc(badgeText())}</p>`;
+  }
+
+  function wire(el) {
+    el.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+      state.choice = b.dataset.choice; save(); loadView(); opts.onChange?.('choice');
+    }));
+    el.querySelectorAll('[data-daily]').forEach((b) => b.addEventListener('click', () => {
+      state.daily = b.dataset.daily; save(); loadView(); opts.onChange?.('choice');
+    }));
+    el.querySelectorAll('input[data-r]').forEach((inp) => inp.addEventListener('change', () => {
+      const v = Number(inp.value);
+      if (!isFinite(v)) return;
+      state.range.auto = false;
+      state.range[inp.dataset.r] = v;
+      if (state.range.max <= state.range.min) state.range.max = state.range.min + 1;
+      renderSST(); refreshUI();
+    }));
+    el.querySelector('button[data-r="auto"]')?.addEventListener('click', () => {
+      state.range.auto = true; autoRange(); renderSST(); refreshUI();
+    });
+  }
+
+  function refreshUI(note) {
+    for (const el of controlEls) {
+      const openAdjust = el.querySelector('details.sat-adjust')?.open;
+      el.innerHTML = controlsHTML(note);
+      if (openAdjust) { const d = el.querySelector('details.sat-adjust'); if (d) d.open = true; }
+      wire(el);
+    }
+    const t = badgeText();
+    for (const el of badges) { el.textContent = t; el.hidden = !t; }
+  }
+  setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; }, 60000);
+
+  // ---------- public API ----------
+  function item(id, label) {
+    return {
+      id, label,
+      get on() { return layerState[id].on; },
+      get opacity() { return layerState[id].opacity; },
+      setOn(b) {
+        layerState[id].on = !!b; save();
+        if (b && ((id === 'sst' && !state.sst) || (id === 'chl' && !state.chl))) loadView({ keepRange: false });
+        else if (id === 'filled') renderOutline();
+        else { applyVisibility(); refreshUI(); }
+        if (id === 'chl' || id === 'sst') renderOutline();
+      },
+      setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); },
+    };
+  }
+
+  const controller = {
+    items: [
+      item('sst', 'Sea surface temperature'),
+      item('chl', 'Chlorophyll (water color)'),
+      item('filled', 'Cloud-filled areas (outline)'),
+    ],
+    renderControls(el) { controlEls.add(el); refreshUI(); },
+    renderAgeBadge(el) { badges.add(el); refreshUI(); },
+    valueAt(lon, lat) {
+      const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
+      if (state.sst) {
+        const i = cellIndex(state.sst.grid, lon, lat);
+        if (i >= 0) {
+          const v = state.sst.grid.data[i];
+          if (v === v) {
+            out.sstF = Math.round(v * 10) / 10;
+            const itemAgeH = (Date.now() - Date.parse(state.sst.item.time)) / 3600000;
+            const a = state.sst.age ? state.sst.age[i] : 0;
+            out.sstAgeH = a === 255 ? null : Math.round(itemAgeH + a);
+            out.sstProduct = SST_NAMES[state.sst.productId];
+            out.sstDate = state.sst.item.date;
+          }
+        }
+      }
+      if (state.chl) {
+        const i = cellIndex(state.chl.grid, lon, lat);
+        if (i >= 0) {
+          const v = state.chl.grid.data[i];
+          if (v === v) {
+            out.chl = v < 1 ? Math.round(v * 1000) / 1000 : Math.round(v * 100) / 100;
+            const itemAgeH = (Date.now() - Date.parse(state.chl.item.time)) / 3600000;
+            const a = state.chl.age ? state.chl.age[i] : 0;
+            out.chlAgeH = a === 255 ? null : Math.round(itemAgeH + a);
+          }
+        }
+      }
+      return out;
+    },
+    async getHotspotInputs() {
+      if (!state.manifest) await refreshManifest();
+      const m = state.manifest;
+      if (!m) return { manifest: null, sst: null, front: null, chl: null, edge: null };
+      const p = m.products;
+      const safe = (pr) => pr.catch(() => null);
+      let sstPick = null;
+      if (p.sst_latest?.items?.length) sstPick = ['sst_latest', p.sst_latest.items[0]];
+      else if (p.sst_pass?.items?.length) sstPick = ['sst_pass', p.sst_pass.items.at(-1)];
+      else if (p.sst_blend?.items?.length) sstPick = ['sst_blend', p.sst_blend.items.at(-1)];
+      const chlItems = p.chl?.items || [];
+      const [sst, chl, front, edge] = await Promise.all([
+        sstPick ? safe(loadSST(...sstPick).then((x) => ({ grid: x.grid, time: x.item.time, product: x.productId }))) : null,
+        chlItems.length ? safe(loadCHL(chlItems.at(-1)).then((x) => ({ grid: x.grid, time: x.item.time }))) : null,
+        p.front?.items?.length ? safe(get(p.front.items[0].file, Int8Array).then((data) => ({ grid: { ...m.grids.sst, data } }))) : null,
+        p.chledge?.items?.length ? safe(get(p.chledge.items[0].file, Uint8Array).then((data) => ({ grid: { ...m.grids.chl, data }, date: p.chledge.items[0].date }))) : null,
+      ]);
+      return { manifest: m, sst, front, chl, edge };
+    },
+    refresh: refreshManifest,
+    get manifest() { return state.manifest; },
+  };
+
+  const start = () => refreshManifest();
+  if (map.isStyleLoaded()) start(); else map.once('load', start);
+  return controller;
+}
+
+// re-export for convenience
+export { rgba };

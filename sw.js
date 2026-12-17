@@ -1,8 +1,9 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v2-core-map-1';
+const VERSION = 'v3-fishing-layers-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
+const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
 const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 
@@ -13,6 +14,15 @@ const SHELL_FILES = [
   'js/app.js',
   'js/geo.js',
   'js/depth.js',
+  'js/raster.js',
+  'js/satellite.js',
+  'js/hotspots.js',
+  'js/hotspot-worker.js',
+  'js/panel.js',
+  'js/gpx.js',
+  'js/measure.js',
+  'css/satellite.css',
+  'css/panel.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -28,12 +38,15 @@ const CORE_DATA = [
   'data/depth.json',
   'data/depth.bin',
   'data/regulations.json',
+  'data/hotspot-rules.json',
+  'data/sat/manifest.json',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL);
-    await shell.addAll(SHELL_FILES);
+    // allSettled: one missing optional file must not break installing the app
+    await Promise.allSettled(SHELL_FILES.map((u) => shell.add(u)));
     const data = await caches.open(DATA);
     await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
     await self.skipWaiting();
@@ -42,7 +55,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL, DATA, CHARTS]);
+    const keep = new Set([SHELL, DATA, SAT, CHARTS]);
     for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -59,6 +72,10 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname.includes('/data/sat/')) {
+    event.respondWith(networkFirst(req, SAT));
+    return;
+  }
   if (url.pathname.includes('/data/')) {
     event.respondWith(networkFirst(req, DATA));
     return;

@@ -1,0 +1,243 @@
+// Fish hot spots: per-species habitat scores drawn on the map, with plain-language reasons.
+//
+// const hs = await initHotspots(map, { getInputs, beforeLayerId });
+//   getInputs: async () => ({ sst, front, chl, edge, chlAgeDays }) where each grid is
+//     { north, south, west, east, width, height, data } (row 0 = north) or null:
+//       sst   data Float32Array  °F, NaN = none
+//       front data Int8Array     -100..100 (sign = warm/cold side), 0 = none
+//       chl   data Float32Array  mg/m³, NaN = none
+//       edge  data Uint8Array    0..100 chlorophyll-edge score, 255 = none
+//     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
+import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
+import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+
+const LAYER_ID = 'hotspots';
+const GROUP_LABELS = {
+  offshore_pelagic: 'Offshore (blue water)',
+  coastal_pelagic: 'Coastal pelagics',
+  reef_bottom: 'Reef and bottom fish',
+  inshore: 'Inshore and flats',
+};
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export async function initHotspots(map, opts = {}) {
+  const getInputs = opts.getInputs || (async () => ({}));
+  const base = opts.base || 'data/';
+  const [rules, structFC, depthHdr, depthBuf] = await Promise.all([
+    fetch(base + 'hotspot-rules.json').then((r) => r.json()),
+    opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
+    fetch(base + 'depth.json').then((r) => r.json()),
+    fetch(base + 'depth.bin').then((r) => r.arrayBuffer()),
+  ]);
+  const C = compileRules(rules);
+  const S = packStructures(structFC);
+  const dv = new DataView(depthBuf);
+  const depthData = new Uint16Array(depthHdr.width * depthHdr.height);
+  for (let i = 0; i < depthData.length; i++) depthData[i] = dv.getUint16(i * 2, true);
+
+  const worker = new Worker(new URL('./hotspot-worker.js', import.meta.url), { type: 'module' });
+  let reqSeq = 0;
+  const pending = new Map();
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === 'error') console.error('hotspot worker:', m.message);
+    const p = pending.get(m.reqId ?? m.type);
+    if (p) { pending.delete(m.reqId ?? m.type); m.type === 'error' ? p.reject(new Error(m.message)) : p.resolve(m); }
+  };
+  const call = (msg, transfer = []) => new Promise((resolve, reject) => {
+    const reqId = msg.type === 'init' ? 'ready' : ++reqSeq;
+    pending.set(reqId, { resolve, reject });
+    worker.postMessage({ ...msg, reqId }, transfer);
+  });
+  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S });
+
+  // ---- state ----
+  const state = {
+    selected: new Set(),
+    month: new Date().getMonth() + 1,
+    on: true,
+    opacity: 0.75,
+    last: null, // last scored result
+  };
+  const listeners = new Set();
+  const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
+
+  // ---- drawing ----
+  // magenta ramp so hot spots stand out over the SST colors
+  const lut = makeLUT([[0, '#ffd6ff'], [0.35, '#f06cf5'], [0.65, '#c000e0'], [1, '#5c0080']], 255);
+  const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
+  function draw() {
+    const r = state.last;
+    if (!r || !state.selected.size) {
+      if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none');
+      return;
+    }
+    const { score, conf } = r;
+    const W = GRID.width;
+    const color = (i) => {
+      const s = score[i];
+      if (!s) return 0;
+      const c = lut[Math.round((Math.min(100, s) - C.minScore) / (100 - C.minScore) * 255)];
+      const lvl = conf[i];
+      if (lvl >= 2) return c;
+      if (lvl === 1) return ((c & 0x00ffffff) | (153 << 24)) >>> 0; // 60%
+      // low confidence: faint diagonal hatching
+      const x = i % W, y = (i / W) | 0;
+      return (((c & 0x00ffffff) | (((x + y) % 6 < 3 ? 150 : 90) << 24)) >>> 0);
+    };
+    const rendered = renderMercator(gridDef, color);
+    showCanvas(map, LAYER_ID, rendered, opts.beforeLayerId, { 'raster-opacity': state.opacity, 'raster-resampling': 'linear' });
+    map.setLayoutProperty(LAYER_ID, 'visibility', state.on ? 'visible' : 'none');
+    map.setPaintProperty(LAYER_ID, 'raster-opacity', state.opacity);
+  }
+
+  let inputsLoaded = false;
+  async function pushInputs() {
+    let inp = {};
+    try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
+    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0 };
+    const transfer = [];
+    for (const k of ['sst', 'front', 'chl', 'edge']) {
+      const g = inp[k];
+      // copy so the caller's arrays stay usable on the main thread
+      msg[k] = g && g.data ? { ...g, data: g.data.slice() } : null;
+      if (msg[k]) transfer.push(msg[k].data.buffer);
+    }
+    await call(msg, transfer);
+    inputsLoaded = true;
+  }
+
+  let scoring = null, again = false;
+  async function recompute() {
+    if (scoring) { again = true; return scoring; }
+    scoring = (async () => {
+      do {
+        again = false;
+        if (!inputsLoaded) await pushInputs();
+        if (!state.selected.size) { state.last = null; draw(); break; }
+        const res = await call({ type: 'score', ids: [...state.selected], month: state.month });
+        state.last = res;
+        draw();
+      } while (again);
+    })();
+    try { await scoring; } finally { scoring = null; emit(); }
+  }
+
+  // ---- explanation HTML ----
+  const regsText = rules.regulations_reminder?.text || '';
+  const regsLinks = (rules.regulations_reminder?.links || []).slice(0, 2);
+  function speciesCardExtras(sp, region, month) {
+    const raw = sp.raw;
+    const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
+    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
+    let h = '';
+    if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
+    if (tech.length) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+    if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
+    return h;
+  }
+  function rulesLine() {
+    return `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
+  }
+
+  async function explainAt(lon, lat) {
+    if (!state.selected.size || !state.on) return null;
+    const ids = [...state.selected];
+    const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
+    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
+    const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
+    if (!shown.length && !info.length) return null;
+    let h = '<div class="hs">';
+    for (const r of shown) {
+      const sp = C.byId[r.id];
+      const p = explainParts(C, sp, r);
+      h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
+      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
+      if (p.cold) {
+        h += `<p class="hs-warn">Cold stress: water here is at or below the cold-kill level for this fish. Do not target them; leave them alone in refuges.</p>`;
+      } else {
+        if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
+        if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
+        if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
+      }
+      if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
+      h += speciesCardExtras(sp, res.region, state.month);
+      h += '</div>';
+    }
+    for (const sp of info) {
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: see and release</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesCardExtras(sp, res.region, state.month)}</div>`;
+    }
+    h += rulesLine() + '</div>';
+    return h;
+  }
+
+  // ---- panel entries ----
+  const species = C.species.map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, zones: sp.zones, infoOnly: sp.infoOnly }));
+  const groups = Object.entries(GROUP_LABELS).map(([id, label]) => ({ id, label, species: species.filter((s) => s.group === id).map((s) => s.id) }));
+
+  const item = {
+    id: 'hotspots', label: 'Fish hot spots',
+    get on() { return state.on; },
+    get opacity() { return state.opacity; },
+    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); emit(); },
+    setOpacity(v) { state.opacity = v; if (map.getLayer(LAYER_ID)) map.setPaintProperty(LAYER_ID, 'raster-opacity', v); },
+  };
+
+  function speciesItems() {
+    return C.species.map((sp) => {
+      const raw = sp.raw;
+      const forage = (raw.forage || []).flatMap((f) => f.items || []);
+      return {
+        id: sp.id,
+        label: raw.common_name,
+        group: sp.group,
+        groupLabel: GROUP_LABELS[sp.group] || sp.group,
+        infoOnly: sp.infoOnly,
+        keywords: [raw.common_name, raw.scientific_name, GROUP_LABELS[sp.group], sp.group.replace('_', ' '), ...(sp.zones || []), ...forage].filter(Boolean).join(' ').toLowerCase(),
+        get on() { return state.selected.has(sp.id); },
+        setOn(v) { controller.toggleSpecies(sp.id, v); },
+      };
+    });
+  }
+
+  function suggestedSpecies(lon, lat, month = state.month) {
+    const reg = regionOf(C, lon, lat);
+    return C.species
+      .filter((sp) => !sp.infoOnly)
+      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: sp.season[reg][month - 1] || 0 }))
+      .filter((s) => s.season >= 0.5)
+      .sort((a, b) => b.season - a.season || a.common_name.localeCompare(b.common_name))
+      .slice(0, 8)
+      .map((s) => ({ ...s, region: C.regions[reg].id }));
+  }
+
+  let debounce = null;
+  const controller = {
+    species, groups, item, speciesItems, suggestedSpecies, explainAt,
+    regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
+    disclaimer: rules.disclaimer,
+    get selected() { return [...state.selected]; },
+    get month() { return state.month; },
+    get lastStats() { return state.last ? { ms: state.last.ms, ids: state.last.ids } : null; },
+    setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },
+    toggleSpecies(id, v) {
+      if (!C.byId[id]) return;
+      const on = v ?? !state.selected.has(id);
+      on ? state.selected.add(id) : state.selected.delete(id);
+      if (on) state.on = true;
+      clearTimeout(debounce);
+      debounce = setTimeout(recompute, 150);
+      emit();
+    },
+    setMonth(m) { state.month = Math.min(12, Math.max(1, m | 0)); return recompute(); },
+    async refresh() { inputsLoaded = false; await pushInputs(); return recompute(); },
+    onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    confName,
+    destroy() { worker.terminate(); if (map.getLayer(LAYER_ID)) map.removeLayer(LAYER_ID); if (map.getSource(LAYER_ID)) map.removeSource(LAYER_ID); },
+  };
+  await pushInputs();
+  return controller;
+}
