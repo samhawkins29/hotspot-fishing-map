@@ -1,0 +1,536 @@
+import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
+import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
+import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+
+// ---------------------------------------------------------------------------
+// Config
+// ---------------------------------------------------------------------------
+const START_CENTER = [-81.4, 30.4]; // Mayport
+// Bounds centered on Mayport, wide enough to reach the Gulf Stream.
+const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
+const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
+
+const CHART_WMS =
+  'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer' +
+  '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=false&STYLES=' +
+  '&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}';
+
+const CONTOUR_COLORS = { 100: '#1f9e89', 200: '#1565c0', 600: '#6a1b9a', 1000: '#c2185b', 1500: '#e65100' };
+const CONTOUR_COLORS_HC = { 100: '#00796b', 200: '#0d47a1', 600: '#4a148c', 1000: '#880e4f', 1500: '#bf360c' };
+const CATEGORY_COLORS = {
+  artificial_reef: '#ff7a00',
+  wreck: '#d62828',
+  obstruction: '#5c6770',
+  natural_bottom: '#2b9348',
+};
+const CATEGORY_LABELS = {
+  artificial_reef: 'Artificial reef',
+  wreck: 'Wreck',
+  obstruction: 'Obstruction',
+  natural_bottom: 'Natural bottom',
+};
+
+// Layer registry: one entry per toggle/opacity row in the Layers panel.
+const LAYERS = [
+  {
+    id: 'chart', label: 'NOAA nautical chart', on: true, opacity: 1,
+    note: 'NOAA Chart Display Service. Soundings in feet.',
+    parts: [['chart', 'raster-opacity', 1]],
+  },
+  {
+    id: 'contours', label: 'Depth contours', on: true, opacity: 1,
+    note: '100, 200, 600, 1000 and 1500 ft lines.',
+    swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
+    parts: [['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
+  },
+  {
+    id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
+    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Tap a dot for details.',
+    swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
+    parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
+  },
+  {
+    id: 'hardbottom', label: 'Hard bottom and coral (mapped areas)', on: false, opacity: 0.8,
+    note: 'FWC-FWRI statewide map. Large file, loads when switched on.',
+    lazy: 'data/hardbottom.json',
+    parts: [['hardbottom-fill', 'fill-opacity', 0.45], ['hardbottom-line', 'line-opacity', 1]],
+  },
+  {
+    id: 'reefzones', label: 'Fish havens and permitted reef areas', on: false, opacity: 0.8,
+    note: 'Charted reef zones from NOAA charts.',
+    lazy: 'data/reef_zones.json',
+    parts: [['reefzones-fill', 'fill-opacity', 0.25], ['reefzones-line', 'line-opacity', 1]],
+  },
+];
+
+const STORE_KEY = 'hotspot.settings.v1';
+const settings = loadSettings();
+
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
+}
+function saveSettings() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch { /* storage full or blocked */ }
+}
+settings.layers = settings.layers || {};
+for (const l of LAYERS) {
+  const s = settings.layers[l.id];
+  if (s) { l.on = !!s.on; l.opacity = typeof s.opacity === 'number' ? s.opacity : l.opacity; }
+}
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------------------------------------------------------------------------
+// Map
+// ---------------------------------------------------------------------------
+const emptyFC = { type: 'FeatureCollection', features: [] };
+// MapLibre needs an absolute glyph URL; build it by hand so the {tokens} stay unescaped.
+const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack}/{range}.pbf';
+
+const map = new maplibregl.Map({
+  container: 'map',
+  bounds: START_BOUNDS,
+  maxBounds: [[-100, 15], [-65, 40]],
+  minZoom: 4,
+  maxZoom: 17,
+  dragRotate: false,
+  pitchWithRotate: false,
+  touchPitch: false,
+  attributionControl: { compact: true, customAttribution: 'NOAA, FWC, FWRI' },
+  style: {
+    version: 8,
+    glyphs: glyphsUrl,
+    sources: {
+      chart: { type: 'raster', tiles: [CHART_WMS], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
+      contours: { type: 'geojson', data: emptyFC },
+      structures: { type: 'geojson', data: emptyFC },
+      hardbottom: { type: 'geojson', data: emptyFC },
+      reefzones: { type: 'geojson', data: emptyFC },
+      me: { type: 'geojson', data: emptyFC },
+      meAcc: { type: 'geojson', data: emptyFC },
+      tap: { type: 'geojson', data: emptyFC },
+    },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#cfe3ee' } },
+      { id: 'chart', type: 'raster', source: 'chart', paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 } },
+      { id: 'hardbottom-fill', type: 'fill', source: 'hardbottom', minzoom: 6, paint: { 'fill-color': '#8d6e63', 'fill-opacity': 0.4 } },
+      { id: 'hardbottom-line', type: 'line', source: 'hardbottom', minzoom: 8, paint: { 'line-color': '#4e342e', 'line-width': 0.8 } },
+      { id: 'reefzones-fill', type: 'fill', source: 'reefzones', paint: { 'fill-color': '#d81b60', 'fill-opacity': 0.2 } },
+      { id: 'reefzones-line', type: 'line', source: 'reefzones', paint: { 'line-color': '#ad1457', 'line-width': 1.5, 'line-dasharray': [3, 2] } },
+      {
+        id: 'contours-line', type: 'line', source: 'contours',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': contourColorExpr(CONTOUR_COLORS), 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6] },
+      },
+      {
+        id: 'contours-label', type: 'symbol', source: 'contours', minzoom: 6.5,
+        layout: {
+          'symbol-placement': 'line', 'symbol-spacing': 350,
+          'text-field': ['concat', ['to-string', ['get', 'depth_ft']], ' ft'],
+          'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-max-angle': 35,
+        },
+        paint: { 'text-color': contourColorExpr(CONTOUR_COLORS), 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
+      },
+      { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
+      {
+        id: 'structures-circle', type: 'circle', source: 'structures',
+        paint: {
+          'circle-color': ['match', ['get', 'category'],
+            'artificial_reef', CATEGORY_COLORS.artificial_reef,
+            'wreck', CATEGORY_COLORS.wreck,
+            'obstruction', CATEGORY_COLORS.obstruction,
+            'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
+          'circle-stroke-color': '#ffffff',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5],
+        },
+      },
+      {
+        id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
+        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction']],
+        layout: {
+          'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
+          'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
+        },
+        paint: { 'text-color': '#1a1a1a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 },
+      },
+      { id: 'me-acc', type: 'fill', source: 'meAcc', paint: { 'fill-color': '#1e88e5', 'fill-opacity': 0.15 } },
+      {
+        id: 'me-dot', type: 'circle', source: 'me',
+        paint: { 'circle-radius': 9, 'circle-color': '#1e88e5', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 3 },
+      },
+      {
+        id: 'me-arrow', type: 'symbol', source: 'me', filter: ['has', 'heading'],
+        layout: {
+          'icon-image': 'me-arrow', 'icon-size': 1, 'icon-rotate': ['get', 'heading'],
+          'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+        },
+      },
+    ],
+  },
+});
+
+function contourColorExpr(colors) {
+  return ['match', ['get', 'depth_ft'], 100, colors[100], 200, colors[200], 600, colors[600], 1000, colors[1000], 1500, colors[1500], '#333'];
+}
+
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
+
+map.on('load', async () => {
+  map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
+  applyAllLayers();
+  applyContrast();
+  loadData();
+});
+
+async function loadData() {
+  const info = [];
+  const jobs = [
+    fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
+    fetchJSON('data/structures.json').then((d) => { map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
+    loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
+  ];
+  for (const l of LAYERS) if (l.lazy && l.on) jobs.push(loadLazy(l));
+  const results = await Promise.allSettled(jobs);
+  const failed = results.filter((r) => r.status === 'rejected').length;
+  $('#data-info').textContent = info.join('. ') + (failed ? `. ${failed} data file(s) failed to load.` : '');
+}
+
+let structureTypes = {};
+
+async function fetchJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+}
+
+const lazyLoaded = new Set();
+async function loadLazy(layer) {
+  if (lazyLoaded.has(layer.id)) return;
+  lazyLoaded.add(layer.id);
+  try {
+    const d = await fetchJSON(layer.lazy);
+    map.getSource(layer.id).setData(d);
+  } catch (e) {
+    lazyLoaded.delete(layer.id);
+    throw e;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Layers panel
+// ---------------------------------------------------------------------------
+function buildLayerPanel() {
+  const list = $('#layer-list');
+  list.innerHTML = '';
+  for (const l of LAYERS) {
+    const div = document.createElement('div');
+    div.className = 'layer';
+    const sw = (l.swatches || []).map((s) =>
+      `<span class="swatch"><i class="${s.line ? 'line' : ''}" style="background:${s.color}"></i>${esc(s.label)}</span>`).join('');
+    div.innerHTML = `
+      <label class="row-toggle"><input type="checkbox" ${l.on ? 'checked' : ''}> ${esc(l.label)}</label>
+      <div class="opacity-row"><input type="range" min="0" max="100" step="5" value="${Math.round(l.opacity * 100)}" aria-label="${esc(l.label)} opacity"><span>${Math.round(l.opacity * 100)}%</span></div>
+      ${sw ? `<div class="swatches">${sw}</div>` : ''}
+      ${l.note ? `<div class="layer-note">${esc(l.note)}</div>` : ''}`;
+    const cb = div.querySelector('input[type=checkbox]');
+    const range = div.querySelector('input[type=range]');
+    const pct = div.querySelector('.opacity-row span');
+    cb.addEventListener('change', () => {
+      l.on = cb.checked;
+      if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+      applyLayer(l); persistLayer(l);
+    });
+    range.addEventListener('input', () => {
+      l.opacity = Number(range.value) / 100;
+      pct.textContent = `${range.value}%`;
+      applyLayer(l); persistLayer(l);
+    });
+    list.appendChild(div);
+  }
+}
+
+function persistLayer(l) {
+  settings.layers[l.id] = { on: l.on, opacity: l.opacity };
+  saveSettings();
+}
+
+function applyLayer(l) {
+  if (!map.isStyleLoaded() && !map.loaded()) return;
+  const visible = new Set();
+  for (const [layerId, prop, factor] of l.parts) {
+    if (!map.getLayer(layerId)) continue;
+    map.setPaintProperty(layerId, prop, l.opacity * factor);
+    visible.add(layerId);
+  }
+  for (const layerId of visible) map.setLayoutProperty(layerId, 'visibility', l.on ? 'visible' : 'none');
+}
+function applyAllLayers() { LAYERS.forEach(applyLayer); }
+
+buildLayerPanel();
+
+// ---------------------------------------------------------------------------
+// Panels and buttons
+// ---------------------------------------------------------------------------
+function togglePanel(id, force) {
+  const el = document.getElementById(id);
+  const show = force ?? el.hidden;
+  el.hidden = !show;
+  if (id === 'layers-panel') $('#btn-layers').setAttribute('aria-expanded', String(show));
+}
+$('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
+document.querySelectorAll('[data-close]').forEach((b) =>
+  b.addEventListener('click', () => {
+    togglePanel(b.dataset.close, false);
+    if (b.dataset.close === 'info-sheet') map.getSource('tap')?.setData(emptyFC);
+  }));
+
+function alertMsg(text) {
+  $('#info-body').innerHTML = `<p class="warn">${esc(text)}</p>`;
+  togglePanel('info-sheet', true);
+}
+
+// Rules reminder
+$('#btn-rules').addEventListener('click', async () => {
+  try {
+    const r = await fetchJSON('data/regulations.json');
+    $('#rules-text').textContent = r.text;
+    $('#rules-links').innerHTML = (r.links || []).map((l) =>
+      `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+  } catch {
+    $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
+  }
+  togglePanel('layers-panel', false);
+  togglePanel('rules-sheet', true);
+});
+
+// High contrast
+settings.hc = !!settings.hc;
+$('#btn-contrast').addEventListener('click', () => { settings.hc = !settings.hc; saveSettings(); applyContrast(); });
+function applyContrast() {
+  const hc = settings.hc;
+  document.body.classList.toggle('hc', hc);
+  $('#btn-contrast').setAttribute('aria-pressed', String(hc));
+  if (!map.getLayer('contours-line')) return;
+  map.setPaintProperty('contours-line', 'line-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
+  map.setPaintProperty('contours-line', 'line-width', hc
+    ? ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]
+    : ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6]);
+  map.setPaintProperty('contours-label', 'text-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
+  map.setLayoutProperty('contours-label', 'text-size', hc ? 17 : 14);
+  map.setPaintProperty('contours-label', 'text-halo-width', hc ? 3 : 2);
+  map.setPaintProperty('structures-circle', 'circle-stroke-color', hc ? '#000000' : '#ffffff');
+  map.setPaintProperty('structures-circle', 'circle-stroke-width', hc ? 2.5 : ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5]);
+  map.setPaintProperty('structures-circle', 'circle-radius', hc
+    ? ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]
+    : ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9]);
+  map.setLayoutProperty('structures-label', 'text-size', hc ? 16 : 13);
+  map.setPaintProperty('structures-label', 'text-halo-width', hc ? 3 : 1.8);
+  map.setPaintProperty('chart', 'raster-contrast', hc ? 0.3 : 0);
+  map.setPaintProperty('chart', 'raster-saturation', hc ? 0.2 : 0);
+}
+
+// Keep screen on (Screen Wake Lock API)
+let wakeLock = null;
+const wakeBox = $('#opt-wakelock');
+wakeBox.checked = !!settings.wake;
+async function applyWakeLock() {
+  if (!('wakeLock' in navigator)) { wakeBox.disabled = true; return; }
+  try {
+    if (settings.wake && !wakeLock && document.visibilityState === 'visible') {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!settings.wake && wakeLock) {
+      await wakeLock.release(); wakeLock = null;
+    }
+  } catch { /* denied, e.g. battery saver */ }
+}
+wakeBox.addEventListener('change', () => { settings.wake = wakeBox.checked; saveSettings(); applyWakeLock(); });
+document.addEventListener('visibilitychange', applyWakeLock);
+applyWakeLock();
+
+// ---------------------------------------------------------------------------
+// Live GPS
+// ---------------------------------------------------------------------------
+let watchId = null;
+let follow = false;
+let lastFix = null;      // {lon, lat, t}
+let lastHeading = null;
+export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
+
+$('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : stopGPS()));
+$('#btn-follow').addEventListener('click', () => {
+  follow = !follow;
+  $('#btn-follow').setAttribute('aria-pressed', String(follow));
+  if (follow && watchId === null) startGPS();
+  if (follow && myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], duration: 500 });
+});
+map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); } });
+
+function startGPS() {
+  if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
+  $('#gps-readout').textContent = 'Finding GPS…';
+  $('#btn-gps').setAttribute('aria-pressed', 'true');
+  watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
+  settings.gps = true; saveSettings();
+}
+function stopGPS() {
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = null;
+  $('#btn-gps').setAttribute('aria-pressed', 'false');
+  $('#gps-readout').textContent = 'GPS off';
+  map.getSource('me')?.setData(emptyFC);
+  map.getSource('meAcc')?.setData(emptyFC);
+  settings.gps = false; saveSettings();
+}
+function onGpsError(err) {
+  const msg = err.code === 1 ? 'GPS permission denied. Allow location for this site.' : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
+  $('#gps-readout').textContent = msg;
+  if (err.code === 1) stopGPS();
+}
+function onFix(pos) {
+  const { longitude: lon, latitude: lat, accuracy, speed, heading } = pos.coords;
+  const now = pos.timestamp || Date.now();
+  let kn = typeof speed === 'number' && !Number.isNaN(speed) ? speed * MS_TO_KN : null;
+  let hdg = typeof heading === 'number' && !Number.isNaN(heading) ? heading : null;
+  // Some devices report no speed/heading: derive from the previous fix.
+  if (lastFix) {
+    const dtH = (now - lastFix.t) / 3600000;
+    const dNm = distanceNM(lastFix, { lat, lon });
+    if (kn === null && dtH > 0) kn = dNm / dtH;
+    if (hdg === null && dNm > 0.005) hdg = bearingDeg(lastFix, { lat, lon });
+  }
+  if (kn !== null && kn < 0.8) hdg = null; // drifting: heading is noise
+  if (hdg !== null) lastHeading = hdg;
+  const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
+  lastFix = { lon, lat, t: now };
+  myPosition = { lon, lat };
+
+  const props = showHdg !== null ? { heading: showHdg } : {};
+  map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });
+  map.getSource('meAcc')?.setData({ type: 'Feature', properties: {}, geometry: circlePolygon(lon, lat, Math.min(accuracy || 0, 2000)) });
+
+  const sog = kn === null ? '--' : kn.toFixed(1);
+  const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
+  const d = depthAt(lon, lat);
+  $('#gps-readout').innerHTML =
+    `<span>${esc(formatLatLon(lat, lon))}</span> · <span>${sog} kn</span> · <span>${cog}°T</span>` +
+    (d ? ` · <span>~${d} ft</span>` : '');
+  if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
+}
+if (settings.gps) startGPS();
+
+function makeArrowImage() {
+  const size = 72; // drawn at 2x
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.translate(size / 2, size / 2);
+  g.beginPath();
+  g.moveTo(0, -32); g.lineTo(16, 10); g.lineTo(0, 2); g.lineTo(-16, 10); g.closePath();
+  g.fillStyle = '#1e88e5'; g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.lineJoin = 'round';
+  g.stroke(); g.fill();
+  return g.getImageData(0, 0, size, size);
+}
+
+// ---------------------------------------------------------------------------
+// Tap to read
+// ---------------------------------------------------------------------------
+map.on('click', (e) => {
+  const { lng, lat } = e.lngLat;
+  const pad = 22; // generous touch target
+  const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
+
+  // nearest structure point to the tap
+  let nearest = null, best = Infinity;
+  for (const f of hits) {
+    if (f.layer.id !== 'structures-circle') continue;
+    const p = map.project(f.geometry.coordinates);
+    const dd = (p.x - e.point.x) ** 2 + (p.y - e.point.y) ** 2;
+    if (dd < best) { best = dd; nearest = f; }
+  }
+  const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
+  const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
+
+  const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
+  map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
+  showInfo(at, nearest, zone, hard);
+});
+
+function showInfo(at, structure, zone, hard) {
+  const depth = depthAt(at.lon, at.lat);
+  let html = `<dl class="kv big">
+      <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
+      <dt>Depth</dt><dd>${depth ? `~${depth.toLocaleString()} ft` : 'Land or no data'}</dd>
+      <dt>Water temp</dt><dd class="muted">SST layer comes in step 3</dd>
+    </dl>`;
+  if (myPosition) {
+    const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
+    html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
+  }
+  if (structure) html += structureHTML(structure.properties);
+  if (zone) {
+    const p = zone.properties;
+    html += `<h3>${esc(p.name || 'Fish haven / reef area')}</h3><p class="small">Charted reef area${p.min_depth_ft ? `, minimum depth ${esc(p.min_depth_ft)} ft` : ''}. Source: ${esc(p.source || 'NOAA chart')}.</p>`;
+  }
+  if (hard && !structure) {
+    const p = hard.properties;
+    html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(p.area_km2)} km²` : ''}. Source: FWC-FWRI.</p>`;
+  }
+  html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
+  $('#info-body').innerHTML = html;
+  togglePanel('info-sheet', true);
+}
+
+function structureHTML(p) {
+  const typeInfo = structureTypes[p.structure_type] || {};
+  const parse = (v) => { if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch { return v; } };
+  const sources = parse(p.sources);
+  const community = parse(p.community_notes);
+  const extra = parse(p.additional_deployments);
+  const rows = [
+    ['Type', typeInfo.label || p.structure_type],
+    ['Category', CATEGORY_LABELS[p.category] || p.category],
+    ['Depth', p.depth_ft != null ? `${p.depth_ft} ft${p.depth_source ? ` (${p.depth_source})` : ''}` : null],
+    ['Chart sounding', p.chart_depth_ft != null ? `${p.chart_depth_ft} ft` : null],
+    ['Relief', p.relief_ft != null ? `${p.relief_ft} ft` : null],
+    ['Material', p.material],
+    ['Tonnage', p.tonnage],
+    ['Deployed', p.deploy_date],
+    ['Lat / Lon', p.lat_dm && p.lon_dm ? `${p.lat_dm}  ${p.lon_dm}` : null],
+    ['County', p.county],
+    ['Waters', p.jurisdiction],
+    ['From shore', p.dist_shore_nm != null ? `${p.dist_shore_nm} nm` : null],
+    ['Confidence', p.confidence],
+  ].filter(([, v]) => v !== null && v !== undefined && v !== '');
+  let html = `<h3>${esc(p.name || typeInfo.label || 'Structure')}</h3>`;
+  if (p.aka) html += `<p class="small muted">Also called: ${esc(Array.isArray(p.aka) ? p.aka.join(', ') : p.aka)}</p>`;
+  if (p.regulation_note) html += `<p class="warn">${esc(p.regulation_note)}</p>`;
+  if (p.needs_verification) html += `<p class="warn">Listed only by a dive or fishing guide. Position not confirmed.</p>`;
+  if (p.description) html += `<p>${esc(p.description)}</p>`;
+  html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [x.deploy_date, x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
+  if (typeInfo.about) html += `<p class="about"><strong>Why fish hold here:</strong> ${esc(typeInfo.about)}</p>`;
+  if (Array.isArray(community) && community.length) {
+    html += community.map((c) => (typeof c === 'object'
+      ? `<p class="small">${esc(c.text || c.note || '')} ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">source</a>` : ''}</p>`
+      : `<p class="small">${esc(c)}</p>`)).join('');
+  }
+  if (sources) html += `<p class="small muted">Sources: ${esc(Array.isArray(sources) ? sources.join('; ') : sources)}</p>`;
+  return html;
+}
+
+// ---------------------------------------------------------------------------
+// Service worker (offline app shell; area downloads come in step 4)
+// ---------------------------------------------------------------------------
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// expose for debugging and later steps
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS };
