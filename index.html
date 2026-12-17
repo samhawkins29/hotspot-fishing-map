@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Hotspot Fishing Map</title>
+  <meta name="description" content="Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.">
+  <meta name="theme-color" content="#0b3d5c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <header id="topbar">
+    <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel">☰ Layers</button>
+    <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
+    <div class="tb-right">
+      <button id="btn-gps" class="tb-btn" aria-pressed="false" title="Show my position">◎ GPS</button>
+      <button id="btn-follow" class="tb-btn" aria-pressed="false" title="Keep map centered on me">⇱ Follow</button>
+      <button id="btn-contrast" class="tb-btn" aria-pressed="false" title="High contrast for sunlight">☀ Sun</button>
+    </div>
+  </header>
+
+  <aside id="layers-panel" class="panel" hidden>
+    <div class="panel-head">
+      <h2>Layers</h2>
+      <button class="close-btn" data-close="layers-panel" aria-label="Close layers">✕</button>
+    </div>
+    <div id="layer-list"></div>
+    <div class="panel-section">
+      <label class="row-toggle"><input type="checkbox" id="opt-wakelock"> Keep screen on</label>
+    </div>
+    <div class="panel-section">
+      <button id="btn-rules" class="wide-btn">Fishing rules reminder</button>
+    </div>
+    <p class="small muted" id="data-info"></p>
+  </aside>
+
+  <section id="info-sheet" class="sheet" hidden aria-live="polite">
+    <button class="close-btn" data-close="info-sheet" aria-label="Close">✕</button>
+    <div id="info-body"></div>
+  </section>
+
+  <section id="rules-sheet" class="sheet" hidden>
+    <button class="close-btn" data-close="rules-sheet" aria-label="Close">✕</button>
+    <h2>Check the rules before you fish</h2>
+    <p id="rules-text"></p>
+    <ul id="rules-links"></ul>
+  </section>
+
+  <footer id="footer">Fishing aid only. Not for navigation.</footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

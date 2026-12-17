@@ -1,0 +1,124 @@
+// Service worker: keeps the app and its data working offline.
+// Step 4 adds "download this area" for charts and satellite layers.
+const VERSION = 'v2-core-map-1';
+const SHELL = `shell-${VERSION}`;
+const DATA = 'data-v1';     // data files: network first, cached copy when offline
+const CHARTS = 'charts-v1'; // chart tiles viewed so far
+const MAX_CHART_TILES = 4000;
+
+const SHELL_FILES = [
+  './',
+  'index.html',
+  'css/app.css',
+  'js/app.js',
+  'js/geo.js',
+  'js/depth.js',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'vendor/maplibre/maplibre-gl.mjs',
+  'vendor/maplibre/maplibre-gl-worker.mjs',
+  'vendor/maplibre/maplibre-gl.css',
+  'vendor/fonts/Noto Sans Regular/0-255.pbf',
+];
+const CORE_DATA = [
+  'data/contours.json',
+  'data/structures.json',
+  'data/structure_types.json',
+  'data/depth.json',
+  'data/depth.bin',
+  'data/regulations.json',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const shell = await caches.open(SHELL);
+    await shell.addAll(SHELL_FILES);
+    const data = await caches.open(DATA);
+    await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keep = new Set([SHELL, DATA, CHARTS]);
+    for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (url.hostname === 'gis.charttools.noaa.gov') {
+    event.respondWith(chartTile(req));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.includes('/data/')) {
+    event.respondWith(networkFirst(req, DATA));
+    return;
+  }
+  // app shell: cache first, refresh in the background
+  event.respondWith(staleWhileRevalidate(req, SHELL));
+});
+
+async function networkFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (res.ok) cache.put(req, res.clone());
+    return res;
+  } catch (e) {
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    throw e;
+  }
+}
+
+async function staleWhileRevalidate(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req, { ignoreSearch: true });
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+  if (hit) return hit;
+  const res = await net;
+  if (res) return res;
+  if (req.mode === 'navigate') {
+    const index = await cache.match('index.html');
+    if (index) return index;
+  }
+  return new Response('Offline', { status: 503 });
+}
+
+async function chartTile(req) {
+  // area downloads (step 4) live in caches named area-*
+  const hit = await caches.match(req);
+  if (hit) return hit;
+  const cache = await caches.open(CHARTS);
+  try {
+    const res = await fetch(req);
+    if (res.ok) {
+      await cache.put(req, res.clone());
+      trimCache(cache, MAX_CHART_TILES);
+    }
+    return res;
+  } catch {
+    return new Response('', { status: 504 });
+  }
+}
+
+let trimming = false;
+async function trimCache(cache, max) {
+  if (trimming) return;
+  trimming = true;
+  try {
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
+  } finally {
+    trimming = false;
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "text": "Fishing rules change often, sometimes mid-season by emergency rule, so this app never shows bag limits, size limits or season dates. Before you fish, check the rules for where you are. In Florida state waters (out to 3 nautical miles on the Atlantic side and 9 nautical miles on the Gulf side), follow FWC rules. In federal waters beyond that, follow NOAA Fisheries rules set through the South Atlantic Fishery Management Council (SAFMC, Atlantic coast and Keys Atlantic side) and the Gulf Council (GMFMC, Gulf coast). Tunas, billfish, swordfish and sharks are Highly Migratory Species (HMS): fishing for them in federal waters needs a federal HMS Angling permit (or a charter/HMS permit for the boat). You may also need a Florida saltwater license, the free State Reef Fish Angler designation for many reef fish from a private boat, and the free FWC shore-based shark permit. Some spots shown here sit inside marine reserves, sanctuary zones or seasonal spawning closures where fishing is limited or banned; these are shown for information only. Carry a descending device and circle hooks for reef fish: it is best practice everywhere, and rules on carrying one differ between state, Atlantic federal and Gulf federal waters (the Gulf federal DESCEND requirement lapsed in January 2026 and may be renewed), so check current rules.",
+ "links": [
+  {
+   "label": "FWC saltwater fishing regulations",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/"
+  },
+  {
+   "label": "FWC gear rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/"
+  },
+  {
+   "label": "FWC saltwater licenses and permits",
+   "url": "https://myfwc.com/license/recreational/saltwater-fishing/"
+  },
+  {
+   "label": "FWC State Reef Fish Survey (State Reef Fish Angler)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/state-reef-fish-survey/"
+  },
+  {
+   "label": "FWC sharks (shore-based shark permit, prohibited species)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "label": "FWC goliath grouper harvest permit",
+   "url": "https://myfwc.com/license/recreational/saltwater-fishing/goliath-grouper-harvest-permit/"
+  },
+  {
+   "label": "FWC fish handling and release",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/"
+  },
+  {
+   "label": "FWC barotrauma and descending devices",
+   "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/"
+  },
+  {
+   "label": "NOAA Fisheries: South Atlantic current regulations",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/current-fishing-regulations-south-atlantic"
+  },
+  {
+   "label": "NOAA Fisheries: South Atlantic seasonal closures",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "label": "NOAA Fisheries: Gulf of America regulations and closures",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "label": "NOAA Fisheries: West Florida marine protected areas",
+   "url": "https://www.fisheries.noaa.gov/southeast/west-florida-marine-protected-areas"
+  },
+  {
+   "label": "NOAA Fisheries: Southeast permits",
+   "url": "https://www.fisheries.noaa.gov/southeast/resources-fishing/southeast-permits-information"
+  },
+  {
+   "label": "NOAA Fisheries: Atlantic HMS Angling permit",
+   "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit-open-access"
+  },
+  {
+   "label": "HMS Recreational Compliance Guide 2026 (PDF)",
+   "url": "https://www.fisheries.noaa.gov/s3/2026-02/HMS-Recreational-Compliance-Guide-2026-020325-Final.pdf"
+  },
+  {
+   "label": "South Atlantic Fishery Management Council (SAFMC)",
+   "url": "https://safmc.net/"
+  },
+  {
+   "label": "SAFMC best fishing practices",
+   "url": "https://safmc.net/best-fishing-practices"
+  },
+  {
+   "label": "Gulf of America Fishery Management Council (GMFMC)",
+   "url": "https://gulfcouncil.org/"
+  }
+ ],
+ "last_checked": "2026-12-17",
+ "source_ids": [
+  "fwc_regs",
+  "fwc_handling",
+  "fwc_barotrauma",
+  "noaa_descend2022",
+  "noaa_descend_cont",
+  "hms_permit",
+  "fwc_goliath_permit",
+  "fwc_sharks"
+ ],
+ "app_rule": "Show this reminder on every species card and every named-hotspot popup. Never hardcode limits; link out."
+}

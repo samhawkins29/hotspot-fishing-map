@@ -1,0 +1,11 @@
+{
+ "source": "SRTM15+ v1 (NOAA CoastWatch ERDDAP srtm15plus)",
+ "units": "feet",
+ "nodata": 0,
+ "width": 1201,
+ "height": 961,
+ "north": 31.5,
+ "south": 23.5,
+ "west": -88.5,
+ "east": -78.5
+}
