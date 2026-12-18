@@ -5,6 +5,8 @@
 //               filters?: [{ id, label }],    // optional category chips; items without filterKey always show
 //               legend? }                     // optional one-line text under the chips (season dot key)
 //   item.parent: id of the item this one sits under (indented, kept together); item.hint: short always-visible line
+//   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
+//   item.opacityLabel / item.showOpacity: rename or hide the ⋯ slider
 //   item.status: optional 'peak' | 'fair' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 const SYNONYMS = {
@@ -97,19 +99,34 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   function itemHTML(it) {
     const sw = (it.swatches || []).map((s) =>
       `<span class="sp-swatch"><i class="${s.line ? 'line' : ''}" style="background:${esc(s.color)}"></i>${esc(s.label)}</span>`).join('');
-    const hasOpacity = typeof it.opacity === 'number' && it.onOpacity;
+    const hasOpacity = typeof it.opacity === 'number' && it.onOpacity && it.showOpacity !== false;
     const more = openMore.has(it.id);
     const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
+    const extra = more ? `<div class="sp-extra">
+        ${hasOpacity ? `<div class="sp-opacity"><span>${esc(it.opacityLabel || 'Opacity')}</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.opacityLabel || `${it.label} opacity`)}"><output>${pct}%</output></div>` : ''}
+        ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
+        ${it.note ? `<div class="sp-note">${esc(it.note)}</div>` : ''}
+      </div>` : '';
+    const moreBtn = hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : '';
+    if (it.choices) {
+      // one-of-several picker (base map): label + segmented buttons, no checkbox
+      return `<div class="sp-item sp-pick" data-id="${esc(it.id)}">
+      <div class="sp-row">
+        <div class="sp-pick-main"><span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span>
+          <div class="sp-seg" role="radiogroup" aria-label="${esc(it.label)}">${it.choices.map((c) =>
+            `<button type="button" class="sp-seg-btn" role="radio" data-choice="${esc(c.id)}" aria-checked="${c.id === it.value}">${esc(c.label)}</button>`).join('')}</div>
+        </div>
+        ${moreBtn}
+      </div>
+      ${extra}
+    </div>`;
+    }
     return `<div class="sp-item${it.on ? ' on' : ''}${it.parent ? ' sp-sub' : ''}" data-id="${esc(it.id)}">
       <div class="sp-row">
         <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span></label>
-        ${hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : ''}
+        ${moreBtn}
       </div>
-      ${more ? `<div class="sp-extra">
-        ${hasOpacity ? `<div class="sp-opacity"><span>Opacity</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.label)} opacity"><output>${pct}%</output></div>` : ''}
-        ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
-        ${it.note ? `<div class="sp-note">${esc(it.note)}</div>` : ''}
-      </div>` : ''}
+      ${extra}
     </div>`;
   }
 
@@ -133,7 +150,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         const subs = new Map();
         for (const i of items) if (i.parent) (subs.get(i.parent) || subs.set(i.parent, []).get(i.parent)).push(i);
         const tops = items.filter((i) => !i.parent || !items.some((p) => p.id === i.parent));
-        const ordered = [...tops.filter((i) => i.on || (subs.get(i.id) || []).some((c) => c.on)), ...tops.filter((i) => !(i.on || (subs.get(i.id) || []).some((c) => c.on)))];
+        const ordered = [...tops.filter((i) => i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)), ...tops.filter((i) => !(i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)))];
         items = ordered.flatMap((i) => [i, ...(subs.get(i.id) || [])]);
       }
       const showAll = qWords.length || expanded.has(s.id) || items.length <= limit + 1;
@@ -175,6 +192,15 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     if (all) {
       const sid = all.closest('.sp-section').dataset.sid;
       all.classList.contains('less') ? expanded.delete(sid) : expanded.add(sid);
+      render();
+      return;
+    }
+    const seg = e.target.closest('.sp-seg-btn');
+    if (seg) {
+      const it = findItem(seg.closest('.sp-item').dataset.id);
+      if (!it || it.value === seg.dataset.choice) return;
+      it.value = seg.dataset.choice;
+      try { it.onChoose?.(it.value, it); } catch (err) { console.error(err); }
       render();
       return;
     }
