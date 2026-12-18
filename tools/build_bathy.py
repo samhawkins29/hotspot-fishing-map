@@ -36,6 +36,14 @@ if lat[0] > lat[-1]:
     lat = lat[::-1]; z = z[::-1]
 depth_ft = -z * M_TO_FT  # positive below sea level
 
+# Known SRTM15+ artifact: a fake 100-500 ft "hole" in Florida Bay (real depth 1-9 ft).
+# Clamp it so it doesn't draw contours or light up offshore fish there.
+ARTIFACTS = [(-81.02, 24.97, -80.74, 25.18, 9.0)]  # west, south, east, north, max ft
+for w, s_, e, n, mx in ARTIFACTS:
+    yy = (lat >= s_) & (lat <= n); xx = (lon >= w) & (lon <= e)
+    blk = depth_ft[np.ix_(yy, xx)]
+    depth_ft[np.ix_(yy, xx)] = np.where(blk > mx, mx, blk)
+
 # light 3x3 smoothing so contours don't zig-zag on grid cells
 def smooth(arr):
     pad = np.pad(arr, 1, mode="edge")

@@ -89,22 +89,31 @@ export function initTopSpots(map, opts) {
 
   // Best spots in view: local peaks of the score grid inside the map view, best first,
   // at least SEP_NM apart. Works the same for wide blue-water zones and single reefs.
-  const SEP_NM = 3, PEAK_R = 3, MIN_SHOW = 55;
+  // The cutoff follows the best water in view (90% of it, kept between 40 and 55) so a
+  // fish that is around but not at its peak season still gets its best spots listed.
+  const SEP_NM = 3, PEAK_R = 3, MIN_SHOW_MAX = 55, MIN_SHOW_MIN = 40;
+  let minShow = MIN_SHOW_MAX;
   function pickVisible() {
     const g = hotspots.scoreGrid();
     shown = [];
+    minShow = MIN_SHOW_MAX;
     if (g) {
       const b = map.getBounds(), W = GRID.width, H = GRID.height, sc = g.score;
       const x0 = Math.max(0, Math.floor((b.getWest() - GRID.west) / GRID.step)), x1 = Math.min(W - 1, Math.ceil((b.getEast() - GRID.west) / GRID.step));
       const y0 = Math.max(0, Math.floor((GRID.north - b.getNorth()) / GRID.step)), y1 = Math.min(H - 1, Math.ceil((GRID.north - b.getSouth()) / GRID.step));
+      let best = 0;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (sc[y * W + x] > best) best = sc[y * W + x];
+      minShow = Math.min(MIN_SHOW_MAX, Math.max(MIN_SHOW_MIN, Math.round(0.9 * best)));
       const cand = [];
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const v = sc[y * W + x];
-        if (!(v >= MIN_SHOW)) continue;
+        if (!(v >= minShow)) continue;
         let peak = true;
+        // compare only with cells inside the view, so a tied stretch of good water that
+        // runs past the edge of the screen still gets a spot
         for (let dy = -PEAK_R; dy <= PEAK_R && peak; dy++) for (let dx = -PEAK_R; dx <= PEAK_R; dx++) {
           const xx = x + dx, yy = y + dy;
-          if (xx < 0 || yy < 0 || xx >= W || yy >= H || (!dx && !dy)) continue;
+          if (xx < x0 || yy < y0 || xx > x1 || yy > y1 || (!dx && !dy)) continue;
           const u = sc[yy * W + xx];
           if (u > v || (u === v && (dy < 0 || (dy === 0 && dx < 0)))) { peak = false; break; }
         }
@@ -143,7 +152,13 @@ export function initTopSpots(map, opts) {
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       if (!shown.length && hint) { /* the zoom-in hint says it all */ }
-      else if (!shown.length) h += `<p class="ts-note">Nothing scores ${MIN_SHOW}+ in view. Zoom out or pan to see more.</p>`;
+      else if (!shown.length) {
+        const c = map.getCenter();
+        const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
+        h += off && off.season < 0.5
+          ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
+          : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more.</p>`;
+      }
       else {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';

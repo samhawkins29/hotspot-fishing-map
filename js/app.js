@@ -410,7 +410,7 @@ $('#btn-route').addEventListener('click', () => {
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
-const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.4 ? 'fair' : 'off');
+const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
 let panelRegion = null, panelMonth = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
 map.on('moveend', () => {
@@ -450,7 +450,7 @@ function buildPanel() {
       .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
       .map(({ it, status }) => ({
         id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : ''), on: it.on, filterKey: it.group,
-        note: it.infoOnly ? 'Protected: shown for information only.' : it.groupLabel,
+        note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
