@@ -30,8 +30,8 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 ## Trolling breaks and route
 
 - **Trolling breaks**: lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
-- **Trolling route (wahoo line)**: an automatic run through the best hot spots and breaks on screen, from the nearest inlet (Mayport when it is in view, or your GPS position) to the nearest inlet at the end. Zoom in for a short run, zoom out for a longer one. Legs show distance and true bearing and are routed around land. Card controls: start, end, run length slider, S-turns (about 20° each side across the edge). Save or share it as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
-- `node dev/route-check.mjs` checks the planner (stops, budget, S-turns, Mayport to Tampa stays in water).
+- **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns stay at or past each fish's depth floor (100 ft for wahoo, also when no fish is picked); runs between them may graze up to 10% shallower and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
+- `node dev/route-check.mjs` checks the planner (line only, 100 ft floor for points, legs and S-turns, length budget).
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
