@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/satellite.css">
   <link rel="stylesheet" href="css/hotspots.css">
   <link rel="stylesheet" href="css/route.css">
+  <link rel="stylesheet" href="css/topspots.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -23,6 +24,8 @@
     <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel">☰ Layers</button>
     <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
     <div class="tb-right">
+      <button id="btn-breaks" class="tb-btn" aria-pressed="false" title="Show temperature breaks">〰 Breaks</button>
+      <button id="btn-route" class="tb-btn" aria-pressed="false" title="Show the automatic trolling route">➜ Route</button>
       <span id="measure-slot"></span>
       <button id="btn-gps" class="tb-btn" aria-pressed="false" title="Show my position">◎ GPS</button>
       <button id="btn-follow" class="tb-btn" aria-pressed="false" title="Keep map centered on me">⇱ Follow</button>
@@ -61,6 +64,8 @@
     <p id="rules-text"></p>
     <ul id="rules-links"></ul>
   </section>
+
+  <section id="top-card" class="top-card" hidden aria-label="Top spots"></section>
 
   <section id="route-card" class="route-card" hidden aria-label="Trolling route"></section>
 

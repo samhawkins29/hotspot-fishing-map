@@ -8,6 +8,7 @@ import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
+import { initTopSpots } from './topspots.js';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -214,7 +215,8 @@ map.on('load', async () => {
   buildPanel();
   try {
     hotspots = await initHotspots(map, {
-      beforeLayerId: 'tap-point',
+      // under the trolling breaks and route so the route line stays readable on the heat map
+      beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
       getInputs: async () => {
         const r = await sat.getHotspotInputs();
         return {
@@ -227,6 +229,13 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    initTopSpots(map, {
+      hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
+      onPick: (lon, lat) => {
+        map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
+        showInfo({ lon, lat });
+      },
+    });
     buildPanel();
     route?.schedule();
   } catch (e) {
@@ -246,6 +255,7 @@ function initBreaksAndRoute() {
     getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
   });
   route.renderCard($('#route-card'));
+  syncQuick();
   // reload breaks whenever the satellite job publishes new data
   let seen = null;
   const check = () => {
@@ -315,9 +325,34 @@ function applyAllLayers() { LAYERS.forEach(applyLayer); }
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
-    onToggle: (on) => it.setOn(on), onOpacity: (x) => it.setOpacity(x),
+    onToggle: (on) => { it.setOn(on); syncQuick(); }, onOpacity: (x) => it.setOpacity(x),
   };
 }
+
+// Quick on-map buttons for the trolling breaks and the trolling route
+function syncQuick() {
+  $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
+  $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
+}
+$('#btn-breaks').addEventListener('click', () => {
+  if (!breaks) return;
+  breaks.item.setOn(!breaks.item.on);
+  panel?.updateItem('breaks', { on: breaks.item.on });
+  syncQuick();
+});
+$('#btn-route').addEventListener('click', () => {
+  if (!route) return;
+  const on = !route.item.on;
+  route.item.setOn(on);
+  panel?.updateItem('route', { on });
+  // the route follows the hot spots, so pick wahoo (the "wahoo line") if no fish is picked yet
+  if (on && hotspots && !hotspots.selected.length) {
+    hotspots.toggleSpecies('wahoo', true);
+    if (!hotspots.item.on) hotspots.item.setOn(true);
+    buildPanel();
+  }
+  syncQuick();
+});
 
 function buildPanel() {
   const mapItems = LAYERS.map((l) => ({
@@ -647,7 +682,19 @@ function structureHTML(p) {
 // Service worker (offline app shell; area downloads come in step 4)
 // ---------------------------------------------------------------------------
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  const openedAt = Date.now();
+  navigator.serviceWorker.register('sw.js').then((reg) => reg.update?.()).catch(() => {});
+  // A new version took over: reload right away if the app was just opened,
+  // otherwise offer a one-tap reload so nothing is interrupted on the water.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return; // first install, nothing old on screen
+    if (Date.now() - openedAt < 15000) { location.reload(); return; }
+    const b = document.createElement('button');
+    b.className = 'update-toast'; b.textContent = 'App updated. Tap to reload.';
+    b.addEventListener('click', () => location.reload());
+    document.body.appendChild(b);
+  });
 }
 
 // expose for debugging and later steps

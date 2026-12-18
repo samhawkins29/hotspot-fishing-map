@@ -19,6 +19,8 @@ const GROUP_LABELS = {
   inshore: 'Inshore and flats',
 };
 
+export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
+
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export async function initHotspots(map, opts = {}) {
@@ -64,8 +66,8 @@ export async function initHotspots(map, opts = {}) {
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
 
   // ---- drawing ----
-  // magenta ramp so hot spots stand out over the SST colors
-  const lut = makeLUT([[0, '#ffd6ff'], [0.35, '#f06cf5'], [0.65, '#c000e0'], [1, '#5c0080']], 255);
+  // heat map: cool blue (just made the cut) through green and yellow to red (best water)
+  const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
   function draw() {
     const r = state.last;
@@ -78,7 +80,9 @@ export async function initHotspots(map, opts = {}) {
     const color = (i) => {
       const s = score[i];
       if (!s) return 0;
-      const c = lut[Math.round((Math.min(100, s) - C.minScore) / (100 - C.minScore) * 255)];
+      const t = Math.max(0, Math.min(1, (Math.min(100, s) - C.minScore) / (100 - C.minScore)));
+      const c0 = lut[Math.round(t * 255)];
+      const c = ((c0 & 0x00ffffff) | (Math.round(140 + 115 * t) << 24)) >>> 0;
       const lvl = conf[i];
       if (lvl >= 2) return c;
       if (lvl === 1) return ((c & 0x00ffffff) | (153 << 24)) >>> 0; // 60%
@@ -216,7 +220,7 @@ export async function initHotspots(map, opts = {}) {
 
   let debounce = null;
   const controller = {
-    species, groups, item, speciesItems, suggestedSpecies, explainAt,
+    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },
