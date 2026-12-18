@@ -232,6 +232,9 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (!(depth > 0)) return null;
   const D = sp.depth;
   if (depth < D.min || depth > D.max) return null;
+  // shallowest water right around the cell must also clear the minimum (grid error margin)
+  // (offshore fish only: inshore fish with shallow minimums belong right against the shore)
+  if (D.min >= 60 && Number.isFinite(env.depthMin) && env.depthMin < D.min + 10) return null; // +10 ft: grid vs chart error near drop-offs
   let conf = sp.conf;
   let dropped = false;
   const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN };
