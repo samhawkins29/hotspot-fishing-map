@@ -52,7 +52,7 @@ export function initRoute(map, opts) {
   const { getHotspots = () => null, breaks = null, getMyPosition = () => null, getSST = async () => null, depthAt } = opts;
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
   const s = {
-    on: saved.on ?? true, opacity: saved.opacity ?? 1,
+    on: saved.on ?? false, opacity: saved.opacity ?? 1,
     start: saved.start || 'auto',     // 'auto' | 'gps' | inlet id
     reach: saved.reach ?? 0,          // index into REACH
     len: saved.len ?? 0,              // index into LENGTHS

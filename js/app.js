@@ -23,6 +23,9 @@ showSafetyNote();
 const START_CENTER = [-81.4, 30.4]; // Mayport
 // Bounds centered on Mayport, wide enough to reach the Gulf Stream.
 const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
+// Tall (portrait) screens: the wide box above zooms out to Georgia-Tampa, so frame just the coast to the Gulf Stream.
+const START_BOUNDS_TALL = [[-81.75, 29.7], [-79.45, 31.1]];
+const isTall = () => window.innerHeight > window.innerWidth;
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
 const CHART_WMS =
@@ -106,6 +109,12 @@ const LAYERS = [
   },
 ];
 
+// Reef dots: small when zoomed out so they don't bury the map, full size when zoomed in
+const STRUCT_RADIUS = ['interpolate', ['linear'], ['zoom'], 5, 1.5, 8, 2.5, 10, 4, 12, 6.5, 14, 9];
+const STRUCT_RADIUS_HC = ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 10, 5.5, 12, 8.5, 14, 11];
+const STRUCT_STROKE = ['interpolate', ['linear'], ['zoom'], 7, 0, 9, 0.8, 11, 1.5];
+const STRUCT_OPACITY = ['step', ['zoom'], ['match', ['get', 'category'], 'obstruction', 0, 1], 10, 1];
+
 const STORE_KEY = 'hotspot.settings.v1';
 const settings = loadSettings();
 
@@ -135,7 +144,7 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 
 const map = new maplibregl.Map({
   container: 'map',
-  bounds: START_BOUNDS,
+  bounds: isTall() ? START_BOUNDS_TALL : START_BOUNDS,
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,
@@ -191,9 +200,12 @@ const map = new maplibregl.Map({
             'wreck', CATEGORY_COLORS.wreck,
             'obstruction', CATEGORY_COLORS.obstruction,
             'natural_bottom', CATEGORY_COLORS.natural_bottom, '#888'],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
+          'circle-radius': STRUCT_RADIUS,
           'circle-stroke-color': '#ffffff',
-          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5],
+          'circle-stroke-width': STRUCT_STROKE,
+          // zoomed out, hide charted obstructions (gray) so the reefs and wrecks stand out
+          'circle-opacity': STRUCT_OPACITY,
+          'circle-stroke-opacity': STRUCT_OPACITY,
         },
       },
       {
@@ -245,13 +257,14 @@ map.on('load', async () => {
     onChange: () => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); },
   });
   sat.renderControls($('#sat-controls'));
-  sat.renderAgeBadge($('#sat-badge'));
-  sat.renderFadeSlider($('#sat-fade'));
+  sat.renderMapChip($('#sat-chip'));
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
-  mb.classList.add('tb-btn');
+  mb.className = 'tm-item measure-btn';
+  mb.innerHTML = '<span class="tm-ico">📏</span>Measure distance';
+  new MutationObserver(syncMenuButton).observe(mb, { attributes: true, attributeFilter: ['aria-pressed'] });
   initBreaksAndRoute();
   buildPanel();
   try {
@@ -269,6 +282,7 @@ map.on('load', async () => {
         };
       },
     });
+    if (!hotspots.item.on) hotspots.item.setOn(true); // the panel has no master switch any more
     hotspots.onChange(() => route?.schedule());
     try {
       cobiaRun = await initCobiaRun(map, {
@@ -424,6 +438,7 @@ function syncQuick() {
   $('#btn-basemap')?.setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
+  syncMenuButton();
 }
 // quick chart <-> photo flip, wired only if the page has a #btn-basemap control
 $('#btn-basemap')?.addEventListener('click', () => {
@@ -525,13 +540,13 @@ function buildPanel() {
       id: 'fish', title: 'Fish hot spots', limit: 8,
       legend: `Good time to fish now in ${seas.regionName} (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
-        { id: 'offshore_pelagic', label: 'Offshore blue water' },
-        { id: 'reef_bottom', label: 'Reef / bottom' },
-        { id: 'coastal_pelagic', label: 'Nearshore (kings, cobia)' },
-        { id: 'inshore', label: 'Inshore and flats' },
+        { id: 'offshore_pelagic', label: 'Offshore' },
+        { id: 'reef_bottom', label: 'Reef & bottom' },
+        { id: 'coastal_pelagic', label: 'Nearshore' },
+        { id: 'inshore', label: 'Inshore' },
       ],
-      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }),
-        ...species],
+      // no master on/off row: picking a fish turns hot spots on, unchecking every fish clears them
+      items: species,
     });
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
@@ -549,7 +564,27 @@ function togglePanel(id, force) {
   el.hidden = !show;
   if (id === 'layers-panel') $('#btn-layers').setAttribute('aria-expanded', String(show));
 }
-$('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
+$('#btn-layers').addEventListener('click', () => { toggleMenu(false); togglePanel('layers-panel'); });
+
+// Tools dropdown (breaks, route, measure, Sun mode, GPS): keeps the top bar to three buttons
+function toggleMenu(force) {
+  const m = $('#tools-menu');
+  const show = force ?? m.hidden;
+  m.hidden = !show;
+  $('#btn-menu').setAttribute('aria-expanded', String(show));
+  syncMenuButton();
+}
+function syncMenuButton() {
+  // a dot on the Tools button when something in it is on (Sun mode excluded: you can see that)
+  const anyOn = ['#btn-breaks', '#btn-route', '.measure-btn'].some((q) => $(q)?.getAttribute('aria-pressed') === 'true');
+  $('#btn-menu').classList.toggle('has-on', anyOn);
+}
+$('#btn-menu').addEventListener('click', (e) => { e.stopPropagation(); togglePanel('layers-panel', false); toggleMenu(); });
+$('#tools-menu').addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => toggleMenu(false), 0); });
+document.addEventListener('click', (e) => {
+  if (!$('#tools-menu').hidden && !e.target.closest('#tools-menu, #btn-menu')) toggleMenu(false);
+});
+map.on('movestart', () => { if (!$('#tools-menu').hidden) toggleMenu(false); });
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
@@ -591,10 +626,8 @@ function applyContrast() {
   map.setLayoutProperty('contours-label', 'text-size', hc ? 17 : 14);
   map.setPaintProperty('contours-label', 'text-halo-width', hc ? 3 : 2);
   map.setPaintProperty('structures-circle', 'circle-stroke-color', hc ? '#000000' : '#ffffff');
-  map.setPaintProperty('structures-circle', 'circle-stroke-width', hc ? 2.5 : ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5]);
-  map.setPaintProperty('structures-circle', 'circle-radius', hc
-    ? ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]
-    : ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9]);
+  map.setPaintProperty('structures-circle', 'circle-stroke-width', hc ? ['interpolate', ['linear'], ['zoom'], 7, 1, 10, 2.5] : STRUCT_STROKE);
+  map.setPaintProperty('structures-circle', 'circle-radius', hc ? STRUCT_RADIUS_HC : STRUCT_RADIUS);
   map.setLayoutProperty('structures-label', 'text-size', hc ? 16 : 13);
   map.setPaintProperty('structures-label', 'text-halo-width', hc ? 3 : 1.8);
   map.setPaintProperty('chart', 'raster-contrast', hc ? 0.3 : 0);
@@ -630,13 +663,17 @@ let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
 $('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : stopGPS()));
-$('#btn-follow').addEventListener('click', () => {
-  follow = !follow;
-  $('#btn-follow').setAttribute('aria-pressed', String(follow));
-  if (follow && watchId === null) startGPS();
-  if (follow && myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], duration: 500 });
+// "Me": turn GPS on if needed, center on my position and keep following until the map is dragged.
+function setFollow(on) {
+  follow = on;
+  $('#btn-me').setAttribute('aria-pressed', String(follow));
+}
+$('#btn-me').addEventListener('click', () => {
+  setFollow(true);
+  if (watchId === null) startGPS();
+  if (myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], zoom: Math.max(map.getZoom(), 9), duration: 500 });
 });
-map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); } });
+map.on('dragstart', () => { if (follow) setFollow(false); });
 
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
@@ -652,6 +689,7 @@ function stopGPS() {
   $('#gps-readout').textContent = 'GPS off';
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
+  setFollow(false);
   settings.gps = false; saveSettings();
 }
 function onGpsError(err) {
@@ -689,7 +727,7 @@ function onFix(pos) {
     (d ? ` · <span>~${d} ft</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
 }
-if (settings.gps) startGPS();
+if (settings.gps !== false) startGPS(); // on by default; the Tools menu turns it off
 
 function makeArrowImage() {
   const size = 72; // drawn at 2x
