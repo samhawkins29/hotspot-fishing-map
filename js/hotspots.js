@@ -280,6 +280,8 @@ export async function initHotspots(map, opts = {}) {
     const best = runs.length && runs.length < 4 && !(runs.length === 1 && runs[0][1] - runs[0][0] >= 11)
       ? runs.map(([a, b]) => (a === b ? MONTHS[a] : `${MONTHS[a]}–${MONTHS[b % 12]}`)).join(', ') : '';
     return { season: arr[month - 1] || 0, best, monthName: MONTHS_LONG[month - 1], region: C.regions[reg].id };
+  }
+
   /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
   function seasonAt(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
