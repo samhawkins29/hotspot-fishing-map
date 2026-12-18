@@ -49,7 +49,30 @@ body.hc .sat-badge { background: #000; color: #ffff00; border: 2px solid #ffff00
   background: rgba(11, 61, 92, .88); color: #fff; border-radius: 99px; font-weight: 600; font-size: .9rem;
 }
 .sat-fade-row { display: flex; align-items: center; gap: 10px; }
-.sat-fade-row span { min-width: 3.2em; }
+.sat-fade-row span { min-width: 5.2em; white-space: nowrap; }
 .sat-fade-row input[type=range] { width: min(240px, 40vw); height: 36px; accent-color: #ff7a00; }
 body.hc .sat-fade { background: #000; color: #ffff00; border: 2px solid #ffff00; }
 body.hc .sat-fade-row input[type=range] { accent-color: #ffff00; }
+
+/* On-map water chip: age + °F scale; tap for the see-through slider */
+.sat-chip-map {
+  position: absolute; z-index: 4; left: 50%; transform: translateX(-50%);
+  top: calc(72px + env(safe-area-inset-top)); max-width: calc(100% - 150px);
+  background: rgba(11, 61, 92, .92); color: #fff; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.sat-chip-map[hidden] { display: none; }
+.smc-head {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 14px; width: 100%;
+  border: none; background: transparent; color: inherit; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+}
+.smc-row { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.smc-row + .smc-row { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.35); }
+.smc-scale { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.smc-scale i { display: inline-block; width: 110px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,.6); }
+.smc-chev { margin-left: 2px; font-size: 1.1rem; opacity: .85; }
+.smc-more { padding: 0 14px 8px; }
+.smc-more[hidden] { display: none; }
+.smc-fade { display: flex; flex-direction: column; gap: 2px; }
+.smc-fade[hidden] { display: none; }
+body.hc .sat-chip-map { background: #000; color: #ffff00; border: 2px solid #ffff00; }
+@media (max-width: 900px) { .smc-scale i { width: 70px; } .smc-head { font-size: .9rem; } }
