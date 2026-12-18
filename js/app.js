@@ -737,18 +737,22 @@ function structureHTML(p) {
     ['Relief', p.relief_ft != null ? `${p.relief_ft} ft` : null],
     ['Material', p.material],
     ['Tonnage', p.tonnage],
+    ['Vessel', p.vessel_type],
+    ['Year sunk', p.year_sunk],
     ['Deployed', p.deploy_date],
     ['Lat / Lon', p.lat_dm && p.lon_dm ? `${p.lat_dm}  ${p.lon_dm}` : null],
     ['County', p.county],
     ['Waters', p.jurisdiction],
+    ['Managed area', Array.isArray(p.regulated_areas) ? p.regulated_areas.join(', ') : p.regulated_areas],
     ['From shore', p.dist_shore_nm != null ? `${p.dist_shore_nm} nm` : null],
     ['Confidence', p.confidence],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');
   let html = `<h3>${esc(p.name || typeInfo.label || 'Structure')}</h3>`;
   if (p.aka) html += `<p class="small muted">Also called: ${esc(Array.isArray(p.aka) ? p.aka.join(', ') : p.aka)}</p>`;
   if (p.regulation_note) html += `<p class="warn">${esc(p.regulation_note)}</p>`;
-  if (p.needs_verification) html += `<p class="warn">Listed only by a dive or fishing guide. Position not confirmed.</p>`;
+  if (p.needs_verification) html += `<p class="warn">Unconfirmed lead (for example a chart &quot;hard&quot; bottom note, which can be packed sand). Check it on your sounder.</p>`;
   if (p.description) html += `<p>${esc(p.description)}</p>`;
+  if (p.history && !/^ENC /.test(p.history)) html += `<p class="small">${esc(p.history)}</p>`;
   html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [x.deploy_date, x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
   if (typeInfo.about) html += `<p class="about"><strong>Why fish hold here:</strong> ${esc(typeInfo.about)}</p>`;
