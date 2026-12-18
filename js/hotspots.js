@@ -135,7 +135,7 @@ export async function initHotspots(map, opts = {}) {
   async function pushInputs() {
     let inp = {};
     try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
-    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0 };
+    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [] };
     const transfer = [];
     for (const k of ['sst', 'front', 'chl', 'edge']) {
       const g = inp[k];

@@ -279,11 +279,14 @@ map.on('load', async () => {
           chl: r.chl?.grid || null,
           edge: r.edge?.grid || null,
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
+          // temperature breaks that cross the shelf-edge ledge (wahoo boost)
+          ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
         };
       },
     });
     if (!hotspots.item.on) hotspots.item.setOn(true); // the panel has no master switch any more
     hotspots.onChange(() => route?.schedule());
+    breaks?.onChange(() => hotspots?.refresh?.());
     try {
       cobiaRun = await initCobiaRun(map, {
         beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
@@ -496,9 +499,9 @@ function buildPanel() {
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
   })) : [];
 
-  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change', swatches: breaks.swatches,
+  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. Tap a line for details.' }));
+    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -750,7 +753,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-line', 'breaks-line-minor'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -764,7 +767,7 @@ map.on('click', (e) => {
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
   const wpt = hits.find((f) => f.layer.id === 'gpx-icon');
   const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
-  const brk = hits.filter((f) => f.layer.id.startsWith('breaks-line')).sort((a, b) => b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
+  const brk = hits.filter((f) => f.layer.id.startsWith('breaks-')).sort((a, b) => !!b.properties.ledge - !!a.properties.ledge || b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
@@ -792,7 +795,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
     html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
   }
-  if (brk && breaks) html += breaks.describe(brk.properties);
+  if (brk && breaks) html += breaks.describe(brk.properties, at);
   if (structure) html += structureHTML(structure.properties);
   if (zone) {
     const p = zone.properties;
