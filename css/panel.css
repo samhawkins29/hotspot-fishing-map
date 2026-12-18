@@ -1,5 +1,5 @@
 /* Searchable layers / species panel (js/panel.js) */
-.sp { --sp-touch: 52px; }
+.sp { --sp-touch: 60px; }
 .sp-search { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 4px 0 8px; background: var(--panel, #fff); }
 .sp-input {
   flex: 1; min-height: var(--sp-touch); padding: 0 14px; font: inherit; font-size: 1.05rem;
@@ -21,14 +21,14 @@
 .sp-item { border-radius: 8px; }
 .sp-item.on .sp-label { font-weight: 700; }
 .sp-row { display: flex; align-items: center; gap: 4px; }
-.sp-toggle { flex: 1; display: flex; align-items: center; gap: 12px; min-height: var(--sp-touch); cursor: pointer; }
-.sp-toggle input { width: 30px; height: 30px; accent-color: var(--accent, #ff7a00); flex: none; margin: 0; }
+.sp-toggle { flex: 1; display: flex; align-items: center; gap: 14px; font-size: 1.08rem; min-height: var(--sp-touch); cursor: pointer; }
+.sp-toggle input { width: 40px; height: 40px; accent-color: var(--accent, #ff7a00); flex: none; margin: 0; }
 .sp-more {
   min-width: var(--sp-touch); min-height: 44px; border: none; border-radius: 8px; background: transparent;
   font-size: 1.5rem; line-height: 1; color: var(--muted, #5a6b75); cursor: pointer;
 }
 .sp-more[aria-expanded="true"] { background: #e6eef3; color: #10212b; }
-.sp-extra { padding: 0 0 10px 42px; }
+.sp-extra { padding: 0 0 10px 52px; }
 .sp-opacity { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted, #5a6b75); }
 .sp-opacity input { flex: 1; height: 36px; accent-color: var(--accent, #ff7a00); }
 .sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -43,8 +43,8 @@
 }
 .sp-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 10px; }
 .sp-chip {
-  min-height: 44px; padding: 0 14px; border: 2px solid #9fb3bf; border-radius: 99px;
-  background: transparent; color: inherit; font: inherit; font-size: .95rem; cursor: pointer;
+  min-height: 54px; padding: 0 18px; border: 2px solid #9fb3bf; border-radius: 99px;
+  background: transparent; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer;
 }
 .sp-chip[aria-pressed="true"] { background: var(--accent, #ff7a00); border-color: var(--accent, #ff7a00); color: #000; font-weight: 700; }
 .sp-empty { color: var(--muted, #5a6b75); padding: 8px 2px; }

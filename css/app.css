@@ -45,7 +45,7 @@ button { font: inherit; }
 .layer { border-top: 1px solid #d5dde2; padding: 8px 0 10px; }
 .layer label.row-toggle { font-weight: 600; }
 .row-toggle { display: flex; align-items: center; gap: 12px; min-height: var(--touch); cursor: pointer; }
-.row-toggle input[type="checkbox"] { width: 30px; height: 30px; accent-color: var(--accent); flex: none; }
+.row-toggle input[type="checkbox"] { width: 40px; height: 40px; accent-color: var(--accent); flex: none; }
 .opacity-row { display: flex; align-items: center; gap: 10px; padding-left: 42px; }
 .opacity-row input[type="range"] { flex: 1; height: 36px; accent-color: var(--accent); }
 .opacity-row span { width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
