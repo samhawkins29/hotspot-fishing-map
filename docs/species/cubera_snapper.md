@@ -1,0 +1,126 @@
+# Cubera snapper (*Lutjanus cyanopterus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cubera_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Cubera are the biggest snapper. They hold on high relief: ledges, wrecks and reef drop-offs. They are mainly a Keys and southeast Florida fish. In Florida, they spawn in June-July around the full moon [gcoos_cub]. Very little Florida science exists, so most numbers here are estimates.
+
+### Habitat and depth
+- Juveniles live inshore, often near mangroves. Adults range from inshore mangroves to offshore coral and rocky reefs [gcoos_cub].
+- Florida spawning depth: surface to 66 ft (0-20 m) [gcoos_cub].
+- Large adults fished at about 60-200 ft on deep wrecks in summer: fishery knowledge, low confidence [reef_depth_review].
+- Belize: aggregations at reef-edge drop-offs (heyman2005, not read this round; no numbers used).
+
+### Water temperature
+- No source. As a tropical species, a mild penalty below about 61 °F (16 °C) is a placeholder [gapfill_notes]. A shallow-water cold rule is suggested [snapper_jack_evidence].
+
+### Structure and bottom type
+- Ledges, wrecks, coral reef and high-relief drop-offs [gcoos_cub, current_values]. A strong preference for high relief was proposed (estimate [reef_weights_review]).
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **KEYS / SE:** the core, with a summer bump. Weights are estimates [current_values].
+- **SW:** occasional. **NE / ECF / BIGBEND / PAN:** rare.
+- Recreational landings peak in Jul-Aug [gcoos_cub].
+- The GCOOS page lists Madison-Swanson, Steamboat Lumps and the Edges as cubera "spawning sites". That looks like copied grouper text, so don't use it [gapfill_notes]. The FWC Western Dry Rocks report does not name cubera [morley2021].
+
+### Spawning
+- Florida: Jun-Jul (Cuba: Jun-Sep). Aggregations form the week before the full moon, and spawning is 4-8 days after it [gcoos_cub].
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Around the June-July full moons, work Keys and SE reef-edge drop-offs and deep wrecks [gcoos_cub]. The depth is uncertain.
+
+
+### Sources
+- [gcoos_cub] GCOOS RESTORE species profile: Cubera snapper. Exact URL not recorded; GCOOS profiles are under https://geo.gcoos.org/restore/species_profiles/ (academic_other; verified this round: no, round 1; its regulation text is unreliable)
+- [heyman2005] Heyman WD, Kjerfve B, Graham RT, Rhodes KL, Garbutt L. 2005. Spawning aggregations of Lutjanus cyanopterus on the Belize Barrier Reef over a 6 year period. J Fish Biol 67:83-101. URL not recorded (peer_reviewed; verified this round: no)
+- [morley2021] Morley D, Acosta A. 2021. FWC report to FDEP, Western Dry Rocks telemetry. https://floridadep.gov/sites/default/files/FWC%20final%20report%20for%205452%2061821_FINAL_508.pdf (agency; verified this round: yes)
+- [gapfill_notes]: research_notes/.../gapfill_reef_inshore.md (internal, earlier round).
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 30-180 / 400; confidence low |
+| Seasonal depth (Jun, Jul, Aug, Sep, SE/KEYS) | core 70-180 ft: Summer full-moon spawning groups at reef-edge drop-offs and deep wrecks. |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.1, depth 0.35, struct 0.55 |
+| Structure | prefers vessel, ledge, coral_reef, concrete, charted_wreck; reach 0.5 nm; relief strong |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 | 0.9 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 2/12 months; KEYS: peak Jun, Jul, Aug; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 10-120 ft of water.
+- **structure:** Sticks close to bottom structure such as sunken ships, ledges, coral reef and concrete rubble and bridge spans; spots near mapped structure score higher.
+- **season:** Keys and SE Florida; anglers see most fish in summer (landings peak Jul-Aug) around spawning.
+
+### Techniques in the app
+
+- all year, KEYS, SE (low): Large live baits on heavy tackle near wrecks, ledges and bridge pilings, mostly at night.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Spawning timing is from one secondary source; depth and regions are best guesses.
+
+**Moon:** Spawning Jun-Jul, 4-8 days after the full moon. Display only.
+
+**Rules-file sources:** [gcoos_cubera](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 14/14 before, 14/14 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 0, 'opt_min': 10, 'opt_max': 120, 'max': 300} -> {'min': 0, 'opt_min': 30, 'opt_max': 180, 'max': 400}; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "cubera_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `cubera_snapper`
+- Science summary (project files): `hotspots/science/species/cubera_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

@@ -1,0 +1,132 @@
+# Bull shark (*Carcharhinus leucas*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bull_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Adult bull sharks in SE Florida (Biscayne Bay) are most resident from November to February, in water around 75-79 °F, and leave when it warms past about 81 °F. In spring and summer many head to the Keys and the Gulf coast, where warm summer water draws them. Young bull sharks are a separate story: they live in warm, low-salinity SW Florida rivers.
+
+### Habitat and depth
+- Biscayne Bay receivers were all in water shallower than 33 ft (10 m) [rider2021], so deeper habitat is untested.
+- Juveniles: Caloosahatchee River, sampled at 1-20 ft (0.3-6.2 m), with no depth effect [simpfendorfer2005].
+
+### Water temperature
+- Adults (Biscayne Bay): preferred 75-79 °F (24-26 °C); presence drops above 80.6 °F (27 °C) [rider2021].
+- Regional effects: on the Gulf coast, presence rose above ~82 °F (28 °C); on Florida's Atlantic coast it rose below ~79 °F (26 °C) [rider2021].
+- Juveniles: highest catch rates above 84 °F (29 °C), at 7-17.5 ppt salinity [simpfendorfer2005].
+
+### Structure and bottom type
+- No adult structure data. The app's concrete/wreck list is angler-based.
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- SE: residency highest Nov-Feb, lowest Jun-Oct; mature females stay through the dry season (Nov-Apr) [rider2021].
+- KEYS: visited by 7 of 16 tagged sharks; residency peaks spring-summer [rider2021].
+- SW/BIGBEND/PAN: Gulf coast and northern Gulf round trips (11 sharks); spring-summer peak [rider2021].
+- NE/ECF: N Florida-SC visits were rare and peaked spring-summer [rider2021]. Atlantic-tagged bull sharks moved north in spring and south in fall [friess2021].
+
+### Spawning
+- Newborns appear in the Caloosahatchee in Jun-Jul [simpfendorfer2005].
+
+### Forage
+- Fish, rays and other sharks; tarpon at passes and inlets in Apr-Jul (app list; the pass/inlet adult pattern is unsourced).
+
+### Fishing implications
+- SE Florida bays and nearshore: best Nov-Feb [rider2021].
+- Gulf coast and Keys: spring and summer [rider2021].
+- Regulatory: bull sharks are not among the prohibited sharks named in this round's files; check FWC shark rules.
+
+
+### Sources
+- [rider2021] Rider MJ, McDonnell LH, Hammerschlag N. 2021. Multi-year movements of adult and subadult bull sharks: philopatry, connectivity, and environmental influences. Aquatic Ecology. doi:10.1007/s10452-021-09845-6 (peer_reviewed; verified this round: yes)
+- [friess2021] Friess C, Lowerre-Barbieri SK, Poulakis GR, Hammerschlag N, et al. 2021. Regional-scale variability in the movement ecology of marine fishes revealed by an integrative acoustic tracking network. MEPS 663:157-177. doi:10.3354/meps13637 (peer_reviewed; verified this round: yes)
+- [simpfendorfer2005] Simpfendorfer CA et al. 2005. Immature bull sharks in the Caloosahatchee River. Estuaries 28:78-85. https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf (peer_reviewed; verified this round: no, read 2026-12-17)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 3-40 / 150; confidence low |
+| Water temp °F (min / best / max) | 62.6 / 73.4-86 / 93.2; cold kill -; confidence medium |
+| Weights | sst 0.35, front 0.05, depth 0.2, struct 0.05 |
+| Structure | prefers concrete, vessel; reach 1 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
+| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 |
+| KEYS | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
+| SW | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+
+NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Jan, Feb, Mar, Dec; shown 7/12 months; KEYS: peak none; shown 8/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
+
+### What the card says (why)
+
+- **sst:** Adults are most common in about 73-86°F water and thin out below about 63°F.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-40 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Adults crowd Biscayne Bay and SE Florida in winter and spread to the Keys and Gulf coast in spring and summer, while young sharks use SW Florida rivers in summer.
+
+**Forage:**
+- all year: fish, rays, other sharks
+- Apr, May, Jun, Jul: tarpon around passes and inlets
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Fish a big chunk of fresh cut bait or a whole fish on a heavy circle hook and wire leader near passes, inlets, river mouths, bridges and nearshore reefs, from shore or an anchored boat. Keep a cutter handy and follow FWC shore-based shark rules when fishing from land.
+
+**Release tip:** Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish. Bull sharks are big and dangerous: keep hands clear of the mouth.
+
+**Caveats:** Adult temperature and season patterns come from one Biscayne Bay tagging study (16 sharks); young-shark preferences come from SW Florida rivers, and adult habitat elsewhere is an estimate.
+
+**Rules note:** Check FWC and HMS shark rules; shore-based shark fishing needs the free FWC permit.
+
+**Rules-file sources:** [simpfendorfer2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf); [fwc_bocagrande](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [rider2021](https://doi.org/10.1007/s10452-021-09845-6)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "bull_shark"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `bull_shark`
+- Science summary (project files): `hotspots/science/species/bull_shark.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

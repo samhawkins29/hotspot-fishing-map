@@ -1,0 +1,122 @@
+# Striped mullet (*Mugil cephalus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/striped_mullet.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Mullet are everywhere in Florida estuaries year-round, feeding on algae and detritus. From fall into winter adults stage in estuaries and then move offshore in big schools to spawn, which is the "roe run" and a forage magnet for snook, tarpon and redfish at passes and inlets.
+
+### Habitat and depth
+- Adults move offshore in large schools to spawn; juveniles move inshore at about 1 in and travel far up tidal creeks [fwc_mullet].
+- No measured depth range. The app's 0-60 ft band (best 1-20 ft) is an estimate.
+
+### Water temperature
+- No sourced data. The app's 50-93.2°F range (best 60.8-86°F) is an estimate.
+
+### Structure and bottom type
+- No sourced structure association; they are open-water schooling fish over most bottoms.
+
+### Fronts, water color, current
+- Cold-front and temperature triggers for the run are unsourced.
+
+### Where and when in Florida
+- SW: spawning season Sep-Feb (Tampa Bay, Charlotte Harbor); most fish landed in late fall and winter (roe season) [fwc_mullet2005].
+- NE, ECF, SE: the classic Sep-Oct southward beach run on the Atlantic coast is angler knowledge, not sourced.
+- BIGBEND, PAN, KEYS: no regional data; app arrays are estimates.
+
+### Spawning
+- Offshore, Sep-Feb in SW Florida [fwc_mullet2005], peak about Nov-Dec [greeley1987, not verified].
+
+### Forage
+- Algae, detritus and tiny animals [fwc_mullet].
+- As prey: a fall forage bonus near inlets (Sep-Dec) for snook, tarpon, red drum and jacks is suggested in the inshore notes (estimate).
+
+### Fishing implications
+- Fall-winter: passes, inlets and beaches as schools stage and leave [fwc_mullet2005; timing near fronts is an estimate].
+- For predator fishing, follow the mullet schools in fall.
+
+
+### Sources
+- [fwc_mullet2005] FWC/FWRI 2005. The 2005 update of the stock assessment for striped mullet in Florida. https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf (agency; verified this round: no, verified 2026-12-17)
+- [fwc_mullet] FWC species profile: striped mullet. https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/ (agency; verified this round: no, verified 2026-12-17)
+- [greeley1987] Greeley MS, Calder DR, Wallace RA 1987. Oocyte growth and development in the striped mullet during seasonal ovarian recrudescence. Fishery Bulletin 85(2). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1987/852/greeley.pdf (peer_reviewed; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 1-20 / 60; confidence low |
+| Water temp °F (min / best / max) | 50 / 60.8-86 / 93.2; cold kill -; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Sep, Oct, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 |
+| ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 |
+| SE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SW | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 1 | 1 | 1 |
+| BIGBEND | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 |
+| PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 |
+
+NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Oct, Nov, Dec; shown 12/12 months; PAN: peak Oct, Nov, Dec; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 61-86°F water; below about 50°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 1-20 ft of water.
+- **structure:** Not tied to bottom structure; schools move along beaches, passes and creeks.
+- **season:** The fall mullet run (roughly Sep-Dec, peak Oct-Dec) pulls predators to beaches, passes and inlets.
+
+**Forage:**
+- all year: algae, detritus, tiny animals
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Cast net in creeks, canals and along beaches; check FWC cast-net and bait rules.
+
+**Release tip:** Return mullet you won't use to the water quickly.
+
+**Caveats:** Run timing comes partly from FWC research in southwest Florida; Atlantic timing and cold-front triggers are angler knowledge.
+
+**Info only:** Mullet are mainly bait. During the fall run (about Sep-Dec) big schools move along beaches, passes and inlets and pull in snook, tarpon, redfish, bluefish, jacks, sharks and king mackerel.
+
+**Rules-file sources:** [fwc_mullet](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/); [fwc_mullet2005](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf); [natgeo_mullet](https://www.nationalgeographic.com/animals/article/striped-mullet-fish-migration)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS (info card): fixed caveats, release tip, info note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: info only before, info only after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "striped_mullet"` (source of truth)
+- Science summary (project files): `hotspots/science/species/striped_mullet.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+<!-- live:end -->

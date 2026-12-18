@@ -8,7 +8,21 @@
   <meta name="theme-color" content="#0b3d5c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+  <!-- iPhone / iPad: full screen from the Home Screen icon, short label, map under the status bar -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hotspot">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <script>
+    // The map library needs iOS 16.4+ (Safari) or a current Chrome. On older browsers show why instead of a blank map.
+    try { new Function('class A{static{}}'); } catch (e) {
+      document.addEventListener('DOMContentLoaded', function () {
+        document.body.insertAdjacentHTML('afterbegin', '<p style="position:fixed;z-index:99;left:12px;right:12px;top:40%;background:#fff;color:#10212b;padding:16px;border-radius:10px;font:18px/1.4 system-ui,sans-serif">This map needs a newer browser. On iPhone, update to iOS 16.4 or newer (Settings &gt; General &gt; Software Update).</p>');
+      });
+    }
+  </script>
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/panel.css">
@@ -24,17 +38,20 @@
     <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel">☰ Layers</button>
     <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
     <div class="tb-right">
-      <button id="btn-breaks" class="tb-btn" aria-pressed="false" title="Show temperature breaks">〰 Breaks</button>
-      <button id="btn-route" class="tb-btn" aria-pressed="false" title="Show the automatic trolling route">➜ Route</button>
-      <span id="measure-slot"></span>
-      <button id="btn-gps" class="tb-btn" aria-pressed="false" title="Show my position">◎ GPS</button>
-      <button id="btn-follow" class="tb-btn" aria-pressed="false" title="Keep map centered on me">⇱ Follow</button>
-      <button id="btn-contrast" class="tb-btn" aria-pressed="false" title="High contrast for sunlight">☀ Sun</button>
+      <button id="btn-me" class="tb-btn" aria-pressed="false" title="Center the map on me and keep following">◎ Me</button>
+      <button id="btn-menu" class="tb-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true">⋯ Tools</button>
     </div>
   </header>
 
-  <div id="sat-badge" class="sat-badge" hidden></div>
-  <div id="sat-fade" class="sat-fade" hidden></div>
+  <div id="tools-menu" class="tools-menu" hidden>
+    <button id="btn-breaks" class="tm-item" aria-pressed="false"><span class="tm-ico">〰</span>Temperature breaks</button>
+    <button id="btn-route" class="tm-item" aria-pressed="false"><span class="tm-ico">➜</span>Trolling route</button>
+    <span id="measure-slot"></span>
+    <button id="btn-contrast" class="tm-item" aria-pressed="false"><span class="tm-ico">☀</span>Sun mode (high contrast)</button>
+    <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
+  </div>
+
+  <div id="sat-chip" class="sat-chip-map" hidden></div>
 
   <aside id="layers-panel" class="panel" hidden>
     <div class="panel-head">
@@ -65,11 +82,12 @@
     <ul id="rules-links"></ul>
   </section>
 
-  <section id="top-card" class="top-card" hidden aria-label="Top spots"></section>
+  <div id="bottom-stack" class="bottom-stack">
+    <section id="top-card" class="top-card" hidden aria-label="Top spots"></section>
+    <section id="route-card" class="route-card" hidden aria-label="Trolling route"></section>
+  </div>
 
-  <section id="route-card" class="route-card" hidden aria-label="Trolling route"></section>
-
-  <footer id="footer">Fishing aid only. Not for navigation. <a href="terms.html">Terms &amp; privacy</a></footer>
+  <footer id="footer">Fishing aid only. Not for navigation. <a href="terms.html" target="_blank" rel="noopener">Terms<span class="ft-long"> &amp; privacy</span></a></footer>
 
   <script type="module" src="js/app.js"></script>
 </body>

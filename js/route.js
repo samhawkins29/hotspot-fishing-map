@@ -14,6 +14,7 @@
 //   route.schedule()    replan soon (call when inputs change)
 import { planRoute, makeWaterGraph, distNm, bearing } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { IS_IOS } from './geo.js';
 
 const SRC = 'route';
 const STORE = 'hotspot.route.v2';
@@ -52,7 +53,7 @@ export function initRoute(map, opts) {
   const { getHotspots = () => null, breaks = null, getMyPosition = () => null, getSST = async () => null, depthAt } = opts;
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
   const s = {
-    on: saved.on ?? true, opacity: saved.opacity ?? 1,
+    on: saved.on ?? false, opacity: saved.opacity ?? 1,
     start: saved.start || 'auto',     // 'auto' | 'gps' | inlet id
     reach: saved.reach ?? 0,          // index into REACH
     len: saved.len ?? 0,              // index into LENGTHS
@@ -380,6 +381,8 @@ ${pts}
   }
   function download() {
     if (!plan) return;
+    // iPhone home screen apps can't save a download link (it opens a preview you can't close): use the Share sheet.
+    if (IS_IOS && canShareFiles()) { share(); return; }
     const f = gpxFile();
     const url = URL.createObjectURL(f);
     const a = document.createElement('a');
@@ -446,7 +449,7 @@ ${pts}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
         ${s.setOpen ? settingsHtml() : ''}
         <ol class="rt-legs">${legs}</ol>
-        <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
+        <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>Save GPX route</button>
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}

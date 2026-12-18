@@ -140,3 +140,41 @@ body.hc .safety-terms a { color: #ffff00; }
 .safety-ok { width: 100%; min-height: 60px; border: none; border-radius: var(--radius); background: var(--accent); color: #000; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
 body.hc .safety { border: 3px solid #ffff00; }
 body.hc .safety-links a { border-color: #ffff00; }
+
+/* UI review fixes (2026-12-18) */
+.tb-btn { line-height: 1.1; }
+#btn-layers { flex: none; }                         /* two-line labels stay inside the button (portrait, Sun mode) */
+#footer a { display: inline-block; min-height: 32px; line-height: 24px; }
+
+/* Tools dropdown (top right) */
+#btn-menu { position: relative; }
+#btn-menu.has-on::after {
+  content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--bg);
+}
+#btn-menu[aria-expanded="true"].has-on::after { background: #000; box-shadow: none; }
+.readout { font-size: 1.05rem; }
+.tools-menu {
+  position: absolute; z-index: 9; right: 8px; top: calc(66px + env(safe-area-inset-top));
+  width: min(340px, calc(100% - 16px)); display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  background: var(--panel); color: var(--panel-fg); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+.tools-menu[hidden] { display: none; }
+#measure-slot { display: contents; }
+.tm-item {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 0 14px;
+  border: 2px solid #c9d5dc; border-radius: var(--radius); background: #fff; color: var(--panel-fg);
+  font: inherit; font-size: 1.08rem; font-weight: 600; text-align: left; cursor: pointer;
+}
+.tm-ico { width: 1.6em; text-align: center; font-size: 1.25rem; }
+.tm-item[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+.tm-item[aria-pressed="true"]::after { content: 'ON'; margin-left: auto; font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.15); }
+body.hc .tools-menu { border: 3px solid #ffff00; }
+body.hc .tm-item { background: #000; color: #ffff00; border-color: #ffff00; }
+body.hc .tm-item[aria-pressed="true"] { background: #ffff00; color: #000; }
+body.hc #btn-menu.has-on::after { background: #ffff00; box-shadow: 0 0 0 2px #000; }
+@media (max-width: 640px) { #btn-menu { font-size: 0; } #btn-menu::before { content: "⋯"; font-size: 1.6rem; } }
+
+/* iPhone / touch: no double-tap page zoom, no grey tap flash or long-press callout on controls */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+button, #topbar, .tools-menu, summary, .tb-btn { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

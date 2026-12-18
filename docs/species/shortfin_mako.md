@@ -1,0 +1,134 @@
+# Shortfin mako (*Isurus oxyrinchus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/shortfin_mako.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** PROHIBITED in Florida state waters, with zero retention in federal waters too: see and release, not a target. Makos are an offshore shark of cooler blue water, mostly 72-81 °F. Off Florida they are most likely in winter and spring along the Gulf Stream edge and over the deep Gulf.
+
+### Habitat and depth
+- Gulf tags (9 sharks tagged off Texas) show time over the shelf mixed with moves over deep water; seasonal mean bottom depths ran from hundreds to thousands of meters [gibson2021].
+- Mature males left the Gulf in late summer/fall, one through the Straits of Florida and up the US Atlantic coast, and returned in late fall/winter [gibson2021].
+- They rarely come within about 65 ft (20 m) of shore depth (unsourced).
+
+### Water temperature
+- Western North Atlantic tags: 41-89 °F (5.2-31.7 °C) overall, mainly 72-81 °F (22-27 °C) [vaudo2016, as cited in gibson2021].
+- Gulf: SST 50-88 °F (10-31 °C); summer means 82-84 °F (28-29 °C), winter and spring means 70-75 °F (21-24 °C) [gibson2021].
+
+### Structure and bottom type
+- No structure association. Fronts and the shelf edge matter more (estimate).
+
+### Fronts, water color, current
+- Florida pattern: Gulf Stream edge off ECF and SE (unsourced, from the research agent's memory).
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Mainly winter-spring off NE, ECF and SE, and over the deep eastern Gulf (unsourced). Florida timing comes from memory; the tag data are from Texas-tagged fish [gibson2021].
+- Low summer weights follow the Gulf males leaving in summer and the SST range [gibson2021].
+
+### Spawning (pupping)
+- Not in Florida; pupping grounds in the western North Atlantic are poorly known (unsourced).
+
+### Forage
+- Bluefish, tunas, swordfish, squid and blue sharks (literature cited in [gibson2021]).
+
+### Fishing implications
+- Not a target species. Encounters are most likely offshore in cooler months near the Gulf Stream edge (estimate).
+- If one is hooked, keep it in the water and release it [fwc2026sharks].
+
+### What the app uses (new entry this round): see and release, not a target
+- Show as "see and release, not a target". Do not rank it as a target species.
+- Group: offshore_pelagic. Zones: offshore.
+- SST °F: min 59 / opt 68-81 / max 88 (medium; optimum from [vaudo2016], lower edge lowered for Florida winter as an estimate).
+- Bottom depth ft: min 150 / opt 300-20,000 / max 25,000 (medium).
+- Structure: none.
+- Pupping: not in Florida.
+- Season weights (Jan-Dec; for encounter likelihood only):
+  - NE 0.4,0.5,0.5,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
+  - ECF 0.5,0.6,0.6,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
+  - SE 0.5,0.6,0.6,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
+  - KEYS 0.3,0.3,0.3,0.3,0.2,0.1,0.05,0.05,0.1,0.2,0.2,0.3
+  - SW 0.3,0.3,0.4,0.4,0.3,0.1,0.05,0.05,0.1,0.2,0.2,0.3
+  - BIGBEND 0.1,0.1,0.2,0.2,0.1,0.05,0.05,0.05,0.05,0.1,0.1,0.1
+  - PAN 0.3,0.3,0.4,0.4,0.3,0.1,0.05,0.05,0.1,0.2,0.2,0.3
+- Regulatory: PROHIBITED from harvest in Florida state waters; federal retention is zero "until further notice"; release in the water [fwc2026sharks; confirmed by backcheck2026].
+
+### Sources
+- [gibson2021] Gibson KJ, Streich MK, Topping TS, Stunz GW. 2021. New insights into the seasonal movement patterns of shortfin mako sharks in the Gulf of Mexico. Front Mar Sci 8:623104. https://doi.org/10.3389/fmars.2021.623104. (peer_reviewed; verified this round: yes)
+- [vaudo2016] Vaudo JJ et al. 2016. Shortfin mako movements in the western North Atlantic. Mar Ecol Prog Ser 547:163-175. https://int-res.com/abstracts/meps/v547/p163-175. (peer_reviewed; verified this round: no, numbers as cited by gibson2021)
+- [fwc2026sharks] FWC, Recreational shark fishing regulations page (retrieved 2026-12-17/18). https://myfwc.com/fishing/saltwater/recreational/sharks/. (agency; verified this round: yes)
+- [backcheck2026] Project back-check of citations and regulations, 2026-12-18 (BACKCHECK.md). (academic_other; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 150 / 300-20000 / 25000; confidence medium |
+| Water temp °F (min / best / max) | 59 / 68-81 / 88; cold kill -; confidence medium |
+| Weights | sst 0.45, front 0.3, depth 0.25 |
+| Temperature breaks | weight 0.3, any side |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.4 | 0.5 | 0.5 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.4 |
+| ECF | 0.5 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.4 |
+| SE | 0.5 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.4 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.3 |
+| SW | 0.3 | 0.3 | 0.4 | 0.4 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.3 |
+| BIGBEND | 0.1 | 0.1 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.3 | 0.3 | 0.4 | 0.4 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.3 |
+
+NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Mainly in about 72-81°F water, with a wide tolerance (tag data from the western North Atlantic and Gulf).
+- **front:** Temperature breaks are not known to matter in Florida.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** An offshore shark over deep water beyond the shelf, rarely close to shore.
+- **structure:** Not tied to bottom structure.
+- **season:** Most likely in winter and spring along the Gulf Stream edge and over the deep eastern Gulf; Gulf males leave in late summer.
+
+**Forage:**
+- all year: bluefish, tunas, other pelagic fish, squid
+
+**Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
+
+**Caveats:** Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is from memory. Shown for information only, never scored.
+
+**Rules note:** Highly migratory species; check current NOAA HMS and FWC shark rules.
+
+**Info only:** Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice. The map shows shortfin mako for information only and does not rank spots for it. If you hook one, keep it in the water with its gills submerged and release it without delay.
+
+**Rules-file sources:** [gibson2021](https://doi.org/10.3389/fmars.2021.623104); [vaudo2016](https://int-res.com/abstracts/meps/v547/p163-175); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [hms_permit](https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit-open-access); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "shortfin_mako"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `shortfin_mako`
+- Science summary (project files): `hotspots/science/species/shortfin_mako.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

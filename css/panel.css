@@ -41,7 +41,8 @@
   width: 100%; min-height: 46px; margin: 4px 0 8px; border: 2px dashed #9fb3bf; border-radius: 10px;
   background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
 }
-.sp-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 10px; }
+.sp-chips { display: flex; flex-wrap: nowrap; gap: 8px; padding: 2px 0 10px; overflow-x: auto; scrollbar-width: none; }
+.sp-chip { flex: none; }
 .sp-chip {
   min-height: 54px; padding: 0 18px; border: 2px solid #9fb3bf; border-radius: 99px;
   background: transparent; color: inherit; font: inherit; font-size: 1.05rem; cursor: pointer;
@@ -117,3 +118,5 @@ body.hc .sp-item.sp-sub { border-color: #ffff00; }
 body.hc .sp-seg { border-color: #ffff00; border-width: 3px; }
 body.hc .sp-seg-btn { background: #000; color: #fff; border-color: #ffff00; }
 body.hc .sp-seg-btn[aria-checked="true"] { background: #ffff00; color: #000; }
+/* Keep list rows from peeking above the sticky search box when the panel scrolls */
+.panel .sp-search { top: -10px; padding-top: 14px; }

@@ -1,0 +1,123 @@
+# Snowy grouper (*Hyporthodus niveatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/snowy_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Snowy grouper are an upper-slope fish of rocky, high-relief bottom. Spawning females were found at 574-732 ft on the upper slope in the South Atlantic [safmc_spawn]. Little else is confirmed. Wider adult depths and habitat are from unread literature.
+
+### Habitat and depth
+- Spawning females at 574-732 ft (175-223 m) on the upper slope off the South Atlantic [safmc_spawn].
+- Adults at roughly 330-1,300 ft on rock, ledges and high relief, with juveniles shallower. This comes from memory of wyanski2000 and was not read. The evidence file notes the app's 400 ft minimum may be too deep [grouper_evidence].
+
+### Water temperature
+- No source. SST is not used.
+
+### Structure and bottom type
+- Upper-slope high-relief rock (schobernd2009, existence confirmed but content not read). The structure database has almost nothing this deep [reef_weights_review].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- Recreational observations come mostly from NC and Florida, including Monroe County [safmc2021sn]. That reflects where the fishery is, not biology.
+- Recreational landings peak May-Aug, again driven by the fishery [safmc2021sn].
+- Regional weights are estimates [current_values].
+
+### Spawning
+- Peak predicted in July, at 574-732 ft [safmc_spawn]. Apr-Sep (peak May-Jul) is from memory of wyanski2000, not read [grouper_evidence].
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Steep, rocky upper-slope drops at about 450-800 ft are the likely spots. This is mostly an inference [safmc_spawn, reef_depth_review].
+- Deepwater MPAs exist. Check current rules.
+
+
+### Sources
+- [safmc_spawn] SAFMC. Timing and location of reef fish spawning activity. https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf (agency; verified this round: no, verified in round 1)
+- [safmc2021sn] SAFMC. 2021. Snapper-grouper Amendment 51 (snowy grouper) options paper. https://safmc.net/documents/sg_a3_am51_snowygrouperop_09_2021-pdf (agency; verified this round: yes; no biology numbers)
+- [wyanski2000] Wyanski DM, White DB, Barans CA. 2000. Growth, population age structure, and aspects of the reproductive biology of snowy grouper off North Carolina and South Carolina. Fish Bull 98:199-218. https://fishbase.se/references/FBRefSummary.php?ID=45886 (peer_reviewed; verified this round: no; no numbers used)
+- [schobernd2009] Schobernd CM, Sedberry GR. 2009. Shelf-edge and upper-slope reef fish assemblages in the South Atlantic Bight. Bull Mar Sci 84:67-92 (peer_reviewed; verified this round: existence only)
+- [grouper_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 300 / 450-800 / 1000; confidence low |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 0.72, slope 0.28 |
+| Drop-off term | steep weight 0.28 |
+| Spawning | Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** A deep bottom fish, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 575-730 ft of water.
+- **structure:** Lives around ledges and rough bottom on the upper slope, but almost none of that is mapped, so the map scores depth only.
+- **season:** Present year-round on the upper slope.
+- **slope:** Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher.
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Deep-drop baits on electric reels over ledges and rough bottom on the upper slope.
+
+**Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
+
+**Caveats:** Only spawning depth is documented; other depths and seasons are best guesses. There is almost no mapped structure this deep, so the map scores depth only.
+
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/36 before, 36/36 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.0} -> {'sst': 0, 'front': 0, 'chl': 0, 'depth': 0.72, 'struct': 0, 'slope': 0.28}; depth {'min': 400, 'opt_min': 575, 'opt_max': 730, 'max': 1000} -> {'min': 300, 'opt_min': 450, 'opt_max': 800, 'max': 1000}; slope set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "snowy_grouper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `snowy_grouper`
+- Science summary (project files): `hotspots/science/species/snowy_grouper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

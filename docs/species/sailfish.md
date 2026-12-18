@@ -1,0 +1,164 @@
+# Sailfish (*Istiophorus platypterus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/sailfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Sailfish are surface fish, so surface temperature and current edges are the best guide. Look for 77-84 °F water along the Florida Current edge. On the Atlantic side the run peaks from late fall to early spring. The Keys and the Straits get a second, summer spawning peak, and the Panhandle sees fish in Apr-Jun.
+
+### Habitat and depth
+- Southern Gulf and Florida Straits tags: 76% of daytime and 47% of night-time in the top 66 ft (20 m); short dives to 165-490 ft (50-150 m), likely to feed [kerstetter2011].
+- No study gives a preferred bottom depth. The SE Florida bite along the narrow shelf drop-off (~90-250 ft, 1-5 nm off the beach) is angler knowledge, consistent with the app's depth grid [pdl_review].
+
+### Water temperature
+- Mexico-tagged fish (34): median 79.5 °F (26.4 °C); only 5% of readings below 75.2 °F (24 °C); 72% of SST readings at 77-84 °F (25-29 °C) [rooker2016].
+- Billfish as a group stay on the warm side of 71.6-75.2 °F (22-24 °C) [billfishreview2015].
+
+### Structure and bottom type
+- No structure link in the science. The app's reef and ledge preference is angler-based.
+
+### Fronts, water color, current
+- Spawn over the Florida Current and in the Keys frontal zone [richardson2009].
+- N Gulf larvae were densest within ~62 mi (100 km) of the Loop Current and in cold-core eddies [rooker2012].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- ECF/SE: 68% of conventional-tag recaptures came off Florida's east coast; abundance peaks in late fall and early spring [orbesen2008 via rooker2016].
+- KEYS and Straits: winter fishery plus summer spawning; Straits and West Florida Shelf were tag hotspots in Jul-Aug [rooker2016].
+- PAN: NW Florida was a hotspot in Apr-Jun [rooker2016].
+- SW/BIGBEND: offshore West Florida Shelf use in Jul-Aug [rooker2016]; app weights low.
+- About 13% of the stock passes through the Straits during spawning, though the Straits are only ~2% of spawning area (small tagged sample) [richardson2009].
+
+### Spawning
+- Straits of Florida: 95% of spawning between 29 Apr and 25 Sep, peak ~13 July [richardson2009].
+
+### Forage
+- No diet study read this round. App lists ballyhoo, goggle-eyes, pilchards and flyingfish in winter; sardines, herrings and squid in summer.
+
+### Fishing implications
+- Surface temperature and edges matter more than bottom. Baits near the surface fit the tag data [kerstetter2011].
+- In summer, the Keys and Straits frontal zone holds spawning fish [richardson2009].
+
+
+### Sources
+- [kerstetter2011] Kerstetter DW, Bayse SM, Fenton J, Graves JE. 2011. Sailfish habitat utilization and vertical movements in the southern Gulf of Mexico and Florida Straits. Mar Coast Fish 3(1):353-365. doi:10.1080/19425120.2011.623990 (peer_reviewed; verified this round: yes, abstract)
+- [rooker2016] Kraus/Rooker et al. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Sci Rep 6:38163. https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301 (peer_reviewed; verified this round: no, prior round)
+- [richardson2009] Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fish Oceanogr 18(6):402-418. doi:10.1111/j.1365-2419.2009.00520.x (peer_reviewed; verified this round: yes)
+- [rooker2012] Rooker JR et al. 2012. Distribution and habitat associations of billfish and swordfish larvae across mesoscale features in the Gulf of Mexico. PLoS ONE 7(4):e34180. https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529 (peer_reviewed; verified this round: yes)
+- [billfishreview2015] Review of billfish pop-up satellite tagging, Animal Biotelemetry (probably Braun et al. 2015, 3:2; authorship unverified). doi:10.1186/s40317-014-0020-9 (peer_reviewed; verified this round: yes for numbers)
+- [orbesen2008] Orbesen ES et al. 2008. Sailfish conventional tagging. Mar Fish Rev 70(1), cited in rooker2016. (peer_reviewed; verified this round: no, secondary)
+- [pdl_review] / [pw_review] Project reviews offshore-review/pelagic_depth_location.md and pelagic_weights.md; BACKCHECK.md, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 60 / 90-400 / 1500 (soft max: deep water tapers); confidence low |
+| Water temp °F (min / best / max) | 69.8 / 76.1-84.2 / 89.6; cold kill -; confidence medium |
+| Weights | sst 0.3, front 0.25, chl 0.2, depth 0.1, slope 0.1, struct 0.05 |
+| Structure | prefers coral_reef, ledge; reach 3 nm |
+| Temperature breaks | weight 0.25, any side, floor 0.35 |
+| Water color (chlorophyll) | prefers [0.05, 0.4] mg/m³, edge weight 0.5 |
+| Drop-off term | shelf_break weight 0.1 |
+| Spawning | May, Jun, Jul, Aug, Sep |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.9 | 0.9 |
+| SE | 1 | 1 | 1 | 1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 |
+| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.4 | 0.4 | 0.6 | 0.6 | 0.4 | 0.4 | 0.9 | 0.9 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.4 | 0.4 | 0.4 | 0.1 | 0.1 | 0.1 |
+
+NE: peak none; shown 8/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; SW: peak none; shown 2/12 months; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
+
+### What the card says (why)
+
+- **sst:** Usually found in about 76-84°F water, and tagged sailfish spent most of their time in that range.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Most often found in about 90-1500 ft of water.
+- **structure:** Often bites along the outer reef edge, so a nearby reef or ledge adds a little.
+- **season:** Peak off SE and east-central Florida from late fall to early spring; late spring to fall off NE Florida; Apr-Jun off the Panhandle and Jul-Aug on the west coast shelf.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- Jan, Feb, Mar, Apr, Nov, Dec: ballyhoo, goggle-eyes, pilchards (scaled sardines), flyingfish
+- May, Jun, Jul, Aug, Sep, Oct: sardines and herrings, squid
+
+### Techniques in the app
+
+- Jan, Feb, Mar, Apr, Nov, Dec, SE, ECF, KEYS (low): Kite fishing and drifting live baits along the reef edge, often best after a winter cold front.
+- Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, NE (low): Slow-troll live baits around offshore reefs and wrecks while king fishing; sailfish often show up along the way.
+- Apr, May, Jun, Jul, Aug, PAN, SW, KEYS (low): Troll rigged ballyhoo and small lures, or drift live baits, along color changes and current edges offshore.
+
+**Release tip:** Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.
+
+**Caveats:** The temperature range now comes from satellite-tagged sailfish in the Gulf and Florida Straits rather than a small catch study, but monthly patterns by region are rough.
+
+**Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
+
+**Rules-file sources:** [rooker2016_sailfish](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419); [um_floridacurrent](https://oceancurrents.rsmas.miami.edu/atlantic/florida.html); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [kerstetter2011](https://doi.org/10.1080/19425120.2011.623990); [richardson2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x)
+
+### Trolling library (project files `trolling/trolling-library.json`)
+
+- **SE kite and dredge troll** (Jan, Feb, Mar, Dec, confidence high): 4.3-6.1 kn, bottom 90-300 ft, water --- °F, pattern ['parallel_edge']
+- **KEYS live bait slow troll** (Jan, Feb, Mar, Dec, confidence medium): --- kn, bottom 60-250 ft, water --- °F, pattern ['parallel_edge']
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 21/31 before, 33/33 after).
+- 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Core depth 90-300 ft, hard max 3,000 ft. Why: SE Florida 'very good' cells deeper than 1,000 ft fell from 905 to 89.
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "sailfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `sailfish`
+- Science summary (project files): `hotspots/science/species/sailfish.md`
+- Trolling techniques (project files): `trolling/trolling-library.json` → `techniques[]` where `species` is `sailfish`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_depth_location.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/ocean_science_and_scoring_methods.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `trolling/trolling-library-README.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

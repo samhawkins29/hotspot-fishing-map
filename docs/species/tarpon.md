@@ -1,0 +1,168 @@
+# Tarpon (*Megalops atlanticus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tarpon.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Tarpon winter from south of Fort Lauderdale through the Keys and Everglades, gather in the Keys and Florida Bay in April as water reaches about 79°F, and spread north up both coasts as that warm water moves north. Look at passes, bridges, harbors and beaches; Boca Grande Pass and the Keys bridges are the classic spring-summer spots.
+
+### Habitat and depth
+- Mostly inshore near bridges, pilings, rock walls, harbors and flats [fwc_tampa].
+- No depth-use figures were found in the part of the tagging paper that was read [luo2019]. The app's 0-120 ft band (best 3-25 ft) is an estimate.
+- Boca Grande Pass, 2004: schools over 30 ft thick on the sounder, small fish near the surface and big fish near the bottom [fwc_bg2004].
+
+### Water temperature (luo2019 unless noted; 292 satellite tags, 2001-2018)
+- Nov-Apr: most fish in 68-79°F (20-26°C). May-Oct: mostly above 79°F.
+- Monthly means 72.5°F (22.5°C) in Dec-Jan to 85.1°F (29.5°C) in Aug. Overall 58.8-95°F (14.9-35°C); 99% of records above 68°F.
+- 29% (Dec) and 36% (Jan) of time at 61-68°F (16-20°C).
+- Tarpon died in Florida freezes in 1977 [blewett2014] and 2010 [btt2026]. No tarpon-specific lethal temperature exists; the app's 52°F is a general tropical-flats value [btt2026].
+
+### Structure and bottom type
+- Bridges, pilings, rock walls, harbors [fwc_tampa]. Winter canals are angler knowledge only.
+
+### Fronts, water color, current
+- Migrating adults follow the 79°F (26°C) isotherm north in spring and south in fall [luo2019]. This is an arrival cue, not a presence floor: south Florida residents and juveniles live below 79°F.
+
+### Where and when in Florida
+- KEYS/SE (dry season, Jan-Apr): core habitat south of Fort Lauderdale to the Keys and Everglades; April aggregation in Florida Bay and the Keys [luo2019].
+- ECF/NE: minor winter habitat north to Cape Canaveral; spread north in the wet season (May-Dec), as far as Chesapeake Bay [luo2019].
+- SW: Boca Grande Pass sampled Apr-Jul, with "countless" fish in 2004 [fwc_bg2004]. Peak month not sourced.
+- BIGBEND/PAN: summer only, governed by the 79°F arrival cue (app rule).
+
+### Spawning
+- Apr-Jul, deep dives mostly May-Jun, around new and full moons from dusk to about 4 am, in 80-82°F (26.5-27.5°C), about 36 PSU water [luo2019].
+- Presumed sites: continental slope at 330-660 ft (100-200 m) in the Straits of Florida south of the Keys, and about 125 mi (200 km) west of Boca Grande [luo2019].
+
+### Forage
+- Crabs and baitfish in passes (Apr-Jul), mullet in the fall run, menhaden off NE beaches in summer (app list; not re-sourced).
+
+### Fishing implications
+- Track water temperature: in the north, fish show up once nearshore water passes about 79°F [luo2019].
+- Sharks killed 27.8% of tagged fish after release [luo2019]; at Boca Grande all confirmed release deaths were sharks, inside the pass, within 20 min [fwc_bg2004]. Keep fights short and move away from sharks.
+- Release status: tarpon are catch-and-release in Florida except with a special harvest tag (not re-verified this round; check FWC).
+
+
+### Sources
+- [luo2019] Luo J, Ault JS, Ungar BT, et al. 2019 (issue 2020). Migrations and movements of Atlantic tarpon revealed by two decades of satellite tagging. Fish and Fisheries 21(2):290-318. https://repository.library.noaa.gov/view/noaa/53934 (peer_reviewed; verified this round: yes)
+- [fwc_bg2004] FWC FWRI. 2002-2004 Boca Grande Pass tarpon catch-and-release report. https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf (agency; verified this round: no, verified 2026-12-17)
+- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
+- [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, no temperature)
+- [btt2026] Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries. https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/ (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 3-25 / 120; confidence low |
+| Water temp °F (min / best / max) | 60.8 / 71.6-87.8 / 95; cold kill 52; confidence medium |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.1 |
+| Structure | prefers concrete, vessel; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0 | 0 | 0 | 0 | 0.4 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0 | 0 |
+| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.2 | 0.2 |
+| SE | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.5 |
+| KEYS | 0.6 | 0.6 | 0.8 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
+| SW | 0.2 | 0.2 | 0.2 | 0.8 | 1 | 1 | 0.9 | 0.6 | 0.6 | 0.6 | 0.2 | 0.2 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0 | 0 |
+
+NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: peak Apr, May, Jun, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun; shown 12/12 months; SW: peak Apr, May, Jun, Jul; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
+
+### What the card says (why)
+
+- **sst:** Arrive up north once the water reaches about 79°F; in south Florida some live year-round. Water near 52°F can kill them.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-25 ft of water.
+- **structure:** Often feeds around concrete rubble and bridge spans and sunken ships, so nearby structure adds a little.
+- **season:** Spring run moves from the Keys (April) to Boca Grande and SW Florida (May-Jun) and north Florida by summer.
+
+**Forage:**
+- Apr, May, Jun, Jul: crabs and baitfish in passes
+- Sep, Oct, Nov: mullet during the fall run
+- May, Jun, Jul, Aug, Sep: menhaden off NE Florida beaches
+
+### Techniques in the app
+
+- Apr, May, Jun, Jul, SW (medium): Boca Grande Pass: live bait or jigs drifted through big schools; live bait out-fished jigs about 3 to 1 in an FWC study. Sharks kill many released fish there.
+- Jan, Feb, Mar, Nov, Dec, KEYS, SE (low): In Miami and the Keys some tarpon stay all winter: fish bridges, channels and lighted docks at night with live shrimp or small baitfish.
+- -, all regions (low): Fish passes, inlets, bridges and beach edges at dawn and dusk with live mullet, crabs or pilchards, or cast to rolling fish.
+
+**Release tip:** Keep tarpon over 40 inches in the water, even for photos. Fight them fast and revive them facing into the current. In shark-heavy passes, release quickly and move away from feeding sharks.
+
+**Caveats:** Fish move north as water warms to about 79°F, but that is a migration cue, not a hard cutoff; satellite tags show winter fish mostly in 68-79°F water. The cold-kill value is a general one for tropical flats fish (about 52°F for 4+ days), not tarpon-specific.
+
+**Cold rule:** {"stress_c": 15.6, "lethal_c": 11.1, "rule": "Tropical flats species: stress below 60 F; 52 F for 4+ days is lethal to many (BTT 2010 hydrostation account). Shift weight to deep refuges; warn users not to target cold-stressed fish."}
+
+**Arrival cue:** {"sst_c": 26.0, "regions": ["NE", "ECF", "BIGBEND", "PAN"], "rule": "Mature migrating tarpon follow the 26 C (78.8 F) isotherm. In these regions, use nearshore SST crossing 26 C as the 'arrival' signal (raise season weight to the array value only once reached). Not a presence floor: residents and juveniles live in south Florida below 26 C."}
+
+**Rules note:** Tarpon are catch-and-release unless you hold an FWC tarpon tag; check FWC.
+
+**Rules-file sources:** [btt2026](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/); [fwc_bocagrande](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_handling](https://myfwc.com/fishing/saltwater/recreational/fish-handling/); [ncei_cwtg](https://www.ncei.noaa.gov/access/coastal-water-temperature-guide/all_table.html); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [luo2019](https://doi.org/10.1111/faf.12430)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: bridges 1, inlet 0.9, channel_edge 0.8, hard_structure 0.7, marsh_edge 0.6, docks 0.6, seagrass 0.3, oyster 0.1
+- Depth ft: 0 / 4-30 / 80; cold trigger 68 °F; confidence medium
+- Jan, Feb, Dec: Tarpon that stay through winter shelter in deep residential canals, rivers and creeks where the water stays warmer.
+- Apr, May, Jun, Jul (SW, KEYS, SE): In spring and early summer big migrating tarpon pour through passes, Keys bridges and channels, and roll along flat edges.
+- Jun, Jul, Aug, Sep (NE, ECF, BIGBEND, PAN): In summer tarpon reach north Florida and feed near inlets, river mouths and bridges.
+- Sep, Oct, Nov (NE, ECF, SE): The fall mullet run draws tarpon to Atlantic inlets.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 41/42 before, 50/50 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "tarpon"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.tarpon`
+- Science round patch: `tools/science_2026_12/changelog.json` → `tarpon`
+- Science summary (project files): `hotspots/science/species/tarpon.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/release_and_regulations.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

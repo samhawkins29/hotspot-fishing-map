@@ -1,0 +1,150 @@
+# Bonefish (*Albula vulpes*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bonefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In Florida, bonefish are a Keys and Biscayne Bay flats fish, feeding in water under about 6 ft. They avoid very hot water and die in hard freezes, so shallow, enclosed flats are worst in cold snaps. Most of the hard numbers come from the Bahamas, not Florida.
+
+### Habitat and depth
+- Home flats under 6 ft (1.8 m) deep (Abaco, Bahamas) [lombardo2020].
+- Flats and tidal creeks; fish shift to creek backwaters and deeper water as daily highs approach their heat limit (Bahamas) [murchie2011].
+- Flats are much smaller than the app's depth and SST grid, so scores will be coarse.
+
+### Water temperature
+- Heat limit (CTMax) 97.5°F (36.4°C) for fish acclimated to 81°F, 100.2°F (37.9°C) for fish acclimated to 86°F; fish left tidal creeks when daily highs passed CTMax but were present at 93°F (34°C) (Bahamas) [murchie2011].
+- No published cold limit. Florida kills: 100+ dead at Lower Matecumbe in 2010; 10 dead recovered and 6 more reported in 2026, all juveniles or subadults, worst in shallow Florida Bay and Islamorada [btt2026].
+- The app's 52°F lethal value is a general tropical-flats figure, not bonefish-specific [btt2026].
+
+### Structure and bottom type
+- Flats fish. No link to artificial structure in any source read; the app's concrete/rock preference has no basis.
+
+### Fronts, water color, current
+- Bahamas tidal creeks swing up to 20.5°F (11.4°C) in a day [murchie2011]. Shallow Florida Bay ran 11°F colder than the Lower Keys in Feb 2026 [btt2026], so satellite SST is only a coarse guide.
+
+### Where and when in Florida
+- KEYS: core, year-round (app estimate).
+- SE: Biscayne Bay area; the prior round recommends low weights (0.15-0.2) north of about 25.9°N (estimate).
+- SW: low (0.1). NE, ECF, BIGBEND, PAN: absent (app estimate).
+- No Florida catch or telemetry numbers were reached this round (Keys papers by Brownscombe, Boucek, Larkin not read).
+
+### Spawning
+- Bahamas: fish travel up to about 70 mi to pre-spawning schools of 5,000-10,000, then at night dive to 450 ft (137 m), stay below 325 ft (99 m) for about 2 h and rise to about 220 ft (67 m) to spawn [lombardo2020].
+- Nov-Apr around full and new moons (Bahamas) [danylchuk2011, not verified].
+- No Florida spawning site has been published in any source verified here.
+
+### Forage
+- Crabs, shrimp, clams and small fish (memory). A Florida Keys diet study exists [crabtree1998] but was not read.
+
+### Fishing implications
+- Shallow flats on moderate days; deeper edges and channels on very hot afternoons [murchie2011].
+- After a freeze, fish on shallow Florida Bay and Islamorada flats are the most stressed [btt2026].
+- Release status: bonefish are catch-and-release only in Florida (not re-verified this round; check FWC).
+
+
+### Sources
+- [lombardo2020] Lombardo SM, Adams AJ, Danylchuk AJ, Luck CA, Ajemian MJ 2020. Novel deep-water spawning patterns of bonefish (Albula vulpes), a shallow water fish. Marine Biology. Numbers from the FAU news release: https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php (peer_reviewed; verified this round: yes for the numbers, journal details no)
+- [murchie2011] Murchie KJ et al. 2011. Thermal biology of bonefish, Bahamas. https://goldberglab.wisc.edu/pdf/P072.pdf (peer_reviewed; verified this round: no, verified 2026-12-17)
+- [danylchuk2011] Danylchuk AJ et al. 2011. Aggregations and offshore movements as indicators of spawning activity of bonefish in The Bahamas. Marine Biology 158. (peer_reviewed; verified this round: no, from memory)
+- [crabtree1998] Crabtree RE et al. 1998. Feeding habits of bonefish from the waters of the Florida Keys. Fishery Bulletin 96. (peer_reviewed; verified this round: citation only)
+- [btt2026] Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries. https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/ (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 0.5-6 / 20; confidence low |
+| Water temp °F (min / best / max) | 62.6 / 71.6-87.8 / 95; cold kill 52; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4 |
+| Temperature breaks | weight 0.05, any side |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ECF | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SE | 0.5 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 |
+| KEYS | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.7 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Feeds on flats in about 72-88°F water; leaves the flats when they overheat (above about 95°F) and dies in hard cold snaps.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 0.5-6 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Keys and Biscayne Bay flats year-round; cold snaps hurt them.
+
+**Forage:**
+- all year: crabs, shrimp and clams on the flats
+
+### Techniques in the app
+
+- -, KEYS, SE (low): Pole shallow flats on a rising tide and cast shrimp or small flies to tailing fish. In winter, try warm afternoons after a front.
+
+**Release tip:** Keep bonefish in the water, revive them gently facing into the current, and release away from sharks and barracuda.
+
+**Caveats:** Heat limit comes from Bahamas research. There is no published cold limit, so a general value for tropical flats fish (about 52°F) is used. Flats are much smaller than the satellite and depth-map grid. Seasons are a rough guide.
+
+**Cold rule:** {"stress_c": 15.6, "lethal_c": 11.1, "rule": "Tropical flats species: stress below 60 F; 52 F for 4+ days is lethal to many (BTT 2010 hydrostation account). Shift weight to deep refuges; warn users not to target cold-stressed fish."}
+
+**Rules note:** Bonefish are catch-and-release only in Florida; check FWC.
+
+**Rules-file sources:** [murchie2011](https://goldberglab.wisc.edu/pdf/P072.pdf); [btt2026](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/); [lombardo2020](https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: seagrass 0.9, channel_edge 0.7, marsh_edge 0.6, bridges 0.3, docks 0.2, hard_structure 0.2, inlet 0.2, oyster 0
+- Depth ft: 0 / 0.5-4 / 12; cold trigger 68 °F; confidence medium
+- Jan, Feb, Dec: After cold fronts bonefish drop off the shallow flats to deeper edges and channels where the water is warmer.
+- Jul, Aug: In the hottest weather bonefish feed on the flats early and late, then slip to deeper, cooler edges.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 21/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "bonefish"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.bonefish`
+- Science round patch: `tools/science_2026_12/changelog.json` → `bonefish`
+- Science summary (project files): `hotspots/science/species/bonefish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/release_and_regulations.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

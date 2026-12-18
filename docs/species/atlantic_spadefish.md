@@ -1,0 +1,131 @@
+# Atlantic spadefish (*Chaetodipterus faber*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/atlantic_spadefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Schooling fish of wrecks, artificial reefs, piers and live bottom from the nearshore out to about 100 ft. They are mainly a warm-season target in north Florida. They often feed up in the water column around structure.
+
+### Habitat and depth
+- Adults use nearshore and offshore rocky/live bottom, wrecks, artificial reefs and piers, in schools of a few to several hundred [scdnr_spade].
+- Wrecks and reefs at about 15-100 ft are typical (estimate in the evidence file).
+- Juveniles use estuaries, often over hard bottom and oyster reefs [scdnr_spade].
+
+### Water temperature
+- Distribution is "primarily temperature dependent", but no value is given [scdnr_spade].
+- In South Carolina they are present nearshore Apr-Nov; older fish overwinter deeper offshore or move south [scdnr_spade]. The app's SST range is an estimate.
+
+### Structure and bottom type
+- Wrecks, artificial reefs, piers and live bottom [scdnr_spade]. Platforms by extension (estimate).
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Statewide. Strong spring-summer pattern in NE, BIGBEND and PAN, matching the SC seasonality [scdnr_spade]; flatter year-round in SE and KEYS (estimate).
+- Young fish may stay at artificial reefs year-round [scdnr_spade].
+
+### Spawning
+- Spawns at the surface offshore, May-Sep, peak May-Jun (SC); both sexes mature by age 1 [scdnr_spade]. Florida timing not studied.
+
+### Forage
+- A daytime generalist: sponges, worms, tunicates, hydroids, soft corals, anemones, amphipods, algae and crustacean larvae, taken in the water column and off structure [scdnr_spade].
+- Also cannonball jellyfish (unsourced).
+
+### Fishing implications
+- Look for schools over wrecks and reefs in late spring and summer; they feed on growth attached to structure [scdnr_spade]. Small baits and chum near structure suit this diet (inference).
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 62 / opt 70-86 / max 90 (estimate, low).
+- Depth ft: min 5 / opt 15-100 / max 200 (medium).
+- Structure: vessel, reef_modules, concrete, metal, obstruction, charted_wreck, rock, hardbottom_polygon, wellhead (high; [scdnr_spade]).
+- Spawning months 5-9 [scdnr_spade].
+- Season weights (Jan-Dec; estimates):
+  - NE 0.2,0.2,0.3,0.6,0.9,1,1,1,0.9,0.7,0.4,0.2
+  - ECF 0.4,0.4,0.5,0.7,0.9,1,1,1,0.9,0.7,0.5,0.4
+  - SE 0.5,0.5,0.6,0.7,0.8,0.8,0.8,0.8,0.8,0.7,0.6,0.5
+  - KEYS 0.5,0.5,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.5,0.5
+  - SW 0.4,0.4,0.5,0.8,1,1,1,0.9,0.8,0.7,0.5,0.4
+  - BIGBEND 0.2,0.2,0.3,0.6,0.9,1,1,1,0.8,0.6,0.3,0.2
+  - PAN 0.1,0.1,0.2,0.5,0.9,1,1,1,0.8,0.5,0.2,0.1
+- Regulatory: none flagged.
+
+### Sources
+- [scdnr_spade] South Carolina DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990 and Bell 2005). https://dnr.sc.gov/marine/species/atlanticspadefish.html. (agency; verified this round: yes)
+- [hayse1990] Hayse JW. 1990. Feeding habits, age, growth, and reproduction of Atlantic spadefish Chaetodipterus faber in South Carolina. Fish Bull 88:67-83. No working URL. (peer_reviewed; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 5 / 15-100 / 200; confidence medium |
+| Water temp °F (min / best / max) | 62.1 / 70-86 / 90; cold kill -; confidence low |
+| Weights | sst 0.15, front 0.05, depth 0.3, struct 0.5 |
+| Structure | prefers vessel, reef_modules, concrete, metal, obstruction, charted_wreck, rock, hardbottom_polygon, wellhead; reach 0.75 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.2 |
+| ECF | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.4 |
+| SE | 0.5 | 0.5 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 |
+| KEYS | 0.5 | 0.5 | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 |
+| SW | 0.4 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 | 0.5 | 0.4 |
+| BIGBEND | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.8 | 0.6 | 0.3 | 0.2 |
+| PAN | 0.1 | 0.1 | 0.2 | 0.5 | 0.9 | 1 | 1 | 1 | 0.8 | 0.5 | 0.2 | 0.1 |
+
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 70-86°F water; presence is mostly temperature-driven, so warm months are best in the north.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 15-100 ft of water.
+- **structure:** Schools around wrecks, artificial reefs, piers and live bottom; spots near mapped structure score higher.
+- **season:** Mainly a warm-season fish in north Florida (about Apr-Nov); older fish move deeper or south in winter. Present longer in south Florida.
+
+**Forage:**
+- all year: sponges, tunicates, hydroids, polychaetes, amphipods, jellyfish (cannonballs)
+
+### Techniques in the app
+
+- Apr, May, Jun, Jul, Aug, Sep, Oct, all regions (low): Chum around wrecks and artificial reefs and fish small hooks with clam or pieces of cannonball jellyfish.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Habitat, spawning and seasonal presence are from South Carolina (scdnr_spade); the Florida season arrays and the temperature range are estimates.
+
+**Rules-file sources:** [scdnr_spade](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "atlantic_spadefish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `atlantic_spadefish`
+- Science summary (project files): `hotspots/science/species/atlantic_spadefish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
