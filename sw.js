@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v6-cobia-depth-shade-1';
+const VERSION = 'v7-cobia-terms-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -10,6 +10,7 @@ const MAX_CHART_TILES = 4000;
 const SHELL_FILES = [
   './',
   'index.html',
+  'terms.html',
   'css/app.css',
   'js/app.js',
   'js/geo.js',
