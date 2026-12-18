@@ -6,6 +6,7 @@ let S = null;          // packed structures
 let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
 let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 = land nearby
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
+let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
 const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
 const structCache = new Map();
@@ -60,6 +61,63 @@ function init(msg) {
       regionCell[i] = regionOf(C, lonCol[x], latRow[y]);
     }
   }
+  ({ dSteep, dBreak } = slopeDistances(msg.rules.scoring?.slope || {}));
+}
+
+// Bathymetric slope from the depth grid (ft per nm), then distance (nm) from every cell
+// to the nearest "steep" cell (drop-offs, humps, canyon walls at any depth) and to the
+// nearest "shelf break" cell (steep AND inside the region's shelf-edge depth band).
+// Thresholds live in rules.scoring.slope; two-pass chamfer distance transform.
+function slopeDistances(cfg) {
+  const W = GRID.width, H = GRID.height, N = W * H;
+  const thr = cfg.steep_ft_per_nm || {}, band = cfg.shelf_break_depth_ft || {};
+  const minDepth = cfg.min_depth_ft ?? 90, capNm = cfg.max_distance_nm ?? 15;
+  const ids = C.regions.map((r) => r.id);
+  const steep = new Uint8Array(N), brk = new Uint8Array(N);
+  const dyNm = GRID.step * 60;
+  for (let y = 1; y < H - 1; y++) {
+    const dxNm = dyNm * Math.cos(latRow[y] * Math.PI / 180);
+    for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x, d = depthCell[i];
+      if (!(d >= minDepth) || regionCell[i] < 0) continue;
+      const l = depthCell[i - 1], r = depthCell[i + 1], u = depthCell[i - W], b = depthCell[i + W];
+      if (!(l > 0 && r > 0 && u > 0 && b > 0)) continue; // next to land: grid edge effects, not a drop-off
+      const g = Math.hypot((r - l) / (2 * dxNm), (b - u) / (2 * dyNm));
+      const rid = ids[regionCell[i]];
+      if (g >= (thr[rid] ?? 80)) {
+        steep[i] = 1;
+        const [lo, hi] = band[rid] || [150, 1200];
+        if (d >= lo && d <= hi) brk[i] = 1;
+      }
+    }
+  }
+  const dt = (mask) => {
+    const D = new Float32Array(N).fill(Infinity);
+    for (let i = 0; i < N; i++) if (mask[i]) D[i] = 0;
+    const pass = (y0, y1, ys, x0, x1, xs) => {
+      for (let y = y0; y !== y1; y += ys) {
+        const dx = dyNm * Math.cos(latRow[y] * Math.PI / 180), dg = Math.hypot(dx, dyNm);
+        for (let x = x0; x !== x1; x += xs) {
+          const i = y * W + x;
+          let v = D[i];
+          const xp = x - xs, yp = y - ys;
+          if (xp >= 0 && xp < W) v = Math.min(v, D[i - xs] + dx);
+          if (yp >= 0 && yp < H) {
+            v = Math.min(v, D[yp * W + x] + dyNm);
+            if (xp >= 0 && xp < W) v = Math.min(v, D[yp * W + xp] + dg);
+            const xn = x + xs;
+            if (xn >= 0 && xn < W) v = Math.min(v, D[yp * W + xn] + dg);
+          }
+          D[i] = v;
+        }
+      }
+    };
+    pass(0, H, 1, 0, W, 1);
+    pass(H - 1, -1, -1, W - 1, -1, -1);
+    for (let i = 0; i < N; i++) if (D[i] > capNm) D[i] = Infinity;
+    return D;
+  };
+  return { dSteep: dt(steep), dBreak: dt(brk) };
 }
 
 // Fill SST gaps (narrow rivers, lagoons, sounds the satellite misses) from the nearest
@@ -98,6 +156,7 @@ function setInputs(msg) {
 function envAt(i, x, y, env) {
   env.lon = lonCol[x]; env.lat = latRow[y];
   env.region = regionCell[i]; env.depth = depthCell[i]; env.depthMin = depthMinCell[i];
+  env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN;
   let j;
   if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];

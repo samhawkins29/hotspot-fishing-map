@@ -1,0 +1,1584 @@
+{
+  "_new_sources": [
+    {
+      "id": "jenkins2009",
+      "citation": "Maki Jenkins KL, McBride RS. 2009. Reproductive biology of wahoo, Acanthocybium solandri, from the Atlantic coast of Florida and the Bahamas. Marine and Freshwater Research 60(9):893-897",
+      "url": "https://doi.org/10.1071/MF08211",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "iccatwah2021",
+      "citation": "Travassos P, Martins K, Beltrao T. 2021. Description of Wahoo (WAH). ICCAT Manual, chapter 2.1.10.10",
+      "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf",
+      "type": "agency"
+    },
+    {
+      "id": "sepulveda2011",
+      "citation": "Sepulveda CA, Aalbers SA, Ortega-Garcia S, Wegner NC, Bernal D. 2011. Depth distribution and temperature preferences of wahoo off Baja California Sur, Mexico. Marine Biology 158(4):917-926",
+      "url": "https://doi.org/10.1007/s00227-010-1618-y",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "richardson2009",
+      "citation": "Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fisheries Oceanography 18(6):402-418",
+      "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "rooker2012",
+      "citation": "Rooker JR, Simms JR, Wells RJD, Holt SA, Holt GJ, Graves JE, Furey NB. 2012. Distribution and habitat associations of billfish and swordfish larvae across mesoscale features in the Gulf of Mexico. PLoS ONE 7(4):e34180",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "kerstetter2011",
+      "citation": "Kerstetter DW, Bayse SM, Fenton J, Graves JE. 2011. Sailfish habitat utilization and vertical movements in the southern Gulf of Mexico and Florida Straits. Marine and Coastal Fisheries 3(1):353-365",
+      "url": "https://doi.org/10.1080/19425120.2011.623990",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "iccatwhm2013",
+      "citation": "Hoolihan J. 2013. Description of White marlin (WHM). ICCAT Manual, chapter 2.1.7",
+      "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf",
+      "type": "agency"
+    },
+    {
+      "id": "lerner2013",
+      "citation": "Lerner JD, Kerstetter DW, Prince ED, Talaue-McManus L, Orbesen ES, Mariano A, Snodgrass D, Thomas GL. 2013. Swordfish vertical distribution and habitat use in relation to diel and lunar cycles in the western North Atlantic. Transactions of the American Fisheries Society 142(1):95-104",
+      "url": "https://doi.org/10.1080/00028487.2012.720629",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "muhling2011",
+      "citation": "Muhling BA, Lamkin JT, Quattro JM, Smith RH, Roberts MA, Roffer MA, Ramirez K. 2011. Collection of larval bluefin tuna (Thunnus thynnus) outside documented western Atlantic spawning grounds. Bulletin of Marine Science 87(3):687-694",
+      "url": "https://doi.org/10.5343/bms.2010.1101",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "hmsefh2017",
+      "citation": "NOAA Fisheries. 2017. Final Amendment 10 to the 2006 Consolidated Atlantic HMS FMP: Essential Fish Habitat (final rule 82 FR 42329, 2017-09-07; bluefin Gulf spawning HAPC from the 100 m isobath to the EEZ, east to 82 W)",
+      "url": "https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf",
+      "type": "agency"
+    },
+    {
+      "id": "sutherland1980",
+      "citation": "Sutherland DF, Fable WA. 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Technical Memorandum NMFS-SEFC-12",
+      "url": "https://repository.library.noaa.gov/view/noaa/5385",
+      "type": "agency"
+    },
+    {
+      "id": "perkinson2018",
+      "citation": "Perkinson M, Darden T, Denson MR, Brenkert K, Reyier E, Whittington J, Young J. 2018. Determining the stock boundary between South Atlantic and Gulf of Mexico managed stocks of cobia through the use of telemetry and population genetics. NOAA CRP final report; SEDAR58-RD22",
+      "url": "https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics",
+      "type": "agency"
+    },
+    {
+      "id": "stormer2018",
+      "citation": "Stormer DG, Juanes F. 2018. Overwinter habitat use, feeding habits and energetics of juvenile bluefish in the northern Florida coastal ocean. Estuaries and Coasts 41(5):1422-1435",
+      "url": "https://doi.org/10.1007/s12237-018-0370-2",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "rider2021",
+      "citation": "Rider MJ, McDonnell LH, Hammerschlag N. 2021. Multi-year movements of adult and subadult bull sharks: philopatry, connectivity, and environmental influences. Aquatic Ecology",
+      "url": "https://doi.org/10.1007/s10452-021-09845-6",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "hare2012",
+      "citation": "Hare JA, Wuenschel MJ, Kimball ME. 2012. Projecting range limits with coupled thermal tolerance - climate change models: gray snapper along the U.S. East Coast. PLoS ONE 7(12):e52294",
+      "url": "https://doi.org/10.1371/journal.pone.0052294",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "trotter2025",
+      "citation": "Trotter A, Carroll J, Onorato G, Cook K, Ritch J, Pulver J, Stevens P. 2025. Changes in growth and timing of sex change in subtropical fishes as compensatory responses to a severe cold event in Florida. Marine and Coastal Fisheries 17:vtaf029",
+      "url": "https://doi.org/10.1093/mcfafs/vtaf029",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "heidmann2024",
+      "citation": "Heidmann SL, Nemeth RS, Biggs CR, Kadison E, Kojis BL. 2024. Diel movements and space use of Lutjanus analis at a spawning aggregation site (St Croix, USVI). Marine Ecology Progress Series 739:207-225",
+      "url": "https://int-res.com/articles/meps_oa/m739p207.pdf",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "trejo2021",
+      "citation": "Trejo-Martinez J, Brule T, Morales-Lopez N, Colas-Marrufo T, Sanchez-Crespo M. 2021. Reproductive strategy of a continental shelf lane snapper population from the southern Gulf of Mexico. Marine and Coastal Fisheries 13(2)",
+      "url": "https://doi.org/10.1002/mcf2.10142",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "gcoos_almaco",
+      "citation": "GCOOS RESTORE species profile: Almaco jack (page cites no references)",
+      "url": "https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/",
+      "type": "academic_other"
+    },
+    {
+      "id": "gsmfc_gtf",
+      "citation": "GSMFC. Summary table of gray triggerfish life history for the Gulf of Mexico",
+      "url": "https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf",
+      "type": "agency"
+    },
+    {
+      "id": "gsmfc_scamp",
+      "citation": "GSMFC. Gulf of Mexico habitat tables: Scamp (life-stage depth, temperature and habitat compilation)",
+      "url": "https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf",
+      "type": "agency"
+    },
+    {
+      "id": "koenig2017",
+      "citation": "Koenig CC, Bueno LS, Coleman FC, Cusick JA, Ellis RD, Kingon K, Locascio JV, Malinowski C, Murie DJ, Stallings CD. 2017. Diel, lunar, and seasonal spawning patterns of the Atlantic goliath grouper off Florida. Bulletin of Marine Science 93(2):391-406",
+      "url": "https://doi.org/10.5343/bms.2016.1013",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "ellis2023",
+      "citation": "Ellis RD, Koenig CC, Locascio JV, Malinowski CR, Coleman FC. 2023. Spawning migrations of the Atlantic goliath grouper along the Florida Atlantic coast. Fishes 8(8):398",
+      "url": "https://doi.org/10.3390/fishes8080398",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "vecchio2025",
+      "citation": "Vecchio JL, Finch MW, Spanik KR, Zimney A, Smart TI. 2025. Black sea bass Centropristis striata year class strength and spatial extent from two long-term surveys off the SE U.S. Atlantic coast. Fishes 10(2):53",
+      "url": "https://doi.org/10.3390/fishes10020053",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "safmc2018rp",
+      "citation": "SAFMC SSC/Snapper Grouper AP. 2018. Red porgy information document",
+      "url": "https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf",
+      "type": "agency"
+    },
+    {
+      "id": "gcoos_yellowedge",
+      "citation": "GCOOS RESTORE species profile: Yellowedge grouper (page cites no references)",
+      "url": "https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/",
+      "type": "academic_other"
+    },
+    {
+      "id": "blewett2014",
+      "citation": "Blewett DA, Stevens PW. 2014. Temperature variability in a subtropical estuary and implications for common snook, a cold-sensitive fish. Gulf of Mexico Science 32(1):44-54",
+      "url": "https://doi.org/10.18785/goms.3201.04",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "adams2012",
+      "citation": "Adams AJ, Hill JE, Kurth BN, Barbour AB. 2012. Effects of a severe cold event on the subtropical, estuarine-dependent common snook. Gulf and Caribbean Research 24(1):13-21",
+      "url": "https://doi.org/10.18785/gcr.2401.03",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "luo2019",
+      "citation": "Luo J, Ault JS, Ungar BT, Smith SG, Larkin MF, Davidson TN, Bryan DR, Farmer NA, Holt SA, Alford AS, Adams AJ, et al. 2020. Migrations and movements of Atlantic tarpon revealed by two decades of satellite tagging. Fish and Fisheries 21(2):290-318",
+      "url": "https://doi.org/10.1111/faf.12430",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "lombardo2020",
+      "citation": "Lombardo SM, Adams AJ, Danylchuk AJ, Luck CA, Ajemian MJ. 2020. Novel deep-water spawning patterns of bonefish (Albula vulpes), a shallow water fish. Marine Biology (numbers as reported in the FAU news release)",
+      "url": "https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "fwc_pomp_res",
+      "citation": "FWC FWRI: Florida pompano research (Gulf coast reproduction and age study)",
+      "url": "https://myfwc.com/research/saltwater/fish/pompano-permit/research/",
+      "type": "agency"
+    },
+    {
+      "id": "fitzhugh2008",
+      "citation": "Fitzhugh GR, Fable WA Jr, Trent WL. 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2)",
+      "url": "https://doi.org/10.18785/goms.2602.02",
+      "type": "peer_reviewed"
+    },
+    {
+      "id": "fwc_weakfish",
+      "citation": "FWC species profile: Weakfish",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/",
+      "type": "agency"
+    },
+    {
+      "id": "levesque2015",
+      "citation": "Levesque JC. 2015. Age, growth, and recruitment patterns of juvenile ladyfish (Elops sp.) from the east coast of Florida (USA). PeerJ 3:e1392",
+      "url": "https://doi.org/10.7717/peerj.1392",
+      "type": "peer_reviewed"
+    }
+  ],
+  "wahoo": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 17.5,
+      "opt_min": 22.2,
+      "opt_max": 28.0,
+      "max": 31.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 63.5,
+      "opt_min": 72.0,
+      "opt_max": 82.4,
+      "max": 87.8
+    },
+    "spawning": {
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "where": "Offshore along Florida's Atlantic coast and the northern Bahamas, and in the northern Gulf, within the top ~650 ft (200 m) of water; females spawn about every 5 days.",
+      "protected_sites_note": "None known."
+    },
+    "caveats": "The temperature range rests on 4 Florida-tagged fish plus a large Pacific tagging study (108 fish, average about 77°F), so treat it as a guide. Winter timing off NE Florida is backed by fishing magazines; other regions are rough. The 72-80°F core, 150-300 ft depth band and the link to snapper structure come from local captain advice.",
+    "sources": [
+      "theisen2012",
+      "fwri_efh_dw",
+      "sfm_jax",
+      "fs_ne_wahoo",
+      "crosscheck_r1",
+      "local_captain_2026",
+      "jenkins2009",
+      "iccatwah2021",
+      "sepulveda2011"
+    ],
+    "_changelog": "sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data)."
+  },
+  "sailfish": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 21.0,
+      "opt_min": 24.5,
+      "opt_max": 29.0,
+      "max": 32.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 69.8,
+      "opt_min": 76.1,
+      "opt_max": 84.2,
+      "max": 89.6
+    },
+    "spawning": {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "where": "Straits of Florida along Florida Current fronts and Keys frontal eddies, peak mid-July (larval surveys); West Florida Shelf and Straits used in Jul-Aug.",
+      "protected_sites_note": "None."
+    },
+    "why": {
+      "sst": "Usually found in about 76-84°F water, and tagged sailfish spent most of their time in that range.",
+      "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
+      "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
+      "depth": "Most often found in about 90-1500 ft of water.",
+      "structure": "Often bites along the outer reef edge, so a nearby reef or ledge adds a little.",
+      "season": "Peak off SE and east-central Florida from late fall to early spring; late spring to fall off NE Florida; Apr-Jun off the Panhandle and Jul-Aug on the west coast shelf."
+    },
+    "caveats": "The temperature range now comes from satellite-tagged sailfish in the Gulf and Florida Straits rather than a small catch study, but monthly patterns by region are rough.",
+    "sources": [
+      "rooker2016_sailfish",
+      "luo2015",
+      "um_floridacurrent",
+      "crosscheck_r1",
+      "kerstetter2011",
+      "richardson2009"
+    ],
+    "_changelog": "sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only)."
+  },
+  "blue_marlin": {
+    "spawning": {
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "where": "Straits of Florida (peak mid-July) and the northern Gulf near the Loop Current in Jun-Jul (larval surveys).",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "kraus2011",
+      "luo2015",
+      "lead_destin",
+      "crosscheck_r1",
+      "richardson2009",
+      "rooker2012"
+    ],
+    "_changelog": "spawning filled May-Sep, Straits of Florida peak mid-Jul, N Gulf Loop Current (richardson2009, rooker2012). SE/KEYS season proposals rejected (spawning-only evidence)."
+  },
+  "white_marlin": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 22.0,
+      "opt_min": 24.0,
+      "opt_max": 29.0,
+      "max": 31.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 71.6,
+      "opt_min": 75.2,
+      "opt_max": 84.2,
+      "max": 87.8
+    },
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "where": "Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May.",
+      "protected_sites_note": "None."
+    },
+    "why": {
+      "sst": "Best in about 75-84°F water and seldom where the surface is below about 72°F.",
+      "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
+      "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
+      "depth": "Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.",
+      "structure": "Not tied to bottom structure in this map.",
+      "season": "Florida season pattern is not well known; summer is best off the Panhandle."
+    },
+    "caveats": "Little Florida data: the temperature range comes from Atlantic tagging summarized by ICCAT, and the months are rough. Mostly in warm surface water, with dives to about 500-700 ft.",
+    "sources": [
+      "horodysky2004",
+      "luo2015",
+      "iccatwhm2013"
+    ],
+    "_changelog": "sst 68/73.4/82.4 -> 71.6/75.2/84.2F (SST>22C preference, 24-29C epipelagic; iccatwhm2013); spawning filled Apr-Jul off E Florida/Straits (iccatwhm2013). Season proposals rejected (spawning-only)."
+  },
+  "swordfish": {
+    "spawning": {
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "where": "Year-round, judging from larvae in the Gulf of Mexico near the Loop Current and in cold-core eddies; no aggregation sites known.",
+      "protected_sites_note": "None."
+    },
+    "caveats": "Day and night depths are well known from fish tagged off Miami. Surface temperature barely matters for daytime deep fishing, so it is not scored. The bottom-depth band is rough, and the map can't see steep drop-offs. A bright moon pushes swordfish deeper at night, so fish baits deeper around the full moon.",
+    "sources": [
+      "braun2019",
+      "dewar2011",
+      "seki2002",
+      "ncsg_moon",
+      "lerner2013",
+      "rooker2012"
+    ],
+    "_changelog": "spawning filled year-round (Gulf larvae; authors' inference, low; rooker2012); moon caveat reworded: fish deeper at night near full moon (lerner2013)."
+  },
+  "blackfin_tuna": {
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "where": "SE Florida peak May-Jun; Gulf peak Jun-Jul; begins at ~27 C. Exact spawning grounds are not documented.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "iccat_blf",
+      "lead_islamorada_hump"
+    ],
+    "_changelog": "BACKCHECK fail: pruzinsky2020 does not say where blackfin spawn (puts juveniles farther from the shelf break); removed 'offshore of the shelf break' from spawning.where and dropped pruzinsky2020 from sources."
+  },
+  "bluefin_tuna": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 18.0,
+      "opt_min": 22.0,
+      "opt_max": 27.0,
+      "max": 30.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 64.4,
+      "opt_min": 71.6,
+      "opt_max": 80.6,
+      "max": 86.0
+    },
+    "season": {
+      "NE": [
+        0.1,
+        0.1,
+        0.1,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.1
+      ],
+      "ECF": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "SE": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "KEYS": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "SW": [
+        0.02,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "BIGBEND": [
+        0.02,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "PAN": [
+        0.02,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ]
+    },
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "where": "Deep Gulf of Mexico beyond the 100 m (330 ft) isobath, inside the federal bluefin spawning HAPC that reaches east to 82 W; larvae also recorded in the Florida Straits.",
+      "protected_sites_note": "HMS rules apply; check current federal rules before targeting."
+    },
+    "why": {
+      "sst": "Spawning bluefin in the Gulf use about 75-81°F water and avoid water warmer than about 86°F.",
+      "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
+      "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
+      "depth": "Needs open water: best over bottom deeper than about 1500 ft, rarely over less than 600 ft.",
+      "structure": "Not tied to bottom structure in this map.",
+      "season": "Rare in Florida waters: passes through the Straits of Florida in winter into the Gulf, where it spawns far offshore in spring."
+    },
+    "caveats": "Little Florida data; included for completeness, so most areas score low. The temperature range comes from Gulf spawning studies and months are rough.",
+    "sources": [
+      "aoml2016",
+      "luo2015",
+      "hms_permit",
+      "muhling2011",
+      "hmsefh2017"
+    ],
+    "_changelog": "sst opt 68-78.8 -> 71.6-80.6F, max 81.0->86.0F (spawning from ~24C, larvae 25.1-26.3C, adults below ~30C; muhling2011; note this overrides the older aoml2016 81F cap); SE/KEYS Jan-Apr 0.02->0.05 (tagged fish enter Gulf via the Straits, muhling2011); spawning filled Apr-Jun, Gulf HAPC (muhling2011, hmsefh2017). PAN/SW/BIGBEND season proposals rejected (spawning timing / unverified)."
+  },
+  "king_mackerel": {
+    "season": {
+      "NE": [
+        0.1,
+        0.1,
+        0.1,
+        0.8,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.8,
+        0.8,
+        0.8,
+        0.1
+      ],
+      "ECF": [
+        0.5,
+        0.5,
+        0.55,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.7
+      ],
+      "SE": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        1.0,
+        1.0
+      ],
+      "KEYS": [
+        1.0,
+        1.0,
+        1.0,
+        0.7,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        1.0,
+        1.0
+      ],
+      "SW": [
+        0.6,
+        0.6,
+        0.6,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        0.6
+      ],
+      "BIGBEND": [
+        0.1,
+        0.1,
+        0.1,
+        0.4,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.4,
+        0.1
+      ],
+      "PAN": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.5,
+        0.05
+      ]
+    },
+    "sources": [
+      "safmc_kgm2018",
+      "iccat_kgm",
+      "gsmfc_kgm",
+      "noaa_mackerel",
+      "fwc_howtofish",
+      "ifas_charlotte_bait",
+      "crosscheck_r1",
+      "sutherland1980"
+    ],
+    "_changelog": "ECF Jan-Mar 0.4 -> 0.5/0.5/0.55 (tagged Gulf kings winter as far north as Ft. Pierce, sutherland1980). Proposed ECF summer upwelling dip not adopted (barile2013 gives no catch values)."
+  },
+  "cobia": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 18.0,
+      "opt_min": 20.0,
+      "opt_max": 29.0,
+      "max": 32.5
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 64.4,
+      "opt_min": 68.0,
+      "opt_max": 84.2,
+      "max": 90.5
+    },
+    "season": {
+      "NE": [
+        0.25,
+        0.2,
+        0.35,
+        0.55,
+        0.65,
+        0.8,
+        0.7,
+        0.6,
+        0.55,
+        0.5,
+        0.45,
+        0.3
+      ],
+      "ECF": [
+        0.8,
+        0.8,
+        0.7,
+        0.6,
+        0.5,
+        0.45,
+        0.55,
+        0.55,
+        0.35,
+        0.4,
+        0.6,
+        0.75
+      ],
+      "SE": [
+        0.6,
+        0.65,
+        0.8,
+        0.8,
+        0.65,
+        0.3,
+        0.2,
+        0.2,
+        0.25,
+        0.3,
+        0.45,
+        0.55
+      ],
+      "KEYS": [
+        0.9,
+        0.9,
+        0.85,
+        0.7,
+        0.5,
+        0.2,
+        0.2,
+        0.2,
+        0.25,
+        0.35,
+        0.55,
+        0.8
+      ],
+      "SW": [
+        0.35,
+        0.35,
+        0.6,
+        0.8,
+        0.75,
+        0.6,
+        0.55,
+        0.55,
+        0.6,
+        0.7,
+        0.5,
+        0.35
+      ],
+      "BIGBEND": [
+        0.05,
+        0.05,
+        0.25,
+        0.7,
+        0.9,
+        0.8,
+        0.6,
+        0.5,
+        0.6,
+        0.65,
+        0.25,
+        0.05
+      ],
+      "PAN": [
+        0.1,
+        0.1,
+        0.4,
+        0.7,
+        0.8,
+        0.7,
+        0.6,
+        0.55,
+        0.45,
+        0.35,
+        0.15,
+        0.1
+      ]
+    },
+    "why": {
+      "sst": "Florida-tagged cobia were mostly in 68-86°F water, best around 68-84°F, and rarely in water below about 64°F.",
+      "front": "Temperature breaks help a little because they gather bait.",
+      "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
+      "depth": "Spring 10-60 ft, summer 30-110 ft, fall 40-90 ft, winter deeper (50-150 ft, sometimes much deeper).",
+      "structure": "Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher.",
+      "season": "Winter off Cape Canaveral and in the Keys, a spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs."
+    },
+    "caveats": "East-coast monthly patterns and the temperature range come from Florida acoustic tagging (70 fish), which only sees fish near receivers. NE Florida winter fishing rests on one magazine report. The Panhandle spring run has been weaker since about 2014.",
+    "sources": [
+      "perkinson2019",
+      "crear2020",
+      "gottesman2024",
+      "ifas_franklin_cobia",
+      "ifas_escambia_cobia",
+      "crosscheck_r1",
+      "sedar95_rd07",
+      "cobia_run_2026",
+      "perkinson2018"
+    ],
+    "_changelog": "sst 66.2/69.8/80.6/91.4 -> 64.4/68.0/84.2/90.5F (Florida telemetry: most detections 20-30C, range 18.3-32.4C; replaces Chesapeake optimum); ECF/SE/KEYS seasons from Florida acoustic detections (Canaveral Jan-Feb peak, Sep-Oct absence; St Lucie/Jupiter Mar-May peak; Keys Apr-May arrivals) (perkinson2018)."
+  },
+  "bluefish": {
+    "season": {
+      "NE": [
+        1.0,
+        0.9,
+        0.85,
+        0.75,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.15,
+        0.3,
+        0.7,
+        0.9
+      ],
+      "ECF": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.8,
+        0.8
+      ],
+      "SE": [
+        0.6,
+        0.6,
+        0.6,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.6
+      ],
+      "KEYS": [
+        0.1,
+        0.1,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.1
+      ],
+      "SW": [
+        0.3,
+        0.3,
+        0.3,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.3
+      ],
+      "BIGBEND": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        0.3
+      ],
+      "PAN": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.4,
+        0.4
+      ]
+    },
+    "season_basis": "mixed",
+    "forage": [
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "items": [
+          "striped anchovy (main winter prey off north Florida)"
+        ]
+      },
+      {
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "items": [
+          "menhaden",
+          "mullet",
+          "other small schooling fish"
+        ]
+      }
+    ],
+    "spawning": {
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "where": "Offshore, Massachusetts through Florida, in seasonal cohorts; young fish wintering off north Florida hint at some local fall-winter spawning (inferred).",
+      "protected_sites_note": "None."
+    },
+    "why": {
+      "sst": "A cool-water fish in Florida: best about 61-72°F; it leaves when water gets much warmer.",
+      "front": "Temperature breaks help a little because they gather bait.",
+      "chlorophyll": "Water color is not used for this fish.",
+      "depth": "Most often found in about 0-40 ft of water.",
+      "structure": "Not tied to bottom structure in this map.",
+      "season": "A cool-season visitor, mainly Nov-Apr on the Atlantic side, with young bluefish peaking off NE Florida in January."
+    },
+    "sources": [
+      "asmfc_bluefish",
+      "fwc_gonecoastal2014",
+      "stormer2018"
+    ],
+    "_changelog": "NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred)."
+  },
+  "bull_shark": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 17.0,
+      "opt_min": 23.0,
+      "opt_max": 30.0,
+      "max": 34.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 62.6,
+      "opt_min": 73.4,
+      "opt_max": 86.0,
+      "max": 93.2
+    },
+    "sst_confidence": "medium",
+    "season_basis": "mixed",
+    "season": {
+      "NE": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.1,
+        0.1
+      ],
+      "ECF": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.3,
+        0.3
+      ],
+      "SE": [
+        0.85,
+        0.85,
+        0.75,
+        0.6,
+        0.5,
+        0.35,
+        0.3,
+        0.3,
+        0.3,
+        0.4,
+        0.7,
+        0.85
+      ],
+      "KEYS": [
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.65,
+        0.6,
+        0.5,
+        0.45,
+        0.4
+      ],
+      "SW": [
+        0.6,
+        0.6,
+        0.6,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "BIGBEND": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.1,
+        0.1
+      ],
+      "PAN": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.05,
+        0.05
+      ]
+    },
+    "why": {
+      "sst": "Adults are most common in about 73-86°F water and thin out below about 63°F.",
+      "front": "Temperature breaks matter little for this fish.",
+      "chlorophyll": "Water color is not used for this fish.",
+      "depth": "Most often found in about 3-40 ft of water.",
+      "structure": "Not tied to bottom structure in this map.",
+      "season": "Adults crowd Biscayne Bay and SE Florida in winter and spread to the Keys and Gulf coast in spring and summer, while young sharks use SW Florida rivers in summer."
+    },
+    "caveats": "Adult temperature and season patterns come from one Biscayne Bay tagging study (16 sharks); young-shark preferences come from SW Florida rivers, and adult habitat elsewhere is an estimate.",
+    "sources": [
+      "simpfendorfer2005",
+      "fwc_bocagrande",
+      "fwc_sharks",
+      "rider2021"
+    ],
+    "_changelog": "sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021)."
+  },
+  "gray_snapper": {
+    "sst_c": {
+      "lethal_min": null,
+      "min": 14.0,
+      "opt_min": 17.0,
+      "opt_max": 30.0,
+      "max": 33.0
+    },
+    "sst_f": {
+      "lethal_min": null,
+      "min": 57.2,
+      "opt_min": 62.6,
+      "opt_max": 86.0,
+      "max": 91.4
+    },
+    "why": {
+      "sst": "Grows best in water above about 63°F; below about 57°F they thin out or move on.",
+      "front": "Temperature breaks matter little for this fish.",
+      "chlorophyll": "Water color is not used for this fish.",
+      "depth": "Most often found in about 5-120 ft of water.",
+      "structure": "Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher.",
+      "season": "Year-round in south Florida; mostly warm months up north."
+    },
+    "caveats": "No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63°F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.",
+    "sources": [
+      "fwc_graysnapper",
+      "fwc_keys_guide",
+      "fwc_tampa_guide",
+      "fwc_wdr",
+      "hare2012",
+      "trotter2025"
+    ],
+    "_changelog": "sst opt_min 64.4->62.6F (17C growth threshold, hare2012); caveat notes few adult deaths in 2010 (trotter2025). Proposed lethal_min 11C and cold_rule not adopted (number only in unread wuenschel2012)."
+  },
+  "mutton_snapper": {
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "where": "Shelf-edge reef promontories at 10-30 m (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West); fish arrive about 2 days before the full moon, peak about 5 days after, and spawn in the afternoon.",
+      "protected_sites_note": "Riley's Hump is in a no-take reserve and Western Dry Rocks is closed part of the year. Info only; check current rules."
+    },
+    "why": {
+      "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
+      "front": "Temperature breaks matter little for this fish.",
+      "chlorophyll": "Water color is not used for this fish.",
+      "depth": "Most often found in about 30-120 ft of water.",
+      "structure": "Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher.",
+      "season": "Year-round in the Keys and SE Florida, gathering to spawn Apr-Jul around the full moon at protected sites."
+    },
+    "sources": [
+      "gcoos_mutton",
+      "fwc_keys_guide",
+      "fwc_wdr",
+      "crosscheck_r1",
+      "heidmann2024"
+    ],
+    "_changelog": "spawning May-Jul -> Apr-Jul with lunar window (arrive FM-2, peak FM+5) (heidmann2024 timing confirmed in BACKCHECK; fwc_wdr). Season KEYS/SE/ECF proposals rejected (spawning-only or unverified)."
+  },
+  "lane_snapper": {
+    "spawning": {
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "where": "Shelf hard bottom at about 23-85 ft (southern Gulf study, peaks May and July); aggregations reported near the Dry Tortugas at about 56-131 ft.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "fwc_keys_guide",
+      "trejo2021"
+    ],
+    "_changelog": "spawning filled Mar-Jul, peaks May/Jul, 7-26 m (trejo2021; Tortugas aggregations secondary). Proposed Aug not in source, dropped. ECF season proposal rejected (anecdote)."
+  },
+  "almaco_jack": {
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "where": "Deep reef promontories and the shelf edge; spring off SE Florida, summer to fall farther north (regional estimate).",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "oe_pulley2014",
+      "casazza2008",
+      "gcoos_almaco"
+    ],
+    "_changelog": "spawning filled Apr-Oct, spring in SE Florida (gcoos_almaco; profile cites no references, low)."
+  },
+  "gray_triggerfish": {
+    "spawning": {
+      "months": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer.",
+      "protected_sites_note": "None."
+    },
+    "forage": [
+      {
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "items": [
+          "bivalves (natural reefs)",
+          "barnacles (artificial reefs)",
+          "crabs",
+          "sea urchins",
+          "sand dollars",
+          "shrimp",
+          "worms",
+          "snails"
+        ]
+      }
+    ],
+    "sources": [
+      "fwc_triggerfish",
+      "gsmfc_gtf"
+    ],
+    "_changelog": "spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf)."
+  },
+  "scamp": {
+    "spawning": {
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "where": "Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m).",
+      "protected_sites_note": "Spawning sites are info only; Sebastian Pinnacles may lie in a federal protected area; check current rules."
+    },
+    "sources": [
+      "safmc_spawning",
+      "usgs_groupers_edge",
+      "gsmfc_scamp"
+    ],
+    "_changelog": "spawning Apr-Jun -> Mar-Jun (Gulf late Feb-early Jun, 60-100 m; gsmfc_scamp). SST proposal not adopted: the 14-28C range is bottom temperature, not SST."
+  },
+  "goliath_grouper": {
+    "season": {
+      "NE": [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        0.1,
+        0.08,
+        0.08,
+        0.1,
+        0.15,
+        0.15
+      ],
+      "ECF": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.35,
+        0.3,
+        0.3,
+        0.35,
+        0.4,
+        0.4
+      ],
+      "SE": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        1.0,
+        1.0,
+        0.9,
+        0.8,
+        0.8
+      ],
+      "KEYS": [
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "SW": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "BIGBEND": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "PAN": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "spawning": {
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "where": "High-relief rocky reefs, wrecks and towers at about 50-165 ft off Palm Beach-Martin (Jupiter) and Lee County, at night around the Aug-Oct new moons; east-coast fish migrate in from as far as southern Georgia. No spawning sites known on the Keys reef tract.",
+      "protected_sites_note": "Spawning aggregations, including the Jupiter-area wrecks and reefs, are info only."
+    },
+    "why": {
+      "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
+      "front": "Temperature breaks matter little for this fish.",
+      "chlorophyll": "Water color is not used for this fish.",
+      "depth": "Most often found in about 5-150 ft of water.",
+      "structure": "Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and ledges; spots near mapped structure score higher.",
+      "season": "Year-round on wrecks and ledges in south and SW Florida, with east-coast fish gathering off Jupiter to spawn in Aug-Oct."
+    },
+    "sources": [
+      "fwc_goliath",
+      "fwc_goliath_permit",
+      "fwc_keys_guide",
+      "fwc_redtide2005",
+      "koenig2017",
+      "ellis2023"
+    ],
+    "_changelog": "spawning Jul-Sep -> Aug-Oct new moons (Jul = migration), sites Jupiter/Palm Beach-Martin and Lee Co., not Keys reef tract (koenig2017, ellis2023); NE/ECF dip and SE Aug-Sep peak from acoustic tracking of spawning migrants (ellis2023)."
+  },
+  "black_sea_bass": {
+    "spawning": {
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "where": "Live bottom (Atlantic; peak near the end of March; southern stock does not migrate; model fit weaker south of 31.5 N).",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "safmc_spawning",
+      "vecchio2025"
+    ],
+    "_changelog": "spawning Mar-Apr -> Feb-May, peak late Mar (vecchio2025)."
+  },
+  "red_porgy": {
+    "spawning": {
+      "months": [
+        3,
+        4
+      ],
+      "where": "Outer-shelf live bottom (rocky outcrops, ledges); pairs spawn rather than forming aggregations; peak Mar-Apr.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "crosscheck_r1",
+      "safmc2018rp"
+    ],
+    "_changelog": "spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped."
+  },
+  "yellowedge_grouper": {
+    "spawning": {
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "where": "Shelf-edge and upper-slope reefs; Gulf season Feb-Nov with a Mar-Sep peak; spawning females off NC at about 525-640 ft.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "crosscheck_r1",
+      "gcoos_yellowedge"
+    ],
+    "_changelog": "spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references)."
+  },
+  "common_snook": {
+    "cold_rule": {
+      "stress_c": 15.6,
+      "lethal_c": 12.0,
+      "rule": "12-12.5 C is the onset of mass-mortality risk, not a hard presence cutoff (fish seen alive at 11.9 C). Below it, score open flats ~0 and keep deep canals, rivers, creeks and deep lower-estuary water (cold refuges) at half score with a cold-stress warning. In the Jan 2010 kill, deaths came where water stayed at or below 10 C (50 F) for 6+ h, mostly on open shallow flats; snook survived several days at 10-12 C (lab lethal 7.6-8.9 C)."
+    },
+    "caveats": "Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50°F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11°F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.",
+    "sources": [
+      "purtlebaugh2020",
+      "nsf_snook",
+      "btt2026",
+      "fwc_tampa_guide",
+      "crosscheck_r1",
+      "blewett2014",
+      "adams2012"
+    ],
+    "_changelog": "cold_rule text and caveats: actual 2010 kill trigger <=10C for >=6 h, survival days at 10-12C, lab 7.6-8.9C (blewett2014); 75.6% abundance drop (adams2012). Thresholds unchanged (evidence says keep 12C flag)."
+  },
+  "tarpon": {
+    "sst_c": {
+      "lethal_min": 11.1,
+      "min": 16.0,
+      "opt_min": 22.0,
+      "opt_max": 31.0,
+      "max": 35.0
+    },
+    "sst_f": {
+      "lethal_min": 52.0,
+      "min": 60.8,
+      "opt_min": 71.6,
+      "opt_max": 87.8,
+      "max": 95.0
+    },
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "where": "Continental slope at about 330-650 ft (100-200 m) south of the Keys in the Straits of Florida and about 125 mi (200 km) west of Boca Grande; at night around new and full moons.",
+      "protected_sites_note": "None."
+    },
+    "caveats": "Fish move north as water warms to about 79°F, but that is a migration cue, not a hard cutoff; satellite tags show winter fish mostly in 68-79°F water. The cold-kill value is a general one for tropical flats fish (about 52°F for 4+ days), not tarpon-specific.",
+    "sources": [
+      "btt2026",
+      "fwc_bocagrande",
+      "fwc_tampa_guide",
+      "fwc_handling",
+      "ncei_cwtg",
+      "crosscheck_r1",
+      "luo2019"
+    ],
+    "_changelog": "sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020)."
+  },
+  "bonefish": {
+    "spawning": {
+      "months": [],
+      "where": "Offshore: in the Bahamas, fish gather in big pre-spawning schools and dive at night to about 450 ft off the drop-off; Florida spawning sites are unpublished.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "murchie2011",
+      "btt2026",
+      "lombardo2020"
+    ],
+    "_changelog": "spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011."
+  },
+  "florida_pompano": {
+    "spawning": {
+      "months": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "where": "Near beaches and passes (FWC Gulf-coast study, spawning-ready fish Apr-Sep, peak spring and early summer); some spawning may be offshore (ripe fish at 54-60 m near DeSoto Canyon).",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "gilbert1986",
+      "fwc_tampa_guide",
+      "fwc_howtofish",
+      "crosscheck_r1",
+      "fwc_pomp_res"
+    ],
+    "_changelog": "spawning contradicted: Apr-Jun,Sep-Oct -> Feb-Sep (peak Mar-Jun), near beaches and passes (fwc_pomp_res)."
+  },
+  "gulf_flounder": {
+    "spawning": {
+      "months": [
+        10,
+        11,
+        12,
+        1
+      ],
+      "where": "Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "crosscheck_r1",
+      "fitzhugh2008"
+    ],
+    "_changelog": "spawning filled Oct-Jan, peak late Oct-Nov, offshore (fitzhugh2008). PAN/BIGBEND season proposal rejected (no catch data)."
+  },
+  "weakfish": {
+    "spawning": {
+      "months": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "where": "Nearshore and in estuaries.",
+      "protected_sites_note": "None."
+    },
+    "sources": [
+      "fwc_duval_guide",
+      "fwc_weakfish"
+    ],
+    "_changelog": "spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish)."
+  },
+  "ladyfish": {
+    "spawning": {
+      "months": [],
+      "where": "Offshore, with larvae drifting into estuaries; a long season is likely, since young fish recruit to the Indian River Lagoon year-round.",
+      "protected_sites_note": "None."
+    },
+    "caveats": "Little research on this fish; treated like other tropical inshore fish for cold risk. Two ladyfish species (Elops saurus and E. smithi) live on Florida's east coast, and older data can't tell them apart.",
+    "sources": [
+      "crosscheck_r1",
+      "levesque2015"
+    ],
+    "_changelog": "spawning.where filled (year-round juvenile recruitment, levesque2015; months left empty); caveat adds two Elops species (levesque2015)."
+  }
+}
