@@ -1,0 +1,123 @@
+# Almaco jack (*Seriola rivoliana*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/almaco_jack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Almaco are a deeper-water cousin of the amberjack. They hang around deep wrecks, reefs and drop-offs, and sometimes under Sargassum [gcoos_alm, current_values]. On SE US video they are tied to hard bottom [bacheler2016]. Florida-specific science is thin.
+
+### Habitat and depth
+- Mostly oceanic, but also coastal pelagic and around the bottom [gcoos_alm]. The GCOOS page cites no sources, so treat this as weak.
+- SE US video: seen on 17.8% of videos. Substrate and depth are both highly significant; 15.5% of deviance explained [bacheler2016].
+- Caribbean spawning groups at 820-985 ft (250-300 m) next to reef promontories [gcoos_alm].
+- Recorded in red grouper excavations at Pulley Ridge on the shelf edge [oe_pulley].
+
+### Water temperature
+- No source. The app's band is an estimate [current_values].
+
+### Structure and bottom type
+- Deep wrecks, ledges and reefs. Also found in Sargassum offshore [current_values, casazza2008]. A strong preference for high relief was proposed (estimate [reef_weights_review]).
+
+### Fronts, water color, current
+- Feeds in the water column. A token front weight (0.05) was proposed [reef_weights_review]. No direct evidence.
+
+### Where and when in Florida (by region)
+- All regions, at moderate levels. Regional weights are estimates [current_values].
+- SE Florida collections suggest spring spawning; South Atlantic collections suggest summer-fall [gcoos_alm].
+
+### Spawning
+- Estimated Apr-Nov regionally [gcoos_alm]. Caribbean aggregations in Oct-Nov.
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Look on deeper structure than amberjack: shelf-edge wrecks and ledges, about 100-400 ft (estimate [current_values]).
+
+
+### Sources
+- [gcoos_alm] GCOOS RESTORE species profile: Almaco jack (no references on page). https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/ (academic_other; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [oe_pulley] NOAA Ocean Explorer, Pulley Ridge 2014 log (red grouper excavations). https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html (agency; verified this round: no, round 1)
+- [casazza2008] Casazza TL. 2008. Fish communities of pelagic Sargassum, Gulf Stream off North Carolina. MS thesis, UNC Wilmington. URL not recorded (academic_other; verified this round: no)
+- [sedar49] SEDAR 49 DW-05 life history compilation. https://sedarweb.org/documents/sedar-49-dw-05-gulf-of-mexico-data-limited-species-life-history-compilation (agency; verified this round: no, not used for numbers)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 60 / 120-400 / 800; confidence low |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, front 0.05, depth 0.4, struct 0.5 |
+| Structure | prefers vessel, ledge, charted_wreck, metal, hardbottom_polygon, concrete, shipwreck, survey_hardbottom_station; reach 0.5 nm; relief strong |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| BIGBEND | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 100-400 ft of water.
+- **structure:** Hangs around sunken ships, wrecks, ledges, steel reefs and concrete rubble; spots near mapped structure score higher.
+- **season:** Offshore year-round.
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Vertical jigs or live bait near deep wrecks and ledges, often mixed in with amberjack.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** No good source was found for depth, temperature or season; these are best guesses.
+
+**Rules-file sources:** [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [casazza2008](https://core.ac.uk/download/149230643.pdf); [gcoos_almaco](https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/72 before, 72/72 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, spring in SE Florida (gcoos_almaco; profile cites no references, low). weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 60, 'opt_min': 100, 'opt_max': 400, 'max': 600} -> {'min': 60, 'opt_min': 120, 'opt_max': 400, 'max': 800}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "almaco_jack"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `almaco_jack`
+- Science summary (project files): `hotspots/science/species/almaco_jack.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

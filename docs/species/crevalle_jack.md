@@ -1,0 +1,131 @@
+# Crevalle jack (*Caranx hippos*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/crevalle_jack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Crevalle are tough generalists, found from fresh water out to about 330 ft and at 64-92.5 °F. They are in Florida year-round. Temperature only matters at the cold end; bait, inlets and estuaries matter more. Bigger fish tend to be deeper.
+
+### Habitat and depth
+- From fresh water to the shelf, to about 327 ft (100 m); larger fish deeper [flmnh_cj].
+
+### Water temperature
+- Adults at 64-92.5 °F (18-33.6 °C) [flmnh_cj].
+- The app's 69.8-87.8 °F optimum is an estimate.
+
+### Structure and bottom type
+- No evidence this round. The app's wreck/artificial-reef preference is angler-based.
+
+### Fronts, water color, current
+- No evidence. Found in salinities from fresh water to 43.8 ppt, most often above 30 ppt [flmnh_cj].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- SW: fished year-round [flmnh_cj]. Gulf generally in spring, summer and fall [flmnh_cj].
+- NE/ECF: fall peak (Sep-Nov) in the app, tied to the mullet run; that link is angler knowledge.
+- SE, KEYS: year-round in the app (estimate). BIGBEND/PAN: Apr-Oct (estimate).
+- No Florida tagging paper was found this round [coastal_evidence].
+
+### Spawning
+- Early March to early September, offshore along the SE Atlantic coast and in the Gulf Stream [flmnh_cj].
+
+### Forage
+- A daytime predator on fish, shrimp and other invertebrates [flmnh_cj]; mullet during the fall run (angler knowledge).
+
+### Fishing implications
+- Do not over-filter by temperature; look for bait, inlets and estuary mouths.
+- Bigger fish are more likely in deeper water [flmnh_cj].
+
+
+### Sources
+- [flmnh_cj] Florida Museum species profile: Crevalle jack. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/ (academic_other; verified this round: no, read 2026-12-17)
+- [coastal_evidence] evidence/coastal_pelagic.md, 2026-12-18 (no new crevalle sources found). (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 0-60 / 330; confidence medium |
+| Water temp °F (min / best / max) | 64.4 / 69.8-87.8 / 92.5; cold kill -; confidence medium |
+| Weights | sst 0.35, front 0.15, depth 0.2, struct 0.1 |
+| Structure | prefers vessel, concrete, charted_wreck; reach 1 nm |
+| Temperature breaks | weight 0.15, any side |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.2 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.6 |
+| SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.7 |
+| KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+
+NE: peak Sep, Oct, Nov; shown 8/12 months; ECF: peak Sep, Oct, Nov; shown 12/12 months; SE: peak Sep, Oct, Nov; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 70-88°F water; below about 64°F they thin out or move on.
+- **front:** Temperature breaks help a little because they gather bait.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 0-60 ft of water.
+- **structure:** Often feeds around sunken ships, concrete rubble and bridge spans and wrecks, so nearby structure adds a little.
+- **season:** Present year-round in south Florida; big schools follow the fall mullet run on the east coast.
+
+**Forage:**
+- all year: small fish, shrimp, invertebrates
+- Sep, Oct, Nov: mullet during the fall run
+
+### Techniques in the app
+
+- Sep, Oct, Nov, NE, ECF, SE (low): Follow the fall mullet run along beaches and inlets and throw topwater plugs or swimbaits into busting schools.
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Look for busting schools or birds near inlets, passes, bridges and beaches and cast topwater plugs, spoons or swimbaits.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** Temperature range and depth are well documented; the best range and how common it is by month are estimates, and the mullet-run link is angler knowledge.
+
+**Rules-file sources:** [flmnh_crevalle](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: inlet 1, bridges 0.8, channel_edge 0.7, hard_structure 0.6, docks 0.5, marsh_edge 0.4, seagrass 0.3, oyster 0.2
+- Depth ft: 0 / 2-25 / 60; cold trigger 64 °F; confidence low
+- Sep, Oct, Nov (NE, ECF, SE): Jacks tear into the fall mullet run at Atlantic inlets.
+- Jan, Feb, Dec (NE, ECF, BIGBEND, PAN): In north Florida winters jacks retreat to deep rivers, canals and warm water outflows.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 65/65 before, 70/70 after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "crevalle_jack"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.crevalle_jack`
+- Science summary (project files): `hotspots/science/species/crevalle_jack.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+<!-- live:end -->
