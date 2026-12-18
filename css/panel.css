@@ -107,3 +107,17 @@ body.hc .sp-item.sp-sub { border-color: #ffff00; }
 
 /* Keep list rows from peeking above the sticky search box when the panel scrolls */
 .panel .sp-search { top: -10px; padding-top: 14px; }
+
+/* one-of picker (base map) */
+.sp-pick-main { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; font-size: 1.08rem; }
+.sp-pick .sp-label { font-weight: 700; }
+.sp-seg { display: flex; border: 2px solid #9fb3bf; border-radius: 10px; overflow: hidden; }
+.sp-seg-btn {
+  flex: 1; min-height: 52px; border: none; border-left: 2px solid #9fb3bf; background: #fff; color: #10212b;
+  font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.sp-seg-btn:first-child { border-left: none; }
+.sp-seg-btn[aria-checked="true"] { background: var(--accent, #ff7a00); color: #000; font-weight: 800; }
+body.hc .sp-seg { border-color: #ffff00; border-width: 3px; }
+body.hc .sp-seg-btn { background: #000; color: #fff; border-color: #ffff00; }
+body.hc .sp-seg-btn[aria-checked="true"] { background: #ffff00; color: #000; }
