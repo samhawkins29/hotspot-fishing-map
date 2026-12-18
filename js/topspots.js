@@ -113,7 +113,8 @@ export function initTopSpots(map, opts) {
     if (open) {
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
-      if (!shown.length) h += `<p class="ts-note">${found.zones.length ? 'No top spots in view. Zoom out to see more.' : 'No top-rated water today. Tap the map for scores.'}</p>`;
+      if (!shown.length && hint) { /* the zoom-in hint says it all */ }
+      else if (!shown.length) h += `<p class="ts-note">${found.zones.length ? 'No top spots in view. Zoom out to see more.' : 'No top-rated water today. Tap the map for scores.'}</p>`;
       else {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';

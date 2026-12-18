@@ -32,8 +32,8 @@ const MAX_SPOTS = 5;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Habitat score (0..1) and parts for one cell. cell = { depth ft|NaN, grass 0..2, d: {feature: meters} } */
-export function habitatScore(R, spRule, month, cold, cell) {
-  const p = seasonalParams(spRule, month, cold);
+export function habitatScore(R, spRule, month, cold, cell, region = null) {
+  const p = seasonalParams(spRule, month, cold, region);
   const terms = [];
   for (const f of FEATURES) {
     const a = p.affinity[f] || 0;
@@ -58,19 +58,21 @@ export function habitatScore(R, spRule, month, cold, cell) {
 
 /** Affinity, depth and the reason text for this month (later seasonal entries override earlier ones). */
 const paramCache = new WeakMap();
-export function seasonalParams(spRule, month, cold) {
+export function seasonalParams(spRule, month, cold, region = null) {
   const m = cold ? 1 : month;
   let byM = paramCache.get(spRule);
   if (!byM) paramCache.set(spRule, (byM = new Map()));
-  if (!byM.has(m)) byM.set(m, buildParams(spRule, m));
-  return byM.get(m);
+  const key = `${region}|${m}`;
+  if (!byM.has(key)) byM.set(key, buildParams(spRule, m, region));
+  return byM.get(key);
 }
-function buildParams(spRule, m) {
+function buildParams(spRule, m, region) {
   const affinity = { ...spRule.affinity };
   let depth = { ...spRule.depth_ft };
   const why = [];
   for (const e of spRule.seasonal || []) {
     if (!e.months.includes(m)) continue;
+    if (region && e.regions && !e.regions.includes(region)) continue; // some patterns are regional
     Object.assign(affinity, e.affinity_override || {});
     if (e.depth_ft_override) depth = { ...depth, ...e.depth_ft_override };
     if (e.why) why.push(e.why);
@@ -117,18 +119,39 @@ export async function initInshore(map, opts) {
   function decodeTile(t, buf) {
     const dv = new DataView(buf);
     const R_ = dv.getUint32(0, true), N = dv.getUint32(4, true);
-    const gx = new Int32Array(N), gy = new Int32Array(N);
+    // tile-local column/row per cell (Uint16 keeps memory low on a tablet)
+    const lx = new Uint16Array(N), ly = new Uint16Array(N);
+    const runs = new Uint16Array(R_ * 3), runStart = new Uint32Array(R_), rowRun = new Int32Array(G.tile + 1).fill(-1);
     let k = 0;
     for (let r = 0; r < R_; r++) {
       const o = 8 + r * 6;
       const row = dv.getUint16(o, true), c0 = dv.getUint16(o + 2, true), n = dv.getUint16(o + 4, true);
-      for (let j = 0; j < n; j++) { gx[k] = t.tx * G.tile + c0 + j; gy[k] = t.ty * G.tile + row; k++; }
+      runs[r * 3] = row; runs[r * 3 + 1] = c0; runs[r * 3 + 2] = n; runStart[r] = k;
+      if (rowRun[row] < 0) rowRun[row] = r;
+      for (let j = 0; j < n; j++) { lx[k] = c0 + j; ly[k] = row; k++; }
     }
     const off = 8 + R_ * 6;
     const planes = index.channels.map((_, i) => new Uint8Array(buf, off + i * N, N));
-    const lookup = new Map();
-    for (let i = 0; i < N; i++) lookup.set(gy[i] * G.width + gx[i], i);
-    return { t, N, gx, gy, planes, lookup, scored: new Map() };
+    const ox = t.tx * G.tile, oy = t.ty * G.tile;
+    /** cell index for global grid x/y, or -1 */
+    const find = (gx, gy) => {
+      const row = gy - oy, col = gx - ox;
+      if (row < 0 || row >= G.tile || col < 0 || col >= G.tile) return -1;
+      for (let r = rowRun[row]; r >= 0 && r < R_ && runs[r * 3] === row; r++) {
+        const c0 = runs[r * 3 + 1];
+        if (col >= c0 && col < c0 + runs[r * 3 + 2]) return runStart[r] + col - c0;
+      }
+      return -1;
+    };
+    return { t, N, ox, oy, lx, ly, planes, find, scored: new Map() };
+  }
+  // keep at most MAX_TILES decoded tiles; drop the least recently used
+  const MAX_TILES = 10;
+  function touch(key) {
+    const p = tiles.get(key);
+    if (!p) return;
+    tiles.delete(key); tiles.set(key, p);
+    while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
   }
   const tilesIn = (w, s, e, n) => index.tiles.filter((t) => t.bbox[0] < e && t.bbox[2] > w && t.bbox[1] < n && t.bbox[3] > s);
 
@@ -182,7 +205,7 @@ export async function initInshore(map, opts) {
       else temp = 0.35 + 0.65 * trap(sstC, sp.sst, 0);
     }
     const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
-    const h = habitatScore(R, spRule, month, cold, cell);
+    const h = habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
     const score = Math.round(100 * season * h.hab * temp);
     if (!detail) return score;
     return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal: sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal, ...h };
@@ -196,11 +219,11 @@ export async function initInshore(map, opts) {
     // region and nearby water temperature per cell, worked out once per tile (and per SST image)
     if (!tile.reg) {
       tile.reg = new Uint8Array(tile.N);
-      for (let i = 0; i < tile.N; i++) tile.reg[i] = regionOf(C, lonOf(tile.gx[i]), latOf(tile.gy[i]));
+      for (let i = 0; i < tile.N; i++) tile.reg[i] = regionOf(C, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
     }
     if (tile.sstFor !== sstGrid) {
       tile.sst = new Float32Array(tile.N);
-      for (let i = 0; i < tile.N; i++) tile.sst[i] = sstNear(lonOf(tile.gx[i]), latOf(tile.gy[i]));
+      for (let i = 0; i < tile.N; i++) tile.sst[i] = sstNear(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
       tile.sstFor = sstGrid;
     }
     const pre = { reg: 0, sstF: NaN };
@@ -233,12 +256,13 @@ export async function initInshore(map, opts) {
     const s = Math.max(b.getSouth(), G.north - G.height * G.step), n = Math.min(b.getNorth(), G.north);
     const list = tilesIn(w, s, e, n);
     let loaded;
-    try { loaded = await Promise.all(list.map(loadTile)); } catch (err) { console.warn('inshore tiles unavailable', err); loaded = []; }
+    if (list.length > MAX_TILES) { hide(); last = null; spots = []; emit(); return; }
+    try { loaded = await Promise.all(list.map(loadTile)); list.forEach((t) => touch(t.f)); } catch (err) { console.warn('inshore tiles unavailable', err); loaded = []; }
     if (my !== seq) return;
     const x0 = Math.max(0, Math.floor((w - G.west) / G.step)), x1 = Math.min(G.width - 1, Math.ceil((e - G.west) / G.step));
     const y0 = Math.max(0, Math.floor((G.north - n) / G.step)), y1 = Math.min(G.height - 1, Math.ceil((G.north - s) / G.step));
     const W = x1 - x0 + 1, H = y1 - y0 + 1;
-    if (W <= 0 || H <= 0 || W * H > 6e6) { hide(); return; }
+    if (W <= 0 || H <= 0 || W * H > 6e6) { hide(); last = null; spots = []; emit(); return; }
     const score = new Uint8Array(W * H), best = new Uint8Array(W * H).fill(255);
     const month = hotspots.month;
     let any = false;
@@ -246,7 +270,7 @@ export async function initInshore(map, opts) {
       ids.forEach((id, si) => {
         const sc = scoreTile(tile, id, month);
         for (let i = 0; i < tile.N; i++) {
-          const x = tile.gx[i] - x0, y = tile.gy[i] - y0;
+          const x = tile.ox + tile.lx[i] - x0, y = tile.oy + tile.ly[i] - y0;
           if (x < 0 || y < 0 || x >= W || y >= H) continue;
           const k = y * W + x;
           if (best[k] === 255 || sc[i] > score[k]) { score[k] = sc[i]; best[k] = si; }
@@ -315,8 +339,8 @@ export async function initInshore(map, opts) {
     for (const t of tilesIn(lon - 1e-6, lat - 1e-6, lon + 1e-6, lat + 1e-6)) {
       const p = tiles.get(t.f);
       if (!p || !p.resolved) continue;
-      const i = p.resolved.lookup.get(gy * G.width + gx);
-      if (i != null) return { tile: p.resolved, i, lon: lonOf(gx), lat: latOf(gy) };
+      const i = p.resolved.find(gx, gy);
+      if (i >= 0) return { tile: p.resolved, i, lon: lonOf(gx), lat: latOf(gy) };
     }
     return null;
   }
@@ -343,7 +367,7 @@ export async function initInshore(map, opts) {
   /** Info-sheet HTML for a tap, plus the ids it covered (so the offshore card can skip them). */
   async function explainAt(lon, lat) {
     const ids = activeIds();
-    if (!ids.length) return null;
+    if (!ids.length || !visible()) return null;
     const t = tilesIn(lon - 1e-6, lat - 1e-6, lon + 1e-6, lat + 1e-6)[0];
     if (!t) return null;
     try { await loadTile(t); } catch { return null; }
@@ -375,11 +399,25 @@ export async function initInshore(map, opts) {
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
       if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+      h += cardExtras(raw, r.region, hotspots.month);
       h += '</div>';
     }
+    const links = (rules.regulations_reminder?.links || []).slice(0, 2);
+    h += `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
     h += '</div>';
     return { html: h, ids: results.map((x) => x.id) };
+  }
+
+  // same extras as the offshore card: what they eat now, how people catch them, releasing
+  function cardExtras(raw, region, month) {
+    const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
+    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
+    let h = '';
+    if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
+    if (tech.length) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+    return h;
   }
 
   function emit() { listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }

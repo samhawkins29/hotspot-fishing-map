@@ -239,7 +239,8 @@ for band in ('harbour', 'approach', 'coastal'):
         draw_any(hard_i, [f for f in feats if cat(f).lower() in HARD
                           or ((f.get('properties') or {}).get('CONDTN') in (2, '2', 'ruined') and cat(f).lower() not in DOCK)])
     draw_any(docks_i, load(f'enc/{band}_pilpnt.geojson'))
-    draw_any(docks_i, load(f'enc/{band}_morfac_point.geojson'))
+    draw_any(docks_i, [f for f in load(f'enc/{band}_morfac_point.geojson')
+                       if (f.get('properties') or {}).get('CATMOR') in ('dolphin', 'bollard', 'post or pile', 'pile')])
     draw_any(bridge_i, load(f'enc/{band}_bridge_line.geojson'))
     draw_any(bridge_i, load(f'enc/{band}_bridge_area.geojson'))
 draw_any(bridge_i, [f for f in load('enc/harbour_pylons_point.geojson')
@@ -262,11 +263,15 @@ inlets = arr(inl)
 
 # channel edges: a fast depth change next to the cell (3 x 3 window), or a dredged channel border
 dfill = np.where(water, depth, np.nan)
-dmax = ndimage.maximum_filter(np.nan_to_num(dfill, nan=-1), size=3)
-dmin = ndimage.minimum_filter(np.nan_to_num(dfill, nan=999), size=3)
+# Chart depths are band midpoints (3-6 ft band ~4.4 ft, 6-12 ft ~8.9 ft, 12-18 ft ~14.8 ft), so one
+# band step is not a drop-off. Count a cell when a direct neighbour (about 200 m away) is at least
+# 6 ft deeper or shallower: a flat next to 12+ ft, a drying bar next to 6-12 ft, or a deep channel wall.
+cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+dmax = ndimage.maximum_filter(np.nan_to_num(dfill, nan=-1), footprint=cross)
+dmin = ndimage.minimum_filter(np.nan_to_num(dfill, nan=999), footprint=cross)
 dr = arr(dredged)
 dr_edge = dr & ~ndimage.binary_erosion(dr)
-edge = water & (((dmax - dmin) >= 5) & (dmax >= 6) | dr_edge)
+edge = water & ((((dmax - depth) >= 6) | ((depth - dmin) >= 6)) & (dmax >= 6) | dr_edge)
 log('channel edge cells', int(edge.sum()))
 
 
