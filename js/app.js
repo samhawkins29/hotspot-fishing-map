@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
-import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
+import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
@@ -10,6 +11,9 @@ import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initCobiaRun } from './cobia-run.js';
+import { showSafetyNote } from './safety.js';
+
+showSafetyNote();
 
 // ---------------------------------------------------------------------------
 // Config
@@ -39,6 +43,27 @@ const CATEGORY_LABELS = {
   natural_bottom: 'Natural bottom',
 };
 
+// Rainbow depth shading (log depth scale, so the 30-600 ft fishing range gets most of the colors)
+const DEPTH_SHADE_KEY = [[10, '#d7191c'], [30, '#f46d43'], [60, '#fdae61'], [100, '#e6f598'], [150, '#66c2a5'], [200, '#26a6c9'], [300, '#3a7bd5'], [600, '#3f3fb8'], [1500, '#5a1f9a'], [3000, '#2b0a4f']];
+const DS_MIN = Math.log10(10), DS_MAX = Math.log10(3000);
+const depthShadeLUT = makeLUT(DEPTH_SHADE_KEY.map(([ft, c]) => [(Math.log10(ft) - DS_MIN) / (DS_MAX - DS_MIN), c]), 255);
+async function renderDepthShade() {
+  if (map.getLayer('depthshade')) return;
+  let g = getDepthGrid();
+  if (!g) g = await loadDepthGrid().catch(() => null);
+  if (!g || map.getLayer('depthshade')) return;
+  const color = (i) => {
+    const d = g.values[i];
+    if (!d) return 0;
+    const t = (Math.log10(Math.max(10, Math.min(3000, d))) - DS_MIN) / (DS_MAX - DS_MIN);
+    return depthShadeLUT[Math.round(t * 255)];
+  };
+  const rendered = renderMercator({ north: g.north, south: g.south, west: g.west, east: g.east, width: g.width, height: g.height }, color);
+  showCanvas(map, 'depthshade', rendered, map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined, { 'raster-resampling': 'linear', 'raster-fade-duration': 0 });
+  const l = LAYERS.find((x) => x.id === 'depthshade');
+  if (l) applyLayer(l);
+}
+
 // Layer registry: one entry per toggle/opacity row in the Layers panel.
 const LAYERS = [
   {
@@ -51,6 +76,13 @@ const LAYERS = [
     note: '100, 200, 600, 1000 and 1500 ft lines.',
     swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
+  },
+  {
+    id: 'depthshade', label: 'Rainbow depth shading', on: false, opacity: 0.5,
+    note: 'Colors the bottom by depth: red and yellow shallow, green around 100-200 ft, blue and purple deep. Off by default; the contour lines stay on.',
+    swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
+    parts: [['depthshade', 'raster-opacity', 1]],
+    render: renderDepthShade,
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
@@ -320,6 +352,7 @@ function persistLayer(l) {
 }
 
 function applyLayer(l) {
+  if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!map.isStyleLoaded() && !map.loaded()) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
@@ -378,7 +411,7 @@ map.on('moveend', () => {
 function buildPanel() {
   const mapItems = LAYERS.map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : '',
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
       l.on = on;
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
