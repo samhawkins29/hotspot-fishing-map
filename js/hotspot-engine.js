@@ -10,8 +10,8 @@ export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east:
 
 const CONF_NAMES = ['low', 'medium', 'high'];
 const CONF_LEVEL = { low: 0, medium: 1, high: 2 };
-const FACTOR_KEYS = ['sst', 'front', 'chl', 'depth', 'struct'];
-const WHY_KEY = { sst: 'sst', front: 'front', chl: 'chlorophyll', depth: 'depth', struct: 'structure' };
+const FACTOR_KEYS = ['sst', 'front', 'chl', 'depth', 'struct', 'slope'];
+const WHY_KEY = { sst: 'sst', front: 'front', chl: 'chlorophyll', depth: 'depth', struct: 'structure', slope: 'slope' };
 const NOTAKE_RE = /no-take|no take|no fishing|fishing is prohibited/i;
 
 export const confName = (lvl) => CONF_NAMES[Math.max(0, Math.min(2, lvl))];
@@ -59,19 +59,26 @@ export function compileRules(rules) {
     return {
       id: sp.id, raw: sp, common: sp.common_name, group: sp.group, zones: sp.zones || [],
       inshore: (sp.zones || []).includes('inshore'),
-      w: { sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0 },
+      w: { sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0, slope: sp.slope?.target ? (w.slope || 0) : 0 },
       sst: usesSst ? sp.sst_c : null,
       lethal: sp.sst_c?.lethal_min ?? null,
       coldRule: !!sp.cold_rule,
       depth: sp.depth_ft,
+      // optional per-region depth bands (Atlantic and Gulf shelves differ a lot)
+      depthByRegion: regions.map((r) => sp.depth_ft_by_region?.[r.id] || null),
+      depthGateMax: sp.depth_ft?.gate_max !== false,
       seasonalDepth: sp.seasonal_depth || null,
       frontSide: sp.front?.side || 'any',
+      frontFloor: sp.front?.floor ?? 0.5,
+      slope: sp.slope?.target ? { target: sp.slope.target, decayNm: sp.slope.decay_nm || 2, maxNm: sp.slope.max_distance_nm || 8, floor: sp.slope.floor ?? 0.4 } : null,
       chlPref: sp.chlorophyll?.preferred_mg_m3 || null,
       chlEdgeW: sp.chlorophyll?.edge_weight || 0,
       struct: {
         preferred: new Set(st.preferred_types || []), avoid: new Set(st.avoid_types || []),
         maxNm: st.max_distance_nm || 0, decayNm: st.decay_nm || (st.max_distance_nm ? st.max_distance_nm / 3 : 0),
         floor: st.floor ?? 0.3,
+        relief: st.relief_pref || 'none',
+        typeMult: st.type_multiplier || null,  // e.g. natural hard bottom over modules for red grouper
       },
       season: seasonByRegion,
       conf: CONF_LEVEL[sp.overall_confidence] ?? 1,
@@ -84,6 +91,8 @@ export function compileRules(rules) {
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
+    posErr: structCfg.position_error_nm || {}, density: structCfg.density_bonus || { per_candidate: 0.05, cap: 0.15 },
+    relief: structCfg.relief_scaling || null,
     minScore: sc.display?.min_score_to_show ?? 40,
     classes: sc.display?.classes || [{ min: 40, label: 'fair' }, { min: 60, label: 'good' }, { min: 75, label: 'very good' }],
     coldRefugeFt: sc.gates?.cold_refuge_depth_ft ?? 6,
@@ -124,7 +133,7 @@ export function classOf(C, score) {
 // v2 structure types score like their closest rated type (chart notes are also down-weighted by confidence)
 const TYPE_ALIAS = {
   mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef',
-  survey_hardbottom_station: 'hardbottom_polygon', charted_coral_bottom: 'patch_reef',
+  charted_coral_bottom: 'patch_reef',
   charted_rock_bottom: 'rock', charted_hard_bottom: 'unverified_reef_site',
 };
 
@@ -133,6 +142,7 @@ export function packStructures(fc) {
   const n = fc.features.length;
   const lon = new Float32Array(n), lat = new Float32Array(n), depth = new Float32Array(n);
   const type = new Uint8Array(n), conf = new Uint8Array(n), notake = new Uint8Array(n);
+  const relief = new Float32Array(n);
   const typeNames = [];
   const typeIdx = new Map();
   const names = new Array(n);
@@ -148,10 +158,12 @@ export function packStructures(fc) {
     conf[i] = CONF_LEVEL[p.confidence] ?? 1;
     notake[i] = p.regulation_note && NOTAKE_RE.test(p.regulation_note) ? 1 : 0;
     names[i] = p.name || '';
+    relief[i] = Number.isFinite(p.relief_ft) ? p.relief_ft : NaN;
   });
-  return { n, lon, lat, depth, type, conf, notake, typeNames, names };
+  return { n, lon, lat, depth, type, conf, notake, typeNames, names, relief };
 }
 
+const NATURAL = new Set(['ledge', 'coral_reef', 'patch_reef', 'rock', 'hardbottom_polygon', 'survey_hardbottom_station', 'charted_hard_bottom', 'unverified_reef_site']);
 const BUCKET = 0.02;
 const CELL_HALF_NM = 0.25;
 /** Bucket index of the candidate structures for one species. */
@@ -160,11 +172,14 @@ export function buildStructIndex(C, sp, S) {
   if (!(sp.w.struct > 0) || !(st.maxNm > 0)) return null;
   const confByLevel = [C.confFactor.low ?? 0.6, C.confFactor.medium ?? 0.85, C.confFactor.high ?? 1];
   const keep = [];
+  // structure depth filter: the widest band over the species' regional bands
+  let dMin = sp.depth.min, dMax = sp.depth.max;
+  for (const b of sp.depthByRegion) if (b) { dMin = Math.min(dMin, b.min); dMax = Math.max(dMax, b.max); }
   for (let i = 0; i < S.n; i++) {
     const t = S.typeNames[S.type[i]];
     if (!st.preferred.has(t) || st.avoid.has(t) || S.notake[i]) continue;
     const d = S.depth[i];
-    if (Number.isFinite(d) && (d < sp.depth.min || d > sp.depth.max)) continue;
+    if (Number.isFinite(d) && (d < dMin || d > dMax)) continue;
     keep.push(i);
   }
   const bw = Math.ceil((GRID.east - GRID.west) / BUCKET) + 1, bh = Math.ceil((GRID.north - GRID.south) / BUCKET) + 1;
@@ -179,9 +194,23 @@ export function buildStructIndex(C, sp, S) {
   const fill = counts.slice(0, -1);
   const items = new Int32Array(keep.length);
   keep.forEach((i, j) => { if (key[j] >= 0) items[fill[key[j]]++] = i; });
-  const k0 = new Float32Array(S.n);
-  for (const i of keep) k0[i] = (C.typeQuality[S.typeNames[S.type[i]]] ?? 0.5) * confByLevel[S.conf[i]];
-  return { bw, bh, start: counts, items, k0, maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3 };
+  const k0 = new Float32Array(S.n), err = new Float32Array(S.n);
+  const rs = C.relief?.[st.relief];  // tall wrecks outrank low modules for species that want relief
+  for (const i of keep) {
+    const t = S.typeNames[S.type[i]];
+    let k = (C.typeQuality[t] ?? 0.5) * confByLevel[S.conf[i]] * (st.typeMult?.[t] ?? 1);
+    if (rs) {
+      const h = S.relief?.[i];
+      const miss = C.relief.missing || {};
+      const f = Number.isFinite(h) ? rs.base + (1 - rs.base) * Math.min(1, h / rs.full_at_ft)
+        : (miss[t] ?? (NATURAL.has(t) ? miss.natural : miss.other) ?? 0.85);
+      k *= f;
+    }
+    k0[i] = Math.min(1, k);
+    err[i] = C.posErr[t] || 0;  // rounded survey positions: allow for their position error
+  }
+  return { bw, bh, start: counts, items, k0, err, maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,
+    dPer: C.density.per_candidate ?? 0.05, dCap: C.density.cap ?? 0.15 };
 }
 
 /** K (0..1) and the best structure index near lon/lat. */
@@ -202,7 +231,7 @@ export function structK(idx, S, lon, lat, out) {
         // distance to the cell's footprint, not its centre: a reef anywhere inside a
         // ~0.6 nm cell counts as on it (half a cell is about 0.25 nm)
         const raw = Math.sqrt(dx * dx + dy * dy);
-        const d = Math.max(0, raw - CELL_HALF_NM);
+        const d = Math.max(0, raw - CELL_HALF_NM - idx.err[i]);
         if (d > idx.maxNm) continue;
         count++;
         const k = idx.k0[i] * Math.exp(-d / idx.L);
@@ -210,7 +239,7 @@ export function structK(idx, S, lon, lat, out) {
       }
     }
   }
-  const K = count ? Math.min(1, kmax + Math.min(0.15, 0.05 * (count - 1))) : 0;
+  const K = count ? Math.min(1, kmax + Math.min(idx.dCap, idx.dPer * (count - 1))) : 0;
   out.k = K;
   return K;
 }
@@ -230,14 +259,15 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (season <= 0) return null;
   const depth = env.depth;
   if (!(depth > 0)) return null;
-  const D = sp.depth;
-  if (depth < D.min || depth > D.max) return null;
+  const D = sp.depthByRegion[env.region] || sp.depth;
+  const gateMax = D.gate_max ?? sp.depthGateMax;
+  if (depth < D.min || (gateMax && depth > D.max)) return null;
   // shallowest water right around the cell must also clear the minimum (grid error margin)
   // (offshore fish only: inshore fish with shallow minimums belong right against the shore)
   if (D.min >= 60 && Number.isFinite(env.depthMin) && env.depthMin < D.min + 10) return null; // +10 ft: grid vs chart error near drop-offs
   let conf = sp.conf;
   let dropped = false;
-  const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN };
+  const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN, slope: NaN };
   const sstC = Number.isFinite(env.sstF) ? (env.sstF - 32) * 5 / 9 : NaN;
 
   let gateLethal = 1;
@@ -257,8 +287,12 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (Number.isFinite(env.front)) {
       let F = Math.abs(env.front);
       if ((sp.frontSide === 'warm' && env.front < 0) || (sp.frontSide === 'cold' && env.front > 0)) F *= 0.6;
-      S_.front = 0.5 + 0.5 * F;
-    } else dropped = true;
+      S_.front = sp.frontFloor + (1 - sp.frontFloor) * F;
+    } else {
+      // unknown (cloud gap): the old neutral 0.5, so a gap never beats water measured with no front
+      S_.front = Math.max(sp.frontFloor, 0.5);
+      dropped = true;
+    }
   }
   let inMask = false;
   if (sp.w.chl > 0) {
@@ -274,10 +308,19 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   }
   let opt = D;
   if (sp.seasonalDepth) {
-    const sd = sp.seasonalDepth.find((x) => x.months.includes(month));
+    const rid = C.regions[env.region]?.id;
+    const sd = sp.seasonalDepth.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(rid)));
     if (sd) opt = { min: D.min, opt_min: sd.opt_min, opt_max: sd.opt_max, max: D.max };
   }
-  if (sp.w.depth > 0) S_.depth = trap(depth, opt, 0.2);
+  if (sp.w.depth > 0) S_.depth = depth > D.max ? 0.2 : trap(depth, opt, 0.2);
+  if (sp.w.slope > 0) {
+    // distance (nm) to steep bottom / the shelf break, precomputed from the depth grid
+    const d = sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep;
+    if (Number.isFinite(d)) {
+      const K = d <= sp.slope.maxNm ? Math.exp(-d / sp.slope.decayNm) : 0;
+      S_.slope = sp.slope.floor + (1 - sp.slope.floor) * K;
+    } else S_.slope = sp.slope.floor;
+  }
   const so = { k: 0, best: -1, d: Infinity };
   if (sp.w.struct > 0) {
     const K = structK(structIdx, S, env.lon, env.lat, so);
@@ -296,7 +339,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf };
-  return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped };
+  return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+    slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
 // ---------------------------------------------------------------------------
@@ -314,6 +358,7 @@ function limitingText(sp, k, r) {
       return r.structDist > 0.55 ? 'the nearest mapped reef or wreck is a short run away' : 'the structure here is a weaker or less certain match for them';
     case 'front': return 'no strong temperature break nearby';
     case 'chl': return 'water color not ideal for them';
+    case 'slope': return 'well away from the drop-off they like';
     default: return k;
   }
 }

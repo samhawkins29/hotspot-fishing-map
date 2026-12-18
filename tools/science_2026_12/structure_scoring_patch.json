@@ -1,0 +1,37 @@
+{
+ "type_quality": {
+  "reef_modules": 0.75,
+  "concrete": 0.85,
+  "survey_hardbottom_station": 0.95
+ },
+ "remove_alias": [
+  "survey_hardbottom_station"
+ ],
+ "position_error_nm": {
+  "survey_hardbottom_station": 0.3,
+  "charted_hard_bottom": 0.2,
+  "charted_wreck": 0.05
+ },
+ "density_bonus": {
+  "per_candidate": 0.03,
+  "cap": 0.09,
+  "min_separation_nm": 0.1
+ },
+ "relief_scaling": {
+  "moderate": {
+   "base": 0.85,
+   "full_at_ft": 20
+  },
+  "strong": {
+   "base": 0.65,
+   "full_at_ft": 20
+  },
+  "missing": {
+   "vessel": 0.95,
+   "charted_wreck": 0.9,
+   "natural": 1.0,
+   "other": 0.85
+  }
+ },
+ "basis_fix": "Residency 0.79 is gag (Collins 2017), not red snapper; red snapper: 0 of 197 off-structure ROV stations (Bacheler 2025), mean 19 m from the reef (Piraino 2011)."
+}

@@ -1,0 +1,227 @@
+{
+ "wahoo": [
+  "sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data).",
+  "weights {'sst': 0.3, 'front': 0.25, 'chl': 0.05, 'depth': 0.25, 'struct': 0.2} -> {'sst': 0.3, 'front': 0.2, 'chl': 0.1, 'depth': 0.1, 'slope': 0.2, 'struct': 0.1}; depth {'min': 100, 'opt_min': 150, 'opt_max': 600, 'max': 6000} -> {'min': 100, 'opt_min': 130, 'opt_max': 600, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4"
+ ],
+ "sailfish": [
+  "sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only).",
+  "weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35"
+ ],
+ "blue_marlin": [
+  "spawning filled May-Sep, Straits of Florida peak mid-Jul, N Gulf Loop Current (richardson2009, rooker2012). SE/KEYS season proposals rejected (spawning-only evidence).",
+  "weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'slope': 0.1, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 400, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35"
+ ],
+ "white_marlin": [
+  "sst 68/73.4/82.4 -> 71.6/75.2/84.2F (SST>22C preference, 24-29C epipelagic; iccatwhm2013); spawning filled Apr-Jul off E Florida/Straits (iccatwhm2013). Season proposals rejected (spawning-only).",
+  "weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.278, 'front': 0.278, 'chl': 0.167, 'depth': 0.111, 'slope': 0.167, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 330, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35"
+ ],
+ "swordfish": [
+  "spawning filled year-round (Gulf larvae; authors' inference, low; rooker2012); moon caveat reworded: fish deeper at night near full moon (lerner2013).",
+  "weights {'sst': 0.0, 'front': 0.15, 'chl': 0.05, 'depth': 0.8, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.263, 'chl': 0.105, 'depth': 0.474, 'slope': 0.158, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1200, 'opt_max': 2400, 'max': 25000} -> {'min': 700, 'opt_min': 1200, 'opt_max': 3000, 'max': 25000}; slope set; front floor 0.4"
+ ],
+ "blackfin_tuna": [
+  "BACKCHECK fail: pruzinsky2020 does not say where blackfin spawn (puts juveniles farther from the shelf break); removed 'offshore of the shelf break' from spawning.where and dropped pruzinsky2020 from sources.",
+  "weights {'sst': 0.35, 'front': 0.25, 'chl': 0.15, 'depth': 0.15, 'struct': 0.15} -> {'sst': 0.389, 'front': 0.222, 'chl': 0.167, 'depth': 0.111, 'slope': 0.056, 'struct': 0.056}; depth {'min': 100, 'opt_min': 150, 'opt_max': 800, 'max': 6000} -> {'min': 100, 'opt_min': 150, 'opt_max': 1200, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4"
+ ],
+ "bluefin_tuna": [
+  "sst opt 68-78.8 -> 71.6-80.6F, max 81.0->86.0F (spawning from ~24C, larvae 25.1-26.3C, adults below ~30C; muhling2011; note this overrides the older aoml2016 81F cap); SE/KEYS Jan-Apr 0.02->0.05 (tagged fish enter Gulf via the Straits, muhling2011); spawning filled Apr-Jun, Gulf HAPC (muhling2011, hmsefh2017). PAN/SW/BIGBEND season proposals rejected (spawning timing / unverified).",
+  "weights {'sst': 0.35, 'front': 0.4, 'chl': 0.1, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.35, 'chl': 0.2, 'depth': 0.1, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000} -> {'min': 330, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000}; front floor 0.3"
+ ],
+ "king_mackerel": [
+  "ECF Jan-Mar 0.4 -> 0.5/0.5/0.55 (tagged Gulf kings winter as far north as Ft. Pierce, sutherland1980). Proposed ECF summer upwelling dip not adopted (barile2013 gives no catch values).",
+  "weights {'sst': 0.35, 'front': 0.2, 'chl': 0.15, 'depth': 0.2, 'struct': 0.3} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.2, 'depth': 0.1, 'struct': 0.15}; seasonal_depth set"
+ ],
+ "cobia": [
+  "sst 66.2/69.8/80.6/91.4 -> 64.4/68.0/84.2/90.5F (Florida telemetry: most detections 20-30C, range 18.3-32.4C; replaces Chesapeake optimum); ECF/SE/KEYS seasons from Florida acoustic detections (Canaveral Jan-Feb peak, Sep-Oct absence; St Lucie/Jupiter Mar-May peak; Keys Apr-May arrivals) (perkinson2018).",
+  "weights {'sst': 0.35, 'front': 0.05, 'chl': 0.05, 'depth': 0.15, 'struct': 0.4} -> {'sst': 0.4, 'front': 0.0, 'chl': 0.05, 'depth': 0.1, 'struct': 0.45}"
+ ],
+ "bluefish": [
+  "NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred)."
+ ],
+ "bull_shark": [
+  "sst opt 77-87.8 -> 73.4-86.0F (adult preference 24-26C in SE FL, Gulf use >28C); SE season Nov-Feb high/Jun-Oct low (contradicted flat 0.6); KEYS spring-summer peak; sst_confidence low->medium (Florida adult telemetry) (rider2021)."
+ ],
+ "gray_snapper": [
+  "sst opt_min 64.4->62.6F (17C growth threshold, hare2012); caveat notes few adult deaths in 2010 (trotter2025). Proposed lethal_min 11C and cold_rule not adopted (number only in unread wuenschel2012).",
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45}; seasonal_depth set"
+ ],
+ "mutton_snapper": [
+  "spawning May-Jul -> Apr-Jul with lunar window (arrive FM-2, peak FM+5) (heidmann2024 timing confirmed in BACKCHECK; fwc_wdr). Season KEYS/SE/ECF proposals rejected (spawning-only or unverified).",
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.4}; seasonal_depth set"
+ ],
+ "lane_snapper": [
+  "spawning filled Mar-Jul, peaks May/Jul, 7-26 m (trejo2021; Tortugas aggregations secondary). Proposed Aug not in source, dropped. ECF season proposal rejected (anecdote).",
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.3} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.5, 'struct': 0.35}; depth {'min': 0, 'opt_min': 20, 'opt_max': 120, 'max': 400} -> {'min': 0, 'opt_min': 20, 'opt_max': 130, 'max': 400}"
+ ],
+ "almaco_jack": [
+  "spawning filled Apr-Oct, spring in SE Florida (gcoos_almaco; profile cites no references, low).",
+  "weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 60, 'opt_min': 100, 'opt_max': 400, 'max': 600} -> {'min': 60, 'opt_min': 120, 'opt_max': 400, 'max': 800}"
+ ],
+ "gray_triggerfish": [
+  "spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf).",
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 40, 'opt_min': 80, 'opt_max': 200, 'max': 350} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 400}"
+ ],
+ "scamp": [
+  "spawning Apr-Jun -> Mar-Jun (Gulf late Feb-early Jun, 60-100 m; gsmfc_scamp). SST proposal not adopted: the 14-28C range is bottom temperature, not SST.",
+  "weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45, 'slope': 0.1}; depth {'min': 60, 'opt_min': 130, 'opt_max': 300, 'max': 400} -> {'min': 40, 'opt_min': 130, 'opt_max': 280, 'max': 620}; seasonal_depth set; slope set"
+ ],
+ "goliath_grouper": [
+  "spawning Jul-Sep -> Aug-Oct new moons (Jul = migration), sites Jupiter/Palm Beach-Martin and Lee Co., not Keys reef tract (koenig2017, ellis2023); NE/ECF dip and SE Aug-Sep peak from acoustic tracking of spawning migrants (ellis2023)."
+ ],
+ "black_sea_bass": [
+  "spawning Mar-Apr -> Feb-May, peak late Mar (vecchio2025).",
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 10, 'opt_min': 30, 'opt_max': 150, 'max': 300} -> {'min': 15, 'opt_min': 45, 'opt_max': 160, 'max': 350}"
+ ],
+ "red_porgy": [
+  "spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped.",
+  "weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}"
+ ],
+ "yellowedge_grouper": [
+  "spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references).",
+  "weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.7, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.8, 'struct': 0.0, 'slope': 0.2}; depth {'min': 400, 'opt_min': 600, 'opt_max': 900, 'max': 1200} -> {'min': 400, 'opt_min': 525, 'opt_max': 1000, 'max': 1200}; slope set"
+ ],
+ "common_snook": [
+  "cold_rule text and caveats: actual 2010 kill trigger <=10C for >=6 h, survival days at 10-12C, lab 7.6-8.9C (blewett2014); 75.6% abundance drop (adams2012). Thresholds unchanged (evidence says keep 12C flag)."
+ ],
+ "tarpon": [
+  "sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020)."
+ ],
+ "bonefish": [
+  "spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011."
+ ],
+ "florida_pompano": [
+  "spawning contradicted: Apr-Jun,Sep-Oct -> Feb-Sep (peak Mar-Jun), near beaches and passes (fwc_pomp_res)."
+ ],
+ "gulf_flounder": [
+  "spawning filled Oct-Jan, peak late Oct-Nov, offshore (fitzhugh2008). PAN/BIGBEND season proposal rejected (no catch data)."
+ ],
+ "weakfish": [
+  "spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish)."
+ ],
+ "ladyfish": [
+  "spawning.where filled (year-round juvenile recruitment, levesque2015; months left empty); caveat adds two Elops species (levesque2015)."
+ ],
+ "dolphinfish": [
+  "weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35"
+ ],
+ "yellowfin_tuna": [
+  "weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35"
+ ],
+ "skipjack_tuna": [
+  "weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3"
+ ],
+ "little_tunny": [
+  "weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.2, 'struct': 0.15} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'struct': 0.1}; front floor 0.4"
+ ],
+ "blueline_tilefish": [
+  "weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.3} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.15, 'slope': 0.3}; slope set"
+ ],
+ "hogfish": [
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 0, 'opt_min': 10, 'opt_max': 100, 'max': 250} -> {'min': 0, 'opt_min': 15, 'opt_max': 120, 'max': 250}; depth_ft_by_region set"
+ ],
+ "red_snapper": [
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 30, 'opt_min': 60, 'opt_max': 300, 'max': 620} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 450}; depth_ft_by_region set"
+ ],
+ "vermilion_snapper": [
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}"
+ ],
+ "red_grouper": [
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.4}; depth {'min': 10, 'opt_min': 60, 'opt_max': 300, 'max': 600} -> {'min': 20, 'opt_min': 70, 'opt_max': 300, 'max': 450}; depth_ft_by_region set; seasonal_depth set"
+ ],
+ "snowy_grouper": [
+  "weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.0} -> {'sst': 0, 'front': 0, 'chl': 0, 'depth': 0.72, 'struct': 0, 'slope': 0.28}; depth {'min': 400, 'opt_min': 575, 'opt_max': 730, 'max': 1000} -> {'min': 300, 'opt_min': 450, 'opt_max': 800, 'max': 1000}; slope set"
+ ],
+ "gag": [
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth_ft_by_region set; seasonal_depth set"
+ ],
+ "greater_amberjack": [
+  "weights {'sst': 0.1, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5} -> {'sst': 0.05, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5}; depth {'min': 30, 'opt_min': 60, 'opt_max': 240, 'max': 525} -> {'min': 30, 'opt_min': 80, 'opt_max': 250, 'max': 525}; depth_ft_by_region set; seasonal_depth set"
+ ],
+ "yellowtail_snapper": [
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.4}"
+ ],
+ "black_grouper": [
+  "weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 10, 'opt_min': 60, 'opt_max': 250, 'max': 656} -> {'min': 10, 'opt_min': 60, 'opt_max': 220, 'max': 500}; seasonal_depth set"
+ ],
+ "cubera_snapper": [
+  "weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 0, 'opt_min': 10, 'opt_max': 120, 'max': 300} -> {'min': 0, 'opt_min': 30, 'opt_max': 180, 'max': 400}; seasonal_depth set"
+ ],
+ "white_grunt": [
+  "new species"
+ ],
+ "red_hind": [
+  "new species"
+ ],
+ "rock_hind": [
+  "new species"
+ ],
+ "yellowfin_grouper": [
+  "new species"
+ ],
+ "silk_snapper": [
+  "new species"
+ ],
+ "queen_snapper": [
+  "new species"
+ ],
+ "blackfin_snapper": [
+  "new species"
+ ],
+ "queen_triggerfish": [
+  "new species"
+ ],
+ "atlantic_spadefish": [
+  "new species"
+ ],
+ "african_pompano": [
+  "new species"
+ ],
+ "banded_rudderfish": [
+  "new species"
+ ],
+ "lionfish": [
+  "new species"
+ ],
+ "bigeye_tuna": [
+  "new species"
+ ],
+ "rainbow_runner": [
+  "new species"
+ ],
+ "atlantic_sharpnose_shark": [
+  "new species"
+ ],
+ "bonnethead": [
+  "new species"
+ ],
+ "tiger_shark": [
+  "new species"
+ ],
+ "shortfin_mako": [
+  "new species"
+ ],
+ "great_hammerhead": [
+  "new species"
+ ],
+ "lemon_shark": [
+  "new species"
+ ],
+ "blue_runner": [
+  "new species"
+ ],
+ "atlantic_croaker": [
+  "new species"
+ ],
+ "sand_seatrout": [
+  "new species"
+ ],
+ "gulf_kingfish": [
+  "new species"
+ ],
+ "northern_kingfish": [
+  "new species"
+ ],
+ "spot": [
+  "new species"
+ ]
+}

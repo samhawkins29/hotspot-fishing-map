@@ -1,0 +1,1205 @@
+{
+ "dolphinfish": {
+  "weights": {
+   "sst": 0.35,
+   "front": 0.2,
+   "chl": 0.25,
+   "depth": 0.1,
+   "slope": 0.1,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.2,
+   "floor": 0.35
+  },
+  "chlorophyll": {
+   "weight": 0.25,
+   "edge_weight": 0.4
+  },
+  "depth_ft": {
+   "min": 60,
+   "opt_min": 150,
+   "opt_max": 1500,
+   "max": 6000,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 3.0,
+   "max_distance_nm": 10,
+   "floor": 0.6,
+   "notes": "No bottom effect in Farrell 2014; the Gulf Stream front and weedlines sit over the shelf break / upper slope, and Florida dolphin-wahoo EFH-HAPCs (Jupiter Point, Islamorada and Marathon Humps, Keys Wall) are shelf-edge features. Small weight.",
+   "weight": 0.1
+  }
+ },
+ "wahoo": {
+  "weights": {
+   "sst": 0.3,
+   "front": 0.2,
+   "chl": 0.1,
+   "depth": 0.1,
+   "slope": 0.2,
+   "struct": 0.1
+  },
+  "front": {
+   "weight": 0.2,
+   "floor": 0.4
+  },
+  "chlorophyll": {
+   "weight": 0.1,
+   "edge_weight": 0.5
+  },
+  "structure": {
+   "weight": 0.1
+  },
+  "depth_ft": {
+   "min": 100,
+   "opt_min": 130,
+   "opt_max": 600,
+   "max": 3000,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 1.5,
+   "max_distance_nm": 5,
+   "floor": 0.4,
+   "notes": "Banks, humps and drop-offs (ICCAT manual; Sepulveda 2011 bank residency off Baja; SAFMC dolphin-wahoo EFH-HAPCs at the Point off Jupiter, Islamorada and Marathon Humps and the Keys Wall). Descriptive evidence only. Shelf-break target so the NE ledge/drop (150-300 ft) and the Keys humps both count; core band follows local captains (120-300 ft off Mayport) and the drop below it.",
+   "weight": 0.2
+  }
+ },
+ "sailfish": {
+  "weights": {
+   "sst": 0.3,
+   "front": 0.25,
+   "chl": 0.2,
+   "depth": 0.1,
+   "slope": 0.1,
+   "struct": 0.05
+  },
+  "front": {
+   "weight": 0.25,
+   "floor": 0.35
+  },
+  "chlorophyll": {
+   "weight": 0.2,
+   "edge_weight": 0.5
+  },
+  "depth_ft": {
+   "min": 60,
+   "opt_min": 90,
+   "opt_max": 400,
+   "max": 1500,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 2.0,
+   "max_distance_nm": 8,
+   "floor": 0.6,
+   "notes": "SE narrow-shelf drop-off where the Florida Current meets the reef edge (break 90-120 ft); NE/ECF break 150-300 ft.",
+   "weight": 0.1
+  }
+ },
+ "blue_marlin": {
+  "weights": {
+   "sst": 0.3,
+   "front": 0.3,
+   "chl": 0.15,
+   "depth": 0.15,
+   "slope": 0.1,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.3,
+   "floor": 0.35
+  },
+  "chlorophyll": {
+   "weight": 0.15,
+   "edge_weight": 0.35
+  },
+  "depth_ft": {
+   "min": 250,
+   "opt_min": 400,
+   "opt_max": 4000,
+   "max": 15000,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 4,
+   "max_distance_nm": 15,
+   "floor": 0.5,
+   "notes": "Kraus et al. 2011: N Gulf summer use of outer shelf and shelf-edge waters; PAN 100-fathom curve / DeSoto Canyon walls; Atlantic western wall.",
+   "weight": 0.1
+  }
+ },
+ "white_marlin": {
+  "weights": {
+   "sst": 0.278,
+   "front": 0.278,
+   "chl": 0.167,
+   "depth": 0.111,
+   "slope": 0.167,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.278,
+   "floor": 0.35
+  },
+  "chlorophyll": {
+   "weight": 0.167,
+   "edge_weight": 0.65
+  },
+  "depth_ft": {
+   "min": 250,
+   "opt_min": 330,
+   "opt_max": 4000,
+   "max": 15000,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "steep",
+   "decay_nm": 2.0,
+   "max_distance_nm": 8,
+   "floor": 0.5,
+   "notes": "ICCAT: water >100 m, steep drop-offs and submarine canyons; Braun et al. 2015 review: banks, shoals, canyons.",
+   "weight": 0.167
+  }
+ },
+ "swordfish": {
+  "weights": {
+   "sst": 0.0,
+   "front": 0.263,
+   "chl": 0.105,
+   "depth": 0.474,
+   "slope": 0.158,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.263,
+   "floor": 0.4
+  },
+  "chlorophyll": {
+   "weight": 0.105,
+   "edge_weight": 0.5
+  },
+  "depth_ft": {
+   "min": 700,
+   "opt_min": 1200,
+   "opt_max": 3000,
+   "max": 25000
+  },
+  "slope": {
+   "target": "steep",
+   "decay_nm": 2.0,
+   "max_distance_nm": 6,
+   "floor": 0.6,
+   "notes": "Day fish at 400-800 m near bottom (Lerner 2013); juvenile hotspots East Florida Coast / Charleston Bump / DeSoto Canyon slope (HMS closures).",
+   "weight": 0.158
+  }
+ },
+ "yellowfin_tuna": {
+  "weights": {
+   "sst": 0.25,
+   "front": 0.3,
+   "chl": 0.1,
+   "depth": 0.25,
+   "slope": 0.1,
+   "struct": 0
+  },
+  "front": {
+   "weight": 0.3,
+   "floor": 0.35
+  },
+  "chlorophyll": {
+   "weight": 0.1,
+   "edge_weight": 0.5
+  },
+  "depth_ft": {
+   "min": 300,
+   "opt_min": 600,
+   "opt_max": 6000,
+   "max": 25000
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 4.0,
+   "max_distance_nm": 15,
+   "floor": 0.6,
+   "notes": "Teo & Block 2010 (Gulf longline): bottom depth strongly kept (dAICc 49.3), slope weakly (2.8). Small weight.",
+   "weight": 0.1
+  }
+ },
+ "blackfin_tuna": {
+  "weights": {
+   "sst": 0.389,
+   "front": 0.222,
+   "chl": 0.167,
+   "depth": 0.111,
+   "slope": 0.056,
+   "struct": 0.056
+  },
+  "front": {
+   "weight": 0.222,
+   "floor": 0.4
+  },
+  "chlorophyll": {
+   "weight": 0.167,
+   "edge_weight": 0.65
+  },
+  "structure": {
+   "weight": 0.056
+  },
+  "depth_ft": {
+   "min": 100,
+   "opt_min": 150,
+   "opt_max": 1200,
+   "max": 3000,
+   "gate_max": false
+  },
+  "slope": {
+   "target": "steep",
+   "decay_nm": 2.0,
+   "max_distance_nm": 6,
+   "floor": 0.5,
+   "notes": "Angler knowledge only (Keys humps, SE drop-off); the larval study cited earlier points the other way. Token weight.",
+   "weight": 0.056
+  }
+ },
+ "skipjack_tuna": {
+  "weights": {
+   "sst": 0.35,
+   "front": 0.25,
+   "chl": 0.25,
+   "depth": 0.1,
+   "slope": 0.05,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.25,
+   "floor": 0.3
+  },
+  "chlorophyll": {
+   "weight": 0.25,
+   "edge_weight": 0.6
+  },
+  "depth_ft": {
+   "min": 150,
+   "opt_min": 300,
+   "opt_max": 20000,
+   "max": 25000
+  },
+  "slope": {
+   "target": "shelf_break",
+   "decay_nm": 4.0,
+   "max_distance_nm": 15,
+   "floor": 0.8,
+   "notes": "Token: oceanic, front-driven; no bathymetric evidence.",
+   "weight": 0.05
+  }
+ },
+ "bluefin_tuna": {
+  "weights": {
+   "sst": 0.3,
+   "front": 0.35,
+   "chl": 0.2,
+   "depth": 0.1,
+   "slope": 0.05,
+   "struct": 0.0
+  },
+  "front": {
+   "weight": 0.35,
+   "floor": 0.3
+  },
+  "chlorophyll": {
+   "weight": 0.2,
+   "edge_weight": 0.75
+  },
+  "depth_ft": {
+   "min": 330,
+   "opt_min": 1500,
+   "opt_max": 20000,
+   "max": 25000
+  }
+ },
+ "king_mackerel": {
+  "weights": {
+   "sst": 0.35,
+   "front": 0.2,
+   "chl": 0.2,
+   "depth": 0.1,
+   "struct": 0.15
+  },
+  "chlorophyll": {
+   "weight": 0.2
+  },
+  "structure": {
+   "weight": 0.15
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "opt_min": 50,
+    "opt_max": 200,
+    "note": "Winter: outer shelf / reef edge where water stays >= 68 F (estimate; SST does most of the work)."
+   }
+  ]
+ },
+ "cobia": {
+  "weights": {
+   "sst": 0.4,
+   "front": 0.0,
+   "chl": 0.05,
+   "depth": 0.1,
+   "struct": 0.45
+  },
+  "front": {
+   "weight": 0.0
+  },
+  "chlorophyll": {
+   "edge_weight": 0.0,
+   "weight": 0.05
+  },
+  "structure": {
+   "weight": 0.45
+  }
+ },
+ "little_tunny": {
+  "weights": {
+   "sst": 0.35,
+   "front": 0.2,
+   "chl": 0.25,
+   "depth": 0.1,
+   "struct": 0.1
+  },
+  "front": {
+   "weight": 0.2,
+   "floor": 0.4
+  },
+  "chlorophyll": {
+   "weight": 0.25
+  },
+  "structure": {
+   "weight": 0.1
+  }
+ },
+ "blueline_tilefish": {
+  "weights": {
+   "sst": 0.0,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.55,
+   "struct": 0.15,
+   "slope": 0.3
+  },
+  "slope": {
+   "weight": 0.3,
+   "target": "shelf_break",
+   "notes": "Shelf break and upper slope rock plus burrows; the structure database has almost no points this deep.",
+   "decay_nm": 1.5,
+   "max_distance_nm": 5,
+   "floor": 0.4
+  },
+  "structure": {
+   "weight": 0.15,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.3,
+   "floor": 0.3
+  }
+ },
+ "hogfish": {
+  "depth_ft": {
+   "min": 0,
+   "opt_min": 15,
+   "opt_max": 120,
+   "max": 250
+  },
+  "depth_ft_by_region": {
+   "NE": {
+    "min": 20,
+    "opt_min": 50,
+    "opt_max": 130,
+    "max": 250
+   },
+   "ECF": {
+    "min": 20,
+    "opt_min": 50,
+    "opt_max": 130,
+    "max": 250
+   },
+   "BIGBEND": {
+    "min": 5,
+    "opt_min": 25,
+    "opt_max": 120,
+    "max": 250
+   },
+   "SW": {
+    "min": 5,
+    "opt_min": 25,
+    "opt_max": 120,
+    "max": 250
+   },
+   "PAN": {
+    "min": 5,
+    "opt_min": 25,
+    "opt_max": 120,
+    "max": 250
+   }
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.5
+  },
+  "structure": {
+   "weight": 0.5,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.3,
+   "floor": 0.15,
+   "relief_pref": "none",
+   "type_multiplier": {
+    "hardbottom_polygon": 1.15,
+    "survey_hardbottom_station": 1.15,
+    "reef_modules": 0.85
+   }
+  }
+ },
+ "yellowedge_grouper": {
+  "depth_ft": {
+   "min": 400,
+   "opt_min": 525,
+   "opt_max": 1000,
+   "max": 1200
+  },
+  "weights": {
+   "sst": 0.0,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.8,
+   "struct": 0.0,
+   "slope": 0.2
+  },
+  "slope": {
+   "weight": 0.2,
+   "target": "shelf_break",
+   "notes": "Upper slope pinnacles and sinkholes, but also mud burrows, so a modest weight.",
+   "decay_nm": 1.5,
+   "max_distance_nm": 5,
+   "floor": 0.4
+  }
+ },
+ "red_snapper": {
+  "depth_ft": {
+   "min": 40,
+   "opt_min": 70,
+   "opt_max": 220,
+   "max": 450
+  },
+  "depth_ft_by_region": {
+   "NE": {
+    "min": 40,
+    "opt_min": 60,
+    "opt_max": 200,
+    "max": 400
+   },
+   "ECF": {
+    "min": 40,
+    "opt_min": 60,
+    "opt_max": 200,
+    "max": 400
+   },
+   "PAN": {
+    "min": 40,
+    "opt_min": 60,
+    "opt_max": 200,
+    "max": 450
+   },
+   "BIGBEND": {
+    "min": 50,
+    "opt_min": 90,
+    "opt_max": 250,
+    "max": 450
+   },
+   "SW": {
+    "min": 60,
+    "opt_min": 110,
+    "opt_max": 280,
+    "max": 500
+   }
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.15,
+   "floor": 0.1,
+   "relief_pref": "moderate",
+   "preferred_types": [
+    "vessel",
+    "concrete",
+    "reef_modules",
+    "metal",
+    "ledge",
+    "charted_wreck",
+    "shipwreck",
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "rock",
+    "coral_reef",
+    "patch_reef",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "gray_triggerfish": {
+  "depth_ft": {
+   "min": 40,
+   "opt_min": 70,
+   "opt_max": 220,
+   "max": 400
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.15,
+   "floor": 0.1,
+   "relief_pref": "moderate",
+   "preferred_types": [
+    "reef_modules",
+    "ledge",
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "rock",
+    "concrete",
+    "vessel",
+    "metal",
+    "charted_wreck",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "vermilion_snapper": {
+  "depth_ft": {
+   "min": 50,
+   "opt_min": 90,
+   "opt_max": 250,
+   "max": 450
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.5
+  },
+  "structure": {
+   "weight": 0.5,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.2,
+   "floor": 0.1,
+   "relief_pref": "moderate",
+   "preferred_types": [
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "ledge",
+    "rock",
+    "reef_modules",
+    "charted_wreck",
+    "concrete",
+    "vessel",
+    "metal",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "red_grouper": {
+  "depth_ft": {
+   "min": 20,
+   "opt_min": 70,
+   "opt_max": 300,
+   "max": 450
+  },
+  "depth_ft_by_region": {
+   "NE": {
+    "min": 40,
+    "opt_min": 90,
+    "opt_max": 220,
+    "max": 400
+   },
+   "ECF": {
+    "min": 40,
+    "opt_min": 90,
+    "opt_max": 220,
+    "max": 400
+   }
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "regions": [
+     "SW",
+     "BIGBEND",
+     "PAN"
+    ],
+    "opt_min": 150,
+    "opt_max": 330,
+    "note": "Spawning on low-relief rocky bottom averaging about 230 ft; some deep areas have seasonal closures, check current rules."
+   }
+  ],
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.55,
+   "struct": 0.4
+  },
+  "structure": {
+   "weight": 0.4,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.3,
+   "floor": 0.3,
+   "relief_pref": "none",
+   "type_multiplier": {
+    "hardbottom_polygon": 1.15,
+    "survey_hardbottom_station": 1.15,
+    "reef_modules": 0.85
+   }
+  }
+ },
+ "snowy_grouper": {
+  "depth_ft": {
+   "min": 300,
+   "opt_min": 450,
+   "opt_max": 800,
+   "max": 1000
+  },
+  "weights": {
+   "sst": 0,
+   "front": 0,
+   "chl": 0,
+   "depth": 0.72,
+   "struct": 0,
+   "slope": 0.28
+  },
+  "slope": {
+   "weight": 0.28,
+   "target": "steep",
+   "notes": "Upper-slope high-relief rock (Schobernd & Sedberry 2009, unverified); a stand-in for unmapped deep structure.",
+   "decay_nm": 1.5,
+   "max_distance_nm": 5,
+   "floor": 0.4
+  }
+ },
+ "black_sea_bass": {
+  "depth_ft": {
+   "min": 15,
+   "opt_min": 45,
+   "opt_max": 160,
+   "max": 350
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.15,
+   "floor": 0.15,
+   "relief_pref": "none",
+   "preferred_types": [
+    "rock",
+    "reef_modules",
+    "ledge",
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "concrete",
+    "patch_reef",
+    "charted_wreck",
+    "unverified_reef_site"
+   ],
+   "type_multiplier": {
+    "hardbottom_polygon": 1.15,
+    "survey_hardbottom_station": 1.15,
+    "reef_modules": 0.85
+   }
+  }
+ },
+ "mutton_snapper": {
+  "seasonal_depth": [
+   {
+    "months": [
+     5,
+     6,
+     7
+    ],
+    "regions": [
+     "SE",
+     "KEYS",
+     "SW"
+    ],
+    "opt_min": 50,
+    "opt_max": 110,
+    "note": "Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules."
+   }
+  ],
+  "weights": {
+   "sst": 0.15,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.4
+  },
+  "structure": {
+   "weight": 0.4,
+   "max_distance_nm": 1.0,
+   "decay_nm": 0.4,
+   "floor": 0.3,
+   "relief_pref": "none"
+  }
+ },
+ "gray_snapper": {
+  "seasonal_depth": [
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "opt_min": 40,
+    "opt_max": 150,
+    "note": "Adults spawn on offshore reefs and wrecks in summer."
+   }
+  ],
+  "weights": {
+   "sst": 0.15,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.45
+  },
+  "structure": {
+   "weight": 0.45,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.3,
+   "floor": 0.2,
+   "relief_pref": "moderate"
+  }
+ },
+ "red_porgy": {
+  "depth_ft": {
+   "min": 60,
+   "opt_min": 100,
+   "opt_max": 300,
+   "max": 500
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.5
+  },
+  "structure": {
+   "weight": 0.5,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.25,
+   "floor": 0.15,
+   "relief_pref": "none",
+   "preferred_types": [
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "ledge",
+    "rock",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_wreck",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "lane_snapper": {
+  "depth_ft": {
+   "min": 0,
+   "opt_min": 20,
+   "opt_max": 130,
+   "max": 400
+  },
+  "weights": {
+   "sst": 0.15,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.5,
+   "struct": 0.35
+  },
+  "structure": {
+   "weight": 0.35,
+   "max_distance_nm": 1.0,
+   "decay_nm": 0.4,
+   "floor": 0.3,
+   "relief_pref": "none"
+  }
+ },
+ "gag": {
+  "depth_ft_by_region": {
+   "NE": {
+    "min": 30,
+    "opt_min": 80,
+    "opt_max": 220,
+    "max": 400
+   },
+   "ECF": {
+    "min": 30,
+    "opt_min": 80,
+    "opt_max": 220,
+    "max": 400
+   }
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     2,
+     3
+    ],
+    "opt_min": 164,
+    "opt_max": 400,
+    "note": "Spawning on shelf-edge reefs about 165-400 ft (50-120 m, Koenig 1996 via Alvarez 2020); some areas are closed at times, check current rules."
+   },
+   {
+    "months": [
+     11,
+     12,
+     1
+    ],
+    "regions": [
+     "BIGBEND",
+     "SW",
+     "PAN"
+    ],
+    "opt_min": 30,
+    "opt_max": 150,
+    "note": "Fall-winter move onto nearshore and mid-shelf hard bottom."
+   },
+   {
+    "months": [
+     11,
+     12,
+     1
+    ],
+    "regions": [
+     "NE",
+     "ECF"
+    ],
+    "opt_min": 60,
+    "opt_max": 170,
+    "note": "Pre-spawn fish on mid-shelf ledges."
+   }
+  ],
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.2,
+   "floor": 0.1,
+   "relief_pref": "moderate",
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "rock",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_wreck",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "almaco_jack": {
+  "depth_ft": {
+   "min": 60,
+   "opt_min": 120,
+   "opt_max": 400,
+   "max": 800
+  },
+  "weights": {
+   "sst": 0.05,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.5
+  },
+  "structure": {
+   "weight": 0.5,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.2,
+   "floor": 0.1,
+   "relief_pref": "strong"
+  }
+ },
+ "greater_amberjack": {
+  "depth_ft": {
+   "min": 30,
+   "opt_min": 80,
+   "opt_max": 250,
+   "max": 525
+  },
+  "depth_ft_by_region": {
+   "NE": {
+    "min": 40,
+    "opt_min": 90,
+    "opt_max": 250,
+    "max": 500
+   },
+   "ECF": {
+    "min": 40,
+    "opt_min": 90,
+    "opt_max": 250,
+    "max": 500
+   }
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "opt_min": 120,
+    "opt_max": 330,
+    "note": "Spawning on deep reefs and wrecks; seasonal closures apply, check current rules.",
+    "regions": [
+     "SE",
+     "KEYS"
+    ]
+   },
+   {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "opt_min": 110,
+    "opt_max": 280,
+    "note": "Winter: fish hold on deeper, warmer outer-shelf structure. Low confidence."
+   }
+  ],
+  "weights": {
+   "sst": 0.05,
+   "front": 0.1,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "structure": {
+   "weight": 0.5,
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.3,
+   "floor": 0.1,
+   "relief_pref": "strong",
+   "preferred_types": [
+    "vessel",
+    "metal",
+    "concrete",
+    "charted_wreck",
+    "shipwreck",
+    "ledge",
+    "reef_modules",
+    "wellhead"
+   ]
+  }
+ },
+ "yellowtail_snapper": {
+  "weights": {
+   "sst": 0.15,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.4
+  },
+  "structure": {
+   "weight": 0.4,
+   "max_distance_nm": 1.0,
+   "decay_nm": 0.35,
+   "floor": 0.2,
+   "relief_pref": "none"
+  }
+ },
+ "black_grouper": {
+  "depth_ft": {
+   "min": 10,
+   "opt_min": 60,
+   "opt_max": 220,
+   "max": 500
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "opt_min": 80,
+    "opt_max": 180,
+    "note": "Winter spawning groups on the reef edge and Riley's Hump; protected areas apply."
+   }
+  ],
+  "weights": {
+   "sst": 0.1,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.2,
+   "floor": 0.15,
+   "relief_pref": "strong"
+  }
+ },
+ "scamp": {
+  "depth_ft": {
+   "min": 40,
+   "opt_min": 130,
+   "opt_max": 280,
+   "max": 620
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "opt_min": 190,
+    "opt_max": 330,
+    "note": "Spawning on shelf-edge reefs."
+   }
+  ],
+  "weights": {
+   "sst": 0.05,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.45,
+   "slope": 0.1
+  },
+  "slope": {
+   "weight": 0.1,
+   "target": "shelf_break",
+   "notes": "Shelf-edge high-relief and high-complexity sites (GSMFC; Schobernd & Sedberry 2009, unverified).",
+   "decay_nm": 1.5,
+   "max_distance_nm": 5,
+   "floor": 0.4
+  },
+  "structure": {
+   "weight": 0.45,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.15,
+   "floor": 0.1,
+   "relief_pref": "strong",
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "survey_hardbottom_station",
+    "rock",
+    "charted_wreck",
+    "vessel",
+    "concrete",
+    "metal",
+    "reef_modules",
+    "coral_reef",
+    "unverified_reef_site"
+   ]
+  }
+ },
+ "cubera_snapper": {
+  "depth_ft": {
+   "min": 0,
+   "opt_min": 30,
+   "opt_max": 180,
+   "max": 400
+  },
+  "seasonal_depth": [
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "opt_min": 70,
+    "opt_max": 180,
+    "note": "Summer full-moon spawning groups at reef-edge drop-offs and deep wrecks."
+   }
+  ],
+  "weights": {
+   "sst": 0.1,
+   "front": 0.0,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.55
+  },
+  "structure": {
+   "weight": 0.55,
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.15,
+   "floor": 0.15,
+   "relief_pref": "strong"
+  }
+ }
+}
