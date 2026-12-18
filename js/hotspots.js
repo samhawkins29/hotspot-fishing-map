@@ -218,9 +218,17 @@ export async function initHotspots(map, opts = {}) {
       .map((s) => ({ ...s, region: C.regions[reg].id }));
   }
 
+  /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
+  function seasonAt(lon, lat, month = state.month) {
+    const reg = regionOf(C, lon, lat);
+    const values = {};
+    for (const sp of C.species) values[sp.id] = sp.season[reg][month - 1] || 0;
+    return { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values };
+  }
+
   let debounce = null;
   const controller = {
-    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt,
+    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, seasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },
