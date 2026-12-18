@@ -1,5 +1,6 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
 import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hotspot-engine.js';
+import { breakStrength } from './ledge.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
@@ -9,6 +10,9 @@ let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
 const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
+// nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
+let ledgeD = null, ledgeS = null, ledgeT = null;
+const LEDGE_REACH_NM = 3;
 const structCache = new Map();
 
 function mapGrid(g) {
@@ -151,6 +155,41 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  rasterLedgeBreaks(msg.ledgeBreaks || []);
+}
+
+// Distance from every GRID cell (within LEDGE_REACH_NM) to the nearest ledge-break line,
+// sampled every ~0.25 nm along each line, with that break's strength and °F change.
+function rasterLedgeBreaks(segs) {
+  const N = GRID.width * GRID.height;
+  if (!segs.length) { ledgeD = ledgeS = ledgeT = null; return; }
+  ledgeD = new Float32Array(N).fill(Infinity); ledgeS = new Float32Array(N); ledgeT = new Float32Array(N);
+  const ry = Math.ceil(LEDGE_REACH_NM / (GRID.step * 60));
+  const stamp = (lon, lat, s, dT) => {
+    const cosl = Math.cos(lat * Math.PI / 180);
+    const rx = Math.ceil(ry / cosl);
+    const cx = Math.round((lon - GRID.west) / GRID.step), cy = Math.round((GRID.north - lat) / GRID.step);
+    for (let y = Math.max(0, cy - ry); y <= Math.min(GRID.height - 1, cy + ry); y++) {
+      const dy = (latRow[y] - lat) * 60;
+      for (let x = Math.max(0, cx - rx); x <= Math.min(GRID.width - 1, cx + rx); x++) {
+        const dx = (lonCol[x] - lon) * 60 * cosl;
+        const d = Math.hypot(dx, dy);
+        if (d > LEDGE_REACH_NM) continue;
+        const i = y * GRID.width + x;
+        if (d < ledgeD[i] - 0.05 || (d <= ledgeD[i] + 0.05 && s > ledgeS[i])) { ledgeD[i] = Math.min(d, ledgeD[i]); ledgeS[i] = s; ledgeT[i] = dT; }
+      }
+    }
+  };
+  for (const seg of segs) {
+    const c = seg.c || [];
+    const s = breakStrength(seg.dT);
+    for (let k = 1; k < c.length; k++) {
+      const [x0, y0] = c[k - 1], [x1, y1] = c[k];
+      const nm = Math.hypot((y1 - y0) * 60, (x1 - x0) * 60 * Math.cos(y0 * Math.PI / 180));
+      const n = Math.max(1, Math.ceil(nm / 0.25));
+      for (let j = k === 1 ? 0 : 1; j <= n; j++) stamp(x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n, s, seg.dT);
+    }
+  }
 }
 
 function envAt(i, x, y, env) {
@@ -158,6 +197,7 @@ function envAt(i, x, y, env) {
   env.region = regionCell[i]; env.depth = depthCell[i]; env.depthMin = depthMinCell[i];
   env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN;
+  env.dLB = ledgeD ? ledgeD[i] : Infinity; env.sLB = ledgeS ? ledgeS[i] : 0; env.dTLB = ledgeT ? ledgeT[i] : 0;
   let j;
   if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];
   if (inputs.front && (j = inputs.front.map[i]) >= 0) {

@@ -71,6 +71,8 @@ export function compileRules(rules) {
       frontSide: sp.front?.side || 'any',
       frontFloor: sp.front?.floor ?? 0.5,
       slope: sp.slope?.target ? { target: sp.slope.target, decayNm: sp.slope.decay_nm || 2, maxNm: sp.slope.max_distance_nm || 8, floor: sp.slope.floor ?? 0.4 } : null,
+      // boost where a temperature break crosses the shelf-edge ledge (js/ledge.js); env.dLB/sLB from the worker
+      ledgeBreak: sp.ledge_break?.bonus > 0 ? { bonus: sp.ledge_break.bonus, maxNm: sp.ledge_break.max_distance_nm ?? 2, decayNm: sp.ledge_break.decay_nm ?? 1 } : null,
       chlPref: sp.chlorophyll?.preferred_mg_m3 || null,
       chlEdgeW: sp.chlorophyll?.edge_weight || 0,
       struct: {
@@ -334,12 +336,19 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     acc += sp.w[k] * Math.log(Math.max(v, 1e-6));
   }
   const hsi = W > 0 ? Math.exp(acc / W) : 0;
-  const score = Math.round(100 * season * gateLethal * hsi);
+  // temperature break over the ledge: an interaction the geometric mean can't express
+  // (break and drop each help a little alone; together they are the setup), so it is a
+  // capped multiplier, full strength within ~0.25 nm of the line and fading over decayNm
+  let ledgeK = 0;
+  const lb = sp.ledgeBreak;
+  if (lb && env.dLB <= lb.maxNm && env.sLB > 0) ledgeK = env.sLB * Math.exp(-Math.max(0, env.dLB - 0.25) / lb.decayNm);
+  const score = Math.min(100, Math.round(100 * season * gateLethal * hsi * (1 + (lb ? lb.bonus : 0) * ledgeK)));
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf };
   return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+    ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
@@ -363,6 +372,12 @@ function limitingText(sp, k, r) {
   }
 }
 
+function ledgeText(raw, r) {
+  const dT = Number.isFinite(r.ledgeDT) && r.ledgeDT > 0 ? `${Math.round(r.ledgeDT)}°F ` : '';
+  const where = r.ledgeDist <= 0.5 ? 'right here' : `about ${r.ledgeDist.toFixed(1)} nm from here`;
+  return `A ${dT}temperature break crosses the ledge ${where} (magenta on the map). ${raw.ledge_break?.why || ''}`.trim();
+}
+
 const MIN_W = 0.1;        // factors lighter than this never lead the card
 const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually good here
 const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
@@ -378,14 +393,19 @@ export function explainParts(C, sp, r) {
   const cost = (k) => 1 - Math.pow(Math.max(r.S[k], 1e-6), sp.w[k] / W);
   const worst = [...terms].sort((a, b) => cost(b) - cost(a))[0];
   const limits = [];
-  if (worst && cost(worst) >= HOLD_MIN_COST) limits.push(limitingText(sp, worst, r));
+  const onLedgeBreak = r.ledgeK >= 0.15;
+  if (worst && cost(worst) >= HOLD_MIN_COST && !(onLedgeBreak && (worst === 'front' || worst === 'slope'))) limits.push(limitingText(sp, worst, r));
   if (r.season > 0 && r.season <= 0.6) limits.push('not their peak season in this area');
   return {
     name: raw.common_name,
     score: r.score,
     cls: classOf(C, r.score),
     confidence: confName(r.conf),
-    why: top.map((k) => raw.why?.[WHY_KEY[k]]).filter(Boolean),
+    why: [
+      ...(onLedgeBreak ? [ledgeText(raw, r)] : []),
+      ...top.filter((k) => !(onLedgeBreak && k === 'front')).map((k) => raw.why?.[WHY_KEY[k]]),
+    ].filter(Boolean),
+    ledgeBoost: onLedgeBreak ? Math.round(100 * (sp.ledgeBreak?.bonus || 0) * r.ledgeK) : 0,
     limiting: limits.length ? limits.join('; ') : null,
     season: raw.why?.season || '',
     cold: r.gateLethal < 1,
