@@ -166,13 +166,17 @@ export async function initHotspots(map, opts = {}) {
   // ---- explanation HTML ----
   const regsText = rules.regulations_reminder?.text || '';
   const regsLinks = (rules.regulations_reminder?.links || []).slice(0, 2);
-  function speciesCardExtras(sp, region, month) {
+  // research bookkeeping like "(not verified)" or "(general knowledge, not sourced)" is for us, not the card
+  const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
+  const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
+  function speciesCardExtras(sp, region, month, cold = false) {
     const raw = sp.raw;
-    const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
+    const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
+      .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
     let h = '';
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
-    if (tech.length) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
     if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
@@ -196,18 +200,18 @@ export async function initHotspots(map, opts = {}) {
       h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
       h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
       if (p.cold) {
-        h += `<p class="hs-warn">Cold stress: water here is at or below the cold-kill level for this fish. Do not target them; leave them alone in refuges.</p>`;
+        h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
       } else {
         if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
         if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       }
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
-      h += speciesCardExtras(sp, res.region, state.month);
+      h += speciesCardExtras(sp, res.region, state.month, p.cold);
       h += '</div>';
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: see and release</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesCardExtras(sp, res.region, state.month)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesCardExtras(sp, res.region, state.month)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;
@@ -235,7 +239,8 @@ export async function initHotspots(map, opts = {}) {
         group: sp.group,
         groupLabel: GROUP_LABELS[sp.group] || sp.group,
         infoOnly: sp.infoOnly,
-        keywords: [raw.common_name, raw.scientific_name, GROUP_LABELS[sp.group], sp.group.replace('_', ' '), ...(sp.zones || []), ...forage].filter(Boolean).join(' ').toLowerCase(),
+        infoNote: sp.raw.info_label ? `Shown for information only (${sp.raw.info_label}).` : null,
+        keywords: [raw.common_name, raw.scientific_name, GROUP_LABELS[sp.group], sp.group.replace('_', ' '), ...(sp.zones || []), ...forage.map(clean)].filter(Boolean).join(' ').toLowerCase(),
         get on() { return state.selected.has(sp.id); },
         setOn(v) { controller.toggleSpecies(sp.id, v); },
       };
@@ -244,6 +249,7 @@ export async function initHotspots(map, opts = {}) {
 
   function suggestedSpecies(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
+    if (reg < 0) return [];
     return C.species
       .filter((sp) => !sp.infoOnly)
       .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: sp.season[reg][month - 1] || 0 }))
@@ -253,17 +259,40 @@ export async function initHotspots(map, opts = {}) {
       .map((s) => ({ ...s, region: C.regions[reg].id }));
   }
 
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  // Season for one fish at a spot this month, and its best months there (e.g. "Apr–Jun").
+  function fishSeasonAt(id, lon, lat, month = state.month) {
+    const sp = C.byId[id];
+    const reg = regionOf(C, lon, lat);
+    if (!sp || reg < 0) return null;
+    const arr = sp.season[reg];
+    const top = Math.max(...arr);
+    const runs = [];
+    if (top >= 0.5) {
+      for (let m = 0; m < 12; m++) {
+        if (arr[m] < top * 0.8) continue;
+        const last = runs.at(-1);
+        if (last && last[1] === m - 1) last[1] = m; else runs.push([m, m]);
+      }
+      if (runs.length > 1 && runs[0][0] === 0 && runs.at(-1)[1] === 11) { const f = runs.shift(); runs.at(-1)[1] = f[1] + 12; }
+    }
+    const best = runs.length && runs.length < 4 && !(runs.length === 1 && runs[0][1] - runs[0][0] >= 11)
+      ? runs.map(([a, b]) => (a === b ? MONTHS[a] : `${MONTHS[a]}–${MONTHS[b % 12]}`)).join(', ') : '';
+    return { season: arr[month - 1] || 0, best, monthName: MONTHS_LONG[month - 1], region: C.regions[reg].id };
+  }
+
   /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
   function seasonAt(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
     const values = {};
-    for (const sp of C.species) values[sp.id] = sp.season[reg][month - 1] || 0;
-    return { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values };
+    for (const sp of C.species) values[sp.id] = reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
+    return reg >= 0 ? { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values } : { region: null, regionName: '', month, values };
   }
 
   let debounce = null;
   const controller = {
-    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, seasonAt,
+    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },

@@ -79,7 +79,9 @@ export function compileRules(rules) {
       infoOnly,
     };
   });
+  const ra = rules.region_assignment || {};
   return {
+    exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
     minScore: sc.display?.min_score_to_show ?? 40,
@@ -89,8 +91,11 @@ export function compileRules(rules) {
   };
 }
 
-/** Region index for a point: first bbox in priority order, else the nearest bbox edge. */
+/** Region index for a point: first bbox in priority order, else the nearest bbox edge
+ *  within C.fallbackDeg. -1 = not Florida water (inside an exclude box such as the
+ *  Bahamas banks, or too far from every region), which is never scored. */
 export function regionOf(C, lon, lat) {
+  for (const [w, s, e, n] of C.exclude || []) if (lon >= w && lon <= e && lat >= s && lat <= n) return -1;
   for (const i of C.order) {
     const [w, s, e, n] = C.regions[i].bbox;
     if (lon >= w && lon <= e && lat >= s && lat <= n) return i;
@@ -103,7 +108,8 @@ export function regionOf(C, lon, lat) {
     const d = dx * dx + dy * dy;
     if (d < bd) { bd = d; best = i; }
   });
-  return best;
+  const lim = C.fallbackDeg ?? Infinity;
+  return bd <= lim * lim ? best : -1;
 }
 
 export function classOf(C, score) {
@@ -147,6 +153,7 @@ export function packStructures(fc) {
 }
 
 const BUCKET = 0.02;
+const CELL_HALF_NM = 0.25;
 /** Bucket index of the candidate structures for one species. */
 export function buildStructIndex(C, sp, S) {
   const st = sp.struct;
@@ -182,7 +189,7 @@ export function structK(idx, S, lon, lat, out) {
   out.k = 0; out.best = -1; out.d = Infinity;
   if (!idx) return 0;
   const cosl = Math.cos(lat * Math.PI / 180);
-  const rLat = idx.maxNm / 60, rLon = rLat / cosl;
+  const rLat = (idx.maxNm + CELL_HALF_NM) / 60, rLon = rLat / cosl;
   const bx0 = Math.max(0, Math.floor((lon - rLon - GRID.west) / BUCKET)), bx1 = Math.min(idx.bw - 1, Math.floor((lon + rLon - GRID.west) / BUCKET));
   const by0 = Math.max(0, Math.floor((lat - rLat - GRID.south) / BUCKET)), by1 = Math.min(idx.bh - 1, Math.floor((lat + rLat - GRID.south) / BUCKET));
   let kmax = 0, count = 0;
@@ -192,11 +199,14 @@ export function structK(idx, S, lon, lat, out) {
       for (let p = idx.start[b]; p < idx.start[b + 1]; p++) {
         const i = idx.items[p];
         const dy = (S.lat[i] - lat) * 60, dx = (S.lon[i] - lon) * 60 * cosl;
-        const d = Math.sqrt(dx * dx + dy * dy);
+        // distance to the cell's footprint, not its centre: a reef anywhere inside a
+        // ~0.6 nm cell counts as on it (half a cell is about 0.25 nm)
+        const raw = Math.sqrt(dx * dx + dy * dy);
+        const d = Math.max(0, raw - CELL_HALF_NM);
         if (d > idx.maxNm) continue;
         count++;
         const k = idx.k0[i] * Math.exp(-d / idx.L);
-        if (k > kmax) { kmax = k; out.best = i; out.d = d; }
+        if (k > kmax) { kmax = k; out.best = i; out.d = raw; }
       }
     }
   }
@@ -215,15 +225,13 @@ export function structK(idx, S, lon, lat, out) {
  * Returns null when gated out, else a detail object.
  */
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
-  if (sp.infoOnly) return null;
+  if (sp.infoOnly || !(env.region >= 0)) return null;
   const season = sp.season[env.region][month - 1] || 0;
   if (season <= 0) return null;
   const depth = env.depth;
   if (!(depth > 0)) return null;
   const D = sp.depth;
-  if (depth < D.min || depth > D.max) {
-    if (!(sp.inshore && depth <= D.max + 20)) return null;
-  }
+  if (depth < D.min || depth > D.max) return null;
   let conf = sp.conf;
   let dropped = false;
   const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN };
@@ -237,6 +245,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (Number.isFinite(sstC)) {
       let s = trap(sstC, sp.sst, 0);
       if (sp.coldRule && depth > C.coldRefugeFt) s = Math.max(s, 0.3);
+      // bottom fish deeper than ~60 ft sit below the cold surface layer
+      if (sp.group === 'reef_bottom' && depth > 60) s = Math.max(s, 0.4);
       S_.sst = s;
     } else dropped = true;
   }
@@ -296,26 +306,39 @@ function limitingText(sp, k, r) {
       return r.sstC < sp.sst.opt_min ? 'water a bit cool for them' : r.sstC > sp.sst.opt_max ? 'water a bit warm for them' : 'water temperature';
     case 'depth':
       return r.depth < r.opt.opt_min ? 'shallower than they usually like' : r.depth > r.opt.opt_max ? 'deeper than they usually like' : 'depth';
-    case 'struct': return 'no mapped structure right here';
+    case 'struct':
+      if (!(r.structBest >= 0)) return 'no mapped reef or wreck right here';
+      return r.structDist > 0.55 ? 'the nearest mapped reef or wreck is a short run away' : 'the structure here is a weaker or less certain match for them';
     case 'front': return 'no strong temperature break nearby';
     case 'chl': return 'water color not ideal for them';
     default: return k;
   }
 }
 
+const MIN_W = 0.1;        // factors lighter than this never lead the card
+const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually good here
+const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
+
 /** Plain-language pieces for one evaluated species (no HTML). */
 export function explainParts(C, sp, r) {
   const raw = sp.raw;
   const terms = FACTOR_KEYS.filter((k) => Number.isFinite(r.S[k]) && sp.w[k] > 0 && !(k === 'chl' && r.inMask));
-  const top = [...terms].sort((a, b) => sp.w[b] * r.S[b] - sp.w[a] * r.S[a]).slice(0, 2);
-  const weakest = [...terms].sort((a, b) => r.S[a] - r.S[b])[0];
+  const W = terms.reduce((a, k) => a + sp.w[k], 0) || 1;
+  const top = terms.filter((k) => sp.w[k] >= MIN_W && r.S[k] >= WHY_MIN_S)
+    .sort((a, b) => sp.w[b] * r.S[b] - sp.w[a] * r.S[a]).slice(0, 2);
+  // how much each factor lowers the score (fraction): 1 - S^(w/W)
+  const cost = (k) => 1 - Math.pow(Math.max(r.S[k], 1e-6), sp.w[k] / W);
+  const worst = [...terms].sort((a, b) => cost(b) - cost(a))[0];
+  const limits = [];
+  if (worst && cost(worst) >= HOLD_MIN_COST) limits.push(limitingText(sp, worst, r));
+  if (r.season > 0 && r.season <= 0.6) limits.push('not their peak season in this area');
   return {
     name: raw.common_name,
     score: r.score,
     cls: classOf(C, r.score),
     confidence: confName(r.conf),
     why: top.map((k) => raw.why?.[WHY_KEY[k]]).filter(Boolean),
-    limiting: weakest && r.S[weakest] < 0.95 ? limitingText(sp, weakest, r) : null,
+    limiting: limits.length ? limits.join('; ') : null,
     season: raw.why?.season || '',
     cold: r.gateLethal < 1,
   };
