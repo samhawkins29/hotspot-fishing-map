@@ -10,6 +10,7 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
+import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 
 showSafetyNote();
@@ -223,7 +224,7 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
-let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null;
+let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -233,7 +234,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: () => { hotspots?.refresh?.(); },
+    onChange: () => { hotspots?.refresh?.(); cobiaRun?.refresh(); },
   });
   sat.renderControls($('#sat-controls'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -261,6 +262,14 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    try {
+      cobiaRun = await initCobiaRun(map, {
+        beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
+        getMonth: () => hotspots?.month,
+        getSST: async () => (sat ? (await sat.getHotspotInputs()).sst?.grid || null : null),
+      });
+      hotspots.onChange(() => { if (cobiaRun && cobiaRun.month && cobiaRun.month !== hotspots.month) cobiaRun.refresh(); });
+    } catch (e) { console.warn('cobia beach run unavailable', e); }
     initTopSpots(map, {
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
       onPick: (lon, lat) => {
@@ -387,6 +396,18 @@ $('#btn-route').addEventListener('click', () => {
   syncQuick();
 });
 
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Season dot for a 0..1 season weight: "good time to fish", not legal open season.
+const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.4 ? 'fair' : 'off');
+let panelRegion = null, panelMonth = null;
+// Rebuild the fish list when the map moves into another region (season dots follow the map)
+map.on('moveend', () => {
+  if (!hotspots || !panel) return;
+  const c = map.getCenter();
+  const sa = hotspots.seasonAt(c.lng, c.lat);
+  if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
+});
+
 function buildPanel() {
   const mapItems = LAYERS.map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
@@ -409,19 +430,32 @@ function buildPanel() {
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
-    const suggested = new Set(hotspots.suggestedSpecies(c.lng, c.lat).map((s) => s.id));
+    const seas = hotspots.seasonAt(c.lng, c.lat);
+    panelRegion = seas.region; panelMonth = seas.month;
+    const rank = { peak: 0, fair: 1, off: 2 };
     const species = hotspots.speciesItems()
-      .sort((a, b) => (suggested.has(b.id) - suggested.has(a.id)) || a.label.localeCompare(b.label))
-      .map((it) => ({
-        id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on, filterKey: it.group,
+      .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
+      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
+      .map(({ it, status }) => ({
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? 'Protected: shown for information only.' : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
         },
       }));
+    if (cobiaRun) {
+      const ci = species.findIndex((x) => x.id === 'cobia');
+      const runItem = satItem(cobiaRun.item, {
+        keywords: 'cobia beach run sight fishing sight-fish rays manta cownose turtle spring migration ling lemonfish tower',
+        filterKey: 'coastal_pelagic', status: seasonStatus(cobiaRun.statusAt(seas.region, seas.month)),
+        note: 'Pink band along the beach: where to look for cobia riding rays and turtles this month (darker = better). The dot is for beach sight-fishing only; "Cobia (reefs and wrecks)" covers structure. Tap the band for depth, water temp and timing.',
+      });
+      species.splice(ci >= 0 ? ci + 1 : species.length, 0, runItem);
+    }
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
+      legend: `Good time to fish now in ${seas.regionName} (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
         { id: 'offshore_pelagic', label: 'Offshore blue water' },
         { id: 'reef_bottom', label: 'Reef / bottom' },
@@ -662,6 +696,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     const p = hard.properties;
     html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(p.area_km2)} km²` : ''}. Source: FWC-FWRI.</p>`;
   }
+  if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
   togglePanel('info-sheet', true);

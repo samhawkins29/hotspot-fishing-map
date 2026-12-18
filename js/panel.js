@@ -2,7 +2,9 @@
 // createSearchPanel(containerEl, { sections }) -> controller
 //   sections: [{ id, title, collapsed?, limit?, items: [{ id, label, keywords?, on, opacity?, swatches?, note?,
 //               onToggle(on), onOpacity?(x), filterKey? }],
-//               filters?: [{ id, label }] }   // optional category chips; items without filterKey always show
+//               filters?: [{ id, label }],    // optional category chips; items without filterKey always show
+//               legend? }                     // optional one-line text under the chips (season dot key)
+//   item.status: optional 'peak' | 'fair' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 const SYNONYMS = {
   mahi: ['dolphinfish', 'dolphin', 'dorado'],
@@ -44,6 +46,8 @@ const SYNONYMS = {
   front: ['temperature break', 'fronts', 'break'],
   break: ['front', 'temperature break'],
 };
+
+const STATUS_WORDS = { peak: 'Peak now', fair: 'Fair now', off: 'Slow now' };
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -97,7 +101,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
     return `<div class="sp-item${it.on ? ' on' : ''}" data-id="${esc(it.id)}">
       <div class="sp-row">
-        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}><span class="sp-label">${esc(it.label)}</span></label>
+        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}</span></label>
         ${hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : ''}
       </div>
       ${more ? `<div class="sp-extra">
@@ -133,6 +137,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         </button>
         ${isCollapsed || !s.filters?.length ? '' : `<div class="sp-chips" role="group" aria-label="Filter ${esc(s.title)}">${
           [{ id: '', label: 'All' }, ...s.filters].map((x) => `<button type="button" class="sp-chip" data-filter="${esc(x.id)}" aria-pressed="${(activeFilter[s.id] || '') === x.id}">${esc(x.label)}</button>`).join('')}</div>`}
+        ${isCollapsed || !s.legend ? '' : `<div class="sp-legend"><span class="sp-legend-where">${esc(s.legend)}:</span> <span class="sp-dot s-peak"></span>Peak <span class="sp-dot s-fair"></span>Fair <span class="sp-dot s-off"></span>Slow <span class="sp-legend-note">Not legal season.</span></div>`}
         ${isCollapsed ? '' : `<div class="sp-items">${shown.map(itemHTML).join('')}
           ${!showAll ? `<button type="button" class="sp-showall">Show all ${items.length}</button>` : ''}
           ${!qWords.length && expanded.has(s.id) && items.length > limit + 1 ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}
