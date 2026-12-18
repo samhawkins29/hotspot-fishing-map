@@ -115,7 +115,12 @@ export function classOf(C, score) {
 // ---------------------------------------------------------------------------
 // Structures
 // ---------------------------------------------------------------------------
-const TYPE_ALIAS = { mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef' };
+// v2 structure types score like their closest rated type (chart notes are also down-weighted by confidence)
+const TYPE_ALIAS = {
+  mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef',
+  survey_hardbottom_station: 'hardbottom_polygon', charted_coral_bottom: 'patch_reef',
+  charted_rock_bottom: 'rock', charted_hard_bottom: 'unverified_reef_site',
+};
 
 /** Turn the structures GeoJSON into compact arrays (done once, on the main thread). */
 export function packStructures(fc) {
