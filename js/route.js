@@ -3,7 +3,10 @@
 // your inlet (or your position); the run out to it is drawn dashed and is not part
 // of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
 // preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
-// Redrawn as you pan and zoom. Fishing aid only. Not for navigation.
+// Redrawn as you pan and zoom. "Line settings" in the card (collapsed) lets you hide the run out,
+// pick straight runs or S-turns (and their size), set one waypoint depth band for the whole line,
+// the start point, max distance from port, line length and number of stops; Reset puts the defaults back.
+// Fishing aid only. Not for navigation.
 //
 // const route = initRoute(map, { getHotspots, breaks, getMyPosition, getSST, depthAt, beforeLayerId });
 //   route.item          panel row (toggle + opacity)
@@ -18,15 +21,28 @@ const LENGTHS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]; // trolling-lin
 // Max distance from the nearest inlet. 0 = auto: 60 nm, stretching to 100 nm only when nothing good is closer.
 const REACH = [0, 20, 30, 40, 50, 60, 80, 100, 150];
 const AUTO_REACH = 60, AUTO_REACH_MAX = 100;
-// S-turns: about 20° each side of the edge's direction (wahoo crews' gentle swing), weaving
-// 0.5 nm either side of it (inside the "couple of miles" NE Florida crews stay within).
-// Leg length follows from those two: 1 nm across / tan(20°) = about 2.75 nm along per zig.
-const S_SWING_NM = 0.5, S_HEADING_DEG = 20;
-const S_ZIG_NM = (2 * S_SWING_NM) / Math.tan(S_HEADING_DEG * Math.PI / 180);
-function sTurnCfg(sepNm) {
-  const zigs = clamp(Math.round((sepNm * 0.8) / S_ZIG_NM), 1, 4);
-  return { lengthNm: zigs * S_ZIG_NM, swingNm: S_SWING_NM, zigs };
+// S-turns: the default ("standard") is about 20° each side of the edge's direction (wahoo crews'
+// gentle swing), weaving 0.5 nm either side of it (inside the "couple of miles" NE Florida crews
+// stay within). Leg length follows from those two: 1 nm across / tan(20°) = about 2.75 nm per zig.
+const S_SIZES = {
+  tight: { swingNm: 0.25, deg: 15, label: 'Tight' },
+  std: { swingNm: 0.5, deg: 20, label: 'Standard' },
+  wide: { swingNm: 1, deg: 25, label: 'Wide' },
+};
+function sTurnCfg(sepNm, size = 'std') {
+  const z = S_SIZES[size] || S_SIZES.std;
+  const zigNm = (2 * z.swingNm) / Math.tan(z.deg * Math.PI / 180);
+  const zigs = clamp(Math.round((sepNm * 0.8) / zigNm), 1, 4);
+  return { lengthNm: zigs * zigNm, swingNm: z.swingNm, zigs };
 }
+const sHint = (size) => { const z = S_SIZES[size] || S_SIZES.std; return `About ${z.deg}° each side, ${z.swingNm} nm either side of the edge`; };
+// Waypoint depth: 0 = each fish's own band (wahoo 120-300 ft). Others set one band for the whole line.
+const DEPTHS = [null, [60, 120], [80, 150], [100, 200], [120, 300], [150, 250], [200, 400], [300, 600], [600, 1500]];
+// Legs between waypoints keep a small safety margin above the band's top-of-ledge (120 -> 110 ft, like wahoo)
+const legFloorOf = (lo) => Math.round((lo - Math.max(10, lo * 0.08)) / 5) * 5;
+// Number of stops: 0 = auto (more on a wider view)
+const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10];
+const DEFAULTS = { start: 'auto', reach: 0, len: 0, sturns: false, runout: true, ssize: 'std', depth: 0, stops: 0 };
 const MIN_WATER_FT = 12;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const brg3 = (b) => `${String(Math.round(b) % 360).padStart(3, '0')}°T`;
@@ -41,9 +57,15 @@ export function initRoute(map, opts) {
     reach: saved.reach ?? 0,          // index into REACH
     len: saved.len ?? 0,              // index into LENGTHS
     sturns: saved.sturns ?? false,
-    open: false,
+    runout: saved.runout ?? true,     // draw the dashed run out from port
+    ssize: S_SIZES[saved.ssize] ? saved.ssize : 'std',
+    depth: DEPTHS[saved.depth] !== undefined ? saved.depth : 0, // index into DEPTHS
+    stops: STOPS[saved.stops] !== undefined ? saved.stops : 0,  // index into STOPS
+    open: false, setOpen: false,
   };
-  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ on: s.on, opacity: s.opacity, start: s.start, reach: s.reach, len: s.len, sturns: s.sturns })); } catch { /* full */ } };
+  const KEYS = Object.keys(DEFAULTS);
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])))); } catch { /* full */ } };
+  const changed = () => KEYS.some((k) => s[k] !== DEFAULTS[k]);
   let plan = null, lastInfo = null, sst = null, cardEl = null, timer = null, lastGpsPlan = null, note = '';
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
@@ -95,6 +117,13 @@ export function initRoute(map, opts) {
    *  (each fish's own stops, S-turns and the legs between its stops keep its own band).
    *  Wahoo's band when none is picked or the hot spots are off. */
   function lineBands() {
+    const fix = DEPTHS[s.depth];
+    if (fix) {
+      const [lo, hi] = fix, leg = legFloorOf(lo);
+      legOf.set(lo, Math.min(legOf.get(lo) ?? Infinity, leg));
+      const b = { lo, hi, prefLo: lo, prefHi: hi, leg, id: 'custom', who: 'your setting' };
+      return { line: b, bands: [b], byId: {} };
+    }
     const bands = trolled().ids.map(bandFor).filter(Boolean);
     if (!bands.length) return { line: WAHOO_DEFAULT, bands: [WAHOO_DEFAULT], byId: { wahoo: WAHOO_DEFAULT } };
     const line = bands.reduce((a, b) => (b.lo < a.lo ? b : a));
@@ -254,7 +283,7 @@ export function initRoute(map, opts) {
     const bx = viewBox();
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || Infinity;
-    const maxStops = clamp(Math.round(3 + diag / 50), 3, 10);
+    const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
     const sepNm = clamp(diag / 14, 1, 20);
     const B = lineBands();
     const line = B.line;
@@ -293,7 +322,7 @@ export function initRoute(map, opts) {
       deepFor: (c) => inBand(c.band || line),
       lineFloorFt: line.lo, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
       isDeepLeg: legDeeper(line.lo), legFor: (c) => legDeeper((c.band || line).lo),
-      sTurns: s.sturns ? sTurnCfg(sepNm) : null, axisAt,
+      sTurns: s.sturns ? sTurnCfg(sepNm, s.ssize) : null, axisAt,
     });
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
     note = plan.stops ? '' : 'Line length is too short for any stop. Slide it longer.';
@@ -311,7 +340,7 @@ export function initRoute(map, opts) {
     const line = plan.points.map((p) => [p.lon, p.lat]);
     feats.push({ type: 'Feature', properties: { role: 'path' }, geometry: { type: 'LineString', coordinates: line } });
     const r = plan.runIn;
-    if (r?.path) {
+    if (r?.path && s.runout) {
       feats.push({ type: 'Feature', properties: { role: 'runin' }, geometry: { type: 'LineString', coordinates: r.path.map((p) => [p.lon, p.lat]) } });
       feats.push({ type: 'Feature', properties: { role: 'leg', label: `Run out ${r.nm.toFixed(1)} nm  ${brg3(r.brg)}` },
         geometry: { type: 'LineString', coordinates: r.path.map((p) => [p.lon, p.lat]) } });
@@ -339,7 +368,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)}</name>
-  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -365,22 +394,47 @@ ${pts}
   const canShareFiles = () => { try { return !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.gpx', { type: 'application/gpx+xml' })] }); } catch { return false; } };
 
   // ---------- card ----------
+  const reachText = (i) => (REACH[i] ? `${REACH[i]} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`);
+  const lenText = (i) => (LENGTHS[i] ? `${LENGTHS[i]} nm max` : 'Fit to map');
+  const stopsText = (i) => (STOPS[i] ? String(STOPS[i]) : 'Auto');
+  const seg = (act, cur, opts) => `<div class="rt-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
+  function settingsHtml() {
+    const inletOpts = INLETS.map((i) => `<option value="${i.id}"${s.start === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('');
+    const depthOpts = DEPTHS.map((d, i) => `<option value="${i}"${s.depth === i ? ' selected' : ''}>${d ? `${d[0]}–${d[1]} ft` : 'Auto (each fish’s band)'}</option>`).join('');
+    return `
+      <div class="rt-set">
+        <div class="rt-row">Pattern ${seg('pattern', s.sturns ? 's' : 'straight', [['straight', 'Straight'], ['s', 'S-turns']])}</div>
+        ${s.sturns ? `<div class="rt-row">S-turn size ${seg('ssize', s.ssize, Object.entries(S_SIZES).map(([k, z]) => [k, z.label]))}</div>
+        <p class="small muted rt-hint2">${esc(sHint(s.ssize))}. Narrows (or runs straight) where the edge is too thin. Straighten out on a bite.</p>` : ''}
+        <label class="row-toggle rt-check"><input type="checkbox" data-k="runout" ${s.runout ? 'checked' : ''}> Show run out from port</label>
+        <label class="rt-row">Start near
+          <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>
+        <label class="rt-row">Waypoint depth
+          <select data-k="depth">${depthOpts}</select></label>
+        <label class="rt-row rt-range">Max from port <output>${reachText(s.reach)}</output>
+          <input type="range" data-k="reach" min="0" max="${REACH.length - 1}" step="1" value="${s.reach}"></label>
+        <label class="rt-row rt-range">Line length <output>${lenText(s.len)}</output>
+          <input type="range" data-k="len" min="0" max="${LENGTHS.length - 1}" step="1" value="${s.len}"></label>
+        <label class="rt-row rt-range">Stops <output>${stopsText(s.stops)}</output>
+          <input type="range" data-k="stops" min="0" max="${STOPS.length - 1}" step="1" value="${s.stops}"></label>
+        ${changed() ? '<button type="button" class="rt-reset" data-act="reset">Reset to defaults</button>' : ''}
+      </div>`;
+  }
   function renderCard(el) {
     if (el) { cardEl = el; el.addEventListener('click', onCardClick); el.addEventListener('change', onCardChange); el.addEventListener('input', onCardInput); }
     if (!cardEl) return;
     cardEl.hidden = !s.on || hiddenForFish;
-    const len = LENGTHS[s.len];
     const summary = plan && plan.stops
       ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stop${plan.stops === 1 ? '' : 's'}`
       : '<span class="muted">No route</span>';
-    const inletOpts = INLETS.map((i) => `<option value="${i.id}"${s.start === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('');
-    const ri = plan?.runIn;
+    const ri = s.runout ? plan?.runIn : null;
     const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
-    const reachV = REACH[s.reach];
-    const legs = runLi + (plan ? plan.legs.map((l, i) => (l.kind === 'sturns'
+    const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
       : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');
     const many = plan && plan.points.length > 50;
+    // keep the settings scroll position steady while re-rendering
+    const top = cardEl.scrollTop;
     cardEl.innerHTML = `
       <div class="rt-head">
         <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">〰 Route  ${summary}</button>
@@ -389,48 +443,47 @@ ${pts}
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
         ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet</p>` : ''}
-        <label class="rt-row">Run out from
-          <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>
-        <label class="rt-row rt-range">Max from port <output>${reachV ? `${reachV} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`}</output>
-          <input type="range" data-k="reach" min="0" max="${REACH.length - 1}" step="1" value="${s.reach}"></label>
-        <label class="rt-row rt-range">Line length <output>${len ? `${len} nm max` : 'Fit to map'}</output>
-          <input type="range" data-k="len" min="0" max="${LENGTHS.length - 1}" step="1" value="${s.len}"></label>
-        <label class="row-toggle rt-check"><input type="checkbox" data-k="sturns" ${s.sturns ? 'checked' : ''}> S-turns at each stop</label>
-        <p class="small muted rt-hint">Weaves about 20° each side, back and forth across the edge. Keep turns gentle at speed and straighten out on a bite. Off = straight runs.</p>
+        <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
+        ${s.setOpen ? settingsHtml() : ''}
         <ol class="rt-legs">${legs}</ol>
         <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>Save GPX route</button>
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
         </div>
-        ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Turn off S-turns or shorten the line.</p>' : ''}
+        ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
       </div>`;
+    cardEl.scrollTop = top;
   }
+  function setAndReplan(k, v) { s[k] = v; save(); renderCard(); replan(); }
   function onCardClick(e) {
-    const act = e.target.closest('[data-act]')?.dataset.act;
+    const btn = e.target.closest('[data-act]');
+    const act = btn?.dataset.act;
     if (act === 'toggle') { s.open = !s.open; renderCard(); }
+    else if (act === 'settings') { s.setOpen = !s.setOpen; renderCard(); }
+    else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
+    else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
+    else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); renderCard(); replan(); }
     else if (act === 'gpx') download();
     else if (act === 'share') share();
   }
   function onCardInput(e) {
-    const k = e.target.dataset.k;
-    if (k === 'len') {
-      const v = LENGTHS[+e.target.value];
-      e.target.parentElement.querySelector('output').textContent = v ? `${v} nm max` : 'Fit to map';
-    } else if (k === 'reach') {
-      const v = REACH[+e.target.value];
-      e.target.parentElement.querySelector('output').textContent = v ? `${v} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`;
-    }
+    const k = e.target.dataset.k, i = +e.target.value;
+    const out = e.target.parentElement.querySelector('output');
+    if (!out) return;
+    if (k === 'len') out.textContent = lenText(i);
+    else if (k === 'reach') out.textContent = reachText(i);
+    else if (k === 'stops') out.textContent = stopsText(i);
   }
   function onCardChange(e) {
     const k = e.target.dataset.k;
     if (!k) return;
-    if (k === 'sturns') s.sturns = e.target.checked;
-    else if (k === 'len') s.len = +e.target.value;
-    else if (k === 'reach') s.reach = +e.target.value;
+    if (k === 'runout') { s.runout = e.target.checked; save(); draw(); renderCard(); return; } // no replan needed
+    if (k === 'len' || k === 'reach' || k === 'stops' || k === 'depth') s[k] = +e.target.value;
     else s[k] = e.target.value;
     save();
+    renderCard();
     replan();
   }
 
