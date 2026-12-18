@@ -81,6 +81,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return; // byte-range reads (chart preview .pmtiles) go straight to the network
   const url = new URL(req.url);
 
   if (url.hostname === 'gis.charttools.noaa.gov') {
