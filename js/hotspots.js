@@ -12,6 +12,7 @@ import { GRID, compileRules, regionOf, packStructures, explainParts, confName } 
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 
 const LAYER_ID = 'hotspots';
+const STRUCT_MIN = 60; // structures scoring at least this get a ring
 const GROUP_LABELS = {
   offshore_pelagic: 'Offshore (blue water)',
   coastal_pelagic: 'Coastal pelagics',
@@ -69,8 +70,37 @@ export async function initHotspots(map, opts = {}) {
   // heat map: cool blue (just made the cut) through green and yellow to red (best water)
   const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
+  // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
+  // reef fish hot spot is often a single structure, too small to see in the heat map.
+  const STRUCT_ID = 'hotspot-structs';
+  const heatExpr = ['interpolate', ['linear'], ['get', 's'], ...HEAT_STOPS.flatMap(([t, c]) => [C.minScore + t * (100 - C.minScore), c])];
+  function drawStructs(r) {
+    const feats = [];
+    if (r && state.selected.size && state.on) {
+      const W = GRID.width;
+      for (let k = 0; k < S.n; k++) {
+        const x = Math.round((S.lon[k] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[k]) / GRID.step);
+        if (x < 0 || y < 0 || x >= W || y >= GRID.height) continue;
+        const sc = r.score[y * W + x];
+        if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: Math.round(sc) } });
+      }
+    }
+    const data = { type: 'FeatureCollection', features: feats };
+    if (map.getSource(STRUCT_ID)) map.getSource(STRUCT_ID).setData(data);
+    else {
+      map.addSource(STRUCT_ID, { type: 'geojson', data });
+      map.addLayer({ id: STRUCT_ID, type: 'circle', source: STRUCT_ID, layout: { 'circle-sort-key': ['get', 's'] }, paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 5, 9, 9, 12, 13],
+        'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': heatExpr,
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 10, 4],
+      } });
+    }
+    map.setLayoutProperty(STRUCT_ID, 'visibility', feats.length ? 'visible' : 'none');
+  }
+
   function draw() {
     const r = state.last;
+    drawStructs(r);
     if (!r || !state.selected.size) {
       if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none');
       return;
@@ -186,7 +216,7 @@ export async function initHotspots(map, opts = {}) {
     id: 'hotspots', label: 'Fish hot spots',
     get on() { return state.on; },
     get opacity() { return state.opacity; },
-    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); emit(); },
+    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); drawStructs(state.last); emit(); },
     setOpacity(v) { state.opacity = v; if (map.getLayer(LAYER_ID)) map.setPaintProperty(LAYER_ID, 'raster-opacity', v); },
   };
 
