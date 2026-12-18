@@ -6740,7 +6740,7 @@
     "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Most often found in about 60-300 ft of water.",
+    "depth": "Most often found in about 60-300 ft of water; off northeast and east-central Florida the most fish sit on mid-shelf reefs and wrecks, about 80-200 ft.",
     "structure": "Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher.",
     "season": "Lives on its home reef year-round; most common off the Panhandle, Big Bend, NE and east-central Florida."
    },
@@ -6752,18 +6752,19 @@
     "usgs_groupers_edge",
     "safmc_spawning",
     "fwc_howtofish",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "usgs_serfs_redsnapper"
    ],
    "depth_ft_by_region": {
     "NE": {
      "min": 40,
-     "opt_min": 60,
+     "opt_min": 80,
      "opt_max": 200,
      "max": 400
     },
     "ECF": {
      "min": 40,
-     "opt_min": 60,
+     "opt_min": 80,
      "opt_max": 200,
      "max": 400
     },
@@ -9362,17 +9363,18 @@
     "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
-    "depth": "Most often found in about 130-300 ft of water.",
+    "depth": "Most often found in about 130-300 ft of water; off northeast and east-central Florida mostly on the outer shelf and shelf edge, about 160-330 ft (rare on nearshore reefs there).",
     "structure": "Sticks close to ledges, hard bottom, rock piles, wrecks and deep artificial reefs; spots near mapped structure score higher.",
     "season": "Offshore year-round; gathers on shelf-edge scarps to spawn around May.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
-   "caveats": "Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
+   "caveats": "Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Atlantic Florida: federal video and trap surveys find scamp least common inshore off Florida and most common at 200-330 ft (60-100 m) near the shelf break, so reefs shallower than about 110 ft are left out there.",
    "sources": [
     "safmc_spawning",
     "usgs_groupers_edge",
-    "gsmfc_scamp"
+    "gsmfc_scamp",
+    "bacheler2018scamp"
    ],
    "seasonal_depth": [
     {
@@ -9394,6 +9396,20 @@
     "decay_nm": 1.5,
     "max_distance_nm": 5,
     "floor": 0.4
+   },
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 110,
+     "opt_min": 160,
+     "opt_max": 330,
+     "max": 620
+    },
+    "ECF": {
+     "min": 110,
+     "opt_min": 160,
+     "opt_max": 330,
+     "max": 620
+    }
    }
   },
   {
@@ -24049,6 +24065,18 @@
    "citation": "Project back-check of citations and regulations for the offshore science update (BACKCHECK.md, 2026-12-18; FWC pages fetched that day)",
    "url": "file:///mnt/project-files/hotspots/science/BACKCHECK.md",
    "type": "academic_other"
+  },
+  {
+   "id": "bacheler2018scamp",
+   "citation": "Bacheler NM, Ballenger JC. 2018. Decadal-scale decline of scamp (Mycteroperca phenax) abundance along the southeast United States Atlantic coast. Fisheries Research 204:74-87 (SEDAR68-RD24). Trap (1990-2016) and video (2011-2015) SERFS data: highest on the middle and outer shelf at 60-100 m and at the shelf break; lowest inshore off Florida.",
+   "url": "https://sedarweb.org/documents/s68rd24-decadal-scale-decline-of-scamp-mycteroperca-phenax-abundance-along-the-southeast-united-states-atlantic-coast",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "usgs_serfs_redsnapper",
+   "citation": "USGS / NOAA SERFS. Spatiotemporal dynamics and habitat use of red snapper (Lutjanus campechanus) in the southeastern US Atlantic. Trap and video 2011-2022: abundance highest in mid-shelf waters off east Florida and Georgia, on moderate natural structure with high seafloor complexity; never seen at stations without structure.",
+   "url": "https://www.usgs.gov/publications/spatiotemporal-dynamics-and-habitat-use-red-snapper-lutjanus-campechanus-southeastern",
+   "type": "peer_reviewed"
   }
  ],
  "science_round": "2026-12-18"
