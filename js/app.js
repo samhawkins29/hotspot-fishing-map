@@ -1,5 +1,5 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
-import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
+import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg, IS_IOS, IS_STANDALONE } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initSatellite } from './satellite.js';
@@ -638,6 +638,13 @@ function applyContrast() {
 let wakeLock = null;
 const wakeBox = $('#opt-wakelock');
 wakeBox.checked = !!settings.wake;
+// iPhone home screen apps ignore the wake lock before iOS 18.4 (WebKit bug 254545), and it
+// doesn't exist before 16.4: point people to Auto-Lock instead of a switch that does nothing.
+const iosVer = IS_IOS ? (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []).slice(1).map(Number) : null;
+const iosWakeBroken = IS_IOS && (!('wakeLock' in navigator) || (IS_STANDALONE && iosVer?.length && (iosVer[0] < 18 || (iosVer[0] === 18 && iosVer[1] < 4))));
+if (iosWakeBroken) {
+  wakeBox.closest('label')?.insertAdjacentHTML('afterend', '<p class="small">On iPhone: Settings &gt; Display &amp; Brightness &gt; Auto-Lock &gt; Never while fishing.</p>');
+}
 async function applyWakeLock() {
   if (!('wakeLock' in navigator)) { wakeBox.disabled = true; return; }
   try {
@@ -693,26 +700,43 @@ function stopGPS() {
   settings.gps = false; saveSettings();
 }
 function onGpsError(err) {
-  const msg = err.code === 1 ? 'GPS permission denied. Allow location for this site.' : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
+  const denied = IS_IOS
+    ? 'Location blocked. iPhone Settings > Privacy & Security > Location Services > Safari Websites: While Using, Precise on.'
+    : 'GPS permission denied. Allow location for this site.';
+  const msg = err.code === 1 ? denied : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
+  if (err.code === 1) {
+    // Stop watching, but keep the "GPS on" setting so it asks again next launch once allowed.
+    if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    watchId = null;
+    $('#btn-gps').setAttribute('aria-pressed', 'false');
+  }
   $('#gps-readout').textContent = msg;
-  if (err.code === 1) stopGPS();
 }
+// iPhone home screen apps often stop sending GPS after the screen locks: restart the watch on return.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && watchId !== null) {
+    navigator.geolocation.clearWatch(watchId); watchId = null; startGPS();
+  }
+});
 function onFix(pos) {
   const { longitude: lon, latitude: lat, accuracy, speed, heading } = pos.coords;
   const now = pos.timestamp || Date.now();
   let kn = typeof speed === 'number' && !Number.isNaN(speed) ? speed * MS_TO_KN : null;
   let hdg = typeof heading === 'number' && !Number.isNaN(heading) ? heading : null;
-  // Some devices report no speed/heading: derive from the previous fix.
+  // Some devices (iPhone when slow or stopped) report no speed/heading: derive them from the last
+  // real movement, ignoring GPS jitter (a 10 m wobble in 1 s would otherwise read as ~19 kn).
+  let moved = true;
   if (lastFix) {
-    const dtH = (now - lastFix.t) / 3600000;
-    const dNm = distanceNM(lastFix, { lat, lon });
-    if (kn === null && dtH > 0) kn = dNm / dtH;
-    if (hdg === null && dNm > 0.005) hdg = bearingDeg(lastFix, { lat, lon });
+    const dtS = (now - lastFix.t) / 1000;
+    const dM = distanceNM(lastFix, { lat, lon }) * 1852;
+    moved = dtS >= 3 && dM > Math.max(15, 2 * (accuracy || 0));
+    if (kn === null) kn = moved ? (dM / 1852) / (dtS / 3600) : 0;
+    if (hdg === null && moved) hdg = bearingDeg(lastFix, { lat, lon });
   }
   if (kn !== null && kn < 0.8) hdg = null; // drifting: heading is noise
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
-  lastFix = { lon, lat, t: now };
+  if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
   myPosition = { lon, lat };
 
   const props = showHdg !== null ? { heading: showHdg } : {};
@@ -722,7 +746,8 @@ function onFix(pos) {
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
   const d = depthAt(lon, lat);
-  $('#gps-readout').innerHTML =
+  const approx = accuracy > 500 ? '<span>Approx.</span> · ' : ''; // e.g. iPhone "Precise Location" off
+  $('#gps-readout').innerHTML = approx +
     `<span>${esc(formatLatLon(lat, lon))}</span> · <span>${sog} kn</span> · <span>${cog}°T</span>` +
     (d ? ` · <span>~${d} ft</span>` : '');
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
@@ -876,6 +901,11 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     document.body.appendChild(b);
   });
 }
+
+// Ask the browser to keep saved maps and data (helps iPhone Safari keep them past 7 days unused).
+navigator.storage?.persist?.().catch(() => {});
+// iPhone Safari ignores user-scalable=no: stop pinches on the buttons and panels from zooming the page.
+document.addEventListener('gesturestart', (e) => { if (!e.target.closest?.('#map')) e.preventDefault(); }, { passive: false });
 
 // expose for debugging and later steps
 window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS };

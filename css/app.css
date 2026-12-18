@@ -174,3 +174,7 @@ body.hc .tm-item { background: #000; color: #ffff00; border-color: #ffff00; }
 body.hc .tm-item[aria-pressed="true"] { background: #ffff00; color: #000; }
 body.hc #btn-menu.has-on::after { background: #ffff00; box-shadow: 0 0 0 2px #000; }
 @media (max-width: 640px) { #btn-menu { font-size: 0; } #btn-menu::before { content: "⋯"; font-size: 1.6rem; } }
+
+/* iPhone / touch: no double-tap page zoom, no grey tap flash or long-press callout on controls */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+button, #topbar, .tools-menu, summary, .tb-btn { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }

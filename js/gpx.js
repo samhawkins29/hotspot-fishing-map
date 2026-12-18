@@ -1,3 +1,4 @@
+import { IS_IOS } from './geo.js';
 // GPX waypoint import (Garmin ActiveCaptain style), saved in IndexedDB for offline use.
 // initGPX(map, { onChange }) -> { importFile, clear, getWaypoints, item, renderImportButton, ready }
 
@@ -202,7 +203,7 @@ export function initGPX(map, { onChange } = {}) {
   function renderImportButton(el) {
     el.innerHTML = `
       <button type="button" class="tool-btn gpx-import">⇪ Import waypoints (GPX)</button>
-      <input type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+      <input type="file"${IS_IOS ? '' : ' accept=".gpx,application/gpx+xml,application/xml,text/xml"'} hidden>
       <div class="gpx-status"></div>`;
     const btn = el.querySelector('.gpx-import');
     const input = el.querySelector('input[type=file]');

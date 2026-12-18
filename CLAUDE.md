@@ -24,7 +24,7 @@ Live: https://samhawkins29.github.io/hotspot-fishing-map/
    Big changes get a back-check against agency data, peer-reviewed work, charter reports and forums.
    See [docs/SCORING.md](docs/SCORING.md).
 6. **Wahoo trolling line: waypoints in 120–300 ft (prefer 150–250 ft), no leg under 110 ft.** See [docs/ROUTE.md](docs/ROUTE.md).
-7. **Target device: Samsung Galaxy Tab S11 in Chrome** (Android tablet). Windows Chrome second. Test in sunlight-readable
+7. **Target device: Samsung Galaxy Tab S11 in Chrome** (Android tablet). Windows Chrome second. iPhone Safari (Home Screen app, iOS 16.4+) must keep working too: iPhone-only CSS lives at the end of `css/topspots.css` under phone media queries; install steps in [docs/INSTALL-IPHONE.md](docs/INSTALL-IPHONE.md). Test in sunlight-readable
    high-contrast mode too.
 8. **GitHub: use the `samhawkins29` account only** for commits, pushes and PRs on this repo.
 9. **Every change gets a [CHANGELOG.md](CHANGELOG.md) entry** (when, what, why) in the same PR.

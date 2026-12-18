@@ -87,6 +87,8 @@ export function makeLUT(stops, alpha = 255) {
 /** Add or update a MapLibre image source + raster layer from a canvas. */
 export function showCanvas(map, id, rendered, beforeId, paint = {}) {
   const url = rendered.canvas.toDataURL('image/png');
+  // Free the pixels now: iPhone Safari caps total canvas memory and blanks overlays past it.
+  if (!rendered.keepCanvas) { rendered.canvas.width = 0; rendered.canvas.height = 0; }
   const src = map.getSource(id);
   if (src) {
     src.updateImage({ url, coordinates: rendered.coordinates });

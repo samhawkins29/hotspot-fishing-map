@@ -34,6 +34,7 @@ const SHELL_FILES = [
   'css/satellite.css',
   'css/panel.css',
   'css/topspots.css',
+  'css/hotspots.css',
   'js/topspots.js',
   'js/safety.js',
   'js/hotspot-engine.js',
@@ -42,6 +43,7 @@ const SHELL_FILES = [
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'icons/apple-touch-icon-180.png',
   'vendor/maplibre/maplibre-gl.mjs',
   'vendor/maplibre/maplibre-gl-worker.mjs',
   'vendor/maplibre/maplibre-gl.css',
@@ -113,7 +115,7 @@ async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) cache.put(req, res.clone());
+    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
     return res;
   } catch (e) {
     const hit = await cache.match(req, { ignoreSearch: true });
@@ -125,7 +127,7 @@ async function networkFirst(req, cacheName) {
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
   if (hit) return hit;
   const res = await net;
   if (res) return res;
@@ -144,8 +146,8 @@ async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
   try {
     const res = await fetch(req);
     if (res.ok) {
-      await cache.put(req, res.clone());
-      trimCache(cache, max);
+      // Storage full (iPhone limits are tighter): still show the tile, just don't save it.
+      try { await cache.put(req, res.clone()); trimCache(cache, max); } catch { /* quota */ }
     }
     return res;
   } catch {
