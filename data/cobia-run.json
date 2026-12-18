@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "generated": "2026-12-18",
+  "title": "Cobia beach run (sight-fishing with rays)",
+  "about": "Where to look for cobia cruising the beach or riding under manta rays, cownose rays, big stingrays and sea turtles during the spring run (and the smaller fall return). The band covers the depth and distance off the beach where these fish are usually spotted and sight-cast, for the region you are looking at. Darker = better month. Status values are 0..1 'how good is sight-fishing this month', not legal open season.",
+  "colors": {
+    "fill": "#ff2fa8",
+    "outline": "#b0006b"
+  },
+  "sst_f": {
+    "off_below": 66,
+    "start": 67,
+    "best_min": 69,
+    "best_max": 76,
+    "leave_above": 80,
+    "note": "Run starts as nearshore water reaches 67-68 F (UF/IFAS Escambia; magazine reports 68-69 F at Matanzas and the Space Coast). Telemetry: cobia strongly prefer water at or above 68 F; under 64 F is rare. Above about 80 F the rays and cobia leave the beach for deeper water."
+  },
+  "conditions": "Best with the sun high (late morning to mid-afternoon), seas 1-2 ft, wind under 10 kt and clear or green-clear water; a tower helps. A cold front cools the beach first and stalls the run until it warms again. Panhandle: a light SE wind with an easterly current keeps pods (5-8 fish, heading west) on top.",
+  "etiquette": "Give rays room: cast between the ray and your boat, never at the ray, and don't crowd a ray other boats are already working. Giant manta rays are federally threatened and protected in Florida waters: never cast at, snag or chase them.",
+  "regions": {
+    "NE": {
+      "status": [
+        0.05,
+        0.05,
+        0.3,
+        0.9,
+        1.0,
+        0.5,
+        0.2,
+        0.15,
+        0.2,
+        0.3,
+        0.35,
+        0.1
+      ],
+      "depth_ft": [
+        5,
+        50
+      ],
+      "dist_nm": 3.5,
+      "sst_start_f": 68,
+      "typical": "15-40 ft, mostly inside 1 nm of the beach",
+      "timing": "Starts late March to April when the beach hits 68 F; peak April into May, tapering in June. A smaller fall push (Oct-Nov) runs out to about 60 ft before fish move to offshore wrecks for winter.",
+      "rays": "Manta rays show off NE Florida in April (NOAA model: nearshore peak in April) and cownose ray schools pass northbound in April-May. Look for dark shapes or 'flying' mantas from a tower.",
+      "confidence": "medium"
+    },
+    "ECF": {
+      "status": [
+        0.4,
+        0.6,
+        1.0,
+        0.9,
+        0.5,
+        0.2,
+        0.15,
+        0.15,
+        0.15,
+        0.2,
+        0.3,
+        0.35
+      ],
+      "depth_ft": [
+        8,
+        60
+      ],
+      "dist_nm": 3,
+      "sst_start_f": 69,
+      "typical": "15-40 ft, inside about 3 nm",
+      "timing": "Run starts at about 69 F; peak March to April, ends in May. In warm winters fish cruise the beach near Canaveral and Sebastian from January.",
+      "rays": "Cownose rays winter just off Cape Canaveral and move north as the water warms; mantas peak here in March-April.",
+      "confidence": "medium"
+    },
+    "SE": {
+      "status": [
+        0.6,
+        0.7,
+        0.6,
+        0.35,
+        0.15,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "depth_ft": [
+        8,
+        40
+      ],
+      "dist_nm": 2,
+      "sst_start_f": 68,
+      "typical": "15-30 ft, close to the beach",
+      "timing": "Winter fish (Dec-Mar) come to the beach after warm spells, best February to March, gone by May.",
+      "rays": "Juvenile manta rays use the beach from Jupiter to Boynton in about 9 ft of water (Pate and Marshall 2020).",
+      "confidence": "low"
+    },
+    "KEYS": {
+      "status": [
+        0.6,
+        0.7,
+        0.7,
+        0.45,
+        0.2,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.1,
+        0.3,
+        0.5
+      ],
+      "depth_ft": [
+        15,
+        60
+      ],
+      "dist_nm": 6,
+      "sst_start_f": 68,
+      "typical": "Reef edges and the color change, 25-60 ft",
+      "timing": "Winter home of both the Atlantic and Gulf cobia (Dec-Mar); sight-fish rays and turtles on the reef edge and color change, best January to March.",
+      "rays": "Cobia shadow big stingrays, eagle rays and turtles on the flats edges and Gulf-side wrecks.",
+      "confidence": "low"
+    },
+    "SW": {
+      "status": [
+        0.1,
+        0.3,
+        0.7,
+        0.8,
+        0.6,
+        0.3,
+        0.2,
+        0.2,
+        0.3,
+        0.45,
+        0.3,
+        0.1
+      ],
+      "depth_ft": [
+        4,
+        30
+      ],
+      "dist_nm": 3,
+      "sst_start_f": 67,
+      "typical": "6-20 ft along sandbars, harbor bars and grass edges",
+      "timing": "Spring fish from March (peak March-April) along the beaches and passes from Captiva to Tampa Bay; a fall return in October.",
+      "rays": "Cownose ray schools and big stingrays along the bars; check channel markers too.",
+      "confidence": "low"
+    },
+    "BIGBEND": {
+      "status": [
+        0.0,
+        0.0,
+        0.2,
+        0.7,
+        0.9,
+        0.6,
+        0.3,
+        0.2,
+        0.3,
+        0.4,
+        0.15,
+        0.0
+      ],
+      "depth_ft": [
+        4,
+        35
+      ],
+      "dist_nm": 6,
+      "sst_start_f": 67,
+      "typical": "10-35 ft over grass flats edges, markers and near-shore wrecks",
+      "timing": "First fish at Bayport in mid-April; peak late April to May, reaching Cedar Key and the Suwannee by June. A fall push in September-October runs farther out.",
+      "rays": "Cobia ride rays and turtles across the flats edges; less classic beach sight-fishing here.",
+      "confidence": "low"
+    },
+    "PAN": {
+      "status": [
+        0.0,
+        0.0,
+        0.5,
+        1.0,
+        0.6,
+        0.2,
+        0.1,
+        0.1,
+        0.15,
+        0.3,
+        0.15,
+        0.0
+      ],
+      "depth_ft": [
+        10,
+        40
+      ],
+      "dist_nm": 1.5,
+      "sst_start_f": 67,
+      "typical": "Second sandbar out to about 1 nm, 15-30 ft",
+      "timing": "The classic run: mid-March to mid-April (starts at 67 F), tapering into early May; then fish move to wrecks in 80-100 ft. A small fall run in October-November. The run has been weaker and less predictable since about 2013-14.",
+      "rays": "Pods of cobia travel west along the beach, often with manta rays, big stingrays and turtles.",
+      "confidence": "medium"
+    }
+  },
+  "sources": [
+    {
+      "id": "jensen_graves2020",
+      "label": "Jensen & Graves 2020, Animal Biotelemetry (cobia satellite tags: >=68 F affinity, inshore <4 nm in warm months)",
+      "url": "https://link.springer.com/article/10.1186/s40317-020-00212-0"
+    },
+    {
+      "id": "perkinson2019",
+      "label": "Perkinson et al., NOAA Fishery Bulletin (20 C threshold, wintering grounds)",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf"
+    },
+    {
+      "id": "ifas_escambia",
+      "label": "UF/IFAS Escambia County: Panhandle cobia run starts at 67 F",
+      "url": "https://blogs.ifas.ufl.edu/escambiaco/2022/07/08/ling-of-the-florida-panhandle-or-should-i-say-cobia-of-the-florida-panhandle/"
+    },
+    {
+      "id": "ifas_franklin",
+      "label": "UF/IFAS Franklin County: cobia fishery for north Florida",
+      "url": "https://blogs.ifas.ufl.edu/franklinco/2021/03/10/cobia-an-amazing-fish-and-fishery-for-north-florida/"
+    },
+    {
+      "id": "noaa_manta",
+      "label": "NOAA Fisheries: where giant manta rays go and why (nearshore NE FL peak in April)",
+      "url": "https://www.fisheries.noaa.gov/feature-story/new-study-reveals-more-about-where-giant-manta-rays-go-and-why-0"
+    },
+    {
+      "id": "pate_marshall2020",
+      "label": "Pate & Marshall 2020, Endangered Species Research (juvenile manta nursery, Jupiter-Boynton)",
+      "url": "https://www.int-res.com/prepress/n01054.html"
+    },
+    {
+      "id": "braun2024",
+      "label": "Braun et al. 2024 via NC Sea Grant: anglers use mantas to find cobia",
+      "url": "https://ncseagrant.ncsu.edu/hooklinescience/are-cobia-the-key-to-manta-ray-conservation/"
+    },
+    {
+      "id": "serc_cownose",
+      "label": "Smithsonian SERC: cownose rays tracked to Florida and back",
+      "url": "https://sercblog.si.edu/for-the-first-time-biologists-track-cownose-rays-to-florida-and-back"
+    },
+    {
+      "id": "fwc_cownose",
+      "label": "FWC: American cownose ray",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/rays/american-cownose-ray/"
+    },
+    {
+      "id": "fwc_cobia",
+      "label": "FWC: cobia species profile",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/"
+    },
+    {
+      "id": "fs_cobia_rays",
+      "label": "Florida Sportsman: cobia and rays (NE Florida)",
+      "url": "https://www.floridasportsman.com/editorial/cobia-rays/400722"
+    },
+    {
+      "id": "sws_year_round",
+      "label": "Salt Water Sportsman: year-round Florida cobia",
+      "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/"
+    },
+    {
+      "id": "sfm_panhandle",
+      "label": "Sport Fishing: what happened to Florida cobia (Panhandle decline)",
+      "url": "https://www.sportfishingmag.com/travel/what-happened-to-florida-cobia/"
+    }
+  ]
+}
