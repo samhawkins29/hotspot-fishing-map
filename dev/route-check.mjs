@@ -48,4 +48,23 @@ r = planRoute({ ...base, maxStops: 3, sTurns: { lengthNm: 5.5, swingNm: 0.5, zig
 const sp = r.points.filter((p) => p.kind === 's');
 check(`S-turns present and all 100 ft+ (${sp.length})`, sp.length >= 6 && sp.every((p) => isDeep(p.lon, p.lat)));
 check(`S-turn legs stay in 100 ft+ (${segShallow(r.points, isDeep)})`, segShallow(r.points, isDeep) === 0);
+
+// many random scenes, widest S-turns, tight budgets: never shallow, never over budget
+let shallow = 0, over = 0, inletIn = 0, runs = 0;
+for (const id of ['mayport', 'staug', 'ponce', 'jupiter', 'palmbeach']) {
+  const o = INLETS.find((q) => q.id === id);
+  for (let k = 0; k < 12; k++) {
+    seed = 1000 + k * 31 + id.length;
+    const cs = [];
+    for (let i = 0; i < 60; i++) cs.push({ lon: o.lon + 0.05 + rnd() * 1.1, lat: o.lat - 0.5 + rnd() * 1.0, value: rnd(), kind: i % 2 ? 'hotspot' : 'break', label: 's' + i, axis: rnd() * 360 });
+    for (const maxNm of [20, 30, 60, Infinity]) {
+      const rr = planRoute({ origin: o, candidates: cs, maxStops: 6, minSepNm: 3, isWater, graph, isDeep, graphDeep, maxNm, sTurns: { lengthNm: 11, swingNm: 0.5, zigs: 4 } });
+      runs++;
+      if (segShallow(rr.points, isDeep) > 0) { shallow++; if (process.env.DBG) for (let i = 1; i < rr.points.length; i++) { const sb = segShallow([rr.points[i - 1], rr.points[i]], isDeep); if (sb) console.log(id, k, maxNm, rr.points[i - 1].name, rr.points[i].name, sb, distNm(rr.points[i - 1], rr.points[i]).toFixed(2)); } }
+      over += rr.totalNm > maxNm + 0.01 ? 1 : 0;
+      inletIn += rr.points.some((p) => distNm(p, o) < 0.5) ? 1 : 0;
+    }
+  }
+}
+check(`${runs} random routes: none shallow (${shallow}), none over budget (${over}), no inlet in line (${inletIn})`, !shallow && !over && !inletIn);
 process.exit(fails ? 1 : 0);

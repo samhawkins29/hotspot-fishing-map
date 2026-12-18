@@ -70,7 +70,7 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8) {
     if (!edges[k]) {
       const lon = WG.west + x * WG.step, lat = WG.north - y * WG.step;
       let ok = true;
-      for (const t of [0.25, 0.5, 0.75]) if (!isWater(lon + dx * WG.step * t, lat - dy * WG.step * t)) { ok = false; break; }
+      for (let q = 1; q < 10; q++) { const t = q / 10; if (!isWater(lon + dx * WG.step * t, lat - dy * WG.step * t)) { ok = false; break; } }
       edges[k] = ok ? 1 : 2;
     }
     return edges[k] === 1;
@@ -86,7 +86,10 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8) {
           if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== r || x < 0 || y < 0 || x >= WG.w || y >= WG.h) continue;
           const i = y * WG.w + x;
           if (!water[i]) continue;
-          const d = distNm(p, center(i));
+          const c = center(i);
+          // the hop from the point onto the grid must itself stay in good water
+          if (crossesLand(p, c, isWater, endSlackNm)) continue;
+          const d = distNm(p, c);
           if (d < bd) { bd = d; best = i; }
         }
       }
@@ -192,18 +195,18 @@ export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {
     const a = offset(p, ax, -lengthNm / 2), b = offset(p, ax, lengthNm / 2);
     if (distNm(fromPt, b) < distNm(fromPt, a)) ax = (ax + 180) % 360;
   }
-  const pts = [];
-  for (let k = 0; k <= zigs; k++) {
-    const along = -lengthNm / 2 + (k * lengthNm) / zigs;
-    const side = k % 2 === 0 ? -swingNm : swingNm;
-    const c = offset(p, ax, along);
-    // keep each turn at or past the depth floor: pull it toward the edge line, else drop it
-    for (const f of [1, 0.75, 0.5, 0.25, 0]) {
-      const q = offset(c, ax + 90, side * f);
-      if (isWater(q.lon, q.lat)) { pts.push(q); break; }
+  // the whole pattern (turn points and the runs between them) must stay at or past the
+  // depth floor: try narrower swings, else no S-turns here (a straight pass)
+  for (const f of [1, 0.6, 0.3]) {
+    const pts = [];
+    for (let k = 0; k <= zigs; k++) {
+      const along = -lengthNm / 2 + (k * lengthNm) / zigs;
+      pts.push(offset(offset(p, ax, along), ax + 90, (k % 2 === 0 ? -swingNm : swingNm) * f));
     }
+    const ok = pts.every((q) => isWater(q.lon, q.lat)) && pts.slice(1).every((q, k) => !crossesLand(pts[k], q, isWater, 0));
+    if (ok) return { pts, axis: ax };
   }
-  return { pts, axis: ax };
+  return { pts: [], axis: ax };
 }
 
 export function planRoute(o) {
@@ -278,7 +281,8 @@ export function planRoute(o) {
     for (let i = 0; i < stops.length - 1; i++) {
       for (let j = i + 1; j < stops.length; j++) {
         const trial = [...stops.slice(0, i), ...stops.slice(i, j + 1).reverse(), ...stops.slice(j + 1)];
-        if (cost(trial) + 1e-6 < cost(stops)) { stops.splice(0, stops.length, ...trial); improved = true; }
+        const tl = trial.slice(1).reduce((sum, q, ii) => sum + d(trial[ii], q), 0);
+        if (tl + sLen * trial.length <= maxNm && cost(trial) + 1e-6 < cost(stops)) { stops.splice(0, stops.length, ...trial); improved = true; }
       }
     }
   }
@@ -286,42 +290,53 @@ export function planRoute(o) {
   troll = trollLen();
 
   // expand into the trolling line: stops become S-turn runs when asked
-  const points = [];
-  const legs = [];
-  let prevPt = null;
-  const pushPath = (path, toName) => {
-    for (let i = 1; i < path.length - 1; i++) points.push({ ...path[i], kind: 'turn', name: 'TURN', desc: `Turn to stay in deep water toward ${toName}` });
-  };
-  let runIn = null;
-  stops.forEach((s, idx) => {
-    const n = idx + 1;
-    const tag = (s.kind === 'break' ? 'BRK' : 'HS') + n;
-    let entry = s, exit = s, sPts = null;
-    if (sCfg) {
-      const approach = prevPt || origin;
-      const ax = s.axis ?? (o.axisAt ? o.axisAt(s.lon, s.lat) : null) ?? bearing(approach, s);
-      const st = sTurns(s, ax, sCfg, approach, deepFor(s));
-      if (st.pts.length >= 3) { sPts = st.pts; entry = sPts[0]; exit = sPts[sPts.length - 1]; }
-    }
-    if (!prevPt) {
-      const r = leg(origin, entry, false);
-      runIn = { from: origin.name, to: tag, nm: r.nm, brg: bearing(origin, r.path ? r.path[1] : entry), path: r.path };
-    } else {
-      const lg = leg(prevPt, entry);
-      legs.push({ from: points[points.length - 1].name, to: s.label, toTag: tag, nm: lg.nm, brg: bearing(prevPt, lg.path ? lg.path[1] : entry), path: lg.path, kind: 'run' });
-      if (lg.path) pushPath(lg.path, tag);
-    }
-    if (sPts) {
-      sPts.forEach((q, i) => points.push({ ...q, kind: 's', stop: n, name: `${tag}${String.fromCharCode(65 + i)}`, desc: i === 0 ? `${s.label}: start S-turns` : `S-turn ${i}` }));
-      const sNm = sPts.slice(1).reduce((t, q, i) => t + distNm(sPts[i], q), 0);
-      legs.push({ from: tag, to: tag, toTag: tag, nm: sNm, brg: bearing(sPts[0], sPts[sPts.length - 1]), path: sPts, kind: 'sturns', label: s.label });
-    } else {
-      points.push({ lon: s.lon, lat: s.lat, kind: s.kind, stop: n, name: tag, desc: s.label, value: s.value });
-    }
-    prevPt = exit;
-  });
-  let t = 0;
-  for (const p of points) if (p.kind === 'turn') p.name = `TURN${++t}`;
-  const totalNm = legs.reduce((sum, l) => sum + (Number.isFinite(l.nm) ? l.nm : 0), 0);
-  return { points, legs, runIn, totalNm, stops: stops.length, startName: origin.name, unreachable: legs.some((l) => !Number.isFinite(l.nm)) };
+  function expand(stops) {
+    const points = [];
+    const legs = [];
+    let prevPt = null;
+    const pushPath = (path, toName) => {
+      for (let i = 1; i < path.length - 1; i++) points.push({ ...path[i], kind: 'turn', name: 'TURN', desc: `Turn to stay in deep water toward ${toName}` });
+    };
+    let runIn = null;
+    stops.forEach((s, idx) => {
+      const n = idx + 1;
+      const tag = (s.kind === 'break' ? 'BRK' : 'HS') + n;
+      let entry = s, exit = s, sPts = null;
+      if (sCfg) {
+        const approach = prevPt || origin;
+        const ax = s.axis ?? (o.axisAt ? o.axisAt(s.lon, s.lat) : null) ?? bearing(approach, s);
+        const st = sTurns(s, ax, sCfg, approach, deepFor(s));
+        if (st.pts.length >= 3) { sPts = st.pts; entry = sPts[0]; exit = sPts[sPts.length - 1]; }
+      }
+      if (!prevPt) {
+        const r = leg(origin, entry, false);
+        runIn = { from: origin.name, to: tag, nm: r.nm, brg: bearing(origin, r.path ? r.path[1] : entry), path: r.path };
+      } else {
+        const lg = leg(prevPt, entry);
+        legs.push({ from: points[points.length - 1].name, to: s.label, toTag: tag, nm: lg.nm, brg: bearing(prevPt, lg.path ? lg.path[1] : entry), path: lg.path, kind: 'run' });
+        if (lg.path) pushPath(lg.path, tag);
+      }
+      if (sPts) {
+        sPts.forEach((q, i) => points.push({ ...q, kind: 's', stop: n, name: `${tag}${String.fromCharCode(65 + i)}`, desc: i === 0 ? `${s.label}: start S-turns` : `S-turn ${i}` }));
+        const sNm = sPts.slice(1).reduce((t, q, i) => t + distNm(sPts[i], q), 0);
+        legs.push({ from: tag, to: tag, toTag: tag, nm: sNm, brg: bearing(sPts[0], sPts[sPts.length - 1]), path: sPts, kind: 'sturns', label: s.label });
+      } else {
+        points.push({ lon: s.lon, lat: s.lat, kind: s.kind, stop: n, name: tag, desc: s.label, value: s.value });
+      }
+      prevPt = exit;
+    });
+    let t = 0;
+    for (const p of points) if (p.kind === 'turn') p.name = `TURN${++t}`;
+    const totalNm = legs.reduce((sum, l) => sum + (Number.isFinite(l.nm) ? l.nm : 0), 0);
+    return { points, legs, runIn, totalNm, stops: stops.length, startName: origin.name, unreachable: legs.some((l) => !Number.isFinite(l.nm)) };
+  }
+  // S-turns and turn-to-turn legs can push the real line past the length limit: drop the weakest stops until it fits
+  let res = expand(stops);
+  while (res.totalNm > maxNm && stops.length > 1) {
+    let wi = 0;
+    stops.forEach((q, k) => { if (q.value < stops[wi].value) wi = k; });
+    stops.splice(wi, 1);
+    res = expand(stops);
+  }
+  return res;
 }

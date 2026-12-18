@@ -52,12 +52,15 @@ export function initRoute(map, opts) {
   const graphs = new Map(); // water graph per depth floor
   const graphFor = (ft) => { if (!graphs.has(ft)) graphs.set(ft, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8)); return graphs.get(ft); };
 
-  /** Depth floor for the line: the shallowest floor among the picked fish (each stop also keeps its own). */
+  /** Depth floor for the whole line: the deepest floor among the picked fish, so wahoo keeps
+   *  every leg in 100 ft+ even with shallower fish picked too. Wahoo's 100 ft when none is picked
+   *  or the hot spots are off. */
   function lineFloor() {
     const hs = getHotspots();
-    const picked = (hs?.selected || []).map((id) => ({ id, ft: hs.depthMin?.(id) })).filter((x) => typeof x.ft === 'number');
+    const on = !!hs?.scoreGrid?.();
+    const picked = on ? (hs.selected || []).map((id) => ({ id, ft: hs.depthMin?.(id) })).filter((x) => typeof x.ft === 'number') : [];
     if (!picked.length) return { ft: hs?.depthMin?.('wahoo') ?? DEFAULT_FLOOR_FT, who: 'wahoo' };
-    const m = picked.reduce((a, b) => (b.ft < a.ft ? b : a));
+    const m = picked.reduce((a, b) => (b.ft > a.ft ? b : a));
     return { ft: Math.max(MIN_WATER_FT, m.ft), who: hs.speciesName?.(m.id) || m.id };
   }
   const inletNm = (p) => INLETS.reduce((m, i) => Math.min(m, distNm(p, i)), Infinity);
@@ -309,7 +312,7 @@ ${pts}
     const reachV = REACH[s.reach];
     const legs = runLi + (plan ? plan.legs.map((l, i) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
-      : `<li><span>${esc(l.kind === 'home' ? `${l.from} → ${l.to}` : `→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');
+      : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');
     const many = plan && plan.points.length > 50;
     cardEl.innerHTML = `
       <div class="rt-head">
