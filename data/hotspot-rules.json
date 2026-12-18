@@ -878,8 +878,8 @@
    "depth_ft": {
     "min": 100,
     "opt_min": 150,
-    "opt_max": 300,
-    "max": 25000
+    "opt_max": 600,
+    "max": 6000
    },
    "depth_confidence": "low",
    "structure": {
@@ -1175,8 +1175,8 @@
    "depth_ft": {
     "min": 60,
     "opt_min": 90,
-    "opt_max": 1500,
-    "max": 25000
+    "opt_max": 300,
+    "max": 3000
    },
    "depth_confidence": "low",
    "structure": {
@@ -2293,18 +2293,18 @@
      0.2
     ],
     "PAN": [
+     0.3,
+     0.3,
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
      0.4,
-     0.6
+     0.3
     ]
    },
    "season_confidence": "low",
@@ -2410,8 +2410,8 @@
    "depth_ft": {
     "min": 100,
     "opt_min": 150,
-    "opt_max": 1500,
-    "max": 25000
+    "opt_max": 800,
+    "max": 6000
    },
    "depth_confidence": "low",
    "structure": {
@@ -5390,7 +5390,7 @@
      0.8,
      0.8,
      0.8,
-     0.8
+     0.5
     ]
    },
    "season_confidence": "low",
@@ -13825,7 +13825,7 @@
      0.6,
      1.0,
      1.0,
-     1.0
+     0.6
     ],
     "ECF": [
      0.5,
@@ -13839,7 +13839,7 @@
      0.5,
      0.8,
      0.8,
-     0.8
+     0.5
     ],
     "SE": [
      0.15,
@@ -13881,7 +13881,7 @@
      0.5,
      0.8,
      0.8,
-     0.8
+     0.5
     ],
     "BIGBEND": [
      0.6,
@@ -13895,7 +13895,7 @@
      0.6,
      0.9,
      0.9,
-     0.9
+     0.6
     ],
     "PAN": [
      0.7,
@@ -13909,7 +13909,7 @@
      0.7,
      1.0,
      1.0,
-     1.0
+     0.6
     ]
    },
    "season_confidence": "medium",
@@ -13987,12 +13987,11 @@
    "seasonal_depth": [
     {
      "months": [
-      12,
       1
      ],
      "opt_min": 50,
      "opt_max": 230,
-     "note": "Offshore spawning schools in about 50-230 ft."
+     "note": "January: most adults are on offshore spawning grounds in about 50-230 ft. December fish are still caught inshore and at jetties and inlets, so December uses the inshore pattern."
     }
    ],
    "regulatory_note": "Flounder harvest is closed for part of the year; check FWC before keeping one."

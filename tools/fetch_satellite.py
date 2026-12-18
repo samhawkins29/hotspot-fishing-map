@@ -536,9 +536,26 @@ def main():
     # ---- chlorophyll ----
     if "chl" not in skip:
         try:
-            ds = "noaacwN21VIIRSchlaNSWUSDaily"
+            # NOAA-21 750 m sector first; CoastWatch has dropped datasets without notice
+            # (Dec 2026: the N21 sector returned 404), so fall back to NOAA-20 4 km global.
+            CHL_PRIMARY = [("noaacwN21VIIRSchlaNSWUSDaily", 2, "NOAA-21 VIIRS chlorophyll 750 m"),
+                           ("noaacwN20VIIRSchlaDaily", 1, "NOAA-20 VIIRS chlorophyll 4 km")]
+            # Use the freshest one (the 750 m sector has lagged days behind), keeping
+            # the sharper 750 m product unless the 4 km one is more than a day newer.
+            ds = stride = label = times = None
+            for cand, cstride, clabel in CHL_PRIMARY:
+                try:
+                    ct = erddap_times(cand)
+                    if not ct:
+                        continue
+                    if times is None or time_key(ct[-1]).timestamp() > time_key(times[-1]).timestamp() + 86400:
+                        ds, stride, label, times = cand, cstride, clabel, ct
+                except Exception as e:
+                    err(f"chl_{cand}", e)
+            if ds is None:
+                raise RuntimeError("no chlorophyll dataset reachable")
             desc = erddap_lat_desc(ds)
-            times = erddap_times(ds)
+            log("chl source", ds, "newest", times[-1])
             # one entry per calendar day (newest pass of the day)
             byday = {}
             for t in times:
@@ -547,20 +564,21 @@ def main():
             chl_days = []
             for day in days:
                 t = byday[day]
-                got, lat, lon = erddap_grid(ds, "chlor_a", t, 2, a.work, has_alt=True, lat_desc=desc)
+                got, lat, lon = erddap_grid(ds, "chlor_a", t, stride, a.work, has_alt=True, lat_desc=desc)
                 c, _ = got["chlor_a"]
                 c = np.where((c > 0.001) & (c < 100), c, np.nan)
                 chl_days.append((t, regrid_nearest(c, lat, lon, clat, clon)))
-                log("Chl N21", t, int(np.isfinite(chl_days[-1][1]).sum()))
+                log("Chl", ds, t, int(np.isfinite(chl_days[-1][1]).sum()))
             olci = None
-            try:
-                ds2 = "noaacwS3AOLCIchlaDaily"
-                t2 = erddap_times(ds2)[-1]
-                got, lat, lon = erddap_grid(ds2, "chlor_a", t2, 1, a.work, has_alt=True, lat_desc=erddap_lat_desc(ds2))
-                c, _ = got["chlor_a"]
-                olci = (t2, regrid_nearest(np.where((c > 0.001) & (c < 100), c, np.nan), lat, lon, clat, clon))
-            except Exception as e:
-                err("chl_olci", e)
+            for ds2 in ("noaacwS3AOLCIchlaDaily", "noaacwS3BOLCIchlaDaily"):
+                try:
+                    t2 = erddap_times(ds2)[-1]
+                    got, lat, lon = erddap_grid(ds2, "chlor_a", t2, 1, a.work, has_alt=True, lat_desc=erddap_lat_desc(ds2))
+                    c, _ = got["chlor_a"]
+                    olci = (t2, regrid_nearest(np.where((c > 0.001) & (c < 100), c, np.nan), lat, lon, clat, clon))
+                    break
+                except Exception as e:
+                    err(f"chl_olci_{ds2}", e)
             items = []
             start = max(0, len(chl_days) - a.days)
             for i in range(start, len(chl_days)):
@@ -577,7 +595,7 @@ def main():
                 json.dump(outline_geojson(age, clat, clon, 12), open(f"{a.out}/chl_{tag}_fill.json", "w"), separators=(",", ":"))
                 last_chl = vf
             manifest["products"]["chl"] = {"label": "Chlorophyll", "kind": "chl", "items": items,
-                                           "source": "NOAA-21 VIIRS chlorophyll 750 m (noaacwN21VIIRSchlaNSWUSDaily), gaps from earlier passes and Sentinel-3A OLCI"}
+                                           "source": f"{label} ({ds}), gaps from earlier passes and Sentinel-3 OLCI"}
             # chlorophyll edges for hot spots
             km = CHL_STEP * 111.32
             g50c, gsatc = thresholds(fd["thresholds_chl_decades_per_km"], km)
