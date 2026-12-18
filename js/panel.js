@@ -1,7 +1,8 @@
 // Searchable layers / species panel.
 // createSearchPanel(containerEl, { sections }) -> controller
 //   sections: [{ id, title, collapsed?, limit?, items: [{ id, label, keywords?, on, opacity?, swatches?, note?,
-//               onToggle(on), onOpacity?(x) }] }]
+//               onToggle(on), onOpacity?(x), filterKey? }],
+//               filters?: [{ id, label }] }   // optional category chips; items without filterKey always show
 
 const SYNONYMS = {
   mahi: ['dolphinfish', 'dolphin', 'dorado'],
@@ -65,6 +66,9 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   const expanded = new Set();   // sections with "show all"
   const collapsed = new Set(data.filter((s) => s.collapsed).map((s) => s.id));
   const openMore = new Set();   // items with opacity row open
+  const FILTER_KEY = 'hotspot.panel.filters.v1';
+  let activeFilter = {};        // section id -> filter id ('' = all)
+  try { activeFilter = JSON.parse(localStorage.getItem(FILTER_KEY)) || {}; } catch { activeFilter = {}; }
 
   containerEl.classList.add('sp');
   containerEl.innerHTML = `
@@ -110,6 +114,9 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     let total = 0;
     for (const s of data) {
       let items = s.items;
+      const f = s.filters?.length ? (activeFilter[s.id] || '') : '';
+      if (f && !s.filters.some((x) => x.id === f)) activeFilter[s.id] = '';
+      else if (f) items = items.filter((it) => !it.filterKey || it.filterKey === f);
       if (qWords.length) items = items.filter((it) => matches(haystack(it, s), qWords));
       if (qWords.length && !items.length) continue;
       total += items.length;
@@ -124,6 +131,8 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         <button type="button" class="sp-head" aria-expanded="${!isCollapsed}">
           <span>${esc(s.title)}</span>${onCount ? `<span class="sp-count">${onCount} on</span>` : ''}<span class="sp-chev">${isCollapsed ? '▸' : '▾'}</span>
         </button>
+        ${isCollapsed || !s.filters?.length ? '' : `<div class="sp-chips" role="group" aria-label="Filter ${esc(s.title)}">${
+          [{ id: '', label: 'All' }, ...s.filters].map((x) => `<button type="button" class="sp-chip" data-filter="${esc(x.id)}" aria-pressed="${(activeFilter[s.id] || '') === x.id}">${esc(x.label)}</button>`).join('')}</div>`}
         ${isCollapsed ? '' : `<div class="sp-items">${shown.map(itemHTML).join('')}
           ${!showAll ? `<button type="button" class="sp-showall">Show all ${items.length}</button>` : ''}
           ${!qWords.length && expanded.has(s.id) && items.length > limit + 1 ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}
@@ -135,6 +144,13 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   }
 
   body.addEventListener('click', (e) => {
+    const chip = e.target.closest('.sp-chip');
+    if (chip) {
+      activeFilter[chip.closest('.sp-section').dataset.sid] = chip.dataset.filter;
+      try { localStorage.setItem(FILTER_KEY, JSON.stringify(activeFilter)); } catch { /* private mode */ }
+      render();
+      return;
+    }
     const head = e.target.closest('.sp-head');
     if (head) {
       const sid = head.parentElement.dataset.sid;

@@ -1,7 +1,7 @@
 /* Hot spot explanation cards (inside the tap info sheet) */
-.hs-card { border-left: 6px solid #f06cf5; padding: 4px 0 4px 10px; margin: 10px 0; }
-.hs-card.hs-good { border-color: #c000e0; }
-.hs-card.hs-very-good { border-color: #5c0080; }
+.hs-card { border-left: 6px solid #3ddc4a; padding: 4px 0 4px 10px; margin: 10px 0; }
+.hs-card.hs-good { border-color: #ff8a00; }
+.hs-card.hs-very-good { border-color: #ff1a00; }
 .hs-card.hs-info { border-color: #5c6770; }
 .hs-card h3 { margin: 4px 0; font-size: 1.1rem; }
 .hs-card p { margin: 5px 0; }

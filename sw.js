@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v3-fishing-layers-2';
+const VERSION = 'v3-top-spots-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -28,6 +28,9 @@ const SHELL_FILES = [
   'css/route.css',
   'css/satellite.css',
   'css/panel.css',
+  'css/topspots.css',
+  'js/topspots.js',
+  'js/hotspot-engine.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -51,7 +54,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL);
     // allSettled: one missing optional file must not break installing the app
-    await Promise.allSettled(SHELL_FILES.map((u) => shell.add(u)));
+    // cache: 'reload' skips the browser HTTP cache so an update never installs stale files
+    await Promise.allSettled(SHELL_FILES.map((u) => shell.add(new Request(u, { cache: 'reload' }))));
     const data = await caches.open(DATA);
     await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
     await self.skipWaiting();
