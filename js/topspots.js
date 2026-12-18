@@ -148,7 +148,7 @@ export function initTopSpots(map, opts) {
       if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.seasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
-        h += off && off.season < 0.4
+        h += off && off.season < 0.5
           ? `<p class="ts-note">Not their season here in ${esc(off.monthName)}.${off.best ? ` Best months here: ${esc(off.best)}.` : ''}</p>`
           : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more.</p>`;
       }

@@ -269,7 +269,7 @@ export async function initHotspots(map, opts = {}) {
     const arr = sp.season[reg];
     const top = Math.max(...arr);
     const runs = [];
-    if (top > 0) {
+    if (top >= 0.5) {
       for (let m = 0; m < 12; m++) {
         if (arr[m] < top * 0.8) continue;
         const last = runs.at(-1);

@@ -165,7 +165,7 @@
    "bbox": [
     -83.6,
     23.8,
-    -80.0,
+    -79.45,
     25.85
    ],
    "notes": "Monroe County incl. Florida Bay, Everglades National Park backcountry (mainland Monroe) and the Dry Tortugas. Winter king mackerel mixing zone (NOAA). Many no-take sanctuary zones (98 structure points carry a regulation_note), Tortugas South Ecological Reserve (Riley's Hump) and Western Dry Rocks seasonal closure. Gulf Council manages the mixing zone."
@@ -247,10 +247,19 @@
   "season_lookup": "season[region][month-1] where month is 1..12 from the user's selected date.",
   "exclude_boxes": [
    {
-    "name": "Bahamas (Little Bahama Bank, Grand Bahama, Bimini, Great Bahama Bank)",
+    "name": "Bahamas (Grand Bahama, Bimini, Great Bahama Bank)",
     "bbox": [
      -79.32,
      24.25,
+     -77.0,
+     27.2
+    ]
+   },
+   {
+    "name": "Little Bahama Bank (Bahamas)",
+    "bbox": [
+     -79.2,
+     27.2,
      -77.0,
      27.6
     ]
@@ -850,15 +859,15 @@
     "lethal_min": null,
     "min": 63.5,
     "opt_min": 72.0,
-    "opt_max": 80.0,
-    "max": 86.0
+    "opt_max": 82.4,
+    "max": 89.6
    },
    "sst_c": {
     "lethal_min": null,
     "min": 17.5,
     "opt_min": 22.2,
-    "opt_max": 26.7,
-    "max": 30.0
+    "opt_max": 28.0,
+    "max": 32.0
    },
    "sst_confidence": "low",
    "sst_source_ids": [
@@ -2384,14 +2393,14 @@
     "min": 68.0,
     "opt_min": 71.6,
     "opt_max": 83.3,
-    "max": 88.7
+    "max": 90.5
    },
    "sst_c": {
     "lethal_min": null,
     "min": 20.0,
     "opt_min": 22.0,
     "opt_max": 28.5,
-    "max": 31.5
+    "max": 32.5
    },
    "sst_confidence": "medium",
    "sst_source_ids": [
@@ -3361,7 +3370,7 @@
     "season": "Winter in SE Florida and the Keys; spring and fall runs on the west coast; summer up north."
    },
    "overall_confidence": "medium",
-   "caveats": "The 68°F lower limit is well supported; the best range and the regional season weights are estimates.",
+   "caveats": "The 68°F lower limit is well supported; the best range and the regional how common it is by month are estimates.",
    "sources": [
     "safmc_kgm2018",
     "iccat_kgm",
@@ -3623,7 +3632,7 @@
     "season": "Winter in south Florida, then runs up both coasts in spring (early April in north Florida) and back down in fall."
    },
    "overall_confidence": "medium",
-   "caveats": "The 70°F threshold is well supported; depth and regional season weights are estimates.",
+   "caveats": "The 70°F threshold is well supported; depth and regional how common it is by month are estimates.",
    "sources": [
     "noaa_spanish",
     "gsmfc_spm",
@@ -3875,7 +3884,7 @@
     "season": "A tropical reef mackerel found year-round in the Keys and less often in SE Florida."
    },
    "overall_confidence": "low",
-   "caveats": "Depth and reef habit are well documented; the temperature range and regional weights are estimates.",
+   "caveats": "Depth and reef habit are well documented; the temperature range and how common it is in each region are estimates.",
    "sources": [
     "flmnh_cero"
    ]
@@ -4148,7 +4157,7 @@
     "season": "Winter in the Keys and south of Cape Canaveral, then run north in spring: around March-April off Canaveral and the Panhandle, April-May off Jacksonville."
    },
    "overall_confidence": "medium",
-   "caveats": "The temperature at which they leave nearshore water is well supported; the best range comes from Chesapeake Bay data, and regional weights are estimates.",
+   "caveats": "The temperature at which they leave nearshore water is well supported; the best range comes from Chesapeake Bay data, and how common it is in each region are estimates.",
    "sources": [
     "perkinson2019",
     "crear2020",
@@ -4668,7 +4677,7 @@
     "season": "Present year-round in south Florida; big schools follow the fall mullet run on the east coast."
    },
    "overall_confidence": "medium",
-   "caveats": "Temperature range and depth are well documented; the best range and season weights are estimates, and the mullet-run link is angler knowledge.",
+   "caveats": "Temperature range and depth are well documented; the best range and how common it is by month are estimates, and the mullet-run link is angler knowledge.",
    "sources": [
     "flmnh_crevalle"
    ]
@@ -4904,7 +4913,7 @@
     "season": "Mainly spring through fall; some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
-   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and regional weights are estimates.",
+   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates.",
    "sources": [
     "fwc_tripletail",
     "gcfi_tripletail"
@@ -5154,7 +5163,7 @@
     "season": "Year-round in the Keys and SE Florida; summer visitor farther north."
    },
    "overall_confidence": "low",
-   "caveats": "Habitat and depth are well documented; temperature and regional weights are estimates. Large barracuda can carry ciguatera toxin.",
+   "caveats": "Habitat and depth are well documented; temperature and how common it is in each region are estimates. Large barracuda can carry ciguatera toxin.",
    "sources": [
     "flmnh_barracuda",
     "nsu_barracuda"
@@ -5409,7 +5418,7 @@
     "season": "Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
    },
    "overall_confidence": "medium",
-   "caveats": "The best range (about 75-86°F) is well supported; regional weights are estimates.",
+   "caveats": "The best range (about 75-86°F) is well supported; how common it is in each region are estimates.",
    "sources": [
     "iccat_lta",
     "flmnh_littletunny"
@@ -5428,15 +5437,15 @@
     "lethal_min": null,
     "min": 62.6,
     "opt_min": 66.2,
-    "opt_max": 84.2,
-    "max": 89.6
+    "opt_max": 86.9,
+    "max": 93.2
    },
    "sst_c": {
     "lethal_min": null,
     "min": 17.0,
     "opt_min": 19.0,
-    "opt_max": 29.0,
-    "max": 32.0
+    "opt_max": 30.5,
+    "max": 34.0
    },
    "sst_confidence": "medium",
    "sst_source_ids": [
@@ -5914,7 +5923,7 @@
     "season": "Thought to travel with the blacktip winter migration on the Atlantic coast."
    },
    "overall_confidence": "low",
-   "caveats": "Only habitat and migration are documented; temperatures and season weights are estimates.",
+   "caveats": "Only habitat and migration are documented; temperatures and how common it is by month are estimates.",
    "sources": [
     "fwc_spinner",
     "fwc_sharks"
@@ -6169,7 +6178,7 @@
     "season": "Year-round in south Florida; young sharks use SW Florida rivers in summer."
    },
    "overall_confidence": "low",
-   "caveats": "The temperature preference comes mainly from young bull sharks in SW Florida rivers, which were caught most in water above about 84°F. Adult habitat and regional weights are estimates.",
+   "caveats": "The temperature preference comes mainly from young bull sharks in SW Florida rivers, which were caught most in water above about 84°F. Adult habitat and how common it is in each region are estimates.",
    "sources": [
     "simpfendorfer2005",
     "fwc_bocagrande",
@@ -6741,7 +6750,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.25,
     "notes": "Juveniles in mangroves, creeks and grass beds (not in the layer); adults on reefs and wrecks."
    },
    "front": {
@@ -6991,7 +7000,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.25,
     "notes": "Reef edges, grass and sand bottoms; spawning on shelf-edge reef promontories."
    },
    "front": {
@@ -7145,7 +7154,7 @@
       "SE",
       "SW"
      ],
-     "text": "Chum on the reef edge and fish a live or cut bait on a long fluorocarbon leader near the bottom (general, not verified).",
+     "text": "Chum on the reef edge and fish a live or cut bait on a long fluorocarbon leader near the bottom.",
      "confidence": "low"
     }
    ],
@@ -7214,7 +7223,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.3,
-    "floor": 0.1,
+    "floor": 0.2,
     "notes": "Sandy areas near offshore reefs, so the reef EDGE scores best, not the reef top (use a wider decay)."
    },
    "front": {
@@ -7400,7 +7409,7 @@
       "KEYS",
       "SE"
      ],
-     "text": "Anchor up-current of the reef, chum heavily and drift small baits back on light line (general, not verified).",
+     "text": "Anchor up-current of the reef, chum heavily and drift small baits back on light line.",
      "confidence": "low"
     }
    ],
@@ -7468,7 +7477,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.25,
     "notes": "Juveniles inshore on grass and shallow reefs; adults offshore."
    },
    "front": {
@@ -7686,7 +7695,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.2,
     "notes": "Mangroves (juveniles), reefs, ledges, bridge pilings (adults)."
    },
    "front": {
@@ -8178,7 +8187,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.25,
     "notes": "Low-relief limestone with solution holes and live bottom; does NOT need high relief. Digs holes that other fish use."
    },
    "front": {
@@ -8446,7 +8455,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.15,
     "notes": "Rocky bottom, drop-off walls, ledges, caves, coral and artificial reefs."
    },
    "front": {
@@ -8622,7 +8631,7 @@
       "SE",
       "SW"
      ],
-     "text": "Live bait or trolled deep plugs along the reef drop-off (general, not verified).",
+     "text": "Live bait or trolled deep plugs along the reef drop-off.",
      "confidence": "low"
     }
    ],
@@ -9322,7 +9331,7 @@
       "KEYS",
       "BIGBEND"
      ],
-     "text": "Drop live baits or vertical jigs over tall wrecks (general, not verified).",
+     "text": "Drop live baits or vertical jigs over tall wrecks.",
      "confidence": "low"
     }
    ],
@@ -9855,7 +9864,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.2,
     "notes": "Open bottom and coral reefs; low-relief OK; roots in sand and rubble next to reef."
    },
    "front": {
@@ -10105,7 +10114,7 @@
     "avoid_types": [],
     "max_distance_nm": 0.75,
     "decay_nm": 0.25,
-    "floor": 0.1,
+    "floor": 0.2,
     "notes": "Live bottom and sponge-coral patch reefs."
    },
    "front": {
@@ -10723,7 +10732,7 @@
       "SW",
       "PAN"
      ],
-     "text": "Deep-drop baits on electric reels over mud bottom at about 500-950 ft (lead only, not verified).",
+     "text": "Deep-drop baits on electric reels over mud bottom at about 500-950 ft.",
      "confidence": "low"
     }
    ],
@@ -12741,7 +12750,7 @@
    ],
    "release_tip": "Keep bonefish in the water, revive them gently facing into the current, and release away from sharks and barracuda.",
    "why": {
-    "sst": "Feeds on flats in about 72-88°F water; leaves the flats when they overheat (above ~97°F) and dies in hard cold snaps.",
+    "sst": "Feeds on flats in about 72-88°F water; leaves the flats when they overheat (above about 95°F) and dies in hard cold snaps.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 0.5-6 ft of water.",
@@ -15056,7 +15065,7 @@
     "natgeo_mullet"
    ],
    "info_only_note": "Mullet are mainly bait. During the fall run (about Sep-Dec) big schools move along beaches, passes and inlets and pull in snook, tarpon, redfish, bluefish, jacks, sharks and king mackerel.",
-   "info_label": "bait fish, info only"
+   "info_label": "bait fish"
   }
  ],
  "excluded_species": [

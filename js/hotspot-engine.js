@@ -184,7 +184,7 @@ export function structK(idx, S, lon, lat, out) {
   out.k = 0; out.best = -1; out.d = Infinity;
   if (!idx) return 0;
   const cosl = Math.cos(lat * Math.PI / 180);
-  const rLat = idx.maxNm / 60, rLon = rLat / cosl;
+  const rLat = (idx.maxNm + CELL_HALF_NM) / 60, rLon = rLat / cosl;
   const bx0 = Math.max(0, Math.floor((lon - rLon - GRID.west) / BUCKET)), bx1 = Math.min(idx.bw - 1, Math.floor((lon + rLon - GRID.west) / BUCKET));
   const by0 = Math.max(0, Math.floor((lat - rLat - GRID.south) / BUCKET)), by1 = Math.min(idx.bh - 1, Math.floor((lat + rLat - GRID.south) / BUCKET));
   let kmax = 0, count = 0;

@@ -56,6 +56,7 @@ function init(msg) {
 function fillGaps(g, radius = 2) {
   const { width: w, height: h, data } = g;
   const out = data.slice();
+  const filled = new Uint8Array(data.length);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = y * w + x;
     if (Number.isFinite(data[i])) continue;
@@ -68,9 +69,9 @@ function fillGaps(g, radius = 2) {
         if (Number.isFinite(v)) { sum += v; n++; }
       }
     }
-    if (n) out[i] = sum / n;
+    if (n) { out[i] = sum / n; filled[i] = 1; }
   }
-  return { ...g, data: out };
+  return { ...g, data: out, filled };
 }
 
 function setInputs(msg) {
@@ -91,7 +92,8 @@ function envAt(i, x, y, env) {
   if (inputs.front && (j = inputs.front.map[i]) >= 0) {
     const v = inputs.front.g.data[j];
     // 0 can mean "no front" or "no data"; treat as no front when SST exists
-    env.front = v === 0 && !Number.isFinite(env.sstF) ? NaN : v / 100;
+    const sstFilled = inputs.sst?.g.filled?.[inputs.sst.map[i]];
+    env.front = v === 0 && (!Number.isFinite(env.sstF) || sstFilled) ? NaN : v / 100;
   }
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
   if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
