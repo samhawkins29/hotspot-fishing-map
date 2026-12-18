@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
-- [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) UI fixes from the UI review: portrait start view, "Fade temp" slider label, sticky search gap in the Layers panel, top-bar label overflow, bigger footer Terms link, service worker v12-ui-review-1.
+- [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
 
 ## 2026-12-18
 
