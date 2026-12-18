@@ -33,3 +33,5 @@
 }
 body.hc .top-card { border: 3px solid #ffff00; }
 body.hc .ts-list button { border-color: #555; }
+/* keep the Layers panel clean: hide the top spots card behind it while it is open */
+body:has(#layers-panel:not([hidden])) #top-card { display: none; }

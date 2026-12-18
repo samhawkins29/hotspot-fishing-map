@@ -426,7 +426,8 @@ function buildPanel() {
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change', swatches: breaks.swatches,
-    note: 'Water temp changes 3°F or more within ~5 nm. The 77°F line is dashed white. Tap a line for details.' }));
+    hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
+    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. Tap a line for details.' }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -444,6 +445,16 @@ function buildPanel() {
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
         },
       }));
+    // the trolling route sits under Wahoo (it follows whichever trolled fish are picked)
+    if (route) {
+      const wi = species.findIndex((x) => x.id === 'wahoo');
+      species.splice(wi >= 0 ? wi + 1 : 0, 0, satItem(route.item, {
+        parent: wi >= 0 ? 'wahoo' : undefined, filterKey: 'offshore_pelagic',
+        label: 'Trolling route (wahoo line)', hint: 'Auto trolling line through the best water on screen',
+        keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns',
+        note: 'Automatic trolling run through the best hot spots and temperature breaks on screen for the trolled fish you picked (wahoo, mahi, tuna, kings...). Export it as GPX for your plotter. Fishing aid only, not for navigation.',
+      }));
+    }
     if (cobiaRun) {
       const ci = species.findIndex((x) => x.id === 'cobia');
       const runItem = satItem(cobiaRun.item, {
@@ -451,6 +462,7 @@ function buildPanel() {
         filterKey: 'coastal_pelagic', status: seasonStatus(cobiaRun.statusAt(seas.region, seas.month)),
         note: 'Pink band along the beach: where to look for cobia riding rays and turtles this month (darker = better). The dot is for beach sight-fishing only; "Cobia (reefs and wrecks)" covers structure. Tap the band for depth, water temp and timing.',
       });
+      if (ci >= 0) runItem.parent = 'cobia';
       species.splice(ci >= 0 ? ci + 1 : species.length, 0, runItem);
     }
     sections.push({
@@ -463,7 +475,6 @@ function buildPanel() {
         { id: 'inshore', label: 'Inshore and flats' },
       ],
       items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }),
-        ...(route ? [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns', note: 'Automatic run through the best spots on screen. Fishing aid only, not for navigation.' })] : []),
         ...species],
     });
   }
