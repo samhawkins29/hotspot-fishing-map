@@ -70,7 +70,9 @@ function nearestInlet(lon, lat) {
 export function initTopSpots(map, opts) {
   const { hotspots, cardEl, onPick } = opts;
   let shown = [];
-  let open = true;
+  // folded to one line by default so it doesn't cover the map; remembers your choice
+  let open = false;
+  try { open = localStorage.getItem('hotspot.topspots.open') === '1'; } catch { /* private mode */ }
 
   function ensureLayers() {
     if (!map.getSource(PTS)) map.addSource(PTS, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -169,7 +171,7 @@ export function initTopSpots(map, opts) {
   }
 
   cardEl?.addEventListener('click', (e) => {
-    if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); return; }
+    if (e.target.closest('.ts-toggle')) { open = !open; try { localStorage.setItem('hotspot.topspots.open', open ? '1' : '0'); } catch { /* ignore */ } renderCard(); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;
     const z = shown.find((s) => s.n === Number(b.dataset.n));

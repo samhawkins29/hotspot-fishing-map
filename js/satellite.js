@@ -44,6 +44,7 @@ export function initSatellite(map, opts = {}) {
   };
   const cache = new Map();
   const badges = new Set();
+  const chipEls = new Set();
   const controlEls = new Set();
 
   const layerState = {
@@ -374,6 +375,48 @@ export function initSatellite(map, opts = {}) {
     const t = badgeText();
     for (const el of badges) { el.textContent = t; el.hidden = !t; }
     for (const el of fadeEls) renderFade(el);
+    for (const el of chipEls) renderChip(el);
+  }
+
+  // One on-map chip: data age + color scale in °F. Tap it for the see-through sliders.
+  function chipHead() {
+    const out = [];
+    if (layerState.sst.on && state.sstPick) {
+      const { productId, item } = state.sstPick;
+      const age = fmtAge((Date.now() - Date.parse(item.time)) / 3600000);
+      const when = productId === 'sst_latest' ? '' : ` ${fmtDay(item.date)}`;
+      const { min, max } = state.range;
+      out.push(`<span class="smc-age">Temp${esc(when)} · ${esc(age)}</span>
+        <span class="smc-scale"><b>${min}°</b><i style="background:${legendGradient(SST_STOPS)}"></i><b>${max}°F</b></span>`);
+    }
+    if (layerState.chl.on && state.chlPick) {
+      const age = fmtAge((Date.now() - Date.parse(state.chlPick.time)) / 3600000);
+      out.push(`<span class="smc-age">Color ${esc(fmtDay(state.chlPick.date))} · ${esc(age)}</span>
+        <span class="smc-scale"><b>Clear</b><i style="background:${legendGradient(CHL_STOPS)}"></i><b>Green</b></span>`);
+    }
+    return out;
+  }
+  function renderChip(el) {
+    const head = chipHead();
+    el.hidden = !head.length;
+    if (!head.length) return;
+    const open = el.dataset.open === '1';
+    if (!el.dataset.wired) {
+      el.dataset.wired = '1';
+      el.innerHTML = `<button type="button" class="smc-head" aria-expanded="false" title="Tap to fade the layer"></button>
+        <div class="smc-more" hidden><div class="smc-fade"></div></div>`;
+      el.querySelector('.smc-head').addEventListener('click', () => {
+        el.dataset.open = el.dataset.open === '1' ? '' : '1';
+        renderChip(el);
+      });
+      fadeEls.add(el.querySelector('.smc-fade'));
+    }
+    const h = el.querySelector('.smc-head');
+    const html = head.map((x) => `<span class="smc-row">${x}</span>`).join('') + `<span class="smc-chev" aria-hidden="true">${open ? '▴' : '◐'}</span>`;
+    if (h.dataset.html !== html) { h.innerHTML = html; h.dataset.html = html; } // no churn: keeps taps reliable
+    h.setAttribute('aria-expanded', String(open));
+    el.querySelector('.smc-more').hidden = !open;
+    renderFade(el.querySelector('.smc-fade'));
   }
 
   // Small on-map "see-through" slider for whichever water layers are on.
@@ -395,7 +438,7 @@ export function initSatellite(map, opts = {}) {
       opts.onOpacity?.(r.dataset.id, layerState[r.dataset.id].opacity);
     }));
   }
-  setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; }, 60000);
+  setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; for (const el of chipEls) renderChip(el); }, 60000);
 
   // ---------- public API ----------
   function item(id, label) {
@@ -423,6 +466,7 @@ export function initSatellite(map, opts = {}) {
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
     renderFadeSlider(el) { fadeEls.add(el); renderFade(el); },
+    renderMapChip(el) { chipEls.add(el); renderChip(el); },
     valueAt(lon, lat) {
       const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {
