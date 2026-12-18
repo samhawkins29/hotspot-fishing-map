@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev harness: install section</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/install.css">
+<style>html, body { overflow: auto; }</style>
+</head><body>
+<aside class="panel" style="position:static;margin:8px"><h2>Layers</h2><div class="panel-section" id="install-slot"></div></aside>
+<p style="margin:8px"><button type="button" id="hc">Toggle high contrast</button></p>
+<script type="module">
+import { initInstall, ensurePersistentStorage } from '../js/install.js';
+initInstall(document.getElementById('install-slot'));
+document.getElementById('hc').addEventListener('click', () => document.body.classList.toggle('hc'));
+window.installTest = { persisted: await ensurePersistentStorage() };
+window.installTestDone = true;
+</script>
+</body></html>

@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Hotspot Fishing Map",
   "short_name": "Hotspot",
   "description": "Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.",
@@ -8,8 +9,15 @@
   "orientation": "any",
   "background_color": "#0b3d5c",
   "theme_color": "#0b3d5c",
+  "categories": ["navigation", "sports", "weather"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Water temperature, depth contours and fishing spots off Northeast Florida" },
+    { "src": "icons/screenshot-narrow.jpg", "sizes": "800x1280", "type": "image/jpeg", "form_factor": "narrow", "label": "Map of Florida's Atlantic coast with water temperature and fishing spots" }
   ]
 }

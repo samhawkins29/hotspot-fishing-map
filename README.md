@@ -35,6 +35,26 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
+## Install on your tablet or PC
+
+Open https://samhawkins29.github.io/hotspot-fishing-map/ and use **Install on this device** in the Layers panel when it shows. If it doesn't show:
+
+**Galaxy Tab (Chrome)**
+
+1. Tap the **⋮** menu (top right).
+2. Tap **Add to home screen**, then **Install**.
+3. Open the app from its icon on the home screen.
+
+Tip: open it once on Wi-Fi, open the Layers panel and let everything load before you head out.
+
+**Windows PC (Chrome or Edge)**
+
+1. Click the **install icon** at the right end of the address bar, then **Install**.
+2. No icon? **Chrome:** **⋮** menu → **Cast, save, and share** → **Install page as app**. **Edge:** **…** menu → **Apps** → **Install this site as an app** (some versions: **More tools** → **Apps**).
+3. Open **Hotspot Fishing Map** from the Start menu.
+
+**Going offshore:** before you leave the dock, use **Save area for offline** in the Layers panel for the area you will fish. There is no signal offshore.
+
 ## Satellite data job
 
 `.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.

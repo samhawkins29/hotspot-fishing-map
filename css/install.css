@@ -1,0 +1,22 @@
+/* Install app section (js/install.js) */
+.inst-title { margin: 4px 0 8px; font-size: 1.05rem; }
+.inst-btn { background: var(--bg, #0b3d5c); color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+.inst-btn:disabled { opacity: .6; cursor: default; }
+.inst-done { margin: 4px 0 8px; font-weight: 700; color: #1a7f37; }
+.inst-how summary {
+  display: flex; align-items: center; min-height: var(--touch, 52px); padding: 0 2px;
+  font-weight: 700; cursor: pointer; list-style: none;
+}
+.inst-how summary::-webkit-details-marker { display: none; }
+.inst-how summary::before { content: "▸"; width: 1.4em; color: var(--muted, #5a6b75); }
+.inst-how[open] summary::before { content: "▾"; }
+.inst-body { padding: 0 2px 6px; font-size: .95rem; }
+.inst-body h4 { margin: 10px 0 4px; font-size: 1rem; }
+.inst-body ol { margin: 0; padding-left: 1.4em; }
+.inst-body li { margin: 3px 0; }
+.inst-body p { margin: 6px 0; }
+.inst-tip { font-size: .9rem; color: var(--muted, #5a6b75); }
+
+body.hc .inst-btn { background: #ffff00; color: #000; border-color: #ffff00; }
+body.hc .inst-done { color: #7dff7d; }
+body.hc .inst-how summary::before { color: #ffff00; }
