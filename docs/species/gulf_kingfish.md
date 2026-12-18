@@ -1,0 +1,138 @@
+# Gulf kingfish (whiting) (*Menticirrhus littoralis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gulf_kingfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** The surf-zone kingfish (whiting). Fish the troughs of open sand beaches on both coasts in 2-10 ft, mostly in warm months. Sand fleas (mole crabs) and coquinas are the natural food. Only the ID notes were verified this round.
+
+### Habitat and depth
+- Surf-zone specialist in the troughs of open beaches; southern kingfish lean toward slightly deeper or calmer water (unsourced, from the research agent's memory).
+- The app depth (opt 2-10 ft) is an estimate.
+
+### Water temperature
+- No study found. The app range is an estimate.
+
+### Structure and bottom type
+- Open sand beach troughs; no structure (unsourced).
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Open surf beaches on both coasts: NE, ECF, SE, SW and PAN. Few in BIGBEND (few open surf beaches) and the KEYS (estimate).
+- Peaks in the surf in warm months [modde1980, not verified this round; northern Gulf].
+
+### Spawning
+- Roughly Apr-Sep, probably just off the beaches (unsourced).
+
+### Forage
+- Mole crabs (sand fleas), coquina clams, worms and amphipods (unsourced; well known).
+
+### Fishing implications
+- Sand fleas or shrimp in beach troughs on a moving tide, warm months (unsourced).
+- ID: no bars or body markings, and a blackish tail tip [fwc_nkingfish].
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: nearshore (surf).
+- SST °F: min 57 / opt 66-86 / max 90 (estimate, low).
+- Depth ft: min 1 / opt 2-10 / max 30 (medium).
+- Structure: none (open sand beach troughs).
+- Spawning months 4-9 (low).
+- Season weights (Jan-Dec; estimates):
+  - NE 0.3,0.3,0.5,0.8,1,1,1,1,1,0.9,0.6,0.3
+  - ECF 0.5,0.5,0.6,0.8,1,1,1,1,1,0.9,0.7,0.5
+  - SE 0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5
+  - KEYS 0.05 all months
+  - SW 0.4,0.4,0.5,0.7,0.9,0.9,0.9,0.9,0.9,0.8,0.6,0.4
+  - BIGBEND 0.1,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.1,0.1
+  - PAN 0.2,0.2,0.4,0.7,1,1,1,1,1,0.8,0.4,0.2
+- Regulatory: none flagged.
+- Related note: the existing southern_kingfish entry lists concrete and rock as structure. The surf-trough evidence here suggests that should be reviewed (low confidence).
+
+### Sources
+- [fwc_nkingfish] FWC species profile: Northern kingfish (compares all three Menticirrhus species). https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish. (agency; verified this round: yes, ID notes only)
+- [modde1980] Modde T, Ross ST. 1980/1981. Seasonality of fishes occupying a surf zone habitat in the northern Gulf of Mexico. Fish Bull 78(4). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1980/784/modde.pdf. (peer_reviewed; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 1 / 2-10 / 30; confidence medium |
+| Water temp °F (min / best / max) | 57 / 66-86 / 90; cold kill -; confidence low |
+| Weights | sst 0.45, front 0.05, depth 0.5 |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.6 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.6 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.4 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 |
+| PAN | 0.2 | 0.2 | 0.4 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: not shown; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 66-86°F water; below about 57°F they thin out.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 2-10 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** The surf-zone kingfish of open sand beaches on both coasts, best in warm months. No bars on the body and a dark tail tip.
+
+**Forage:**
+- all year: mole crabs (sand fleas), coquina clams, worms, amphipods
+
+### Techniques in the app
+
+- all year, all regions (low): Surf-fish sand fleas or small pieces of shrimp in the first trough.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Only the ID notes were verified (fwc_nkingfish). Temperature and seasons are estimates.
+
+**Rules-file sources:** [fwc_nkingfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish); [modde1980](https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1980/784/modde.pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gulf_kingfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `gulf_kingfish`
+- Science summary (project files): `hotspots/science/species/gulf_kingfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

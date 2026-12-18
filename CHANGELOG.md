@@ -9,10 +9,14 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 ## 2026-12-18
 
-### Project docs and this changelog — pending merge
-- **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE).
+### Project docs, this changelog and the fish knowledge base — pending merge
+- **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added
+  `docs/species/`: one file per fish (85) with what we've learned, the values the app uses, every change made and why,
+  and where each piece of data is stored, plus `docs/species/INDEX.md` linking them all. `tools/build_species_docs.py`
+  regenerates the live parts from the rules files and keeps the hand-written parts.
 - **Why:** Write down what has been built, the standards set along the way, and how things should be done, so every
-  future change follows the same rules and the timeline of changes is kept in one place.
+  future change follows the same rules and the timeline of changes is kept in one place. The fish files give one place to
+  find everything gathered about each fish instead of digging through research folders.
 
 ### 8:06 AM — Wahoo line in 120–300 ft with a 110 ft safety floor ([#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17))
 - **What:** Wahoo waypoints and S-turns stay in 120–300 ft (150–250 ft along the ledge ranks higher); runs between them

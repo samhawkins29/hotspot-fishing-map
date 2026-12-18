@@ -1,0 +1,119 @@
+# Yellowtail snapper (*Ocyurus chrysurus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowtail_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Yellowtail are a Keys and southeast Florida reef fish. They feed up in the water over sand next to offshore reefs, at about 33-230 ft [noaa_yt]. The best zone is the reef edge and sand margin, not the reef top [noaa_yt, reef_bottom_notes].
+
+### Habitat and depth
+- Adults at 33-230 ft (10-70 m), typically in sandy areas near offshore reefs. Juveniles in mangroves, seagrass and back reefs [noaa_yt].
+- No Florida-specific depth model was read this round. SEDAR 64 was not reached.
+
+### Water temperature
+- No tolerance range published. The app's 57.2-91.4 °F band is an estimate [current_values].
+- A tropical species. A mild penalty below about 61 °F (16 °C) is a placeholder estimate, not sourced [gapfill_notes]. A shallow-water cold rule is suggested (low confidence) [snapper_jack_evidence].
+
+### Structure and bottom type
+- Reef edges, patch reefs and coral reef, with sand next to them [noaa_yt]. A bonus for the reef edge and sand margin is suggested [snapper_jack_evidence].
+
+### Fronts, water color, current
+- They feed in the water column, so a small front weight was proposed [reef_weights_review]. There is no direct evidence.
+
+### Where and when in Florida (by region)
+- **KEYS / SE:** core, year-round (estimate [current_values]). December "big yellowtail on the reef edge" is an anecdotal report from an earlier round [snapper_jack_evidence].
+- **ECF:** occasional. **SW / BIGBEND / PAN / NE:** rare (estimate).
+
+### Spawning
+- Year-round, peaking when the water is warmest [noaa_yt].
+
+### Forage
+- Bottom fish, snails, squid and octopus, shrimp and worms [noaa_yt].
+
+### Fishing implications
+- Fish the seaward reef edge and the sand next to it in about 40-150 ft, not the middle of the reef [noaa_yt]. This is a reasonable inference, not a tested rule.
+
+
+### Sources
+- [noaa_yt] NOAA Fisheries. Species page: Yellowtail snapper. https://www.fisheries.noaa.gov/species/yellowtail-snapper (agency; verified this round: no, verified in round 1)
+- [reef_bottom_notes], [gapfill_notes]: research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md and gapfill_reef_inshore.md (internal, earlier round).
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 33 / 40-150 / 230; confidence high |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.15, front 0.05, depth 0.4, struct 0.4 |
+| Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, survey_hardbottom_station; reach 1 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | all year |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 40-150 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher.
+- **season:** Year-round on Keys and SE Florida reefs.
+
+**Forage:**
+- all year: bottom fish, snails, squid and octopus, shrimp, worms
+
+### Techniques in the app
+
+- all year, KEYS, SE (low): Anchor up-current of the reef, chum heavily and drift small baits back on light line.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth is documented (about 33-230 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [noaa_yellowtail](https://www.fisheries.noaa.gov/species/yellowtail-snapper)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.4}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "yellowtail_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `yellowtail_snapper`
+- Science summary (project files): `hotspots/science/species/yellowtail_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

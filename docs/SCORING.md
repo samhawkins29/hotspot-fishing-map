@@ -11,6 +11,7 @@ Hot spots show **relative habitat suitability**, not guaranteed fish. Every scor
 - The research copy in project files (`hotspots/`) and its `build/*.py` scripts are **stale**. Never regenerate over the
   app copy. `tools/science_2026_12/apply.py` already ran and refuses to re-run; `tools/science_2026_12/CHANGES.md`
   explains that round.
+- Per-fish detail (values, seasons, changes, evidence files): [species/INDEX.md](species/INDEX.md).
 - The schema is described in the project-files `hotspots/hotspot-rules-README.md` and in the `conventions` block of the JSON.
 
 Regions: NE, ECF, SE, KEYS, SW, BIGBEND, PAN (`regions[]`, priority in `region_assignment`; Bahamas banks, Cay Sal and

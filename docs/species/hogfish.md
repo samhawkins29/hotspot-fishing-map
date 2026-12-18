@@ -1,0 +1,144 @@
+# Hogfish (*Lachnolaimus maximus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/hogfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Hogfish root for crabs and shellfish over continuous low hard bottom and sand next to reef [fwc_hog, bacheler2016]. In the Keys they are common at 10-100 ft [fwc_keys]. Mature fish move to deeper rocky bottom and offshore reefs [fwc_hog]. Off NE Florida there are no shallow reefs, so fish are on offshore ledges (estimate).
+
+### Habitat and depth
+- Common over open bottom and coral reefs at 10-100 ft (3-30 m) in the Keys [fwc_keys]. Mature fish move to deeper water, rocky bottom, ledges and offshore reefs [fwc_hog].
+- SE US video: substrate highly significant and 36% of deviance explained. Prefers continuous hard bottom [bacheler2016].
+- West Florida Shelf: size, age and the share of males rise with depth (collins2011, not read this round; no numbers used).
+
+### Water temperature
+- No source. As a tropical-affinity species, a mild penalty below about 61 °F (16 °C) is a placeholder [gapfill_notes]. A shallow-water cold rule is suggested (low confidence) [snapper_jack_evidence].
+
+### Structure and bottom type
+- Low relief is fine. Continuous hard bottom, plus sand next to reef for rooting [bacheler2016, fwc_hog]. The review proposes ranking natural hard bottom above small modules (type multiplier 1.15 against 0.85, an estimate) [reef_weights_review].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **KEYS / SE / SW:** core. Weights are estimates [current_values].
+- **NE / ECF:** a separate East Florida and Georgia stock on offshore ledges (SEDAR 37 stock split, from memory) [sedar37].
+- **BIGBEND / PAN:** present on Gulf hard bottom (estimate).
+
+### Spawning
+- Nov-Jun, peaking Mar-Apr, in the late afternoon [fwc_hog].
+
+### Forage
+- Bottom mollusks, plus crabs and other crustaceans rooted from the sand [fwc_hog].
+
+### Fishing implications
+- Look for wide, flat live bottom and the sand around it, not tall wrecks [bacheler2016].
+- Bigger fish are on deeper offshore hard bottom [fwc_hog].
+
+
+### Sources
+- [fwc_hog] FWC. Species profile: Hogfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/ (agency; verified this round: no, round 1)
+- [fwc_keys] FWC Florida Keys boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html (agency; verified this round: no, round 1)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [collins2011] Collins AB, McBride RS. 2011. Demographics by depth: spatially explicit life-history dynamics of a protogynous reef fish. Fishery Bulletin 109:232-242. URL not recorded (peer_reviewed; verified this round: no)
+- [sedar37] SEDAR 37. Hogfish (stocks: West Florida; Florida Keys/East Florida; GA-NC). https://sedarweb.org/sedar-37 (agency; verified this round: no, title only)
+- [gapfill_notes]: research_notes/.../gapfill_reef_inshore.md (internal, earlier round).
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 15-120 / 250; confidence medium |
+| Depth in NE | 20 / 50-130 / 250 |
+| Depth in ECF | 20 / 50-130 / 250 |
+| Depth in BIGBEND | 5 / 25-120 / 250 |
+| Depth in SW | 5 / 25-120 / 250 |
+| Depth in PAN | 5 / 25-120 / 250 |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.1, depth 0.4, struct 0.5 |
+| Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, rock, survey_hardbottom_station; reach 0.75 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Apr, May, Jun, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 10-100 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher.
+- **season:** Year-round; mature fish move to deeper ledges and offshore reefs.
+
+**Forage:**
+- all year: bottom mollusks, crabs and other crustaceans rooted from the sand
+
+### Techniques in the app
+
+- all year, KEYS, SE, SW, BIGBEND, PAN, ECF (low): Mostly speared; on hook and line, fish live shrimp on the bottom near reef rubble and sand edges.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth comes from FWC (about 10-100 ft in the Keys). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_hogfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/48 before, 48/48 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 0, 'opt_min': 10, 'opt_max': 100, 'max': 250} -> {'min': 0, 'opt_min': 15, 'opt_max': 120, 'max': 250}; depth_ft_by_region set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "hogfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `hogfish`
+- Science summary (project files): `hotspots/science/species/hogfish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

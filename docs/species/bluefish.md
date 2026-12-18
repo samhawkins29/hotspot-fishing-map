@@ -1,0 +1,137 @@
+# Bluefish (*Pomatomus saltatrix*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In Florida, bluefish are a cool-season fish, strongest on the Atlantic side. Young bluefish from the mid-Atlantic spend the winter off northern Florida, peaking in January and feeding hardest in Dec-Jan, mostly on striped anchovy. Find the bait along the NE Florida beaches and nearshore.
+
+### Habitat and depth
+- Juveniles overwinter in the northern Florida coastal ocean (NE region) [stormer2018]. The abstract gives no depths.
+- The app's 0-40 ft core is an estimate.
+
+### Water temperature
+- Adults leave the Mid-Atlantic Bight when water falls below 57-61 °F (14-16 °C) [asmfc_blue]. That is a northern figure; no Florida temperature data exist.
+- The app's 60.8-71.6 °F optimum is an estimate.
+
+### Structure and bottom type
+- No evidence. The app's concrete/rock preference is angler-based.
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- NE: juvenile abundance peaks in **January**; three cohorts arrive at different times; only the fall-spawned cohort was left by March [stormer2018].
+- ECF, SE, SW, BIGBEND, PAN: no Florida-specific data; app weights are estimates (cool season on the Atlantic side, weak in the Keys).
+
+### Spawning
+- Offshore from Massachusetts to Florida in seasonal cohorts [asmfc_blue]. The fall cohort staying off N Florida into March hints at possible local spawning (inference) [stormer2018].
+
+### Forage
+- Winter off N Florida: mainly **striped anchovy** (Anchoa hepsetus) [stormer2018].
+- Generally menhaden and other schooling fish [asmfc_blue].
+
+### Fishing implications
+- NE Florida in Dec-Jan is the best-supported window, with fish feeding heavily [stormer2018].
+- Look for anchovy schools in winter [stormer2018].
+- This evidence is about **juveniles**; adult Florida data are lacking.
+
+
+### Sources
+- [stormer2018] Stormer DG, Juanes F. 2018. Overwinter habitat use, feeding habits and energetics of juvenile bluefish in the northern Florida coastal ocean. Estuaries and Coasts 41(5):1422-1435. doi:10.1007/s12237-018-0370-2 (peer_reviewed; verified this round: yes, abstract)
+- [asmfc_blue] ASMFC Bluefish habitat fact sheet. https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 0-40 / 100; confidence low |
+| Water temp °F (min / best / max) | 57.2 / 60.8-71.6 / 80.6; cold kill -; confidence low |
+| Weights | sst 0.35, front 0.15, depth 0.2, struct 0.05 |
+| Structure | prefers concrete, rock; reach 1 nm |
+| Temperature breaks | weight 0.15, any side |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 1 | 0.9 | 0.8 | 0.8 | 0.2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.7 | 0.9 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
+| SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
+| KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
+| SW | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 |
+| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.4 | 0.4 |
+
+NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** A cool-water fish in Florida: best about 61-72°F; it leaves when water gets much warmer.
+- **front:** Temperature breaks help a little because they gather bait.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 0-40 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** A cool-season visitor, mainly Nov-Apr on the Atlantic side, with young bluefish peaking off NE Florida in January.
+
+**Forage:**
+- Jan, Feb, Mar, Nov, Dec: striped anchovy (main winter prey off north Florida)
+- all year: menhaden, mullet, other small schooling fish
+
+### Techniques in the app
+
+- Jan, Feb, Mar, Apr, Nov, Dec, NE, ECF, SE, PAN, SW, BIGBEND (low): Cast spoons or cut bait in the surf and at inlets when menhaden or mullet are present.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** The lower temperature limit comes from Mid-Atlantic data; the best range, upper limit and Florida season are estimates.
+
+**Rules-file sources:** [asmfc_bluefish](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf); [fwc_gonecoastal2014](https://content.govdelivery.com/accounts/FLFFWCC/bulletins/afa811); [stormer2018](https://doi.org/10.1007/s12237-018-0370-2)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 16/16 before, 16/16 after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): NE season reshaped to Jan peak, tapering by Apr, low summer (juvenile survey abundance, stormer2018); striped anchovy added as Nov-Mar forage; spawning note on possible local winter spawning (stormer2018, inferred).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "bluefish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `bluefish`
+- Science summary (project files): `hotspots/science/species/bluefish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_rules.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

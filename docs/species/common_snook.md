@@ -1,0 +1,153 @@
+# Common snook (*Centropomus undecimalis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/common_snook.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Snook are a warm-water fish whose range is set by winter cold. In warm months look at passes, inlets, beaches and mangrove shorelines. In cold snaps they pack into deep canals, rivers, creeks and deep, salty lower-estuary water, and fish left on open shallow flats are the ones that die.
+
+### Habitat and depth
+- Near tidal passes and the mangrove fringe at high tide; canals, tidal creeks and deep warm water in cool months [fwc_tampa].
+- In the 2010 cold snap, tracked snook (100+ fish) survived in the deeper, saltier lower Shark River estuary, where cold surface water mixes down less [nsf_snook].
+- No measured depth preference exists. The app's 0-60 ft band (best 1-20 ft) is an estimate.
+
+### Water temperature
+- Lab lethal: 48.0°F (8.9°C) for fish acclimated to 77°F, 45.7°F (7.6°C) for fish acclimated to 59°F [shafland1983, quoted in blewett2014]. Adult lethal range 44.6-48.2°F (7-9°C) [howells1990, quoted in blewett2014].
+- Field, Charlotte Harbor, Jan 2010: about 479 snook died at a site that stayed below 50°F (10°C) for about 16 of 24 h (low 46.9°F / 8.3°C). Fish survived several days at 50-54°F (10-12°C) and about 20 h just under 50°F. A nearby site below 50°F for only 6 h had far fewer deaths [blewett2014].
+- Estuary water stayed below 57.2°F (14°C) from Jan 3-17, 2010, before the kills [blewett2014]. In 2008 it fell from 75°F to 55°F (24 to 13°C) in under 60 h [blewett2014].
+- 53.6°F (12°C) is used as the lethal low in modelling (54.5°F / 12.5°C also reported), but snook were caught alive at 53.4°F (11.9°C) [purtlebaugh2020]. Read it as the start of kill risk, not a hard cutoff.
+- No sourced optimum. The app's 75-86°F best range is a rough guide.
+
+### Structure and bottom type
+- Shoreline cover: mangroves, passes, canals [fwc_tampa]. Docks, dock lights and bridges are angler knowledge only; no science source names them.
+
+### Fronts, water color, current
+- Kill sites in 2010 were mostly in open shallow sounds (Pine Island Sound alone 4,200-10,492 dead); only 2 of 26 major kills were in rivers or canals [blewett2014]. Shallow, open water is the risk zone in a front.
+- Satellite SST misses estuary cold pockets: Florida Bay ran 11°F colder than the Lower Keys in Feb 2026 [btt2026].
+
+### Where and when in Florida
+- SE, KEYS, SW, ECF: core range, year-round, highest May-Sep (app season arrays; mixed basis, not a catch study).
+- BIGBEND: range is expanding north into the Big Bend [purtlebaugh2020]; app weights it low to moderate.
+- NE: low, summer only (app estimate). PAN: near zero (app estimate).
+- Fish-killing freezes come about every 20 years; 2010 was called an 80-year event [blewett2014]. After Jan 2010, abundance on SW Florida beaches was 75.6% below 2008 [adams2012].
+
+### Spawning
+- Starts Apr-May at about 72°F (22°C) in southern estuaries [purtlebaugh2020]. Runs to about Sep at passes and inlets, lunar-timed [taylor1998, not verified]. The end month is an estimate.
+
+### Forage
+- Small fish, shrimp, crabs; mullet in the fall run (app list; not sourced this round).
+
+### Fishing implications
+- Summer: passes, inlets and beach troughs near them.
+- Winter: deep canals, creeks, rivers and the deep lower estuary. After a hard freeze, leave cold-stunned fish alone.
+- A day or two of water under 50°F is what kills, not one cold morning [blewett2014].
+
+
+### Sources
+- [blewett2014] Blewett DA, Stevens PW 2014. Temperature variability in a subtropical estuary and implications for common snook, a cold-sensitive fish. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes)
+- [shafland1983] Shafland PL, Foote KJ 1983. A lower lethal temperature for fingerling snook. Northeast Gulf Science 6(2). Number as quoted in blewett2014. (peer_reviewed; verified this round: yes, as quoted)
+- [howells1990] Howells RG et al. 1990. Cold tolerance of snook. Number as quoted in blewett2014. (peer_reviewed; verified this round: yes, as quoted)
+- [adams2012] Adams AJ, Hill JE, Kurth BN, Barbour AB 2012. Effects of a severe cold event on the subtropical, estuarine-dependent common snook. Gulf and Caribbean Research 24(1):13-21. https://aquila.usm.edu/gcr/vol24/iss1/3 (peer_reviewed; verified this round: yes, abstract)
+- [purtlebaugh2020] Purtlebaugh CH, Martin CW, Allen MS 2020. Poleward expansion of common snook in the northeastern Gulf of Mexico and future research needs. PLOS ONE 15(6):e0234083. https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751 (peer_reviewed; verified this round: no, verified 2026-12-17)
+- [taylor1998] Taylor RG, Grier HJ, Whittington JA 1998. Spawning rhythms of common snook in Florida. J Fish Biol 53. (peer_reviewed; verified this round: no, from memory)
+- [nsf_snook] NSF news. World Oceans Day: how do snook survive cold spells (Shark River telemetry). https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells (academic_other; verified this round: no)
+- [btt2026] Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries. https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/ (academic_other; verified this round: no)
+- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 1-20 / 60; confidence low |
+| Water temp °F (min / best / max) | 60.1 / 75.2-86 / 93.2; cold kill 53.6; confidence high |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.1 |
+| Structure | prefers concrete, rock, vessel; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 |
+| ECF | 0.4 | 0.4 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.4 |
+| SE | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 |
+| KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 |
+| SW | 0.5 | 0.5 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.5 |
+| BIGBEND | 0.1 | 0.1 | 0.2 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.2 | 0.1 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Comfortable above about 75°F; stressed below about 60°F, and water near 54°F can kill them.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 1-20 ft of water.
+- **structure:** Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little.
+- **season:** Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Range is creeping north.
+
+**Forage:**
+- all year: small fish, shrimp, crabs
+- Sep, Oct, Nov, Dec: mullet during the fall run
+
+### Techniques in the app
+
+- May, Jun, Jul, Aug, Sep, SW, SE, ECF, KEYS, BIGBEND (low): Fish passes, inlets and beach troughs at night or on moving tides with live bait or jigs.
+- Jan, Feb, Dec, SW, SE, ECF, KEYS (medium): In cool weather snook move into deep canals, creeks and river bends; during cold snaps (water below about 60°F) leave them alone.
+- -, all regions (low): Fish mangrove shorelines, docks, bridges and inlet edges on moving tides with live bait or jigs; dawn, dusk and night are best.
+
+**Release tip:** Support big snook horizontally, don't hang them vertically by the jaw, and measure quickly in the water or on a wet surface. Leave cold-stunned snook alone.
+
+**Caveats:** Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50°F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11°F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.
+
+**Cold rule:** {"stress_c": 15.6, "lethal_c": 12.0, "rule": "12-12.5 C is the onset of mass-mortality risk, not a hard presence cutoff (fish seen alive at 11.9 C). Below it, score open flats ~0 and keep deep canals, rivers, creeks and deep lower-estuary water (cold refuges) at half score with a cold-stress warning. In the Jan 2010 kill, deaths came where water stayed at or below 10 C (50 F) for 6+ h, mostly on open shallow flats; snook survived several days at 10-12 C (lab lethal 7.6-8.9 C)."}
+
+**Rules note:** Keeping a snook needs a snook permit with your saltwater license, and some regions and times are closed to harvest; check FWC.
+
+**Rules-file sources:** [purtlebaugh2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751); [nsf_snook](https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells); [btt2026](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [blewett2014](https://doi.org/10.18785/goms.3201.04); [adams2012](https://doi.org/10.18785/gcr.2401.03)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: marsh_edge 1, docks 0.9, bridges 0.9, hard_structure 0.7, inlet 0.7, channel_edge 0.6, seagrass 0.5, oyster 0.4
+- Depth ft: 0 / 2-10 / 40; cold trigger 64 °F; confidence high
+- Jan, Feb, Dec: Snook cannot take cold, so in winter they hide in deep canals, creeks, river bends and dark mud bottoms that hold heat.
+- Mar, Apr, Oct, Nov: In spring and fall snook spread over the flats and mangrove shorelines to feed.
+- May, Jun, Jul, Aug: In summer snook gather at passes, inlets, jetties and bridges to spawn.
+- Sep, Oct (ECF, SE, SW): The fall mullet run pulls snook to inlets and passes.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/45 before, 51/51 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): cold_rule text and caveats: actual 2010 kill trigger <=10C for >=6 h, survival days at 10-12C, lab 7.6-8.9C (blewett2014); 75.6% abundance drop (adams2012). Thresholds unchanged (evidence says keep 12C flag).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "common_snook"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.common_snook`
+- Science round patch: `tools/science_2026_12/changelog.json` → `common_snook`
+- Science summary (project files): `hotspots/science/species/common_snook.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

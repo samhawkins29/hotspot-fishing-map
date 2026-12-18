@@ -1,0 +1,118 @@
+# Great barracuda (*Sphyraena barracuda*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/great_barracuda.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Barracuda live in south Florida and the Keys year-round. Young fish use mangroves and seagrass; adults use reefs and wrecks to about 330 ft. Big adults can travel hundreds of miles in two weeks and go deeper at night. Temperature and seasonal patterns are estimates.
+
+### Habitat and depth
+- Juveniles in mangroves and seagrass, moving to deeper reefs in their second year; adults on nearshore reefs and wrecks, to about 325 ft (100 m), and near the surface offshore [flmnh_gb].
+- Two satellite-tagged adults off south Florida (15 days each) made brief dives to 476 ft (145 m) and 613 ft (187 m), and were deeper at night [hansen2015].
+
+### Water temperature
+- No temperature data in the sources read. The app's 75.2-86 °F optimum is an estimate. Range 30°N-30°S [flmnh_gb].
+
+### Structure and bottom type
+- Coral and patch reefs, wrecks, ledges and artificial reefs (adults); mangroves and seagrass (juveniles) [flmnh_gb].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- KEYS and SE: year-round (app 1.0 and 0.8).
+- Large adults moved at least 293 mi (471 km) and 765 mi (1,231 km) in 15 days [hansen2015], so local presence can change fast.
+- NE, BIGBEND, PAN: summer only in the app; ECF and SW: moderate. All estimates.
+
+### Spawning
+- Believed to breed in spring in the Keys, probably offshore [flmnh_gb]. Not confirmed.
+
+### Forage
+- Jacks, grunts, groupers, snappers, small tunas, mullets, killifish, herrings and anchovies [flmnh_gb].
+
+### Fishing implications
+- Reef edges and wrecks in the Keys and SE Florida, any month.
+- At night, adults may be deeper [hansen2015] (2 fish only).
+- Large barracuda can carry ciguatera toxin (app caveat).
+
+
+### Sources
+- [hansen2015] Hansen NR, Kerstetter DW. 2015. Habitat utilization and vertical distribution of the great barracuda in the Western North Atlantic using electronic archival tags. Gulf and Caribbean Research 26:SC4-SC9. doi:10.18785/gcr.2601.06 (peer_reviewed; verified this round: yes, abstract)
+- [flmnh_gb] Florida Museum great barracuda profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 3-100 / 330; confidence medium |
+| Water temp °F (min / best / max) | 68 / 75.2-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.35, front 0.05, depth 0.2, struct 0.35 |
+| Structure | prefers coral_reef, patch_reef, vessel, charted_wreck, ledge, reef_modules; reach 1 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 |
+
+NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 75-86°F water; below about 68°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-100 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and wrecks; spots near mapped structure score higher.
+- **season:** Year-round in the Keys and SE Florida; summer visitor farther north.
+
+**Forage:**
+- all year: jacks, grunts, small snappers, mullet, herrings, anchovies
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Cast tube lures or spoons on the flats, reef edge and around wrecks and markers, or drift a live bait.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off. Use a long dehooker or pliers: barracuda have sharp teeth.
+
+**Caveats:** Habitat and depth are well documented; temperature and how common it is in each region are estimates. Large barracuda can carry ciguatera toxin.
+
+**Rules-file sources:** [flmnh_barracuda](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda); [nsu_barracuda](https://nsuworks.nova.edu/occ_facarticles/743)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/30 before, 40/40 after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "great_barracuda"` (source of truth)
+- Science summary (project files): `hotspots/science/species/great_barracuda.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+<!-- live:end -->

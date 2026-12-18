@@ -55,6 +55,9 @@ It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now c
 - Hot spots must make sense to an angler: offshore pelagics on breaks, drop-offs and the shelf edge, not every deep cell;
   reef fish on reefs, wrecks and ledges; inshore fish on grass, oysters, docks, bridges and drop-offs; no inshore fish
   on 60 ft reefs; no hot spots in Bahamas or Georgia water.
+- **Each fish has one knowledge file** in [species/](species/INDEX.md): what we've learned (with sources), live values,
+  changes made and why, and where the data is stored. It is the index for that fish. Regenerate the live parts with
+  `python3 -I tools/build_species_docs.py` after a rules change and add new findings by hand.
 - Every hot spot explains itself: why here, what's holding it back, forage, technique, release tip, rules reminder.
 
 ## UI

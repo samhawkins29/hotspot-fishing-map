@@ -1,0 +1,157 @@
+# Gag grouper (*Mycteroperca microlepis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gag.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Gag live on continuous hard bottom and ledges, and they stay put: tagged fish averaged a residency index of 0.79 [collins2017]. Females and younger fish use inner and mid-shelf hard bottom. Bigger fish shift offshore with age [collins2017]. In late winter, spawners move to shelf-edge reefs at about 164-394 ft [usgs_edge, alvarez2020].
+
+### Habitat and depth
+- Eastern Gulf: fish tagged at 16-121 ft (5-37 m). Recaptures at 131 and 230 ft (40 and 70 m), up to 72 mi (116 km) away after more than 400 days, show an offshore shift with size [collins2017].
+- Immature females live on nearshore hard bottom. Spawning females go deeper than 164 ft (50 m). One gag was caught at 400 ft [fwc_gag].
+- Gulf video: depth effect positive in the FWRI and SEAMAP surveys, negative in the Panama City survey. Occurrence rises with latitude [alvarez2020].
+- SE US video: substrate highly significant, favouring more continuous hard bottom [bacheler2016].
+- Off NE Florida, legal fish are mostly on 80-200 ft ledges. That is fishery knowledge, not sourced [reef_depth_review].
+
+### Water temperature
+- No tolerance numbers found. The app's 53.6-91.4 °F band is an estimate [current_values, grouper_evidence].
+
+### Structure and bottom type
+- Ledges, hard bottom and rock, plus artificial reefs. Collins's sites were on both natural and artificial reefs [collins2017, alvarez2020].
+- Madison-Swanson has high relief and Steamboat Lumps much less [fwc_gag].
+
+### Fronts, water color, current
+- No direct evidence for adults. Unsourced.
+
+### Where and when in Florida (by region)
+- **BIGBEND / PAN / SW:** core. Video occurrence was 5-17% across surveys and rises with latitude [alvarez2020]. High residency, with no seasonal emigration [collins2017].
+- **NE / ECF:** Atlantic presence on mid-shelf ledges. Seasonal movement here is unsourced [grouper_evidence].
+- **SE / KEYS:** fewer fish (estimate [current_values]).
+
+### Spawning
+- Spawning habitat in the NE Gulf: the shelf edge at 164-394 ft (50-120 m) [usgs_edge, backcheck pass].
+- Months: Feb-Mar peak [fwc_gag], with a Jan-Apr shoulder deeper than 131 ft (40 m) [gcoos_gag]. The backcheck did not re-read the months this round.
+- Females form pre-spawning aggregations over reefs shallower than 164 ft (50 m) in Nov-Feb [alvarez2020, fwc_gag]. Males are thought to stay offshore year-round [fwc_gag].
+- Sites: Madison-Swanson, the Edges, Steamboat Lumps, and open areas off Panama City and Tampa Bay [fwc_gag]. These are protected or seasonally closed areas, shown as info only.
+
+### Forage
+- Scaled and Spanish sardines, pinfish and other reef fish [current_values, from round 1].
+
+### Fishing implications
+- Fish continuous ledge and hard-bottom systems, not isolated small modules [bacheler2016].
+- Most of the year, the mid-shelf holds the fish [collins2017]. In late winter, the big spawners are on the shelf edge, much of it closed. Check current rules.
+- Gag caught deeper than about 82 ft (25 m) suffer much more barotrauma, so use descending devices [collins2017].
+
+
+### Sources
+- [collins2017] Collins AB et al. 2017. Gag MARFIN final report, eastern Gulf (Gulf Council background doc 05aii). https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf (agency; verified this round: yes)
+- [alvarez2020] Alvarez G. 2020. Using video surveys to examine the effect of habitat on gag occurrence. MS thesis, Univ. Georgia. https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf (academic_other; verified this round: yes)
+- [usgs_edge] Groupers on the edge: shelf-edge spawning habitat in the NE Gulf. Professional Geographer 63(4):456-474, 2011. https://pubs.usgs.gov/publication/70034342 (peer_reviewed; verified this round: yes, by backcheck)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [fwc_gag] FWC research: Gulf gag. https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/ (agency; verified this round: no, verified in round 1)
+- [gcoos_gag] GCOOS RESTORE species profile: Gag. https://geo.gcoos.org/restore/species_profiles/Gag/ (academic_other; verified this round: no, round 1)
+- [coleman1996] Coleman FC, Koenig CC, Collins LA. 1996. Reproductive styles of shallow-water groupers in the eastern Gulf of Mexico. Env Biol Fish 47:129-141. https://doi.org/10.1007/BF00005035 (peer_reviewed; verified this round: existence only)
+- [mcgovern1998] McGovern JC et al. 1998. Changes in the sex ratio and size at maturity of gag from the Atlantic coast of the SE US, 1976-1995. Fish Bull 96:797-807 (peer_reviewed; verified this round: no, unreachable; no numbers used)
+- [grouper_evidence], [reef_depth_review], [reef_weights_review], [backcheck], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 10 / 60-250 / 400; confidence medium |
+| Depth in NE | 30 / 80-220 / 400 |
+| Depth in ECF | 30 / 80-220 / 400 |
+| Seasonal depth (Feb, Mar) | core 164-400 ft: Spawning on shelf-edge reefs about 165-400 ft (50-120 m, Koenig 1996 via Alvarez 2020); some areas are closed at times, check current rules. |
+| Seasonal depth (Jan, Nov, Dec, BIGBEND/SW/PAN) | core 30-150 ft: Fall-winter move onto nearshore and mid-shelf hard bottom. |
+| Seasonal depth (Jan, Nov, Dec, NE/ECF) | core 60-170 ft: Pre-spawn fish on mid-shelf ledges. |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.4, struct 0.55 |
+| Structure | prefers ledge, hardbottom_polygon, survey_hardbottom_station, rock, reef_modules, concrete, vessel, charted_wreck, unverified_reef_site; reach 0.5 nm; relief moderate |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Feb, Mar |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 60-250 ft of water.
+- **structure:** Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher.
+- **season:** Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later.
+
+**Forage:**
+- all year: scaled sardines, Spanish sardines, pinfish, other reef fish
+
+### Techniques in the app
+
+- all year, BIGBEND, PAN, SW, NE, ECF (low): Anchor over ledges, wrecks and rocky bottom and fish live pinfish or sardines on heavy tackle, or troll deep-diving plugs over rocky bottom.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+
+**Rules-file sources:** [fwc_gag](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/); [gcoos_gag](https://geo.gcoos.org/restore/species_profiles/Gag/); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [nccos_loopcurrent](https://coastalscience.noaa.gov/?p=36093); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 46/60 before, 60/60 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth_ft_by_region set; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gag"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `gag`
+- Science summary (project files): `hotspots/science/species/gag.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

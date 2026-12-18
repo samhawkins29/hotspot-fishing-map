@@ -28,6 +28,7 @@ Live: https://samhawkins29.github.io/hotspot-fishing-map/
    high-contrast mode too.
 8. **GitHub: use the `samhawkins29` account only** for commits, pushes and PRs on this repo.
 9. **Every change gets a [CHANGELOG.md](CHANGELOG.md) entry** (when, what, why) in the same PR.
+10. **Each fish has one knowledge file** in [docs/species/](docs/species/INDEX.md). Keep it current when its rules or what we know change.
 
 Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 
@@ -37,6 +38,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 |---|---|
 | [docs/STANDARDS.md](docs/STANDARDS.md) | Every rule and preference the owner has set, and how to work in this repo |
 | [CHANGELOG.md](CHANGELOG.md) | Timeline of every change: when, what, why |
+| [docs/species/INDEX.md](docs/species/INDEX.md) | One file per fish: what we've learned, live values, changes and why, where the data is |
 | [docs/HISTORY.md](docs/HISTORY.md) | The plan, what's in progress, known gaps |
 | [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
@@ -56,7 +58,8 @@ data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.j
            contours.json, regulations.json, cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_cobia_run.py, science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_cobia_run.py, build_species_docs.py, science_2026_12/ (applied once, do not re-run)
+docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 .github/workflows/pages.yml   builds data every 2 h and deploys Pages
@@ -74,5 +77,8 @@ node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it
 - Bump `VERSION` in `sw.js` when shell files change, and add new shell files to `SHELL_FILES`, or the tablet keeps old code.
 - If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 - If GPS or data handling changes, update the privacy section of `terms.html`.
+- If you changed a fish's rules, run `python3 -I tools/build_species_docs.py` and commit `docs/species/`. Put what you
+  learned (forum report, paper) in that fish's "What we've learned" or "Notes" section, and add a `MANUAL_CHANGES` note
+  in the script for changes it can't see.
 - **Add an entry to [CHANGELOG.md](CHANGELOG.md) in the same PR**: when, what changed, and why. Every change, no exceptions.
 - Write PR descriptions in plain angler language: what changed for the person on the boat, then how it was tested.

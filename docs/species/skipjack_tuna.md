@@ -1,0 +1,125 @@
+# Skipjack tuna (*Katsuwonus pelamis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/skipjack_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Skipjack gather at current edges, temperature breaks and floating objects in 68-86 °F water. No Florida-specific study exists, so the months and regions in the app are estimates. Look for birds and breaking fish along offshore edges, often mixed with blackfin and little tunny.
+
+### Habitat and depth
+- Surface to ~850 ft (260 m) by day, near the surface at night [iccatskj].
+- They dive only to water no more than ~14 °F (8 °C) colder than the surface, and need at least 3.0-3.5 ml/l oxygen, which keeps them above the thermocline [iccatskj].
+- No bottom-depth evidence.
+
+### Water temperature
+- Occur at 59-86 °F (15-30 °C); normally at surface temperatures of 68-86 °F (20-30 °C) [iccatskj].
+
+### Structure and bottom type
+- No bottom structure. Floating objects, seamounts, whales and whale sharks attract them [iccatskj].
+
+### Fronts, water color, current
+- Aggregate at "convergences, boundaries between cold and warm water masses ... and other hydrographic discontinuities" [iccatskj].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- No Florida science found. HMS essential-fish-habitat maps would be the agency source but were not read [hmsefh2017].
+- App estimates: KEYS year-round 0.6; SE Apr-Oct 0.6; ECF/NE May-Oct 0.4-0.5; PAN Jun-Sep 0.5; SW and BIGBEND low.
+
+### Spawning
+- Spawn at surface temperatures of at least 75.2 °F (24 °C); a Gulf/Caribbean spawning zone is noted, Florida not named [iccatskj].
+- Inference only: that implies SE/KEYS spawning roughly May-Oct. **Estimate**, not sourced.
+
+### Forage
+- Fish, squid and crustaceans (generic ICCAT description) [iccatskj].
+
+### Fishing implications
+- Edges and floating debris are the cue [iccatskj]; bottom features are not.
+- Skipjack often school with blackfin [iccatblf], so the same bait and front layers apply.
+
+
+### Sources
+- [iccatskj] ICCAT Manual 2.1.3 Skipjack tuna. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf (agency; verified this round: no, read 2026-12-17)
+- [iccatblf] ICCAT Manual 2.1.10.7 Blackfin tuna. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf (agency; verified this round: no)
+- [hmsefh2017] NOAA Fisheries 2017. Final Amendment 10 to the 2006 Consolidated Atlantic HMS FMP: Essential Fish Habitat. https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf (agency; verified this round: no for skipjack content)
+- [pdl_review] / [pw_review] / [backcheck] Project reviews, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 150 / 300-20000 / 25000; confidence low |
+| Water temp °F (min / best / max) | 64.4 / 69.8-84.2 / 87.8; cold kill -; confidence medium |
+| Weights | sst 0.35, front 0.25, chl 0.25, depth 0.1, slope 0.05 |
+| Temperature breaks | weight 0.25, any side, floor 0.3 |
+| Water color (chlorophyll) | prefers [0.05, 0.4] mg/m³, edge weight 0.6 |
+| Drop-off term | shelf_break weight 0.05 |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.1 | 0.1 |
+| ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+| SE | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
+| KEYS | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
+
+NE: not shown; ECF: peak none; shown 6/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 70-84°F water; below about 64°F they thin out or move on.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Needs open water: best over bottom deeper than about 400 ft, rarely over less than 200 ft.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Year-round in the Keys; mostly warm months farther north.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: small fish, squid, crustaceans
+
+### Techniques in the app
+
+- all year, SE, KEYS, ECF, PAN (low): Troll small feathers and spoons around birds and breaking fish.
+
+**Release tip:** Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.
+
+**Caveats:** Temperature and current-edge behavior come from worldwide studies. They avoid low-oxygen water, which the map can't see. Monthly patterns are rough.
+
+**Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
+
+**Rules-file sources:** [iccat_skj](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/29 before, 29/29 after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.25, 'chl': 0.25, 'depth': 0.1, 'slope': 0.05, 'struct': 0.0}; depth {'min': 200, 'opt_min': 400, 'opt_max': 20000, 'max': 25000} -> {'min': 150, 'opt_min': 300, 'opt_max': 20000, 'max': 25000}; slope set; front floor 0.3
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "skipjack_tuna"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `skipjack_tuna`
+- Science summary (project files): `hotspots/science/species/skipjack_tuna.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
