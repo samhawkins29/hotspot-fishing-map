@@ -11,12 +11,19 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- [#19](https://github.com/samhawkins29/hotspot-fishing-map/pull/19) Trolling route: pop-open Line settings.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) UI fixes from the UI review: portrait start view, "Fade temp" slider label, sticky search gap in the Layers panel, top-bar label overflow, bigger footer Terms link, service worker v12-ui-review-1.
 
 ## 2026-12-18
+
+### 5:13 PM — Trolling route: pop-open Line settings ([#19](https://github.com/samhawkins29/hotspot-fishing-map/pull/19))
+- **What:** A small "⚙ Line settings" button in the route card, closed by default. Inside: Straight or S-turns, S-turn size
+  (Tight 15°/0.25 nm, Standard 20°/0.5 nm, Wide 25°/1 nm), show or hide the run out from port, start near (Auto, my position
+  or any inlet), waypoint depth (Auto per fish, or one fixed band for the whole line with a safety margin for legs), max from
+  port, line length, number of stops, and Reset to defaults. Defaults are unchanged; settings are saved on the device.
+- **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
+  default view.
 
 ### Project docs, this changelog and the fish knowledge base — pending merge
 - **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added
