@@ -345,7 +345,7 @@ function buildPanel() {
     const species = hotspots.speciesItems()
       .sort((a, b) => (suggested.has(b.id) - suggested.has(a.id)) || a.label.localeCompare(b.label))
       .map((it) => ({
-        id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on,
+        id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on, filterKey: it.group,
         note: it.infoOnly ? 'Protected: shown for information only.' : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
@@ -354,6 +354,12 @@ function buildPanel() {
       }));
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
+      filters: [
+        { id: 'offshore_pelagic', label: 'Offshore blue water' },
+        { id: 'reef_bottom', label: 'Reef / bottom' },
+        { id: 'coastal_pelagic', label: 'Nearshore (kings, cobia)' },
+        { id: 'inshore', label: 'Inshore and flats' },
+      ],
       items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }),
         ...(route ? [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns', note: 'Automatic run through the best spots on screen. Fishing aid only, not for navigation.' })] : []),
         ...species],
