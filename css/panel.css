@@ -103,3 +103,17 @@ body.hc .sp-dot { border-color: #000; }
 .sp-item.sp-sub { margin-left: 34px; border-left: 3px solid #9fb3bf; padding-left: 10px; }
 .sp-hint { display: block; font-size: .82rem; font-weight: 400; color: var(--muted, #5a6b75); line-height: 1.25; }
 body.hc .sp-item.sp-sub { border-color: #ffff00; }
+
+/* one-of picker (base map) */
+.sp-pick-main { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; font-size: 1.08rem; }
+.sp-pick .sp-label { font-weight: 700; }
+.sp-seg { display: flex; border: 2px solid #9fb3bf; border-radius: 10px; overflow: hidden; }
+.sp-seg-btn {
+  flex: 1; min-height: 52px; border: none; border-left: 2px solid #9fb3bf; background: #fff; color: #10212b;
+  font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.sp-seg-btn:first-child { border-left: none; }
+.sp-seg-btn[aria-checked="true"] { background: var(--accent, #ff7a00); color: #000; font-weight: 800; }
+body.hc .sp-seg { border-color: #ffff00; border-width: 3px; }
+body.hc .sp-seg-btn { background: #000; color: #fff; border-color: #ffff00; }
+body.hc .sp-seg-btn[aria-checked="true"] { background: #ffff00; color: #000; }

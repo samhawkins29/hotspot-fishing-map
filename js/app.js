@@ -13,6 +13,7 @@ import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
+import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 
 showSafetyNote();
 
@@ -115,7 +116,9 @@ function saveSettings() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch { /* storage full or blocked */ }
 }
 settings.layers = settings.layers || {};
+settings.basemap = { mode: 'chart', overlay: 0, lastPhoto: 'photo', ...(settings.basemap || {}) };
 for (const l of LAYERS) {
+  if (l.id === 'chart') continue; // the chart follows the base map picker (syncChart)
   const s = settings.layers[l.id];
   if (s) { l.on = !!s.on; l.opacity = typeof s.opacity === 'number' ? s.opacity : l.opacity; }
 }
@@ -225,10 +228,14 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
+let basemap = null;
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
+  basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); } });
+  if (basemap.mode !== 'chart') basemap.set(basemap.mode);
+  syncChart();
   applyAllLayers();
   applyContrast();
   loadData();
@@ -376,6 +383,35 @@ function applyLayer(l) {
 }
 function applyAllLayers() { LAYERS.forEach(applyLayer); }
 
+// Base map: the chart is full strength in Chart mode; over a satellite photo it shows only as much as
+// the "Chart on top" slider says (0 = photo only).
+function syncChart() {
+  const l = LAYERS.find((x) => x.id === 'chart');
+  const mode = basemap?.mode || settings.basemap.mode;
+  l.on = mode === 'chart' || settings.basemap.overlay > 0;
+  l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
+  applyLayer(l);
+}
+function setBasemap(mode) {
+  settings.basemap.mode = mode;
+  if (mode !== 'chart') settings.basemap.lastPhoto = mode;
+  saveSettings();
+  basemap?.set(mode);
+  buildPanel();
+}
+function basemapItem() {
+  const mode = basemap?.mode || settings.basemap.mode;
+  return {
+    id: 'basemap', label: 'Base map', choices: BASEMAP_CHOICES, value: mode,
+    hint: basemap ? basemap.hint() : '',
+    keywords: 'base map satellite photo aerial imagery picture chart nautical noaa today clouds sentinel naip nasa',
+    opacity: settings.basemap.overlay, opacityLabel: 'Chart on top', showOpacity: mode !== 'chart',
+    note: 'Chart: NOAA nautical chart. Satellite: cloud-free photo (newest yearly Sentinel-2 mosaic, 10 m) with sharp USGS aerial photos when you zoom in close; clear water shows reefs, sand and shoals. Today: the latest NASA satellite pass (afternoon, 250 m), clouds included; good for mud lines, weed and water color. Depth lines, reefs, water temp and hot spots stay on top of any base map. Photos are cached as you view them.',
+    onChoose: (id) => setBasemap(id),
+    onOpacity: (x) => { settings.basemap.overlay = x; saveSettings(); syncChart(); },
+  };
+}
+
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
@@ -385,9 +421,16 @@ function satItem(it, extra = {}) {
 
 // Quick on-map buttons for the trolling breaks and the trolling route
 function syncQuick() {
+  $('#btn-basemap')?.setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
 }
+// quick chart <-> photo flip, wired only if the page has a #btn-basemap control
+$('#btn-basemap')?.addEventListener('click', () => {
+  const mode = (basemap?.mode || settings.basemap.mode) === 'chart' ? (settings.basemap.lastPhoto || 'photo') : 'chart';
+  setBasemap(mode);
+  syncQuick();
+});
 $('#btn-breaks').addEventListener('click', () => {
   if (!breaks) return;
   breaks.item.setOn(!breaks.item.on);
@@ -421,7 +464,7 @@ map.on('moveend', () => {
 });
 
 function buildPanel() {
-  const mapItems = LAYERS.map((l) => ({
+  const mapItems = LAYERS.filter((l) => l.id !== 'chart').map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
@@ -431,6 +474,7 @@ function buildPanel() {
     },
     onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
   }));
+  mapItems.unshift(basemapItem());
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
