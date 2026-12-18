@@ -1,0 +1,465 @@
+// Inshore hot spots: when an inshore fish is picked (trout, redfish, sheepshead ...) and
+// the map is zoomed in on a bay, river or the ICW, score every ~200 m cell of inshore
+// water on mapped habitat (FWC seagrass, oyster bars, mangrove and salt marsh edges,
+// NOAA charted docks, bridges, jetties and seawalls, channel drop-offs, inlets and
+// chart depth), the season for the region, and water temperature.
+//
+// const inshore = await initInshore(map, { hotspots, getSST, beforeLayerId, onChange });
+//   hotspots: controller from js/hotspots.js (picked fish, month, on/off, opacity)
+//   getSST: async () => grid { north, south, west, east, width, height, data (°F, NaN = none) } or null
+//
+// Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
+// data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
+// Scores are relative habitat suitability, not catch predictions.
+import { compileRules, regionOf, trap } from './hotspot-engine.js';
+import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { HEAT_STOPS } from './hotspots.js';
+
+const LAYER_ID = 'inshore';
+export const INSHORE_MIN_ZOOM = 9;
+const FEATURES = ['seagrass', 'oyster', 'marsh_edge', 'docks', 'bridges', 'hard_structure', 'inlet', 'channel_edge'];
+const FEATURE_LABEL = {
+  seagrass: 'seagrass', oyster: 'oyster bar', marsh_edge: 'marsh or mangrove edge', docks: 'docks',
+  bridges: 'bridge', hard_structure: 'jetty, rocks or seawall', inlet: 'inlet', channel_edge: 'drop-off',
+};
+// distances are between ~200 m cell centers, so a feature in the next cell over is
+// about 200 m away even when it touches this cell: count from the near cell edge
+const CELL_EDGE_M = 150;
+const SHOW_MIN = 15;      // faint blue below the hot spot cut so the cold water reads as cold
+const SPOT_MIN = 55;      // top spots must reach this
+const SPOT_SEP_NM = 0.6;
+const MAX_SPOTS = 5;
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Habitat score (0..1) and parts for one cell. cell = { depth ft|NaN, grass 0..2, d: {feature: meters} } */
+export function habitatScore(R, spRule, month, cold, cell, region = null) {
+  const p = seasonalParams(spRule, month, cold, region);
+  const terms = [];
+  for (const f of FEATURES) {
+    const a = p.affinity[f] || 0;
+    if (!(a > 0)) continue;
+    const fr = R.features[f];
+    const d = cell.d[f];
+    let k = 0;
+    if (f === 'seagrass' && cell.grass > 0) k = (spRule.seagrass_inside || {})[cell.grass === 2 ? 'dense' : 'patchy'] ?? 1;
+    else if (Number.isFinite(d) && d <= fr.max_effect_m) k = Math.exp(-Math.max(0, d - CELL_EDGE_M) / fr.distance_scale_m);
+    if (k > 0) terms.push({ f, v: a * k, d, inside: f === 'seagrass' && cell.grass > 0 });
+  }
+  if (terms.length > 1) terms.sort((x, y) => y.v - x.v);
+  // best feature counts most, but where two or three habitats meet (grass by a drop-off,
+  // oysters by a marsh point) the spot is better than either alone
+  const H = terms.length ? 0.55 * terms[0].v + 0.3 * (terms[1]?.v || 0) + 0.15 * (terms[2]?.v || 0) : 0;
+  // scaled so the best possible mix of habitat for this fish this month scores 1
+  const Hn = p.Hmax > 0 ? Math.min(1, H / p.Hmax) : 0;
+  const depthR = Number.isFinite(cell.depth) ? trap(cell.depth, p.depth, 0) : 0.5;
+  const hab = Hn * (0.25 + 0.75 * depthR);
+  return { hab, H: Hn, depthR, terms, params: p };
+}
+
+/** Affinity, depth and the reason text for this month (later seasonal entries override earlier ones). */
+const paramCache = new WeakMap();
+export function seasonalParams(spRule, month, cold, region = null) {
+  const m = cold ? 1 : month;
+  let byM = paramCache.get(spRule);
+  if (!byM) paramCache.set(spRule, (byM = new Map()));
+  const key = `${region}|${m}`;
+  if (!byM.has(key)) byM.set(key, buildParams(spRule, m, region));
+  return byM.get(key);
+}
+function buildParams(spRule, m, region) {
+  const affinity = { ...spRule.affinity };
+  let depth = { ...spRule.depth_ft };
+  const why = [];
+  for (const e of spRule.seasonal || []) {
+    if (!e.months.includes(m)) continue;
+    if (region && e.regions && !e.regions.includes(region)) continue; // some patterns are regional
+    Object.assign(affinity, e.affinity_override || {});
+    if (e.depth_ft_override) depth = { ...depth, ...e.depth_ft_override };
+    if (e.why) why.push(e.why);
+  }
+  const aff = FEATURES.map((f) => affinity[f] || 0).sort((x, y) => y - x);
+  const Hmax = 0.55 * aff[0] + 0.3 * aff[1] + 0.15 * aff[2];
+  return { affinity, depth: { min: depth.min, opt_min: depth.opt_min, opt_max: depth.opt_max, max: depth.max }, why, Hmax };
+}
+
+export async function initInshore(map, opts) {
+  const { hotspots } = opts;
+  const base = opts.base || 'data/';
+  const [index, R, rules] = await Promise.all([
+    fetch(base + 'inshore/index.json').then((r) => r.json()),
+    fetch(base + 'inshore-rules.json').then((r) => r.json()),
+    fetch(base + 'hotspot-rules.json').then((r) => r.json()),
+  ]);
+  const C = compileRules(rules);
+  const G = index.grid;
+  const CH = Object.fromEntries(index.channels.map((c, i) => [c, i]));
+  const unit = index.dist_unit_m;
+  const inshoreIds = new Set(Object.keys(R.species).filter((id) => C.byId[id]));
+  const lut = makeLUT(HEAT_STOPS, 255);
+  const tiles = new Map(); // key -> Promise<tile>
+  const listeners = new Set();
+  let spots = [];
+  let last = null; // { key, x0, y0, w, h, score, best, ids }
+  let sstGrid = null;
+  let lastMs = 0;
+  const sstCache = new Map();
+
+  // ---- tiles ----
+  function loadTile(t) {
+    const key = t.f;
+    if (!tiles.has(key)) {
+      tiles.set(key, fetch(base + 'inshore/' + t.f).then((r) => {
+        if (!r.ok) throw new Error(`${t.f}: ${r.status}`);
+        return r.arrayBuffer();
+      }).then((buf) => { const v = decodeTile(t, buf); p.resolved = v; return v; }).catch((e) => { tiles.delete(key); throw e; }));
+      const p = tiles.get(key);
+    }
+    return tiles.get(key);
+  }
+  function decodeTile(t, buf) {
+    const dv = new DataView(buf);
+    const R_ = dv.getUint32(0, true), N = dv.getUint32(4, true);
+    // tile-local column/row per cell (Uint16 keeps memory low on a tablet)
+    const lx = new Uint16Array(N), ly = new Uint16Array(N);
+    const runs = new Uint16Array(R_ * 3), runStart = new Uint32Array(R_), rowRun = new Int32Array(G.tile + 1).fill(-1);
+    let k = 0;
+    for (let r = 0; r < R_; r++) {
+      const o = 8 + r * 6;
+      const row = dv.getUint16(o, true), c0 = dv.getUint16(o + 2, true), n = dv.getUint16(o + 4, true);
+      runs[r * 3] = row; runs[r * 3 + 1] = c0; runs[r * 3 + 2] = n; runStart[r] = k;
+      if (rowRun[row] < 0) rowRun[row] = r;
+      for (let j = 0; j < n; j++) { lx[k] = c0 + j; ly[k] = row; k++; }
+    }
+    const off = 8 + R_ * 6;
+    const planes = index.channels.map((_, i) => new Uint8Array(buf, off + i * N, N));
+    const ox = t.tx * G.tile, oy = t.ty * G.tile;
+    /** cell index for global grid x/y, or -1 */
+    const find = (gx, gy) => {
+      const row = gy - oy, col = gx - ox;
+      if (row < 0 || row >= G.tile || col < 0 || col >= G.tile) return -1;
+      for (let r = rowRun[row]; r >= 0 && r < R_ && runs[r * 3] === row; r++) {
+        const c0 = runs[r * 3 + 1];
+        if (col >= c0 && col < c0 + runs[r * 3 + 2]) return runStart[r] + col - c0;
+      }
+      return -1;
+    };
+    return { t, N, ox, oy, lx, ly, planes, find, scored: new Map() };
+  }
+  // keep at most MAX_TILES decoded tiles; drop the least recently used
+  const MAX_TILES = 10;
+  function touch(key) {
+    const p = tiles.get(key);
+    if (!p) return;
+    tiles.delete(key); tiles.set(key, p);
+    while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
+  }
+  const tilesIn = (w, s, e, n) => index.tiles.filter((t) => t.bbox[0] < e && t.bbox[2] > w && t.bbox[1] < n && t.bbox[3] > s);
+
+  function cellOf(tile, i) {
+    const pl = tile.planes;
+    const dq = pl[CH.depth][i];
+    const d = {};
+    for (const f of FEATURES) {
+      const v = pl[CH[f]][i];
+      d[f] = v === 255 ? Infinity : v * unit[f];
+    }
+    return { depth: dq === 255 ? NaN : dq / 4, grass: pl[CH.grass][i], d };
+  }
+  const lonOf = (gx) => G.west + (gx + 0.5) * G.step;
+  const latOf = (gy) => G.north - (gy + 0.5) * G.step;
+
+  // ---- water temperature near the coast: nearest satellite reading within ~15 km ----
+  function sstNear(lon, lat) {
+    const g = sstGrid;
+    if (!g) return NaN;
+    const key = `${Math.round(lon * 20)},${Math.round(lat * 20)}`;
+    if (sstCache.has(key)) return sstCache.get(key);
+    const dx = (g.east - g.west) / (g.width - 1), dy = (g.north - g.south) / (g.height - 1);
+    const cx = Math.round((lon - g.west) / dx), cy = Math.round((g.north - lat) / dy);
+    const rMax = Math.ceil(0.15 / dx);
+    let v = NaN;
+    outer: for (let r = 0; r <= rMax; r++) {
+      let best = NaN, bd = Infinity;
+      for (let yy = cy - r; yy <= cy + r; yy++) for (let xx = cx - r; xx <= cx + r; xx++) {
+        if (Math.max(Math.abs(xx - cx), Math.abs(yy - cy)) !== r) continue;
+        if (xx < 0 || yy < 0 || xx >= g.width || yy >= g.height) continue;
+        const s = g.data[yy * g.width + xx];
+        if (Number.isFinite(s)) { const dd = (xx - cx) ** 2 + (yy - cy) ** 2; if (dd < bd) { bd = dd; best = s; } }
+      }
+      if (Number.isFinite(best)) { v = best; break outer; }
+    }
+    sstCache.set(key, v);
+    return v;
+  }
+
+  // ---- scoring ----
+  function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
+    const reg = pre ? pre.reg : regionOf(C, lon, lat);
+    const season = sp.season[reg][month - 1] || 0;
+    if (season <= 0) return null;
+    const sstF = pre ? pre.sstF : sstNear(lon, lat);
+    const sstC = Number.isFinite(sstF) ? (sstF - 32) * 5 / 9 : NaN;
+    let temp = 1;
+    if (sp.sst && Number.isFinite(sstC)) {
+      if (sp.lethal != null && sstC <= sp.lethal) temp = 0.3; // cold stress: fish crowd into deep refuges, do not target
+      else temp = 0.35 + 0.65 * trap(sstC, sp.sst, 0);
+    }
+    const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
+    const h = habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
+    const score = Math.round(100 * season * h.hab * temp);
+    if (!detail) return score;
+    return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal: sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal, ...h };
+  }
+
+  function scoreTile(tile, id, month) {
+    const key = `${id}|${month}|${sstGrid ? 1 : 0}`;
+    if (tile.scored.has(key)) return tile.scored.get(key);
+    const sp = C.byId[id], spRule = R.species[id];
+    const out = new Uint8Array(tile.N);
+    // region and nearby water temperature per cell, worked out once per tile (and per SST image)
+    if (!tile.reg) {
+      tile.reg = new Uint8Array(tile.N);
+      for (let i = 0; i < tile.N; i++) tile.reg[i] = regionOf(C, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
+    }
+    if (tile.sstFor !== sstGrid) {
+      tile.sst = new Float32Array(tile.N);
+      for (let i = 0; i < tile.N; i++) tile.sst[i] = sstNear(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
+      tile.sstFor = sstGrid;
+    }
+    const pre = { reg: 0, sstF: NaN };
+    for (let i = 0; i < tile.N; i++) {
+      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i];
+      const s = evalCell(sp, spRule, month, 0, 0, cellOf(tile, i), false, pre);
+      out[i] = s == null ? 0 : Math.min(100, s);
+    }
+    tile.scored.set(key, out);
+    return out;
+  }
+
+  const activeIds = () => (hotspots.item.on ? hotspots.selected.filter((id) => inshoreIds.has(id)) : []);
+  const visible = () => map.getZoom() >= INSHORE_MIN_ZOOM && activeIds().length > 0;
+
+  // ---- drawing ----
+  let seq = 0;
+  async function update() {
+    const my = ++seq;
+    const t0 = performance.now();
+    const ids = activeIds();
+    if (!visible()) {
+      hide();
+      spots = [];
+      emit();
+      return;
+    }
+    const b = map.getBounds();
+    const w = Math.max(b.getWest(), G.west), e = Math.min(b.getEast(), G.west + G.width * G.step);
+    const s = Math.max(b.getSouth(), G.north - G.height * G.step), n = Math.min(b.getNorth(), G.north);
+    const list = tilesIn(w, s, e, n);
+    let loaded;
+    if (list.length > MAX_TILES) { hide(); last = null; spots = []; emit(); return; }
+    try { loaded = await Promise.all(list.map(loadTile)); list.forEach((t) => touch(t.f)); } catch (err) { console.warn('inshore tiles unavailable', err); loaded = []; }
+    if (my !== seq) return;
+    const x0 = Math.max(0, Math.floor((w - G.west) / G.step)), x1 = Math.min(G.width - 1, Math.ceil((e - G.west) / G.step));
+    const y0 = Math.max(0, Math.floor((G.north - n) / G.step)), y1 = Math.min(G.height - 1, Math.ceil((G.north - s) / G.step));
+    const W = x1 - x0 + 1, H = y1 - y0 + 1;
+    if (W <= 0 || H <= 0 || W * H > 6e6) { hide(); last = null; spots = []; emit(); return; }
+    const score = new Uint8Array(W * H), best = new Uint8Array(W * H).fill(255);
+    const month = hotspots.month;
+    let any = false;
+    for (const tile of loaded) {
+      ids.forEach((id, si) => {
+        const sc = scoreTile(tile, id, month);
+        for (let i = 0; i < tile.N; i++) {
+          const x = tile.ox + tile.lx[i] - x0, y = tile.oy + tile.ly[i] - y0;
+          if (x < 0 || y < 0 || x >= W || y >= H) continue;
+          const k = y * W + x;
+          if (best[k] === 255 || sc[i] > score[k]) { score[k] = sc[i]; best[k] = si; }
+          any = true;
+        }
+      });
+    }
+    last = { x0, y0, W, H, score, best, ids };
+    if (!any) { hide(); spots = []; emit(); return; }
+    const minS = hotspots.minScore ?? 40;
+    const color = (k) => {
+      const v = score[k];
+      if (best[k] === 255 || v < SHOW_MIN) return 0;
+      if (v < minS) return ((lut[0] & 0x00ffffff) | (Math.round(80 + 50 * (v - SHOW_MIN) / (minS - SHOW_MIN)) << 24)) >>> 0;
+      const t = Math.max(0, Math.min(1, (v - minS) / (100 - minS)));
+      return ((lut[Math.round(t * 255)] & 0x00ffffff) | (Math.round(170 + 85 * t) << 24)) >>> 0;
+    };
+    // cell centers -> grid def for renderMercator (row 0 = north)
+    const gdef = { west: lonOf(x0), east: lonOf(x1), north: latOf(y0), south: latOf(y1), width: W, height: H };
+    const rendered = renderMercator(gdef, color);
+    showCanvas(map, LAYER_ID, rendered, opts.beforeLayerId, { 'raster-opacity': hotspots.item.opacity, 'raster-resampling': 'linear' });
+    map.setLayoutProperty(LAYER_ID, 'visibility', 'visible');
+    map.setPaintProperty(LAYER_ID, 'raster-opacity', Math.min(1, hotspots.item.opacity + 0.1));
+    spots = findSpots(last);
+    lastMs = Math.round(performance.now() - t0);
+    emit();
+  }
+  function hide() { if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none'); }
+
+  function findSpots(r) {
+    const { W, H, score, best, x0, y0, ids } = r;
+    const cand = [];
+    const PR = 2;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const k = y * W + x, v = score[k];
+      if (v < SPOT_MIN || best[k] === 255) continue;
+      let peak = true;
+      for (let dy = -PR; dy <= PR && peak; dy++) for (let dx = -PR; dx <= PR; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if ((!dx && !dy) || xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        const u = score[yy * W + xx];
+        if (u > v || (u === v && (dy < 0 || (dy === 0 && dx < 0)))) { peak = false; break; }
+      }
+      if (peak) cand.push([v, x, y]);
+    }
+    cand.sort((a, c) => c[0] - a[0]);
+    const out = [];
+    const cos = Math.cos(map.getCenter().lat * Math.PI / 180);
+    for (const [v, x, y] of cand) {
+      const lon = lonOf(x0 + x), lat = latOf(y0 + y);
+      if (out.some((z) => Math.hypot((z.lon - lon) * cos, z.lat - lat) * 60 < SPOT_SEP_NM)) continue;
+      const id = ids[best[y * W + x]];
+      out.push({ lon, lat, peak: v, fish: C.byId[id]?.common || id, id, inshore: true, label: '' });
+      if (out.length >= MAX_SPOTS) break;
+    }
+    // short reason for each spot ("oyster bar, drop-off, ~6 ft")
+    for (const z of out) {
+      const d = detailAt(z.lon, z.lat, z.id);
+      if (d) z.label = shortReason(d);
+    }
+    return out;
+  }
+
+  function cellAt(lon, lat) {
+    const gx = Math.floor((lon - G.west) / G.step), gy = Math.floor((G.north - lat) / G.step);
+    for (const t of tilesIn(lon - 1e-6, lat - 1e-6, lon + 1e-6, lat + 1e-6)) {
+      const p = tiles.get(t.f);
+      if (!p || !p.resolved) continue;
+      const i = p.resolved.find(gx, gy);
+      if (i >= 0) return { tile: p.resolved, i, lon: lonOf(gx), lat: latOf(gy) };
+    }
+    return null;
+  }
+
+  function detailAt(lon, lat, id) {
+    const c = cellAt(lon, lat);
+    if (!c) return null;
+    const cell = cellOf(c.tile, c.i);
+    const r = evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true);
+    return r ? { ...r, cell } : null;
+  }
+  function featureText(t) {
+    if (t.inside) return 'on a seagrass bed';
+    const m = t.d;
+    const dist = !Number.isFinite(m) || m < 150 ? 'right here' : m < 1000 ? `${Math.round(m / 50) * 50} m away` : `${(m / 1852).toFixed(1)} nm away`;
+    return `${FEATURE_LABEL[t.f]} ${dist}`;
+  }
+  function shortReason(d) {
+    const parts = d.terms.slice(0, 2).map((t) => (t.inside ? 'seagrass' : FEATURE_LABEL[t.f]));
+    if (Number.isFinite(d.cell.depth)) parts.push(`~${Math.max(1, Math.round(d.cell.depth))} ft`);
+    return parts.join(', ');
+  }
+
+  /** Info-sheet HTML for a tap, plus the ids it covered (so the offshore card can skip them). */
+  async function explainAt(lon, lat) {
+    const ids = activeIds();
+    if (!ids.length || !visible()) return null;
+    const t = tilesIn(lon - 1e-6, lat - 1e-6, lon + 1e-6, lat + 1e-6)[0];
+    if (!t) return null;
+    try { await loadTile(t); } catch { return null; }
+    const c = cellAt(lon, lat);
+    if (!c) return null;
+    const cell = cellOf(c.tile, c.i);
+    const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))
+      .filter((x) => x.r).sort((a, b) => b.r.score - a.r.score);
+    if (!results.length) return null;
+    const minS = hotspots.minScore ?? 40;
+    let h = '<div class="hs">';
+    for (const { id, r } of results) {
+      const spRule = R.species[id], raw = C.byId[id].raw;
+      const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
+      h += `<div class="hs-card hs-${cls.replace(' ', '-')}">`;
+      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
+      if (r.lethal) h += '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>';
+      const top = r.terms.slice(0, 2);
+      if (top.length) {
+        h += `<p><strong>Why here:</strong> ${esc(top.map((t) => featureText(t)).join('; '))}. `;
+        h += `${esc(top.map((t) => spRule.why?.[t.f]).filter(Boolean).join(' '))}</p>`;
+      } else {
+        h += '<p><strong>Why here:</strong> no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.</p>';
+      }
+      const lim = [];
+      if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart says about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart says about ${Math.round(cell.depth)} ft)`);
+      if (r.season < 0.5) lim.push('not their best season in this area');
+      if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
+      if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
+      if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
+      h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
+      h += cardExtras(raw, r.region, hotspots.month);
+      h += '</div>';
+    }
+    const links = (rules.regulations_reminder?.links || []).slice(0, 2);
+    h += `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
+    h += '</div>';
+    return { html: h, ids: results.map((x) => x.id) };
+  }
+
+  // same extras as the offshore card: what they eat now, how people catch them, releasing
+  function cardExtras(raw, region, month) {
+    const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
+    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
+    let h = '';
+    if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
+    if (tech.length) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+    return h;
+  }
+
+  function emit() { listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }
+
+  async function refreshSST() {
+    try { sstGrid = (await opts.getSST?.()) || null; } catch { sstGrid = null; }
+    sstCache.clear();
+    for (const p of tiles.values()) if (p.resolved) p.resolved.scored.clear();
+  }
+
+  let timer = null;
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(update, 120); };
+  map.on('moveend', schedule);
+  hotspots.onChange(schedule);
+  await refreshSST();
+  schedule();
+
+  return {
+    get spots() { return spots; },
+    /** Score histogram of the cells in view (for checks). */
+    histogram() { const h = new Array(11).fill(0); if (last) for (let k = 0; k < last.score.length; k++) if (last.best[k] !== 255) h[Math.min(10, Math.floor(last.score[k] / 10))]++; return h; },
+    get active() { return visible(); },
+    covers: (id) => inshoreIds.has(id),
+    /** Chart depth (ft, low tide) of the inshore cell here if its tile is loaded, else null. */
+    chartDepthAt(lon, lat) {
+      const c = cellAt(lon, lat);
+      if (!c) return null;
+      const q = c.tile.planes[CH.depth][c.i];
+      return q === 255 ? null : q / 4;
+    },
+    /** One-line hint for the top spots card when an inshore fish is picked but the map is zoomed out. */
+    hint() {
+      const ids = activeIds();
+      if (!ids.length || map.getZoom() >= INSHORE_MIN_ZOOM) return '';
+      const names = ids.slice(0, 2).map((id) => (C.byId[id]?.common || id).replace(/\s*\(.*\)$/, '').toLowerCase());
+      return `Zoom in on a bay, river or the ICW to see inshore spots for ${names.join(' and ')}${ids.length > 2 ? ' and more' : ''}.`;
+    },
+    speciesIds: [...inshoreIds],
+    explainAt,
+    onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    async refresh() { await refreshSST(); schedule(); },
+    update: schedule,
+    stats: () => ({ cells: index.cells, tiles: index.tiles.length, cached: tiles.size, ms: lastMs }),
+  };
+}

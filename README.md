@@ -33,6 +33,26 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 - **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns stay at or past each fish's depth floor (100 ft for wahoo, also when no fish is picked); runs between them may graze up to 10% shallower and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
 - `node dev/route-check.mjs` checks the planner (line only, 100 ft floor for points, legs and S-turns, length budget).
 
+## Inshore hot spots
+
+Pick an inshore fish (spotted seatrout, redfish, sheepshead, snook, flounder, black drum, tarpon, pompano and others: 16 species) and zoom in on a bay, river or the ICW (zoom 9 and closer). Every ~200 m cell of inshore water statewide is scored hot to cold on:
+
+- mapped habitat: FWC-FWRI seagrass (dense or patchy), oyster beds, mangrove and salt marsh edges, 241 inlets and passes; NOAA chart docks and piers, bridges, jetties, rip rap and seawalls, nearshore reefs, and drop-offs (fast depth changes and dredged channel edges)
+- chart depth (NOAA ENC depth areas, low tide), shifted by season (for example winter trout move to deep holes, canals and drop-offs; late-winter sheepshead stack on jetties and bridge pilings)
+- the fish's season for the region and the nearest satellite water temperature (a cold snap switches to the winter pattern early)
+
+The top spots card lists the best inshore spots in view with a short reason ("oyster bar, drop-off, ~5 ft"). Tap any spot for the full why. Habitat rules: `data/inshore-rules.json` (sources and confidence per species). Scores are relative habitat suitability, not catch predictions.
+
+Rebuild the grid (`data/inshore/`, about 750k cells in 1° tiles):
+
+```
+pip install numpy scipy pillow
+tools/inshore_fetch/fetch_all.sh /tmp/inshore_raw
+python3 -I tools/build_inshore.py /tmp/inshore_raw .
+```
+
+Gaps: small tidal creeks the chart doesn't give a depth for are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
+
 Coming next: draw-a-box offline download and install steps (step 4).
 
 ## Satellite data job
@@ -46,6 +66,8 @@ Coming next: draw-a-box offline download and install steps (step 4).
 | `data/contours.json`, `data/depth.bin` | Built by `tools/build_bathy.py` from SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`). Will be rebuilt from the NCEI Coastal Relief Model when NCEI's server is back up. |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
+| `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
+| `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
 
 Chart tiles come live from NOAA and are cached as you view them.
 

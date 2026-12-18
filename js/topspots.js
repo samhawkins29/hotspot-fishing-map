@@ -127,6 +127,10 @@ export function initTopSpots(map, opts) {
         if (shown.length >= MAX_LIST) break;
       }
     }
+    // zoomed in on a bay or river: the detailed inshore spots come first
+    const bb = map.getBounds();
+    const extra = (opts.extraSpots?.() || []).filter((z) => bb.contains([z.lon, z.lat]));
+    if (extra.length) shown = [...extra, ...shown].slice(0, MAX_LIST);
     shown = shown.map((z, k) => ({ ...z, n: k + 1, from: nearestInlet(z.lon, z.lat) }));
     map.getSource(PTS)?.setData({ type: 'FeatureCollection', features: shown.map((z) => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [z.lon, z.lat] }, properties: { n: String(z.n) } })) });
@@ -145,7 +149,10 @@ export function initTopSpots(map, opts) {
       <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
     if (open) {
-      if (!shown.length) {
+      const hint = opts.extraHint?.();
+      if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
+      if (!shown.length && hint) { /* the zoom-in hint says it all */ }
+      else if (!shown.length) {
         const c = map.getCenter();
         const off = hotspots.selected.length === 1 ? hotspots.fishSeasonAt?.(hotspots.selected[0], c.lng, c.lat) : null;
         h += off && off.season < 0.5
@@ -154,7 +161,7 @@ export function initTopSpots(map, opts) {
       }
       else {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
-          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
+          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
         h += '<p class="ts-note">Best spots in view. Tap one to go there.</p>';
       }
     }
@@ -167,7 +174,7 @@ export function initTopSpots(map, opts) {
     if (!b) return;
     const z = shown.find((s) => s.n === Number(b.dataset.n));
     if (!z) return;
-    map.flyTo({ center: [z.lon, z.lat], zoom: Math.max(map.getZoom(), 9.5), duration: 1200 });
+    map.flyTo({ center: [z.lon, z.lat], zoom: Math.max(map.getZoom(), z.inshore ? 12.5 : 9.5), duration: 1200 });
     map.once('moveend', () => onPick?.(z.lon, z.lat));
   });
 
@@ -192,6 +199,7 @@ export function initTopSpots(map, opts) {
   if (map.isStyleLoaded()) start(); else map.once('load', start);
   hotspots.onChange(update);
   map.on('moveend', () => { if (hotspots.selected.length) pickVisible(); });
+  opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(); else renderCard(); });
 
   return { update, get spots() { return shown; } };
 }
