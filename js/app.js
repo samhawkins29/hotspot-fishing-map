@@ -381,7 +381,7 @@ function buildPanel() {
       .sort((a, b) => (suggested.has(b.id) - suggested.has(a.id)) || a.label.localeCompare(b.label))
       .map((it) => ({
         id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on, filterKey: it.group,
-        note: it.infoOnly ? 'Protected: shown for information only.' : it.groupLabel,
+        note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }

@@ -4,7 +4,7 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hots
 let C = null;          // compiled rules
 let S = null;          // packed structures
 let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
-let regionCell = null; // Uint8Array per GRID cell
+let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
 let lonCol = null, latRow = null;
 const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
 const structCache = new Map();
@@ -36,7 +36,7 @@ function init(msg) {
   for (let y = 0; y < GRID.height; y++) latRow[y] = GRID.north - y * GRID.step;
   const dh = msg.depth.hdr, dd = msg.depth.data;
   depthCell = new Float32Array(GRID.width * GRID.height);
-  regionCell = new Uint8Array(GRID.width * GRID.height);
+  regionCell = new Int8Array(GRID.width * GRID.height);
   const dsx = (dh.width - 1) / (dh.east - dh.west), dsy = (dh.height - 1) / (dh.north - dh.south);
   for (let y = 0; y < GRID.height; y++) {
     const r = Math.round((dh.north - latRow[y]) * dsy);
@@ -50,7 +50,31 @@ function init(msg) {
   }
 }
 
+// Fill SST gaps (narrow rivers, lagoons, sounds the satellite misses) from the nearest
+// valid pixels within 2 cells (~4 km). A missing reading used to drop the term, which
+// let unknown water outrank known, merely-good water.
+function fillGaps(g, radius = 2) {
+  const { width: w, height: h, data } = g;
+  const out = data.slice();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (Number.isFinite(data[i])) continue;
+    let sum = 0, n = 0;
+    for (let r = 1; r <= radius && !n; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const v = data[yy * w + xx];
+        if (Number.isFinite(v)) { sum += v; n++; }
+      }
+    }
+    if (n) out[i] = sum / n;
+  }
+  return { ...g, data: out };
+}
+
 function setInputs(msg) {
+  if (msg.sst) msg.sst = fillGaps(msg.sst);
   for (const k of ['sst', 'front', 'chl', 'edge']) {
     const g = msg[k];
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
@@ -90,7 +114,7 @@ function score(msg) {
   for (let y = 0; y < GRID.height; y++) {
     for (let x = 0; x < GRID.width; x++) {
       const i = y * GRID.width + x;
-      if (!(depthCell[i] > 0)) continue;
+      if (!(depthCell[i] > 0) || regionCell[i] < 0) continue;
       envAt(i, x, y, env);
       for (let s = 0; s < sps.length; s++) {
         const r = evalCell(C, sps[s], env, msg.month, idxs[s], S);
@@ -116,7 +140,7 @@ function explain(msg) {
     if (r) results.push({ id, ...r, structName: r.structBest >= 0 ? S.names?.[r.structBest] || '' : '' });
   }
   results.sort((a, b) => b.score - a.score);
-  postMessage({ type: 'explained', reqId: msg.reqId, results, region: C.regions[env.region]?.id || null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
+  postMessage({ type: 'explained', reqId: msg.reqId, results, region: env.region >= 0 ? C.regions[env.region].id : null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
 }
 
 onmessage = (e) => {
