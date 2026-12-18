@@ -15,6 +15,9 @@ export async function loadDepthGrid(base = 'data/') {
   return grid;
 }
 
+/** The loaded grid ({ width, height, north, south, west, east, values }) or null. */
+export function getDepthGrid() { return grid; }
+
 export function depthInfo() {
   return grid ? { source: grid.source } : null;
 }

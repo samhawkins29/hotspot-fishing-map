@@ -3902,14 +3902,14 @@
     "lethal_min": null,
     "min": 66.2,
     "opt_min": 69.8,
-    "opt_max": 84.2,
+    "opt_max": 80.6,
     "max": 91.4
    },
    "sst_c": {
     "lethal_min": null,
     "min": 19.0,
     "opt_min": 21.0,
-    "opt_max": 29.0,
+    "opt_max": 27.0,
     "max": 33.0
    },
    "sst_confidence": "medium",
@@ -3923,17 +3923,17 @@
     "min": 0,
     "opt_min": 10,
     "opt_max": 130,
-    "max": 300
+    "max": 390
    },
-   "depth_confidence": "low",
+   "depth_confidence": "medium",
    "structure": {
-    "weight": 0.3,
+    "weight": 0.4,
     "preferred_types": [
      "vessel",
      "charted_wreck",
+     "reef_modules",
      "concrete",
      "metal",
-     "reef_modules",
      "wellhead",
      "obstruction"
     ],
@@ -3941,10 +3941,10 @@
     "max_distance_nm": 1.5,
     "decay_nm": 0.5,
     "floor": 0.3,
-    "notes": "Wrecks, buoys, markers, pier pilings; shadows rays, sharks and turtles (not mappable)."
+    "notes": "Ranked: sunken ships and wrecks, artificial reef modules, channel markers and buoys, rigs, bridge and pier pilings, natural ledges (weaker). Also rides rays, sharks and turtles (not mappable; see the beach run layer)."
    },
    "front": {
-    "weight": 0.1,
+    "weight": 0.05,
     "side": "any",
     "notes": "Minor."
    },
@@ -3959,109 +3959,109 @@
    },
    "weights": {
     "sst": 0.35,
-    "front": 0.1,
+    "front": 0.05,
     "chl": 0.05,
-    "depth": 0.2,
-    "struct": 0.3
+    "depth": 0.15,
+    "struct": 0.4
    },
    "season": {
     "NE": [
-     0.05,
-     0.05,
-     0.3,
-     1.0,
-     1.0,
+     0.25,
+     0.2,
+     0.35,
+     0.55,
+     0.65,
      0.8,
+     0.7,
+     0.6,
+     0.55,
      0.5,
-     0.5,
-     0.5,
-     0.3,
-     0.05,
-     0.05
+     0.45,
+     0.3
     ],
     "ECF": [
-     0.4,
-     0.8,
-     1.0,
-     0.8,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
+     0.55,
      0.6,
-     0.6
+     0.65,
+     0.6,
+     0.5,
+     0.6,
+     0.6,
+     0.55,
+     0.5,
+     0.5,
+     0.55,
+     0.55
     ],
     "SE": [
-     0.6,
-     0.6,
-     0.6,
+     0.7,
+     0.75,
+     0.65,
+     0.45,
      0.3,
+     0.25,
+     0.2,
+     0.2,
+     0.25,
      0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
+     0.45,
      0.6
     ],
     "KEYS": [
-     0.8,
-     0.8,
-     0.8,
+     0.95,
+     0.95,
+     0.85,
+     0.5,
+     0.3,
+     0.2,
+     0.2,
+     0.2,
+     0.25,
      0.35,
-     0.35,
-     0.35,
-     0.35,
-     0.35,
-     0.35,
-     0.35,
-     0.35,
-     0.8
+     0.55,
+     0.85
     ],
     "SW": [
-     0.3,
+     0.35,
+     0.35,
+     0.6,
+     0.8,
+     0.75,
+     0.6,
+     0.55,
+     0.55,
+     0.6,
      0.7,
-     0.7,
-     0.7,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.5,
+     0.35
     ],
     "BIGBEND": [
-     0.1,
-     0.1,
+     0.05,
+     0.05,
+     0.25,
+     0.7,
+     0.9,
      0.8,
-     0.8,
-     0.8,
+     0.6,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.3,
-     0.1,
-     0.1
+     0.6,
+     0.65,
+     0.25,
+     0.05
     ],
     "PAN": [
-     0.05,
-     0.05,
+     0.1,
+     0.1,
+     0.4,
+     0.7,
      0.8,
-     1.0,
-     0.9,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.3,
-     0.05,
-     0.05
+     0.7,
+     0.6,
+     0.55,
+     0.45,
+     0.35,
+     0.15,
+     0.1
     ]
    },
    "season_confidence": "medium",
@@ -4105,66 +4105,119 @@
    "techniques": [
     {
      "months": [
-      2,
       3,
       4,
       5
      ],
      "regions": [
-      "NE",
       "PAN",
       "BIGBEND",
-      "ECF"
+      "NE",
+      "ECF",
+      "SW"
      ],
-     "text": "Sight-cast to cobia cruising the beach or shadowing rays and turtles during the spring run.",
-     "confidence": "low"
+     "text": "Spring run: sight-cast a bucktail jig, plastic eel or live bait to cobia cruising the beach or riding rays and turtles. Cast between the ray and your boat, never at the ray. Check markers and nearshore wrecks too.",
+     "confidence": "medium"
     },
     {
      "months": [
-      1,
-      2,
-      3,
-      4,
-      5,
       6,
       7,
       8,
-      9,
+      9
+     ],
+     "regions": null,
+     "text": "Summer: anchor or hold up-current of a wreck or reef, chum, and freeline live menhaden, pinfish or cigar minnows. Keep a pitch bait or jig ready for fish that come up to look.",
+     "confidence": "medium"
+    },
+    {
+     "months": [
       10,
-      11,
-      12
+      11
+     ],
+     "regions": null,
+     "text": "Fall: jig wrecks and channel markers along the migration path and sight-cast to fish as they pass.",
+     "confidence": "medium"
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
      ],
      "regions": [
-      "NE",
-      "ECF",
-      "SE",
       "KEYS",
-      "SW",
-      "BIGBEND",
-      "PAN"
+      "SE",
+      "ECF",
+      "NE"
      ],
-     "text": "Fish live bait or bucktail jigs around wrecks, buoys, markers and artificial reefs, and watch for cobia following rays, sharks or turtles.",
-     "confidence": "low"
+     "text": "Winter: chum on wrecks and reefs, bottom-jig a 3/4 to 4 oz bucktail tipped with squid or a pinfish, or fish live bait on the bottom. In the Keys check Gulf-side wrecks and the color change.",
+     "confidence": "medium"
     }
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "They leave nearshore water when it drops below about 66-68°F; most comfortable around 70-84°F.",
+    "sst": "Cobia like water of about 70-80°F and are rarely found below about 66°F. Above about 84°F at the surface they go deeper.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Most often found in about 10-130 ft of water.",
-    "structure": "Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and steel reefs; spots near mapped structure score higher.",
-    "season": "Winter in the Keys and south of Cape Canaveral, then run north in spring: around March-April off Canaveral and the Panhandle, April-May off Jacksonville."
+    "depth": "Spring 10-60 ft, summer 30-110 ft, fall 40-90 ft, winter deeper (50-150 ft, sometimes much deeper).",
+    "structure": "Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher.",
+    "season": "Winter in the Keys and south of Cape Canaveral, run north in spring (Panhandle mid-March to April, NE Florida April-May), then settle on wrecks and reefs for summer."
    },
    "overall_confidence": "medium",
-   "caveats": "The temperature at which they leave nearshore water is well supported; the best range comes from Chesapeake Bay data, and how common it is in each region are estimates.",
+   "caveats": "Monthly patterns on wrecks and reefs come from tagging studies and fishing reports. NE Florida winter fishing rests on one magazine report. The Panhandle spring run has been weaker since about 2014. Best water is about 70-80°F.",
    "sources": [
     "perkinson2019",
     "crear2020",
     "gottesman2024",
     "ifas_franklin_cobia",
     "ifas_escambia_cobia",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "sedar95_rd07",
+    "cobia_run_2026"
+   ],
+   "season_note": "These arrays are for cobia on structure (wrecks, reefs, markers, rigs). The spring beach run with rays has its own layer: data/cobia-run.json.",
+   "seasonal_depth": [
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "opt_min": 10,
+     "opt_max": 60,
+     "note": "Spring: nearshore wrecks, reefs and markers in 20-60 ft while the run passes."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "opt_min": 30,
+     "opt_max": 110,
+     "note": "Summer: wrecks and reefs in 30-110 ft (Panhandle wrecks 80-100 ft; NE Florida 60-115 ft when upwelling cools the beach)."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "opt_min": 40,
+     "opt_max": 90,
+     "note": "Fall: wrecks and markers along the migration path in 40-90 ft."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "opt_min": 50,
+     "opt_max": 150,
+     "note": "Winter: deeper wrecks and reefs (telemetry mean about 105 ft, rarely below 64 F water)."
+    }
    ]
   },
   {
@@ -16751,6 +16804,18 @@
    "type": "forum",
    "title": "Respected local Jacksonville/Mayport captain, relayed by the app owner (Dec 2026): wahoo around 77°F in 120-300 ft, often where snapper are caught. Used as weighted factors, not gates.",
    "url": null
+  },
+  {
+   "id": "sedar95_rd07",
+   "citation": "SEDAR 95-RD07. Investigating the seasonal migration of cobia and the influence of temperature on movement ecology.",
+   "url": "https://sedarweb.org/documents/sedar-95-rd07-investigating-the-seasonal-migration-of-cobia-rachycentron-canadum-and-the-influence-of-temperature-on-movement-ecology",
+   "type": "agency_report"
+  },
+  {
+   "id": "cobia_run_2026",
+   "citation": "Cobia beach run and on-structure research, 2026-12-18 (FWC, NOAA, UF/IFAS, Jensen & Graves 2020, Braun 2024, Florida Sportsman, Salt Water Sportsman). Details in data/cobia-run.json.",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/",
+   "type": "compiled"
   }
  ]
 }

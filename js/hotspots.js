@@ -262,7 +262,7 @@ export async function initHotspots(map, opts = {}) {
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   // Season for one fish at a spot this month, and its best months there (e.g. "Apr–Jun").
-  function seasonAt(id, lon, lat, month = state.month) {
+  function fishSeasonAt(id, lon, lat, month = state.month) {
     const sp = C.byId[id];
     const reg = regionOf(C, lon, lat);
     if (!sp || reg < 0) return null;
@@ -280,11 +280,17 @@ export async function initHotspots(map, opts = {}) {
     const best = runs.length && runs.length < 4 && !(runs.length === 1 && runs[0][1] - runs[0][0] >= 11)
       ? runs.map(([a, b]) => (a === b ? MONTHS[a] : `${MONTHS[a]}–${MONTHS[b % 12]}`)).join(', ') : '';
     return { season: arr[month - 1] || 0, best, monthName: MONTHS_LONG[month - 1], region: C.regions[reg].id };
+  /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
+  function seasonAt(lon, lat, month = state.month) {
+    const reg = regionOf(C, lon, lat);
+    const values = {};
+    for (const sp of C.species) values[sp.id] = reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
+    return reg >= 0 ? { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values } : { region: null, regionName: '', month, values };
   }
 
   let debounce = null;
   const controller = {
-    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, seasonAt,
+    species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
     disclaimer: rules.disclaimer,
     get selected() { return [...state.selected]; },

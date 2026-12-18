@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
-import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
+import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
@@ -9,6 +10,10 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
+import { initCobiaRun } from './cobia-run.js';
+import { showSafetyNote } from './safety.js';
+
+showSafetyNote();
 
 // ---------------------------------------------------------------------------
 // Config
@@ -38,6 +43,27 @@ const CATEGORY_LABELS = {
   natural_bottom: 'Natural bottom',
 };
 
+// Rainbow depth shading (log depth scale, so the 30-600 ft fishing range gets most of the colors)
+const DEPTH_SHADE_KEY = [[10, '#d7191c'], [30, '#f46d43'], [60, '#fdae61'], [100, '#e6f598'], [150, '#66c2a5'], [200, '#26a6c9'], [300, '#3a7bd5'], [600, '#3f3fb8'], [1500, '#5a1f9a'], [3000, '#2b0a4f']];
+const DS_MIN = Math.log10(10), DS_MAX = Math.log10(3000);
+const depthShadeLUT = makeLUT(DEPTH_SHADE_KEY.map(([ft, c]) => [(Math.log10(ft) - DS_MIN) / (DS_MAX - DS_MIN), c]), 255);
+async function renderDepthShade() {
+  if (map.getLayer('depthshade')) return;
+  let g = getDepthGrid();
+  if (!g) g = await loadDepthGrid().catch(() => null);
+  if (!g || map.getLayer('depthshade')) return;
+  const color = (i) => {
+    const d = g.values[i];
+    if (!d) return 0;
+    const t = (Math.log10(Math.max(10, Math.min(3000, d))) - DS_MIN) / (DS_MAX - DS_MIN);
+    return depthShadeLUT[Math.round(t * 255)];
+  };
+  const rendered = renderMercator({ north: g.north, south: g.south, west: g.west, east: g.east, width: g.width, height: g.height }, color);
+  showCanvas(map, 'depthshade', rendered, map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined, { 'raster-resampling': 'linear', 'raster-fade-duration': 0 });
+  const l = LAYERS.find((x) => x.id === 'depthshade');
+  if (l) applyLayer(l);
+}
+
 // Layer registry: one entry per toggle/opacity row in the Layers panel.
 const LAYERS = [
   {
@@ -50,6 +76,13 @@ const LAYERS = [
     note: '100, 200, 600, 1000 and 1500 ft lines.',
     swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
+  },
+  {
+    id: 'depthshade', label: 'Rainbow depth shading', on: false, opacity: 0.5,
+    note: 'Colors the bottom by depth: red and yellow shallow, green around 100-200 ft, blue and purple deep. Off by default; the contour lines stay on.',
+    swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
+    parts: [['depthshade', 'raster-opacity', 1]],
+    render: renderDepthShade,
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
@@ -191,7 +224,7 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
-let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null;
+let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -201,7 +234,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: () => { hotspots?.refresh?.(); },
+    onChange: () => { hotspots?.refresh?.(); cobiaRun?.refresh(); },
   });
   sat.renderControls($('#sat-controls'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -229,6 +262,14 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    try {
+      cobiaRun = await initCobiaRun(map, {
+        beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
+        getMonth: () => hotspots?.month,
+        getSST: async () => (sat ? (await sat.getHotspotInputs()).sst?.grid || null : null),
+      });
+      hotspots.onChange(() => { if (cobiaRun && cobiaRun.month && cobiaRun.month !== hotspots.month) cobiaRun.refresh(); });
+    } catch (e) { console.warn('cobia beach run unavailable', e); }
     initTopSpots(map, {
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
       onPick: (lon, lat) => {
@@ -311,6 +352,7 @@ function persistLayer(l) {
 }
 
 function applyLayer(l) {
+  if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!map.isStyleLoaded() && !map.loaded()) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
@@ -354,10 +396,22 @@ $('#btn-route').addEventListener('click', () => {
   syncQuick();
 });
 
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Season dot for a 0..1 season weight: "good time to fish", not legal open season.
+const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
+let panelRegion = null, panelMonth = null;
+// Rebuild the fish list when the map moves into another region (season dots follow the map)
+map.on('moveend', () => {
+  if (!hotspots || !panel) return;
+  const c = map.getCenter();
+  const sa = hotspots.seasonAt(c.lng, c.lat);
+  if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
+});
+
 function buildPanel() {
   const mapItems = LAYERS.map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : '',
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
       l.on = on;
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
@@ -376,19 +430,32 @@ function buildPanel() {
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
-    const suggested = new Set(hotspots.suggestedSpecies(c.lng, c.lat).map((s) => s.id));
+    const seas = hotspots.seasonAt(c.lng, c.lat);
+    panelRegion = seas.region; panelMonth = seas.month;
+    const rank = { peak: 0, fair: 1, off: 2 };
     const species = hotspots.speciesItems()
-      .sort((a, b) => (suggested.has(b.id) - suggested.has(a.id)) || a.label.localeCompare(b.label))
-      .map((it) => ({
-        id: it.id, label: it.label + (suggested.has(it.id) ? '  · in season' : ''), keywords: it.keywords, on: it.on, filterKey: it.group,
+      .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
+      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
+      .map(({ it, status }) => ({
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
         },
       }));
+    if (cobiaRun) {
+      const ci = species.findIndex((x) => x.id === 'cobia');
+      const runItem = satItem(cobiaRun.item, {
+        keywords: 'cobia beach run sight fishing sight-fish rays manta cownose turtle spring migration ling lemonfish tower',
+        filterKey: 'coastal_pelagic', status: seasonStatus(cobiaRun.statusAt(seas.region, seas.month)),
+        note: 'Pink band along the beach: where to look for cobia riding rays and turtles this month (darker = better). The dot is for beach sight-fishing only; "Cobia (reefs and wrecks)" covers structure. Tap the band for depth, water temp and timing.',
+      });
+      species.splice(ci >= 0 ? ci + 1 : species.length, 0, runItem);
+    }
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
+      legend: `Good time to fish now in ${seas.regionName} (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
         { id: 'offshore_pelagic', label: 'Offshore blue water' },
         { id: 'reef_bottom', label: 'Reef / bottom' },
@@ -629,6 +696,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     const p = hard.properties;
     html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(p.area_km2)} km²` : ''}. Source: FWC-FWRI.</p>`;
   }
+  if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
   togglePanel('info-sheet', true);
@@ -654,18 +722,22 @@ function structureHTML(p) {
     ['Relief', p.relief_ft != null ? `${p.relief_ft} ft` : null],
     ['Material', p.material],
     ['Tonnage', p.tonnage],
+    ['Vessel', p.vessel_type],
+    ['Year sunk', p.year_sunk],
     ['Deployed', p.deploy_date],
     ['Lat / Lon', p.lat_dm && p.lon_dm ? `${p.lat_dm}  ${p.lon_dm}` : null],
     ['County', p.county],
     ['Waters', p.jurisdiction],
+    ['Managed area', Array.isArray(p.regulated_areas) ? p.regulated_areas.join(', ') : p.regulated_areas],
     ['From shore', p.dist_shore_nm != null ? `${p.dist_shore_nm} nm` : null],
     ['Confidence', p.confidence],
   ].filter(([, v]) => v !== null && v !== undefined && v !== '');
   let html = `<h3>${esc(p.name || typeInfo.label || 'Structure')}</h3>`;
   if (p.aka) html += `<p class="small muted">Also called: ${esc(Array.isArray(p.aka) ? p.aka.join(', ') : p.aka)}</p>`;
   if (p.regulation_note) html += `<p class="warn">${esc(p.regulation_note)}</p>`;
-  if (p.needs_verification) html += `<p class="warn">Listed only by a dive or fishing guide. Position not confirmed.</p>`;
+  if (p.needs_verification) html += `<p class="warn">Unconfirmed lead (for example a chart &quot;hard&quot; bottom note, which can be packed sand). Check it on your sounder.</p>`;
   if (p.description) html += `<p>${esc(p.description)}</p>`;
+  if (p.history && !/^ENC /.test(p.history)) html += `<p class="small">${esc(p.history)}</p>`;
   html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [x.deploy_date, x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
   if (typeInfo.about) html += `<p class="about"><strong>Why fish hold here:</strong> ${esc(typeInfo.about)}</p>`;

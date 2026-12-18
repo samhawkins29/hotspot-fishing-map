@@ -90,6 +90,7 @@ button { font: inherit; }
   padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); text-align: center;
   background: rgba(11, 61, 92, .9); color: #fff; font-size: .85rem; font-weight: 600;
 }
+#footer a { color: #fff; text-decoration: underline; margin-left: 10px; padding: 4px 6px; }
 
 /* Move MapLibre controls clear of the top bar and footer */
 .maplibregl-ctrl-top-right { top: calc(70px + env(safe-area-inset-top)); }
@@ -110,6 +111,7 @@ body.hc .tag { background: #333; color: #fff; }
 body.hc .warn { background: #332b00; color: #fff; border-color: #ffff00; }
 body.hc #rules-links a { color: #7fd4ff; }
 body.hc #footer { background: #000; color: #ffff00; }
+body.hc #footer a { color: #ffff00; }
 body.hc .maplibregl-ctrl-group { background: #000; border: 2px solid #ffff00; }
 body.hc .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
@@ -119,3 +121,22 @@ body.hc .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1);
   #btn-layers::before { content: "☰"; font-size: 1.4rem; }
   .readout { font-size: .85rem; }
 }
+
+/* Safety note on open (js/safety.js) */
+.safety-wrap { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0,0,0,.5); padding: 12px; }
+.safety {
+  width: min(520px, 100%); max-height: 90%; overflow-y: auto; background: var(--panel); color: var(--panel-fg);
+  border-radius: var(--radius); padding: 14px 18px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+.safety h2 { margin: 4px 0 8px; font-size: 1.3rem; }
+.safety ul { margin: 0 0 10px; padding-left: 1.2em; line-height: 1.45; }
+.safety li { margin: 4px 0; }
+.safety-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.safety-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 2px solid #9fb3bf; border-radius: 99px; color: inherit; font-size: .95rem; text-decoration: none; }
+.safety-foot { font-weight: 700; margin: 10px 0; }
+.safety-terms { margin: 0 0 10px; font-size: .95rem; }
+.safety-terms a { color: #0a58a8; font-weight: 700; }
+body.hc .safety-terms a { color: #ffff00; }
+.safety-ok { width: 100%; min-height: 60px; border: none; border-radius: var(--radius); background: var(--accent); color: #000; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+body.hc .safety { border: 3px solid #ffff00; }
+body.hc .safety-links a { border-color: #ffff00; }

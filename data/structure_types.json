@@ -1,20 +1,87 @@
 {
   "_note": "Short educational text per structure_type for the app's info popup. Species/season reasoning for specific spots comes from the hot-spot layer.",
-  "reef_modules": {"label": "Artificial reef modules", "about": "Purpose-built concrete or limestone modules (pyramids, domes, Reef Balls). Holes and overhangs give small fish shelter, which draws snapper, grouper, triggerfish, sea bass and porgies. Tall modules in current also hold amberjack and baitfish schools."},
-  "concrete": {"label": "Concrete reef (culverts, bridge rubble)", "about": "Recycled concrete such as culverts, pilings and bridge spans. Large, complex piles with many crevices hold snapper and grouper; high-relief spans attract amberjack, cobia and kingfish around the bait they collect."},
-  "vessel": {"label": "Reefed vessel", "about": "Ships, tugs and barges sunk on purpose. High relief deflects current and stacks bait, so pelagics (amberjack, kingfish, cobia, barracuda) work the top while snapper and grouper hold in the hull and along the edges."},
-  "metal": {"label": "Metal reef (boxcars, tanks, towers)", "about": "Steel structures such as boxcars, tanks, army tanks and platforms. They give open, high-relief shelter that holds bait and the snapper, grouper and amberjack that feed on it. Steel decays over decades, so relief may be lower than when deployed."},
-  "rock": {"label": "Rock rubble reef", "about": "Limestone boulders and quarry rock. Low-to-medium relief that mimics natural hard bottom; good for sea bass, grunts, triggerfish, porgies and smaller grouper and snapper."},
-  "other": {"label": "Other artificial material", "about": "Mixed or unusual materials (tires, aircraft, fiberglass, mixed loads). Fish use any hard structure with shelter; check the description for what is down there."},
-  "charted_wreck": {"label": "Charted wreck (NOAA chart)", "about": "A wreck shown on NOAA nautical charts. Many are uncharted-by-name historic losses or debris. Position quality varies; look for it on the sounder before fishing. Wrecks of any size hold bait and bottom fish."},
-  "shipwreck": {"label": "Shipwreck", "about": "A known named shipwreck. Wrecks concentrate bait and provide shelter, holding grouper, snapper and amberjack, with pelagics often over the top."},
-  "historic_wreck": {"label": "Historic wreck", "about": "A historic shipwreck site, often protected. Remains are usually low and scattered; disturbing or removing artifacts is illegal."},
-  "fish_haven": {"label": "Fish haven (charted)", "about": "A charted area where reef material was placed. The exact pieces may be scattered inside the area; scan it with a sounder."},
-  "obstruction": {"label": "Charted obstruction", "about": "Something on the bottom that is a hazard to anchors or nets: debris, rock, old structure, sometimes an unidentified wreck. Many hold fish, but what is there is often unknown."},
-  "foul_ground": {"label": "Foul ground", "about": "An area charted as foul for anchoring or trawling, often because of debris, rock or wreckage. Worth scanning; can hold bottom fish."},
-  "wellhead": {"label": "Wellhead", "about": "A submerged wellhead or pipe structure. Small but vertical structure that can hold bait and fish."},
-  "coral_reef": {"label": "Natural coral reef", "about": "Living coral reef and hard bottom. Very productive for snapper, grouper, hogfish, grunts and reef fish, with pelagics along the reef edge and drop-offs. Many Keys reefs are inside protected zones; check the regulation note."},
-  "patch_reef": {"label": "Patch reef", "about": "Small isolated coral heads in shallower water, often inshore of the main reef line. Good for snapper, grunts and hogfish."},
-  "ledge": {"label": "Natural ledge / live bottom", "about": "Limestone ledges and live bottom. Undercuts give shelter to grouper, snapper, sea bass and triggerfish; the up-current side of a ledge is usually where fish feed."},
-  "unverified_reef_site": {"label": "Unverified reef site", "about": "A site reported by a public dive or fishing guide that does not match an official record within 1 km. Treat the position as approximate until you confirm it on the sounder."}
+  "reef_modules": {
+    "label": "Artificial reef modules",
+    "about": "Purpose-built concrete or limestone modules (pyramids, domes, Reef Balls). Holes and overhangs give small fish shelter, which draws snapper, grouper, triggerfish, sea bass and porgies. Tall modules in current also hold amberjack and baitfish schools."
+  },
+  "concrete": {
+    "label": "Concrete reef (culverts, bridge rubble)",
+    "about": "Recycled concrete such as culverts, pilings and bridge spans. Large, complex piles with many crevices hold snapper and grouper; high-relief spans attract amberjack, cobia and kingfish around the bait they collect."
+  },
+  "vessel": {
+    "label": "Reefed vessel",
+    "about": "Ships, tugs and barges sunk on purpose. High relief deflects current and stacks bait, so pelagics (amberjack, kingfish, cobia, barracuda) work the top while snapper and grouper hold in the hull and along the edges."
+  },
+  "metal": {
+    "label": "Metal reef (boxcars, tanks, towers)",
+    "about": "Steel structures such as boxcars, tanks, army tanks and platforms. They give open, high-relief shelter that holds bait and the snapper, grouper and amberjack that feed on it. Steel decays over decades, so relief may be lower than when deployed."
+  },
+  "rock": {
+    "label": "Rock rubble reef",
+    "about": "Limestone boulders and quarry rock. Low-to-medium relief that mimics natural hard bottom; good for sea bass, grunts, triggerfish, porgies and smaller grouper and snapper."
+  },
+  "other": {
+    "label": "Other artificial material",
+    "about": "Mixed or unusual materials (tires, aircraft, fiberglass, mixed loads). Fish use any hard structure with shelter; check the description for what is down there."
+  },
+  "charted_wreck": {
+    "label": "Charted wreck (NOAA chart)",
+    "about": "A wreck shown on NOAA nautical charts. Many are uncharted-by-name historic losses or debris. Position quality varies; look for it on the sounder before fishing. Wrecks of any size hold bait and bottom fish."
+  },
+  "shipwreck": {
+    "label": "Shipwreck",
+    "about": "A known named shipwreck. Wrecks concentrate bait and provide shelter, holding grouper, snapper and amberjack, with pelagics often over the top."
+  },
+  "historic_wreck": {
+    "label": "Historic wreck",
+    "about": "A historic shipwreck site, often protected. Remains are usually low and scattered; disturbing or removing artifacts is illegal."
+  },
+  "fish_haven": {
+    "label": "Fish haven (charted)",
+    "about": "A charted area where reef material was placed. The exact pieces may be scattered inside the area; scan it with a sounder."
+  },
+  "obstruction": {
+    "label": "Charted obstruction",
+    "about": "Something on the bottom that is a hazard to anchors or nets: debris, rock, old structure, sometimes an unidentified wreck. Many hold fish, but what is there is often unknown."
+  },
+  "foul_ground": {
+    "label": "Foul ground",
+    "about": "An area charted as foul for anchoring or trawling, often because of debris, rock or wreckage. Worth scanning; can hold bottom fish."
+  },
+  "wellhead": {
+    "label": "Wellhead",
+    "about": "A submerged wellhead or pipe structure. Small but vertical structure that can hold bait and fish."
+  },
+  "coral_reef": {
+    "label": "Natural coral reef",
+    "about": "Living coral reef and hard bottom. Very productive for snapper, grouper, hogfish, grunts and reef fish, with pelagics along the reef edge and drop-offs. Many Keys reefs are inside protected zones; check the regulation note."
+  },
+  "patch_reef": {
+    "label": "Patch reef",
+    "about": "Small isolated coral heads in shallower water, often inshore of the main reef line. Good for snapper, grunts and hogfish."
+  },
+  "ledge": {
+    "label": "Natural ledge / live bottom",
+    "about": "Limestone ledges and live bottom. Undercuts give shelter to grouper, snapper, sea bass and triggerfish; the up-current side of a ledge is usually where fish feed."
+  },
+  "unverified_reef_site": {
+    "label": "Unverified reef site",
+    "about": "A site reported by a public dive or fishing guide that does not match an official record within 1 km. Treat the position as approximate until you confirm it on the sounder."
+  },
+  "charted_rock_bottom": {
+    "label": "Rock bottom (chart note)",
+    "about": "NOAA charts note rocky bottom here, usually from old bottom samples. Rock and live bottom hold sea bass, snapper, grouper and triggerfish; scan the area for relief."
+  },
+  "charted_coral_bottom": {
+    "label": "Coral bottom (chart note)",
+    "about": "NOAA charts note coral bottom here. Coral and live bottom are prime reef-fish habitat; many deep coral areas are protected from bottom gear."
+  },
+  "charted_hard_bottom": {
+    "label": "Hard bottom (chart note)",
+    "about": "Chart says 'hard' bottom. This can mean rock but also hard-packed sand, so treat it as a lead to check on the sounder."
+  },
+  "survey_hardbottom_station": {
+    "label": "Survey-confirmed hard bottom",
+    "about": "A NOAA/SEAMAP reef fish survey trap site on confirmed hard bottom. The published position is rounded to about 1 km, so search the area for ledges and live bottom. These sites are chosen because they hold reef fish."
+  }
 }
