@@ -1,5 +1,5 @@
 {
- "source": "SRTM15+ v1 (NOAA CoastWatch ERDDAP srtm15plus)",
+ "source": "SRTM15+ v1 (NOAA CoastWatch ERDDAP srtm15plus) + NOAA ENC chart soundings",
  "units": "feet",
  "nodata": 0,
  "width": 1201,

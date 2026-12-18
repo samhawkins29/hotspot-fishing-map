@@ -98,3 +98,8 @@ body.hc .measure-box .m-actions button.primary { background: #ffff00; color: #00
 .sp-legend-note { margin-left: 8px; }
 body.hc .sp-dot { border-color: #000; }
 .sp-toggle .sp-dot { margin-right: -6px; }
+
+/* Sub-items (e.g. the trolling route under Wahoo) and always-visible hints */
+.sp-item.sp-sub { margin-left: 34px; border-left: 3px solid #9fb3bf; padding-left: 10px; }
+.sp-hint { display: block; font-size: .82rem; font-weight: 400; color: var(--muted, #5a6b75); line-height: 1.25; }
+body.hc .sp-item.sp-sub { border-color: #ffff00; }

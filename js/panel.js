@@ -4,6 +4,7 @@
 //               onToggle(on), onOpacity?(x), filterKey? }],
 //               filters?: [{ id, label }],    // optional category chips; items without filterKey always show
 //               legend? }                     // optional one-line text under the chips (season dot key)
+//   item.parent: id of the item this one sits under (indented, kept together); item.hint: short always-visible line
 //   item.status: optional 'peak' | 'fair' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 const SYNONYMS = {
@@ -99,9 +100,9 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const hasOpacity = typeof it.opacity === 'number' && it.onOpacity;
     const more = openMore.has(it.id);
     const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
-    return `<div class="sp-item${it.on ? ' on' : ''}" data-id="${esc(it.id)}">
+    return `<div class="sp-item${it.on ? ' on' : ''}${it.parent ? ' sp-sub' : ''}" data-id="${esc(it.id)}">
       <div class="sp-row">
-        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}</span></label>
+        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span></label>
         ${hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : ''}
       </div>
       ${more ? `<div class="sp-extra">
@@ -127,7 +128,14 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
       const isCollapsed = !qWords.length && collapsed.has(s.id);
       const limit = s.limit ?? 6;
       // when not searching: show items that are on first, then the rest
-      if (!qWords.length) items = [...items.filter((i) => i.on), ...items.filter((i) => !i.on)];
+      // sub-items (it.parent = parent id) always stay right under their parent
+      if (!qWords.length) {
+        const subs = new Map();
+        for (const i of items) if (i.parent) (subs.get(i.parent) || subs.set(i.parent, []).get(i.parent)).push(i);
+        const tops = items.filter((i) => !i.parent || !items.some((p) => p.id === i.parent));
+        const ordered = [...tops.filter((i) => i.on || (subs.get(i.id) || []).some((c) => c.on)), ...tops.filter((i) => !(i.on || (subs.get(i.id) || []).some((c) => c.on)))];
+        items = ordered.flatMap((i) => [i, ...(subs.get(i.id) || [])]);
+      }
       const showAll = qWords.length || expanded.has(s.id) || items.length <= limit + 1;
       const shown = showAll ? items : items.slice(0, limit);
       const onCount = s.items.filter((i) => i.on).length;

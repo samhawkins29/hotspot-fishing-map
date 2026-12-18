@@ -26,6 +26,8 @@ p.add_argument("--out", default="data")
 p.add_argument("--var", default="z")
 p.add_argument("--source", default="SRTM15+ v1 (NOAA CoastWatch ERDDAP srtm15plus)")
 p.add_argument("--grid-step", type=int, default=2, help="decimation for depth.bin")
+p.add_argument("--soundings", help="chart soundings JSON from fetch_chart_soundings.py; pulls the grid to charted depths")
+p.add_argument("--sigma-nm", type=float, default=1.0, help="smoothing radius of the chart correction")
 a = p.parse_args()
 
 ds = netCDF4.Dataset(a.grid)
@@ -43,6 +45,33 @@ for w, s_, e, n, mx in ARTIFACTS:
     yy = (lat >= s_) & (lat <= n); xx = (lon >= w) & (lon <= e)
     blk = depth_ft[np.ix_(yy, xx)]
     depth_ft[np.ix_(yy, xx)] = np.where(blk > mx, mx, blk)
+
+# Pull the grid toward NOAA chart soundings: residual (chart - grid) at each sounding,
+# spread with a Gaussian of ~1 nm and faded out where there are no soundings nearby.
+if a.soundings:
+    from scipy.ndimage import gaussian_filter
+    P = np.asarray(json.load(open(a.soundings))["points"], dtype="f8")
+    dlon, dlat = abs(lon[1] - lon[0]), abs(lat[1] - lat[0])
+    xi = np.round((P[:, 0] - lon[0]) / dlon).astype(int)
+    yi = np.round((P[:, 1] - lat[0]) / dlat).astype(int)
+    ok = (xi >= 0) & (yi >= 0) & (xi < len(lon)) & (yi < len(lat))
+    xi, yi, ch = xi[ok], yi[ok], P[ok, 2]
+    grid_here = depth_ft[yi, xi]
+    use = np.isfinite(grid_here) & (grid_here > 0) & (ch > 0)
+    xi, yi, res = xi[use], yi[use], ch[use] - grid_here[use]
+    before = np.abs(res)
+    rsum = np.zeros_like(depth_ft, dtype="f8"); rcnt = np.zeros_like(depth_ft, dtype="f8")
+    np.add.at(rsum, (yi, xi), res); np.add.at(rcnt, (yi, xi), 1)
+    sig = a.sigma_nm / 60.0 / dlat
+    fs, fc = gaussian_filter(rsum, sig), gaussian_filter(rcnt, sig)
+    peak = 1.0 / (2 * np.pi * sig * sig)  # filtered weight of one sounding at its own cell
+    corr = np.where(fc > 1e-9, fs / np.maximum(fc, 1e-9), 0) * np.clip(fc / (0.5 * peak), 0, 1)
+    water = np.isfinite(depth_ft) & (depth_ft > 0)
+    depth_ft = np.where(water, np.maximum(depth_ft + corr, 1), depth_ft)
+    after = np.abs(ch[use] - depth_ft[yi, xi])
+    print(f"chart correction: {use.sum()} soundings, median |grid-chart| {np.median(before):.1f} -> {np.median(after):.1f} ft, "
+          f"p90 {np.percentile(before, 90):.1f} -> {np.percentile(after, 90):.1f} ft")
+    a.source += " + NOAA ENC chart soundings"
 
 # light 3x3 smoothing so contours don't zig-zag on grid cells
 def smooth(arr):

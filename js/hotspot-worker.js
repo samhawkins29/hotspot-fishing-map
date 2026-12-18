@@ -4,6 +4,7 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hots
 let C = null;          // compiled rules
 let S = null;          // packed structures
 let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
+let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 = land nearby
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
 let lonCol = null, latRow = null;
 const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
@@ -36,6 +37,7 @@ function init(msg) {
   for (let y = 0; y < GRID.height; y++) latRow[y] = GRID.north - y * GRID.step;
   const dh = msg.depth.hdr, dd = msg.depth.data;
   depthCell = new Float32Array(GRID.width * GRID.height);
+  depthMinCell = new Float32Array(GRID.width * GRID.height);
   regionCell = new Int8Array(GRID.width * GRID.height);
   const dsx = (dh.width - 1) / (dh.east - dh.west), dsy = (dh.height - 1) / (dh.north - dh.south);
   for (let y = 0; y < GRID.height; y++) {
@@ -45,6 +47,16 @@ function init(msg) {
       const c = Math.round((lonCol[x] - dh.west) * dsx);
       const v = r >= 0 && r < dh.height && c >= 0 && c < dh.width ? dd[r * dh.width + c] : 0;
       depthCell[i] = v > 0 ? v : NaN;
+      // shallowest sample in a 3x3 window of the depth grid (about +-0.5 nm): the minimum-depth
+      // gate uses it, so a spot never lights up on a cell that touches shallower charted water
+      let mn = Infinity;
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const rr = r + dr, cc = c + dc;
+        if (rr < 0 || cc < 0 || rr >= dh.height || cc >= dh.width) continue;
+        const u = dd[rr * dh.width + cc];
+        mn = Math.min(mn, u > 0 ? u : 0);
+      }
+      depthMinCell[i] = Number.isFinite(mn) ? mn : NaN;
       regionCell[i] = regionOf(C, lonCol[x], latRow[y]);
     }
   }
@@ -85,7 +97,7 @@ function setInputs(msg) {
 
 function envAt(i, x, y, env) {
   env.lon = lonCol[x]; env.lat = latRow[y];
-  env.region = regionCell[i]; env.depth = depthCell[i];
+  env.region = regionCell[i]; env.depth = depthCell[i]; env.depthMin = depthMinCell[i];
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN;
   let j;
   if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];
