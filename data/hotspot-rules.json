@@ -806,15 +806,15 @@
    "sst_f": {
     "lethal_min": null,
     "min": 63.5,
-    "opt_min": 68.0,
-    "opt_max": 80.6,
+    "opt_min": 72.0,
+    "opt_max": 80.0,
     "max": 86.0
    },
    "sst_c": {
     "lethal_min": null,
     "min": 17.5,
-    "opt_min": 20.0,
-    "opt_max": 27.0,
+    "opt_min": 22.2,
+    "opt_max": 26.7,
     "max": 30.0
    },
    "sst_confidence": "low",
@@ -825,24 +825,30 @@
    "uses_sst_for_scoring": true,
    "depth_ft": {
     "min": 100,
-    "opt_min": 150,
-    "opt_max": 2000,
+    "opt_min": 120,
+    "opt_max": 300,
     "max": 25000
    },
    "depth_confidence": "low",
    "structure": {
-    "weight": 0.15,
+    "weight": 0.25,
     "preferred_types": [
      "ledge",
      "hardbottom_polygon",
      "vessel",
-     "charted_wreck"
+     "charted_wreck",
+     "shipwreck",
+     "reef_modules",
+     "concrete",
+     "metal",
+     "rock",
+     "coral_reef"
     ],
     "avoid_types": [],
     "max_distance_nm": 3.0,
-    "decay_nm": 1.0,
+    "decay_nm": 1.5,
     "floor": 0.3,
-    "notes": "Drop-offs, ledges (e.g. the Jacksonville Ledge), humps and deep wrecks. Estimate."
+    "notes": "Drop-offs, ledges (e.g. the Jacksonville Ledge), humps and deep wrecks. Estimate. Local captain advice (Dec 2026): wahoo hang around the same reefs and wrecks where snapper are caught, so snapper structure is included."
    },
    "front": {
     "weight": 0.3,
@@ -850,7 +856,7 @@
     "notes": "Captains fish temperature breaks (e.g. 75 to 73 F) at the Ledge in winter (magazine)."
    },
    "chlorophyll": {
-    "weight": 0.1,
+    "weight": 0.05,
     "preferred_mg_m3": [
      0.03,
      0.3
@@ -859,11 +865,11 @@
     "notes": "No source for wahoo and chlorophyll; estimate favouring blue water near colour edges."
    },
    "weights": {
-    "sst": 0.35,
-    "front": 0.3,
-    "chl": 0.1,
+    "sst": 0.3,
+    "front": 0.25,
+    "chl": 0.05,
     "depth": 0.15,
-    "struct": 0.15
+    "struct": 0.25
    },
    "season": {
     "NE": [
@@ -1029,21 +1035,22 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Comfortable in a wide range, about 68-81°F; NE Florida captains look for water no warmer than about 75°F in winter.",
+    "sst": "Best around 72-80°F; local captains say about 77°F is the sweet spot. NE Florida captains also fish winter breaks around 73-75°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Most often found in about 150-2000 ft of water.",
-    "structure": "Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.",
+    "depth": "Most often found in about 120-300 ft of water along the ledge and shelf edge, though they roam deeper.",
+    "structure": "Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot.",
     "season": "Best in winter off NE and east-central Florida (Nov-Mar at the Jacksonville Ledge); fall to spring farther south."
    },
    "overall_confidence": "low",
-   "caveats": "Temperature envelope comes from only 4 tagged fish in one year and includes deep dives, so it is not a surface optimum (crosscheck D5). Winter NE timing is backed by two magazine articles; other regions are estimates.",
+   "caveats": "Temperature envelope comes from only 4 tagged fish in one year and includes deep dives, so it is not a surface optimum (crosscheck D5). Winter NE timing is backed by two magazine articles; other regions are estimates. The 72-80°F core, 120-300 ft depth band and snapper-structure link were tuned from local captain advice (Dec 2026); this is anecdotal and fits the published range but is not a study.",
    "sources": [
     "theisen2012",
     "fwri_efh_dw",
     "sfm_jax",
     "fs_ne_wahoo",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "local_captain_2026"
    ]
   },
   {
@@ -16210,6 +16217,12 @@
    "citation": "Project fact-check: crosscheck_round1.md (independent verification of key numbers, 2026-12-17)",
    "url": "file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md",
    "type": "academic_other"
+  },
+  {
+   "id": "local_captain_2026",
+   "type": "forum",
+   "title": "Respected local Jacksonville/Mayport captain, relayed by the app owner (Dec 2026): wahoo around 77°F in 120-300 ft, often where snapper are caught. Used as weighted factors, not gates.",
+   "url": null
   }
  ]
 }
