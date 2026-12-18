@@ -309,6 +309,8 @@ export async function initHotspots(map, opts = {}) {
       if (NOT_TROLLED.has(id)) return false;
       return sp.group === 'offshore_pelagic';
     },
+    /** Rules depth band for a fish: { min, opt_min, opt_max, max } in feet, or null. */
+    depthBand(id) { const d = C.byId[id]?.raw?.depth_ft; return d ? { ...d } : null; },
     speciesName(id) { return C.byId[id]?.common || id; },
     // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
     scoreGrid() {

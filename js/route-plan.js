@@ -81,10 +81,14 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8, segOk = isWater) {
   }
   const toCell = (p) => [Math.round((p.lon - WG.west) / WG.step), Math.round((WG.north - p.lat) / WG.step)];
   const center = (i) => ({ lon: WG.west + (i % WG.w) * WG.step, lat: WG.north - Math.floor(i / WG.w) * WG.step });
-  function snap(p) {
+  /** Grid cells the point can hop onto over good water, nearest first (a few, since the nearest
+   *  can sit in a small pocket that doesn't connect to the rest of the deep water). */
+  function snapAll(p, want = 6) {
     const [cx, cy] = toCell(p);
+    const found = [];
+    let firstRing = -1;
     for (let r = 0; r < 25; r++) {
-      let best = -1, bd = Infinity;
+      if (firstRing >= 0 && (found.length >= want || r > firstRing + 3)) break;
       for (let y = cy - r; y <= cy + r; y++) {
         for (let x = cx - r; x <= cx + r; x++) {
           if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== r || x < 0 || y < 0 || x >= WG.w || y >= WG.h) continue;
@@ -93,13 +97,12 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8, segOk = isWater) {
           const c = center(i);
           // the hop from the point onto the grid must itself stay in good water
           if (crossesLand(p, c, segOk, endSlackNm)) continue;
-          const d = distNm(p, c);
-          if (d < bd) { bd = d; best = i; }
+          found.push([distNm(p, c), i]);
+          if (firstRing < 0) firstRing = r;
         }
       }
-      if (best >= 0) return best;
     }
-    return -1;
+    return found.sort((a, b) => a[0] - b[0]).slice(0, want).map((f) => f[1]);
   }
   function dijkstra(src) {
     if (cache.has(src)) return cache.get(src);
@@ -130,10 +133,17 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8, segOk = isWater) {
   }
   /** Water path a -> b as [{lon,lat}...] including a and b, straightened. null if unreachable. */
   function path(a, b) {
-    const sa = snap(a), sb = snap(b);
-    if (sa < 0 || sb < 0) return null;
-    const { prev, dist } = dijkstra(sa);
-    if (!Number.isFinite(dist[sb])) return null;
+    const As = snapAll(a), Bs = snapAll(b);
+    let sa = -1, sb = -1, prev = null, best = Infinity;
+    for (const ca of As.slice(0, 3)) {
+      const r = dijkstra(ca);
+      for (const cb of Bs) {
+        const d = r.dist[cb] + distNm(a, center(ca)) + distNm(b, center(cb));
+        if (d < best) { best = d; sa = ca; sb = cb; prev = r.prev; }
+      }
+      if (Number.isFinite(best)) break;
+    }
+    if (sa < 0 || !Number.isFinite(best)) return null;
     const cells = [];
     for (let i = sb; i >= 0; i = prev[i]) { cells.push(center(i)); if (i === sa) break; }
     cells.reverse();

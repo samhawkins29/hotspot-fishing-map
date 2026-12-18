@@ -1,8 +1,8 @@
 // Trolling route ("wahoo line"): an automatic trolling line through the best hot
 // spots and temperature breaks in the area on screen. It starts at the end nearest
 // your inlet (or your position); the run out to it is drawn dashed and is not part
-// of the GPX. Stops, S-turns and legs stay at or past the target fish's depth floor
-// (100 ft for wahoo) and within a max distance of the nearest inlet (60 nm default).
+// of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
+// preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
 // Redrawn as you pan and zoom. Fishing aid only. Not for navigation.
 //
 // const route = initRoute(map, { getHotspots, breaks, getMyPosition, getSST, depthAt, beforeLayerId });
@@ -18,7 +18,6 @@ const LENGTHS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]; // trolling-lin
 // Max distance from the nearest inlet. 0 = auto: 60 nm, stretching to 100 nm only when nothing good is closer.
 const REACH = [0, 20, 30, 40, 50, 60, 80, 100, 150];
 const AUTO_REACH = 60, AUTO_REACH_MAX = 100;
-const DEFAULT_FLOOR_FT = 100; // wahoo, when no fish is picked
 // S-turns: about 20° each side of the edge's direction (wahoo crews' gentle swing), weaving
 // 0.5 nm either side of it (inside the "couple of miles" NE Florida crews stay within).
 // Leg length follows from those two: 1 nm across / tan(20°) = about 2.75 nm along per zig.
@@ -49,17 +48,40 @@ export function initRoute(map, opts) {
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
   const isWater = deeper(MIN_WATER_FT);
-  const graphs = new Map(); // water graph per depth floor
-  // Waypoints must be at or past the floor. The runs between them may dip up to 10% shallower
-  // (90 ft for wahoo) for a moment: good spots sit right on the drop, and a straight run between
-  // two of them along a 100 ft edge always grazes a little shallower water.
-  const LEG_DIP = 0.9;
-  const legDeeper = (ft) => deeper(ft > MIN_WATER_FT ? Math.round(ft * LEG_DIP) : ft);
-  const graphFor = (ft) => { if (!graphs.has(ft)) graphs.set(ft, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8, legDeeper(ft))); return graphs.get(ft); };
+  const graphs = new Map(); // water graph per waypoint floor
+  // Depth bands per fish. Waypoints (stops, S-turns, detour turns) sit inside the fish's core band
+  // (rules depth_ft.opt_min..opt_max). The runs between them never go shallower than the leg floor,
+  // halfway between the fish's absolute minimum and its core minimum (a safety margin, no grazing).
+  // Wahoo follows local captains: 120-300 ft, best 150-250 ft along the ledge, legs 110 ft or deeper.
+  const BAND_OVERRIDES = { wahoo: { lo: 120, hi: 300, prefLo: 150, prefHi: 250, leg: 110 } };
+  const legOf = new Map(); // waypoint floor -> leg floor, filled from the bands in use
+  const legFt = (ft) => legOf.get(ft) ?? (ft > MIN_WATER_FT ? Math.round(ft * 0.92) : ft);
+  const legDeeper = (ft) => deeper(legFt(ft));
+  const graphFor = (ft) => {
+    const k = `${ft}/${legFt(ft)}`;
+    if (!graphs.has(k)) graphs.set(k, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8, legDeeper(ft)));
+    return graphs.get(k);
+  };
+  const inBand = (b) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= b.lo && d <= b.hi; };
+  function bandFor(id) {
+    const hs = getHotspots();
+    const o = BAND_OVERRIDES[id];
+    let b;
+    if (o) b = { ...o };
+    else {
+      const r = hs?.depthBand?.(id);
+      if (!r) return null;
+      const lo = Math.max(MIN_WATER_FT, r.opt_min ?? r.min ?? MIN_WATER_FT);
+      const hi = Math.max(lo + 20, r.opt_max ?? r.max ?? 25000);
+      b = { lo, hi, prefLo: lo, prefHi: hi, leg: Math.max(MIN_WATER_FT, Math.round(((r.min ?? lo) + lo) / 2)) };
+    }
+    b.id = id; b.who = hs?.speciesName?.(id) || id;
+    legOf.set(b.lo, Math.min(legOf.get(b.lo) ?? Infinity, b.leg));
+    return b;
+  }
+  const WAHOO_DEFAULT = { lo: 120, hi: 300, prefLo: 150, prefHi: 250, leg: 110, id: 'wahoo', who: 'wahoo' };
+  legOf.set(120, 110);
 
-  /** Base depth floor: the shallowest floor among the picked trolled fish (each fish's stops,
-   *  S-turns and the legs between its stops keep its own floor). Wahoo's 100 ft when none is picked
-   *  or the hot spots are off. */
   /** The route is only for trolled fish: hidden when every picked fish is a bottom, reef or inshore fish. */
   function trolled() {
     const hs = getHotspots();
@@ -69,13 +91,28 @@ export function initRoute(map, opts) {
     return { ok: ids.length > 0, ids };
   }
   let hiddenForFish = false;
-  function lineFloor() {
-    const hs = getHotspots();
-    const picked = trolled().ids.map((id) => ({ id, ft: hs.depthMin?.(id) })).filter((x) => typeof x.ft === 'number');
-    if (!picked.length) return { ft: hs?.depthMin?.('wahoo') ?? DEFAULT_FLOOR_FT, who: 'wahoo' };
-    const m = picked.reduce((a, b) => (b.ft < a.ft ? b : a));
-    const label = picked.map((x) => `${hs.speciesName?.(x.id) || x.id} ${Math.max(MIN_WATER_FT, x.ft)} ft+`).join(', ');
-    return { ft: Math.max(MIN_WATER_FT, m.ft), who: hs.speciesName?.(m.id) || m.id, label };
+  /** Bands of the picked trolled fish; the line band is the one with the shallowest waypoint floor
+   *  (each fish's own stops, S-turns and the legs between its stops keep its own band).
+   *  Wahoo's band when none is picked or the hot spots are off. */
+  function lineBands() {
+    const bands = trolled().ids.map(bandFor).filter(Boolean);
+    if (!bands.length) return { line: WAHOO_DEFAULT, bands: [WAHOO_DEFAULT], byId: { wahoo: WAHOO_DEFAULT } };
+    const line = bands.reduce((a, b) => (b.lo < a.lo ? b : a));
+    return { line, bands, byId: Object.fromEntries(bands.map((b) => [b.id, b])) };
+  }
+  const bandLabel = (bands) => bands.map((b) => `${b.who} ${b.lo}–${b.hi >= 20000 ? '' : b.hi} ft`.replace('– ft', '+ ft')).join(', ');
+  /** True when the water around a spot (0.5 and 1 nm out, 8 directions) is mostly at least the leg
+   *  floor, so the spot is on a real ledge or edge and not a lone deep pixel in shallow water. */
+  function solid(c, b) {
+    let ok = 0;
+    for (const r of [0.5, 1]) {
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4, dLat = (r / 60) * Math.cos(a), dLon = (r / 60) * Math.sin(a) / Math.cos(c.lat * Math.PI / 180);
+        const d = depthAt(c.lon + dLon, c.lat + dLat);
+        if (d != null && d >= b.leg) ok++;
+      }
+    }
+    return ok >= 10;
   }
   const inletNm = (p) => INLETS.reduce((m, i) => Math.min(m, distNm(p, i)), Infinity);
 
@@ -146,8 +183,8 @@ export function initRoute(map, opts) {
         if (best && ids && best[bi] !== 255 && hsApi.isTrolled && !hsApi.isTrolled(ids[best[bi]])) continue;
         const lon = G.west + (bi % G.width) * G.step, lat = G.north - Math.floor(bi / G.width) * G.step;
         const who = best && best[bi] !== 255 ? names[best[bi]] : '';
-        const floor = best && best[bi] !== 255 && ids ? hsApi.depthMin?.(ids[best[bi]]) : null;
-        out.push({ lon, lat, value: bs / 100, kind: 'hotspot', floor, label: `Hot spot ${bs}/100${who ? ` (${who})` : ''}` });
+        const sid = best && best[bi] !== 255 && ids ? ids[best[bi]] : null;
+        out.push({ lon, lat, value: bs / 100, kind: 'hotspot', sid, label: `Hot spot ${bs}/100${who ? ` (${who})` : ''}` });
       }
     }
     return out;
@@ -219,10 +256,20 @@ export function initRoute(map, opts) {
     const budget = LENGTHS[s.len] || Infinity;
     const maxStops = clamp(Math.round(3 + diag / 50), 3, 10);
     const sepNm = clamp(diag / 14, 1, 20);
-    const floor = lineFloor();
-    const isDeep = deeper(floor.ft);
-    const all = [...hotspotCandidates(bx, sepNm), ...breakCandidates(bx, sepNm)]
-      .filter((c) => isDeep(c.lon, c.lat) && (!(c.floor > floor.ft) || deeper(c.floor)(c.lon, c.lat)));
+    const B = lineBands();
+    const line = B.line;
+    const floor = { ft: line.lo, who: line.who, label: bandLabel(B.bands) };
+    const isDeep = deeper(line.lo);
+    // every stop gets its fish's band (breaks use the line band); waypoints must sit inside it,
+    // and the preferred part of the band (wahoo 150-250 ft) ranks higher
+    const all = [];
+    for (const c of [...hotspotCandidates(bx, sepNm), ...breakCandidates(bx, sepNm)]) {
+      const b = (c.sid && B.byId[c.sid]) || line;
+      const d = depthAt(c.lon, c.lat);
+      if (d == null || d < b.lo || d > b.hi || !solid(c, b)) continue;
+      const pref = d >= b.prefLo && d <= b.prefHi ? 1 : 0.7;
+      all.push({ ...c, floor: b.lo, band: b, value: c.value * pref });
+    }
     for (const c of all) c.port = inletNm(c);
     // stay close to port: prefer the nearest good water, stretch only if nothing is closer
     let reach = REACH[s.reach] || AUTO_REACH;
@@ -242,10 +289,10 @@ export function initRoute(map, opts) {
     }
     plan = planRoute({
       origin: start, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
-      isWater, graph: graphFor(MIN_WATER_FT), isDeep, graphDeep: graphFor(floor.ft),
-      deepFor: (c) => (c.floor > floor.ft ? deeper(c.floor) : isDeep),
-      lineFloorFt: floor.ft, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
-      isDeepLeg: legDeeper(floor.ft), legFor: (c) => legDeeper(Math.max(floor.ft, c.floor || 0)),
+      isWater, graph: graphFor(MIN_WATER_FT), isDeep, graphDeep: graphFor(line.lo),
+      deepFor: (c) => inBand(c.band || line),
+      lineFloorFt: line.lo, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
+      isDeepLeg: legDeeper(line.lo), legFor: (c) => legDeeper((c.band || line).lo),
       sTurns: s.sturns ? sTurnCfg(sepNm) : null, axisAt,
     });
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
@@ -292,7 +339,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)}</name>
-  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? x(lastInfo.floor.label || `${lastInfo.floor.ft} ft+ water`) : ''}.${plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -341,7 +388,7 @@ ${pts}
       </div>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
-        ${lastInfo ? `<p class="rt-from">Stays in ${esc(lastInfo.floor.label || `${lastInfo.floor.ft} ft+ water (${lastInfo.floor.who})`)}, within ${lastInfo.reach} nm of an inlet</p>` : ''}
+        ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet</p>` : ''}
         <label class="rt-row">Run out from
           <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>
         <label class="rt-row rt-range">Max from port <output>${reachV ? `${reachV} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`}</output>
