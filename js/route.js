@@ -282,6 +282,7 @@ ${pts}
         <label class="row-toggle rt-check"><input type="checkbox" data-k="sturns" ${s.sturns ? 'checked' : ''}> S-turns at each stop</label>
         <p class="small muted rt-hint">Weaves about 20° each side, back and forth across the edge. Keep turns gentle at speed and straighten out on a bite. Off = straight runs.</p>
         <ol class="rt-legs">${legs}</ol>
+        <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>Save GPX route</button>
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}

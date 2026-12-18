@@ -90,6 +90,7 @@ button { font: inherit; }
   padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); text-align: center;
   background: rgba(11, 61, 92, .9); color: #fff; font-size: .85rem; font-weight: 600;
 }
+#footer a { color: #fff; text-decoration: underline; margin-left: 10px; padding: 4px 6px; }
 
 /* Move MapLibre controls clear of the top bar and footer */
 .maplibregl-ctrl-top-right { top: calc(70px + env(safe-area-inset-top)); }
@@ -110,6 +111,7 @@ body.hc .tag { background: #333; color: #fff; }
 body.hc .warn { background: #332b00; color: #fff; border-color: #ffff00; }
 body.hc #rules-links a { color: #7fd4ff; }
 body.hc #footer { background: #000; color: #ffff00; }
+body.hc #footer a { color: #ffff00; }
 body.hc .maplibregl-ctrl-group { background: #000; border: 2px solid #ffff00; }
 body.hc .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
