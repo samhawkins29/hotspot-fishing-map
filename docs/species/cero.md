@@ -1,0 +1,124 @@
+# Cero (*Scomberomorus regalis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cero.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Cero are a reef mackerel of the Keys and SE Florida. They live over coral reefs, wrecks and ledges in about 3-66 ft of water and are there year-round. Almost everything beyond that is an estimate.
+
+### Habitat and depth
+- Usually solitary, sometimes schooling, over coral reefs, wrecks and ledges at 3.3-66 ft (1-20 m), in mid-water and near the surface [flmnh_cero].
+
+### Water temperature
+- No temperature figure in any source read. The app's 69.8-90.5 °F range is **unsourced** (estimate based on its tropical reef range).
+
+### Structure and bottom type
+- Coral reefs, wrecks and ledges [flmnh_cero].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in Florida, the Bahamas and the Caribbean [flmnh_cero].
+- KEYS: year-round, the core (app 1.0). SE: year-round, lower (0.5). ECF, NE, SW: rare. BIGBEND, PAN: absent. These regional weights are estimates consistent with a tropical reef species.
+- No Florida tagging or temperature study turned up in this round's searches [coastal_evidence].
+
+### Spawning
+- Offshore, year-round off Florida [flmnh_cero].
+
+### Forage
+- Mainly herrings (clupeoids) and silversides, plus squid and shrimp [flmnh_cero].
+
+### Fishing implications
+- Fish Keys and SE Florida reef edges, patch reefs and wrecks in under ~66 ft [flmnh_cero].
+
+
+### Sources
+- [flmnh_cero] Florida Museum species profile: Cero (Scomberomorus regalis). https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis (academic_other; verified this round: no, read 2026-12-17)
+- [coastal_evidence] evidence/coastal_pelagic.md, 2026-12-18 (no new cero sources found). (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 10-66 / 150; confidence medium |
+| Water temp °F (min / best / max) | 69.8 / 75.2-84.2 / 90.5; cold kill -; confidence low |
+| Weights | sst 0.35, front 0.05, depth 0.2, struct 0.45 |
+| Structure | prefers coral_reef, patch_reef, ledge, vessel, charted_wreck, reef_modules; reach 1 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | all year |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 75-84°F water; below about 70°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 10-66 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher.
+- **season:** A tropical reef mackerel found year-round in the Keys and less often in SE Florida.
+
+**Forage:**
+- all year: herrings, silversides, squid, shrimp
+
+### Techniques in the app
+
+- all year, KEYS, SE (low): Chum on the reef edge and drift small live baits or troll small lures.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** Depth and reef habit are well documented; the temperature range and how common it is in each region are estimates.
+
+**Rules-file sources:** [flmnh_cero](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "cero"` (source of truth)
+- Science summary (project files): `hotspots/science/species/cero.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_rules.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

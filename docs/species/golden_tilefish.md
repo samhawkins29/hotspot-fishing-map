@@ -1,0 +1,123 @@
+# Golden tilefish (*Lopholatilus chamaeleonticeps*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/golden_tilefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Golden tilefish dig burrows in soft silt-clay mud on the upper slope, not on reefs. Off east-central Florida they were found at 492-951 ft, in cold bottom water of 47.5-59.7 °F [able1993]. Bottom depth and mud bottom are what matter. Sea surface temperature is irrelevant.
+
+### Habitat and depth
+- Off east-central Florida: 492-951 ft (150-290 m) in 1983-84, and 449-873 ft (137-266 m) in 1975-77 [able1993].
+- Range-wide: 250-1,500 ft (76-457 m), in and around submarine canyons. Vertical burrows in mud or sand are the main habitat. "Pueblo" habitats on canyon walls and boulders also occur [noaa_gt].
+
+### Water temperature
+- Bottom 47.5-59.7 °F (8.6-15.4 °C) off ECF. Bottom temperature once rose 11 °F (6 °C) in 48 hours [able1993].
+- Range-wide: 49-58 °F (9.4-14.4 °C) bottom [noaa_gt]. SST is not used, correctly.
+
+### Structure and bottom type
+- Burrows up to about 5 ft (1.5 m) across, in carbonate silt-clay sediment [able1993]. Reef structure does not apply.
+
+### Fronts, water color, current
+- No evidence. Gulf Stream intrusions may cause the rapid bottom warming (inference, unsourced).
+
+### Where and when in Florida (by region)
+- **ECF:** the Florida study area [able1993]. **NE / SE:** likely on similar slope mud (estimate).
+- **Gulf regions and KEYS:** present, but regional weights are estimates [current_values].
+
+### Spawning
+- Atlantic Mar-Nov, Gulf Jan-Jun, peak Apr-Jun [noaa_gt]. Not re-checked this round.
+
+### Forage
+- Shrimp, crabs, clams, snails, worms, anemones and sea cucumbers. Feeds by day [noaa_gt].
+
+### Fishing implications
+- Find flat mud bottom in about 490-950 ft off east-central Florida. Avoid hard rock [able1993].
+- The map can't tell mud from rock, so depth is the main guide.
+
+
+### Sources
+- [able1993] Able KW, Grimes CB, Jones RS, Twichell DC. 1993. Temporal and spatial variation in habitat characteristics of tilefish off the east coast of Florida. Bull Mar Sci 53:1013-1026. https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus (peer_reviewed; verified this round: no, verified in round 1)
+- [noaa_gt] NOAA Fisheries. Species page: Golden tilefish. https://www.fisheries.noaa.gov/species/golden-tilefish (agency; verified this round: no, round 1)
+- [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 250 / 490-950 / 1500; confidence high |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 1 |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| SE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+
+NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Lives on the bottom in cold deep water, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 490-950 ft of water.
+- **structure:** Lives in burrows in soft mud, not on reefs; the map scores depth only.
+- **season:** Present year-round; off east-central Florida found at about 490-950 ft.
+
+**Forage:**
+- all year: shrimp, crabs, clams, snails, worms, sea cucumbers
+
+### Techniques in the app
+
+- all year, ECF, NE, SE, SW, PAN (low): Deep-drop baits on electric reels over mud bottom at about 500-950 ft.
+
+**Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it.
+
+**Caveats:** Depth comes from a study off east-central Florida; regions are best guesses. The map can't tell mud from rock, so it scores depth only.
+
+**Rules-file sources:** [able1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus); [noaa_goldentile](https://www.fisheries.noaa.gov/species/golden-tilefish); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "golden_tilefish"` (source of truth)
+- Science summary (project files): `hotspots/science/species/golden_tilefish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+<!-- live:end -->

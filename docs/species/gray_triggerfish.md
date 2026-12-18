@@ -1,0 +1,132 @@
+# Gray triggerfish (*Balistes capriscus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gray_triggerfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Triggerfish stay right on natural and artificial reefs deeper than about 33 ft [gsmfc_gtf], and deeper than 80 ft per FWC [fwc_gtf]. Tagged fish stayed within about 150 ft of their reef [herbig2014]. In late spring and summer, they guard nests in the sand at the base of reefs [gsmfc_gtf].
+
+### Habitat and depth
+- Adults on natural and artificial shelf reefs deeper than 33 ft (10 m) in the Gulf [gsmfc_gtf]. Hard bottom, reefs and ledges deeper than 80 ft (24 m) [fwc_gtf].
+- SE US video: seen on 31% of videos, "spread across depths". Substrate and depth are both highly significant [bacheler2016].
+- The upper depth bound and the core band are estimates [current_values, reef_depth_review].
+
+### Water temperature
+- No source. The app's 53.6-91.4 °F band is an estimate [current_values].
+- Fish moved more and used bigger home ranges in warmer water [herbig2014]. That shows activity, not presence.
+
+### Structure and bottom type
+- Heavy use of artificial reefs [gsmfc_gtf]. Mean distance from the release reef was 152 ft (46.3 m), and 79% of fish were still present after 100 days [herbig2014].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **PAN / BIGBEND / NE:** core regions. Weights are estimates [current_values].
+- **SE / KEYS:** fewer fish (estimate).
+- MRIP: NE Nov-Dec catch is about 0.16 times the peak, but effort confounds this. A mild December cut is suggested (low confidence) [snapper_jack_evidence].
+
+### Spawning
+- Late spring to summer. Eggs are laid in a nest in sand next to a natural or artificial reef head [gsmfc_gtf].
+- Alabama reefs: nesting about May-Aug, with males guarding harems. This is from memory of simmons2012, not read [snapper_jack_evidence].
+
+### Forage
+- Mostly bivalves on natural reefs and barnacles on artificial reefs, plus polychaete worms, crabs, snails, urchins and sand dollars [gsmfc_gtf]. Crabs, sea urchins, shrimp, sand dollars and mollusks [fwc_gtf].
+
+### Fishing implications
+- Fish tight to the reef. Fish rarely stray more than about 150 ft from it [herbig2014].
+- In summer, the sand edge at the base of reef heads holds nesting fish [gsmfc_gtf].
+
+
+### Sources
+- [gsmfc_gtf] GSMFC. Summary table of gray triggerfish life history for the Gulf of Mexico. https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf (agency; verified this round: yes)
+- [herbig2014] Herbig JL. 2014. Movement patterns of gray triggerfish around artificial reefs in the northern Gulf of Mexico. MS thesis, Auburn Univ. (SEDAR82-RD20). https://etd.auburn.edu/handle/10415/4155 (academic_other; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [fwc_gtf] FWC. Species profile: Gray triggerfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/ (agency; verified this round: no, round 1)
+- [simmons2012] Simmons CM, Szedlmayer ST. Territoriality, reproductive behavior and parental care in gray triggerfish from the northern Gulf of Mexico (SEDAR43-RD02). https://sedarweb.org/documents/sedar-43-rd02-territoriality-reproductive-behavior-and-parental-care-in-gray-triggerfish-balistes-capriscus-from-the-northern-gulf-of-mexico (peer_reviewed; verified this round: no, title only)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 40 / 70-220 / 400; confidence medium |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.4, struct 0.55 |
+| Structure | prefers reef_modules, ledge, hardbottom_polygon, survey_hardbottom_station, rock, concrete, vessel, metal, charted_wreck, unverified_reef_site; reach 0.5 nm; relief moderate |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | May, Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 80-200 ft of water.
+- **structure:** Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher.
+- **season:** On offshore hard bottom year-round.
+
+**Forage:**
+- all year: bivalves (natural reefs), barnacles (artificial reefs), crabs, sea urchins, sand dollars, shrimp, worms, snails
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, SW, BIGBEND, PAN (low): Small, strong hooks with squid or cut bait right on the bottom over reefs and hard bottom; keep baits small, they are expert bait stealers.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+
+**Rules-file sources:** [fwc_triggerfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/); [gsmfc_gtf](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/60 before, 60/60 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 40, 'opt_min': 80, 'opt_max': 200, 'max': 350} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 400}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gray_triggerfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `gray_triggerfish`
+- Science summary (project files): `hotspots/science/species/gray_triggerfish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

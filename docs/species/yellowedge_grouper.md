@@ -1,0 +1,118 @@
+# Yellowedge grouper (*Hyporthodus flavolimbatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowedge_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Yellowedge are a deep shelf-edge and upper-slope grouper. Spawning females were found at 525-636 ft, and larger adults at 984 ft and deeper [gcoos_ye]. They use rocky pinnacles and sinkholes, but also dig burrows in mud [gcoos_ye]. Bottom depth is the main clue. The only source is a profile that cites no references.
+
+### Habitat and depth
+- Spawning-condition females off NC at 525-636 ft (160-194 m). Larger adults at 984 ft (300 m) or deeper [gcoos_ye].
+
+### Water temperature
+- No source. SST is not used.
+
+### Structure and bottom type
+- Burrows in cohesive mud-clay (western and central Gulf). Also sand, sand-shell, rocky pinnacles, sinkholes, cobble and rock outcrops [gcoos_ye].
+- The structure database has almost no points this deep, so scoring is driven by depth.
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **SW / PAN / BIGBEND / KEYS:** the Gulf-side core (estimate [current_values]). **Atlantic:** lower (estimate).
+- Commercial landings are a bit above average Mar-Jun, and recreational landings peak Jan-Feb [gcoos_ye]. Both reflect the fishery, not presence.
+
+### Spawning
+- Gulf: Feb-Nov, peak Mar-Sep. A mix of transient and resident aggregations on shelf-edge and upper-slope reefs [gcoos_ye].
+- Very long-lived: up to 85 years. Maturity at about 22 in (55 cm), around age 8 [gcoos_ye].
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Look on the upper slope at about 525-1,000 ft, especially near pinnacles or sinkholes [gcoos_ye]. Because the fish are so long-lived, local spots can be fished down easily (inference).
+
+
+### Sources
+- [gcoos_ye] GCOOS RESTORE species profile: Yellowedge grouper (no sources cited on page). https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/ (academic_other; verified this round: yes)
+- [sedar85] SEDAR 85. Gulf of Mexico yellowedge grouper operational assessment. https://www.fisheries.noaa.gov/inport/item/71731 (agency; verified this round: no, not fetched)
+- [grouper_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 400 / 525-1000 / 1200; confidence low |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 0.8, slope 0.2 |
+| Drop-off term | shelf_break weight 0.2 |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SW | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| BIGBEND | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** A deep bottom fish, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 600-900 ft of water.
+- **structure:** Lives around ledges and rough bottom on the upper slope, but almost none of that is mapped, so the map scores depth only.
+- **season:** Present year-round, mainly in the Gulf.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+### Techniques in the app
+
+- all year, KEYS, SW, BIGBEND, PAN (low): Deep-drop baits on electric reels over ledges and rough bottom on the upper slope.
+
+**Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
+
+**Caveats:** No source was found for depth or season; these are best guesses. The map scores depth only.
+
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [gcoos_yellowedge](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references). weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.7, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.8, 'struct': 0.0, 'slope': 0.2}; depth {'min': 400, 'opt_min': 600, 'opt_max': 900, 'max': 1200} -> {'min': 400, 'opt_min': 525, 'opt_max': 1000, 'max': 1200}; slope set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "yellowedge_grouper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `yellowedge_grouper`
+- Science summary (project files): `hotspots/science/species/yellowedge_grouper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

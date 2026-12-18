@@ -1,0 +1,139 @@
+# Weakfish (*Cynoscion regalis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/weakfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In Florida, weakfish are an Atlantic-coast fish of the northeast, rare south of about Cape Canaveral and typically absent from the Gulf. They come inshore to the surf, inlets, bays and channels in warm months and move offshore and south when it turns cold.
+
+### Habitat and depth
+- Warm months: surf, inlets, bays, channels and estuaries; estuaries are juvenile nurseries [fwc_weak; fwc_duval].
+- Cold months: offshore and south [fwc_weak].
+- No measured depth range. The app's 0-80 ft band (best 3-40 ft) is an estimate.
+
+### Water temperature
+- No sourced data. The app's 53.6-86°F range (best 60.8-78.8°F) is an estimate.
+
+### Structure and bottom type
+- No sourced structure association.
+
+### Fronts, water color, current
+- No sourced information.
+
+### Where and when in Florida
+- NE: main Florida range; inshore in warm months [fwc_weak].
+- ECF: low; "rare south of about Cape Canaveral" is range knowledge, not sourced. FWC gives no numeric southern limit [fwc_weak].
+- SE, KEYS, SW, BIGBEND, PAN: "typically not in the Gulf", possible in the extreme SE Gulf [fwc_weak]. App uses 0.
+- Weakfish hybridize with sand seatrout off NE Florida, so some Florida "weakfish" may be hybrids [cordes2003, not read].
+
+### Spawning
+- Apr-Oct, nearshore or in estuaries [fwc_weak].
+
+### Forage
+- Shrimp and fish [fwc_weak].
+
+### Fishing implications
+- NE Florida, Apr-Oct: inlets, surf, lower-estuary channels [fwc_weak].
+- Winter: few fish inshore; they have moved offshore and south [fwc_weak].
+
+
+### Sources
+- [fwc_weak] FWC species profile: weakfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/ (agency; verified this round: yes)
+- [fwc_duval] FWC. Nassau/Duval boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html (agency; verified this round: no)
+- [cordes2003] Cordes JF, Graves JE 2003. Investigation of congeneric hybridization in and stock structure of weakfish (Cynoscion regalis) inferred from analyses of nuclear and mitochondrial DNA loci. Fishery Bulletin 101(3). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/2003/1012/cordes.pdf (peer_reviewed; verified this round: no, link redirected)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 3-40 / 80; confidence low |
+| Water temp °F (min / best / max) | 53.6 / 60.8-78.8 / 86; cold kill -; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 |
+| ECF | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 |
+| SE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| KEYS | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SW | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 61-79°F water; below about 54°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-40 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** NE Florida only: inshore in warm months, offshore when cold.
+
+**Forage:**
+- all year: shrimp, small fish
+
+### Techniques in the app
+
+- -, all regions (low): Fish deep holes and channel edges in lower rivers and inlets with shrimp or soft plastics, mostly at night or in low light.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Habitat information is general. Rare south of about Cape Canaveral.
+
+**Rules-file sources:** [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fwc_weakfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: inlet 0.9, channel_edge 0.9, bridges 0.6, hard_structure 0.6, oyster 0.4, marsh_edge 0.4, docks 0.4, seagrass 0.2
+- Depth ft: 1 / 5-25 / 50; cold trigger 58 °F; confidence low
+- Jan, Feb, Dec: In winter weakfish move toward the ocean, so the deep water near inlets is the best inshore bet.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 7/7 before, 7/7 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Apr-Oct, nearshore/estuarine (fwc_weakfish).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "weakfish"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.weakfish`
+- Science round patch: `tools/science_2026_12/changelog.json` → `weakfish`
+- Science summary (project files): `hotspots/science/species/weakfish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

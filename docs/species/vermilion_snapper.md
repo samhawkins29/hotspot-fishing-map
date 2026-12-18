@@ -1,0 +1,126 @@
+# Vermilion snapper (beeliner) (*Rhomboplites aurorubens*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/vermilion_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Beeliners school over hard bottom, rock and gravel on the mid and outer shelf. They are most common shallower than about 180 ft [noaa_vs]. On SE US video they show up across a wide range of depths, and the amount of hard bottom matters more than the exact depth [bacheler2016].
+
+### Habitat and depth
+- 60-400 ft (18-122 m), most abundant shallower than 180 ft (55 m). Found over rock, gravel or sand near the shelf edge. Schools and doesn't travel far [noaa_vs].
+- SE US video: seen on 27.7% of videos and "spread across depths". Substrate and depth were both highly significant, but the model explains only 17% of deviance [bacheler2016].
+- Gulf: mostly 25-100 m. This comes from memory, not a source read this round [reef_depth_review, unverified].
+
+### Water temperature
+- No published tolerance range. The app's 53.6-91.4 °F band is an estimate [current_values].
+- Trap catchability is very low near 57 °F (14 °C), so winter trap surveys undercount fish [bacheler2020].
+
+### Structure and bottom type
+- Hard bottom, ledges and rock. Wrecks and reef modules are also used [noaa_vs, bacheler2016]. The share of hard bottom at a site is highly significant [bacheler2016].
+
+### Fronts, water color, current
+- No evidence for surface fronts or chlorophyll. Unsourced.
+
+### Where and when in Florida (by region)
+- **NE / ECF / PAN / BIGBEND:** the core regions. Regional weights are estimates [current_values].
+- **SE / KEYS:** less common (estimate).
+- Seasons: MRIP catch off NE/ECF in Nov-Dec is about 0.17 times the peak, but fishing effort confounds this. At most a mild December cut is justified (low confidence) [snapper_jack_evidence].
+
+### Spawning
+- Apr-Sep, mostly Jun-Aug [noaa_vs].
+
+### Forage
+- Small fish, shrimp, crabs, worms, squid and plankton [noaa_vs].
+
+### Fishing implications
+- Look on hard-bottom and ledge areas from about 80 to 250 ft. Big patches of hard bottom matter more than one exact depth [bacheler2016].
+- In cold water, slow catches can mean fish that won't feed, not empty bottom [bacheler2020].
+
+
+### Sources
+- [noaa_vs] NOAA Fisheries. Species page: Vermilion snapper. https://www.fisheries.noaa.gov/species/vermilion-snapper (agency; verified this round: no, verified in round 1)
+- [bacheler2016] Bacheler NM et al. 2016. Spatial distribution of reef fish species along the southeast US Atlantic coast inferred from underwater video survey data. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [bacheler2020] Bacheler NM, Shertzer KW. 2020. Catchability of reef fish species in traps is strongly affected by water temperature and substrate. MEPS 642:179-190. https://doi.org/10.3354/meps13337 (peer_reviewed; verified this round: yes, abstract)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: project files evidence/reef_snapper_jack.md, offshore-review/*.md and _current_values.json. These are internal, not literature.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 50 / 90-250 / 450; confidence high |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.45, struct 0.5 |
+| Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, charted_wreck, concrete, vessel, metal, unverified_reef_site; reach 0.5 nm; relief moderate |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+
+NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 80-180 ft of water.
+- **structure:** Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher.
+- **season:** Present year-round on offshore hard bottom.
+
+**Forage:**
+- all year: small fish, shrimp, crabs, worms, squid, plankton
+
+### Techniques in the app
+
+- all year, PAN, NE, BIGBEND, ECF, SW (low): Small hooks with cut squid or sardine on multi-hook rigs over hard bottom and reefs.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Depth is documented (most common shallower than about 180 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "vermilion_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `vermilion_snapper`
+- Science summary (project files): `hotspots/science/species/vermilion_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

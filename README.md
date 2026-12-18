@@ -6,6 +6,8 @@ Offline-capable offshore fishing map for Florida, built as a Progressive Web App
 
 Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 
+Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md), [docs/](docs/), [fish index](docs/species/INDEX.md).
+
 ## What's in it (step 2: core map)
 
 - NOAA nautical charts (NOAA Chart Display Service, WMS) as the base map

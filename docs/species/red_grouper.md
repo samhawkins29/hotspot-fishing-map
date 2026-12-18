@@ -1,0 +1,146 @@
+# Red grouper (*Epinephelus morio*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Red grouper are a West Florida Shelf fish of low, flat limestone (karst) bottom. They dig and keep their own holes [oe_pulley]. Calling fish were recorded mostly at 49-305 ft [wall2014], and spawning averages about 230 ft [gcoos_rg]. They don't need tall relief. Wide areas of low hard bottom matter more than single wrecks [bacheler2016].
+
+### Habitat and depth
+- West Florida Shelf passive acoustics: "primarily recorded in waters 15-93 m deep" (49-305 ft) [wall2014].
+- Inner-shelf tagging at 16-121 ft (5-37 m) caught mostly sub-adults and small adults [collins2017].
+- Juveniles and adults over 6 years old are offshore; the species is also on nearshore reefs [fwc_duval].
+- NOAA's "common in 10-60 ft" is the shallow-water grouper management label, not the adult range. Don't use it as a depth gate [crosscheck_r1].
+- SE US video: substrate only weakly significant and depth not significant; "found across substrate categories". Seen on only 1.7% of videos [bacheler2016].
+
+### Water temperature
+- No source. The app's 53.6-91.4 °F band is an estimate [current_values].
+
+### Structure and bottom type
+- Low-relief limestone with solution holes and excavated pits. The holes also draw amberjack, almaco and other fish [oe_pulley].
+- More calling on hard bottom and inside the Steamboat Lumps protected area [wall2014].
+- The review suggests ranking natural hard bottom above small modules (estimate multipliers) [reef_weights_review].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **SW / BIGBEND:** core. Calls in every month, peaking Jul-Aug and Nov-Dec, so a flat season is fine [wall2014].
+- **PAN:** moderate. **NE / ECF / SE / KEYS:** a small Atlantic presence on ledges (estimate [current_values]).
+- Red tide and low-oxygen bottom water on the West Florida Shelf hit this fish hard [fwc_redtide].
+
+### Spawning
+- Feb-Jun, on low-relief hard bottom with a thin sand veneer, averaging 230 ft (70 m) [gcoos_rg].
+- Sites include Madison-Swanson, Steamboat Lumps and the Edges, plus deep-water seasonal closures. Info only [gcoos_rg].
+
+### Forage
+- Fish, octopus, shrimp, lobster and mantis shrimp [noaa_rg].
+
+### Fishing implications
+- Drift wide areas of low karst and solution-hole bottom at roughly 60-300 ft on the West Florida Shelf, rather than only tall wrecks [wall2014, bacheler2016].
+- Steer clear of active red tide or low-oxygen bottom water [fwc_redtide].
+
+
+### Sources
+- [wall2014] Wall CC, Simard P, Lindemuth M, et al. 2014. Temporal and spatial mapping of red grouper sound production. J Fish Biol 85. https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/ (peer_reviewed; verified this round: yes)
+- [collins2017] Collins AB et al. 2017. Gag MARFIN final report. https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf (agency; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [gcoos_rg] GCOOS RESTORE species profile: Red grouper. https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/ (academic_other; verified this round: no, round 1)
+- [fwc_duval] FWC Nassau/Duval boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html (agency; verified this round: no, round 1)
+- [noaa_rg] NOAA Fisheries. Species page: Red grouper. https://www.fisheries.noaa.gov/species/red-grouper (agency; verified this round: no, round 1)
+- [oe_pulley] NOAA Ocean Explorer, Pulley Ridge 2014 log. https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html (agency; verified this round: no, round 1)
+- [fwc_redtide] FWC. 2005 offshore red tide associated mortalities. https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/ (agency; verified this round: no, round 1)
+- [coleman2010] Coleman FC, Koenig CC, et al. 2010. Benthic habitat modification through excavation by red grouper. Open Fish Sci J 3:1-15 (peer_reviewed; verified this round: no; no numbers used)
+- [crosscheck_r1], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 20 / 70-300 / 450; confidence medium |
+| Depth in NE | 40 / 90-220 / 400 |
+| Depth in ECF | 40 / 90-220 / 400 |
+| Seasonal depth (Feb, Mar, Apr, May, Jun, SW/BIGBEND/PAN) | core 150-330 ft: Spawning on low-relief rocky bottom averaging about 230 ft; some deep areas have seasonal closures, check current rules. |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.55, struct 0.4 |
+| Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 0.75 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Feb, Mar, Apr, May, Jun |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SW | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| BIGBEND | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak all year; PAN: peak none; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 60-300 ft of water.
+- **structure:** Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher.
+- **season:** Present year-round, most of all on the West Florida Shelf.
+
+**Forage:**
+- all year: fish, octopus, shrimp, lobster, mantis shrimp
+
+### Techniques in the app
+
+- all year, SW, BIGBEND, KEYS, PAN (low): Bottom fish with cut bait or live pinfish over low ledges, holes and rocky bottom.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Adults mostly live offshore in about 60-300 ft (a best guess, backed by spawning depths). Red tide hits this fish hard. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+
+**Rules-file sources:** [noaa_redgrouper](https://www.fisheries.noaa.gov/species/red-grouper); [gcoos_redgrouper](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [fwc_redtide2005](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/36 before, 36/36 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.4}; depth {'min': 10, 'opt_min': 60, 'opt_max': 300, 'max': 600} -> {'min': 20, 'opt_min': 70, 'opt_max': 300, 'max': 450}; depth_ft_by_region set; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "red_grouper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `red_grouper`
+- Science summary (project files): `hotspots/science/species/red_grouper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

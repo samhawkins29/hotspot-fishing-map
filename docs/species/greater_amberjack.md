@@ -1,0 +1,134 @@
+# Greater amberjack (*Seriola dumerili*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/greater_amberjack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Amberjack school around tall structure: wrecks, rigs, towers and big ledges. They are spread across a wide range of depths, roughly 60-240 ft [noaa_aj, harris2007, bacheler2016]. Only the spawning fish off south Florida and the Keys show a clear pull to the deeper shelf break, peaking in April-May [harris2007]. Tall relief matters more than exact depth.
+
+### Habitat and depth
+- Sub-adults and adults around reefs, rocky outcrops and wrecks at 60-240 ft (18-73 m) [noaa_aj].
+- General habitat: 59-236 ft (18-72 m) [harris2007, read in the 2004 SEDAR33-RD12 report version].
+- SE US video: "widely distributed across depths" (about 50-377 ft, 15-115 m surveyed). Substrate is only weakly significant, and only 7.3% of deviance is explained [bacheler2016].
+- Off Alabama, fish were tagged on artificial reefs at 95-210 ft (29-64 m) and moved 0.3-2.8 mi (0.5-4.5 km) between reefs [boyle2022]. Those are tagging-site depths from a release-mortality study, not a depth preference [backcheck].
+- No source shows legal-size adults are generally deeper than 60-120 ft off Florida [backcheck].
+
+### Water temperature
+- No source. The app's 53.6-91.4 °F band is an estimate [current_values].
+
+### Structure and bottom type
+- Strong use of tall artificial structure: rigs, ships, pyramids and a submarine [boyle2022]. A strong preference for high relief was proposed, so a 30 ft wreck outscores an 8 ft module [reef_weights_review]. The relief thresholds are estimates.
+- About 16% of tagged fish switched reefs, and fish left during storms [boyle2022].
+
+### Fronts, water color, current
+- Feeds in the water column. A small front weight (0.10) is kept, but there is no direct evidence [reef_weights_review].
+
+### Where and when in Florida (by region)
+- **SE / KEYS:** the main spawning area. Spawning occurs "primarily off south Florida and the Florida Keys", with most samples from the shelf break [harris2007].
+- **NE / ECF / PAN / BIGBEND / SW:** widespread on structure. Regional weights are estimates [current_values].
+- MRIP: winter catch off NE/ECF is about 0.2 times the May-Jun peak, but effort and regulations confound this [snapper_jack_evidence].
+
+### Spawning
+- SE US Atlantic: Jan-Jun, peak Apr-May [harris2007, backcheck pass]. NOAA gives Mar-Jun, on reefs and wrecks [noaa_aj].
+
+### Forage
+- Crabs, squid and reef fish [noaa_aj].
+
+### Fishing implications
+- Pick tall wrecks, rigs and big ledges over low reef modules [boyle2022, reef_weights_review].
+- Don't run deep just for amberjack. Outside the spring spawn they are spread across depths [bacheler2016]. In spring off SE Florida and the Keys, the shelf-break structure is the better bet [harris2007].
+
+
+### Sources
+- [harris2007] Harris PJ, Wyanski DM, White DB, Mikell PP, Eyo PB. 2007. Age, growth, and reproduction of greater amberjack off the southeastern U.S. Atlantic coast. Trans Am Fish Soc 136:1534-1545. https://doi.org/10.1577/T06-113.1 (peer_reviewed; verified this round: yes, by backcheck, via SEDAR33-RD12)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [boyle2022] Boyle KS, Hightower CL, Powers SP. 2022. Evaluation of factors contributing to postrelease mortality of greater amberjack in the northern Gulf of Mexico. Fishery Bulletin 120:218-233. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf (peer_reviewed; verified this round: yes)
+- [noaa_aj] NOAA Fisheries. Species page: Greater amberjack. https://www.fisheries.noaa.gov/species/greater-amberjack (agency; verified this round: no, round 1)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [backcheck], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 30 / 80-250 / 525; confidence medium |
+| Depth in NE | 40 / 90-250 / 500 |
+| Depth in ECF | 40 / 90-250 / 500 |
+| Seasonal depth (Mar, Apr, May, SE/KEYS) | core 120-330 ft: Spawning on deep reefs and wrecks; seasonal closures apply, check current rules. |
+| Seasonal depth (Jan, Feb, Dec, SE/KEYS) | core 110-280 ft: Winter: fish hold on deeper, warmer outer-shelf structure. Low confidence. |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, front 0.1, depth 0.35, struct 0.5 |
+| Structure | prefers vessel, metal, concrete, charted_wreck, shipwreck, ledge, reef_modules, wellhead; reach 0.75 nm; relief strong |
+| Temperature breaks | weight 0.1, any side |
+| Spawning | Mar, Apr, May, Jun |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| KEYS | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks help a little because they gather bait.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 60-240 ft of water.
+- **structure:** Sticks close to bottom structure such as sunken ships, steel reefs, concrete rubble and bridge spans and wrecks; spots near mapped structure score higher.
+- **season:** On offshore wrecks and reefs year-round.
+
+**Forage:**
+- all year: crabs, squid, reef fish
+
+### Techniques in the app
+
+- all year, PAN, NE, ECF, SW, SE, KEYS, BIGBEND (low): Drop live baits or vertical jigs over tall wrecks.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Most fish are in about 60-240 ft (NOAA); some go deeper, to about 500 ft. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [noaa_amberjack](https://www.fisheries.noaa.gov/species/greater-amberjack); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 84/84 before, 84/84 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5} -> {'sst': 0.05, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5}; depth {'min': 30, 'opt_min': 60, 'opt_max': 240, 'max': 525} -> {'min': 30, 'opt_min': 80, 'opt_max': 250, 'max': 525}; depth_ft_by_region set; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "greater_amberjack"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `greater_amberjack`
+- Science summary (project files): `hotspots/science/species/greater_amberjack.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

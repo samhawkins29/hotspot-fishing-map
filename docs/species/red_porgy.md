@@ -1,0 +1,125 @@
+# Red porgy (*Pagrus pagrus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_porgy.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Red porgy live on live bottom, rocky outcrops and ledges on the Atlantic shelf. On SE US video they are one of the most common reef fish (41% of videos), and they lean deeper [bacheler2016]. They range from about 59 to 919 ft [safmc2018rp]. The best mid-shelf band is an estimate.
+
+### Habitat and depth
+- Atlantic: 59-919 ft (18-280 m), on live bottom (rocky outcrops, ledges) [safmc2018rp, citing Manooch & Hassler 1978].
+- SE US video: "mainly deeper". Substrate highly significant and 36% of deviance explained [bacheler2016].
+- Sampled from Cape Fear NC to Cape Canaveral (Roumillat & Waltz 1993, via safmc2018rp).
+
+### Water temperature
+- No tolerance range. Trap catchability is dome-shaped with temperature [bacheler2020].
+
+### Structure and bottom type
+- Live bottom, rocky outcrops and ledges [safmc2018rp]. The share of hard bottom is highly significant [bacheler2016].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **NE / ECF:** the Florida core (sampling ran to Cape Canaveral) [safmc2018rp].
+- **Others:** uncommon (estimate [current_values]).
+- NC landings peak May-Aug. That reflects the fishery, not movement [safmc2018rp].
+
+### Spawning
+- Peak Mar-Apr (Manooch 1976, via safmc2018rp). Pair spawners in the NE Gulf, with no aggregations (DeVries 2006, via safmc2018rp).
+- Protogynous (females turn into males). Most females are mature at age 2. Maximum age 18 [safmc2018rp].
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Off NE and EC Florida, fish live bottom and ledges from mid-shelf to the shelf edge, at about 100-300 ft [safmc2018rp, bacheler2016]. The exact band is an estimate.
+
+
+### Sources
+- [safmc2018rp] SAFMC SSC/SG AP. 2018. Red porgy information document. https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf (agency; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [bacheler2020] Bacheler NM, Shertzer KW. 2020. MEPS 642:179-190. https://doi.org/10.3354/meps13337 (peer_reviewed; verified this round: yes, abstract)
+- [manooch1978] Manooch CS III, Hassler WW. 1978. Synopsis of biological data on the red porgy. FAO Fish Synop 116 (agency; verified this round: no, number seen via safmc2018rp)
+- [grouper_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 60 / 100-300 / 500; confidence low |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.45, struct 0.5 |
+| Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, concrete, vessel, charted_wreck, unverified_reef_site; reach 0.75 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+
+NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 80-300 ft of water.
+- **structure:** Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher.
+- **season:** Offshore year-round, mostly on the Atlantic side.
+
+### Techniques in the app
+
+- all year, NE, ECF, PAN (low): Two-hook bottom rig with cut squid or fish over hard bottom, ledges and reef sites.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** No good source for depth or habitat; these are best guesses.
+
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [safmc2018rp](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "red_porgy"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `red_porgy`
+- Science summary (project files): `hotspots/science/species/red_porgy.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
