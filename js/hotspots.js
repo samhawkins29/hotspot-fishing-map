@@ -147,9 +147,10 @@ export async function initHotspots(map, opts = {}) {
     return `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
 
-  async function explainAt(lon, lat) {
+  async function explainAt(lon, lat, skip = null) {
     if (!state.selected.size || !state.on) return null;
-    const ids = [...state.selected];
+    const ids = [...state.selected].filter((id) => !skip || !skip.includes(id));
+    if (!ids.length) return null;
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
     const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);

@@ -1,0 +1,1625 @@
+{
+ "version": 1,
+ "generated": "2026-12-18",
+ "scope": "Inshore habitat scoring for ~200 m estuary/river/ICW/inlet cells. Temperature thresholds and regional presence come from hotspot-rules.json; these rules only say where in the inshore water a species is likely.",
+ "scoring_notes": {
+  "distance_kernel": "suggested habitat term per feature = exp(-d / distance_scale_m), set to 0 beyond max_effect_m; d = distance from cell center to nearest feature (0 if the feature is inside the cell). Because cells are about 200 m, any scale under 200 m effectively means 'in this cell or the next one'.",
+  "combine": "suggested habitat score = max over features of (affinity * kernel) blended with the mean of the top two, e.g. 0.6*max + 0.4*second_best; then multiply by the depth trapezoid. Fish use the single best piece of structure, but edges where two habitats meet (grass next to a channel, oyster bar next to marsh) are better than either alone.",
+  "seasonal": "seasonal entries apply when month (and region, if listed) match; apply in listed order, later entries override earlier ones key by key. Overrides replace only the keys given.",
+  "temperature": "water temperature and regional presence come from hotspot-rules.json (sst_f and season arrays). These habitat rules add where in the estuary a fish is likely, not whether it is in the region. Coarse satellite SST is used only to decide whether the 'cold' entries should be used early or late: if local SST is below the species' cold trigger listed in cold_trigger_f, treat the month as a winter month."
+ },
+ "features": {
+  "seagrass": {
+   "description": "Distance from the cell to the nearest seagrass bed edge (FWC/FWRI seagrass polygons). Cells inside a bed get full credit, scaled by the species' seagrass_inside dense/patchy multipliers.",
+   "distance_scale_m": 150,
+   "max_effect_m": 600
+  },
+  "oyster": {
+   "description": "Distance to the nearest mapped oyster reef or bar.",
+   "distance_scale_m": 150,
+   "max_effect_m": 600
+  },
+  "marsh_edge": {
+   "description": "Distance to the nearest mangrove or salt-marsh shoreline edge (the water side of the vegetation line, including tidal creek mouths).",
+   "distance_scale_m": 100,
+   "max_effect_m": 400
+  },
+  "docks": {
+   "description": "Distance to the nearest dock or pier (OSM/county dock layers). Several docks within 200 m count as stronger evidence than one; residential canals lined with docks and seawalls belong here.",
+   "distance_scale_m": 75,
+   "max_effect_m": 300
+  },
+  "bridges": {
+   "description": "Distance to the nearest bridge span or its pilings/fenders.",
+   "distance_scale_m": 150,
+   "max_effect_m": 500
+  },
+  "hard_structure": {
+   "description": "Distance to the nearest jetty, rock pile, riprap, breakwater or seawall.",
+   "distance_scale_m": 100,
+   "max_effect_m": 400
+  },
+  "inlet": {
+   "description": "Distance to the nearest inlet or pass mouth (the throat between barrier islands, or a river mouth to the open coast). Broad effect because tidal flow, salinity and migrating fish spread well inside the inlet.",
+   "distance_scale_m": 2000,
+   "max_effect_m": 8000
+  },
+  "channel_edge": {
+   "description": "Cell sits on a drop-off: depth changes by roughly 4 ft or more across about 100 to 200 m (channel edge, flat edge, hole edge). Score 1 on the edge, decaying with distance to the nearest edge.",
+   "distance_scale_m": 100,
+   "max_effect_m": 400
+  },
+  "depth": {
+   "description": "Local depth in feet from NOAA chart depth areas (MLLW). Score with a trapezoid: 0 below min, ramp to 1 at opt_min, 1 through opt_max, ramp to 0 at max. Chart depth areas are coarse, so very shallow flats (<2 ft) are often lumped with 0-6 ft; do not over-penalize flats species."
+  }
+ },
+ "species": {
+  "spotted_seatrout": {
+   "affinity": {
+    "seagrass": 1.0,
+    "oyster": 0.5,
+    "marsh_edge": 0.5,
+    "docks": 0.4,
+    "bridges": 0.4,
+    "hard_structure": 0.3,
+    "inlet": 0.3,
+    "channel_edge": 0.6
+   },
+   "seagrass_inside": {
+    "dense": 0.9,
+    "patchy": 1.0
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 2,
+    "opt_max": 8,
+    "max": 25
+   },
+   "cold_trigger_f": 60,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "seagrass": 0.6,
+      "channel_edge": 1.0,
+      "marsh_edge": 0.6,
+      "docks": 0.6,
+      "hard_structure": 0.5,
+      "bridges": 0.5
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 5,
+      "opt_max": 14,
+      "max": 30
+     },
+     "why": "When the water turns cold, trout leave the shallow grass for deep holes, creek bends, residential canals and channel drop-offs that hold heat.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "affinity_override": {
+      "inlet": 0.5
+     },
+     "why": "Trout spawn in spring and summer in the lower bay and near inlets, so grass close to a pass gets a small boost.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "affinity_override": {
+      "channel_edge": 0.8
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 3,
+      "opt_max": 10,
+      "max": 25
+     },
+     "why": "In midsummer heat trout slide to deeper grass edges and bite best at dawn and dusk.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Seagrass is home base for trout of every size, and the sandy holes and edges in a grass bed are where they ambush bait.",
+    "oyster": "Trout feed around oyster bars where the tide pulls shrimp and small fish past.",
+    "marsh_edge": "Marsh and mangrove points and creek mouths funnel bait to waiting trout, especially on a falling tide.",
+    "docks": "Dock and seawall lined canals shelter trout from wind and cold, and dock lights draw them at night.",
+    "bridges": "Bridges hold trout at night and in cold weather, feeding in the current and shadow lines.",
+    "hard_structure": "Seawalls and rocks soak up sun and can hold trout on cold afternoons.",
+    "inlet": "Areas closer to inlets get cleaner, saltier water and spring spawning fish.",
+    "channel_edge": "Where a grass flat drops into a channel, trout move up to feed and slide back down when it gets cold or hot.",
+    "depth": "Most trout are caught in about 2 to 8 feet of water, deeper in winter and midsummer."
+   },
+   "confidence": "high",
+   "sources": [
+    "asmfc_seatrout",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "sfm_jax",
+    "https://floridasportsman.com/editorial/regional-seatrout-winter-tactics/397948",
+    "https://www.floridasportsman.com/editorial/deep-for-winter-trout/396524",
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
+   ]
+  },
+  "red_drum": {
+   "affinity": {
+    "seagrass": 0.8,
+    "oyster": 1.0,
+    "marsh_edge": 0.9,
+    "docks": 0.6,
+    "bridges": 0.5,
+    "hard_structure": 0.5,
+    "inlet": 0.5,
+    "channel_edge": 0.5
+   },
+   "seagrass_inside": {
+    "dense": 0.6,
+    "patchy": 1.0
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 1,
+    "opt_max": 5,
+    "max": 30
+   },
+   "cold_trigger_f": 58,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "channel_edge": 0.8,
+      "oyster": 0.9,
+      "marsh_edge": 0.7,
+      "docks": 0.7
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 8,
+      "max": 30
+     },
+     "why": "In cold weather and very low winter tides, redfish gather in deeper holes, creek mouths, channel edges and around docks and oyster bars.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "BIGBEND"
+     ],
+     "affinity_override": {
+      "marsh_edge": 1.0
+     },
+     "why": "On big spring tides redfish push into flooded marsh grass to tail for crabs."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "regions": [
+      "NE",
+      "ECF"
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "hard_structure": 0.9,
+      "bridges": 0.6,
+      "channel_edge": 0.7
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 20,
+      "max": 50
+     },
+     "why": "Big spawning redfish school at inlets and along jetties in late summer and fall."
+    },
+    {
+     "months": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "regions": [
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 0.7,
+      "hard_structure": 0.8,
+      "channel_edge": 0.7
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 20,
+      "max": 50
+     },
+     "why": "From August into November big redfish gather near passes and the beach to spawn, while smaller fish school on flats and oyster bars."
+    }
+   ],
+   "why": {
+    "seagrass": "Redfish root for crabs and shrimp in grass beds, especially along sandy edges and potholes.",
+    "oyster": "Oyster bars are prime redfish spots because the tide washes crabs and shrimp around them.",
+    "marsh_edge": "Mangrove and marsh shorelines hold redfish at higher tides, and creek mouths hold them as the tide falls.",
+    "docks": "Dock pilings near deeper water give redfish shade and food.",
+    "bridges": "Bridge pilings hold redfish, especially bigger ones in fall and winter.",
+    "hard_structure": "Jetties and rock piles hold big redfish, especially near inlets in the fall spawn.",
+    "inlet": "Inlets and passes draw adult redfish, most of all in the late summer and fall spawn.",
+    "channel_edge": "Redfish slide off the flats to channel edges and holes when the tide drops or the water gets cold.",
+    "depth": "Most inshore redfish are in about 1 to 5 feet of water, deeper in winter or near passes."
+   },
+   "confidence": "high",
+   "sources": [
+    "asmfc_reddrum",
+    "fwc_reddrum_spawn",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "fwc_howtofish",
+    "sfm_jax",
+    "https://www.floridasportsman.com/editorial/fall-redfish-florida/533539",
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
+   ]
+  },
+  "sheepshead": {
+   "affinity": {
+    "seagrass": 0.2,
+    "oyster": 0.9,
+    "marsh_edge": 0.3,
+    "docks": 1.0,
+    "bridges": 1.0,
+    "hard_structure": 1.0,
+    "inlet": 0.5,
+    "channel_edge": 0.5
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 3,
+    "opt_max": 20,
+    "max": 40
+   },
+   "cold_trigger_f": null,
+   "seasonal": [
+    {
+     "months": [
+      10,
+      11
+     ],
+     "regions": [
+      "NE",
+      "ECF"
+     ],
+     "affinity_override": {
+      "inlet": 0.8,
+      "hard_structure": 1.0
+     },
+     "why": "Sheepshead start arriving on Atlantic inlet jetties as the water cools in fall."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "affinity_override": {
+      "inlet": 0.9,
+      "bridges": 1.0,
+      "hard_structure": 1.0,
+      "channel_edge": 0.7,
+      "oyster": 0.7
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 5,
+      "opt_max": 30,
+      "max": 50
+     },
+     "why": "In late winter big sheepshead stack up on jetties, bridge pilings, rock piles and channel edges before and during their spawn.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "affinity_override": {
+      "oyster": 1.0,
+      "marsh_edge": 0.5,
+      "docks": 0.9,
+      "inlet": 0.3
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 12,
+      "max": 30
+     },
+     "why": "After spawning, sheepshead spread back into the bays, creeks and canals around docks and oyster bars.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Sheepshead pass over grass but rarely stay there.",
+    "oyster": "Oyster bars are a sheepshead favorite because they crunch barnacles, oysters and crabs.",
+    "marsh_edge": "Some sheepshead feed along mangrove edges and creeks, but less than on hard structure.",
+    "docks": "Dock pilings covered in barnacles are classic sheepshead spots.",
+    "bridges": "Bridge pilings are one of the best places to find sheepshead, especially in winter.",
+    "hard_structure": "Jetties, rocks and seawalls hold sheepshead year round and big schools in late winter.",
+    "inlet": "Spawning sheepshead gather near inlets and passes in late winter.",
+    "channel_edge": "Deep channel edges near structure hold schools in cold weather.",
+    "depth": "Sheepshead hold from a few feet to about 30 feet deep, tight to structure."
+   },
+   "confidence": "high",
+   "sources": [
+    "fwc_sheepshead",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "fwc_howtofish",
+    "https://blogs.ifas.ufl.edu/charlotteco/?p=3697",
+    "https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "black_drum": {
+   "affinity": {
+    "seagrass": 0.3,
+    "oyster": 1.0,
+    "marsh_edge": 0.4,
+    "docks": 0.8,
+    "bridges": 0.9,
+    "hard_structure": 0.7,
+    "inlet": 0.6,
+    "channel_edge": 0.7
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 3,
+    "opt_max": 20,
+    "max": 50
+   },
+   "cold_trigger_f": null,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "affinity_override": {
+      "inlet": 0.9,
+      "bridges": 1.0,
+      "channel_edge": 0.9,
+      "hard_structure": 0.9
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 8,
+      "opt_max": 30,
+      "max": 60
+     },
+     "why": "Big black drum school in deep channels, under bridges and near inlet jetties in late winter and early spring to spawn.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Black drum sometimes feed on grass flats but prefer oysters and soft bottom.",
+    "oyster": "Black drum love oyster beds, where they crush shellfish and crabs.",
+    "marsh_edge": "Smaller drum feed along marsh and mangrove edges in the bays.",
+    "docks": "Drum hang under docks next to deeper water.",
+    "bridges": "Bridges over deep channels are known spots for big black drum, especially in late winter.",
+    "hard_structure": "Jetties and rock piles near inlets hold big drum during the spawn.",
+    "inlet": "Large drum gather near inlet mouths to spawn in late winter and spring.",
+    "channel_edge": "Deep channel edges and holes hold drum, especially big fish in cooler months.",
+    "depth": "Black drum usually hold in about 3 to 20 feet, with big spawners deeper."
+   },
+   "confidence": "medium",
+   "sources": [
+    "asmfc_blackdrum",
+    "fwc_duval_guide",
+    "fwc_howtofish",
+    "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "common_snook": {
+   "affinity": {
+    "seagrass": 0.5,
+    "oyster": 0.4,
+    "marsh_edge": 1.0,
+    "docks": 0.9,
+    "bridges": 0.9,
+    "hard_structure": 0.7,
+    "inlet": 0.7,
+    "channel_edge": 0.6
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 2,
+    "opt_max": 10,
+    "max": 40
+   },
+   "cold_trigger_f": 64,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "seagrass": 0.2,
+      "inlet": 0.3,
+      "marsh_edge": 0.7,
+      "docks": 0.9,
+      "channel_edge": 0.9
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 5,
+      "opt_max": 15,
+      "max": 30
+     },
+     "why": "Snook cannot take cold, so in winter they hide in deep canals, creeks, river bends and dark mud bottoms that hold heat.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      3,
+      4,
+      10,
+      11
+     ],
+     "affinity_override": {
+      "seagrass": 0.7,
+      "marsh_edge": 1.0
+     },
+     "why": "In spring and fall snook spread over the flats and mangrove shorelines to feed.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 1.0,
+      "hard_structure": 0.9,
+      "channel_edge": 0.8
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 20,
+      "max": 40
+     },
+     "why": "In summer snook gather at passes, inlets, jetties and bridges to spawn.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "regions": [
+      "ECF",
+      "SE",
+      "SW"
+     ],
+     "affinity_override": {
+      "inlet": 0.9
+     },
+     "why": "The fall mullet run pulls snook to inlets and passes."
+    }
+   ],
+   "why": {
+    "seagrass": "Snook ambush bait along grass flats, mostly near shorelines and potholes.",
+    "oyster": "Oyster bars near mangroves can hold snook on moving tides.",
+    "marsh_edge": "Mangrove shorelines are classic snook cover, especially at high tide.",
+    "docks": "Docks, and dock lights at night, are top snook spots.",
+    "bridges": "Bridges with lights and strong current concentrate snook, especially in summer.",
+    "hard_structure": "Jetties, rock and seawalls hold snook near inlets and canals.",
+    "inlet": "Snook crowd into inlets and passes in summer to spawn.",
+    "channel_edge": "Snook wait on drop-offs where the current carries bait past them.",
+    "depth": "Snook are usually in 2 to 10 feet of water, deeper in cold weather."
+   },
+   "confidence": "high",
+   "sources": [
+    "purtlebaugh2020",
+    "nsf_snook",
+    "btt2026",
+    "fwc_tampa_guide",
+    "fwc_howtofish",
+    "https://blogs.ifas.ufl.edu/sarasotaco/2025/08/28/snook-of-florida-the-common-snook-ecology-and-regulations/",
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "southern_flounder": {
+   "affinity": {
+    "seagrass": 0.5,
+    "oyster": 0.5,
+    "marsh_edge": 0.6,
+    "docks": 0.6,
+    "bridges": 0.6,
+    "hard_structure": 0.5,
+    "inlet": 0.6,
+    "channel_edge": 0.7
+   },
+   "seagrass_inside": {
+    "dense": 0.3,
+    "patchy": 0.8
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 2,
+    "opt_max": 8,
+    "max": 30
+   },
+   "cold_trigger_f": null,
+   "seasonal": [
+    {
+     "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "affinity_override": {
+      "seagrass": 0.7,
+      "marsh_edge": 0.7,
+      "oyster": 0.6
+     },
+     "why": "In warm months flounder lie in sand and mud near grass flats, creek mouths and oyster bars in the bays.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 0.8,
+      "hard_structure": 0.8,
+      "channel_edge": 0.9
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 4,
+      "opt_max": 20,
+      "max": 40
+     },
+     "why": "In fall, especially after cold fronts, flounder move down the bays and stack up at passes, inlets and jetties on the way offshore to spawn.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Flounder lie on sand next to grass beds to ambush passing bait.",
+    "oyster": "Flounder hide on soft bottom beside oyster bars.",
+    "marsh_edge": "Creek mouths and marsh edges are good flounder spots on a falling tide.",
+    "docks": "Flounder lie on the bottom near dock pilings.",
+    "bridges": "Bridge pilings hold flounder, especially during the fall run.",
+    "hard_structure": "Flounder hug the sand along jetty and rock edges.",
+    "inlet": "In fall flounder funnel through inlets and passes to spawn offshore.",
+    "channel_edge": "Flounder wait at the base of drop-offs for bait to wash by.",
+    "depth": "Most inshore flounder are in about 2 to 8 feet, deeper during the fall run."
+   },
+   "confidence": "medium",
+   "sources": [
+    "gcoos_flounder",
+    "fwc_duval_guide",
+    "fwc_tampa_guide",
+    "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf"
+   ]
+  },
+  "gulf_flounder": {
+   "affinity": {
+    "seagrass": 0.6,
+    "oyster": 0.4,
+    "marsh_edge": 0.3,
+    "docks": 0.4,
+    "bridges": 0.5,
+    "hard_structure": 0.7,
+    "inlet": 0.9,
+    "channel_edge": 0.6
+   },
+   "seagrass_inside": {
+    "dense": 0.3,
+    "patchy": 0.9
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 3,
+    "opt_max": 15,
+    "max": 40
+   },
+   "cold_trigger_f": null,
+   "seasonal": [
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "hard_structure": 0.8,
+      "channel_edge": 0.8
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 5,
+      "opt_max": 25,
+      "max": 50
+     },
+     "why": "In fall Gulf flounder gather near passes and jetties before moving offshore to spawn.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Gulf flounder like sandy bottom with sparse grass rather than thick beds.",
+    "oyster": "Shell bottom near oyster bars can hold Gulf flounder.",
+    "marsh_edge": "Gulf flounder stay closer to salty water than the back marsh.",
+    "docks": "Some Gulf flounder lie near docks close to the passes.",
+    "bridges": "Bridges near passes are good spots on moving tides.",
+    "hard_structure": "Gulf flounder like firm sand and shell next to rocks and jetties.",
+    "inlet": "Gulf flounder favor salty water, so they are most common near inlet and pass mouths.",
+    "channel_edge": "They wait along drop-offs for bait carried by the tide.",
+    "depth": "Usually in about 3 to 15 feet near the passes."
+   },
+   "confidence": "low",
+   "sources": [
+    "crosscheck_r1",
+    "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf"
+   ]
+  },
+  "tarpon": {
+   "affinity": {
+    "seagrass": 0.3,
+    "oyster": 0.1,
+    "marsh_edge": 0.6,
+    "docks": 0.6,
+    "bridges": 1.0,
+    "hard_structure": 0.7,
+    "inlet": 0.9,
+    "channel_edge": 0.8
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 4,
+    "opt_max": 30,
+    "max": 80
+   },
+   "cold_trigger_f": 68,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "inlet": 0.3,
+      "seagrass": 0.1,
+      "docks": 0.8,
+      "marsh_edge": 0.7,
+      "channel_edge": 0.9
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 6,
+      "opt_max": 20,
+      "max": 40
+     },
+     "why": "Tarpon that stay through winter shelter in deep residential canals, rivers and creeks where the water stays warmer.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "regions": [
+      "SW",
+      "KEYS",
+      "SE"
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 1.0,
+      "channel_edge": 0.9,
+      "seagrass": 0.5
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 6,
+      "opt_max": 50,
+      "max": 80
+     },
+     "why": "In spring and early summer big migrating tarpon pour through passes, Keys bridges and channels, and roll along flat edges."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "BIGBEND",
+      "PAN"
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 0.9
+     },
+     "why": "In summer tarpon reach north Florida and feed near inlets, river mouths and bridges."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "SE"
+     ],
+     "affinity_override": {
+      "inlet": 1.0
+     },
+     "why": "The fall mullet run draws tarpon to Atlantic inlets."
+    }
+   ],
+   "why": {
+    "seagrass": "Tarpon cruise over grass flats in warm months, but they are not tied to grass.",
+    "oyster": "Oyster bars matter little for tarpon.",
+    "marsh_edge": "Young tarpon live in mangrove creeks and backwaters, and adults roll along mangrove shorelines.",
+    "docks": "Lighted docks and canal docks draw tarpon at night and in cool weather.",
+    "bridges": "Bridges are classic tarpon spots, where they feed on bait washed through by the tide.",
+    "hard_structure": "Rock walls and jetties near deep water hold tarpon.",
+    "inlet": "Passes and inlets are tarpon highways during the spring and summer migration.",
+    "channel_edge": "Tarpon travel and feed along channel edges and drop-offs.",
+    "depth": "Tarpon use everything from 4-foot flats to 30-foot-plus passes."
+   },
+   "confidence": "medium",
+   "sources": [
+    "um_tarpon2020",
+    "btt2026",
+    "fwc_bocagrande",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "fwc_howtofish"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "bonefish": {
+   "affinity": {
+    "seagrass": 0.9,
+    "oyster": 0.0,
+    "marsh_edge": 0.6,
+    "docks": 0.2,
+    "bridges": 0.3,
+    "hard_structure": 0.2,
+    "inlet": 0.2,
+    "channel_edge": 0.7
+   },
+   "seagrass_inside": {
+    "dense": 0.7,
+    "patchy": 1.0
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 0.5,
+    "opt_max": 4,
+    "max": 12
+   },
+   "cold_trigger_f": 68,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "seagrass": 0.6,
+      "channel_edge": 0.9
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 2,
+      "opt_max": 8,
+      "max": 15
+     },
+     "why": "After cold fronts bonefish drop off the shallow flats to deeper edges and channels where the water is warmer.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "affinity_override": {
+      "channel_edge": 0.9
+     },
+     "depth_ft_override": {
+      "min": 0,
+      "opt_min": 1,
+      "opt_max": 6,
+      "max": 12
+     },
+     "why": "In the hottest weather bonefish feed on the flats early and late, then slip to deeper, cooler edges.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Bonefish tail over shallow grass and sand flats hunting shrimp and crabs.",
+    "oyster": "Bonefish do not use oyster bars.",
+    "marsh_edge": "Mangrove-lined flats and creeks are where bonefish move up with the rising tide.",
+    "docks": "Docks matter little for bonefish.",
+    "bridges": "Bridges matter little, though bonefish cross the channels under Keys bridges.",
+    "hard_structure": "Rocks and seawalls matter little for bonefish.",
+    "inlet": "Inlets matter little for bonefish, which live on the flats.",
+    "channel_edge": "Flat edges next to channels are where bonefish wait for the tide and escape cold or heat.",
+    "depth": "Bonefish feed in very shallow water, often under 2 feet, rarely deeper than about 6 feet."
+   },
+   "confidence": "medium",
+   "sources": [
+    "murchie2011",
+    "btt2026"
+   ]
+  },
+  "permit": {
+   "affinity": {
+    "seagrass": 0.8,
+    "oyster": 0.0,
+    "marsh_edge": 0.2,
+    "docks": 0.1,
+    "bridges": 0.6,
+    "hard_structure": 0.4,
+    "inlet": 0.5,
+    "channel_edge": 0.9
+   },
+   "seagrass_inside": {
+    "dense": 0.6,
+    "patchy": 1.0
+   },
+   "depth_ft": {
+    "min": 1,
+    "opt_min": 2,
+    "opt_max": 8,
+    "max": 30
+   },
+   "cold_trigger_f": 68,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "channel_edge": 1.0,
+      "seagrass": 0.6
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 4,
+      "opt_max": 15,
+      "max": 30
+     },
+     "why": "In cooler weather permit spend more time in channels and deeper flat edges.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "regions": [
+      "KEYS",
+      "SE"
+     ],
+     "affinity_override": {
+      "channel_edge": 1.0,
+      "inlet": 0.7,
+      "bridges": 0.7
+     },
+     "why": "In spring and early summer permit gather in channels and near passes on their way to spawn on offshore wrecks and reefs."
+    }
+   ],
+   "why": {
+    "seagrass": "Permit tail over grass and sand flats looking for crabs.",
+    "oyster": "Permit do not use oyster bars.",
+    "marsh_edge": "Permit stay on open flats more than along mangrove shorelines.",
+    "docks": "Docks matter little for permit.",
+    "bridges": "Keys bridges and channels hold permit moving between the flats and deeper water.",
+    "hard_structure": "Rocky bottom in channels can hold permit.",
+    "inlet": "Permit use passes and channels to move to offshore spawning spots.",
+    "channel_edge": "Permit move up onto flats from deeper channel edges with the tide.",
+    "depth": "On the flats permit feed in about 2 to 8 feet, deeper in channels."
+   },
+   "confidence": "low",
+   "sources": [
+    "fwc_permit",
+    "fwc_wdr"
+   ]
+  },
+  "florida_pompano": {
+   "affinity": {
+    "seagrass": 0.6,
+    "oyster": 0.5,
+    "marsh_edge": 0.1,
+    "docks": 0.3,
+    "bridges": 0.6,
+    "hard_structure": 0.4,
+    "inlet": 1.0,
+    "channel_edge": 0.8
+   },
+   "seagrass_inside": {
+    "dense": 0.4,
+    "patchy": 1.0
+   },
+   "depth_ft": {
+    "min": 1,
+    "opt_min": 3,
+    "opt_max": 10,
+    "max": 30
+   },
+   "cold_trigger_f": 62,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "channel_edge": 1.0,
+      "seagrass": 0.4
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 6,
+      "opt_max": 15,
+      "max": 35
+     },
+     "why": "In cold weather pompano drop into deeper channels and passes.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      3,
+      4,
+      5,
+      10,
+      11
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "channel_edge": 0.9,
+      "seagrass": 0.7
+     },
+     "why": "Spring and fall runs push pompano through inlets and onto sandy edges of grass flats near passes.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Pompano feed in sandy holes and edges of grass flats, often stirring up the bottom.",
+    "oyster": "Pompano dig crabs and clams around oyster bars and shell bottom.",
+    "marsh_edge": "Pompano rarely use marsh or mangrove shorelines.",
+    "docks": "Docks matter little for pompano.",
+    "bridges": "Pompano are often caught near bridges in the passes and Intracoastal.",
+    "hard_structure": "Pompano sometimes feed along jetties near inlets.",
+    "inlet": "Pompano are salty-water fish, so they stay close to inlets and passes.",
+    "channel_edge": "Sandy channel edges and bars near inlets are top inshore pompano spots.",
+    "depth": "Inshore pompano are usually in about 3 to 10 feet, deeper in winter."
+   },
+   "confidence": "medium",
+   "sources": [
+    "gilbert1986",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "fwc_howtofish"
+   ]
+  },
+  "gray_snapper": {
+   "affinity": {
+    "seagrass": 0.6,
+    "oyster": 0.4,
+    "marsh_edge": 0.9,
+    "docks": 1.0,
+    "bridges": 1.0,
+    "hard_structure": 1.0,
+    "inlet": 0.7,
+    "channel_edge": 0.6
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 3,
+    "opt_max": 20,
+    "max": 40
+   },
+   "cold_trigger_f": 62,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "BIGBEND",
+      "PAN"
+     ],
+     "affinity_override": {
+      "marsh_edge": 0.5,
+      "seagrass": 0.3,
+      "inlet": 0.8
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 6,
+      "opt_max": 25,
+      "max": 45
+     },
+     "why": "In north Florida winters mangrove snapper move to deeper structure near inlets or leave the bays."
+    }
+   ],
+   "why": {
+    "seagrass": "Young mangrove snapper grow up in grass beds.",
+    "oyster": "Snapper pick around oyster bars near deeper water.",
+    "marsh_edge": "Mangrove roots are where mangrove snapper get their name.",
+    "docks": "Docks and their shade hold lots of mangrove snapper.",
+    "bridges": "Bridge pilings and rubble are top mangrove snapper spots.",
+    "hard_structure": "Rocks, jetties and seawalls hold mangrove snapper year round.",
+    "inlet": "Bigger snapper move toward inlets and out to nearshore reefs as they grow.",
+    "channel_edge": "Snapper hold along deeper drop-offs next to structure.",
+    "depth": "Inshore mangrove snapper are usually in about 3 to 20 feet."
+   },
+   "confidence": "medium",
+   "sources": [
+    "fwc_graysnapper",
+    "fwc_tampa_guide",
+    "fwc_duval_guide",
+    "fwc_keys_guide"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "crevalle_jack": {
+   "affinity": {
+    "seagrass": 0.3,
+    "oyster": 0.2,
+    "marsh_edge": 0.4,
+    "docks": 0.5,
+    "bridges": 0.8,
+    "hard_structure": 0.6,
+    "inlet": 1.0,
+    "channel_edge": 0.7
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 2,
+    "opt_max": 25,
+    "max": 60
+   },
+   "cold_trigger_f": 64,
+   "seasonal": [
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "SE"
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "bridges": 0.8
+     },
+     "why": "Jacks tear into the fall mullet run at Atlantic inlets."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "BIGBEND",
+      "PAN"
+     ],
+     "affinity_override": {
+      "docks": 0.6,
+      "channel_edge": 0.9,
+      "inlet": 0.6
+     },
+     "depth_ft_override": {
+      "min": 2,
+      "opt_min": 6,
+      "opt_max": 25,
+      "max": 50
+     },
+     "why": "In north Florida winters jacks retreat to deep rivers, canals and warm water outflows."
+    }
+   ],
+   "why": {
+    "seagrass": "Jacks chase bait over flats but do not stay on them.",
+    "oyster": "Oyster bars matter little to roaming jacks.",
+    "marsh_edge": "Jacks push bait against mangrove and marsh shorelines.",
+    "docks": "Jacks patrol docks and seawalls in canals.",
+    "bridges": "Bridges with strong current concentrate bait and jacks.",
+    "hard_structure": "Jetties and seawalls are favorite jack ambush spots.",
+    "inlet": "Inlets are the best bet for jacks, which follow schools of bait in and out with the tide.",
+    "channel_edge": "Jacks run channels and drop-offs chasing bait.",
+    "depth": "Jacks roam from shallow flats to deep passes."
+   },
+   "confidence": "low",
+   "sources": [
+    "flmnh_crevalle",
+    "fwc_tampa_guide",
+    "fwc_duval_guide"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "ladyfish": {
+   "affinity": {
+    "seagrass": 0.6,
+    "oyster": 0.3,
+    "marsh_edge": 0.5,
+    "docks": 0.5,
+    "bridges": 0.7,
+    "hard_structure": 0.4,
+    "inlet": 0.7,
+    "channel_edge": 0.8
+   },
+   "depth_ft": {
+    "min": 0,
+    "opt_min": 2,
+    "opt_max": 10,
+    "max": 30
+   },
+   "cold_trigger_f": 64,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "channel_edge": 1.0,
+      "docks": 0.7,
+      "seagrass": 0.4
+     },
+     "depth_ft_override": {
+      "min": 1,
+      "opt_min": 4,
+      "opt_max": 15,
+      "max": 30
+     },
+     "why": "Ladyfish do not like cold, so in winter they bunch up in deeper channels, canals and river bends.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "affinity_override": {
+      "inlet": 0.9
+     },
+     "why": "Ladyfish head toward the passes in fall, when they spawn offshore.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Ladyfish chase bait over grass flats, often in big schools.",
+    "oyster": "Oyster bars matter little to ladyfish.",
+    "marsh_edge": "Ladyfish feed along mangrove and marsh edges in brackish bays.",
+    "docks": "Lighted docks draw ladyfish at night.",
+    "bridges": "Bridges with current and lights are reliable ladyfish spots.",
+    "hard_structure": "Seawalls and jetties hold some ladyfish.",
+    "inlet": "Ladyfish feed in passes and move toward them in fall.",
+    "channel_edge": "Ladyfish like open channels with moderate current and the bars beside them.",
+    "depth": "Ladyfish are usually in about 2 to 10 feet."
+   },
+   "confidence": "low",
+   "sources": [
+    "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish",
+    "https://myfwc.com/wildlifehabitats/profiles/saltwater/tarpon/ladyfish"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "weakfish": {
+   "affinity": {
+    "seagrass": 0.2,
+    "oyster": 0.4,
+    "marsh_edge": 0.4,
+    "docks": 0.4,
+    "bridges": 0.6,
+    "hard_structure": 0.6,
+    "inlet": 0.9,
+    "channel_edge": 0.9
+   },
+   "depth_ft": {
+    "min": 1,
+    "opt_min": 5,
+    "opt_max": 25,
+    "max": 50
+   },
+   "cold_trigger_f": 58,
+   "seasonal": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "affinity_override": {
+      "inlet": 1.0,
+      "channel_edge": 1.0
+     },
+     "depth_ft_override": {
+      "min": 3,
+      "opt_min": 10,
+      "opt_max": 35,
+      "max": 60
+     },
+     "why": "In winter weakfish move toward the ocean, so the deep water near inlets is the best inshore bet.",
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "KEYS",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ]
+    }
+   ],
+   "why": {
+    "seagrass": "Weakfish use grass less than their spotted trout cousins.",
+    "oyster": "Weakfish feed near oyster bars in the lower river.",
+    "marsh_edge": "Marsh creeks are weakfish nursery areas.",
+    "docks": "Docks near deep water can hold weakfish.",
+    "bridges": "Bridges over deep channels hold weakfish.",
+    "hard_structure": "Jetties near inlets are a known weakfish spot.",
+    "inlet": "Weakfish move between the ocean and the rivers through inlets.",
+    "channel_edge": "Weakfish hold in deep channels and along their edges.",
+    "depth": "Weakfish usually hold deeper than spotted trout, about 5 to 25 feet."
+   },
+   "confidence": "low",
+   "sources": [
+    "fwc_duval_guide"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  },
+  "tripletail": {
+   "affinity": {
+    "seagrass": 0.3,
+    "oyster": 0.2,
+    "marsh_edge": 0.2,
+    "docks": 0.4,
+    "bridges": 0.7,
+    "hard_structure": 0.5,
+    "inlet": 0.6,
+    "channel_edge": 0.8
+   },
+   "depth_ft": {
+    "min": 2,
+    "opt_min": 4,
+    "opt_max": 20,
+    "max": 40
+   },
+   "cold_trigger_f": 68,
+   "seasonal": [
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "BIGBEND"
+     ],
+     "affinity_override": {
+      "inlet": 0.8
+     },
+     "why": "Tripletail show up near inlets and along the coast in spring as the water warms."
+    }
+   ],
+   "why": {
+    "seagrass": "Tripletail float over grass flats near markers and trap floats.",
+    "oyster": "Oyster bars matter little to tripletail.",
+    "marsh_edge": "Marsh edges matter little to tripletail.",
+    "docks": "Some tripletail sit beside dock pilings.",
+    "bridges": "Tripletail float beside bridge pilings and fenders.",
+    "hard_structure": "Tripletail sometimes hold near jetty ends and rock.",
+    "inlet": "Tripletail move in and out near inlets in spring and fall.",
+    "channel_edge": "Channel markers along channel edges are a top tripletail spot.",
+    "depth": "Tripletail usually float near the surface over 4 to 20 feet of water."
+   },
+   "confidence": "low",
+   "sources": [
+    "fwc_tripletail",
+    "gcfi_tripletail"
+   ],
+   "seagrass_inside": {
+    "dense": 1.0,
+    "patchy": 1.0
+   }
+  }
+ },
+ "skipped_species": {
+  "spanish_mackerel": "Open-water schooling fish that follow bait and clean water; inside estuaries they show up near inlets and bridges only when bait and warm, clear water push in. A fixed habitat map adds little beyond 'near an inlet in deep, salty water'. Use the inlet distance plus SST from hotspot-rules.json instead.",
+  "bluefish": "Roaming schools that chase bait in the surf and at inlets, mostly in winter on the Atlantic side. Not tied to estuary habitat; score by inlet distance and season from hotspot-rules.json if at all.",
+  "southern_kingfish": "Whiting are a surf and beach species on sandy bottom. The scored cells are estuary, river, ICW and inlet water, which is mostly outside their habitat.",
+  "striped_mullet": "Mullet are everywhere in Florida estuaries and are mostly bait, caught with cast nets rather than targeted with a map. Use the fall mullet run (Sep to Dec, toward inlets) as a forage bonus for snook, tarpon, redfish and jacks instead."
+ },
+ "new_sources": {
+  "fs_trout_regional": "https://floridasportsman.com/editorial/regional-seatrout-winter-tactics/397948",
+  "fs_trout_deep": "https://www.floridasportsman.com/editorial/deep-for-winter-trout/396524",
+  "ifas_sheepshead": "https://blogs.ifas.ufl.edu/charlotteco/?p=3697",
+  "fs_sheepshead": "https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302",
+  "fs_winter_inshore": "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
+  "fs_fall_redfish": "https://www.floridasportsman.com/editorial/fall-redfish-florida/533539",
+  "ifas_snook": "https://blogs.ifas.ufl.edu/sarasotaco/2025/08/28/snook-of-florida-the-common-snook-ecology-and-regulations/",
+  "flmnh_ladyfish": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish",
+  "fwc_ladyfish": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tarpon/ladyfish",
+  "usfws_hsi_flounder": "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
+  "fs_black_drum": "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439",
+  "mahoney2018_edge": "https://par.nsf.gov/servlets/purl/10075876"
+ }
+}

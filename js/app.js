@@ -9,6 +9,7 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
+import { initInshore } from './inshore.js';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -191,7 +192,7 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
-let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -201,7 +202,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: () => { hotspots?.refresh?.(); },
+    onChange: () => { hotspots?.refresh?.(); inshore?.refresh?.(); },
   });
   sat.renderControls($('#sat-controls'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -229,7 +230,18 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    // zoomed-in inshore detail (bays, rivers, ICW) for trout, redfish, sheepshead and other inshore fish
+    try {
+      inshore = await initInshore(map, {
+        hotspots,
+        beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
+        getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
+      });
+    } catch (e) { console.warn('inshore hot spots unavailable', e); }
     initTopSpots(map, {
+      extraSpots: () => inshore?.spots || [],
+      onExtraChange: (fn) => inshore?.onChange(fn),
+      extraHint: () => inshore?.hint() || '',
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -264,7 +276,7 @@ function initBreaksAndRoute() {
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, route, getHotspots: () => hotspots });
+  Object.assign(window.hotspot, { breaks, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 async function loadData() {
@@ -603,6 +615,7 @@ const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.roun
 
 async function showInfo(at, structure, zone, hard, wpt, brk) {
   const depth = depthAt(at.lon, at.lat);
+  const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
     : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
@@ -610,7 +623,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
-      <dt>Depth</dt><dd>${depth ? `~${depth.toLocaleString()} ft` : 'Land or no data'}</dd>
+      <dt>Depth</dt><dd>${depth && !(depth < 40 && chartFt != null) ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
@@ -634,7 +647,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
   togglePanel('info-sheet', true);
   if (hotspots) {
     try {
-      const hs = await hotspots.explainAt(at.lon, at.lat);
+      const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;
+      if (ins && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', ins.html);
+      const hs = await hotspots.explainAt(at.lon, at.lat, ins?.ids || null);
       if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
