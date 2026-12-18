@@ -49,7 +49,7 @@ body.hc .sat-badge { background: #000; color: #ffff00; border: 2px solid #ffff00
   background: rgba(11, 61, 92, .88); color: #fff; border-radius: 99px; font-weight: 600; font-size: .9rem;
 }
 .sat-fade-row { display: flex; align-items: center; gap: 10px; }
-.sat-fade-row span { min-width: 3.2em; }
+.sat-fade-row span { min-width: 5.2em; white-space: nowrap; }
 .sat-fade-row input[type=range] { width: min(240px, 40vw); height: 36px; accent-color: #ff7a00; }
 body.hc .sat-fade { background: #000; color: #ffff00; border: 2px solid #ffff00; }
 body.hc .sat-fade-row input[type=range] { accent-color: #ffff00; }

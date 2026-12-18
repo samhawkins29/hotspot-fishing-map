@@ -140,3 +140,12 @@ body.hc .safety-terms a { color: #ffff00; }
 .safety-ok { width: 100%; min-height: 60px; border: none; border-radius: var(--radius); background: var(--accent); color: #000; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
 body.hc .safety { border: 3px solid #ffff00; }
 body.hc .safety-links a { border-color: #ffff00; }
+
+/* UI review fixes (2026-12-18) */
+.tb-btn { line-height: 1.1; }
+#btn-layers { flex: none; }                         /* two-line labels stay inside the button (portrait, Sun mode) */
+#footer a { display: inline-block; min-height: 32px; line-height: 24px; }
+@media (orientation: portrait) and (max-width: 900px) {
+  .tb-right { gap: 6px; }
+  .tb-btn { padding: 0 8px; }
+}

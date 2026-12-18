@@ -103,3 +103,6 @@ body.hc .sp-dot { border-color: #000; }
 .sp-item.sp-sub { margin-left: 34px; border-left: 3px solid #9fb3bf; padding-left: 10px; }
 .sp-hint { display: block; font-size: .82rem; font-weight: 400; color: var(--muted, #5a6b75); line-height: 1.25; }
 body.hc .sp-item.sp-sub { border-color: #ffff00; }
+
+/* Keep list rows from peeking above the sticky search box when the panel scrolls */
+.panel .sp-search { top: -10px; padding-top: 14px; }

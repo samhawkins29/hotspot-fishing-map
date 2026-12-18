@@ -22,6 +22,9 @@ showSafetyNote();
 const START_CENTER = [-81.4, 30.4]; // Mayport
 // Bounds centered on Mayport, wide enough to reach the Gulf Stream.
 const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
+// Tall (portrait) screens: the wide box above zooms out to Georgia-Tampa, so frame just the coast to the Gulf Stream.
+const START_BOUNDS_TALL = [[-81.75, 29.7], [-79.45, 31.1]];
+const isTall = () => window.innerHeight > window.innerWidth;
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
 const CHART_WMS =
@@ -132,7 +135,7 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 
 const map = new maplibregl.Map({
   container: 'map',
-  bounds: START_BOUNDS,
+  bounds: isTall() ? START_BOUNDS_TALL : START_BOUNDS,
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,

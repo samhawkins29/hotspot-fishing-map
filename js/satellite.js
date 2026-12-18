@@ -379,7 +379,7 @@ export function initSatellite(map, opts = {}) {
   // Small on-map "see-through" slider for whichever water layers are on.
   const fadeEls = new Set();
   function renderFade(el) {
-    const rows = [['sst', 'Temp'], ['chl', 'Color']].filter(([id]) => layerState[id].on);
+    const rows = [['sst', 'Temp', 'Fade temp'], ['chl', 'Color', 'Fade color']].filter(([id]) => layerState[id].on);
     el.hidden = !rows.length;
     const key = rows.map(([id]) => id).join(',');
     if (el.dataset.key === key) {
@@ -387,8 +387,8 @@ export function initSatellite(map, opts = {}) {
       return;
     }
     el.dataset.key = key;
-    el.innerHTML = rows.map(([id, label]) => `
-      <label class="sat-fade-row"><span>${label}</span>
+    el.innerHTML = rows.map(([id, label, short]) => `
+      <label class="sat-fade-row"><span>${short}</span>
         <input type="range" min="10" max="100" step="5" data-id="${id}" value="${Math.round(layerState[id].opacity * 100)}" aria-label="${label} layer strength"></label>`).join('');
     el.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
       layerState[r.dataset.id].opacity = Number(r.value) / 100; save(); applyVisibility();
