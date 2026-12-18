@@ -27,6 +27,12 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 - One searchable panel for every layer and species
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
+## Trolling breaks and route
+
+- **Trolling breaks**: lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
+- **Trolling route (wahoo line)**: an automatic run through the best hot spots and breaks on screen, from the nearest inlet (Mayport when it is in view, or your GPS position) to the nearest inlet at the end. Zoom in for a short run, zoom out for a longer one. Legs show distance and true bearing and are routed around land. Card controls: start, end, run length slider, S-turns (about 20° each side across the edge). Save or share it as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
+- `node dev/route-check.mjs` checks the planner (stops, budget, S-turns, Mayport to Tampa stays in water).
+
 Coming next: draw-a-box offline download and install steps (step 4).
 
 ## Satellite data job

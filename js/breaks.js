@@ -1,0 +1,91 @@
+// Trolling breaks: lines where the water temperature changes 3 °F or more within
+// about 5 nm, built in CI by tools/sst_breaks.py (data/sat/breaks_latest.json).
+// const br = initBreaks(map, { beforeLayerId, base });
+//   br.item       panel row (toggle + opacity)
+//   br.refresh(manifest)  reload when the satellite manifest changes
+//   br.features   current GeoJSON features
+//   br.describe(props)    HTML for the tap sheet
+const SRC = 'breaks';
+const KEY_F = 77;
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export function initBreaks(map, opts = {}) {
+  const base = opts.base || 'data/sat/';
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.breaks.v1')) || {}; } catch { return {}; } })();
+  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null };
+  const listeners = new Set();
+  const save = () => { try { localStorage.setItem('hotspot.breaks.v1', JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
+
+  const color = ['interpolate', ['linear'], ['get', 'dT'], 3, '#ffe100', 4, '#ff9d00', 5, '#ff2d00', 7, '#b0003a'];
+  function ensureLayers() {
+    if (map.getSource(SRC)) return;
+    map.addSource(SRC, { type: 'geojson', data: state.fc });
+    const before = opts.beforeLayerId && map.getLayer(opts.beforeLayerId) ? opts.beforeLayerId : undefined;
+    const lineFilter = (minor) => (minor
+      ? ['all', ['!', ['get', 'key']], ['!=', ['%', ['get', 't'], 2], 0]]
+      : ['any', ['get', 'key'], ['==', ['%', ['get', 't'], 2], 0]]);
+    // dark casing so the lines read over SST colors and in sunlight
+    map.addLayer({ id: 'breaks-casing', type: 'line', source: SRC, layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#000', 'line-opacity': 0.55, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 6, 3], 10, ['case', ['get', 'key'], 8, 5]] } }, before);
+    // odd degrees only from zoom 8 so a tight break doesn't turn into a solid band when zoomed out
+    map.addLayer({ id: 'breaks-line-minor', type: 'line', source: SRC, minzoom: 8, filter: lineFilter(true), layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.8, 11, 3] } }, before);
+    map.addLayer({ id: 'breaks-line', type: 'line', source: SRC, filter: lineFilter(false), layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': ['case', ['get', 'key'], '#ffffff', color], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 3, 1.6], 10, ['case', ['get', 'key'], 4.5, 3]],
+        'line-dasharray': ['case', ['get', 'key'], ['literal', [2, 1]], ['literal', [1, 0]]] } }, before);
+    map.addLayer({ id: 'breaks-label', type: 'symbol', source: SRC, minzoom: 7.5, filter: ['any', ['get', 'key'], ['>=', ['zoom'], 9.5]],
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 300, 'text-field': ['concat', ['to-string', ['get', 't']], '°'],
+        'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'key'], 16, 13], 'text-max-angle': 40 },
+      paint: { 'text-color': '#000', 'text-halo-color': ['case', ['get', 'key'], '#ffffff', '#ffe9a8'], 'text-halo-width': 2.2 } }, before);
+    apply();
+  }
+  const LAYERS = [['breaks-casing', 'line-opacity', 0.55], ['breaks-line-minor', 'line-opacity', 1], ['breaks-line', 'line-opacity', 1], ['breaks-label', 'text-opacity', 1]];
+  function apply() {
+    for (const [id, prop, f] of LAYERS) {
+      if (!map.getLayer(id)) continue;
+      map.setLayoutProperty(id, 'visibility', state.on ? 'visible' : 'none');
+      map.setPaintProperty(id, prop, state.opacity * f);
+    }
+  }
+
+  async function refresh(manifest) {
+    const p = manifest?.products?.breaks;
+    const it = p?.items?.[0];
+    if (!it?.file) return;
+    if (it.file === state.file && it.time === state.info?.time && state.fc.features.length) return;
+    try {
+      const res = await fetch(base + it.file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      state.fc = await res.json();
+      state.file = it.file; state.info = it;
+      ensureLayers();
+      map.getSource(SRC).setData(state.fc);
+      listeners.forEach((fn) => fn());
+    } catch (e) { console.warn('breaks unavailable', e); }
+  }
+
+  function describe(p) {
+    const strong = p.dT >= 5 ? 'Strong break' : 'Break';
+    let h = `<h3>🌡 ${strong}: ${esc(p.t)}°F line</h3>`;
+    h += `<p>Water changes about <strong>${esc(p.dT)}°F within ~5 nm</strong> here. Bait and pelagics stack up along edges like this; troll along it and weave across it.</p>`;
+    if (p.key) h += `<p><strong>This is the ${KEY_F}°F line.</strong> Local captains key wahoo and other blue-water fish on water right around ${KEY_F}°F.</p>`;
+    if (state.info?.time) h += `<p class="small muted">From the latest satellite temperature (${esc(new Date(state.info.time).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}). Breaks move a few miles a day.</p>`;
+    return h;
+  }
+
+  const item = {
+    id: 'breaks', label: 'Trolling breaks',
+    get on() { return state.on; },
+    get opacity() { return state.opacity; },
+    setOn(v) { state.on = !!v; save(); ensureLayers(); apply(); },
+    setOpacity(v) { state.opacity = Math.max(0, Math.min(1, v)); save(); apply(); },
+  };
+
+  return {
+    item, refresh, describe,
+    get features() { return state.fc.features; },
+    get info() { return state.info; },
+    onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    swatches: [{ label: '3°F', color: '#ffe100', line: true }, { label: '5°F+', color: '#ff2d00', line: true }, { label: '77° line', color: '#ffffff', line: true }],
+  };
+}
