@@ -11,41 +11,41 @@ const depthAt = (lon, lat) => {
   const y = Math.round((hdr.north - lat) / (hdr.north - hdr.south) * (hdr.height - 1));
   return dep[y * hdr.width + x];
 };
-const isWater = (lon, lat) => depthAt(lon, lat) >= 12;
-let t0 = performance.now();
-const graph = makeWaterGraph(isWater);
-console.log('graph ms', Math.round(performance.now() - t0));
+const deeper = (ft) => (lon, lat) => depthAt(lon, lat) >= ft;
+const isWater = deeper(12), isDeep = deeper(100);
+const graph = makeWaterGraph(isWater), graphDeep = makeWaterGraph(isDeep, 0);
 const mayport = INLETS.find((i) => i.id === 'mayport');
 let fails = 0;
 const check = (name, ok) => { console.log(ok ? 'PASS' : 'FAIL', name); if (!ok) fails++; };
+const segShallow = (pts, pred) => {
+  let bad = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], n = Math.ceil(distNm(a, b) / 0.25);
+    for (let k = 0; k <= n; k++) if (!pred(a.lon + (b.lon - a.lon) * k / n, a.lat + (b.lat - a.lat) * k / n)) bad++;
+  }
+  return bad;
+};
 
-// 1. zoomed in off Mayport
+// random spots off NE Florida, shallow and deep mixed
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const c1 = [];
-for (let i = 0; i < 40; i++) c1.push({ lon: -81.3 + Math.random() * 0.6, lat: 30.2 + Math.random() * 0.4, value: Math.random(), kind: i % 2 ? 'hotspot' : 'break', label: 'spot ' + i, axis: 20 });
-t0 = performance.now();
-let r = planRoute({ start: mayport, end: 'nearest', inlets: INLETS, candidates: c1, maxStops: 5, minSepNm: 3, isWater, graph });
-console.log('ms', Math.round(performance.now() - t0), r.stops, 'stops', r.totalNm.toFixed(1), 'nm, end', r.endName);
-r.legs.forEach((l) => console.log('  ', l.kind, l.from, '->', l.to, l.nm.toFixed(1), Math.round(l.brg)));
-check('5 stops near Mayport', r.stops === 5 && !r.unreachable);
-check('route starts at Mayport', r.points[0].name === 'START' && r.points[0].lon === mayport.lon);
+for (let i = 0; i < 60; i++) c1.push({ lon: -81.3 + rnd() * 1.2, lat: 30.0 + rnd() * 0.8, value: rnd(), kind: i % 2 ? 'hotspot' : 'break', label: 'spot ' + i, axis: 20 });
+const base = { origin: mayport, candidates: c1, maxStops: 5, minSepNm: 3, isWater, graph, isDeep, graphDeep };
 
-// 2. budget
-r = planRoute({ start: mayport, end: 'start', inlets: INLETS, candidates: c1, maxStops: 10, maxNm: 30, minSepNm: 2, isWater, graph });
-check(`budget 30 nm respected (${r.totalNm.toFixed(1)})`, r.totalNm <= 31 && r.points.at(-1).desc === mayport.name);
+let r = planRoute(base);
+console.log(r.stops, 'stops, line', r.totalNm.toFixed(1), 'nm, run out', r.runIn.nm.toFixed(1), 'nm');
+check('stops found', r.stops >= 3 && !r.unreachable);
+check('line does not include the inlet', r.points.every((p) => distNm(p, mayport) > 1) && r.points[0].kind !== 'start');
+check('run out starts at Mayport', r.runIn.path[0].lon === mayport.lon && r.runIn.path.at(-1).lon === r.points[0].lon);
+check(`every line point is 100 ft+ (${r.points.filter((p) => !isDeep(p.lon, p.lat)).length} shallow)`, r.points.every((p) => isDeep(p.lon, p.lat)));
+check(`line legs stay in 100 ft+ (${segShallow(r.points, isDeep)} shallow samples)`, segShallow(r.points, isDeep) === 0);
+check('line starts at the end nearest the inlet', distNm(mayport, r.points[0]) <= distNm(mayport, r.points.at(-1)));
 
-// 3. S-turns
-r = planRoute({ start: mayport, end: 'start', inlets: INLETS, candidates: c1, maxStops: 3, minSepNm: 3, isWater, graph, sTurns: { lengthNm: 3, swingNm: 0.4, zigs: 6 } });
-check(`S-turns add points (${r.points.length})`, r.points.filter((p) => p.kind === 's').length >= 9);
+r = planRoute({ ...base, maxStops: 10, maxNm: 20 });
+check(`line budget 20 nm respected (${r.totalNm.toFixed(1)})`, r.totalNm <= 20.5);
 
-// 4. Atlantic to Gulf goes around the Keys, not over land
-const tampa = INLETS.find((i) => i.id === 'tampa');
-t0 = performance.now();
-r = planRoute({ start: mayport, end: tampa, inlets: INLETS, candidates: [{ lon: -80.0, lat: 26.5, value: 1, kind: 'break', label: 'off Palm Beach' }], maxStops: 1, minSepNm: 1, isWater, graph });
-console.log('ms', Math.round(performance.now() - t0), r.totalNm.toFixed(0), 'nm', r.points.length, 'points; min lat', Math.min(...r.points.map((p) => p.lat)).toFixed(2));
-let land = 0;
-for (let i = 1; i < r.points.length; i++) {
-  const a = r.points[i - 1], b = r.points[i], n = Math.ceil(distNm(a, b) / 0.25);
-  for (let k = 1; k < n; k++) { const t = k / n; if (distNm(a, b) * Math.min(t, 1 - t) < 0.8) continue; if (!isWater(a.lon + (b.lon - a.lon) * t, a.lat + (b.lat - a.lat) * t)) { land++; console.log('land', i, a.name, b.name, (a.lon + (b.lon - a.lon) * t).toFixed(3), (a.lat + (b.lat - a.lat) * t).toFixed(3)); } }
-}
-check(`Mayport -> Tampa stays in water (${land} land samples)`, land === 0 && Math.min(...r.points.map((p) => p.lat)) < 25);
+r = planRoute({ ...base, maxStops: 3, sTurns: { lengthNm: 5.5, swingNm: 0.5, zigs: 2 } });
+const sp = r.points.filter((p) => p.kind === 's');
+check(`S-turns present and all 100 ft+ (${sp.length})`, sp.length >= 6 && sp.every((p) => isDeep(p.lon, p.lat)));
+check(`S-turn legs stay in 100 ft+ (${segShallow(r.points, isDeep)})`, segShallow(r.points, isDeep) === 0);
 process.exit(fails ? 1 : 0);

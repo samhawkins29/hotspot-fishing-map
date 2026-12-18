@@ -226,11 +226,14 @@ export async function initHotspots(map, opts = {}) {
     get selected() { return [...state.selected]; },
     get month() { return state.month; },
     get lastStats() { return state.last ? { ms: state.last.ms, ids: state.last.ids } : null; },
+    /** Shallowest depth (ft) the rules allow for a fish, or null. */
+    depthMin(id) { const v = C.byId[id]?.raw?.depth_ft?.min; return typeof v === 'number' ? v : null; },
+    speciesName(id) { return C.byId[id]?.common || id; },
     // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
     scoreGrid() {
       const r = state.last;
       if (!r || !state.selected.size || !state.on) return null;
-      return { grid: GRID, score: r.score, best: r.best, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
+      return { grid: GRID, score: r.score, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
     },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },
     toggleSpecies(id, v) {

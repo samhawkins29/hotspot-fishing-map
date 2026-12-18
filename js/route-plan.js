@@ -1,14 +1,16 @@
 // Route planner (no DOM, so it can be tested in Node).
 //
-// planRoute(opts) -> { points, legs, totalNm, stops, endName }
-//   opts.start      { lon, lat, name }
-//   opts.end        'nearest' (closest inlet to the last stop) | 'start' | { lon, lat, name }
-//   opts.inlets     [{ lon, lat, name }]  candidates for end = 'nearest'
+// planRoute(opts) -> { points, legs, runIn, totalNm, stops, startName }
+//   The result is the trolling line only (first stop to last stop); runIn is the
+//   separate run out from the inlet to the first stop, which is not part of points.
+//   opts.origin     { lon, lat, name }  inlet or boat position the line should start near
 //   opts.candidates [{ lon, lat, value 0..1, kind: 'hotspot'|'break', label, axis? (deg) }]
 //   opts.maxStops   number of fishing stops
-//   opts.maxNm      run length budget in nm (Infinity = no limit)
+//   opts.maxNm      trolling-line length budget in nm (Infinity = no limit)
 //   opts.minSepNm   minimum spacing between stops
-//   opts.isWater(lon, lat) -> bool
+//   opts.isWater(lon, lat) -> bool   navigable water (for the run out)
+//   opts.isDeep(lon, lat)  -> bool   deep enough for the target fish (stops, S-turns, legs)
+//   opts.deepFor(c) -> predicate   optional stricter depth test for one stop (its fish's floor)
 //   opts.sTurns     { lengthNm, swingNm, zigs } or null
 //   opts.axisAt(lon, lat) -> deg | null   direction of the temperature edge (for S-turns)
 //
@@ -52,7 +54,7 @@ const WG = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.04 };
 WG.w = Math.round((WG.east - WG.west) / WG.step) + 1;
 WG.h = Math.round((WG.north - WG.south) / WG.step) + 1;
 
-export function makeWaterGraph(isWater) {
+export function makeWaterGraph(isWater, endSlackNm = 0.8) {
   const n = WG.w * WG.h;
   const water = new Uint8Array(n);
   for (let y = 0; y < WG.h; y++) {
@@ -134,7 +136,7 @@ export function makeWaterGraph(isWater) {
     let k = 0;
     while (k < raw.length - 1) {
       let j = raw.length - 1;
-      while (j > k + 1 && crossesLand(raw[k], raw[j], isWater, k === 0 || j === raw.length - 1 ? 0.8 : 0)) j--;
+      while (j > k + 1 && crossesLand(raw[k], raw[j], isWater, k === 0 || j === raw.length - 1 ? endSlackNm : 0)) j--;
       out.push(raw[j]);
       k = j;
     }
@@ -194,119 +196,121 @@ export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {
   for (let k = 0; k <= zigs; k++) {
     const along = -lengthNm / 2 + (k * lengthNm) / zigs;
     const side = k % 2 === 0 ? -swingNm : swingNm;
-    const q = offset(offset(p, ax, along), ax + 90, side);
-    if (isWater(q.lon, q.lat)) pts.push(q);
+    const c = offset(p, ax, along);
+    // keep each turn at or past the depth floor: pull it toward the edge line, else drop it
+    for (const f of [1, 0.75, 0.5, 0.25, 0]) {
+      const q = offset(c, ax + 90, side * f);
+      if (isWater(q.lon, q.lat)) { pts.push(q); break; }
+    }
   }
   return { pts, axis: ax };
 }
 
 export function planRoute(o) {
-  const isWater = o.isWater || (() => true);
-  const graph = o.graph || makeWaterGraph(isWater);
+  const isWater = o.isWater || (() => true);     // any boat water: the run out from the inlet
+  const isDeep = o.isDeep || isWater;            // the trolling line: at or deeper than the fish's depth floor
+  const gWater = o.graph || makeWaterGraph(isWater);
+  const gDeep = o.graphDeep || (o.isDeep ? makeWaterGraph(isDeep, 0) : gWater);
   const sCfg = o.sTurns || null;
   const sLen = sCfg ? sCfg.zigs * Math.hypot(sCfg.lengthNm / sCfg.zigs, 2 * sCfg.swingNm) : 0;
   const maxNm = o.maxNm ?? Infinity;
+  const origin = o.origin || o.start;
 
   const memo = new Map();
-  const key = (a, b) => `${a.lon.toFixed(4)},${a.lat.toFixed(4)}|${b.lon.toFixed(4)},${b.lat.toFixed(4)}`;
-  function leg(a, b) {
-    const k = key(a, b);
+  const key = (a, b, t) => `${t}${a.lon.toFixed(4)},${a.lat.toFixed(4)}|${b.lon.toFixed(4)},${b.lat.toFixed(4)}`;
+  function leg(a, b, deep = true) {
+    const pred = deep ? isDeep : isWater, g = deep ? gDeep : gWater, slack = deep ? 0 : 0.8, t = deep ? 'd' : 'w';
+    const k = key(a, b, t);
     if (memo.has(k)) return memo.get(k);
     let r;
-    if (!crossesLand(a, b, isWater)) r = { nm: distNm(a, b), path: [a, b] };
+    if (!crossesLand(a, b, pred, slack)) r = { nm: distNm(a, b), path: [a, b] };
     else {
-      const p = graph.path(a, b);
-      r = p ? { nm: p.slice(1).reduce((s, q, i) => s + distNm(p[i], q), 0), path: p } : { nm: Infinity, path: null };
+      const p = g.path(a, b);
+      r = p ? { nm: p.slice(1).reduce((sum, q, i) => sum + distNm(p[i], q), 0), path: p } : { nm: Infinity, path: null };
     }
     memo.set(k, r);
-    memo.set(key(b, a), { nm: r.nm, path: r.path && [...r.path].reverse() });
+    memo.set(key(b, a, t), { nm: r.nm, path: r.path && [...r.path].reverse() });
     return r;
   }
-  const d = (a, b) => leg(a, b).nm;
+  const d = (a, b) => leg(a, b).nm;            // between stops, in deep water
+  const dIn = (b) => leg(origin, b, false).nm; // run out from the inlet
 
-  const pool = selectCandidates(o.candidates.filter((c) => isWater(c.lon, c.lat)), o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
-  const start = o.start;
-  const fixedEnd = o.end === 'start' ? start : (o.end && typeof o.end === 'object' ? o.end : null);
-  const inlets = o.inlets || [];
-  const nearestInlet = (p) => {
-    let best = null, bd = Infinity;
-    const near = [...inlets].sort((a, b) => distNm(p, a) - distNm(p, b)).slice(0, 4);
-    for (const q of near) { const x = d(p, q); if (x < bd) { bd = x; best = q; } }
-    return best ? { inlet: best, nm: bd } : { inlet: start, nm: d(p, start) };
-  };
+  const deepFor = (c) => (o.deepFor ? o.deepFor(c) : isDeep);
+  const pool = selectCandidates(o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat)), o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
 
-  // greedy insertion by value per added mile, inside the budget
-  const route = fixedEnd ? [start, fixedEnd] : [start];
+  // Greedy insertion by value per added mile. The run out counts toward the order
+  // (so the line starts near the inlet) but not toward the trolling-line budget.
+  const stops = [];
+  const trollLen = () => stops.slice(1).reduce((sum, q, i) => sum + d(stops[i], q), 0);
+  let troll = 0;
   const used = new Set();
-  const total = () => route.slice(1).reduce((s, q, i) => s + d(route[i], q), 0);
-  let cur = 0;
-  while (route.length - (fixedEnd ? 2 : 1) < o.maxStops) {
+  while (stops.length < o.maxStops) {
     let best = null;
     for (let ci = 0; ci < pool.length; ci++) {
       if (used.has(ci)) continue;
       const c = pool[ci];
-      const lastPos = fixedEnd ? route.length - 1 : route.length;
-      for (let k = 1; k <= lastPos; k++) {
-        const prev = route[k - 1], next = route[k];
-        const add = next ? d(prev, c) + d(c, next) - d(prev, next) : d(prev, c);
-        if (!Number.isFinite(add)) continue;
-        // budget includes S-turns and (for open routes) the run home from the last stop
-        let home = 0;
-        if (!fixedEnd) home = next ? nearestInlet(route[route.length - 1]).nm : nearestInlet(c).nm;
-        if (cur + add + sLen * (used.size + 1) + home > maxNm) continue;
-        const score = (c.value * c.value) / (add + 2);
-        if (!best || score > best.score) best = { score, ci, k, add };
+      if (!Number.isFinite(dIn(c))) continue;
+      for (let k = 0; k <= stops.length; k++) {
+        const prev = stops[k - 1], next = stops[k];
+        let addTroll, addAll;
+        if (!prev) {
+          addTroll = next ? d(c, next) : 0;
+          addAll = dIn(c) + addTroll - (next ? dIn(next) : 0);
+        } else {
+          addTroll = next ? d(prev, c) + d(c, next) - d(prev, next) : d(prev, c);
+          addAll = addTroll;
+        }
+        if (!Number.isFinite(addTroll) || !Number.isFinite(addAll)) continue;
+        if (troll + addTroll + sLen * (stops.length + 1) > maxNm) continue;
+        const score = (c.value * c.value) / (Math.max(0, addAll) + 2);
+        if (!best || score > best.score) best = { score, ci, k, addTroll };
       }
     }
     if (!best) break;
-    route.splice(best.k, 0, pool[best.ci]);
+    stops.splice(best.k, 0, pool[best.ci]);
     used.add(best.ci);
-    cur += best.add;
+    troll += best.addTroll;
   }
-  // 2-opt over the stops (endpoints fixed)
-  const lo = 1, hi = fixedEnd ? route.length - 2 : route.length - 1;
+  // 2-opt on the open line, then start it from the end nearest the inlet
+  const cost = (arr) => (arr.length ? dIn(arr[0]) : 0) + arr.slice(1).reduce((sum, q, i) => sum + d(arr[i], q), 0);
   for (let pass = 0, improved = true; improved && pass < 20; pass++) {
     improved = false;
-    for (let i = lo; i < hi; i++) {
-      for (let j = i + 1; j <= hi; j++) {
-        const a = route[i - 1], b = route[i], c = route[j], e = route[j + 1];
-        const before = d(a, b) + (e ? d(c, e) : 0);
-        const after = d(a, c) + (e ? d(b, e) : 0);
-        if (after + 1e-6 < before) { route.splice(i, j - i + 1, ...route.slice(i, j + 1).reverse()); improved = true; }
+    for (let i = 0; i < stops.length - 1; i++) {
+      for (let j = i + 1; j < stops.length; j++) {
+        const trial = [...stops.slice(0, i), ...stops.slice(i, j + 1).reverse(), ...stops.slice(j + 1)];
+        if (cost(trial) + 1e-6 < cost(stops)) { stops.splice(0, stops.length, ...trial); improved = true; }
       }
     }
   }
-  let endName;
-  if (!fixedEnd) {
-    const last = route[route.length - 1];
-    const ni = nearestInlet(last);
-    route.push(ni.inlet);
-    endName = ni.inlet.name;
-  } else endName = fixedEnd.name;
-  cur = total();
+  if (stops.length > 1 && dIn(stops[stops.length - 1]) < dIn(stops[0])) stops.reverse();
+  troll = trollLen();
 
-  // expand into waypoints: stops become S-turn runs when asked
+  // expand into the trolling line: stops become S-turn runs when asked
   const points = [];
   const legs = [];
-  const stops = route.slice(1, -1);
-  let prevPt = start;
-  points.push({ ...start, kind: 'start', name: 'START', desc: start.name });
+  let prevPt = null;
   const pushPath = (path, toName) => {
-    for (let i = 1; i < path.length - 1; i++) points.push({ ...path[i], kind: 'turn', name: `TURN`, desc: `Turn to stay in deep water toward ${toName}` });
+    for (let i = 1; i < path.length - 1; i++) points.push({ ...path[i], kind: 'turn', name: 'TURN', desc: `Turn to stay in deep water toward ${toName}` });
   };
+  let runIn = null;
   stops.forEach((s, idx) => {
     const n = idx + 1;
     const tag = (s.kind === 'break' ? 'BRK' : 'HS') + n;
-    const lg = leg(prevPt, s);
     let entry = s, exit = s, sPts = null;
     if (sCfg) {
-      const ax = s.axis ?? (o.axisAt ? o.axisAt(s.lon, s.lat) : null) ?? bearing(prevPt, s);
-      const st = sTurns(s, ax, sCfg, prevPt, isWater);
+      const approach = prevPt || origin;
+      const ax = s.axis ?? (o.axisAt ? o.axisAt(s.lon, s.lat) : null) ?? bearing(approach, s);
+      const st = sTurns(s, ax, sCfg, approach, deepFor(s));
       if (st.pts.length >= 3) { sPts = st.pts; entry = sPts[0]; exit = sPts[sPts.length - 1]; }
     }
-    const lgIn = sPts ? leg(prevPt, entry) : lg;
-    legs.push({ from: points[points.length - 1].desc || points[points.length - 1].name, to: s.label, toTag: tag, nm: lgIn.nm, brg: bearing(prevPt, lgIn.path ? lgIn.path[1] : entry), path: lgIn.path, kind: 'run' });
-    if (lgIn.path) pushPath(lgIn.path, tag);
+    if (!prevPt) {
+      const r = leg(origin, entry, false);
+      runIn = { from: origin.name, to: tag, nm: r.nm, brg: bearing(origin, r.path ? r.path[1] : entry), path: r.path };
+    } else {
+      const lg = leg(prevPt, entry);
+      legs.push({ from: points[points.length - 1].name, to: s.label, toTag: tag, nm: lg.nm, brg: bearing(prevPt, lg.path ? lg.path[1] : entry), path: lg.path, kind: 'run' });
+      if (lg.path) pushPath(lg.path, tag);
+    }
     if (sPts) {
       sPts.forEach((q, i) => points.push({ ...q, kind: 's', stop: n, name: `${tag}${String.fromCharCode(65 + i)}`, desc: i === 0 ? `${s.label}: start S-turns` : `S-turn ${i}` }));
       const sNm = sPts.slice(1).reduce((t, q, i) => t + distNm(sPts[i], q), 0);
@@ -316,14 +320,8 @@ export function planRoute(o) {
     }
     prevPt = exit;
   });
-  const end = route[route.length - 1];
-  const lgEnd = leg(prevPt, end);
-  legs.push({ from: points[points.length - 1].name, to: end.name, toTag: 'END', nm: lgEnd.nm, brg: bearing(prevPt, lgEnd.path ? lgEnd.path[1] : end), path: lgEnd.path, kind: 'home' });
-  if (lgEnd.path) pushPath(lgEnd.path, 'END');
-  points.push({ lon: end.lon, lat: end.lat, kind: 'end', name: 'END', desc: end.name });
-  // number the turn points
   let t = 0;
   for (const p of points) if (p.kind === 'turn') p.name = `TURN${++t}`;
-  const totalNm = legs.reduce((s, l) => s + (Number.isFinite(l.nm) ? l.nm : 0), 0);
-  return { points, legs, totalNm, stops: stops.length, endName, startName: start.name, unreachable: legs.some((l) => !Number.isFinite(l.nm)) };
+  const totalNm = legs.reduce((sum, l) => sum + (Number.isFinite(l.nm) ? l.nm : 0), 0);
+  return { points, legs, runIn, totalNm, stops: stops.length, startName: origin.name, unreachable: legs.some((l) => !Number.isFinite(l.nm)) };
 }
