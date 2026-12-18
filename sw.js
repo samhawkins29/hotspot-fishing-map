@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v4-inshore-1';
+const VERSION = 'v8-inshore-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -10,6 +10,7 @@ const MAX_CHART_TILES = 4000;
 const SHELL_FILES = [
   './',
   'index.html',
+  'terms.html',
   'css/app.css',
   'js/app.js',
   'js/geo.js',
@@ -30,8 +31,10 @@ const SHELL_FILES = [
   'css/panel.css',
   'css/topspots.css',
   'js/topspots.js',
+  'js/safety.js',
   'js/hotspot-engine.js',
   'js/inshore.js',
+  'js/cobia-run.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -50,6 +53,8 @@ const CORE_DATA = [
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
   'data/inshore/index.json',
+  'data/cobia-run.json',
+  'data/cobia-run.png',
   'data/sat/manifest.json',
 ];
 

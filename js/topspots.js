@@ -10,7 +10,7 @@ import { distanceNM, bearingDeg } from './geo.js';
 const OUTLINE = 'topspots-outline';
 const PTS = 'topspots-pts';
 const MAX_LIST = 5;
-const MIN_CELLS = 4;          // ignore specks smaller than ~4 cells (~1.5 sq nm)
+const MIN_CELLS = 1;          // a single reef or wreck can be a top spot for bottom fish
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lonOf = (x) => GRID.west + x * GRID.step;
 const latOf = (y) => GRID.north - y * GRID.step;
@@ -25,7 +25,7 @@ export function findZones(score, names, best) {
   if (!n) return { zones: [], mask: null, thr: 0 };
   let acc = 0, p90 = 100;
   for (let s = 100; s >= 0; s--) { acc += hist[s]; if (acc >= n * 0.1) { p90 = s; break; } }
-  const thr = Math.max(75, Math.min(p90, 95));
+  const thr = Math.max(70, Math.min(p90, 80)); // top 10% of scored water, kept between 70 and 80 so every coast gets spots
   const label = new Int32Array(N).fill(-1);
   const zones = [];
   const stack = [];
@@ -39,8 +39,12 @@ export function findZones(score, names, best) {
       cells++; sum += score[j];
       if (score[j] > peak) { peak = score[j]; peakI = j; }
       const x = j % W, y = (j / W) | 0;
-      if (x > 0) visit(j - 1); if (x < W - 1) visit(j + 1);
-      if (y > 0) visit(j - W); if (y < H - 1) visit(j + W);
+      // 8-neighbour so diagonal cells (and reefs a cell apart on the diagonal) join one zone
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const xx = x + dx, yy = y + dy;
+        if (xx >= 0 && yy >= 0 && xx < W && yy < H) visit(yy * W + xx);
+      }
     }
     zones.push({ id, cells, peak: Math.round(peak), mean: sum / cells, lon: lonOf(peakI % W), lat: latOf((peakI / W) | 0),
       fish: names && best ? names[best[peakI]] : null });
@@ -65,10 +69,8 @@ function nearestInlet(lon, lat) {
 
 export function initTopSpots(map, opts) {
   const { hotspots, cardEl, onPick } = opts;
-  let found = { zones: [], mask: null };
   let shown = [];
   let open = true;
-  let lastScore = null;
 
   function ensureLayers() {
     if (!map.getSource(PTS)) map.addSource(PTS, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -84,14 +86,41 @@ export function initTopSpots(map, opts) {
     }
   }
 
-  // (top zones are marked with numbered rings; a cell outline looked blocky up close)
-  function drawOutline() {}
 
+  // Best spots in view: local peaks of the score grid inside the map view, best first,
+  // at least SEP_NM apart. Works the same for wide blue-water zones and single reefs.
+  const SEP_NM = 3, PEAK_R = 3, MIN_SHOW = 55;
   function pickVisible() {
-    const b = map.getBounds();
-    shown = found.zones.filter((z) => b.contains([z.lon, z.lat])).slice(0, MAX_LIST);
+    const g = hotspots.scoreGrid();
+    shown = [];
+    if (g) {
+      const b = map.getBounds(), W = GRID.width, H = GRID.height, sc = g.score;
+      const x0 = Math.max(0, Math.floor((b.getWest() - GRID.west) / GRID.step)), x1 = Math.min(W - 1, Math.ceil((b.getEast() - GRID.west) / GRID.step));
+      const y0 = Math.max(0, Math.floor((GRID.north - b.getNorth()) / GRID.step)), y1 = Math.min(H - 1, Math.ceil((GRID.north - b.getSouth()) / GRID.step));
+      const cand = [];
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const v = sc[y * W + x];
+        if (!(v >= MIN_SHOW)) continue;
+        let peak = true;
+        for (let dy = -PEAK_R; dy <= PEAK_R && peak; dy++) for (let dx = -PEAK_R; dx <= PEAK_R; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= W || yy >= H || (!dx && !dy)) continue;
+          const u = sc[yy * W + xx];
+          if (u > v || (u === v && (dy < 0 || (dy === 0 && dx < 0)))) { peak = false; break; }
+        }
+        if (peak) cand.push([v, x, y]);
+      }
+      cand.sort((a, c) => c[0] - a[0]);
+      for (const [v, x, y] of cand) {
+        const lon = lonOf(x), lat = latOf(y);
+        if (shown.some((z) => distanceNM({ lon, lat }, z) < SEP_NM)) continue;
+        shown.push({ lon, lat, peak: Math.round(v), fish: g.names[g.best[y * W + x]] });
+        if (shown.length >= MAX_LIST) break;
+      }
+    }
     // zoomed in on a bay or river: the detailed inshore spots come first
-    const extra = (opts.extraSpots?.() || []).filter((z) => b.contains([z.lon, z.lat]));
+    const bb = map.getBounds();
+    const extra = (opts.extraSpots?.() || []).filter((z) => bb.contains([z.lon, z.lat]));
     if (extra.length) shown = [...extra, ...shown].slice(0, MAX_LIST);
     shown = shown.map((z, k) => ({ ...z, n: k + 1, from: nearestInlet(z.lon, z.lat) }));
     map.getSource(PTS)?.setData({ type: 'FeatureCollection', features: shown.map((z) => ({
@@ -114,11 +143,11 @@ export function initTopSpots(map, opts) {
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       if (!shown.length && hint) { /* the zoom-in hint says it all */ }
-      else if (!shown.length) h += `<p class="ts-note">${found.zones.length ? 'No top spots in view. Zoom out to see more.' : 'No top-rated water today. Tap the map for scores.'}</p>`;
+      else if (!shown.length) h += `<p class="ts-note">Nothing scores ${MIN_SHOW}+ in view. Zoom out or pan to see more.</p>`;
       else {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
-        h += '<p class="ts-note">Numbered rings mark the top-rated water. Tap a spot to go there.</p>';
+        h += '<p class="ts-note">Best spots in view. Tap one to go there.</p>';
       }
     }
     cardEl.innerHTML = h;
@@ -147,14 +176,6 @@ export function initTopSpots(map, opts) {
   }
 
   function update() {
-    const g = hotspots.scoreGrid();
-    if (!g) {
-      found = { zones: [], mask: null }; lastScore = null;
-      drawOutline(); map.getSource(PTS)?.setData({ type: 'FeatureCollection', features: [] });
-      shown = []; renderCard();
-      return;
-    }
-    if (g.score !== lastScore) { lastScore = g.score; found = findZones(g.score, g.names, g.best); drawOutline(); }
     pickVisible();
     order();
   }
@@ -162,7 +183,7 @@ export function initTopSpots(map, opts) {
   const start = () => { ensureLayers(); update(); };
   if (map.isStyleLoaded()) start(); else map.once('load', start);
   hotspots.onChange(update);
-  map.on('moveend', () => { if (found.zones.length || shown.length) pickVisible(); });
+  map.on('moveend', () => { if (hotspots.selected.length) pickVisible(); });
   opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(); else renderCard(); });
 
   return { update, get spots() { return shown; } };
