@@ -73,7 +73,7 @@ Chart tiles come live from NOAA and are cached as you view them.
 
 ## Base maps
 
-Pick the base map under Layers > Map > **Base map**, or tap **🛰 Satellite** in the top bar to flip between the chart and the last photo you used. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to ~3,000).
+Pick the base map under Layers > Map > **Base map**. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to ~3,000).
 
 | Choice | Source | Freshness | Notes |
 |---|---|---|---|

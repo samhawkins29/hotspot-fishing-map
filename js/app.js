@@ -421,11 +421,12 @@ function satItem(it, extra = {}) {
 
 // Quick on-map buttons for the trolling breaks and the trolling route
 function syncQuick() {
-  $('#btn-basemap').setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
+  $('#btn-basemap')?.setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
 }
-$('#btn-basemap').addEventListener('click', () => {
+// quick chart <-> photo flip, wired only if the page has a #btn-basemap control
+$('#btn-basemap')?.addEventListener('click', () => {
   const mode = (basemap?.mode || settings.basemap.mode) === 'chart' ? (settings.basemap.lastPhoto || 'photo') : 'chart';
   setBasemap(mode);
   syncQuick();
