@@ -7,6 +7,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 ---
 
+## Open pull requests (not live yet)
+
+Move each one into its date below, with the merge time, when it merges.
+
+- [#19](https://github.com/samhawkins29/hotspot-fishing-map/pull/19) Trolling route: pop-open Line settings.
+- [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
+- [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
+- [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) UI fixes from the UI review: portrait start view, "Fade temp" slider label, sticky search gap in the Layers panel, top-bar label overflow, bigger footer Terms link, service worker v12-ui-review-1.
+
 ## 2026-12-18
 
 ### Project docs, this changelog and the fish knowledge base — pending merge
