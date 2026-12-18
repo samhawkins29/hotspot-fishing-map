@@ -12,12 +12,18 @@ import { GRID, compileRules, regionOf, packStructures, explainParts, confName } 
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 
 const LAYER_ID = 'hotspots';
+const STRUCT_MIN = 60; // structures scoring at least this get a ring
 const GROUP_LABELS = {
   offshore_pelagic: 'Offshore (blue water)',
   coastal_pelagic: 'Coastal pelagics',
   reef_bottom: 'Reef and bottom fish',
   inshore: 'Inshore and flats',
 };
+
+// Trolled fish for the trolling route: blue-water pelagics (not swordfish, a deep-drop fish)
+// plus the coastal pelagics that are mainly trolled. Bottom, reef and inshore fish never are.
+const TROLLED = new Set(['king_mackerel', 'spanish_mackerel', 'cero', 'bluefish', 'little_tunny', 'great_barracuda']);
+const NOT_TROLLED = new Set(['swordfish']);
 
 export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
 
@@ -69,8 +75,37 @@ export async function initHotspots(map, opts = {}) {
   // heat map: cool blue (just made the cut) through green and yellow to red (best water)
   const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
+  // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
+  // reef fish hot spot is often a single structure, too small to see in the heat map.
+  const STRUCT_ID = 'hotspot-structs';
+  const heatExpr = ['interpolate', ['linear'], ['get', 's'], ...HEAT_STOPS.flatMap(([t, c]) => [C.minScore + t * (100 - C.minScore), c])];
+  function drawStructs(r) {
+    const feats = [];
+    if (r && state.selected.size && state.on) {
+      const W = GRID.width;
+      for (let k = 0; k < S.n; k++) {
+        const x = Math.round((S.lon[k] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[k]) / GRID.step);
+        if (x < 0 || y < 0 || x >= W || y >= GRID.height) continue;
+        const sc = r.score[y * W + x];
+        if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: Math.round(sc) } });
+      }
+    }
+    const data = { type: 'FeatureCollection', features: feats };
+    if (map.getSource(STRUCT_ID)) map.getSource(STRUCT_ID).setData(data);
+    else {
+      map.addSource(STRUCT_ID, { type: 'geojson', data });
+      map.addLayer({ id: STRUCT_ID, type: 'circle', source: STRUCT_ID, layout: { 'circle-sort-key': ['get', 's'] }, paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 5, 9, 9, 12, 13],
+        'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': heatExpr,
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 10, 4],
+      } });
+    }
+    map.setLayoutProperty(STRUCT_ID, 'visibility', feats.length ? 'visible' : 'none');
+  }
+
   function draw() {
     const r = state.last;
+    drawStructs(r);
     if (!r || !state.selected.size) {
       if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none');
       return;
@@ -186,7 +221,7 @@ export async function initHotspots(map, opts = {}) {
     id: 'hotspots', label: 'Fish hot spots',
     get on() { return state.on; },
     get opacity() { return state.opacity; },
-    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); emit(); },
+    setOn(v) { state.on = !!v; if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', state.on && state.selected.size ? 'visible' : 'none'); drawStructs(state.last); emit(); },
     setOpacity(v) { state.opacity = v; if (map.getLayer(LAYER_ID)) map.setPaintProperty(LAYER_ID, 'raster-opacity', v); },
   };
 
@@ -234,11 +269,22 @@ export async function initHotspots(map, opts = {}) {
     get selected() { return [...state.selected]; },
     get month() { return state.month; },
     get lastStats() { return state.last ? { ms: state.last.ms, ids: state.last.ids } : null; },
+    /** Shallowest depth (ft) the rules allow for a fish, or null. */
+    depthMin(id) { const v = C.byId[id]?.raw?.depth_ft?.min; return typeof v === 'number' ? v : null; },
+    /** True for fish people catch by trolling (the trolling route only shows for these). */
+    isTrolled(id) {
+      const sp = C.byId[id];
+      if (!sp || sp.infoOnly) return false;
+      if (TROLLED.has(id)) return true;
+      if (NOT_TROLLED.has(id)) return false;
+      return sp.group === 'offshore_pelagic';
+    },
+    speciesName(id) { return C.byId[id]?.common || id; },
     // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
     scoreGrid() {
       const r = state.last;
       if (!r || !state.selected.size || !state.on) return null;
-      return { grid: GRID, score: r.score, best: r.best, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
+      return { grid: GRID, score: r.score, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
     },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },
     toggleSpecies(id, v) {
