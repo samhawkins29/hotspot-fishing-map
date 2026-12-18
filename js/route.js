@@ -50,18 +50,32 @@ export function initRoute(map, opts) {
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
   const isWater = deeper(MIN_WATER_FT);
   const graphs = new Map(); // water graph per depth floor
-  const graphFor = (ft) => { if (!graphs.has(ft)) graphs.set(ft, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8)); return graphs.get(ft); };
+  // Waypoints must be at or past the floor. The runs between them may dip up to 10% shallower
+  // (90 ft for wahoo) for a moment: good spots sit right on the drop, and a straight run between
+  // two of them along a 100 ft edge always grazes a little shallower water.
+  const LEG_DIP = 0.9;
+  const legDeeper = (ft) => deeper(ft > MIN_WATER_FT ? Math.round(ft * LEG_DIP) : ft);
+  const graphFor = (ft) => { if (!graphs.has(ft)) graphs.set(ft, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8, legDeeper(ft))); return graphs.get(ft); };
 
-  /** Depth floor for the whole line: the deepest floor among the picked fish, so wahoo keeps
-   *  every leg in 100 ft+ even with shallower fish picked too. Wahoo's 100 ft when none is picked
+  /** Base depth floor: the shallowest floor among the picked trolled fish (each fish's stops,
+   *  S-turns and the legs between its stops keep its own floor). Wahoo's 100 ft when none is picked
    *  or the hot spots are off. */
+  /** The route is only for trolled fish: hidden when every picked fish is a bottom, reef or inshore fish. */
+  function trolled() {
+    const hs = getHotspots();
+    const picked = hs?.scoreGrid?.() ? (hs.selected || []) : [];
+    if (!picked.length || !hs.isTrolled) return { ok: true, ids: picked };
+    const ids = picked.filter((id) => hs.isTrolled(id));
+    return { ok: ids.length > 0, ids };
+  }
+  let hiddenForFish = false;
   function lineFloor() {
     const hs = getHotspots();
-    const on = !!hs?.scoreGrid?.();
-    const picked = on ? (hs.selected || []).map((id) => ({ id, ft: hs.depthMin?.(id) })).filter((x) => typeof x.ft === 'number') : [];
+    const picked = trolled().ids.map((id) => ({ id, ft: hs.depthMin?.(id) })).filter((x) => typeof x.ft === 'number');
     if (!picked.length) return { ft: hs?.depthMin?.('wahoo') ?? DEFAULT_FLOOR_FT, who: 'wahoo' };
-    const m = picked.reduce((a, b) => (b.ft > a.ft ? b : a));
-    return { ft: Math.max(MIN_WATER_FT, m.ft), who: hs.speciesName?.(m.id) || m.id };
+    const m = picked.reduce((a, b) => (b.ft < a.ft ? b : a));
+    const label = picked.map((x) => `${hs.speciesName?.(x.id) || x.id} ${Math.max(MIN_WATER_FT, x.ft)} ft+`).join(', ');
+    return { ft: Math.max(MIN_WATER_FT, m.ft), who: hs.speciesName?.(m.id) || m.id, label };
   }
   const inletNm = (p) => INLETS.reduce((m, i) => Math.min(m, distNm(p, i)), Infinity);
 
@@ -96,10 +110,10 @@ export function initRoute(map, opts) {
   function apply() {
     for (const [id, prop, f] of PARTS) {
       if (!map.getLayer(id)) continue;
-      map.setLayoutProperty(id, 'visibility', s.on ? 'visible' : 'none');
+      map.setLayoutProperty(id, 'visibility', s.on && !hiddenForFish ? 'visible' : 'none');
       map.setPaintProperty(id, prop, s.opacity * f);
     }
-    if (cardEl) cardEl.hidden = !s.on;
+    if (cardEl) cardEl.hidden = !s.on || hiddenForFish;
   }
 
   // ---------- inputs ----------
@@ -129,6 +143,7 @@ export function initRoute(map, opts) {
           for (let x = bxx; x < Math.min(bxx + blk, x1 + 1); x++) if (score[o + x] > bs) { bs = score[o + x]; bi = o + x; }
         }
         if (bi < 0 || bs < minS) continue;
+        if (best && ids && best[bi] !== 255 && hsApi.isTrolled && !hsApi.isTrolled(ids[best[bi]])) continue;
         const lon = G.west + (bi % G.width) * G.step, lat = G.north - Math.floor(bi / G.width) * G.step;
         const who = best && best[bi] !== 255 ? names[best[bi]] : '';
         const floor = best && best[bi] !== 255 && ids ? hsApi.depthMin?.(ids[best[bi]]) : null;
@@ -195,6 +210,9 @@ export function initRoute(map, opts) {
     if (!s.on) return;
     ensureLayers();
     if (depthAt(-81.0, 30.3) == null) { note = 'Loading depth data…'; renderCard(); schedule(1500); return; }
+    const tr = trolled();
+    if (hiddenForFish !== !tr.ok) { hiddenForFish = !tr.ok; apply(); }
+    if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
     const bx = viewBox();
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
@@ -213,7 +231,7 @@ export function initRoute(map, opts) {
     cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
     const start = pickStart(bx);
     const hsOn = !!getHotspots()?.scoreGrid?.();
-    lastInfo = { floor, reach };
+    lastInfo = { floor, reach, candidates: cands.length };
     if (!cands.length) {
       plan = null; draw();
       note = all.length ? `No good water within ${reach} nm of an inlet in view. Raise "Max from port" or move the map.`
@@ -226,6 +244,8 @@ export function initRoute(map, opts) {
       origin: start, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
       isWater, graph: graphFor(MIN_WATER_FT), isDeep, graphDeep: graphFor(floor.ft),
       deepFor: (c) => (c.floor > floor.ft ? deeper(c.floor) : isDeep),
+      lineFloorFt: floor.ft, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
+      isDeepLeg: legDeeper(floor.ft), legFor: (c) => legDeeper(Math.max(floor.ft, c.floor || 0)),
       sTurns: s.sturns ? sTurnCfg(sepNm) : null, axisAt,
     });
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
@@ -272,7 +292,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)}</name>
-  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `${lastInfo.floor.ft} ft+ water` : ''}.${plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? x(lastInfo.floor.label || `${lastInfo.floor.ft} ft+ water`) : ''}.${plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -301,7 +321,7 @@ ${pts}
   function renderCard(el) {
     if (el) { cardEl = el; el.addEventListener('click', onCardClick); el.addEventListener('change', onCardChange); el.addEventListener('input', onCardInput); }
     if (!cardEl) return;
-    cardEl.hidden = !s.on;
+    cardEl.hidden = !s.on || hiddenForFish;
     const len = LENGTHS[s.len];
     const summary = plan && plan.stops
       ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stop${plan.stops === 1 ? '' : 's'}`
@@ -321,7 +341,7 @@ ${pts}
       </div>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
-        ${lastInfo ? `<p class="rt-from">Stays in ${lastInfo.floor.ft} ft+ water (${esc(lastInfo.floor.who)}), within ${lastInfo.reach} nm of an inlet</p>` : ''}
+        ${lastInfo ? `<p class="rt-from">Stays in ${esc(lastInfo.floor.label || `${lastInfo.floor.ft} ft+ water (${lastInfo.floor.who})`)}, within ${lastInfo.reach} nm of an inlet</p>` : ''}
         <label class="rt-row">Run out from
           <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>
         <label class="rt-row rt-range">Max from port <output>${reachV ? `${reachV} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`}</output>
@@ -389,6 +409,7 @@ ${pts}
     item, renderCard, schedule,
     refreshSST() { sst = null; if (s.sturns) schedule(); },
     get plan() { return plan; },
+    get info() { return lastInfo; },
     gpxText: () => (plan ? gpxText() : null),
   };
 }

@@ -10,6 +10,8 @@
 //   opts.minSepNm   minimum spacing between stops
 //   opts.isWater(lon, lat) -> bool   navigable water (for the run out)
 //   opts.isDeep(lon, lat)  -> bool   deep enough for the target fish (stops, S-turns, legs)
+//   opts.lineFloorFt, opts.deepFloor(ft) -> { pred, graph }   per-leg floors when stops carry .floor
+//   opts.isDeepLeg, opts.legFor(c)   optional looser tests for the runs between points
 //   opts.deepFor(c) -> predicate   optional stricter depth test for one stop (its fish's floor)
 //   opts.sTurns     { lengthNm, swingNm, zigs } or null
 //   opts.axisAt(lon, lat) -> deg | null   direction of the temperature edge (for S-turns)
@@ -38,7 +40,8 @@ export function offset(p, brg, nm) {
 /** True if the straight line a-b passes over land (ends are given some slack for inlets). */
 export function crossesLand(a, b, isWater, endSlackNm = 0.8) {
   const d = distNm(a, b);
-  const n = Math.max(2, Math.ceil(d / 0.25));
+  // finer steps when no slack is allowed (deep-water legs), so a run can't clip a ~0.5 nm depth cell
+  const n = Math.max(2, Math.ceil(d / (endSlackNm > 0 ? 0.25 : 0.03)));
   for (let i = 1; i < n; i++) {
     const t = i / n;
     if (d * t < endSlackNm || d * (1 - t) < endSlackNm) continue;
@@ -54,7 +57,8 @@ const WG = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.04 };
 WG.w = Math.round((WG.east - WG.west) / WG.step) + 1;
 WG.h = Math.round((WG.north - WG.south) / WG.step) + 1;
 
-export function makeWaterGraph(isWater, endSlackNm = 0.8) {
+export function makeWaterGraph(isWater, endSlackNm = 0.8, segOk = isWater) {
+  // isWater decides which grid cells (possible TURN points) are usable; segOk decides the runs between them
   const n = WG.w * WG.h;
   const water = new Uint8Array(n);
   for (let y = 0; y < WG.h; y++) {
@@ -70,7 +74,7 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8) {
     if (!edges[k]) {
       const lon = WG.west + x * WG.step, lat = WG.north - y * WG.step;
       let ok = true;
-      for (let q = 1; q < 10; q++) { const t = q / 10; if (!isWater(lon + dx * WG.step * t, lat - dy * WG.step * t)) { ok = false; break; } }
+      for (let q = 1; q < 10; q++) { const t = q / 10; if (!segOk(lon + dx * WG.step * t, lat - dy * WG.step * t)) { ok = false; break; } }
       edges[k] = ok ? 1 : 2;
     }
     return edges[k] === 1;
@@ -88,7 +92,7 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8) {
           if (!water[i]) continue;
           const c = center(i);
           // the hop from the point onto the grid must itself stay in good water
-          if (crossesLand(p, c, isWater, endSlackNm)) continue;
+          if (crossesLand(p, c, segOk, endSlackNm)) continue;
           const d = distNm(p, c);
           if (d < bd) { bd = d; best = i; }
         }
@@ -139,7 +143,7 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8) {
     let k = 0;
     while (k < raw.length - 1) {
       let j = raw.length - 1;
-      while (j > k + 1 && crossesLand(raw[k], raw[j], isWater, k === 0 || j === raw.length - 1 ? endSlackNm : 0)) j--;
+      while (j > k + 1 && crossesLand(raw[k], raw[j], segOk, k === 0 || j === raw.length - 1 ? endSlackNm : 0)) j--;
       out.push(raw[j]);
       k = j;
     }
@@ -188,7 +192,7 @@ export function selectCandidates(cands, minSepNm, max) {
 }
 
 /** S-turn waypoints across an edge: zig-zag centered on p, running along axisDeg. */
-export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {}, fromPt = null, isWater = () => true) {
+export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {}, fromPt = null, isWater = () => true, segOk = isWater) {
   let ax = axisDeg;
   // start at the end nearest the boat's approach
   if (fromPt) {
@@ -203,7 +207,7 @@ export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {
       const along = -lengthNm / 2 + (k * lengthNm) / zigs;
       pts.push(offset(offset(p, ax, along), ax + 90, (k % 2 === 0 ? -swingNm : swingNm) * f));
     }
-    const ok = pts.every((q) => isWater(q.lon, q.lat)) && pts.slice(1).every((q, k) => !crossesLand(pts[k], q, isWater, 0));
+    const ok = pts.every((q) => isWater(q.lon, q.lat)) && pts.slice(1).every((q, k) => !crossesLand(pts[k], q, segOk, 0));
     if (ok) return { pts, axis: ax };
   }
   return { pts: [], axis: ax };
@@ -212,6 +216,7 @@ export function sTurns(p, axisDeg, { lengthNm = 3, swingNm = 0.4, zigs = 6 } = {
 export function planRoute(o) {
   const isWater = o.isWater || (() => true);     // any boat water: the run out from the inlet
   const isDeep = o.isDeep || isWater;            // the trolling line: at or deeper than the fish's depth floor
+  const isDeepLeg = o.isDeepLeg || isDeep;       // runs between points (may allow a small dip, see route.js)
   const gWater = o.graph || makeWaterGraph(isWater);
   const gDeep = o.graphDeep || (o.isDeep ? makeWaterGraph(isDeep, 0) : gWater);
   const sCfg = o.sTurns || null;
@@ -221,8 +226,17 @@ export function planRoute(o) {
 
   const memo = new Map();
   const key = (a, b, t) => `${t}${a.lon.toFixed(4)},${a.lat.toFixed(4)}|${b.lon.toFixed(4)},${b.lat.toFixed(4)}`;
+  // A leg between two stops keeps to the shallower of their two floors (so wahoo-to-wahoo legs stay
+  // in 100 ft+ even when a shallower fish is picked too); stops without a floor use the line floor.
+  const lineFt = o.lineFloorFt ?? 0;
+  function legFloor(a, b) { return Math.min(a.floor ?? lineFt, b.floor ?? lineFt); }
   function leg(a, b, deep = true) {
-    const pred = deep ? isDeep : isWater, g = deep ? gDeep : gWater, slack = deep ? 0 : 0.8, t = deep ? 'd' : 'w';
+    let pred = deep ? isDeepLeg : isWater, g = deep ? gDeep : gWater, t = deep ? 'd' : 'w';
+    const slack = deep ? 0 : 0.8;
+    if (deep && o.deepFloor) {
+      const ft = legFloor(a, b);
+      if (ft > lineFt) { const df = o.deepFloor(ft); pred = df.pred; g = df.graph; t = `d${ft}`; }
+    }
     const k = key(a, b, t);
     if (memo.has(k)) return memo.get(k);
     let r;
@@ -305,15 +319,15 @@ export function planRoute(o) {
       if (sCfg) {
         const approach = prevPt || origin;
         const ax = s.axis ?? (o.axisAt ? o.axisAt(s.lon, s.lat) : null) ?? bearing(approach, s);
-        const st = sTurns(s, ax, sCfg, approach, deepFor(s));
-        if (st.pts.length >= 3) { sPts = st.pts; entry = sPts[0]; exit = sPts[sPts.length - 1]; }
+        const st = sTurns(s, ax, sCfg, approach, deepFor(s), o.legFor ? o.legFor(s) : isDeepLeg);
+        if (st.pts.length >= 3) { sPts = st.pts.map((q) => ({ ...q, floor: s.floor })); entry = sPts[0]; exit = sPts[sPts.length - 1]; }
       }
       if (!prevPt) {
         const r = leg(origin, entry, false);
         runIn = { from: origin.name, to: tag, nm: r.nm, brg: bearing(origin, r.path ? r.path[1] : entry), path: r.path };
       } else {
         const lg = leg(prevPt, entry);
-        legs.push({ from: points[points.length - 1].name, to: s.label, toTag: tag, nm: lg.nm, brg: bearing(prevPt, lg.path ? lg.path[1] : entry), path: lg.path, kind: 'run' });
+        legs.push({ from: points[points.length - 1].name, to: s.label, toTag: tag, nm: lg.nm, brg: bearing(prevPt, lg.path ? lg.path[1] : entry), path: lg.path, kind: 'run', floor: legFloor(prevPt, entry) });
         if (lg.path) pushPath(lg.path, tag);
       }
       if (sPts) {
@@ -321,7 +335,7 @@ export function planRoute(o) {
         const sNm = sPts.slice(1).reduce((t, q, i) => t + distNm(sPts[i], q), 0);
         legs.push({ from: tag, to: tag, toTag: tag, nm: sNm, brg: bearing(sPts[0], sPts[sPts.length - 1]), path: sPts, kind: 'sturns', label: s.label });
       } else {
-        points.push({ lon: s.lon, lat: s.lat, kind: s.kind, stop: n, name: tag, desc: s.label, value: s.value });
+        points.push({ lon: s.lon, lat: s.lat, kind: s.kind, stop: n, name: tag, desc: s.label, value: s.value, floor: s.floor });
       }
       prevPt = exit;
     });
@@ -336,6 +350,7 @@ export function planRoute(o) {
     let wi = 0;
     stops.forEach((q, k) => { if (q.value < stops[wi].value) wi = k; });
     stops.splice(wi, 1);
+    if (stops.length > 1 && dIn(stops[stops.length - 1]) < dIn(stops[0])) stops.reverse();
     res = expand(stops);
   }
   return res;

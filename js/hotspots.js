@@ -19,6 +19,11 @@ const GROUP_LABELS = {
   inshore: 'Inshore and flats',
 };
 
+// Trolled fish for the trolling route: blue-water pelagics (not swordfish, a deep-drop fish)
+// plus the coastal pelagics that are mainly trolled. Bottom, reef and inshore fish never are.
+const TROLLED = new Set(['king_mackerel', 'spanish_mackerel', 'cero', 'bluefish', 'little_tunny', 'great_barracuda']);
+const NOT_TROLLED = new Set(['swordfish']);
+
 export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -228,6 +233,14 @@ export async function initHotspots(map, opts = {}) {
     get lastStats() { return state.last ? { ms: state.last.ms, ids: state.last.ids } : null; },
     /** Shallowest depth (ft) the rules allow for a fish, or null. */
     depthMin(id) { const v = C.byId[id]?.raw?.depth_ft?.min; return typeof v === 'number' ? v : null; },
+    /** True for fish people catch by trolling (the trolling route only shows for these). */
+    isTrolled(id) {
+      const sp = C.byId[id];
+      if (!sp || sp.infoOnly) return false;
+      if (TROLLED.has(id)) return true;
+      if (NOT_TROLLED.has(id)) return false;
+      return sp.group === 'offshore_pelagic';
+    },
     speciesName(id) { return C.byId[id]?.common || id; },
     // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
     scoreGrid() {
