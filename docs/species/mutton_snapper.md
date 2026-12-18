@@ -1,0 +1,135 @@
+# Mutton snapper (*Lutjanus analis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/mutton_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Mutton snapper roam reef edges, sand and grass. They gather in late spring and summer at shelf-edge reef points in the Keys and Tortugas to spawn around the full moon [gcoos_ms, heidmann2024]. Outside spawning season, look along reef margins rather than reef tops (estimate).
+
+### Habitat and depth
+- Adults and juveniles use vegetated and sand bottom, mangroves and reef edges [gcoos_ms]. Inshore over grass and in canals; larger adults on offshore reefs [fwc_keys].
+- Spawning aggregations form on shelf-edge reef promontories at 33-98 ft (10-30 m) [gcoos_ms].
+- At a USVI spawning site, mean tag depth was 66 ft (20 m), with under 0.5% of detections deeper than 98 ft (30 m) [heidmann2024]. The backcheck could not see these depth numbers in the abstract; they may be in the full text (partial).
+- Outside spawning, the app's 0-300 ft band is an estimate [current_values].
+
+### Water temperature
+- At the USVI spawning site, water was 83-84 °F (28.3-28.9 °C) [heidmann2024].
+- No tolerance limits are published. As a tropical species, a shallow-water cold rule like gray snapper's is suggested (low confidence) [snapper_jack_evidence].
+
+### Structure and bottom type
+- Reef edges, ledges, patch reefs and shelf-edge promontories [gcoos_ms, current_values]. In Tortugas tracking, snappers ranged more widely than groupers (unverified [farmer2011]).
+
+### Fronts, water color, current
+- No evidence. Unsourced.
+
+### Where and when in Florida (by region)
+- **KEYS:** the core. Riley's Hump (Tortugas South Ecological Reserve, no-take) holds aggregations in May-Jul [gcoos_ms]. Western Dry Rocks, about 10 mi SW of Key West, is a confirmed spawning site [morley2021].
+- **SE:** fish are thought to travel to Keys and Tortugas sites to spawn (feeley2018, not read). Fish migrate 250 mi (400 km) or more [gcoos_ms].
+- **ECF:** a December report of mutton on 80-90 ft reefs off Sebastian is anecdotal, not evidence [snapper_jack_evidence].
+- **SW / BIGBEND / PAN / NE:** uncommon (estimate [current_values]).
+
+### Spawning
+- Florida: May-Jul [gcoos_ms]. USVI: Mar-Jul, peak Apr-Jun [heidmann2024]; the backcheck confirmed this timing.
+- Fish arrive about 2 days before the full moon, peak about 5 days after it, and are gone by 9-10 days after. Spawning happens around 12:00-15:00 [heidmann2024]. In Florida, spawning is 2-5 days after the full moon, in the late afternoon [gcoos_ms].
+- Typical migration is 12-25 mi (20-40 km), and fish stay about 6 days [heidmann2024].
+
+### Forage
+- Not sourced this round.
+
+### Fishing implications
+- Around the May-Jul full moons, Keys shelf-edge reefs in about 50-100 ft are the place [gcoos_ms, heidmann2024]. Riley's Hump is no-take, and Western Dry Rocks has a seasonal closure; they are shown as info only, never as hot spots.
+- Outside spawning, work sand and reef margins (estimate).
+
+
+### Sources
+- [heidmann2024] Heidmann SL, Nemeth RS, Biggs CR, Kadison E, Kojis BL. 2024. Diel movements and space use of Lutjanus analis at a spawning aggregation site. MEPS 739:207-225. https://int-res.com/articles/meps_oa/m739p207.pdf (peer_reviewed; verified this round: yes; backcheck: partial, depth not in abstract)
+- [gcoos_ms] GCOOS RESTORE species profile: Mutton snapper. https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/ (academic_other; verified this round: no, verified in round 1 crosscheck)
+- [morley2021] Morley D, Acosta A. 2021. Expansion of telemetry efforts at Western Dry Rocks, Florida Keys. FWC report to FDEP. https://floridadep.gov/sites/default/files/FWC%20final%20report%20for%205452%2061821_FINAL_508.pdf (agency; verified this round: yes)
+- [fwc_keys] FWC Florida Keys boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html (agency; verified this round: no)
+- [feeley2018] Feeley MW, Morley D, Acosta A, et al. Spawning migration movements of mutton snapper in Tortugas, Florida. Fisheries Research. URL not recorded (peer_reviewed; verified this round: no, title only)
+- [burton2005] Burton ML, Brennan KJ, Muñoz RC, Parker RO. 2005. Preliminary evidence of increased spawning aggregations of mutton snapper at Riley's Hump. Fishery Bulletin 103:404-410. https://spo.nmfs.noaa.gov (peer_reviewed; verified this round: no; no numbers used)
+- [farmer2011] Farmer NA, Ault JS. 2011. Grouper and snapper movements and habitat use in Dry Tortugas, Florida. MEPS 433:169-184. URL not recorded (peer_reviewed; verified this round: no)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 30-120 / 300; confidence low |
+| Seasonal depth (May, Jun, Jul, SE/KEYS/SW) | core 50-110 ft: Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules. |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.15, depth 0.45, struct 0.4 |
+| Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, vessel, charted_wreck, survey_hardbottom_station; reach 1 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 30-120 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher.
+- **season:** Year-round in the Keys and SE Florida, gathering to spawn Apr-Jul around the full moon at protected sites.
+
+### Techniques in the app
+
+- all year, KEYS, SE, SW (low): Chum on the reef edge and fish a live or cut bait on a long fluorocarbon leader near the bottom.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Spawning timing is well documented; depth and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+
+**Moon:** Spawning aggregations May-Jul around the full moon. Display only; aggregation sites are protected.
+
+**Rules-file sources:** [gcoos_mutton](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [heidmann2024](https://int-res.com/articles/meps_oa/m739p207.pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning May-Jul -> Apr-Jul with lunar window (arrive FM-2, peak FM+5) (heidmann2024 timing confirmed in BACKCHECK; fwc_wdr). Season KEYS/SE/ECF proposals rejected (spawning-only or unverified). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.4}; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "mutton_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `mutton_snapper`
+- Science summary (project files): `hotspots/science/species/mutton_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

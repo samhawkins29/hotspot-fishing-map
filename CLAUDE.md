@@ -1,0 +1,84 @@
+# CLAUDE.md
+
+Guide for anyone (human or AI) changing this repo. Read this first, then the docs it points to.
+
+**Hotspot Fishing Map** is an offline-capable fishing map for all of Florida, built as a Progressive Web App:
+plain HTML, CSS and JavaScript with MapLibre GL JS, no backend server, hosted on GitHub Pages.
+Live: https://samhawkins29.github.io/hotspot-fishing-map/
+
+**Fishing aid only. Not for navigation.** This line stays in the footer, the terms page and every GPX export.
+
+## The non-negotiables
+
+1. **Free public data only.** US government and Florida public records (NOAA, FWC/FWRI, NPS, FL DEP, county reef programs).
+   Never scrape or copy FishTrack, Garmin/ActiveCaptain, Navionics, divespots.com, paid spot lists or any site whose terms
+   forbid republishing. See [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
+2. **Never show bag limits, size limits or season dates.** Rules change by emergency order. Point people to FWC (state
+   waters) and NOAA Fisheries / SAFMC / GMFMC / HMS (federal waters) instead. Season values in the app mean
+   *when the fish are around*, not legal seasons.
+3. **Very simple UI with good defaults.** Few knobs, big touch targets, advanced options folded away. If a feature needs a
+   setting, pick a sensible default first and hide the setting.
+4. **`data/hotspot-rules.json` is the source of truth** for species scoring. Do not regenerate it from the old build
+   scripts in project files; they are stale. Edit the JSON (or a reviewed patch script) and run the checks.
+5. **Science-backed and checked against the real world.** Every rule value needs a source or is labeled an estimate.
+   Big changes get a back-check against agency data, peer-reviewed work, charter reports and forums.
+   See [docs/SCORING.md](docs/SCORING.md).
+6. **Wahoo trolling line: waypoints in 120–300 ft (prefer 150–250 ft), no leg under 110 ft.** See [docs/ROUTE.md](docs/ROUTE.md).
+7. **Target device: Samsung Galaxy Tab S11 in Chrome** (Android tablet). Windows Chrome second. Test in sunlight-readable
+   high-contrast mode too.
+8. **GitHub: use the `samhawkins29` account only** for commits, pushes and PRs on this repo.
+9. **Every change gets a [CHANGELOG.md](CHANGELOG.md) entry** (when, what, why) in the same PR.
+10. **Each fish has one knowledge file** in [docs/species/](docs/species/INDEX.md). Keep it current when its rules or what we know change.
+
+Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
+
+## Docs
+
+| File | What's in it |
+|---|---|
+| [docs/STANDARDS.md](docs/STANDARDS.md) | Every rule and preference the owner has set, and how to work in this repo |
+| [CHANGELOG.md](CHANGELOG.md) | Timeline of every change: when, what, why |
+| [docs/species/INDEX.md](docs/species/INDEX.md) | One file per fish: what we've learned, live values, changes and why, where the data is |
+| [docs/HISTORY.md](docs/HISTORY.md) | The plan, what's in progress, known gaps |
+| [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
+| [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
+| [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
+| [README.md](README.md) | User-facing feature list and rebuild commands |
+| [terms.html](terms.html) | Terms of Use, disclaimer, privacy notice |
+
+## Layout
+
+```
+index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA manifest, service worker
+js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
+           inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
+           cobia-run.js, safety.js, depth.js, raster.js, geo.js
+css/       app.css, panel.css, route.css, satellite.css
+data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
+           contours.json, regulations.json, cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
+           data/sat/ is built in CI (gitignored)
+tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
+           build_inshore.py, build_cobia_run.py, build_species_docs.py, science_2026_12/ (applied once, do not re-run)
+docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
+dev/       Node checks and test pages (not deployed)
+vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
+.github/workflows/pages.yml   builds data every 2 h and deploys Pages
+```
+
+## Before you open a PR
+
+```
+node dev/hotspot-checks.mjs                     # engine sanity numbers
+node dev/route-check.mjs                        # route planner rules (wahoo band, floors, length)
+node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it's in season
+```
+
+- Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.
+- Bump `VERSION` in `sw.js` when shell files change, and add new shell files to `SHELL_FILES`, or the tablet keeps old code.
+- If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
+- If GPS or data handling changes, update the privacy section of `terms.html`.
+- If you changed a fish's rules, run `python3 -I tools/build_species_docs.py` and commit `docs/species/`. Put what you
+  learned (forum report, paper) in that fish's "What we've learned" or "Notes" section, and add a `MANUAL_CHANGES` note
+  in the script for changes it can't see.
+- **Add an entry to [CHANGELOG.md](CHANGELOG.md) in the same PR**: when, what changed, and why. Every change, no exceptions.
+- Write PR descriptions in plain angler language: what changed for the person on the boat, then how it was tested.

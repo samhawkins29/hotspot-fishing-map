@@ -1,0 +1,179 @@
+# Wahoo (*Acanthocybium solandri*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/wahoo.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Wahoo stay in the warm surface layer and hang around steep bottom features: humps, banks, ledges and drop-offs. In Florida that means the Keys humps and wall, the Jupiter point and the shelf-break ledges, in 72-82 °F water. Off Florida's Atlantic coast they spawn in summer, but anglers target them most from fall to early spring.
+
+### Habitat and depth
+- Baja tags (108 fish): mean swim depth ~59 ft (18 m) by day and ~56 ft (17 m) at night, max 830 ft (253 m); over 98% of time above the thermocline [sepulveda2011].
+- Florida/Bahamas tags (4 fish): over 90% of time shallower than 656 ft (200 m) swim depth [theisen2012].
+- These are swim depths, not bottom depths. No study gives a preferred bottom depth.
+
+### Water temperature
+- Preference 68-86 °F (20-30 °C) in ocean water [iccatwah2021].
+- Baja tags: mean 77 °F (25.0 °C), most readings 75-79 °F [sepulveda2011]. This is the strongest thermal dataset, but it comes from the Pacific.
+- Florida/Bahamas: over 90% of time at 63.5-81.5 °F (17.5-27.5 °C) [theisen2012]. That range includes time spent at depth, so it is not a surface optimum.
+
+### Structure and bottom type
+- Associated with floating objects, seamounts, banks and islands [iccatwah2021]. In Baja, 23% of recaptures were within 20 km of release, i.e. fish stayed on banks [sepulveda2011].
+- No study links wahoo to wrecks or artificial reefs. The app's wreck/reef list comes from local captains only.
+
+### Fronts, water color, current
+- ICCAT does not mention fronts or drop-offs [iccatwah2021]. Florida-tagged fish moved NNE, probably with the Gulf Stream [theisen2012].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Agency habitat areas of particular concern for dolphin and wahoo off Florida: the Point off Jupiter Inlet (SE), the Hump off Islamorada, Marathon Hump and the Wall off the Keys (KEYS) [safmc_dw_hapc]. These steep features are the best Florida support for a slope term.
+- NE/ECF: the app peaks Nov-Mar (fishing magazines, captains). Ripe fish were collected off the Atlantic coast in Jun-Aug [jenkins2009], so wahoo are present in summer too.
+- SE/KEYS: app peak Oct-Mar (estimate). SW and BIGBEND: low, flat (estimate). PAN: Mar-Nov moderate (estimate).
+
+### Spawning
+- Florida Atlantic coast and N Bahamas: one summer season, **Jun-Aug**; females spawn about every 5 days [jenkins2009].
+- Also Jun-Aug in the northern Gulf; spawning in water to ~656 ft (200 m) [brownpeterson2000 via iccatwah2021].
+
+### Forage
+- About 70% fish, with squid secondary [oxenford2003]; flyingfish dominate at ocean islands [iccatwah2021]. App list: small tunas, blue runners, flyingfish, squid.
+
+### Fishing implications
+- Work the edges and tops of steep relief (humps, walls, ledges) rather than flat wrecks.
+- Keep baits in the top ~60-200 ft; tagged fish rarely left the surface layer [sepulveda2011].
+- Summer fish off the Atlantic coast are spawning fish [jenkins2009]; do not write off the summer months.
+
+
+### Sources
+- [jenkins2009] Maki Jenkins KL, McBride RS. 2009. Reproductive biology of wahoo from the Atlantic coast of Florida and the Bahamas. Mar Freshw Res 60(9):893-897. doi:10.1071/MF08211 (peer_reviewed; verified this round: yes)
+- [sepulveda2011] Sepulveda CA, Aalbers SA, Ortega-Garcia S, Wegner NC, Bernal D. 2011. Depth distribution and temperature preferences of wahoo off Baja California Sur, Mexico. Mar Biol 158(4):917-926. doi:10.1007/s00227-010-1618-y (peer_reviewed; verified this round: yes)
+- [iccatwah2021] Travassos P, Martins K, Beltrao T. 2021. Description of Wahoo. ICCAT Manual 2.1.10.10. https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf (agency; verified this round: yes)
+- [theisen2012] Theisen TC, Baldwin JD. 2012. Movements and depth/temperature distribution of wahoo in the NW Atlantic. Mar Biol. doi:10.1007/s00227-012-2010-x (peer_reviewed; verified this round: yes, via ICCAT; back-check confirmed the citation only)
+- [oxenford2003] Oxenford HA et al. 2003. Wahoo diet, western central Atlantic (cited in ICCAT manual). (peer_reviewed; verified this round: yes, secondary)
+- [brownpeterson2000] Brown-Peterson NJ et al. 2000. Wahoo reproduction, northern Gulf of Mexico (cited in ICCAT manual). (peer_reviewed; verified this round: yes, secondary)
+- [safmc_dw_hapc] SAFMC 2003. FMP for the Dolphin and Wahoo Fishery of the Atlantic; 68 FR 62267 (2003-11-03), HAPC list. URL not recorded. (agency; verified this round: yes, by back-check)
+- [pdl_review] / [backcheck] Project reviews: offshore-review/pelagic_depth_location.md, offshore-review/pelagic_weights.md, BACKCHECK.md, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 100 / 130-600 / 3000 (soft max: deep water tapers); confidence low |
+| Water temp °F (min / best / max) | 63.5 / 72-82.4 / 87.8; cold kill -; confidence low |
+| Weights | sst 0.3, front 0.2, chl 0.1, depth 0.1, slope 0.2, struct 0.1 |
+| Structure | prefers ledge, hardbottom_polygon, vessel, charted_wreck, shipwreck, reef_modules, concrete, metal, rock, coral_reef, survey_hardbottom_station; reach 3 nm |
+| Temperature breaks | weight 0.2, any side, floor 0.4 |
+| Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
+| Drop-off term | shelf_break weight 0.2 |
+| Spawning | Jun, Jul, Aug |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 1 | 1 | 1 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 1 | 1 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.6 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.8 | 0.8 |
+| SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.3 |
+
+NE: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
+
+### What the card says (why)
+
+- **sst:** Best around 72-80°F; local captains say about 77°F is the sweet spot. NE Florida captains also fish winter breaks around 73-75°F.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Most often found in about 150-300 ft of water along the ledge and shelf edge, though they roam deeper.
+- **structure:** Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot.
+- **season:** Best in winter off NE and east-central Florida (Nov-Mar at the Jacksonville Ledge); fall to spring farther south.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: small tunas and bonito, blue runners, flyingfish, squid
+
+### Techniques in the app
+
+- Jan, Feb, Mar, Apr, Oct, Nov, Dec, NE, ECF (medium): High-speed trolling (about 14-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.
+- Jan, Feb, Mar, Nov, Dec, NE (low): Slow-troll live blue runners or bonito along the Ledge.
+- Jan, Feb, Mar, Apr, May, Oct, Nov, Dec, SE, KEYS (low): High-speed trolling lures on wire, or slow-trolling live baits, along the reef edge and drop-offs in about 150-300 ft, especially after fall and winter cold fronts.
+- Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, PAN (low): Troll high-speed lures or rigged baits along the 100-fathom curve and around deep rigs and ledges.
+
+**Release tip:** Wahoo are usually kept. If releasing one, keep it in the water and unhook it quickly, holding it headfirst while the boat idles forward until it swims off.
+
+**Caveats:** The temperature range rests on 4 Florida-tagged fish plus a large Pacific tagging study (108 fish, average about 77°F), so treat it as a guide. Winter timing off NE Florida is backed by fishing magazines; other regions are rough. The 72-80°F core, 150-300 ft depth band and the link to snapper structure come from local captain advice.
+
+**Rules-file sources:** [theisen2012](https://link.springer.com/article/10.1007/s00227-012-2010-x); [fwri_efh_dw](https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/); [fs_ne_wahoo](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); `local_captain_2026`; [jenkins2009](https://doi.org/10.1071/MF08211); [iccatwah2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf); [sepulveda2011](https://doi.org/10.1007/s00227-010-1618-y)
+
+### Trolling library (project files `trolling/trolling-library.json`)
+
+- **NE high speed troll** (Jan, Feb, Mar, Nov, Dec, confidence high): 12-18 kn, bottom 110-200 ft, water 72-77 °F, pattern ['s_turns', 'straight_track', 'grid_on_sign']
+- **NE planer rigged bait** (Jan, Feb, Mar, Nov, Dec, confidence medium): 6.5-8 kn, bottom 120-200 ft, water 72-77 °F, pattern ['s_turns']
+- **NE live bait slow troll** (Jan, Feb, Mar, Nov, Dec, confidence high): --- kn, bottom 100-200 ft, water --- °F, pattern ['s_turns']
+- **ECF mixed troll** (Mar, Apr, May, Sep, Oct, Nov, confidence low): 7-16 kn, bottom 120-250 ft, water --- °F, pattern ['out_and_back_legs']
+- **SE high speed troll** (Jul, Aug, Sep, Oct, Nov, confidence medium): 14-20 kn, bottom 80-400 ft, water --- °F, pattern ['s_turns', 'grid_on_sign']
+- **SE planer rigged bait** (Jan, Jul, Aug, Sep, Oct, Nov, Dec, confidence medium): 6-8 kn, bottom 100-400 ft, water --- °F, pattern ['s_turns']
+- **KEYS plug and planer troll** (Jan, Feb, Oct, Nov, Dec, confidence high): 7-16 kn, bottom 90-300 ft, water --- °F, pattern ['grid_on_sign']
+- **PAN high speed troll** (Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, confidence high): 14-18 kn, bottom 120-400 ft, water --- °F, pattern ['grid_on_sign']
+
+Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-advice-check-summary).
+
+## Changes made to this fish
+
+- 2026-12-17 [#3](https://github.com/samhawkins29/hotspot-fishing-map/pull/3): Weights tuned for wahoo while adding the see-through slider.
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, depth, structure, weights, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 35/39 before, 39/39 after).
+- 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Core depth 150-600 ft, hard max 6,000 ft. Why: 'very good' wahoo water off NE Florida had 2,538 cells deeper than 1,000 ft.
+- 2026-12-18 [#16](https://github.com/samhawkins29/hotspot-fishing-map/pull/16): Offshore depth gate: shallowest water within ~0.5 nm must be at least min + 10 ft, so wahoo never scores shallower than 110 ft. Why: hot spots showed where the chart reads 100 ft or less.
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolling route (wahoo line): waypoints 120-300 ft, prefer 150-250 ft, no leg under 110 ft (route override in js/route.js, BAND_OVERRIDES). Why: the line ran at 80-107 ft on the tablet, too shallow; 120-300 ft is the Jacksonville captain band, checked against forums.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst max 89.6->87.8F (31C; ICCAT 20-30C preference, iccatwah2021); spawning filled Jun-Aug, Florida Atlantic/Bahamas/N Gulf (jenkins2009, iccatwah2021); caveat notes Pacific tag support (sepulveda2011). Season NE/ECF proposal rejected (spawning-only evidence); sst_confidence not raised (no new Florida data). weights {'sst': 0.3, 'front': 0.25, 'chl': 0.05, 'depth': 0.25, 'struct': 0.2} -> {'sst': 0.3, 'front': 0.2, 'chl': 0.1, 'depth': 0.1, 'slope': 0.2, 'struct': 0.1}; depth {'min': 100, 'opt_min': 150, 'opt_max': 600, 'max': 6000} -> {'min': 100, 'opt_min': 130, 'opt_max': 600, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
+- 2026-12-18 [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) **(PR open, not live yet)**: Temperature breaks on the ledge boost wahoo there (PR open).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "wahoo"` (source of truth)
+- Route depth band override: `js/route.js` → `BAND_OVERRIDES.wahoo` and `WAHOO_DEFAULT`; tests in `dev/route-check.mjs`
+- Science round patch: `tools/science_2026_12/changelog.json` → `wahoo`
+- Science summary (project files): `hotspots/science/species/wahoo.md`
+- Trolling techniques (project files): `trolling/trolling-library.json` → `techniques[]` where `species` is `wahoo`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_depth_location.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/ocean_science_and_scoring_methods.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `trolling/trolling-library-README.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

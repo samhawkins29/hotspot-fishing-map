@@ -1,0 +1,131 @@
+# Atlantic croaker (*Micropogonias undulatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/atlantic_croaker.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** A bottom fish of estuaries and nearshore mud and sand, mostly north of Cape Canaveral and Tampa Bay. Look in channels, around piers and along muddy bottom in 5-40 ft. They move deeper and offshore in winter to spawn. No source was verified this round.
+
+### Habitat and depth
+- Estuaries and nearshore waters over mud and sand, from about 3 to 330 ft (1-100 m), deeper in winter [lassuy1983, not verified this round].
+- Larvae and juveniles depend on estuaries [lassuy1983, not verified].
+
+### Water temperature
+- Larvae and juveniles are sensitive to cold, with deaths reported at about 37-41 °F (3-5 °C) [hoss1988, number not verified]. Adults leave shallow estuaries in winter (unsourced).
+- The app range is an estimate.
+
+### Structure and bottom type
+- Mostly open mud and sand; also piers and jetties (unsourced).
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common from about Cape Canaveral north (NE, ECF) and from Tampa Bay north (BIGBEND, PAN, northern SW). Uncommon in SE, the KEYS and the far SW (unsourced).
+- Fall peak in the north as fish gather before moving offshore (estimate).
+
+### Spawning
+- Offshore on the shelf in late fall-winter, roughly Sep/Oct-Mar in the Southeast; larvae then move into estuaries [lassuy1983, barbieri1994; not verified, and barbieri1994 is from Chesapeake Bay].
+
+### Forage
+- Worms, small crustaceans (shrimp, amphipods), molluscs and small fish (unsourced).
+
+### Fishing implications
+- Fish shrimp or worms on the bottom in channels and near piers, warm months through fall (unsourced).
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: inshore, nearshore.
+- SST °F: min 50 / opt 61-84 / max 90 (estimate, low).
+- Depth ft: min 2 / opt 5-40 / max 200 (low).
+- Structure: concrete, rock, obstruction (piers and jetties; low).
+- Spawning months 10-12, 1-3 (low).
+- Season weights (Jan-Dec; estimates):
+  - NE 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
+  - ECF 0.4,0.4,0.6,0.7,0.8,0.8,0.8,0.8,0.9,0.9,0.7,0.5
+  - SE 0.2 all months
+  - KEYS 0.05 all months
+  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.4
+  - BIGBEND 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
+  - PAN 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
+- Regulatory: none flagged.
+
+### Sources
+- [lassuy1983] Lassuy DR. 1983. Species profiles: life histories and environmental requirements (Gulf of Mexico): Atlantic croaker. USFWS/USACE. https://www.osti.gov/biblio/6090864. (agency; verified this round: no)
+- [hoss1988] Hoss DE et al. 1988. Croaker temperature study. Fish Bull 86(3). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1988/863/hoss.pdf. (peer_reviewed; verified this round: no)
+- [barbieri1994] Barbieri LR et al. 1994. Croaker reproduction, Chesapeake Bay. Fish Bull 92(4). https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1994/924/barbieri.pdf. (peer_reviewed; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 2 / 5-40 / 200; confidence low |
+| Water temp °F (min / best / max) | 50 / 61-84 / 90; cold kill -; confidence low |
+| Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
+| Structure | prefers concrete, rock, obstruction; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Oct, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+| ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.7 | 0.5 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.4 |
+| BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+| PAN | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 61-84°F water; below about 50°F they leave the shallows.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 5-40 ft of water.
+- **structure:** Mostly over open mud and sand; piers and jetties are not in this map.
+- **season:** Mainly north of Cape Canaveral and Tampa Bay; best spring to fall, moving deeper and offshore in winter to spawn.
+
+**Forage:**
+- all year: worms, small crustaceans (shrimp, amphipods), mollusks, small fish
+
+### Techniques in the app
+
+- all year, all regions (low): Bottom-fish shrimp or worms around piers, channels and muddy bottom.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** No source was verified this round; all numbers are a rough guide from general references and memory.
+
+**Rules-file sources:** [lassuy1983](https://www.osti.gov/biblio/6090864)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "atlantic_croaker"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `atlantic_croaker`
+- Science summary (project files): `hotspots/science/species/atlantic_croaker.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

@@ -1,0 +1,160 @@
+# Red snapper (*Lutjanus campechanus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Red snapper live on structure and almost nowhere else: a survey found none on 197 random spots without structure [bacheler2025]. Off northeast and east-central Florida, fish on natural hard bottom and ledges in about 60-200 ft. Big fish are not reliably deeper there [mitchell2014]. Sea surface temperature tells you little about where they are.
+
+### Habitat and depth
+- Gulf: generally 30-620 ft (9-189 m), near moderate- to high-relief hard structure [noaa_rs].
+- Atlantic (SE US): a NMFS longline fished 6-232 m but caught red snapper only at 31-80 m (102-262 ft) [mitchell2014]. That range rests on just 16 fish [backcheck].
+- Catch rates were about 30% (trap) and 94% (longline) higher shallower than 95 ft (29 m) than deeper than 161 ft (49 m). Neither difference was statistically significant [mitchell2014].
+- For fish 50 cm (20 in) FL and up, neither size nor age rose with depth. Older, larger fish were spread across all depths [mitchell2014]. Small fish were mostly shallow.
+- On SE US video, red snapper are "primarily in shallower water" [bacheler2016].
+- West Florida Shelf: the FWRI video survey samples 10-110 m. Depth was kept in the model, but its effect is not reported [thompson2017]. The claim that the central and southern WFS core lies deeper (about 90-250 ft) is fishery knowledge, not a measurement [reef_depth_review].
+
+### Water temperature
+- No published tolerance range. The app's 53.6-91.4 °F band is an estimate [current_values].
+- Off North Carolina, movement fell about 32% as bottom temperature rose from 72 to 82 °F (22-28 °C). Upwelled cold water lifted fish about 11 ft (3.5 m) off the bottom [bacheler2021].
+- Shelf habitat did not get lethally cold even in January 2010. A 167 ft (50.9 m) Gulf buoy bottomed out at 59.2 °F (15.1 °C) [trotter2025].
+- Cold water lowers trap catch rates. That is a change in catchability, not in where fish are [bacheler2020].
+
+### Structure and bottom type
+- Most abundant at sites with a moderate amount of natural structure and high seafloor complexity [bacheler2025]. Very dense on artificial reefs and rigs in the northern Gulf [karnauskas2017, content not checked].
+- Tagged fish averaged 63 ft (19.3 m) from their reef, using it as a home base for trips onto open sand [piraino2011]. Off NC, they held a median 6.6 ft (2.0 m) off the bottom, with a residency index of 0.79 [bacheler2021].
+
+### Fronts, water color, current
+- No evidence that surface fronts or chlorophyll matter. Atlantic upwelling changes how high fish sit off the bottom, not where they are [bacheler2021].
+
+### Where and when in Florida (by region)
+- **NE / ECF:** the Atlantic abundance hotspot is mid-shelf off east Florida and Georgia [bacheler2025]. The catch-rate peak was at 28.5-29.5°N, roughly Cape Canaveral to Flagler Beach [mitchell2014, backcheck correction].
+- **SE / KEYS:** few fish (app estimate [current_values]).
+- **PAN:** artificial-reef zones at 60-120 ft are where the fishery works [reef_depth_review, estimate].
+- **BIGBEND / SW:** adults lie deeper and farther out (estimate [reef_depth_review]).
+- Seasonal depth shift: none documented. Tagging shows high residency [bacheler2021].
+
+### Spawning
+- May-Oct, depending on area [noaa_rs]. In the South Atlantic: peak July, at 50-70 m (164-230 ft), in valleys at the base of ridges on or next to hard bottom [safmc_spawn].
+
+### Forage
+- Fish, shrimp, crabs, worms, squid and octopus, plus some plankton [noaa_rs]. Diet is too broad to help locate fish.
+
+### Fishing implications
+- Fish structure, not open bottom. Natural ledges and live bottom off NE Florida deserve as much attention as permitted reefs [bacheler2025].
+- Off NE/ECF, there is no science reason to run past 200 ft for bigger fish [mitchell2014].
+- Mark the structure and fish right on it. Fish stay within about 60 ft of it [piraino2011].
+
+
+### Sources
+- [mitchell2014] Mitchell WA, Kellison GT, Bacheler NM, Potts JC, Schobernd CM, Hale LF. 2014. Depth-related distribution of postjuvenile red snapper in southeastern U.S. Atlantic Ocean waters. Marine and Coastal Fisheries 6:142-155. https://doi.org/10.1080/19425120.2014.920743 (peer_reviewed; verified this round: yes)
+- [bacheler2025] Bacheler NM, Patterson WF III, Tarnecki JH, et al. 2025. Spatiotemporal dynamics and habitat use of red snapper on the southeastern US Atlantic continental shelf. Fisheries Research. https://doi.org/10.1016/j.fishres.2024.107200 (peer_reviewed; verified this round: yes, abstract)
+- [bacheler2016] Bacheler NM, Schobernd ZH, Berrane DJ, et al. 2016. Spatial distribution of reef fish species along the southeast US Atlantic coast inferred from underwater video survey data. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [thompson2017] Thompson KA, Switzer TS, Keenan SF, McDermott JP. 2017. Indices of abundance for red snapper from the FWRI video survey on the West Florida Shelf. SEDAR52-WP-02. https://sedarweb.org (agency; verified this round: yes)
+- [bacheler2021] Bacheler NM et al. 2021. Red snapper behaviour on a North Carolina reef. Scientific Reports. https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871 (peer_reviewed; verified this round: no, verified in round 1)
+- [bacheler2020] Bacheler NM, Shertzer KW. 2020. Catchability of reef fish species in traps is strongly affected by water temperature and substrate. MEPS 642:179-190. https://doi.org/10.3354/meps13337 (peer_reviewed; verified this round: yes, abstract)
+- [piraino2011] Piraino MN. 2011. Fine-scale movements and home ranges of red snapper around artificial reefs in the northern Gulf of Mexico. MS thesis, Auburn Univ. https://etd.auburn.edu/handle/10415/2840 (academic_other; verified this round: yes)
+- [karnauskas2017] Karnauskas M, Walter JF III, Campbell MD, et al. 2017. Red snapper distribution on natural habitats and artificial structures in the northern Gulf of Mexico. Marine and Coastal Fisheries 9:50-67. https://doi.org/10.1080/19425120.2016.1255684 (peer_reviewed; verified this round: no, existence only)
+- [trotter2025] Trotter A, Carroll J, Onorato G, et al. 2025. Changes in growth and timing of sex change in subtropical fishes as compensatory responses to a severe cold event in Florida. Marine and Coastal Fisheries 17:vtaf029. https://doi.org/10.1093/mcfafs/vtaf029 (peer_reviewed; verified this round: yes)
+- [noaa_rs] NOAA Fisheries. Species page: Red snapper. https://www.fisheries.noaa.gov/species/red-snapper (agency; verified this round: no, verified in round 1)
+- [safmc_spawn] SAFMC. Timing and location of reef fish spawning activity (meeting document). https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf (agency; verified this round: no, round 1)
+- [collins2017] Collins AB et al. 2017. Gag MARFIN final report, eastern Gulf. https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf (agency; verified this round: yes)
+- [reef_depth_review], [reef_weights_review], [backcheck], [current_values]: project files offshore-review/reef_depth_location.md, offshore-review/reef_weights_structure.md, BACKCHECK.md and _current_values.json (2026-12-18). These are internal, not literature.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 40 / 70-220 / 450; confidence medium |
+| Depth in NE | 40 / 60-200 / 400 |
+| Depth in ECF | 40 / 60-200 / 400 |
+| Depth in PAN | 40 / 60-200 / 450 |
+| Depth in BIGBEND | 50 / 90-250 / 450 |
+| Depth in SW | 60 / 110-280 / 500 |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.4, struct 0.55 |
+| Structure | prefers vessel, concrete, reef_modules, metal, ledge, charted_wreck, shipwreck, hardbottom_polygon, survey_hardbottom_station, rock, coral_reef, patch_reef, unverified_reef_site; reach 0.5 nm; relief moderate |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | May, Jun, Jul, Aug, Sep, Oct |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 60-300 ft of water.
+- **structure:** Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher.
+- **season:** Lives on its home reef year-round; most common off the Panhandle, Big Bend, NE and east-central Florida.
+
+**Forage:**
+- all year: fish, shrimp, crabs, worms, squid and octopus, some plankton
+
+### Techniques in the app
+
+- all year, PAN, BIGBEND, NE, ECF, SW (medium): Anchor or drift over wrecks and reefs and fish live or cut bait on the bottom with the lightest weight that holds; circle hooks.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess.
+
+**Rules-file sources:** [noaa_redsnapper](https://www.fisheries.noaa.gov/species/red-snapper); [bacheler2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+## Changes made to this fish
+
+- 2026-12-17 [#10](https://github.com/samhawkins29/hotspot-fishing-map/pull/10): Heat-colored rings on top-scoring reefs and Top spots by local peaks. Why: with red snapper picked, Top spots showed nothing off NE Florida.
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 30, 'opt_min': 60, 'opt_max': 300, 'max': 620} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 450}; depth_ft_by_region set
+- 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF core depth starts at 80 ft instead of 60 ft, so Top spots favor mid-shelf reefs (91-123 ft, 23-45 nm off Mayport); 60-70 ft reefs still show, lower. Why: USGS/SERFS habitat study finds highest abundance mid-shelf off east Florida; FS NE reports put Jax red snapper mostly at 70-130 ft.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "red_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `red_snapper`
+- Science summary (project files): `hotspots/science/species/red_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

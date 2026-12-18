@@ -1,0 +1,128 @@
+# Atlantic bluefin tuna (*Thunnus thynnus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluefin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In Florida, bluefin are mostly passing through. They enter the Gulf through the Straits of Florida in winter and early spring and spawn in deep Gulf water beyond the 330 ft (100 m) line in Apr-Jun. The Gulf is the western stock's spawning ground, and federal HMS rules restrict keeping bluefin there, so expect release.
+
+### Habitat and depth
+- Gulf spawning habitat area of particular concern: from the 100 m (330 ft) isobath to the edge of the EEZ, extended east to 82°W; adopted in 2017 [hmsefh2017, backcheck].
+- Gulf longline catch was higher off the shelf in deeper water (bottom depth ΔAICc 4.2) [teo_block2010].
+- Spawning fish chose continental-slope water [teo2007; paywalled, not seen].
+
+### Water temperature
+- Spawning starts at ~75 °F (24 °C); adults stay below ~86 °F (30 °C) [muhling2011].
+- Yucatán Channel larvae (early April) at 77.2-79.3 °F (25.1-26.3 °C) [muhling2011].
+- Gulf catch was higher in cooler water (SST ΔAICc 8.6) [teo_block2010].
+
+### Structure and bottom type
+- No structure link.
+
+### Fronts, water color, current
+- Catch was higher in cold-core (negative sea-height) eddies and at moderate eddy energy (EKE ΔAICc 8.8) [teo_block2010]. An SST-gradient (front) term was dropped [backcheck].
+- Feeding habitat defined by chlorophyll fronts [druon2016; content not read].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- SE/KEYS: tagged fish generally enter the Gulf through the Straits of Florida in winter/early spring [muhling2011].
+- PAN: deep water beyond 330 ft within the HAPC [hmsefh2017]; in the Gulf winter to spring, spawning Apr-Jun [muhling2011].
+- SW/BIGBEND: the West Florida Shelf is shallow; the main spawning area is thought to be farther west on the slope (unverified, [teo2007]).
+- NE/ECF: no evidence; app weights near zero.
+
+### Spawning
+- **Apr-Jun** in the Gulf [muhling2011]. Larvae have also been reported in the Florida Straits and Gulf Stream [muhling2011, citing McGowan & Richards 1989].
+
+### Forage
+- No diet study read this round. App list: squid, fish.
+
+### Fishing implications
+- Florida encounters are mainly winter-spring, in deep Gulf water and the Straits [muhling2011].
+- **Regulatory:** HMS rules apply and restrict Gulf bluefin retention; release is likely. Check current federal rules.
+
+
+### Sources
+- [muhling2011] Muhling BA, Lamkin JT, Quattro JM, Smith RH, Roberts MA, Roffer MA, Ramirez K. 2011. Collection of larval bluefin tuna outside documented western Atlantic spawning grounds. Bull Mar Sci 87(3):687-694. doi:10.5343/bms.2010.1101 (peer_reviewed; verified this round: yes)
+- [teo_block2010] Teo SLH, Block BA. 2010. Comparative influence of ocean conditions on yellowfin and Atlantic bluefin tuna catch from longlines in the Gulf of Mexico. PLoS ONE 5(5):e10756. https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/ (peer_reviewed; verified this round: yes)
+- [hmsefh2017] NOAA Fisheries 2017. Final Amendment 10 to the 2006 Consolidated Atlantic HMS FMP: EFH; final rule 82 FR 42329 (2017-09-07). https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf (agency; verified this round: yes)
+- [teo2007] Teo SLH, Boustany AM, Block BA. 2007. Oceanographic preferences of Atlantic bluefin tuna on their Gulf of Mexico breeding grounds. Mar Biol 152(5):1105-1119. doi:10.1007/s00227-007-0758-1 (peer_reviewed; verified this round: no, paywalled)
+- [druon2016] Druon J-N et al. 2016. Habitat suitability of the Atlantic bluefin tuna by size class: an ecological niche approach. Prog Oceanogr 142:30-46. doi:10.1016/j.pocean.2016.01.002 (peer_reviewed; verified this round: no, exists only)
+- [pdl_review] / [pw_review] / [backcheck] Project reviews, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 330 / 1500-20000 / 25000; confidence low |
+| Water temp °F (min / best / max) | 64.4 / 71.6-80.6 / 86; cold kill -; confidence low |
+| Weights | sst 0.3, front 0.35, chl 0.2, depth 0.1 |
+| Temperature breaks | weight 0.35, cold side, floor 0.3 |
+| Water color (chlorophyll) | prefers [0.05, 0.4] mg/m³, edge weight 0.75 |
+| Spawning | Apr, May, Jun |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
+| ECF | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SE | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SW | 0 | 0.2 | 0.2 | 0.2 | 0.2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BIGBEND | 0 | 0.2 | 0.2 | 0.2 | 0.2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0.3 | 0.3 | 0.3 | 0.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Spawning bluefin in the Gulf use about 75-81°F water and avoid water warmer than about 86°F.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Needs open water: best over bottom deeper than about 1500 ft, rarely over less than 600 ft.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Rare in Florida waters: passes through the Straits of Florida in winter into the Gulf, where it spawns far offshore in spring.
+
+**Forage:**
+- all year: squid, fish
+
+**Release tip:** Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.
+
+**Caveats:** Little Florida data; included for completeness, so most areas score low. The temperature range comes from Gulf spawning studies and months are rough.
+
+**Rules note:** Highly migratory species: a federal HMS permit and rules apply, and keeping one may be restricted or not allowed in some areas; check current NOAA HMS rules.
+
+**Rules-file sources:** [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419); [hms_permit](https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit-open-access); [muhling2011](https://doi.org/10.5343/bms.2010.1101); [hmsefh2017](https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed why text, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: not in season before, not in season after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt 68-78.8 -> 71.6-80.6F, max 81.0->86.0F (spawning from ~24C, larvae 25.1-26.3C, adults below ~30C; muhling2011; note this overrides the older aoml2016 81F cap); SE/KEYS Jan-Apr 0.02->0.05 (tagged fish enter Gulf via the Straits, muhling2011); spawning filled Apr-Jun, Gulf HAPC (muhling2011, hmsefh2017). PAN/SW/BIGBEND season proposals rejected (spawning timing / unverified). weights {'sst': 0.35, 'front': 0.4, 'chl': 0.1, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.35, 'chl': 0.2, 'depth': 0.1, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000} -> {'min': 330, 'opt_min': 1500, 'opt_max': 20000, 'max': 25000}; front floor 0.3
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "bluefin_tuna"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `bluefin_tuna`
+- Science summary (project files): `hotspots/science/species/bluefin_tuna.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/ocean_science_and_scoring_methods.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
