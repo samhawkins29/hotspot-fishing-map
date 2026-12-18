@@ -247,6 +247,15 @@
   "season_lookup": "season[region][month-1] where month is 1..12 from the user's selected date.",
   "exclude_boxes": [
    {
+    "name": "Georgia (north of the St Marys River)",
+    "bbox": [
+     -82.6,
+     30.76,
+     -79.0,
+     31.6
+    ]
+   },
+   {
     "name": "Bahamas (Grand Bahama, Bimini, Great Bahama Bank)",
     "bbox": [
      -79.32,

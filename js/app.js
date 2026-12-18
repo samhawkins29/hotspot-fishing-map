@@ -696,7 +696,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
-    : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
+    : map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
+      ? '<span class="muted">No satellite reading for this spot (clouds, land or data not loaded)</span>'
+      : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   let html = `<dl class="kv big">

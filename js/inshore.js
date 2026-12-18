@@ -195,6 +195,7 @@ export async function initInshore(map, opts) {
   // ---- scoring ----
   function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
+    if (reg < 0) return null; // outside Florida water (e.g. Georgia, Bahamas)
     const season = sp.season[reg][month - 1] || 0;
     if (season <= 0) return null;
     const sstF = pre ? pre.sstF : sstNear(lon, lat);
@@ -218,7 +219,7 @@ export async function initInshore(map, opts) {
     const out = new Uint8Array(tile.N);
     // region and nearby water temperature per cell, worked out once per tile (and per SST image)
     if (!tile.reg) {
-      tile.reg = new Uint8Array(tile.N);
+      tile.reg = new Int8Array(tile.N); // signed: -1 = outside Florida water
       for (let i = 0; i < tile.N; i++) tile.reg[i] = regionOf(C, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
     }
     if (tile.sstFor !== sstGrid) {

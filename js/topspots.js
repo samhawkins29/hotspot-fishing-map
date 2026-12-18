@@ -161,7 +161,7 @@ export function initTopSpots(map, opts) {
       }
       else {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
-          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
+          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}°T from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
         h += '<p class="ts-note">Best spots in view. Tap one to go there.</p>';
       }
     }

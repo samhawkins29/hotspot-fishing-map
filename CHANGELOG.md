@@ -15,6 +15,7 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) UI fixes from the UI review: portrait start view, "Fade temp" slider label, sticky search gap in the Layers panel, top-bar label overflow, bigger footer Terms link, service worker v12-ui-review-1.
+- Usability fixes from the first-time-user check (builds on #20 for this file): Georgia water no longer scored (redfish #1 was on Cumberland Island), inshore spots no longer crash next to an excluded area, layer search finds keywords like "fwc" and "satellite" and is not hidden by a filter chip, no more "Not their season… Best months: Dec–Apr" contradiction, "Holding it back" ignores factors the fish barely cares about, top-spot bearings say °T, tap sheet says "No satellite reading for this spot" instead of "turn on SST" when SST is on, GPX route description says "1 stop", one clear-✕ in search, "I agree" wording, css/hotspots.css cached offline, service worker v12-usability-1. Why: walking real tasks at Galaxy Tab sizes found these.
 
 ## 2026-12-18
 

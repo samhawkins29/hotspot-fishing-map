@@ -29,7 +29,7 @@ export function showSafetyNote({ force = false } = {}) {
     </ul>
     <p class="safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>
     <p class="safety-foot">Fishing aid only. Not for navigation.</p>
-    <p class="safety-terms">By tapping I agree you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
+    <p class="safety-terms">By tapping "I agree" you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
     <button type="button" class="safety-ok">I agree</button>
   </div>`;
   document.body.appendChild(wrap);

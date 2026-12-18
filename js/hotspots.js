@@ -272,7 +272,7 @@ export async function initHotspots(map, opts = {}) {
     const runs = [];
     if (top >= 0.5) {
       for (let m = 0; m < 12; m++) {
-        if (arr[m] < top * 0.8) continue;
+        if (arr[m] < top * 0.8 || arr[m] < 0.5) continue; // only months that count as in season
         const last = runs.at(-1);
         if (last && last[1] === m - 1) last[1] = m; else runs.push([m, m]);
       }

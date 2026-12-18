@@ -376,7 +376,7 @@ export function explainParts(C, sp, r) {
     .sort((a, b) => sp.w[b] * r.S[b] - sp.w[a] * r.S[a]).slice(0, 2);
   // how much each factor lowers the score (fraction): 1 - S^(w/W)
   const cost = (k) => 1 - Math.pow(Math.max(r.S[k], 1e-6), sp.w[k] / W);
-  const worst = [...terms].sort((a, b) => cost(b) - cost(a))[0];
+  const worst = terms.filter((k) => sp.w[k] >= MIN_W).sort((a, b) => cost(b) - cost(a))[0];
   const limits = [];
   if (worst && cost(worst) >= HOLD_MIN_COST) limits.push(limitingText(sp, worst, r));
   if (r.season > 0 && r.season <= 0.6) limits.push('not their peak season in this area');
