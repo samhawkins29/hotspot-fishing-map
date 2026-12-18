@@ -6,6 +6,8 @@ import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
+import { initBreaks } from './breaks.js';
+import { initRoute } from './route.js';
 
 // ---------------------------------------------------------------------------
 // Config
@@ -183,7 +185,7 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
-let sat = null, hotspots = null, gpx = null, measure = null, panel = null;
+let sat = null, hotspots = null, gpx = null, measure = null, panel = null, breaks = null, route = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -202,6 +204,7 @@ map.on('load', async () => {
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.classList.add('tb-btn');
+  initBreaksAndRoute();
   buildPanel();
   try {
     hotspots = await initHotspots(map, {
@@ -217,11 +220,36 @@ map.on('load', async () => {
         };
       },
     });
+    hotspots.onChange(() => route?.schedule());
     buildPanel();
+    route?.schedule();
   } catch (e) {
     console.error('hot spots unavailable', e);
   }
 });
+
+// Trolling breaks (steep SST edges) and the automatic trolling route
+function initBreaksAndRoute() {
+  breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
+  route = initRoute(map, {
+    beforeLayerId: 'tap-point',
+    breaks,
+    depthAt,
+    getHotspots: () => hotspots,
+    getMyPosition: () => myPosition,
+    getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
+  });
+  route.renderCard($('#route-card'));
+  // reload breaks whenever the satellite job publishes new data
+  let seen = null;
+  const check = () => {
+    const m = sat?.manifest;
+    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); route.refreshSST(); }
+  };
+  check();
+  setInterval(check, 3000);
+  Object.assign(window.hotspot, { breaks, route, getHotspots: () => hotspots });
+}
 
 async function loadData() {
   const info = [];
@@ -302,6 +330,8 @@ function buildPanel() {
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
   })) : [];
 
+  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change', swatches: breaks.swatches,
+    note: 'Water temp changes 3°F or more within ~5 nm. The 77°F line is dashed white. Tap a line for details.' }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -318,9 +348,12 @@ function buildPanel() {
       }));
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
-      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }), ...species],
+      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }),
+        ...(route ? [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns', note: 'Automatic run through the best spots on screen. Fishing aid only, not for navigation.' })] : []),
+        ...species],
     });
   }
+  else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
   sections.push({ id: 'map', title: 'Map', items: mapItems });
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
@@ -498,7 +531,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-line', 'breaks-line-minor'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -512,15 +545,16 @@ map.on('click', (e) => {
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
   const wpt = hits.find((f) => f.layer.id === 'gpx-icon');
   const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
+  const brk = hits.filter((f) => f.layer.id.startsWith('breaks-line')).sort((a, b) => b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt);
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
-async function showInfo(at, structure, zone, hard, wpt) {
+async function showInfo(at, structure, zone, hard, wpt, brk) {
   const depth = depthAt(at.lon, at.lat);
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
@@ -538,6 +572,7 @@ async function showInfo(at, structure, zone, hard, wpt) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
     html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
   }
+  if (brk && breaks) html += breaks.describe(brk.properties);
   if (structure) html += structureHTML(structure.properties);
   if (zone) {
     const p = zone.properties;

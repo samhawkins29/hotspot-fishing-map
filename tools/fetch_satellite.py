@@ -17,6 +17,8 @@ Products
                filled from up to 3 earlier days, then from Sentinel-3A OLCI.
   front        Temperature-front strength and side from sst_latest, for hot spots.
   chledge      Chlorophyll edge score from chl, for hot spots.
+  breaks       Trolling breaks: isotherm lines where SST changes 3 F or more within
+               about 5 nm, from sst_latest (see tools/sst_breaks.py).
 
 Grids are row 0 = north. Encodings (little-endian):
   SST   uint16  degrees F * 100, 0 = no data
@@ -30,6 +32,9 @@ import numpy as np
 import netCDF4
 from scipy import ndimage
 import contourpy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sst_breaks import breaks_geojson  # noqa: E402
 
 ERDDAP = "https://coastwatch.noaa.gov/erddap/griddap"
 GOES_BUCKET = "https://noaa-goes19.s3.amazonaws.com"
@@ -512,6 +517,21 @@ def main():
                                              "items": [{"file": "front_latest.bin", "g50": g50, "gsat": gsat}]}
         except Exception as e:
             err("front", e)
+
+        # ---- trolling breaks (steep SST changes) from the same latest SST ----
+        try:
+            depth_s = depth_on(dhdr, dgrid, slat, slon)
+            fc, st = breaks_geojson(latest, slat, slon, age=latest_age, depth_ft=depth_s)
+            json.dump(fc, open(f"{a.out}/breaks_latest.json", "w"), separators=(",", ":"))
+            src = manifest["products"].get("sst_latest") or manifest["products"].get("sst_pass") or {}
+            items = src.get("items") or [{}]
+            manifest["products"]["breaks"] = {
+                "label": "Trolling breaks", "kind": "breaks", "grid": "sst",
+                "rule": "SST change of 3 F or more within about 5 nm; strong at 5 F; 77 F line flagged",
+                "items": [{"file": "breaks_latest.json", "date": items[-1].get("date"), "time": items[-1].get("time"), **st}]}
+            log("breaks", st)
+        except Exception as e:
+            err("breaks", e)
 
     # ---- chlorophyll ----
     if "chl" not in skip:
