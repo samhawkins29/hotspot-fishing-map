@@ -69,6 +69,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Spawning | Jan, Feb, Mar, Apr |
 | Trolling route | no (route hides for this fish) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | occasional | common | common | occasional | hidden (rare) | hidden (rare) |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |

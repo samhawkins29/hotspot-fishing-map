@@ -1,0 +1,139 @@
+# Pigfish (*Orthopristis chrysoptera*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/pigfish.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** INFO ONLY (bait fish). Pigfish are a small grunt prized as live bait for big seatrout. Young fish live on seagrass; adults use deeper flats, channel edges and mid-shelf reefs. Best spring to fall, mostly on Big Bend and Panhandle grass flats.
+
+### Habitat and depth
+- Juveniles in shallow nearshore water, often seagrass; adults on deeper flats over soft bottom (channel edges, sparse sandy areas) and mid-shelf reefs [ifas_fa160].
+- No depth figures given; app depths are an estimate.
+
+### Water temperature
+- Tolerate 56.7-96.8 °F (13.7-36.0 °C); favor about 78.8 °F (26 °C) [ifas_fa160].
+- Tolerate 0-44 ppt salinity but avoid water under 15 ppt [ifas_fa160].
+- Often move offshore when nearshore temperatures leave their preferred range [ifas_fa160].
+
+### Structure and bottom type
+- Seagrass for juveniles; soft bottom, channel edges and reefs for adults [ifas_fa160].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in BIGBEND and PAN; occasional in NE, ECF and SW; rare in SE and KEYS (regional research tiers; estimate).
+- Spring to fall in the shallows (estimate based on temperature tolerance [ifas_fa160]).
+
+### Spawning
+- January to June, most in March-April, at dusk, offshore before moving inshore or in calm harbors and inlets [ifas_fa160].
+
+### Forage
+- Plankton when small; then worms, amphipods, shrimp, crabs and bivalves [ifas_fa160].
+
+### Fishing implications
+- Commonly caught with traps, seines and hook and line for live bait; spotted seatrout eat them [ifas_fa160].
+- Decision: info only as a bait fish. Most anglers who want pigfish want bait, and their key habitat (grass flats) is not in the map's structure layer, so ranking spots would add little.
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: inshore, nearshore.
+- SST °F: min 56.7 / opt 72-84 / max 96.8 (medium confidence).
+- Depth ft: min 1 / opt 3-20 / max 120 (low; estimate).
+- Structure: concrete, rock, reef_modules (weight 0.05).
+- Spawning months 1-6.
+- Season weights (Jan-Dec; estimate):
+  - NE 0.2,0.2,0.4,0.6,0.7,0.7,0.7,0.7,0.6,0.5,0.3,0.2
+  - ECF 0.3,0.3,0.5,0.6,0.7,0.7,0.7,0.7,0.6,0.5,0.4,0.3
+  - SE 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - SW 0.4,0.4,0.6,0.7,0.7,0.7,0.6,0.6,0.6,0.6,0.5,0.4
+  - BIGBEND 0.3,0.3,0.6,0.9,1,1,0.9,0.9,0.9,0.8,0.5,0.3
+  - PAN 0.2,0.2,0.5,0.8,1,1,0.9,0.9,0.9,0.8,0.5,0.2
+- Info only: info_label "bait fish".
+- Regulatory: not a prohibited species (status only).
+
+### Sources
+- [ifas_fa160] Cassiano EJ, Ohs CL, Hill JE. 2018 (orig. 2009). Candidate Species for Florida Aquaculture: Pigfish, Orthopristis chrysoptera. UF/IFAS Extension FA160. https://ask.ifas.ufl.edu/publication/FA160/pdf (academic_other; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 1 / 3-20 / 120; confidence low |
+| Water temp °F (min / best / max) | 56.7 / 72-84 / 96.8; cold kill -; confidence medium |
+| Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
+| Structure | prefers concrete, rock, reef_modules; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Apr, May, Jun |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | occasional | hidden (rare) | hidden (rare) | occasional | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.3 | 0.2 |
+| ECF | 0.3 | 0.3 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
+| SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| BIGBEND | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.3 |
+| PAN | 0.2 | 0.2 | 0.5 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.2 |
+
+NE: peak none; shown 7/12 months; ECF: peak none; shown 8/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
+
+### What the card says (why)
+
+- **sst:** Prefer about 79°F water and tolerate about 57-97°F; they leave the shallows when it gets too cold or hot.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Young fish on grass flats in a few feet of water; adults on deeper flats and channel edges, some on reefs offshore.
+- **structure:** Grass flats and channel edges are not in this map; nearshore reefs are.
+- **season:** Mostly a spring-to-fall fish, most common on Big Bend and Panhandle grass flats; scarce in SE Florida and the Keys.
+
+**Forage:**
+- all year: shrimp, crabs, polychaete worms, amphipods, small bivalves
+
+### Techniques in the app
+
+- Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, all regions (medium): For bait: small hooks with shrimp bits over grass flats and channel edges, or traps. Free-line or cork a live pigfish for big seatrout.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Shown for information only as a bait fish. Seasons and depths are estimates; only the IFAS aquaculture fact sheet was read.
+
+**Info only:** Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges, mainly spring to fall.
+
+**Rules-file sources:** [ifas_fa160](https://ask.ifas.ufl.edu/publication/FA160/pdf)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "pigfish"` (source of truth)
+- Science summary (project files): `hotspots/science/species/pigfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

@@ -1,0 +1,141 @@
+# Nurse shark (*Ginglymostoma cirratum*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/nurse_shark.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Nurse sharks rest by day in caves, under ledges and on sand by reefs, often at the same spot, at about 10-250 ft, and move shallower at night to feed. Most common in SE Florida, the Keys and east-central Florida. Usually hooked by accident at night.
+
+### Habitat and depth
+- Large juveniles and adults rest by day on deeper reefs and rocky areas at 10-246 ft (3-75 m) and move into water shallower than 66 ft (20 m) after dark [flmnh_nurse].
+- Juveniles use shallow coral reefs, grass flats and mangroves at 3-13 ft (1-4 m) [flmnh_nurse].
+- At the Dry Tortugas they use shallow flats, hard bottom and deeper coral bank reefs [nps_drto_nurse].
+
+### Water temperature
+- No temperature range found [flmnh_nurse]. The app range is an estimate.
+
+### Structure and bottom type
+- Rests in caves and crevices or on sand, sometimes in groups of up to 40, and comes back to the same resting sites [flmnh_nurse].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in south Florida and the Florida Keys [flmnh_nurse].
+- Some Dry Tortugas sharks stay year-round; others travel hundreds of miles and return to mate [nps_drto_nurse].
+- Common in ECF, SE and Keys; occasional in NE; rare in SW, Big Bend and Panhandle (regional list, estimate).
+
+### Spawning
+- Mating June-July in shallow (3-7 ft) channels at the Dry Tortugas [nps_drto_nurse].
+- Breeds every other year; 5-6 month pregnancy; 20-30 pups born in late spring or early summer [flmnh_nurse].
+
+### Forage
+- Fish, stingrays, octopus, squid, clams, conchs and crustaceans [flmnh_nurse].
+
+### Fishing implications
+- Most catches are by accident at night on bottom baits near reefs, ledges and bridges (inference from [flmnh_nurse]).
+- They bite and hold; keep hands away from the mouth.
+
+### What the app uses (new entry this round)
+- Group: coastal_pelagic. Zones: inshore, nearshore, offshore.
+- SST °F: min 66 / opt 74-88 / max 92 (low confidence; estimate).
+- Depth ft: min 3 / opt 10-70 / max 250 (medium).
+- Structure: ledge, coral_reef, patch_reef, rock, hardbottom_polygon, shipwreck, vessel, concrete, reef_modules, charted_hard_bottom.
+- Spawning months 6,7.
+- Season weights (Jan-Dec; estimates):
+  - NE 0.1,0.1,0.2,0.3,0.5,0.6,0.6,0.6,0.6,0.4,0.2,0.1
+  - ECF 0.5,0.5,0.6,0.7,0.8,0.9,0.9,0.9,0.9,0.8,0.6,0.5
+  - SE 0.8,0.8,0.8,0.9,1,1,1,1,1,0.9,0.9,0.8
+  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
+  - SW 0.05,0.05,0.1,0.1,0.2,0.2,0.2,0.2,0.2,0.1,0.1,0.05
+  - BIGBEND 0,0,0.05,0.1,0.15,0.2,0.2,0.2,0.15,0.1,0.05,0
+  - PAN 0,0,0,0.05,0.1,0.2,0.2,0.2,0.1,0.05,0,0
+- Regulatory: Not on Florida's prohibited shark list; harvest is allowed in state waters under FWC shark rules [fwc_sharks]. Shore-based shark fishing needs the free FWC shark permit.
+
+### Sources
+- [flmnh_nurse] Florida Museum of Natural History, Discover Fishes: nurse shark (Ginglymostoma cirratum). https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/. (academic_other; verified this round: yes)
+- [nps_drto_nurse] National Park Service, Dry Tortugas NP: Nurse shark research (mating-area tagging study). https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm. (agency; verified this round: yes)
+- [fwc_sharks] FWC recreational shark fishing regulations page (prohibited species list and shark groups). https://myfwc.com/fishing/saltwater/recreational/sharks/. (agency; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 3 / 10-70 / 250; confidence medium |
+| Water temp °F (min / best / max) | 66 / 74-88 / 92; cold kill -; confidence low |
+| Weights | sst 0.2, front 0.05, depth 0.35, struct 0.4 |
+| Structure | prefers ledge, coral_reef, patch_reef, rock, hardbottom_polygon, shipwreck, vessel, concrete, reef_modules, charted_hard_bottom; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | common | common | common | hidden (rare) | hidden (rare) | hidden (rare) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.2 | 0.3 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.2 | 0.1 |
+| ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.5 |
+| SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
+| KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0 |
+| PAN | 0 | 0 | 0 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0 | 0 |
+
+NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Usually in about 74-88°F water (estimate).
+- **front:** Temperature breaks are not known to matter for this shark.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Adults rest by day at about 10-250 ft and move into water shallower than about 65 ft at night.
+- **structure:** Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher.
+- **season:** Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in NE Florida in summer; rare in the Gulf regions here.
+
+**Forage:**
+- all year: small fish, stingrays, octopus and squid, clams and conchs, crabs and lobsters
+
+### Techniques in the app
+
+- all year, ECF, SE, KEYS (low): Mostly hooked by accident at night on reefs, ledges and bridges when fishing cut bait or squid on the bottom.
+
+**Release tip:** Keep the shark in the water, do not lift it by the tail, and cut the leader close to the hook. Nurse sharks bite and hold, so keep hands well away from the mouth.
+
+**Caveats:** Depth, habits and diet are from the Florida Museum; mating timing from the NPS Dry Tortugas study. Temperature and seasons are estimates. The rare Gulf tiers come from the regional list; the Florida Museum calls it common in south Florida and the Keys. Not on Florida's prohibited shark list (fwc_sharks, cached copy of 2026-12-18 read this round).
+
+**Rules note:** Not prohibited: nurse shark may be harvested in Florida state waters under FWC shark rules (fwc_sharks). Shore-based shark fishing needs the free FWC shark permit; check FWC and HMS shark rules.
+
+**Rules-file sources:** [flmnh_nurse](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/); [nps_drto_nurse](https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "nurse_shark"` (source of truth)
+- Science summary (project files): `hotspots/science/species/nurse_shark.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

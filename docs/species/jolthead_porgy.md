@@ -1,0 +1,140 @@
+# Jolthead porgy (*Calamus bajonado*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/jolthead_porgy.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish coral and hard-bottom reefs and the sand next to them in SE Florida and the Keys, mostly about 30-150 ft. Big fish are usually alone. Late winter (Dec-Mar) is spawning time.
+
+### Habitat and depth
+- Lives on coastal coral bottoms and, less often, vegetated sand; reported from about 10-656 ft (3-200 m) [fishbase_jolthead].
+- Adults live on subtropical and tropical shelves; young fish use seagrass beds [burton2017].
+
+### Water temperature
+- No thermal study found. The app range is an estimate for a subtropical reef fish.
+
+### Structure and bottom type
+- Coral and hard bottom more than sand; large adults usually alone [fishbase_jolthead].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Top-10 landed fish in Biscayne National Park (4.1%) and the most-caught porgy in south Florida [bnp_creel]; SE Florida landings rose in 1990-2000 [sefcri_tm550] (both from the regional research file, not re-read).
+- Occasional on NE/ECF reefs and in the SW and Big Bend; rare in the Panhandle (regional list, estimate).
+
+### Spawning
+- Atlantic Florida (Fort Pierce to the Keys): ripe females Dec-Mar, peak in March [burton2017].
+- FishBase gives maturity starting around 14 in (36 cm) [fishbase_jolthead].
+
+### Forage
+- Mainly sea urchins (including long-spined urchins), crabs and molluscs [fishbase_jolthead].
+
+### Fishing implications
+- Late winter on SE and Keys reefs may hold more and bigger fish (inference from [burton2017]).
+- Crab or urchin-type baits fit the diet; anglers mostly use squid or shrimp (inference).
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 62 / opt 70-84 / max 88 (low confidence; estimate).
+- Depth ft: min 10 / opt 30-150 / max 400 (low).
+- Structure: coral_reef, patch_reef, ledge, hardbottom_polygon, rock, reef_modules, concrete, vessel, charted_hard_bottom, charted_coral_bottom.
+- Spawning months 12,1,2,3.
+- Season weights (Jan-Dec; estimates):
+  - NE 0.3,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.3
+  - ECF 0.4,0.4,0.5,0.6,0.7,0.7,0.7,0.7,0.6,0.6,0.5,0.4
+  - SE 0.9,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9
+  - KEYS 0.9,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9
+  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
+  - BIGBEND 0.3,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.3
+  - PAN 0,0,0.05,0.1,0.15,0.2,0.2,0.2,0.15,0.1,0.05,0
+- Regulatory: none flagged.
+
+### Sources
+- [burton2017] Burton ML, Potts JC, Page J, Poholek A. 2017. Age, growth, mortality and reproductive seasonality of jolthead porgy, Calamus bajonado, from Florida waters. PeerJ 5:e3774. https://doi.org/10.7717/peerj.3774. (peer_reviewed; verified this round: yes)
+- [fishbase_jolthead] FishBase species summary: Calamus bajonado, jolthead porgy. https://fishbase.org/summary/1221. (academic_other; verified this round: yes)
+- [bnp_creel] Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey). https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf. (agency; verified this round: no (from regional research file))
+- [sefcri_tm550] SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550. https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf. (agency; verified this round: no (from regional research file))
+- [srhs_2023] SEFSC Southeast Region Headboat Survey 2023 annual report (South Atlantic landings in numbers). https://safmc.net/documents/fc2_a7c_2023srhsannualreport_202406-pdf. (agency; verified this round: no (from regional research file))
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 10 / 30-150 / 400; confidence low |
+| Water temp °F (min / best / max) | 62 / 70-84 / 88; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
+| Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, rock, reef_modules, concrete, vessel, charted_hard_bottom, charted_coral_bottom; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | occasional | common | common | occasional | occasional | hidden (rare) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.5 | 0.4 |
+| SE | 0.9 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.9 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| BIGBEND | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
+| PAN | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0 |
+
+NE: peak none; shown 7/12 months; ECF: peak none; shown 9/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 70-84°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 30-150 ft of water, though they range from the shallows to about 650 ft.
+- **structure:** Lives over coral and hard bottom and the sand around it; spots near mapped reef score higher.
+- **season:** Year-round in SE Florida and the Keys, where it is a top-10 catch; less common farther north and in the Gulf, and rare in the Panhandle.
+
+**Forage:**
+- all year: sea urchins, crabs, molluscs
+
+### Techniques in the app
+
+- all year, SE, KEYS (low): Fish the reef edge and the sand right next to it with cut squid, shrimp or crab on the bottom. These are wary fish, so use light leader and a small hook.
+- Jan, Feb, Mar, Dec, SE, KEYS (low): Late winter is spawning time, so bigger fish may gather on the outer reefs.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth and habitat come from FishBase; no Florida depth study was found. Temperature range is a guess. Spawning timing is from Atlantic-side Florida only. Gulf and north Florida seasons are estimates. Wide depth range (10-656 ft in FishBase) is trimmed to a typical fishing range.
+
+**Rules-file sources:** [burton2017](https://doi.org/10.7717/peerj.3774); [fishbase_jolthead](https://fishbase.org/summary/1221); [bnp_creel](https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf); [sefcri_tm550](https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf); [srhs_2023](https://safmc.net/documents/fc2_a7c_2023srhsannualreport_202406-pdf)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "jolthead_porgy"` (source of truth)
+- Science summary (project files): `hotspots/science/species/jolthead_porgy.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

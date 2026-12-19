@@ -38,6 +38,9 @@ score = 100 × season[region][month] × gates × weighted geometric mean of term
   - Structure: distance to reefs, wrecks, ledges, by `structure_type`, with `relief_pref` and `type_multiplier`
     (tall wrecks for amberjack, natural bottom for red grouper and hogfish), small cluster bonus (0.03 each, max 0.09).
 - **Season** multiplies the score, so a season value under about 0.5 effectively hides the fish. Season = biology, not law.
+- **Caught here** (`regional_species`): each fish is common, occasional or rare in each region, with sub-areas (Treasure Coast,
+  Martin/Palm Beach, Broward/Miami-Dade, Pasco to Cedar Key) overriding their region. Rare fish are hidden from that area's fish
+  list and get no hot spots there (`localTier`/`localSeason` in `js/hotspot-engine.js`). Season arrays still set timing.
 - Reef fish score on structure points; single reefs get heat-colored rings (score 60+).
 - Display classes: 40 fair, 60 good, 75 very good. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
   follows the best water in view (40–55).
@@ -67,6 +70,7 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | Species audit: all species, every region and month in season, ideal and real satellite data (PR #14) | `hotspots/audit-2026-12-18/` |
 | 2026-12-18 | December realism check vs charter reports, FWC, MRIP, tagging (PR #15) | `hotspots/realism-2026-12-18/` |
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
+| 2026-12-19 | Regional caught-here lists for 7 regions + 20 new fish, 3 research passes and an independent back-check | `hotspots/regional-2026-12-19/` |
 
 ## Checks to run
 

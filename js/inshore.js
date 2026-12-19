@@ -11,7 +11,7 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { compileRules, regionOf, trap } from './hotspot-engine.js';
+import { compileRules, regionOf, localSeason, trap } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
 
@@ -195,7 +195,7 @@ export async function initInshore(map, opts) {
   // ---- scoring ----
   function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
-    const season = sp.season[reg][month - 1] || 0;
+    const season = localSeason(C, sp, reg, lon, lat, month);
     if (season <= 0) return null;
     const sstF = pre ? pre.sstF : sstNear(lon, lat);
     const sstC = Number.isFinite(sstF) ? (sstF - 32) * 5 / 9 : NaN;

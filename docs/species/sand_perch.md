@@ -1,0 +1,136 @@
+# Sand perch (*Diplectrum formosum*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/sand_perch.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish sand, shell and grass bottom next to reefs, wrecks and ledges in about 20-120 ft, and in bays. Common in north Florida and along the whole Gulf coast; scarce in SE Florida and the Keys.
+
+### Habitat and depth
+- Found at 3-262 ft (1-80 m) in bays, seagrass and on the shelf; offshore usually near wrecks, reefs or deep channels [flmnh_sandperch].
+- Juveniles at 30-89 ft (9-27 m) [flmnh_sandperch].
+
+### Water temperature
+- No temperature study found. Juveniles move offshore in winter as water cools [flmnh_sandperch].
+
+### Structure and bottom type
+- Sand and shell near structure, not tight on it [flmnh_sandperch].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common off Florida; range NC to Uruguay incl. the Gulf [flmnh_sandperch].
+- Catches patchy in shallow water of the SE US trap survey; below long-term mean in 2024 [serfs_trends2025].
+
+### Spawning
+- All year with a spring-early summer peak; both sexes at once (synchronous hermaphrodite) [flmnh_sandperch].
+- FLMNH says spawning is mostly at 328-656 ft (100-200 m); this seems deep and was not checked against the original study.
+
+### Forage
+- Shrimp, crabs, amphipods and small fish [flmnh_sandperch].
+
+### Fishing implications
+- Expect them on open sand around any reef or wreck, so structure counts less than depth.
+- Popular bait for grouper, snapper and sharks [flmnh_sandperch]; scored as a catch.
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: inshore, nearshore, offshore.
+- SST °F: min 54 / opt 64-84 / max 90 (low confidence).
+- Depth ft: min 3 / opt 20-120 / max 260 (medium).
+- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck.
+- Spawning months 3,4,5,6,7.
+- Season weights (Jan-Dec; estimates):
+  - NE 0.6,0.6,0.7,0.8,0.9,1,1,1,0.9,0.9,0.8,0.6
+  - ECF 0.7,0.7,0.8,0.9,1,1,1,1,1,0.9,0.8,0.7
+  - SE 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
+  - KEYS 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
+  - SW 0.8,0.8,0.9,1,1,1,1,1,1,1,0.9,0.8
+  - BIGBEND 0.7,0.7,0.8,0.9,1,1,1,1,1,0.9,0.8,0.7
+  - PAN 0.6,0.6,0.7,0.9,1,1,1,1,1,0.9,0.7,0.6
+- Regulatory: none flagged (not checked on FWC pages this round).
+
+### Sources
+- [flmnh_sandperch] Florida Museum of Natural History. Discover Fishes: Sand perch, Diplectrum formosum. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/. (academic_other; verified this round: yes)
+- [serfs_trends2025] Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes). https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf. (agency; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 3 / 20-120 / 260; confidence medium |
+| Water temp °F (min / best / max) | 54 / 64-84 / 90; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.55, struct 0.3 |
+| Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck; reach 1 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May, Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | hidden (rare) | hidden (rare) | common | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.6 | 0.6 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.6 |
+| ECF | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
+| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** No temperature study found; surface water of about 64-84°F is a best guess.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often in about 20-120 ft of water, from shallow bays out to about 260 ft.
+- **structure:** Sits on open sand and shell near reefs and wrecks, so structure helps only a little.
+- **season:** Common in north Florida and all along the Gulf coast all year; scarce in SE Florida and the Keys.
+
+**Forage:**
+- all year: shrimp, crabs, amphipods, small fish such as gobies, blennies and small flatfish
+
+### Techniques in the app
+
+- all year, all regions (medium): Small hooks with cut squid or shrimp on sand and shell bottom near reefs, in bays and from bridges and small boats. Often kept as bait for grouper and snapper or as a panfish. Watch the sharp gill covers.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth, habitat and spawning come from one museum profile; the deep spawning depth it gives is odd and not checked against the original study. No temperature data. Juveniles move offshore as water cools in winter (flmnh_sandperch). SERFS trap catches are patchy in shallow water (serfs_trends2025). Common bait fish but scored as a catch. Seasons are estimates.
+
+**Rules-file sources:** [flmnh_sandperch](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "sand_perch"` (source of truth)
+- Science summary (project files): `hotspots/science/species/sand_perch.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

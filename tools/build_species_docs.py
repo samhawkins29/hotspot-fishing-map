@@ -179,6 +179,33 @@ def peak_summary(season):
     return out
 
 
+TIER_WORD = {"common": "common", "occasional": "occasional", "rare": "hidden (rare)"}
+
+
+def caught_lines(sid, ctx):
+    """Per-region caught-here tier from rules regional_species (shown/hidden in the fish list)."""
+    rs = ctx.get("regional") or {}
+    if not rs.get("regions"):
+        return []
+    tier = {}
+    for rid, lists in rs["regions"].items():
+        for k in ("common", "occasional", "rare"):
+            if sid in lists.get(k, []):
+                tier[rid] = k
+    L = ["### Where it's caught (fish list)", "",
+         "From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and "
+         "get hot spots; rare ones are hidden there.", "",
+         "| " + " | ".join(rs["regions"].keys()) + " |", "|" + "---|" * len(rs["regions"]),
+         "| " + " | ".join(TIER_WORD.get(tier.get(r), "-") for r in rs["regions"]) + " |"]
+    subs = [f"{a['name']} ({a['parent']}): {TIER_WORD[k]}" for a in rs.get("subareas", []) for k in ("common", "occasional", "rare") if sid in a.get(k, [])]
+    if subs:
+        L += ["", "Sub-areas: " + "; ".join(subs) + "."]
+    ln = [f"{rid}: \"{names[sid]}\"" for rid, names in (rs.get("local_names") or {}).items() if sid in names]
+    if ln:
+        L += ["", "Local name in the list: " + "; ".join(ln) + "."]
+    return L + [""]
+
+
 def live_block(sp, ctx):
     sid = sp["id"]
     L = []
@@ -228,6 +255,7 @@ def live_block(sp, ctx):
         L.append(f"| Spawning | {months_str(sw.get('months'))} |")
     L.append(f"| Trolling route | {'yes: listed for the trolling route' if is_trolled(sp) else 'no (route hides for this fish)'} |")
     L.append("")
+    L += caught_lines(sid, ctx)
     if sp.get("season"):
         L.append("### Season by region (0-1, biology not legal season; under 0.5 is hidden)")
         L.append("")
@@ -362,12 +390,13 @@ def live_block(sp, ctx):
 
 
 def new_file_body(sp, summary_md):
+    upd = re.search(r"^updated: *(\S+)", summary_md or "", flags=re.M)
     head = [f"# {sp.get('common_name', sp['id'])}" + (f" (*{sp['scientific_name']}*)" if sp.get("scientific_name") else ""), "",
             "[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; "
             "check FWC and NOAA Fisheries rules.", "",
             "## What we've learned", "",
             "Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/"
-            f"{sp['id']}.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live "
+            f"{sp['id']}.md`, {upd.group(1) if upd else '2026-12-18'}). Bracketed ids are sources listed at the end; values here can differ from the live "
             "values below where the review chose otherwise.", "", ""]
     body = strip_stale(summary_md) if summary_md else "Nothing written yet.\n"
     body = re.sub(r"^## ", "### ", body, flags=re.M)
@@ -399,7 +428,7 @@ def main():
 
     out_dir = os.path.join(repo, "docs/species")
     os.makedirs(out_dir, exist_ok=True)
-    ctx = {"rules_version": rules.get("version"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
+    ctx = {"rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
            "sources": {s["id"]: s for s in rules.get("sources", [])},
            "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
     index_rows = []
@@ -451,6 +480,8 @@ def main():
          "## Where things are stored", "",
          "| What | Where |", "|---|---|",
          "| Scoring rules, seasons, techniques, release tips (live) | `data/hotspot-rules.json` |",
+         "| Which fish show in each region's list (caught-here tiers, sub-areas) | `data/hotspot-rules.json` `regional_species`; built by `tools/regional_2026_12/` |",
+         "| Regional list research and back-check | project files `hotspots/regional-2026-12-19/` |",
          "| Inshore grid rules (16 fish) | `data/inshore-rules.json` |",
          "| Cobia beach run | `data/cobia-run.json`, `data/cobia-run.png` |",
          "| Wahoo route depth band | `js/route.js` (`BAND_OVERRIDES`) |",

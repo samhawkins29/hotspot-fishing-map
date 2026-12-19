@@ -1,0 +1,136 @@
+# Whitebone porgy (*Calamus leucosteus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/whitebone_porgy.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish sponge and coral live bottom and the sand next to it in about 50-160 ft, deeper for big fish. Known as 'ringtail' around Jacksonville and 'white snapper' on Destin party boats.
+
+### Habitat and depth
+- Trawled at 36-290 ft (11-88 m) from Cape Fear to Cape Canaveral; larger fish deeper [waltz1982].
+- Sponge-coral live bottom and sandy open shelf [waltz1982].
+
+### Water temperature
+- No values given; fish move to warmer offshore water in winter [waltz1982].
+
+### Structure and bottom type
+- More often in tows that held sponges and corals [waltz1982].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common off NE Florida and in the Panhandle, occasional elsewhere, rare in the Keys (regional research notes).
+- Not covered by the SERFS trend report.
+
+### Spawning
+- April-August, peak probably May [waltz1982].
+- Starts life as a female; about 60% change to male, mostly at ages 2-4 and 7-10 in (18-25 cm FL) [waltz1982].
+
+### Forage
+- Not covered by sources read this round; likely bottom invertebrates like other porgies (estimate).
+
+### Fishing implications
+- Move a little deeper for larger fish.
+- Spring-summer is the spawning period on the Atlantic shelf.
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 55 / opt 64-82 / max 88 (low confidence).
+- Depth ft: min 30 / opt 50-160 / max 300 (medium).
+- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven.
+- Spawning months 4,5,6,7,8.
+- Season weights (Jan-Dec; estimates):
+  - NE 0.7,0.7,0.8,0.9,1,1,1,0.9,0.9,0.9,0.8,0.7
+  - ECF 0.5,0.5,0.5,0.6,0.7,0.7,0.7,0.6,0.6,0.6,0.5,0.5
+  - SE 0.5,0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.5
+  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - SW 0.5,0.5,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.5,0.5
+  - BIGBEND 0.5,0.5,0.6,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.5,0.5
+  - PAN 0.7,0.7,0.8,0.9,1,1,1,0.9,0.9,0.9,0.8,0.7
+- Regulatory: none flagged (not checked on FWC pages this round).
+
+### Sources
+- [waltz1982] Waltz CW, Roumillat WA, Wenner CA. 1982. Biology of the whitebone porgy, Calamus leucosteus, in the South Atlantic Bight. Fishery Bulletin 80(4):863-874. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf. (peer_reviewed; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 30 / 50-160 / 300; confidence medium |
+| Water temp °F (min / best / max) | 55 / 64-82 / 88; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.4, struct 0.45 |
+| Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven; reach 0.75 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | occasional | occasional | hidden (rare) | occasional | occasional | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.7 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.5 | 0.5 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| BIGBEND | 0.5 | 0.5 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| PAN | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.7 |
+
+NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** No temperature study found; surface water of about 64-82°F is a best guess.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Caught in about 36-290 ft; bigger fish are deeper, and 50-160 ft is the core.
+- **structure:** Holds on live bottom with sponges and corals and the sand around it; spots near mapped hard bottom score higher.
+- **season:** Common off NE Florida and in the Panhandle, less common elsewhere, rare in the Keys. Present all year.
+
+**Forage:**
+- all year: crabs, shrimp, worms, small molluscs, sea urchins and brittle stars
+
+### Techniques in the app
+
+- all year, NE, ECF (low): Called 'ringtail' around Jacksonville and St. Augustine. Anchor on ledges and live bottom in 50-120 ft and fish squid or cut bait on the bottom with small hooks.
+- all year, PAN, BIGBEND, SW (low): Called 'white snapper' on Destin and Pensacola party boats, caught alongside vermilion snapper on hard bottom with squid or cut bait.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth, habitat and spawning come from one 1982 Atlantic trawl study; Gulf fish are not studied here. No temperature data. Not covered in the SERFS trend report. Local names (ringtail in NE, white snapper in the Panhandle) come from earlier regional research notes and angler reports, not checked again this round. Seasons are estimates.
+
+**Rules-file sources:** [waltz1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "whitebone_porgy"` (source of truth)
+- Science summary (project files): `hotspots/science/species/whitebone_porgy.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

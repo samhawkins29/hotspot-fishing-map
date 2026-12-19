@@ -1,0 +1,143 @@
+# Tomtate (*Haemulon aurolineatum*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tomtate.md`, 2026-12-19). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish live bottom, low ledges and patch reefs in about 30-180 ft. Schools often spread onto nearby sand. Common on nearly every reef trip from NE Florida around to the Panhandle, and a top bait fish.
+
+### Habitat and depth
+- Trawled at 43-300 ft (13-91 m); main range 30-180 ft (9-55 m), most abundant shallower than 180 ft [manooch1982].
+- FishBase gives 98-230 ft (30-70 m) and lists seagrass, sand flats and patch reefs [fishbase_tomtate].
+- Juveniles also over artificial reefs, ridges, grass beds and near wharves [manooch1982].
+
+### Water temperature
+- Caught at bottom temperatures of 50.5-82.6°F (10.3-28.1°C), seldom below 55°F (13°C), never below 50.5°F [manooch1982].
+- These are bottom, not surface, temperatures.
+
+### Structure and bottom type
+- Biggest catches over sponge-coral live bottom; some large catches over sand [manooch1982].
+- Forms schools [fishbase_tomtate].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Widespread and fairly even across the shallow part of the Carolinas-to-Florida trap survey; abundance below its long-term mean in 2024 [serfs_trends2025].
+- Most abundant Haemulon on Florida's east coast [fishbase_tomtate].
+- Gulf presence is from regional research notes; no Gulf study read this round.
+
+### Spawning
+- Mainly April-May on the Atlantic shelf; ripe males at 61-67°F bottom water [manooch1982].
+- No Gulf data this round.
+
+### Forage
+- Small crustaceans, molluscs, other bottom invertebrates and plankton [fishbase_tomtate].
+- Night feeding over sand is reported for grunts in general [darcy1983, not verified].
+
+### Fishing implications
+- Any live bottom in 30-180 ft should hold them; they are easy to catch on small hooks.
+- Useful as bait for grouper and snapper; scored as a catch in the app.
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 55 / opt 66-82 / max 88 (low confidence).
+- Depth ft: min 10 / opt 30-180 / max 300 (medium).
+- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, coral_reef, charted_wreck, shipwreck, fish_haven.
+- Spawning months 3,4,5,6.
+- Season weights (Jan-Dec; estimates):
+  - NE 0.6,0.6,0.7,0.8,0.9,1,1,1,0.9,0.9,0.8,0.6
+  - ECF 0.7,0.7,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.7
+  - SE 0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.6
+  - KEYS 0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.6
+  - SW 0.7,0.7,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.7
+  - BIGBEND 0.6,0.6,0.7,0.9,1,1,1,1,0.9,0.9,0.7,0.6
+  - PAN 0.5,0.5,0.6,0.8,0.9,1,1,1,0.9,0.8,0.6,0.5
+- Regulatory: none flagged (no FWC prohibited or catch-and-release status found; not checked on FWC pages this round).
+
+### Sources
+- [manooch1982] Manooch CS III, Barans CA. 1982. Distribution, abundance, and age and growth of the tomtate, Haemulon aurolineatum, along the southeastern United States coast. Fishery Bulletin 80(1):1-19. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf. (peer_reviewed; verified this round: yes)
+- [fishbase_tomtate] Froese R, Pauly D (eds). FishBase: Haemulon aurolineatum, Tomtate grunt. https://fishbase.se/summary/1128. (academic_other; verified this round: yes)
+- [serfs_trends2025] Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes). https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf. (agency; verified this round: yes)
+- [darcy1983] Darcy GH. 1983. Synopsis of biological data on the grunts Haemulon aurolineatum and H. plumieri. NOAA Tech Rep NMFS Circ 448 / FAO Fish Synop 133. No URL. (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 10 / 30-180 / 300; confidence medium |
+| Water temp °F (min / best / max) | 55 / 66-82 / 88; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
+| Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, coral_reef, charted_wreck, shipwreck, fish_haven; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May, Jun |
+| Trolling route | no (route hides for this fish) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | occasional | occasional | common | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.6 | 0.6 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.6 |
+| ECF | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
+| SE | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 |
+| KEYS | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 |
+| SW | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
+| BIGBEND | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.7 | 0.6 |
+| PAN | 0.5 | 0.5 | 0.6 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.5 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Found in bottom water of about 50-82°F and rarely below 55°F, so surface water of about 66-82°F suits them.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most common in about 30-180 ft of water; caught out to about 300 ft.
+- **structure:** Schools over live bottom, ledges and reefs, and sometimes over nearby sand; spots near mapped structure score higher.
+- **season:** Common on reefs from NE Florida around to the Panhandle, less so in SE Florida and the Keys. Present all year; best in late spring and summer.
+
+**Forage:**
+- all year: small crustaceans, small molluscs, worms and other bottom invertebrates, plankton
+
+### Techniques in the app
+
+- all year, all regions (medium): Small hooks with bits of squid or shrimp on the bottom over low ledges and live bottom. Often caught while fishing for bigger reef fish, and kept as live or cut bait for grouper and snapper.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Depth, temperature and spawning come from one older Atlantic trawl study (Cape Fear to Cape Canaveral); Gulf fish may differ. Temperature values are bottom temperatures, not surface. Tomtate is a very common bait fish; it is scored here as a catch, as requested. Seasons are estimates.
+
+**Rules-file sources:** [manooch1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf); [fishbase_tomtate](https://fishbase.se/summary/1128); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); `darcy1983`
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "tomtate"` (source of truth)
+- Science summary (project files): `hotspots/science/species/tomtate.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->
