@@ -11,6 +11,15 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
+  the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
+  "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
+  emergency orders and NOAA bulletins for that fish. Every rules block says it is copied automatically and must be
+  confirmed in the FWC Fish Rules app or with FWC/NOAA. A GitHub Actions job (`fish-rules.yml`) re-reads the FWC and NOAA
+  pages every morning, updates `data/fish-rules.json`, redeploys the site, and opens a GitHub issue when rules change or
+  something can't be read, or when the hand-kept closed-season notes disagree with FWC. Rules sheet shows the last check date and recent notices; terms updated. SW v16-fishrules-1.
+  Why: Samuel wanted the app's rules and "closed season now" notes to stay correct automatically, with a clear reminder to
+  double-check so nobody relies on the app alone. This replaces the earlier "never show limits" rule.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.

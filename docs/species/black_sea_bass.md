@@ -1,0 +1,133 @@
+# Black sea bass (*Centropristis striata*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/black_sea_bass.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In Florida, black sea bass are mainly a northeast Atlantic fish of small live-bottom patches, rock and ledges. On SE US video they are a mostly shallower, strongly hard-bottom species [bacheler2016]. The southern stock does not migrate seasonally [vecchio2025]. Florida-specific depth is still unsourced.
+
+### Habitat and depth
+- SERFS traps sample hard bottom at 49-377 ft (15-115 m), from Cape Hatteras to St. Lucie Inlet. Those are survey bounds, not a preference [vecchio2025].
+- Young-of-year are found at 15-30 ft (4.6-9.1 m) near shore on pavement and sponge bottom [vecchio2025].
+- SE US video: "mainly shallower". Substrate highly significant and 33% of deviance explained [bacheler2016].
+- Size may rise with depth and latitude (bacheler2015bsb, citation confirmed; content not read).
+
+### Water temperature
+- No thermal tolerance study exists for the southern stock. Bottom water warmed about 1.8 °F (1 °C) over the series. Warmer years gave weaker year classes and a smaller occupied area [vecchio2025].
+- Trap catch rates change with temperature [bacheler2020].
+
+### Structure and bottom type
+- Hard-bottom structured habitat [vecchio2025, bacheler2016]. Spawning females mostly on live bottom and sponge-coral patch reefs [safmc_spawn].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **NE:** the Florida core. **ECF:** moderate. Both are flat year-round, since the stock does not migrate [vecchio2025].
+- **SE / KEYS:** rare, at the southern survey edge (St. Lucie Inlet) [vecchio2025].
+- **Gulf (PAN / BIGBEND / SW):** a separate small subspecies of little angler interest [grouper_evidence].
+- The SAFMC spawning model fits less well south of 31.5°N, near the FL-GA line [safmc_spawn].
+
+### Spawning
+- Southern stock: Feb-May, peak near the end of March [vecchio2025]. SAFMC predicts a Mar-Apr peak [safmc_spawn].
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- Off NE Florida, small live-bottom patches and ledges are the targets. Bigger fish may be deeper, but that is unconfirmed [bacheler2015bsb].
+
+
+### Sources
+- [vecchio2025] Vecchio JL, Finch MW, Spanik KR, Zimney A, Smart TI. 2025. Black sea bass year class strength and spatial extent from two long-term surveys off the SE U.S. Atlantic coast. Fishes 10(2):53. https://doi.org/10.3390/fishes10020053 (peer_reviewed; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [bacheler2020] Bacheler NM, Shertzer KW. 2020. MEPS 642:179-190. https://doi.org/10.3354/meps13337 (peer_reviewed; verified this round: yes, abstract)
+- [bacheler2015bsb] Bacheler NM, Ballenger JC. 2015. Spatial and temporal patterns of black sea bass sizes and catches in the southeastern United States. Marine and Coastal Fisheries 7:523-536. https://doi.org/10.1080/19425120.2015.1095826 (peer_reviewed; verified this round: existence only)
+- [safmc_spawn] SAFMC. Timing and location of reef fish spawning activity. https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf (agency; verified this round: no, round 1)
+- [grouper_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 15 / 45-160 / 350; confidence low |
+| Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.05, depth 0.4, struct 0.55 |
+| Structure | prefers rock, reef_modules, ledge, hardbottom_polygon, survey_hardbottom_station, concrete, patch_reef, charted_wreck, unverified_reef_site; reach 0.5 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Feb, Mar, Apr, May |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| KEYS | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+
+NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 61-86°F water; below about 54°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 30-150 ft of water.
+- **structure:** Sticks close to bottom structure such as rock piles, artificial reef modules, ledges and hard bottom; spots near mapped structure score higher.
+- **season:** Year-round; most common off NE Florida.
+
+### Techniques in the app
+
+- all year, NE, ECF, BIGBEND, PAN (low): Two-hook bottom rig with cut squid or fish over rock piles, reef sites and hard bottom.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Depth for Florida is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [vecchio2025](https://doi.org/10.3390/fishes10020053)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning Mar-Apr -> Feb-May, peak late Mar (vecchio2025). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 10, 'opt_min': 30, 'opt_max': 150, 'max': 300} -> {'min': 15, 'opt_min': 45, 'opt_max': 160, 'max': 350}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "black_sea_bass"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `black_sea_bass`
+- Science summary (project files): `hotspots/science/species/black_sea_bass.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

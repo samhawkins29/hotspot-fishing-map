@@ -1,0 +1,138 @@
+# Little tunny (false albacore, 'bonito') (*Euthynnus alletteratus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/little_tunny.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Little tunny are the most coastal tuna. They school over the shelf in 75-86 °F water and favor thermal fronts, upwellings, shoals and swift coastal currents. Look for them busting surface schools of herring and sardines. No new Florida study turned up this round.
+
+### Habitat and depth
+- Over the continental shelf at 3-490 ft (1-150 m) [flmnh_lt].
+- Epipelagic and neritic, more coastal than other tunas [iccatlta].
+
+### Water temperature
+- Most abundant at 75.2-86 °F (24-30 °C) [iccatlta].
+
+### Structure and bottom type
+- Shoals are named [iccatlta]. The app's wreck/artificial-reef/ledge list is angler-based.
+
+### Fronts, water color, current
+- Favor swift coastal currents, thermal fronts and upwellings [iccatlta].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- No Florida-specific data. App estimates: SE/KEYS year-round 0.8; ECF year-round 0.6; NE Apr-Nov 0.6; SW Oct-May 0.7; BIGBEND Oct-May 0.5; PAN Sep-Nov 0.8.
+- Florida Straits age and growth work exists (Adams & Kerstetter 2014, cited in [iccatlta]).
+
+### Spawning
+- North Atlantic: Apr-Nov in several batches [iccatlta], off the shelf in water of at least 77 °F (25 °C) [flmnh_lt].
+
+### Forage
+- Clupeoid fish (herrings, sardines) especially, plus squid, crustaceans and tunicates [iccatlta, flmnh_lt].
+
+### Fishing implications
+- Look for surface-feeding schools at temperature breaks, rips and shoals [iccatlta].
+- They often school with blackfin and skipjack [iccatblf].
+
+
+### Sources
+- [iccatlta] ICCAT Manual 2.1.10.5 Little tunny. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf (agency; verified this round: no, read 2026-12-17)
+- [flmnh_lt] Florida Museum species profile: Little tunny. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/ (academic_other; verified this round: no)
+- [iccatblf] ICCAT Manual 2.1.10.7 Blackfin tuna. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf (agency; verified this round: no)
+- [pw_review] / [backcheck] Project reviews offshore-review/pelagic_weights.md and BACKCHECK.md, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 3 / 20-200 / 490; confidence medium |
+| Water temp °F (min / best / max) | 68 / 75.2-86 / 90.5; cold kill -; confidence medium |
+| Weights | sst 0.35, front 0.2, chl 0.25, depth 0.1, struct 0.1 |
+| Structure | prefers vessel, reef_modules, concrete, ledge, charted_wreck; reach 1.5 nm |
+| Temperature breaks | weight 0.2, warm side, floor 0.4 |
+| Water color (chlorophyll) | prefers [0.15, 1.5] mg/m³, edge weight 0.6 |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 0.7 |
+| BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 | 0.5 |
+
+NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 4/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 75-86°F water; below about 68°F they thin out or move on.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Most often found in about 20-200 ft of water.
+- **structure:** Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little.
+- **season:** Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast.
+
+**Forage:**
+- all year: herrings and sardines, squid, crustaceans
+
+### Techniques in the app
+
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Cast small metal jigs into surface-feeding schools or fish live sardines over nearshore reefs.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** The best range (about 75-86°F) is well supported; how common it is in each region are estimates.
+
+**Rules-file sources:** [iccat_lta](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf); [flmnh_littletunny](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 56/64 before, 64/64 after).
+- 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Panhandle December season 0.8 -> 0.5 (December realism check).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.2, 'struct': 0.15} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'struct': 0.1}; front floor 0.4
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "little_tunny"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `little_tunny`
+- Science summary (project files): `hotspots/science/species/little_tunny.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_rules.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `trolling/trolling-library-README.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

@@ -1,0 +1,160 @@
+# Dolphinfish (mahi-mahi) (*Coryphaena hippurus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/dolphinfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish blue, low-chlorophyll water at 77-84 °F, and look hard for Sargassum weedlines and current edges. Bottom depth matters little. The western edge of the Gulf Stream over the shelf break and the named Florida humps and walls are the best fixed places to start.
+
+### Habitat and depth
+- Surface-oriented ocean fish. Florida-tagged fish sometimes dove to ~820 ft (250 m), but when the surface was below 77 °F (25 °C) they stayed right at the surface [schlenker2021].
+- No study gives a preferred **bottom** depth. The app's depth band is a judgement call [pdl_review].
+- Off NE Florida, almost half of offshore water (47.6% of cells) is the flat ~2,600 ft Blake Plateau, which a wide depth band cannot tell apart from the shelf edge [pdl_review].
+
+### Water temperature
+- Florida tags: 95% of time at 77-84 °F (25-29 °C), median 81.5 °F (27.5 °C) [schlenker2021].
+- US east-coast catch: longline catch rates peaked at 72-77 °F (22-25 °C); recreational catch peaked at 81 °F (27 °C) [farrell2014].
+
+### Structure and bottom type
+- No bottom structure link. Floating Sargassum is the real "structure": 73% of recreational fish were caught with it [farrell2014]. The map can't see Sargassum.
+
+### Fronts, water color, current
+- SST and chlorophyll were the two most important ocean variables [farrell2014].
+- Clear blue water: longline catch was highest below 0.2 mg/m³ chlorophyll, and most recreational fish came from below 0.1 mg/m³ [farrell2014].
+- Essential fish habitat is the Gulf Stream, Florida Current and pelagic Sargassum [fwri_efh].
+- Farrell 2014 shows **no bottom-depth or shelf-break effect** [backcheck]. The shelf-break link is inference: the Gulf Stream front runs along the break (unverified source, [bane_brooks1979]).
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Agency habitat areas of particular concern off Florida: the Point off Jupiter Inlet (SE), the Hump off Islamorada, Marathon Hump and the Wall off the Keys (KEYS) [safmc_dw_hapc].
+- Florida's east coast took ~47% of South Atlantic recreational dolphin landings (2011-2015 average) [safmc2017].
+- South Atlantic-wide, Nov-Dec is only ~3% of landings vs 47% in May-Jun, but that figure is dominated by NC/SC [mrip_prior].
+- App months (estimate, not monthly data): NE peak Apr-May; ECF and SE Apr-Jun; KEYS Apr-Jul; PAN May-Sep; SW and BIGBEND lower, summer only.
+
+### Spawning
+- Predicted from Florida tags: at night, ~56 ft (17 m) deep, at 81.5-86 °F (27.5-30 °C), mostly in Jun, Jul and Sep near the new moon [schlenker2021]. This was inferred from accelerometers, not observed.
+
+### Forage
+- Small fish and crabs living under Sargassum, flyingfish, squid, juvenile jacks and filefish (app list; no new diet study this round).
+
+### Fishing implications
+- Run along weedlines and color/temperature breaks rather than over a set depth.
+- In water below 77 °F, expect fish tight to the surface [schlenker2021].
+- Off NE Florida, the shelf-break wall is a sensible start point, but this rests on inference, not a dolphinfish study.
+
+
+### Sources
+- [schlenker2021] Schlenker LS et al. 2021. Dolphinfish satellite tagging, Florida Straits and northern Gulf. Front Mar Sci 8:626082. https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full (peer_reviewed; verified this round: no, confirmed 2026-12-17)
+- [farrell2014] Farrell ER, Boustany AM, Halpin PN, Hammond DL. 2014. Dolphinfish distribution in relation to biophysical ocean conditions in the northwest Atlantic. Fish Res 151:177-190. doi:10.1016/j.fishres.2013.11.014; https://scholars.duke.edu/individual/pub1020334 (peer_reviewed; verified this round: yes)
+- [safmc_dw_hapc] SAFMC 2003. FMP for the Dolphin and Wahoo Fishery of the Atlantic; Federal Register 68 FR 62267 (2003-11-03), HAPC list. URL not recorded. (agency; verified this round: yes, by back-check)
+- [fwri_efh] FWRI metadata: Dolphin and Wahoo Essential Fish Habitat. https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm (agency; verified this round: no)
+- [safmc2017] SAFMC 2017. Dolphin fishery performance report information document. https://safmc.net/documents/a17_dolphin_info-fpr_draft042417-pdf (agency; verified this round: no)
+- [mrip_prior] MRIP South Atlantic landings by wave, as summarized in the previous round's evidence_data.md. (agency; verified this round: no)
+- [bane_brooks1979] Bane JM, Brooks DA. 1979. Gulf Stream meanders along the continental margin from the Florida Straits to Cape Hatteras. Geophys Res Lett 6:280-282. (peer_reviewed; verified this round: no, exists only)
+- [pdl_review] / [pw_review] / [backcheck] Project reviews: offshore-review/pelagic_depth_location.md (incl. depth-grid analysis), offshore-review/pelagic_weights.md, BACKCHECK.md, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 60 / 150-1500 / 6000 (soft max: deep water tapers); confidence low |
+| Water temp °F (min / best / max) | 66.2 / 77-84.2 / 89.6; cold kill -; confidence high |
+| Weights | sst 0.35, front 0.2, chl 0.25, depth 0.1, slope 0.1 |
+| Temperature breaks | weight 0.2, warm side, floor 0.35 |
+| Water color (chlorophyll) | prefers [0.01, 0.15] mg/m³, edge weight 0.4 |
+| Drop-off term | shelf_break weight 0.1 |
+| Spawning | Jun, Jul, Sep |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.3 | 1 | 1 | 0.9 | 0.7 | 0.7 | 0.5 | 0.3 | 0.1 | 0.1 |
+| ECF | 0.1 | 0.1 | 0.5 | 1 | 1 | 1 | 0.8 | 0.8 | 0.5 | 0.3 | 0.1 | 0.1 |
+| SE | 0.3 | 0.3 | 0.7 | 1 | 1 | 1 | 0.8 | 0.8 | 0.5 | 0.4 | 0.3 | 0.3 |
+| KEYS | 0.3 | 0.3 | 0.6 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 | 0.3 | 0.3 |
+| SW | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 |
+
+NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SE: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; KEYS: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SW: peak none; shown 4/12 months; BIGBEND: not shown; PAN: peak May, Jun, Jul, Aug, Sep; shown 5/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 77-84°F water; below about 66°F they thin out or move on.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Clear blue water scores best; a nearby edge between blue and greener water adds a bonus.
+- **depth:** Needs open water: best over bottom deeper than about 150 ft, rarely over less than 60 ft.
+- **structure:** Not tied to the bottom; floating weed and debris hold them, and the map can't see those yet.
+- **season:** Run north through Florida in spring and early summer, peaking Apr-Jun on the Atlantic side; summer offshore in the Panhandle.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: small fish and crabs living under Sargassum, flyingfish, squid, juvenile jacks and filefish
+
+### Techniques in the app
+
+- Mar, Apr, May, Jun, Jul, Aug, Sep, NE, ECF, SE (medium): Troll rigged ballyhoo along weedlines and temperature breaks; chum and pitch live sardines once a school is up.
+- Mar, Apr, May, Jun, Jul, Aug, Sep, KEYS, SE (low): Run and gun for birds and floating weed, then cast or pitch baits to the fish under it.
+- May, Jun, Jul, Aug, Sep, PAN, SW, BIGBEND (low): Troll rigged ballyhoo and small lures along weedlines, floating debris and color changes well offshore; pitch baits to fish under the weed.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** Temperature and water-color rules come from Florida-tagged fish and a Florida catch study. Depth and monthly patterns by region are rough. Floating Sargassum weed is the best local sign (most recreational catches come near it), but the map can't see it.
+
+**Rules-file sources:** [schlenker2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full); [farrell2014](https://scholars.duke.edu/individual/pub1020334); [ncsg_mahi2021](https://ncseagrant.ncsu.edu/hooklinescience/2021/05/03/what-depth-and-water-temperature-do-mahi-mahi-prefer); [fwri_efh_dw](https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm); [safmc2017_dolphin](https://safmc.net/documents/a17_dolphin_info-fpr_draft042417-pdf); [casazza2008](https://core.ac.uk/download/149230643.pdf); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/); [fs_ne_wahoo](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+### Trolling library (project files `trolling/trolling-library.json`)
+
+- **NE rigged bait troll** (Apr, May, Jun, confidence medium): --8 kn, bottom 120-250 ft, water --- °F, pattern ['parallel_edge', 'ahead_of_birds']
+- **ECF rigged bait troll** (Apr, May, Jun, Jul, Aug, confidence medium): 3.5-6 kn, bottom 90-850 ft, water 73-78 °F, pattern ['out_and_back_legs', 'parallel_edge']
+- **SE rigged bait troll** (Apr, May, Jun, Jul, Aug, Sep, confidence high): --- kn, bottom --- ft, water --- °F, pattern ['parallel_edge', 'ahead_of_birds']
+- **KEYS rigged bait troll** (Apr, May, Jun, Jul, Aug, confidence high): --- kn, bottom 300-1100 ft, water --- °F, pattern ['parallel_edge', 'ahead_of_birds']
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 26/36 before, 36/36 after).
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "dolphinfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `dolphinfish`
+- Science summary (project files): `hotspots/science/species/dolphinfish.md`
+- Trolling techniques (project files): `trolling/trolling-library.json` → `techniques[]` where `species` is `dolphinfish`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_depth_location.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/backcheck.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/ocean_science_and_scoring_methods.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

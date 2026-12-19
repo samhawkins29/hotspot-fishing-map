@@ -1,0 +1,139 @@
+# Black drum (*Pogonias cromis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/black_drum.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Black drum are bottom feeders on oyster bars and shell or soft bottom with clams, in bays, lagoons and creeks. In Florida the big fish spawn in late winter (peak Feb-Mar) in deep inshore water such as inlet mouths and passes. They handle a very wide salinity range.
+
+### Habitat and depth
+- Adults prefer oyster reefs (Louisiana data) and use sand and soft bottom with oysters and clams; juveniles use tidal creeks and channels; Essential Fish Habitat runs out to 164 ft (50 m) [asmfc_bd].
+- Inshore in bays and lagoons, often near oyster beds; also offshore [fwc_duval].
+- Florida spawning is in "deep waters inshore", with no depth number [asmfc_bd].
+- The app's 0-90 ft band (best 3-30 ft) is an estimate.
+
+### Water temperature
+- Adults 54-91°F (12-33°C), possibly wider [asmfc_bd].
+- Spawning (Gulf) 64-72°F (18-22°C); large Louisiana spawning schools averaged 66°F (18.8°C) [asmfc_bd].
+- Larvae (Florida Gulf coast) 71-76°F (21.9-24.6°C); juveniles (Gulf, summer-fall) 69-79°F (20.8-26.3°C) [asmfc_bd].
+- Winter drops cause estuary kills, mostly of adults (Texas), with no threshold given [asmfc_bd].
+
+### Structure and bottom type
+- Oyster bars, shell and soft bottom [asmfc_bd]. Bridge and dock patterns (Tampa Bay, IRL) are angler knowledge only.
+
+### Fronts, water color, current
+- Salinity: adults common at 9-26 ppt and tolerate 0-80 ppt; small juveniles in the upper estuary at under 6 ppt [asmfc_bd]. Salinity should not be used to exclude them.
+
+### Where and when in Florida
+- Adults move inshore and north in spring, offshore and south in fall [asmfc_bd].
+- App season arrays (mixed basis): peaks Dec-Apr in NE, ECF, SW, BIGBEND; PAN slightly lower; SE and KEYS low.
+- NE: big spawning schools off the St. Marys jetties and inlet mouths in March, in 16-20 ft sloughs (angler report, summarized in the inshore notes).
+
+### Spawning
+- Florida: Nov-Apr, peak Feb-Mar (Murphy & Taylor 1989, in asmfc_bd), in deep inshore water [asmfc_bd]. A Florida acoustic study (Locascio & Mann 2011) may give sites and depths but was not read.
+
+### Forage
+- Oysters, clams, crabs, shrimp (app list; consistent with the oyster and clam habitat in asmfc_bd).
+
+### Fishing implications
+- Feb-Mar: deep inlet mouths, passes and channels near oyster country, in water around 64-72°F [asmfc_bd].
+- Rest of the year: oyster bars and shell or soft bottom in bays and lagoons.
+
+
+### Sources
+- [asmfc_bd] ASMFC. Atlantic Sciaenid Habitats: Black drum. https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf (agency; verified this round: no, verified 2026-12-17)
+- [fwc_duval] FWC. Nassau/Duval boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 3-30 / 90; confidence low |
+| Water temp °F (min / best / max) | 46.4 / 57.2-82.4 / 91.4; cold kill -; confidence medium |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Apr, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.9 | 1 | 1 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 |
+| ECF | 0.9 | 1 | 1 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 |
+| BIGBEND | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 |
+| PAN | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
+
+NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; BIGBEND: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; PAN: peak Jan, Feb, Mar, Dec; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Adults handle about 46-91°F and do best above about 57°F; spawning schools gather in late winter and early spring.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-30 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Year-round; big fish school in deep inshore channels to spawn Nov-Apr, peaking Feb-Mar.
+
+**Forage:**
+- all year: oysters, clams, crabs, shrimp
+
+### Techniques in the app
+
+- -, all regions (low): Crab or shrimp on the bottom in deep channels, passes, docks and near oyster bars; big fish school up in late winter and early spring.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Temperature and salinity limits come from studies in several regions. Oyster habitat is not mapped.
+
+**Rules-file sources:** [asmfc_blackdrum](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: oyster 1, bridges 0.9, docks 0.8, hard_structure 0.7, channel_edge 0.7, inlet 0.6, marsh_edge 0.4, seagrass 0.3
+- Depth ft: 0 / 3-20 / 50; cold trigger - °F; confidence medium
+- Jan, Feb, Mar, Apr, Dec: Big black drum school in deep channels, under bridges and near inlet jetties in late winter and early spring to spawn.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "black_drum"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.black_drum`
+- Science summary (project files): `hotspots/science/species/black_drum.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

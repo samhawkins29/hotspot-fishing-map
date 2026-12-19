@@ -1,0 +1,44 @@
+# History
+
+The big picture: the plan, what is in progress, and known gaps. The change-by-change timeline is in [CHANGELOG.md](../CHANGELOG.md).
+
+## Plan
+
+The original brief asked for four stages, stopping after each for testing on the tablet:
+
+1. Data sources, repo and hosting; base chart, depth contours and live position
+2. Core map
+3. SST, chlorophyll, GPX import, measure tool, high contrast, fish hot spots
+4. Offline area download and install steps
+
+Scope grew during the work: all of Florida instead of Jacksonville only, science-based hot spots for every Florida
+recreational species, inshore fish, a structure database, a trolling route, release tips and a rules reminder.
+
+## Timeline
+
+The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHANGELOG.md). In short:
+
+- **2026-12-17:** core map (#1), satellite layers, hot spots, GPX and measure (#2), trolling breaks and route (#4),
+  see-through slider (#3), fish filter and Top spots (#5), bigger touch targets (#6), route rules (#7), reef fish rings (#10),
+  depth shading and safety note (#8), Terms of Use (#9), cobia beach run (#11), structure database v2 (#12).
+- **2026-12-18:** species audit (#14), realism fixes (#15), chart-true depths (#16), inshore hot spots (#13),
+  science round with 26 new fish (#18), wahoo line 120–300 ft (#17), route Line settings (#19), project docs and changelog.
+
+## In progress or paused (as of 2026-12-18)
+
+- **Step 4, offline area download and install steps**: paused by the owner. Partial work on branch `step4-offline`
+  (install button and steps, maskable icons, persistent storage), not wired in; draw-a-box download not started.
+- Open PRs: wahoo ledge breaks (#21), Jax scamp/red snapper realism (#22), UI review fixes (#24). Route Line settings (#19) merged 2026-12-18.
+- The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
+
+## Known gaps
+
+- Inshore water in the St Johns River, ICW, Mosquito and Indian River lagoons is missing from the depth grid (needs the
+  NOAA Coastal Relief Model, whose server times out from the build environment).
+- Hard bottom polygons and the Jacksonville Ledge are not in structure scoring; no free list of NE Florida natural ledges exists.
+- Many season values are estimates; no validation against catch data yet (MRIP query tool is blocked).
+- Summer not tested with real summer satellite data.
+- Single-pass SST (ACSPO) dataset is gone since the S-NPP retirement; Latest (GOES) and the blend still work.
+- No federal closed-season badge yet (Gulf red snapper, gag, amberjack, triggerfish): open decision.
+- AWOIS wreck names and history not obtained.
+- Inshore: no tide input; small creeks without chart depth left out; Big Bend depths coarse.

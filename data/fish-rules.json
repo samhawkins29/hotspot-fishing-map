@@ -1,0 +1,5332 @@
+{
+ "generated": "2026-12-19T19:57:05Z",
+ "checked_date": "2026-12-19",
+ "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
+ "fish_rules_app": {
+  "label": "Fish Rules app (FWC recommends it)",
+  "android": "https://play.google.com/store/apps/details?id=com.fishrulesapp.fishrules2013",
+  "ios": "https://apps.apple.com/us/app/id597875361"
+ },
+ "sources": [
+  {
+   "label": "FWC recreational saltwater regulations",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/"
+  },
+  {
+   "label": "NOAA Fisheries South Atlantic seasonal closures",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "label": "NOAA Fisheries Gulf regulations and closures",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "label": "NOAA Atlantic HMS compliance guide",
+   "url": "https://www.fisheries.noaa.gov/atlantic-highly-migratory-species/atlantic-highly-migratory-species-fishery-compliance-guides"
+  },
+  {
+   "label": "FWC executive orders",
+   "url": "https://myfwc.com/about/inside-fwc/executive-orders/"
+  },
+  {
+   "label": "NOAA Fishery Bulletins",
+   "url": "https://www.fisheries.noaa.gov/news-and-announcements/bulletins?field_management_area_value%5B3%5D=3&field_management_area_value%5B4%5D=4&field_management_area_value%5B8%5D=8&sort_by=created"
+  }
+ ],
+ "region_coast": {
+  "NE": {
+   "coast": "atlantic",
+   "fwc_regions": [
+    "Northeast Region"
+   ]
+  },
+  "ECF": {
+   "coast": "atlantic",
+   "fwc_regions": [
+    "Indian River Lagoon Region",
+    "Northeast Region"
+   ]
+  },
+  "SE": {
+   "coast": "atlantic",
+   "fwc_regions": [
+    "Southeast Region"
+   ]
+  },
+  "KEYS": {
+   "coast": "atlantic",
+   "fwc_regions": [
+    "Southwest Region"
+   ]
+  },
+  "SW": {
+   "coast": "gulf",
+   "fwc_regions": [
+    "Southwest Region",
+    "Charlotte Harbor Region"
+   ]
+  },
+  "BIGBEND": {
+   "coast": "gulf",
+   "fwc_regions": [
+    "Big Bend Region",
+    "Tampa Bay Region"
+   ]
+  },
+  "PAN": {
+   "coast": "gulf",
+   "fwc_regions": [
+    "Panhandle Region"
+   ]
+  }
+ },
+ "species": {
+  "dolphinfish": {
+   "id": "dolphinfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/dolphinfish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "10 per person or 60 per vessel, whichever is less"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "20\" fork length"
+     ],
+     "bag": [
+      "Daily Private Recreational Bag limit: 5 fish per person, or 30 fish per vessel, whichever is less.",
+      "Daily For-hire Recreational Bag limit: 5 fish per person. Vessel limit is limited to the number of customers fishing multiplied by bag limit."
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "wahoo": {
+   "id": "wahoo",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/wahoo/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "2 per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "sailfish": {
+   "id": "sailfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "63\" lower jaw/fork length"
+     ],
+     "bag": [
+      "1 billfish per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal HMS Angling Permit required in federal waters. This permit is not required for anglers fishing for billfish, swordfish or sharks in state waters.",
+      "Sailfish you intend to release may not be removed from the water when 1) fishing in federal waters OR 2) if you are fishing in state waters and you have a federal HMS permit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "63\" lower jaw fork length",
+    "bag": "No federal bag limit (FWC: 1 billfish per person in state waters). Federal landings cap can close the fishery."
+   }
+  },
+  "blue_marlin": {
+   "id": "blue_marlin",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "99\" lower jaw/fork length"
+     ],
+     "bag": [
+      "1 billfish per person"
+     ],
+     "season": [
+      "Open year-round."
+     ],
+     "notes": [
+      "Federal HMS Angling Permit required in federal waters. This permit is not required for anglers fishing for billfish, swordfish or sharks in state waters."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "99\" lower jaw fork length",
+    "bag": "No federal bag limit (FWC: 1 billfish per person in state waters). Federal landings cap can close the fishery."
+   }
+  },
+  "white_marlin": {
+   "id": "white_marlin",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "66\" lower jaw/fork length"
+     ],
+     "bag": [
+      "1 billfish per person"
+     ],
+     "season": [
+      "Open year-round."
+     ],
+     "notes": [
+      "Federal HMS Angling Permit required in federal waters. This permit is not required for anglers fishing for billfish, swordfish or sharks in state waters."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "66\" lower jaw fork length",
+    "bag": "No federal bag limit (FWC: 1 billfish per person in state waters). Federal landings cap can close the fishery."
+   }
+  },
+  "swordfish": {
+   "id": "swordfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "47\" lower jaw/fork length; 25\" cleithrum to keel"
+     ],
+     "bag": [
+      "1 per person not to exceed a maximum of 4 per recreational (not for-hire) vessel or 15 per for-hire vessel. Charter boats limited to 6 per vessel. Regardless of the length of the trip, no more than the daily limit may be possessed on board a vessel."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal HMS Angling Permit required in federal waters. This permit is not required for anglers fishing for billfish, swordfish or sharks in state waters.",
+      "Additional information: Hook and line only. Zero daily bag and possession limit for captain and crew of for-hire vessels. Swordfish damaged by shark bites may be retained only if the remainder of the carcass is at least 47\" lower jaw fork length or 25 inches cleithrum to keel."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "47\" lower jaw fork length",
+    "bag": "1 per person, up to 4 per vessel (private boat with HMS Angling permit)"
+   }
+  },
+  "yellowfin_tuna": {
+   "id": "yellowfin_tuna",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "hms_only",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [],
+     "notes": [
+      "Federal HMS Angling Permit is required when fishing in state and federal waters.",
+      "Federal regulations apply in state waters. Learn more at the NOAA Fisheries Atlantic Highly Migratory Species Management Division website.",
+      "*Bluefin tuna caught in state or federal waters must be reported to NOAA within 24 hours at 888-872-8862 or https://hmspermits.noaa.gov/"
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "27\" curved fork length",
+    "bag": "3 per person per day (no more than 3 per person on board, however long the trip)"
+   }
+  },
+  "bigeye_tuna": {
+   "id": "bigeye_tuna",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "hms_only",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [],
+     "notes": [
+      "Federal HMS Angling Permit is required when fishing in state and federal waters.",
+      "Federal regulations apply in state waters. Learn more at the NOAA Fisheries Atlantic Highly Migratory Species Management Division website.",
+      "*Bluefin tuna caught in state or federal waters must be reported to NOAA within 24 hours at 888-872-8862 or https://hmspermits.noaa.gov/"
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "27\" curved fork length",
+    "bag": "No federal bag limit"
+   }
+  },
+  "skipjack_tuna": {
+   "id": "skipjack_tuna",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "hms_only",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [],
+     "notes": [
+      "Federal HMS Angling Permit is required when fishing in state and federal waters.",
+      "Federal regulations apply in state waters. Learn more at the NOAA Fisheries Atlantic Highly Migratory Species Management Division website.",
+      "*Bluefin tuna caught in state or federal waters must be reported to NOAA within 24 hours at 888-872-8862 or https://hmspermits.noaa.gov/"
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "None",
+    "bag": "No federal bag limit"
+   }
+  },
+  "bluefin_tuna": {
+   "id": "bluefin_tuna",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "hms_only",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [],
+     "season": [],
+     "notes": [
+      "Federal HMS Angling Permit is required when fishing in state and federal waters.",
+      "Federal regulations apply in state waters. Learn more at the NOAA Fisheries Atlantic Highly Migratory Species Management Division website.",
+      "*Bluefin tuna caught in state or federal waters must be reported to NOAA within 24 hours at 888-872-8862 or https://hmspermits.noaa.gov/"
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "School 27\" to under 47\", large school/small medium 47\" to under 73\", trophy 73\" or more",
+    "bag": "Limits change during the season and the fishery closes when the quota is met. Check hmspermits.noaa.gov. No targeting bluefin in the Gulf."
+   }
+  },
+  "blackfin_tuna": {
+   "id": "blackfin_tuna",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "none"
+     ],
+     "bag": [
+      "2 fish per person or 10 per vessel, whichever is greater."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal HMS Angling Permit NOT required in state or federal waters."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "little_tunny": {
+   "id": "little_tunny",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "none"
+     ],
+     "bag": [
+      "2 fish or 100 pounds per day, whichever is more"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal HMS Angling Permit NOT required in state or federal waters."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "king_mackerel": {
+   "id": "king_mackerel",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/king-mackerel/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters and Monroe County",
+     "size": [
+      "24\" fork length"
+     ],
+     "bag": [
+      "3 per harvester"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "24\" fork length"
+     ],
+     "bag": [
+      "2 per harvester"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "King Mackerel",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "spanish_mackerel": {
+   "id": "spanish_mackerel",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/spanish-mackerel/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "12\" fork length"
+     ],
+     "bag": [
+      "15 per harvester"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Spanish Mackerel",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "Final Rule to Modify the Catch Limits and Accountability Measure for Gulf of America Spanish Mackerel",
+     "date": "December 07, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-modify-catch-limits-and-accountability-measure-gulf-america-spanish"
+    }
+   ]
+  },
+  "cero": {
+   "id": "cero",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "cobia": {
+   "id": "cobia",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/cobia/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "36\" fork length"
+     ],
+     "bag": [
+      "1 per person or 2 per vessel, whichever is less"
+     ],
+     "season": [],
+     "notes": [
+      "Gulf and Atlantic Federal Waters Regulations"
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Cobia",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "bluefish": {
+   "id": "bluefish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/bluefish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic state waters",
+     "size": [
+      "12\" fork length"
+     ],
+     "bag": [
+      "3 fish per person from Nassau through Miami-Dade counties"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic federal waters",
+     "size": [
+      "none"
+     ],
+     "bag": [
+      "3 per person for anglers fishing from private recreational vessels and 5 per person on for-hire vessels"
+     ],
+     "season": [],
+     "notes": [
+      "For-hire vessels are required to have a federal bluefish charter permit to keep bluefish."
+     ],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf state and federal waters",
+     "size": [
+      "12\" fork length"
+     ],
+     "bag": [
+      "10 per harvester (includes Monroe County)"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "crevalle_jack": {
+   "id": "crevalle_jack",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "tripletail": {
+   "id": "tripletail",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/tripletail/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "18\""
+     ],
+     "bag": [
+      "2 fish per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "State regulations apply in federal waters.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "great_barracuda": {
+   "id": "great_barracuda",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/barracuda/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Collier through Martin counties",
+     "size": [
+      "Slot Limit: 15-36\" fork length with 1 fish greater than 36\" per person or vessel per day"
+     ],
+     "bag": [
+      "2 fish per person, 6 per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Rest of state",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "2 fish or 100 pounds, whichever is more"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "rainbow_runner": {
+   "id": "rainbow_runner",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "blue_runner": {
+   "id": "blue_runner",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "blacktip_shark": {
+   "id": "blacktip_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "No minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "54\" fork length",
+    "bag": "1 shark per vessel per trip (federal)"
+   }
+  },
+  "spinner_shark": {
+   "id": "spinner_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "A 54 inch (fork length) minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "54\" fork length",
+    "bag": "1 shark per vessel per trip (federal)"
+   }
+  },
+  "bull_shark": {
+   "id": "bull_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "A 54 inch (fork length) minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "54\" fork length",
+    "bag": "1 shark per vessel per trip (federal)"
+   }
+  },
+  "atlantic_sharpnose_shark": {
+   "id": "atlantic_sharpnose_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "No minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "None",
+    "bag": "1 per person per trip (federal)"
+   }
+  },
+  "bonnethead": {
+   "id": "bonnethead",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "No minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "None",
+    "bag": "1 per person per trip (federal)"
+   }
+  },
+  "tiger_shark": {
+   "id": "tiger_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "Harvest prohibited in Florida state waters: release it in the water."
+     ],
+     "season": [
+      "State: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "54\" fork length",
+    "bag": "1 shark per vessel per trip (federal)"
+   }
+  },
+  "shortfin_mako": {
+   "id": "shortfin_mako",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "Harvest prohibited in Florida state waters: release it in the water."
+     ],
+     "season": [
+      "State: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "",
+    "bag": "Retention prohibited: shortfin mako must be released (federal)"
+   }
+  },
+  "great_hammerhead": {
+   "id": "great_hammerhead",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "Harvest prohibited in Florida state waters: release it in the water."
+     ],
+     "season": [
+      "State: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "78\" fork length",
+    "bag": "1 per vessel per trip, and then no tunas, billfish or swordfish may be kept (federal). Florida state waters: harvest prohibited."
+   }
+  },
+  "lemon_shark": {
+   "id": "lemon_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "Harvest prohibited in Florida state waters: release it in the water."
+     ],
+     "season": [
+      "State: Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "hms": {
+    "size": "54\" fork length",
+    "bag": "1 shark per vessel per trip (federal)"
+   }
+  },
+  "red_snapper": {
+   "id": "red_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "16\" TL"
+     ],
+     "bag": [
+      "2 per person (included in the 10 per harvester per day state snapper aggregate bag limit)",
+      "Charter captain and crew: zero"
+     ],
+     "season": [
+      "2026 Season:",
+      "Summer Season: May 22 - July 31 (Daily)",
+      "Fall Season:",
+      "Sep. 1 - Oct. 4 (Daily)",
+      "Oct. 9 - 22 (Daily)",
+      "Oct. 23-25 (Fri., Sat., & Sun.)",
+      "Oct. 30 - Nov. 1 (Fri., Sat., & Sun.)",
+      "Nov. 7 - 8, 14 - 15, 21 - 22 (Sat. & Sun.)",
+      "Nov. 26 - 29 (Thanksgiving weekend)",
+      "Dec. 1 - 31 (Daily)",
+      "Jan. 1 - 4, 2027 (Daily)",
+      "Season applies to:"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "No minimum size limit"
+     ],
+     "bag": [
+      "1 per person (As part of the 10 fish snapper-grouper aggregate bag limit)"
+     ],
+     "season": [
+      "State: Open December 1 - 31",
+      "Federal: Open December 1 - 31"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "links": [
+    {
+     "label": "FWC Atlantic red snapper season",
+     "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Red Snapper (d)",
+      "also": "",
+      "recreational": "See (d) Below",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "unknown",
+      "status_why": "see notes"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Red Snapper",
+      "also": "",
+      "recreational": "For-Hire Jan 1 - May 31 The 2026 Season is currently CLOSED as of October 26, 2026. Private Under state management through Reef Fish Amendment 50 see Fishery Bulletin FB20-006",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "private anglers follow the state-managed season; see FWC"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-54",
+     "title": "Closure of Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean",
+     "url": "https://myfwc.com/media/k4vh0la1/eo-26-54.pdf"
+    },
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-33 Amendment 1",
+     "title": "2026 Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean (Amendment 1)",
+     "url": "https://myfwc.com/media/phobkrnx/eo-26-33-a1.pdf"
+    },
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-33",
+     "title": "2026 Recreational Harvest of Red Snapper in October in Florida Waters of the Atlantic Ocean",
+     "url": "https://myfwc.com/media/bwgpfgkt/eo-26-33.pdf"
+    },
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-16",
+     "title": "Order Rescinding EO 26-11, 2026 Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean",
+     "url": "https://myfwc.com/media/xf1la43e/eo-26-16.pdf"
+    }
+   ]
+  },
+  "vermilion_snapper": {
+   "id": "vermilion_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "10\" TL"
+     ],
+     "bag": [
+      "State: 10 per person (not included in the 10 snapper aggregate bag limit)",
+      "Federal: 10/person within 20 reef fish aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "12\" TL"
+     ],
+     "bag": [
+      "5 per person (not included in the 10 snapper aggregate bag limit)"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Vermilion Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "gray_snapper": {
+   "id": "gray_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "State: 10\" TL",
+      "Federal: 12\" TL"
+     ],
+     "bag": [
+      "State: 5 per person within the 10 snapper aggregate bag limit",
+      "Federal: 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "State: 10\" TL",
+      "Federal: 12\" TL"
+     ],
+     "bag": [
+      "State: 5 per person within the 10 snapper aggregate bag limit",
+      "Federal: 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Gray Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "mutton_snapper": {
+   "id": "mutton_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "18\" TL"
+     ],
+     "bag": [
+      "5 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "18\" TL"
+     ],
+     "bag": [
+      "5 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Mutton Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "yellowtail_snapper": {
+   "id": "yellowtail_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "12\" total length"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "12\" TL"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for yellowtail snapper when fishing in Biscayne National Park.",
+      "Special regulations apply for yellowtail snapper when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Yellowtail Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "lane_snapper": {
+   "id": "lane_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "State: 10\" TL",
+      "Federal: 8\" TL"
+     ],
+     "bag": [
+      "State: 20 per person (not included in the 10-snapper aggregate bag limit)",
+      "Federal: 20 under their 20-reef fish aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "8\" TL"
+     ],
+     "bag": [
+      "10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Lane Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "cubera_snapper": {
+   "id": "cubera_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "State: 12\" TL",
+      "May possess no more than 2 over 30\" per harvester or vessel per day, whichever is less. 30\" or larger cubera are not included within the 10 snapper aggregate bag limit",
+      "Federal: 12\" TL"
+     ],
+     "bag": [
+      "10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "12\" TL",
+      "May possess no more than 2 over 30\" per harvester or vessel per day, whichever is less",
+      "30\" or larger cubera are not included within the 10 snapper aggregate bag limit"
+     ],
+     "bag": [
+      "10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Cubera Snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "silk_snapper": {
+   "id": "silk_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Mid-water snapper - Silk , wenchman , blackfin , queen snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "queen_snapper": {
+   "id": "queen_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Mid-water snapper - Silk , wenchman , blackfin , queen snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "blackfin_snapper": {
+   "id": "blackfin_snapper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Mid-water snapper - Silk , wenchman , blackfin , queen snapper",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "gag": {
+   "id": "gag",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "24\" TL"
+     ],
+     "bag": [
+      "2 per person within 4 grouper aggregate",
+      "0 fish bag limit for Charter Captain and Crew"
+     ],
+     "season": [
+      "Closed until September 1, 2027"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "closed until 2027-09-01",
+     "status_federal": "closed",
+     "status_federal_why": "closed until 2027-09-01"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "24\" TL"
+     ],
+     "bag": [
+      "State and Federal: 1 gag or black within the 3 grouper aggregate",
+      "Vessel Limit: Combined 2 gag/black grouper per vessel per day",
+      "For-hire captain and crew retention prohibited"
+     ],
+     "season": [
+      "State and Federal: Open May 1 - August 1"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Gag",
+      "also": "",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Gag",
+      "also": "",
+      "recreational": "Jan 1 - August 31 The 2026 Season is currently CLOSED as of October 1, 2026.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "closed",
+      "status_why": "NOAA says currently closed"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-26",
+     "title": "Recreational Season Closure of Gag Grouper in State Waters of the Gulf of America",
+     "url": "https://myfwc.com/media/jgxpqdpj/eo-26-26.pdf"
+    },
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-10",
+     "title": "Recreational Harvest Closure of Gag Grouper in State Waters of the Atlantic Ocean for the Remainder of the 2026 Season",
+     "url": "https://myfwc.com/media/drwfw33p/eo-26-10.pdf"
+    },
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "NOAA Fisheries Announces Changes to Gag Grouper, Black Grouper, and Black Sea Bass Management Measures in the South Atlantic",
+     "date": "September 28, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-gag-grouper-black-grouper-and-black-sea-bass"
+    }
+   ]
+  },
+  "red_grouper": {
+   "id": "red_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "20\" TL"
+     ],
+     "bag": [
+      "2 per person within the 4 grouper aggregate",
+      "State only: 0 fish bag limit for Charter Captain and Crew"
+     ],
+     "season": [
+      "Open year-round",
+      "Except for area closures at Madison Swanson and Steamboat lump, closed year-round, and the \"The Edges\" closed from Jan. 1 - April 30."
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "20\" TL"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Red Grouper",
+      "also": "",
+      "recreational": "Georgia & Florida: January 1 - April 30 North Carolina & South Carolina: January 1 - May 31 (e)",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Red Grouper",
+      "also": "",
+      "recreational": "",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "blank on the NOAA table"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "Final Rule: Framework Action to Withhold a Portion of the 2027 Red Grouper Commercial Quota",
+     "date": "December 03, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-framework-action-withhold-portion-2027-red-grouper-commercial-quota"
+    },
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "Request for Comments on Amendment 63: Red Grouper Commercial Quota Pool Under the Grouper/Tilefish Individual Fishing Quota Program",
+     "date": "November 30, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/request-comments-amendment-63-red-grouper-commercial-quota-pool-under-grouper-tilefish"
+    },
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "Final Rule to Increase Gulf of America Red Grouper Catch Limits and Modify Management Measures",
+     "date": "October 02, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-increase-gulf-america-red-grouper-catch-limits-and-modify-management"
+    }
+   ]
+  },
+  "black_grouper": {
+   "id": "black_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "24\" TL"
+     ],
+     "bag": [
+      "4 per person within 4 grouper aggregate",
+      "State only: 0 fish bag limit for Charter Captain and Crew"
+     ],
+     "season": [
+      "State: Open year-round",
+      "Federal: Closed Jan. 1 - June 30"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "24\" TL"
+     ],
+     "bag": [
+      "State and Federal: 1 gag or black within the 3 grouper aggregate",
+      "Vessel Limit: Combined 2 gag/black grouper per vessel per day",
+      "For-hire captain and crew retention prohibited."
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Black Grouper",
+      "also": "",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+      "also": "",
+      "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "see notes"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "NOAA Fisheries Announces Changes to Gag Grouper, Black Grouper, and Black Sea Bass Management Measures in the South Atlantic",
+     "date": "September 28, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-gag-grouper-black-grouper-and-black-sea-bass"
+    }
+   ]
+  },
+  "scamp": {
+   "id": "scamp",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "16\" TL"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "Closed Jan. 1 - June 30"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "20\" TL"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Scamp",
+      "also": "",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+      "also": "",
+      "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "see notes"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-46",
+     "title": "Recreational Harvest Closure of Scamp & Yellowmouth Grouper in State Waters of the Gulf of America",
+     "url": "https://myfwc.com/media/xc0bdm0o/eo-26-46.pdf"
+    }
+   ]
+  },
+  "yellowfin_grouper": {
+   "id": "yellowfin_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "20\" TL"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "State: Open year-round",
+      "Federal: Closed Jan. 1 - June 30"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "20 in. TL"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Shallow-water grouper (other): Black Grouper , Yellowmouth Grouper , Scamp , and Yellowfin Grouper",
+      "also": "",
+      "recreational": "Effective Jan 1, 2027, harvest of Other SWG will be prohibited between Jan 1 and June 30.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "unknown",
+      "status_why": "see notes"
+     }
+    ]
+   }
+  },
+  "red_hind": {
+   "id": "red_hind",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within the 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for these species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ]
+   }
+  },
+  "rock_hind": {
+   "id": "rock_hind",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within the 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for these species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ]
+   }
+  },
+  "snowy_grouper": {
+   "id": "snowy_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "State and Federal: 1 per vessel per day within the 3 grouper aggregate"
+     ],
+     "season": [
+      "State and Federal: May 1 - June 6"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Snowy Grouper (f)",
+      "also": "",
+      "recreational": "January 1 - April 30 July 1 - December 31",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "closed",
+      "status_why": "inside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Deep water grouper - Warsaw, Snowy , Speckled hind , Yellowedge",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-18",
+     "title": "Recreational Harvest Closure of Snowy Grouper in State Waters of the Atlantic Ocean for the Remainder of the 2026 Season",
+     "url": "https://myfwc.com/media/veqfafve/eo-26-18.pdf"
+    }
+   ]
+  },
+  "yellowedge_grouper": {
+   "id": "yellowedge_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Deep water grouper - Warsaw, Snowy , Speckled hind , Yellowedge",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "goliath_grouper": {
+   "id": "goliath_grouper",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/goliath/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "1 fish per person during open season, with permit and tag"
+     ],
+     "season": [
+      "Open March 1 – May 31",
+      "Closed Areas: state waters of Martin County (including the St. Lucie River and its tributaries) south through the Atlantic coast of the Keys, Dry Tortugas National Park, and all federal waters."
+     ],
+     "notes": [
+      "Harvest only with an FWC goliath permit and tag (a yearly lottery). Everyone else must release goliath right away."
+     ],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Goliath Grouper",
+      "also": "",
+      "recreational": "HARVEST PROHIBITED",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "closed",
+      "status_why": "harvest prohibited"
+     }
+    ]
+   }
+  },
+  "greater_amberjack": {
+   "id": "greater_amberjack",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/amberjack/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf",
+     "size": [
+      "34\" Fork Length"
+     ],
+     "bag": [
+      "1 per person"
+     ],
+     "season": [
+      "Open September 1 - October 13, 2026"
+     ],
+     "notes": [
+      "State and Federal waters:"
+     ],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic",
+     "size": [
+      "28\" Fork Length"
+     ],
+     "bag": [
+      "1 per person"
+     ],
+     "season": [
+      "January–March and May–December. Closed April."
+     ],
+     "notes": [
+      "State and Federal waters:",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Greater Amberjack (b)",
+      "also": "",
+      "recreational": "April 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Greater Amberjack",
+      "also": "",
+      "recreational": "August 1 - August 31 November 1 - July 31 The 2026 recreational season is currently CLOSED as of October 14, 2026.",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "closed",
+      "status_why": "NOAA says currently closed"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "FWC executive order",
+     "id": "EO 26-25",
+     "title": "Recreational Season Closure of Greater Amberjack in State Waters of the Gulf of America",
+     "url": "https://myfwc.com/media/2bjjmtkx/eo-26-25.pdf"
+    }
+   ]
+  },
+  "banded_rudderfish": {
+   "id": "banded_rudderfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/amberjack/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "State waters regulations",
+     "size": [
+      "Atlantic and Gulf - Cannot be less than",
+      "14\" or greater than 22\" fork length"
+     ],
+     "bag": [
+      "Atlantic and Gulf - 5 per person",
+      "aggregate of the two species"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Jacks Complex- Almaco jack, banded rudderfish , lesser amberjack",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "almaco_jack": {
+   "id": "almaco_jack",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "FWC lists almaco jack as an \"unregulated species\" in state waters. Federal reef fish limits can apply offshore."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Jacks Complex- Almaco jack, banded rudderfish , lesser amberjack",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "gray_triggerfish": {
+   "id": "gray_triggerfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/triggerfish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "15\" fork length"
+     ],
+     "bag": [
+      "1 per person"
+     ],
+     "season": [
+      "Open March 1-May 31 And Aug. 1 - Dec. 31."
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "12\" fork length"
+     ],
+     "bag": [
+      "10 per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "gulf": [
+     {
+      "species": "Gray Triggerfish",
+      "also": "",
+      "recreational": "January 1 - end of February June 1-July 31",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ]
+   }
+  },
+  "queen_triggerfish": {
+   "id": "queen_triggerfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Queen triggerfish has no FWC page of its own. Federal snapper-grouper limits can apply offshore."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "hogfish": {
+   "id": "hogfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/hogfish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "14\" fork length"
+     ],
+     "bag": [
+      "5 per harvester"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "16\" fork length"
+     ],
+     "bag": [
+      "1 per harvester"
+     ],
+     "season": [
+      "Open May 1-Oct. 31"
+     ],
+     "notes": [
+      "(includes all state and federal waters south of Cape Sable, including the Florida Keys)",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Hogfish (FLK-EFL)",
+      "also": "",
+      "recreational": "January 1 - April 30 November 1 - December 31",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "closed",
+      "status_why": "inside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Hogfish",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "black_sea_bass": {
+   "id": "black_sea_bass",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/black-sea-bass/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "10\" total length"
+     ],
+     "bag": [
+      "100 pounds per person"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "13\" total length"
+     ],
+     "bag": [
+      "7 fish per person"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "NOAA Fisheries Announces Changes to Gag Grouper, Black Grouper, and Black Sea Bass Management Measures in the South Atlantic",
+     "date": "September 28, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-gag-grouper-black-grouper-and-black-sea-bass"
+    }
+   ]
+  },
+  "red_porgy": {
+   "id": "red_porgy",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/red-porgy/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "2 fish or 100 lbs. per person, whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "14\" total length"
+     ],
+     "bag": [
+      "1 fish per person/day"
+     ],
+     "season": [
+      "Open May-June"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Red Porgy (c)",
+      "also": "",
+      "recreational": "January 1 - April 30 July 1 - December 31",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "closed",
+      "status_why": "inside closed dates"
+     }
+    ]
+   }
+  },
+  "golden_tilefish": {
+   "id": "golden_tilefish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/tilefish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "100 pounds or 2 per person, whichever is greater"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "1 per person within the 3 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Federal - Gulf and Atlantic",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "1 per person, within 3 grouper/tilefish aggregate"
+     ],
+     "season": [
+      "Closed March 27 - Dec. 31, 2026"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Federal - Gulf and Atlantic",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Included in the 20 reef fish aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Golden Tilefish",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Tilefish - golden , goldface , and blueline",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   }
+  },
+  "blueline_tilefish": {
+   "id": "blueline_tilefish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/tilefish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "100 pounds or 2 per person, whichever is greater"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "2 blueline tilefish within the three-fish aggregate bag limit for grouper and tilefish in Atlantic state waters."
+     ],
+     "season": [
+      "Open May 1 - Aug. 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Federal - Gulf and Atlantic",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "2 per person within the three-fish aggregate bag limit for grouper and tilefish.",
+      "Captain and crew bag limit retention prohibited"
+     ],
+     "season": [
+      "Open May 1 through Aug. 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "outside open dates",
+     "status_federal": "closed",
+     "status_federal_why": "outside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Federal - Gulf and Atlantic",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Included in 20 reef fish aggregate",
+      "Captain and crew bag limit retention prohibited"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Blueline Tilefish",
+      "also": "",
+      "recreational": "January 1 - April 30 September 1 - December 31",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "closed",
+      "status_why": "inside closed dates"
+     }
+    ],
+    "gulf": [
+     {
+      "species": "Tilefish - golden , goldface , and blueline",
+      "also": "",
+      "recreational": "None",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america",
+      "status": "open",
+      "status_why": "no federal seasonal closure listed"
+     }
+    ]
+   },
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "NOAA Fisheries Announces Catch Limit Increases for Blueline Tilefish in the South Atlantic",
+     "date": "December 10, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-catch-limit-increases-blueline-tilefish-south-atlantic"
+    }
+   ]
+  },
+  "white_grunt": {
+   "id": "white_grunt",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "atlantic_spadefish": {
+   "id": "atlantic_spadefish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "lionfish": {
+   "id": "lionfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/lionfish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Regulations",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Unlimited"
+     ],
+     "season": [
+      "Harvest Season: Open year-round"
+     ],
+     "notes": [
+      "These regulations apply in Gulf and Atlantic state and federal waters"
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "african_pompano": {
+   "id": "african_pompano",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/permit/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "24\" fork length"
+     ],
+     "bag": [
+      "2 per harvester",
+      "Vessel Limit: No more than 2 per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal waters: Hook and line and spearing.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "common_snook": {
+   "id": "common_snook",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snook/",
+   "kind": "species",
+   "regional": true,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Panhandle Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Big Bend Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Tampa Bay Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Sarasota Bay Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Charlotte Harbor Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – September 30"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Southwest Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 33\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 1 – end of February, and May 1 – September 30"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Southeast Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 32\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 15 – January 31, and June 1 – August 31"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Indian River Lagoon Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 32\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 15 – January 31, and June 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Northeast Region",
+     "size": [
+      "Slot Limit: Not less than 28\" or more than 32\" total length"
+     ],
+     "bag": [
+      "One fish per person per day"
+     ],
+     "season": [
+      "Closed Season: December 15 – January 31, and June 1 – August 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "red_drum": {
+   "id": "red_drum",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/red-drum/",
+   "kind": "species",
+   "regional": true,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Panhandle Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person per day; 4 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Big Bend Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person per day; 4 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Tampa Bay Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person; 2 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Sarasota Bay Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person; 2 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Charlotte Harbor Region",
+     "size": [
+      "Slot Limit: Not less than 18\" and no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person, 2 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Southwest Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person per day; 2 fish per vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Southeast Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person per day; 2 fish vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special Regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Northeast Region",
+     "size": [
+      "Slot Limit: Not less than 18\" no more than 27\" total length"
+     ],
+     "bag": [
+      "1 fish per person per day; 4 fish per vessel limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "spotted_seatrout": {
+   "id": "spotted_seatrout",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/",
+   "kind": "species",
+   "regional": true,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Panhandle Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Closed season: February",
+      "Open season: March 1 – Jan. 31"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Big Bend Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Five fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Tampa Bay Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Sarasota Bay Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Charlotte Harbor Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Southwest Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Southeast Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "May possess one fish over 19 inches per vessel or, if fishing from shore, one fish over 19 inches per person, included in the bag limit."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Indian River Lagoon Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Two fish per person per day"
+     ],
+     "season": [
+      "Closed season: November 1 – December 31",
+      "Open season: Jan. 1 – Oct. 31"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "inside closed dates",
+     "status_federal": "closed",
+     "status_federal_why": "inside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Northeast Region",
+     "size": [
+      "Slot limit: Not less than 15\" or more than 19\" total length"
+     ],
+     "bag": [
+      "Three fish per person per day"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "tarpon": {
+   "id": "tarpon",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/tarpon/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None. Tarpon over 40 inches MUST remain in the water unless in pursuit of a state or world record using a tarpon tag. Keep tarpon, especially the gills, in as much water as is safely possible."
+     ],
+     "bag": [
+      "Tarpon is a catch-and-release only fishery. One tarpon tag per person per year may be purchased when in pursuit of a Florida state or world record. Vessel, transport and shipment limited to one fish."
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "bonefish": {
+   "id": "bonefish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/bonefish/",
+   "kind": "release_only",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [],
+     "bag": [
+      "Bonefish is a Catch-And-Release fishery"
+     ],
+     "season": [
+      "Harvest prohibited"
+     ],
+     "notes": [],
+     "status_state": "closed",
+     "status_state_why": "harvest not allowed",
+     "status_federal": "closed",
+     "status_federal_why": "harvest not allowed"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "permit": {
+   "id": "permit",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/permit/",
+   "kind": "species",
+   "regional": true,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Permit inside the SPZ",
+     "size": [
+      "22\" fork length"
+     ],
+     "bag": [
+      "1 per harvester",
+      "Vessel Limit: No more than 2 per vessel"
+     ],
+     "season": [
+      "Closed April 1-July 31"
+     ],
+     "notes": [
+      "Special Permit Zone (SPZ)",
+      "Federal waters: Hook and line and spearing."
+     ],
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    },
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Permit, all other state and federal waters outside the SPZ",
+     "size": [
+      "Slot Limit: Not less than 11\" or more than 22\" fork length; may possess 1 over 22\" included in the per person bag limit"
+     ],
+     "bag": [
+      "2 per harvester",
+      "Vessel Limit: No more than 2 over 22\" per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Federal waters: Hook and line and spearing.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19",
+   "notices": [
+    {
+     "src": "NOAA Fishery Bulletin",
+     "title": "NOAA Fisheries Seeks Comments on an Application for an Exempted Fishing Permit to Support Cooperative Research that Would Identify and Verify Fishing Spawning Aggregations in the Gulf of America",
+     "date": "October 28, 2026",
+     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-seeks-comments-application-exempted-fishing-permit-support-cooperative"
+    }
+   ]
+  },
+  "florida_pompano": {
+   "id": "florida_pompano",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/permit/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "11\" fork length"
+     ],
+     "bag": [
+      "6 per harvester"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "sheepshead": {
+   "id": "sheepshead",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sheepshead/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "12\" total length"
+     ],
+     "bag": [
+      "8 per person",
+      "Vessel Limit: 50 per trip during March and April"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "*State regulations extend into federal waters.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "black_drum": {
+   "id": "black_drum",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/black-drum/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "Slot Limit: 14-24\" with one fish over 24\""
+     ],
+     "bag": [
+      "5 per harvester per day (can include one over 24\")"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "southern_flounder": {
+   "id": "southern_flounder",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/flounder/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "14\" total length"
+     ],
+     "bag": [
+      "5 per person"
+     ],
+     "season": [
+      "Seasonal Closure: Closed annually from Oct. 15 through Nov. 30."
+     ],
+     "notes": [
+      "Flounder regulations are for state and federal waters off Florida.",
+      "*Note - Regulations on this page apply to Gulf flounder, Southern flounder, summer flounder and fringed flounder.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "gulf_flounder": {
+   "id": "gulf_flounder",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/flounder/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "14\" total length"
+     ],
+     "bag": [
+      "5 per person"
+     ],
+     "season": [
+      "Seasonal Closure: Closed annually from Oct. 15 through Nov. 30."
+     ],
+     "notes": [
+      "Flounder regulations are for state and federal waters off Florida.",
+      "*Note - Regulations on this page apply to Gulf flounder, Southern flounder, summer flounder and fringed flounder.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "outside closed dates",
+     "status_federal": "open",
+     "status_federal_why": "outside closed dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "weakfish": {
+   "id": "weakfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/weakfish/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "Weakfish Management Zone",
+     "size": [
+      "12\" total length"
+     ],
+     "bag": [
+      "1 fish per person"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    },
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "State Waters Outside Weakfish Management Zone",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "100 pounds per person"
+     ],
+     "season": [],
+     "notes": [],
+     "status_state": "unknown",
+     "status_state_why": "no season text",
+     "status_federal": "unknown",
+     "status_federal_why": "no season text"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "sand_seatrout": {
+   "id": "sand_seatrout",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Sand seatrout has no FWC page of its own. Weakfish rules apply to weakfish only, so check ID."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "southern_kingfish": {
+   "id": "southern_kingfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "gulf_kingfish": {
+   "id": "gulf_kingfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "northern_kingfish": {
+   "id": "northern_kingfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "ladyfish": {
+   "id": "ladyfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "striped_mullet": {
+   "id": "striped_mullet",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/mullet/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "50 fish per person",
+      "Daily Vessel Limit: 50 fish from Sept. 1-Jan. 31; 100 fish from Feb. 1-Aug. 31"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Note: More restrictive seasonal bag limits apply to portions of Pinellas County, and seasonal night closures apply in portions of Charlotte County. Florida Rule"
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "atlantic_croaker": {
+   "id": "atlantic_croaker",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/spot-croaker/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Effective since Dec. 1, 2021: 50 per person/per species"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "100 pounds per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  },
+  "spot": {
+   "id": "spot",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/spot-croaker/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "Atlantic State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Effective since Dec. 1, 2021: 50 per person/per species"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "Gulf State Waters",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "100 pounds per person"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-19",
+   "changed": "2026-12-19"
+  }
+ },
+ "notices": {
+  "fwc_executive_orders": [
+   {
+    "id": "EO 26-54",
+    "title": "Closure of Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean",
+    "url": "https://myfwc.com/media/k4vh0la1/eo-26-54.pdf"
+   },
+   {
+    "id": "EO 26-46",
+    "title": "Recreational Harvest Closure of Scamp & Yellowmouth Grouper in State Waters of the Gulf of America",
+    "url": "https://myfwc.com/media/xc0bdm0o/eo-26-46.pdf"
+   },
+   {
+    "id": "EO 26-33 Amendment 1",
+    "title": "2026 Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean (Amendment 1)",
+    "url": "https://myfwc.com/media/phobkrnx/eo-26-33-a1.pdf"
+   },
+   {
+    "id": "EO 26-33",
+    "title": "2026 Recreational Harvest of Red Snapper in October in Florida Waters of the Atlantic Ocean",
+    "url": "https://myfwc.com/media/bwgpfgkt/eo-26-33.pdf"
+   },
+   {
+    "id": "EO 26-30",
+    "title": "Bear Harvest Permits for the East Panhandle, North, Central, & South Bear Harvest Zones",
+    "url": "https://myfwc.com/media/5pkptxo2/eo-26-30.pdf"
+   },
+   {
+    "id": "EO 26-28",
+    "title": "Closure of 2026 Bay Scallop Season in the Gulf County Zone",
+    "url": "https://myfwc.com/media/k3yhhn11/eo-26-28.pdf"
+   },
+   {
+    "id": "EO 26-27",
+    "title": "Precautionary Closure of Bay Scallop Season in Pasco Zone",
+    "url": "https://myfwc.com/media/34tobyva/eo-26-27.pdf"
+   },
+   {
+    "id": "EO 26-26",
+    "title": "Recreational Season Closure of Gag Grouper in State Waters of the Gulf of America",
+    "url": "https://myfwc.com/media/jgxpqdpj/eo-26-26.pdf"
+   },
+   {
+    "id": "EO 26-25",
+    "title": "Recreational Season Closure of Greater Amberjack in State Waters of the Gulf of America",
+    "url": "https://myfwc.com/media/2bjjmtkx/eo-26-25.pdf"
+   },
+   {
+    "id": "EO 26-20",
+    "title": "General Gun - Vehicle Permits for Holey Land & Everglades & Francis S. Taylor WMAs",
+    "url": "https://myfwc.com/media/2c1fpgje/eo-26-20.pdf"
+   },
+   {
+    "id": "EO 26-18",
+    "title": "Recreational Harvest Closure of Snowy Grouper in State Waters of the Atlantic Ocean for the Remainder of the 2026 Season",
+    "url": "https://myfwc.com/media/veqfafve/eo-26-18.pdf"
+   },
+   {
+    "id": "EO 26-16",
+    "title": "Order Rescinding EO 26-11, 2026 Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean",
+    "url": "https://myfwc.com/media/xf1la43e/eo-26-16.pdf"
+   },
+   {
+    "id": "EO 26-11",
+    "title": "2026 Recreational Harvest of Red Snapper in Florida Waters of the Atlantic Ocean",
+    "url": "https://myfwc.com/media/pl3pdgzz/eo-26-11.pdf"
+   },
+   {
+    "id": "EO 26-10",
+    "title": "Recreational Harvest Closure of Gag Grouper in State Waters of the Atlantic Ocean for the Remainder of the 2026 Season",
+    "url": "https://myfwc.com/media/drwfw33p/eo-26-10.pdf"
+   },
+   {
+    "id": "EO 26-09",
+    "title": "Quota and Special-Opportunity Permits",
+    "url": "https://myfwc.com/media/tkobl3d5/eo-26-09.pdf"
+   }
+  ],
+  "noaa_bulletins": [
+   {
+    "title": "NOAA Fisheries Announces Catch Limit Increases for Blueline Tilefish in the South Atlantic",
+    "date": "December 10, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-catch-limit-increases-blueline-tilefish-south-atlantic"
+   },
+   {
+    "title": "Final Rule to Modify the Catch Limits and Accountability Measure for Gulf of America Spanish Mackerel",
+    "date": "December 07, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-modify-catch-limits-and-accountability-measure-gulf-america-spanish"
+   },
+   {
+    "title": "Final Rule: Framework Action to Withhold a Portion of the 2027 Red Grouper Commercial Quota",
+    "date": "December 03, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-framework-action-withhold-portion-2027-red-grouper-commercial-quota"
+   },
+   {
+    "title": "Request for Comments on Amendment 63: Red Grouper Commercial Quota Pool Under the Grouper/Tilefish Individual Fishing Quota Program",
+    "date": "November 30, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/request-comments-amendment-63-red-grouper-commercial-quota-pool-under-grouper-tilefish"
+   },
+   {
+    "title": "NOAA Fisheries Announces a Second Recreational Red Snapper Season for Florida, Georgia, and South Carolina Under the 2026 Exempted Fishing Permits",
+    "date": "November 24, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-second-recreational-red-snapper-season-florida-georgia-and"
+   },
+   {
+    "title": "Request for Comments: Proposed Rule to Establish a Shrimp Fishery Access Area in the Oculina Bank Habitat Area of Particular Concern",
+    "date": "November 10, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/request-comments-proposed-rule-establish-shrimp-fishery-access-area-oculina-bank"
+   },
+   {
+    "title": "NOAA Fisheries Seeks Comments on an Application for an Exempted Fishing Permit to Support Cooperative Research that Would Identify and Verify Fishing Spawning Aggregations in the Gulf of America",
+    "date": "October 28, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-seeks-comments-application-exempted-fishing-permit-support-cooperative"
+   },
+   {
+    "title": "Final Rule to Increase Gulf of America Red Grouper Catch Limits and Modify Management Measures",
+    "date": "October 02, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/final-rule-increase-gulf-america-red-grouper-catch-limits-and-modify-management"
+   },
+   {
+    "title": "NOAA Fisheries Announces Changes to Gag Grouper, Black Grouper, and Black Sea Bass Management Measures in the South Atlantic",
+    "date": "September 28, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-gag-grouper-black-grouper-and-black-sea-bass"
+   },
+   {
+    "title": "Funding Opportunity Reminder: Pre-Proposals for Innovative Solutions to Fisheries Bycatch Challenges Due October 5, 2026",
+    "date": "September 25, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/funding-opportunity-reminder-pre-proposals-innovative-solutions-fisheries-bycatch"
+   }
+  ]
+ },
+ "monitors": {
+  "ecfr_622": {
+   "error": "offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=622&issue_date%5Bgte%5D=2026-08-21"
+  },
+  "fedreg_622": {
+   "error": "offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oceanic-and-atmospheric-administration&conditions%5Bcfr%5D%5Btitle%5D=50&condition"
+  },
+  "ecfr_635": {
+   "error": "offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=635&issue_date%5Bgte%5D=2026-08-21"
+  },
+  "fedreg_635": {
+   "error": "offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oceanic-and-atmospheric-administration&conditions%5Bcfr%5D%5Btitle%5D=50&condition"
+  },
+  "hms_guide_links": [
+   "https://www.fisheries.noaa.gov/s3/2026-02/HMS-Recreational-Compliance-Guide-2026-020325-Final.pdf"
+  ]
+ },
+ "hms_checked": "2026-12-19",
+ "closed_now": [
+  {
+   "species": "tiger_shark",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state",
+   "season_text": "State: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "species": "shortfin_mako",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state",
+   "season_text": "State: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "species": "great_hammerhead",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state",
+   "season_text": "State: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "species": "lemon_shark",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state",
+   "season_text": "State: Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "species": "gag",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Closed until September 1, 2027",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "gag",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "State and Federal: Open May 1 - August 1",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "gag",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Gag",
+   "waters": "federal",
+   "season_text": "Jan 1 - August 31 The 2026 Season is currently CLOSED as of October 1, 2026.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "snowy_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "State and Federal: May 1 - June 6",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/groupers/"
+  },
+  {
+   "species": "snowy_grouper",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Snowy Grouper (f)",
+   "waters": "federal",
+   "season_text": "January 1 - April 30 July 1 - December 31",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "goliath_grouper",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Open March 1 – May 31 | Closed Areas: state waters of Martin County (including the St. Lucie River and its tributaries) south through the Atlantic coast of the Keys, Dry Tortugas National Park, and all federal waters.",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/goliath/"
+  },
+  {
+   "species": "goliath_grouper",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Goliath Grouper",
+   "waters": "federal",
+   "season_text": "HARVEST PROHIBITED",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "greater_amberjack",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Gulf",
+   "waters": "state and federal",
+   "season_text": "Open September 1 - October 13, 2026",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/amberjack/"
+  },
+  {
+   "species": "greater_amberjack",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Greater Amberjack",
+   "waters": "federal",
+   "season_text": "August 1 - August 31 November 1 - July 31 The 2026 recreational season is currently CLOSED as of October 14, 2026.",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/fishing-regulations-and-seasonal-closures-gulf-america"
+  },
+  {
+   "species": "hogfish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Atlantic State Waters",
+   "waters": "state and federal",
+   "season_text": "Open May 1-Oct. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/hogfish/"
+  },
+  {
+   "species": "hogfish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Hogfish (FLK-EFL)",
+   "waters": "federal",
+   "season_text": "January 1 - April 30 November 1 - December 31",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "red_porgy",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Atlantic State Waters",
+   "waters": "state and federal",
+   "season_text": "Open May-June",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/red-porgy/"
+  },
+  {
+   "species": "red_porgy",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Red Porgy (c)",
+   "waters": "federal",
+   "season_text": "January 1 - April 30 July 1 - December 31",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "golden_tilefish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Federal - Gulf and Atlantic",
+   "waters": "state and federal",
+   "season_text": "Closed March 27 - Dec. 31, 2026",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/tilefish/"
+  },
+  {
+   "species": "blueline_tilefish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Atlantic State",
+   "waters": "state and federal",
+   "season_text": "Open May 1 - Aug. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/tilefish/"
+  },
+  {
+   "species": "blueline_tilefish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Federal - Gulf and Atlantic",
+   "waters": "state and federal",
+   "season_text": "Open May 1 through Aug. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/tilefish/"
+  },
+  {
+   "species": "blueline_tilefish",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Blueline Tilefish",
+   "waters": "federal",
+   "season_text": "January 1 - April 30 September 1 - December 31",
+   "source": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Panhandle Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Big Bend Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Tampa Bay Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Sarasota Bay Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Charlotte Harbor Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – September 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "gulf"
+   ],
+   "place": "Southwest Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 1 – end of February, and May 1 – September 30",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Southeast Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 15 – January 31, and June 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Indian River Lagoon Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 15 – January 31, and June 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "common_snook",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Northeast Region",
+   "waters": "state and federal",
+   "season_text": "Closed Season: December 15 – January 31, and June 1 – August 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  {
+   "species": "spotted_seatrout",
+   "coasts": [
+    "atlantic"
+   ],
+   "place": "Indian River Lagoon Region",
+   "waters": "state and federal",
+   "season_text": "Closed season: November 1 – December 31 | Open season: Jan. 1 – Oct. 31",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/"
+  },
+  {
+   "species": "tarpon",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Tarpon is a catch-and-release only fishery. One tarpon tag per person per year may be purchased when in pursuit of a Florida state or world record. Vessel, transport and shipment limited to one fish.",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/tarpon/"
+  },
+  {
+   "species": "bonefish",
+   "coasts": [
+    "atlantic",
+    "gulf"
+   ],
+   "place": "",
+   "waters": "state and federal",
+   "season_text": "Harvest prohibited",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/bonefish/"
+  }
+ ],
+ "problems": [
+  "monitor ecfr_622 failed (offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=622&issue_date%5Bgte%5D=2026-0)",
+  "monitor ecfr_635 failed (offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=635&issue_date%5Bgte%5D=2026-0)",
+  "monitor fedreg_622 failed (offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oc)",
+  "monitor fedreg_635 failed (offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oc)"
+ ]
+}
