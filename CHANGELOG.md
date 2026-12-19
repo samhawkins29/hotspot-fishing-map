@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- Roads and towns on land (PR number pending, pending merge)
+- [#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36) Roads and towns on land (pending merge)
   - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
     US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
     census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
