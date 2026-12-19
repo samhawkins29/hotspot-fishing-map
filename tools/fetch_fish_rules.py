@@ -440,6 +440,48 @@ def closed_seasons(species, today):
     return {'closed': out}
 
 
+# ---------------------------------------------------------------- hand-kept closed-season notes
+def _hand_closed(closures, sid, region, today):
+    md = today.strftime('%m-%d')
+    for c in closures:
+        if sid not in c.get('species', []) or region not in c.get('regions', []):
+            continue
+        if c.get('year') not in (None, today.year):
+            continue
+        f, t = c.get('from', ''), c.get('to', '')
+        if (f <= md <= t) if f <= t else (md >= f or md <= t):
+            return True
+    return False
+
+
+def check_closed_seasons(path, species, today):
+    """data/closed-seasons.json is kept by hand (js/closed-seasons.js shows it on the hot spot card).
+    Compare it with what FWC says today and report disagreements so a person fixes the hand file."""
+    try:
+        hand = json.load(open(path, encoding='utf8'))
+    except Exception:  # noqa: BLE001
+        return []
+    closures = hand.get('closures', [])
+    ids = sorted({sid for c in closures for sid in c.get('species', [])})
+    out = []
+    for sid in ids:
+        rec = species.get(sid)
+        if not rec:
+            continue
+        for region, (coast, fwc_regions) in REGION_COAST.items():
+            places = [p for p in rec.get('places', []) if coast in p['coasts'] and not re.match(r'(?i)federal', p.get('label', ''))]
+            if rec.get('regional'):
+                places = [p for p in places if p.get('label') in fwc_regions][:1] or places
+            stat = places[0].get('status_state') if places else 'unknown'
+            if stat == 'unknown':
+                continue
+            hand_closed = _hand_closed(closures, sid, region, today)
+            if hand_closed != (stat == 'closed'):
+                out.append(f'- data/closed-seasons.json says {sid} is {"closed" if hand_closed else "open"} in {region} today, '
+                           f'but FWC says {stat} ("{" | ".join(places[0].get("season", []))[:120]}"). Fix the hand file.')
+    return out
+
+
 # ---------------------------------------------------------------- report
 def diff_species(old, new):
     changes = []
@@ -562,6 +604,8 @@ def main():
     if isinstance(mon.get('hms_guide_links'), list) and HMS_CURATED['_guide_pdf'] not in [
             (u if u.startswith('http') else NOAA + u) for u in mon['hms_guide_links']]:
         watch.append('- NOAA HMS compliance guide link changed: re-check HMS_CURATED in tools/fishrules_map.py')
+
+    watch += check_closed_seasons(os.path.join(os.path.dirname(a.out) or '.', 'closed-seasons.json'), species, today)
 
     old_eo = {e['id'] for e in old.get('notices', {}).get('fwc_executive_orders', [])}
     old_fb = {b['url'] for b in old.get('notices', {}).get('noaa_bulletins', [])}

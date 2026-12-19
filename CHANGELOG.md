@@ -17,7 +17,7 @@ Move each one into its date below, with the merge time, when it merges.
   emergency orders and NOAA bulletins for that fish. Every rules block says it is copied automatically and must be
   confirmed in the FWC Fish Rules app or with FWC/NOAA. A GitHub Actions job (`fish-rules.yml`) re-reads the FWC and NOAA
   pages every morning, updates `data/fish-rules.json`, redeploys the site, and opens a GitHub issue when rules change or
-  something can't be read. Rules sheet shows the last check date and recent notices; terms updated. SW v15-fishrules-1.
+  something can't be read, or when the hand-kept closed-season notes disagree with FWC. Rules sheet shows the last check date and recent notices; terms updated. SW v15-fishrules-1.
   Why: Samuel wanted the app's rules and "closed season now" notes to stay correct automatically, with a clear reminder to
   double-check so nobody relies on the app alone. This replaces the earlier "never show limits" rule.
 

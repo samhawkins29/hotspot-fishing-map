@@ -14,6 +14,8 @@ app or with FWC/NOAA** (owner's rule, 2026-12-19). `js/fishrules.js` adds that l
 - It commits `data/fish-rules.json` to `main` when anything changed, then starts the Pages deploy.
 - It posts to one open GitHub issue labeled `fish-rules` when rule text changed, a new FWC executive order or NOAA
   bulletin appeared, a watched source changed, or the list of things it could not read changed.
+- It compares the hand-kept `data/closed-seasons.json` (closed-season note on hot spot cards) with what FWC says today
+  and lists every disagreement in the issue, so a person fixes the hand file.
 - If a page fails, that fish keeps its last good values (marked `stale`) and the problem is listed in the issue.
 - The app hides open/closed badges when the file is more than 3 days old.
 
