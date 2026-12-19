@@ -55,6 +55,18 @@ Gaps: small tidal creeks the chart doesn't give a depth for are left out unless 
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
+## Written score modifiers
+
+`js/modifiers.js` applies the rules written in `data/hotspot-rules.json` `scoring.optional_modifiers` (offshore/coastal map and inshore map). Each one needs its own input; without it the score does not change.
+
+- **Tarpon arrival**: in NE, ECF, Big Bend and the Panhandle, migrating tarpon score x0.3 until the water reaches 26 °C (about 79 °F; Luo et al. 2020). South Florida residents are unaffected.
+- **Summer upwelling** (NE, ECF, Jun–Sep): where nearshore water (< 66 ft) has dropped 8 °F or more in 1–3 days (daily SST blend history), coastal pelagics and inshore fish score x0.6.
+- **Cold snap**: when the water is at a fish's cold-stress level (`cold_rule.stress_c`) today and in yesterday's blend, the card warns and asks people not to target cold-stunned fish; shallow flats score 0, deeper refuges keep their score.
+- **Red tide** (SW, Big Bend, Panhandle; reef and inshore fish): x0.2 within ~5 nm of an FWC sample with 100,000+ Karenia brevis cells/L. `tools/fetch_red_tide.py` writes `data/sat/redtide_latest.json` from the FWC-FWRI HAB service on each data run (sample: `dev/redtide_sample.json`).
+- **Fall mullet run** (Sep–Nov, not the Keys): snook, tarpon, redfish, bluefish and jacks score x1.15 near inlets and beaches.
+
+`node dev/modifiers-check.mjs` checks each one through the real engine, worker and inshore map.
+
 ## Satellite data job
 
 `.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.

@@ -49,8 +49,16 @@ function realInputs(dir) {
   const craw = readBin(dir, p.chl.items.at(-1).file, Uint16Array);
   const chl = new Float32Array(craw.length); craw.forEach((v, i) => { chl[i] = v === 0 ? NaN : 10 ** (v / 10000 - 3); });
   const chlAgeDays = (Date.parse(m.generated) - Date.parse(p.chl.items.at(-1).time)) / 864e5;
+  // written modifiers (js/modifiers.js): daily SST blend history and red tide samples, as the app loads them
+  const sstHist = (p.sst_blend?.items || []).slice(-4).map((it) => {
+    const r = readBin(dir, it.file, Uint16Array);
+    const d = new Float32Array(r.length); r.forEach((v, i) => { d[i] = v === 0 ? NaN : v / 100; });
+    return { date: it.date, grid: { ...m.grids.sst, data: d } };
+  });
+  let redTide = null;
+  try { redTide = JSON.parse(readFileSync(`${dir}/redtide_latest.json`)); } catch { /* no file: no red tide penalty */ }
   return {
-    type: 'inputs', chlAgeDays,
+    type: 'inputs', chlAgeDays, sstHist, sstDate: String(sstItem.time || sstItem.date || '').slice(0, 10) || null, redTide,
     sst: { ...m.grids.sst, data: sst },
     chl: { ...m.grids.chl, data: chl },
     front: p.front?.items?.length ? { ...m.grids.sst, data: readBin(dir, p.front.items[0].file, Int8Array) } : null,
