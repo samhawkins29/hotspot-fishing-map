@@ -17,6 +17,9 @@ ok('Atlantic amberjack closed April only', !!closureFor('greater_amberjack', 'EC
 ok('card date: selected Feb from Dec = next Feb', cardDate(2, d(2026, 12, 19)).getFullYear() === 2027);
 const h = closedSeasonHTML('gag', 'NE', 2, d(2026, 12, 19));
 ok('card text has FWC app line and dates', /FWC Fish Rules app/.test(h) && /Jan 1 to Apr 30/.test(h));
-ok('no note for same month outside closure', closedSeasonHTML('gag', 'NE', 12, d(2026, 12, 19)) === '');
+ok('Atlantic gag closed Dec 2026 (season ended Aug 1)', !!closureFor('gag', 'NE', d(2026, 12, 19)));
+ok('Atlantic gag open Jul 2026', !closureFor('gag', 'NE', d(2026, 7, 15)));
+ok('Gulf amberjack closed Dec 2026, open Sep 2026', !!closureFor('greater_amberjack', 'PAN', d(2026, 12, 19)) && !closureFor('greater_amberjack', 'PAN', d(2026, 9, 20)));
+ok('no note for red snapper NE in Dec', closedSeasonHTML('red_snapper', 'NE', 12, d(2026, 12, 19)) === '');
 console.log(fails ? `${fails} FAILED` : 'all closed-season checks passed');
 process.exit(fails ? 1 : 0);
