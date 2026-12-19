@@ -37,6 +37,14 @@ jobs:
         continue-on-error: true
         run: python tools/fetch_satellite.py --out data/sat --goes-hours 12
 
+      - name: Fetch buoy wind and seas (NOAA NDBC)
+        continue-on-error: true
+        run: python tools/fetch_wind.py --out data/sat
+
+      - name: Fetch tide predictions (NOAA CO-OPS, refreshed about daily)
+        continue-on-error: true
+        run: python tools/fetch_tides.py --out data/sat --site https://samhawkins29.github.io/hotspot-fishing-map/
+
       - name: Restore any product that failed from the live site
         continue-on-error: true
         run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat
