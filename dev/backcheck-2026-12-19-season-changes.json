@@ -1,0 +1,670 @@
+{
+ "about": "Season raises for fish caught in a region but hidden (season under 0.5 hides a fish because season multiplies the score and the map cut-off is 40). Researched values from /hotspots/backcheck-2026-12-19/work/hidden-*.json (project files); other caught-but-hidden pairs (regional_species list, PR 29) scaled to peak 0.5 (occasional) or 0.6 (common). Yellowfin stays hidden off NE/ECF/SE (owner's call); fish rated rare in a region are not raised.",
+ "changed": [
+  {
+   "region": "BIGBEND",
+   "species": "dolphinfish",
+   "basis": "researched",
+   "old_max": 0.35,
+   "new_max": 0.55
+  },
+  {
+   "region": "SW",
+   "species": "wahoo",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "white_marlin",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "white_marlin",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "white_marlin",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "white_marlin",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "swordfish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "yellowfin_tuna",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "blackfin_tuna",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "blackfin_tuna",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.55
+  },
+  {
+   "region": "NE",
+   "species": "skipjack_tuna",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "bluefish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "BIGBEND",
+   "species": "bluefish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "PAN",
+   "species": "bluefish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "great_barracuda",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "PAN",
+   "species": "great_barracuda",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "blacktip_shark",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.65
+  },
+  {
+   "region": "NE",
+   "species": "spinner_shark",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.6
+  },
+  {
+   "region": "ECF",
+   "species": "spinner_shark",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "spinner_shark",
+   "basis": "regional-occasional",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "spinner_shark",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "spinner_shark",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.6
+  },
+  {
+   "region": "PAN",
+   "species": "spinner_shark",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "red_snapper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "red_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.05,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "vermilion_snapper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "vermilion_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "mutton_snapper",
+   "basis": "researched",
+   "old_max": 0.1,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "mutton_snapper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.65
+  },
+  {
+   "region": "SW",
+   "species": "mutton_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "lane_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "lane_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "lane_snapper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "PAN",
+   "species": "lane_snapper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "SE",
+   "species": "gag",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "gag",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "NE",
+   "species": "red_grouper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.6
+  },
+  {
+   "region": "ECF",
+   "species": "red_grouper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "red_grouper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "red_grouper",
+   "basis": "regional-common",
+   "old_max": 0.4,
+   "new_max": 0.6
+  },
+  {
+   "region": "ECF",
+   "species": "black_grouper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "black_grouper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "scamp",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "scamp",
+   "basis": "regional-occasional",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "goliath_grouper",
+   "basis": "researched",
+   "old_max": 0.15,
+   "new_max": 0.6
+  },
+  {
+   "region": "ECF",
+   "species": "goliath_grouper",
+   "basis": "regional-common",
+   "old_max": 0.4,
+   "new_max": 0.6
+  },
+  {
+   "region": "BIGBEND",
+   "species": "goliath_grouper",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "PAN",
+   "species": "goliath_grouper",
+   "basis": "regional-occasional",
+   "old_max": 0.1,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "almaco_jack",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "gray_triggerfish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "gray_triggerfish",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "hogfish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.7
+  },
+  {
+   "region": "ECF",
+   "species": "hogfish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "PAN",
+   "species": "hogfish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "black_sea_bass",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.55
+  },
+  {
+   "region": "BIGBEND",
+   "species": "black_sea_bass",
+   "basis": "regional-common",
+   "old_max": 0.4,
+   "new_max": 0.6
+  },
+  {
+   "region": "PAN",
+   "species": "black_sea_bass",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "red_porgy",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "red_porgy",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "PAN",
+   "species": "red_porgy",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "golden_tilefish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "PAN",
+   "species": "golden_tilefish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "blueline_tilefish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "blueline_tilefish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "PAN",
+   "species": "blueline_tilefish",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "snowy_grouper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "snowy_grouper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "yellowedge_grouper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "common_snook",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "red_drum",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "spotted_seatrout",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "permit",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "florida_pompano",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "sheepshead",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "black_drum",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "KEYS",
+   "species": "black_drum",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "gulf_flounder",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "gulf_flounder",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "gulf_flounder",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.55
+  },
+  {
+   "region": "NE",
+   "species": "rock_hind",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "silk_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "silk_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "silk_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "PAN",
+   "species": "silk_snapper",
+   "basis": "researched",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "queen_snapper",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "blackfin_snapper",
+   "basis": "researched",
+   "old_max": 0.35,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "queen_triggerfish",
+   "basis": "researched",
+   "old_max": 0.35,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "african_pompano",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "PAN",
+   "species": "african_pompano",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "SE",
+   "species": "banded_rudderfish",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "banded_rudderfish",
+   "basis": "regional-occasional",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "KEYS",
+   "species": "atlantic_sharpnose_shark",
+   "basis": "researched",
+   "old_max": 0.3,
+   "new_max": 0.5
+  },
+  {
+   "region": "ECF",
+   "species": "great_hammerhead",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  },
+  {
+   "region": "BIGBEND",
+   "species": "gulf_kingfish",
+   "basis": "regional-occasional",
+   "old_max": 0.2,
+   "new_max": 0.5
+  },
+  {
+   "region": "SW",
+   "species": "spot",
+   "basis": "regional-occasional",
+   "old_max": 0.4,
+   "new_max": 0.5
+  }
+ ]
+}

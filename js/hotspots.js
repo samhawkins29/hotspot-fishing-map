@@ -13,6 +13,7 @@
 import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
+import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -44,6 +45,7 @@ export async function initHotspots(map, opts = {}) {
   const C = compileRules(rules);
   const S = packStructures(structFC);
   preloadConditions(base); // wind and tide files, cached for offline use
+  preloadClosedSeasons(base); // closed-season notes (kept current by the daily FWC rules check)
   const dv = new DataView(depthBuf);
   const depthData = new Uint16Array(depthHdr.width * depthHdr.height);
   for (let i = 0; i < depthData.length; i++) depthData[i] = dv.getUint16(i * 2, true);
@@ -224,6 +226,7 @@ export async function initHotspots(map, opts = {}) {
       }
       h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
+      h += closedSeasonHTML(r.id, res.region, state.month);
       h += speciesNotesHTML(r.id, state.month);
       h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';

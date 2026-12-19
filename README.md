@@ -115,3 +115,10 @@ python tools/build_bathy.py srtm.nc
 ## Licenses
 
 MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records, except the Sentinel-2 cloudless base map (EOX IT Services GmbH, CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).
+
+## Back-check changes (19 Dec 2026)
+
+- **Closed season note**: `data/closed-seasons.json` (read by `js/closed-seasons.js`) adds "Closed season now" to the card, with the dates, a release tip and "check the FWC Fish Rules app". Seeded with Atlantic gag, scamp, black, red and other shallow-water grouper (Jan 1–Apr 30), Atlantic amberjack (April) and Gulf gag outside its 2026 September season. The daily FWC rules check keeps the file current. `node dev/closed-seasons-check.mjs` tests it.
+- **Season only where the fish are caught**: fish caught in a region but hidden by a low season number were raised (researched values, or peak 0.5 occasional / 0.6 common from the regional species list). Yellowfin stays hidden off NE, east-central and southeast Florida. List of changes: `dev/backcheck-2026-12-19-season-changes.json`.
+- **Wahoo months**: NE and east-central Florida reworked from tournament timing, tagging and temperature preference: winter peak with January best; NE summer stays hidden.
+- **Sailfish**: water color 20% to 10%, temperature break 25% to 35%. **Scamp**: Atlantic spawning depth starts at about 140 ft (SAFMC: 130–210 ft); the Gulf keeps 190 ft.
