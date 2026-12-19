@@ -59,7 +59,7 @@ Evidence: project files `hotspots/jax-inshore-2026-12-19/` (flounder_ne.md, back
 ## Notes
 
 Hand-kept: forum and on-the-water notes, open questions.
-- 2026-12-19: open question for Samuel/Ben: do you catch flounder on the Jax nearshore reefs in Dec-Feb? No local report found; the app shows them there faintly based on tagging depth only.
+- 2026-12-19: no local report of flounder on the Jax nearshore reefs in Dec-Feb. Samuel and Ben haven't fished the reefs for flounder in winter (new boat), so there's no local evidence either way. Decision: keep the faint showing there, based on the tagging depth (50-120 ft).
 
 <!-- live:start -->
 ## Live values in the app
