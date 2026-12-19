@@ -12,6 +12,7 @@
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
 import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -42,6 +43,7 @@ export async function initHotspots(map, opts = {}) {
   ]);
   const C = compileRules(rules);
   const S = packStructures(structFC);
+  preloadConditions(base); // wind and tide files, cached for offline use
   const dv = new DataView(depthBuf);
   const depthData = new Uint16Array(depthHdr.width * depthHdr.height);
   for (let i = 0; i < depthData.length; i++) depthData[i] = dv.getUint16(i * 2, true);
@@ -206,6 +208,8 @@ export async function initHotspots(map, opts = {}) {
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     if (!shown.length && !info.length) return null;
     let h = '<div class="hs">';
+    // once per card: nearest buoy wind and seas (offshore and coastal fish only)
+    if (shown.some((r) => C.byId[r.id]?.group !== 'inshore')) h += await windHTML(lon, lat).catch(() => '');
     for (const r of shown) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
@@ -220,11 +224,12 @@ export async function initHotspots(map, opts = {}) {
       }
       h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
+      h += speciesNotesHTML(r.id, state.month);
       h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesCardExtras(sp, res.region, state.month)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesNotesHTML(sp.id, state.month)}${speciesCardExtras(sp, res.region, state.month)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;

@@ -16,6 +16,16 @@ def get(name):
         return r.read()
 
 
+# stand-alone files outside the manifest (buoy wind, tide predictions): keep the last good copy
+for extra in ("wind_latest.json", "tides_latest.json"):
+    dest = os.path.join(a.out, extra)
+    if not os.path.exists(dest):
+        try:
+            open(dest, "wb").write(get(extra))
+            print("restored", extra)
+        except Exception as e:
+            print("skip", extra, e)
+
 try:
     manifest = json.loads(get("manifest.json"))
 except Exception as e:
