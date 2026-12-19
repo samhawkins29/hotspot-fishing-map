@@ -57,7 +57,7 @@ Coming next: draw-a-box offline download and install steps (step 4).
 
 ## Satellite data job
 
-`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.
+`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. `tools/fetch_sargassum.py` adds weedlines (floating Sargassum from the USF/NOAA AOML AFAI; check it offline with `python3 dev/sargassum-check.py`). Pages source must be set to **GitHub Actions**.
 
 ## Data
 

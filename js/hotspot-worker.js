@@ -9,7 +9,7 @@ let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
-const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '' };
 // nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
@@ -155,7 +155,37 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  inputs.sarg = msg.sarg ? { g: msg.sarg, map: mapGrid(msg.sarg), halo: sargHalo(msg.sarg, C.sargReachNm) } : null;
+  inputs.sargDate = msg.sargDate || '';
   rasterLedgeBreaks(msg.ledgeBreaks || []);
+}
+
+// Weedlines: Sargassum density (uint8 0..100, 255 = none) -> 0..1 "weed within reach",
+// fading linearly from the line to 0 at reachNm. Cells with no weed nearby keep 0 (clear)
+// or NaN (cloud/no data); either way the engine leaves the score alone there.
+function sargHalo(g, reachNm) {
+  const { width: w, height: h, data } = g;
+  const out = new Float32Array(w * h);
+  for (let i = 0; i < out.length; i++) out[i] = data[i] === 255 ? NaN : 0;
+  const dyNm = (g.north - g.south) / (h - 1) * 60, dxDeg = (g.east - g.west) / (w - 1);
+  const ry = Math.ceil(reachNm / dyNm);
+  for (let y = 0; y < h; y++) {
+    const dxNm = dxDeg * 60 * Math.cos((g.north - y * (g.north - g.south) / (h - 1)) * Math.PI / 180);
+    const rx = Math.ceil(reachNm / dxNm);
+    for (let x = 0; x < w; x++) {
+      const v = data[y * w + x];
+      if (!v || v === 255) continue;
+      const d = v / 100;
+      for (let yy = Math.max(0, y - ry); yy <= Math.min(h - 1, y + ry); yy++) {
+        for (let xx = Math.max(0, x - rx); xx <= Math.min(w - 1, x + rx); xx++) {
+          const k = d * (1 - Math.hypot((xx - x) * dxNm, (yy - y) * dyNm) / reachNm);
+          const j = yy * w + xx;
+          if (k > 0 && !(out[j] >= k)) out[j] = k;
+        }
+      }
+    }
+  }
+  return out;
 }
 
 // Distance from every GRID cell (within LEDGE_REACH_NM) to the nearest ledge-break line,
@@ -196,7 +226,7 @@ function envAt(i, x, y, env) {
   env.lon = lonCol[x]; env.lat = latRow[y];
   env.region = regionCell[i]; env.depth = depthCell[i]; env.depthMin = depthMinCell[i];
   env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
-  env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN;
+  env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN; env.sarg = NaN; env.sargDate = inputs.sargDate;
   env.dLB = ledgeD ? ledgeD[i] : Infinity; env.sLB = ledgeS ? ledgeS[i] : 0; env.dTLB = ledgeT ? ledgeT[i] : 0;
   let j;
   if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];
@@ -208,6 +238,7 @@ function envAt(i, x, y, env) {
   }
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
   if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
+  if (inputs.sarg && (j = inputs.sarg.map[i]) >= 0) env.sarg = inputs.sarg.halo[j];
   env.chlAgeDays = inputs.chlAgeDays;
   return env;
 }

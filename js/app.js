@@ -268,6 +268,8 @@ map.on('load', async () => {
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
           // temperature breaks that cross the shelf-edge ledge (wahoo boost)
           ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
+          // weedlines (Sargassum) for mahi, wahoo, tripletail and the open-water jacks
+          sarg: r.sarg?.grid || null, sargDate: r.sarg?.date || '',
         };
       },
     });
@@ -481,7 +483,8 @@ function buildPanel() {
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
-    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
+    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,

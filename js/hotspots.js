@@ -7,7 +7,9 @@
 //       front data Int8Array     -100..100 (sign = warm/cold side), 0 = none
 //       chl   data Float32Array  mg/m³, NaN = none
 //       edge  data Uint8Array    0..100 chlorophyll-edge score, 255 = none
+//       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
+//     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
 import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 
@@ -135,9 +137,9 @@ export async function initHotspots(map, opts = {}) {
   async function pushInputs() {
     let inp = {};
     try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
-    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [] };
+    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [], sargDate: inp.sargDate || '' };
     const transfer = [];
-    for (const k of ['sst', 'front', 'chl', 'edge']) {
+    for (const k of ['sst', 'front', 'chl', 'edge', 'sarg']) {
       const g = inp[k];
       // copy so the caller's arrays stay usable on the main thread
       msg[k] = g && g.data ? { ...g, data: g.data.slice() } : null;

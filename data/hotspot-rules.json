@@ -556,7 +556,11 @@
     "id": "sargassum",
     "applies_to": "dolphinfish, tripletail, cobia, wahoo, jacks",
     "rule": "If a satellite Sargassum product is available, S_front = max(S_front, 0.5 + 0.5 * sargassum_density_index).",
-    "basis": "73% of recreational dolphin catches tied to Sargassum (Farrell 2014); Sargassum EFH (SAFMC)."
+    "basis": "73% of recreational dolphin catches tied to Sargassum (Farrell 2014); Sargassum EFH (SAFMC).",
+    "implemented": true,
+    "species": ["dolphinfish", "wahoo", "tripletail", "cobia", "crevalle_jack", "almaco_jack", "rainbow_runner", "blue_runner"],
+    "reach_nm": 2,
+    "notes": "Open-water weed fish only (reef-bound greater amberjack left out). Only where the satellite saw weed within reach_nm (density fades to 0 at reach_nm); clouds or no file = no effect. Species with front weight 0 (cobia) are not changed. Data: tools/fetch_sargassum.py (USF AFAI, NOAA AOML ERDDAP)."
    },
    {
     "id": "gulf_stream_efh",

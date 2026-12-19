@@ -55,6 +55,9 @@ function realInputs(dir) {
     chl: { ...m.grids.chl, data: chl },
     front: p.front?.items?.length ? { ...m.grids.sst, data: readBin(dir, p.front.items[0].file, Int8Array) } : null,
     edge: p.chledge?.items?.length ? { ...m.grids.chl, data: readBin(dir, p.chledge.items[0].file, Uint8Array) } : null,
+    // weedlines (Sargassum), when tools/fetch_sargassum.py wrote one (age limit not applied here)
+    sarg: p.sargassum?.items?.length ? { ...m.grids[p.sargassum.grid || 'chl'], data: readBin(dir, p.sargassum.items.at(-1).file, Uint8Array) } : null,
+    sargDate: p.sargassum?.items?.at(-1)?.date || '',
   };
 }
 function idealInputs(sp) {

@@ -37,6 +37,11 @@ jobs:
         continue-on-error: true
         run: python tools/fetch_satellite.py --out data/sat --goes-hours 12
 
+      - name: Fetch weedlines (Sargassum, NOAA AOML / USF AFAI)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python tools/fetch_sargassum.py --out data/sat
+
       - name: Restore any product that failed from the live site
         continue-on-error: true
         run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat
