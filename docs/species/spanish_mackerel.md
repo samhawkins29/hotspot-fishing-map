@@ -61,7 +61,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 5-40 / 150; confidence low |
-| Water temp °F (min / best / max) | 68 / 70-84.2 / 91.4; cold kill -; confidence high |
+| Water temp °F (min / best / max) | 64.4 / 70-84.2 / 91.4; cold kill -; confidence high |
 | Weights | sst 0.35, front 0.15, chl 0.1, depth 0.2, struct 0.15 |
 | Structure | prefers reef_modules, concrete, rock, vessel, coral_reef; reach 1.5 nm |
 | Temperature breaks | weight 0.15, any side |
@@ -103,12 +103,13 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ma
 
 **Caveats:** The 70°F threshold is well supported; depth and regional how common it is by month are estimates.
 
-**Rules-file sources:** [noaa_spanish](https://www.fisheries.noaa.gov/species/spanish-mackerel); [gsmfc_spm](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf); [fwc_gonecoastal2014](https://content.govdelivery.com/accounts/FLFFWCC/bulletins/afa811); [noaa_mackerel](https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel)
+**Rules-file sources:** [noaa_spanish](https://www.fisheries.noaa.gov/species/spanish-mackerel); [gsmfc_spm](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf); [fwc_gonecoastal2014](https://content.govdelivery.com/accounts/FLFFWCC/bulletins/afa811); [noaa_mackerel](https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel); [asmfc_spm2018](https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 51/64 before, 64/64 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Coldest workable water 68 -> 64.4F; Atlantic spawning Jul-Sep off Florida. Why: ASMFC habitat sheet (rarely below 18C).
 
 ## Where the data lives
 

@@ -118,11 +118,12 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 
 **Moon:** Eastern Gulf spawning peaks around the full moon in Apr-May (stallings2016). Display only.
 
-**Rules-file sources:** [stallings2016](https://doi.org/10.5343/bms.2016.1071); `darcy1983`
+**Rules-file sources:** [stallings2016](https://doi.org/10.5343/bms.2016.1071); `darcy1983`; [farmer2017](https://doi.org/10.1371/journal.pone.0172968)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.
 
 ## Where the data lives
 

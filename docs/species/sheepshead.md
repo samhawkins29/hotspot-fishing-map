@@ -61,6 +61,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Inshore and flats (zones: inshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 2-30 / 60; confidence low |
+| Depth in NE | 0 / 2-30 / 120 |
+| Depth in ECF | 0 / 2-30 / 120 |
 | Water temp °F (min / best / max) | 50 / 57.2-78.8 / 89.6; cold kill -; confidence low |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.35 |
 | Structure | prefers reef_modules, concrete, rock, obstruction, vessel; reach 0.5 nm |
@@ -100,9 +102,9 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Season comes from FWC; temperatures are a rough guide.
+**Caveats:** Season comes from FWC; temperatures are a rough guide. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).
 
-**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/)
+**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -116,6 +118,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 49/72 before, 72/72 after).
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
 
 ## Where the data lives
 

@@ -569,7 +569,6 @@
     {
      "months": [
       3,
-      4,
       10,
       11
      ],
@@ -590,6 +589,7 @@
     },
     {
      "months": [
+      4,
       5,
       6,
       7,
@@ -653,7 +653,8 @@
     "fwc_tampa_guide",
     "fwc_howtofish",
     "https://blogs.ifas.ufl.edu/sarasotaco/2025/08/28/snook-of-florida-the-common-snook-ecology-and-regulations/",
-    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
+    "massie2022"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1621,6 +1622,8 @@
   "fwc_ladyfish": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tarpon/ladyfish",
   "usfws_hsi_flounder": "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
   "fs_black_drum": "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439",
-  "mahoney2018_edge": "https://par.nsf.gov/servlets/purl/10075876"
+  "mahoney2018_edge": "https://par.nsf.gov/servlets/purl/10075876",
+  "massie2022": "https://doi.org/10.1186/s40462-022-00350-5",
+  "usgs_ofr2026_1012": "https://pubs.usgs.gov/publication/ofr20261012/full"
  }
 }

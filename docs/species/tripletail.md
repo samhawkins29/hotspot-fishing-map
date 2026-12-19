@@ -68,7 +68,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.1 | 0.1 | 0.1 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.1 |
+| NE | 0.1 | 0.1 | 0.2 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.3 | 0.1 |
 | ECF | 0.3 | 0.3 | 0.3 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.3 |
 | SE | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
@@ -76,7 +76,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 ### What the card says (why)
 
@@ -96,9 +96,9 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Apr, May, Ju
 
 **Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
 
-**Caveats:** They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates.
+**Caveats:** They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.
 
-**Rules-file sources:** [fwc_tripletail](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/); [gcfi_tripletail](https://proceedings.gcfi.org/proceedings/seasonal-movements-and-migratory-patterns-of-tripletail-lobotes-surinamensis-in-florida-coastal-waters/)
+**Rules-file sources:** [fwc_tripletail](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/); [gcfi_tripletail](https://proceedings.gcfi.org/proceedings/seasonal-movements-and-migratory-patterns-of-tripletail-lobotes-surinamensis-in-florida-coastal-waters/); [streich2013](https://doi.org/10.1080/19425120.2013.829144)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -110,6 +110,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Apr, May, Ju
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 30/57 before, 57/57 after).
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season Mar 0.05 -> 0.25, Oct 0.9 -> 0.7, Nov 0.7 -> 0.3. Why: Georgia estuary tagging (Streich 2013): fish leave in early October near 75F, return late March.
 
 ## Where the data lives
 

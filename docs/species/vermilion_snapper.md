@@ -102,12 +102,13 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak 
 
 **Caveats:** Depth is documented (most common shallower than about 180 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
 
-**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper)
+**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
 
 ## Where the data lives
 

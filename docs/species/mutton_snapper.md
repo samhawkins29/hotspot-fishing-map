@@ -74,7 +74,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.15, depth 0.45, struct 0.4 |
 | Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, vessel, charted_wreck, survey_hardbottom_station; reach 1 nm; relief none |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Apr, May, Jun, Jul |
+| Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -110,12 +110,13 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 
 **Moon:** Spawning aggregations May-Jul around the full moon. Display only; aggregation sites are protected.
 
-**Rules-file sources:** [gcoos_mutton](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [heidmann2024](https://int-res.com/articles/meps_oa/m739p207.pdf)
+**Rules-file sources:** [gcoos_mutton](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [heidmann2024](https://int-res.com/articles/meps_oa/m739p207.pdf); [feeley2018](https://repository.library.noaa.gov/view/noaa/62684)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning May-Jul -> Apr-Jul with lunar window (arrive FM-2, peak FM+5) (heidmann2024 timing confirmed in BACKCHECK; fwc_wdr). Season KEYS/SE/ECF proposals rejected (spawning-only or unverified). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.4}; seasonal_depth set
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Apr-Aug and Florida lunar timing. Why: Feeley 2018 Riley's Hump telemetry.
 
 ## Where the data lives
 

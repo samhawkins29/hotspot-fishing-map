@@ -105,12 +105,13 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [fwc_triggerfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/); [gsmfc_gtf](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf)
+**Rules-file sources:** [fwc_triggerfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/); [gsmfc_gtf](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 40, 'opt_min': 80, 'opt_max': 200, 'max': 350} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 400}
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (Jun-Jul, 160-255 ft). Why: Farmer 2017.
 
 ## Where the data lives
 

@@ -66,7 +66,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Inshore and flats (zones: inshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 1-30 / 90; confidence medium |
-| Water temp °F (min / best / max) | 48.2 / 60.8-84.2 / 92.3; cold kill -; confidence medium |
+| Water temp °F (min / best / max) | 48.2 / 60.8-84.2 / 92.3; cold kill 37.4; confidence medium |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.1 |
 | Structure | prefers reef_modules, concrete, rock, hardbottom_polygon, survey_hardbottom_station; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
@@ -111,7 +111,7 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: peak none; shown 12/
 
 **Rules note:** Redfish rules differ by region, and some areas are catch-and-release only; check FWC before keeping one.
 
-**Rules-file sources:** [asmfc_reddrum](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf); [fwc_reddrum_spawn](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/)
+**Rules-file sources:** [asmfc_reddrum](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf); [fwc_reddrum_spawn](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/); [procarione1993](https://pure.psu.edu/en/publications/upper-and-lower-temperature-tolerance-limits-for-juvenile-red-dru/)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -126,6 +126,7 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: peak none; shown 12/
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 72/72 before, 72/72 after).
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Cold-kill level 37.4F (3C) for winter-acclimated fish. Why: Procarione & King 1993.
 
 ## Where the data lives
 

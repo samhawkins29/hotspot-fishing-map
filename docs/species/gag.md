@@ -81,7 +81,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.05, depth 0.4, struct 0.55 |
 | Structure | prefers ledge, hardbottom_polygon, survey_hardbottom_station, rock, reef_modules, concrete, vessel, charted_wreck, unverified_reef_site; reach 0.5 nm; relief moderate |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Feb, Mar |
+| Spawning | Jan, Feb, Mar, Apr |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -118,12 +118,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not s
 
 **Caveats:** Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [fwc_gag](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/); [gcoos_gag](https://geo.gcoos.org/restore/species_profiles/Gag/); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [nccos_loopcurrent](https://coastalscience.noaa.gov/?p=36093); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+**Rules-file sources:** [fwc_gag](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/); [gcoos_gag](https://geo.gcoos.org/restore/species_profiles/Gag/); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [nccos_loopcurrent](https://coastalscience.noaa.gov/?p=36093); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [lowerrebarbieri2020](https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/); [scdnr_gag2015](https://www.dnr.sc.gov/swap/supplemental/marine/gag2015.pdf)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 46/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth_ft_by_region set; seasonal_depth set
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning months Feb-Mar -> Jan-Apr (text only). Why: FWRI saw active spawning Feb 1-Apr 18 at 230-330 ft; SC DNR gives Atlantic Jan-Apr.
 
 ## Where the data lives
 

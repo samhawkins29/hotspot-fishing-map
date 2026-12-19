@@ -3639,14 +3639,14 @@
    ],
    "sst_f": {
     "lethal_min": null,
-    "min": 68.0,
+    "min": 64.4,
     "opt_min": 70.0,
     "opt_max": 84.2,
     "max": 91.4
    },
    "sst_c": {
     "lethal_min": null,
-    "min": 20.0,
+    "min": 18.0,
     "opt_min": 21.1,
     "opt_max": 29.0,
     "max": 33.0
@@ -3837,7 +3837,7 @@
      8,
      9
     ],
-    "where": "Shallow inner shelf (< 50 m) in the eastern Gulf, above 25 C.",
+    "where": "Shallow inner shelf (< 50 m) in the eastern Gulf, above 25 C. Atlantic: inner shelf off Florida July-September (starts in April off the Carolinas).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -3884,7 +3884,8 @@
     "noaa_spanish",
     "gsmfc_spm",
     "fwc_gonecoastal2014",
-    "noaa_mackerel"
+    "noaa_mackerel",
+    "asmfc_spm2018"
    ]
   },
   {
@@ -5063,15 +5064,15 @@
     "NE": [
      0.05,
      0.05,
-     0.05,
+     0.25,
      0.7,
      0.9,
      0.9,
      0.9,
      0.9,
      0.9,
-     0.9,
      0.7,
+     0.3,
      0.05
     ],
     "ECF": [
@@ -5227,10 +5228,11 @@
     "season": "Mainly spring through fall; some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
-   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates.",
+   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.",
    "sources": [
     "fwc_tripletail",
-    "gcfi_tripletail"
+    "gcfi_tripletail",
+    "streich2013"
    ]
   },
   {
@@ -6581,18 +6583,18 @@
    },
    "season": {
     "NE": [
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
     ],
     "ECF": [
      0.9,
@@ -6716,7 +6718,7 @@
      9,
      10
     ],
-    "where": "Valleys at the base of ridges on or beside hard bottom, 50-70 m in the South Atlantic (peak July); NE Gulf shelf edge 50-120 m.",
+    "where": "Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m.",
     "protected_sites_note": "None specific; check current rules."
    },
    "techniques": [
@@ -6756,14 +6758,17 @@
     "season": "Lives on its home reef year-round; most common off the Panhandle, Big Bend, NE and east-central Florida."
    },
    "overall_confidence": "medium",
-   "caveats": "The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess.",
+   "caveats": "The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess. Florida has the most red snapper of any South Atlantic state: they were seen on 53% of NOAA reef-survey videos off Florida, against 15-35% from Georgia to North Carolina.",
    "sources": [
     "noaa_redsnapper",
     "bacheler2021",
     "usgs_groupers_edge",
     "safmc_spawning",
     "fwc_howtofish",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "bacheler2019_biodiv",
+    "farmer2017",
+    "mitchell2014"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -7008,7 +7013,7 @@
      8,
      9
     ],
-    "where": "Mostly Jun-Aug.",
+    "where": "Mostly June-August; most likely on high-relief ridges at 170-205 ft (Atlantic, Farmer 2017).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -7050,7 +7055,9 @@
    "overall_confidence": "medium",
    "caveats": "Depth is documented (most common shallower than about 180 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.",
    "sources": [
-    "noaa_vermilion"
+    "noaa_vermilion",
+    "farmer2017",
+    "bacheler2019_biodiv"
    ]
   },
   {
@@ -7503,9 +7510,10 @@
      4,
      5,
      6,
-     7
+     7,
+     8
     ],
-    "where": "Shelf-edge reef promontories at 10-30 m (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West); fish arrive about 2 days before the full moon, peak about 5 days after, and spawn in the afternoon.",
+    "where": "Shelf-edge reef promontories (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West). Tagged fish travel up to 20 miles, arrive on the full moon, stay about a week and spawn 1-5 days after the full moon in late afternoon, April-August as water warms from 77 to 86°F (Feeley 2018).",
     "protected_sites_note": "Riley's Hump is in a no-take reserve and Western Dry Rocks is closed part of the year. Info only; check current rules."
    },
    "techniques": [
@@ -7549,7 +7557,8 @@
     "fwc_keys_guide",
     "fwc_wdr",
     "crosscheck_r1",
-    "heidmann2024"
+    "heidmann2024",
+    "feeley2018"
    ],
    "lunar_note": "Spawning aggregations May-Jul around the full moon. Display only; aggregation sites are protected.",
    "seasonal_depth": [
@@ -8227,9 +8236,12 @@
    "spawning": {
     "months": [
      6,
-     7
+     7,
+     8,
+     9,
+     10
     ],
-    "where": "Shelf-edge reef promontories at 0-20 m in the Keys; spawning 4-8 days after the full moon.",
+    "where": "Deep shelf-edge reef: about 200 ft off Homestead in August-October (confirmed by survey, Binder 2021) and Riley's Hump in the Tortugas South no-take reserve (Munoz 2026); spawning 4-8 days after the full moon.",
     "protected_sites_note": "Aggregation sites overlap mutton snapper sites; treat as info only and check current rules."
    },
    "techniques": [
@@ -8268,7 +8280,9 @@
    "overall_confidence": "low",
    "caveats": "Spawning timing is from one secondary source; depth and regions are best guesses.",
    "sources": [
-    "gcoos_cubera"
+    "gcoos_cubera",
+    "binder2021",
+    "munoz2026"
    ],
    "lunar_note": "Spawning Jun-Jul, 4-8 days after the full moon. Display only.",
    "seasonal_depth": [
@@ -8490,10 +8504,12 @@
    ],
    "spawning": {
     "months": [
+     1,
      2,
-     3
+     3,
+     4
     ],
-    "where": "Shelf edge deeper than 50 m: Madison-Swanson, the Edges, Steamboat Lumps and open areas off Panama City and Tampa Bay. Pre-spawning aggregations Nov-Feb; GCOOS shoulder Jan-Apr at > 40 m.",
+    "where": "Shelf edge deeper than 50 m: Madison-Swanson, the Edges, Steamboat Lumps and open areas off Panama City and Tampa Bay. Pre-spawning aggregations Nov-Feb; GCOOS shoulder Jan-Apr at > 40 m. FWRI saw active spawning from Feb 1 to Apr 18 at 230-330 ft (males were never caught shallower than 160 ft); in the Atlantic, SC DNR gives January-April, peak March-April, at 135-300 ft.",
     "protected_sites_note": "Madison-Swanson and Steamboat Lumps are protected areas, and some areas are closed part of the year. Info only; check current NOAA and FWC rules."
    },
    "techniques": [
@@ -8540,7 +8556,9 @@
     "usgs_groupers_edge",
     "nccos_loopcurrent",
     "ifas_charlotte_bait",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "lowerrebarbieri2020",
+    "scdnr_gag2015"
    ],
    "seasonal_depth": [
     {
@@ -9087,12 +9105,14 @@
    ],
    "spawning": {
     "months": [
+     12,
      1,
      2,
      3,
-     4
+     4,
+     5
     ],
-    "where": "Large spawning aggregations.",
+    "where": "Shelf-edge promontories next to a deep drop, such as Riley's Hump at about 115 ft. Courtship sounds peak in April, 7-11 days after the full moon, mostly 3-7 PM (Sanchez 2017). Gulf sites: Madison-Swanson, Steamboat Lumps, the Edges.",
     "protected_sites_note": "Seasonal closures apply in some waters; check current rules."
    },
    "techniques": [
@@ -9133,7 +9153,9 @@
    "caveats": "Depth and habitat come from NOAA and FWC. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.",
    "sources": [
     "noaa_blackgrouper",
-    "fwc_keys_guide"
+    "fwc_keys_guide",
+    "sanchez2017",
+    "sanchez2016_gcfi"
    ],
    "seasonal_depth": [
     {
@@ -9230,32 +9252,32 @@
    },
    "season": {
     "NE": [
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8,
-     0.8
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "ECF": [
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7,
-     0.7
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.3,
@@ -9338,7 +9360,7 @@
      5,
      6
     ],
-    "where": "Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m).",
+    "where": "Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017).",
     "protected_sites_note": "Spawning sites are info only; Sebastian Pinnacles may lie in a federal protected area; check current rules."
    },
    "techniques": [
@@ -9379,11 +9401,13 @@
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
-   "caveats": "Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
+   "caveats": "Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Scamp are scarcer off Florida than farther north: seen on 5% of NOAA reef-survey videos off Florida against 15-19% from Georgia to North Carolina.",
    "sources": [
     "safmc_spawning",
     "usgs_groupers_edge",
-    "gsmfc_scamp"
+    "gsmfc_scamp",
+    "bacheler2019_biodiv",
+    "farmer2017"
    ],
    "seasonal_depth": [
     {
@@ -9834,12 +9858,14 @@
    ],
    "spawning": {
     "months": [
+     1,
+     2,
      3,
      4,
      5,
      6
     ],
-    "where": "On reefs and shipwrecks.",
+    "where": "On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report).",
     "protected_sites_note": "Seasonal closures apply; check current rules."
    },
    "techniques": [
@@ -9881,21 +9907,24 @@
     "season": "On offshore wrecks and reefs year-round."
    },
    "overall_confidence": "medium",
-   "caveats": "Most fish are in about 60-240 ft (NOAA); some go deeper, to about 500 ft. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.",
+   "caveats": "Most fish are in about 60-240 ft (NOAA); some go deeper, to about 500 ft. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses. Off east Florida, headboat catches average about 90-110 ft and charter catches 115-225 ft (FWC observers, 2004-2017), so the best depth starts at 100 ft there even though amberjack also sit on shallower reefs. Some stay put and some roam: in a 2,277-fish tagging study a third moved less than 1.5 miles and a third moved more than 115 miles.",
    "sources": [
     "noaa_amberjack",
-    "safmc_spawning"
+    "safmc_spawning",
+    "duffin2018_s59wp08",
+    "marmap2007_gaj",
+    "cheshire2018_s59wp01"
    ],
    "depth_ft_by_region": {
     "NE": {
-     "min": 40,
-     "opt_min": 90,
+     "min": 50,
+     "opt_min": 100,
      "opt_max": 250,
      "max": 500
     },
     "ECF": {
-     "min": 40,
-     "opt_min": 90,
+     "min": 50,
+     "opt_min": 100,
      "opt_max": 250,
      "max": 500
     }
@@ -10374,7 +10403,7 @@
      7,
      8
     ],
-    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer.",
+    "where": "Nests in sand patches beside natural and artificial reef heads, late spring to summer. Atlantic peak June-July, mostly on flat bottom along and just inside the shelf edge at 160-255 ft, around the new moon (Farmer 2017).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -10418,7 +10447,9 @@
    "caveats": "Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
    "sources": [
     "fwc_triggerfish",
-    "gsmfc_gtf"
+    "gsmfc_gtf",
+    "farmer2017",
+    "bacheler2019_biodiv"
    ]
   },
   {
@@ -12429,7 +12460,8 @@
     "fwc_tampa_guide",
     "crosscheck_r1",
     "blewett2014",
-    "adams2012"
+    "adams2012",
+    "massie2022"
    ],
    "cold_rule": {
     "stress_c": 15.6,
@@ -12448,14 +12480,14 @@
     "nearshore"
    ],
    "sst_f": {
-    "lethal_min": null,
+    "lethal_min": 37.4,
     "min": 48.2,
     "opt_min": 60.8,
     "opt_max": 84.2,
     "max": 92.3
    },
    "sst_c": {
-    "lethal_min": null,
+    "lethal_min": 3.0,
     "min": 9.0,
     "opt_min": 16.0,
     "opt_max": 29.0,
@@ -12700,7 +12732,8 @@
     "fwc_reddrum_spawn",
     "fwc_tampa_guide",
     "fwc_howtofish",
-    "sfm_jax"
+    "sfm_jax",
+    "procarione1993"
    ],
    "regulatory_note": "Redfish rules differ by region, and some areas are catch-and-release only; check FWC before keeping one."
   },
@@ -13668,6 +13701,7 @@
    ],
    "spawning": {
     "months": [
+     3,
      4,
      5,
      6,
@@ -13701,10 +13735,11 @@
     "season": "Prime season Apr-Oct, which matches spawning on offshore wrecks; Keys fish may spawn year-round."
    },
    "overall_confidence": "medium",
-   "caveats": "Spawning depth and season come from FWC. Temperature limits and regional seasons are a rough guide.",
+   "caveats": "Spawning depth and season come from FWC. Temperature limits and regional seasons are a rough guide. Keys tagging found permit already gathering at a spawning site in March, and spending the most time on wrecks and artificial reefs (Brownscombe 2023).",
    "sources": [
     "fwc_permit",
-    "fwc_wdr"
+    "fwc_wdr",
+    "brownscombe2023"
    ],
    "seasonal_depth": [
     {
@@ -14174,12 +14209,27 @@
     "season": "Gathers on nearshore reefs, jetties and pilings in late winter and early spring to spawn."
    },
    "overall_confidence": "medium",
-   "caveats": "Season comes from FWC; temperatures are a rough guide.",
+   "caveats": "Season comes from FWC; temperatures are a rough guide. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).",
    "sources": [
     "fwc_sheepshead",
     "fwc_tampa_guide",
-    "fwc_howtofish"
-   ]
+    "fwc_howtofish",
+    "bacheler2019_biodiv"
+   ],
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 0,
+     "opt_min": 2,
+     "opt_max": 30,
+     "max": 120
+    },
+    "ECF": {
+     "min": 0,
+     "opt_min": 2,
+     "opt_max": 30,
+     "max": 120
+    }
+   }
   },
   {
    "id": "black_drum",
@@ -15999,7 +16049,7 @@
      8,
      9
     ],
-    "where": "Natural reefs off Tampa Bay at 33-82 ft (10-25 m); peak Apr-May with a strong full-moon peak (stallings2016). Atlantic timing not studied.",
+    "where": "Gulf: natural reefs off Tampa Bay at 33-82 ft, peak Apr-May with a full-moon peak (stallings2016). Atlantic: peak May-June at 100-120 ft just inside the shelf edge, waxing moon (Farmer 2017).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -16035,7 +16085,8 @@
    "caveats": "Spawning depth and timing come from one eastern Gulf (Tampa Bay) study; general depth and habitat come from an older synopsis not re-checked. No temperature study exists; the range is a best guess. The proposed winter shift to deeper bottom in NE, BIGBEND and PAN (about 60-150 ft, Dec-Mar) is NOT encoded as seasonal_depth because seasonal_depth has no per-region option and would wrongly move Keys fish deeper. Seasons are estimates.",
    "sources": [
     "stallings2016",
-    "darcy1983"
+    "darcy1983",
+    "farmer2017"
    ],
    "lunar_note": "Eastern Gulf spawning peaks around the full moon in Apr-May (stallings2016). Display only."
   },
@@ -20291,10 +20342,10 @@
    ],
    "spawning": {
     "months": [
-     5,
-     6
+     6,
+     7
     ],
-    "where": "Not documented in Florida (memory, not verified).",
+    "where": "A tagged female spent about four weeks off Crystal River in June-July, presumably to pup, and newborns have been caught there (Guttridge 2025).",
     "protected_sites_note": "None."
    },
    "techniques": [],
@@ -20314,7 +20365,8 @@
     "drymon2010",
     "fwc_sharks",
     "fwc2025carolina",
-    "backcheck2026"
+    "backcheck2026",
+    "guttridge2025"
    ],
    "regulatory_note": "Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.",
    "info_only_note": "Prohibited from harvest in Florida state waters. The map shows this shark for information only and does not rank spots for it. If you hook one, keep it in the water with its gills submerged and release it without delay. Carolina, scalloped and smooth hammerheads are also prohibited.",
@@ -20420,14 +20472,14 @@
      1.0,
      1.0,
      1.0,
-     0.8,
-     0.5,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.5,
+     0.9,
      0.7,
+     0.15,
+     0.15,
+     0.15,
+     0.15,
+     0.2,
+     0.5,
      0.9
     ],
     "KEYS": [
@@ -20516,11 +20568,10 @@
    ],
    "spawning": {
     "months": [
-     4,
      5,
      6
     ],
-    "where": "Mangrove nurseries in the Keys, Florida Bay and the Bahamas (memory, not verified).",
+    "where": "Adults winter off Southeast Florida (Jupiter, December-May) and spread up the East Coast in summer; mating and pupping likely May-June between north Florida and the Carolinas (Kessel 2014). Juvenile nursery off Cape Canaveral.",
     "protected_sites_note": "None."
    },
    "techniques": [],
@@ -20538,7 +20589,9 @@
    "sources": [
     "reyier2014",
     "fwc_sharks",
-    "backcheck2026"
+    "backcheck2026",
+    "kessel2014",
+    "reuder2022"
    ],
    "regulatory_note": "Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.",
    "info_only_note": "Prohibited from harvest in Florida state waters. The map shows this shark for information only and does not rank spots for it. If you hook one, keep it in the water with its gills submerged and release it without delay.",
@@ -22971,7 +23024,7 @@
   },
   {
    "id": "rooker2016_sailfish",
-   "citation": "Kraus/Rooker et al. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports (PMC5131301)",
+   "citation": "Lam CH, Galuardi B, Mendillo A, Chandler E, Lutcavage ME. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports 6:38163 (UMass Dartmouth). Key kept as rooker2016_sailfish for compatibility.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
    "type": "peer_reviewed"
   },
@@ -24060,7 +24113,181 @@
    "citation": "Project back-check of citations and regulations for the offshore science update (BACKCHECK.md, 2026-12-18; FWC pages fetched that day)",
    "url": "file:///mnt/project-files/hotspots/science/BACKCHECK.md",
    "type": "academic_other"
+  },
+  {
+   "id": "bacheler2019_biodiv",
+   "citation": "Bacheler NM, Schobernd ZH, Gregalis KC, Schobernd CM, Teer BZ, Gillum Z, Glasgow DM, McNeill N, Burton M, Muñoz R. 2019. Patterns in fish biodiversity associated with temperate reefs on the southeastern US continental shelf. Marine Biodiversity 49:2411-2428. NOAA SEFSC Beaufort (SERFS/SEFIS)",
+   "url": "https://repository.library.noaa.gov/view/noaa/52521",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "farmer2017",
+   "citation": "Farmer NA, Heyman WD, Karnauskas M, Kobara S, Smart TI, Ballenger JC, Reichert MJM, Wyanski DM, Tishler MS, Lindeman KC, Lowerre-Barbieri SK, Switzer TS, Solomon JJ, McCain K, Marhefka M, Sedberry GR. 2017. Timing and locations of reef fish spawning off the southeastern United States. PLoS ONE 12(3):e0172968. NOAA/SCDNR/FWRI/FIT/USF",
+   "url": "https://doi.org/10.1371/journal.pone.0172968",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "mitchell2014",
+   "citation": "Mitchell WA, Kellison GT, Bacheler NM, Potts JC, Schobernd CM, Hale LF. 2014. Depth-related distribution of postjuvenile red snapper in southeastern U.S. Atlantic Ocean waters: ontogenetic patterns and implications for management. Marine and Coastal Fisheries 6:142-155 (SEDAR41-RD34)",
+   "url": "https://doi.org/10.1080/19425120.2014.920743",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "duffin2018_s59wp08",
+   "citation": "Duffin B. 2018. A summary of greater amberjack discard data from recreational fishery surveys on the east coast of Florida. SEDAR59-WP08. FWC Fish and Wildlife Research Institute",
+   "url": "https://sedarweb.org/documents/s59wp08-a-summary-of-greater-amberjack-discard-data-from-recreational-fishery-surveys-on-the-east-coast-of-florida",
+   "type": "agency_report"
+  },
+  {
+   "id": "marmap2007_gaj",
+   "citation": "MARMAP (SC DNR). 2007. A tag and recapture study of greater amberjack, Seriola dumerili, from the southeastern United States. MARMAP unpublished report, SEDAR15-RD02",
+   "url": "https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states",
+   "type": "agency_report"
+  },
+  {
+   "id": "cheshire2018_s59wp01",
+   "citation": "Cheshire RT, Bacheler NM. 2018. Standardized video counts of southeast U.S. Atlantic greater amberjack from the Southeast Reef Fish Survey. SEDAR59-WP01. NOAA SEFSC",
+   "url": "https://sedarweb.org/documents/s59wp01-standardized-video-counts-of-southeast-u-s-atlantic-greater-amberjack-seriola-dumerili-from-the-southeast-reef-fish-survey",
+   "type": "agency_report"
+  },
+  {
+   "id": "scdnr_gag2015",
+   "citation": "South Carolina DNR. 2015. State Wildlife Action Plan supplemental species account: Gag, Mycteroperca microlepis",
+   "url": "https://www.dnr.sc.gov/swap/supplemental/marine/gag2015.pdf",
+   "type": "agency_report"
+  },
+  {
+   "id": "streich2013",
+   "citation": "Streich MK et al. 2013. Residence, habitat use, and movement patterns of Atlantic tripletail in a Georgia estuary (Ossabaw Sound). Marine and Coastal Fisheries 5(1). Univ. of Georgia / GA DNR (M.K. Streich MS thesis work). The full author list was not shown on the fetched page.",
+   "url": "https://doi.org/10.1080/19425120.2013.829144",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "lam2016",
+   "citation": "Lam CH, Galuardi B, Mendillo A, Chandler E, Lutcavage ME. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports 6:38163 (UMass Dartmouth Large Pelagics Research Center). This is the paper the rules currently key as rooker2016_sailfish.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "asmfc_spm2018",
+   "citation": "ASMFC. 2018. Spanish mackerel habitat fact sheet (citing the Omnibus Amendment 2011 / Addendum I 2013)",
+   "url": "https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf",
+   "type": "agency_report"
+  },
+  {
+   "id": "lowerrebarbieri2020",
+   "citation": "Lowerre-Barbieri S, Menendez H, Bickford J, Switzer TS, Barbieri L, Koenig C. 2020. Gag reproduction, male abundance and spawning site use in the NE Gulf (Marine Ecology Progress Series), as summarized on FWC-FWRI's \"Gag male abundance\" research page (FWRI and FSU)",
+   "url": "https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/",
+   "type": "agency_report"
+  },
+  {
+   "id": "feeley2018",
+   "citation": "Feeley MW, Morley D, Acosta A, Barbera P, Hunt J, Switzer T, Burton M. 2018. Spawning migration movements of Mutton Snapper in Tortugas, Florida: spatial dynamics within a marine reserve network. Fisheries Research 204:209-223 (NPS, FWC-FWRI, NOAA)",
+   "url": "https://repository.library.noaa.gov/view/noaa/62684",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "binder2021",
+   "citation": "Binder BM, Taylor JC, Gregg K, Boswell KM. 2021. Fish spawning aggregations in the Southeast Florida Coral Reef Ecosystem Conservation Area: a case study synthesis of user reports, literature, and field validation efforts. Frontiers in Marine Science 8:671477 (FIU and NOAA NCCOS). Full text read, first 100k characters",
+   "url": "https://doi.org/10.3389/fmars.2021.671477",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "munoz2026",
+   "citation": "Muñoz RC, Ebert EF, Keller JA, Morley D, Taylor JC. 2026. Cubera snapper (Lutjanus cyanopterus) aggregation at Riley's Hump, Tortugas South Conservation Area: indirect evidence for multispecies spawning aggregation recovery. Bulletin of Marine Science 102(2):153-176 (NOAA SEFSC, FWC-FWRI, NCCOS)",
+   "url": "https://doi.org/10.5343/bms.2025.0093",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "sanchez2017",
+   "citation": "Sanchez PJ, Appeldoorn RS, Schärer-Umpierre MT, Locascio JV. 2017. Patterns of courtship acoustics and geophysical features at spawning sites of black grouper (Mycteroperca bonaci). Fishery Bulletin 115(2):186-195 (UPR Mayagüez, Mote Marine Lab)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sanchez.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "sanchez2016_gcfi",
+   "citation": "Sanchez PJ, Appeldoorn RS, Schärer MT, Locascio JV. 2016. Acoustic patterns of black grouper spawning aggregations in South Florida and Puerto Rico. Proc. 68th Gulf and Caribbean Fisheries Institute",
+   "url": "https://proceedings.gcfi.org/wp-content/uploads/2018/10/GCFI_68_26.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "brownscombe2023",
+   "citation": "Brownscombe JW, Griffin LP, Morley D, et al. 2023. Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA. Environmental Biology of Fishes 106(2):419-431 (FIU, FWC-FWRI, BTT collaboration)",
+   "url": "https://doi.org/10.1007/s10641-022-01332-7",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "kessel2014",
+   "citation": "Kessel ST, Chapman DD, Franks BR, Gedamke T, et al. 2014. Predictable temperature-regulated residency, movement and migration in a large, highly mobile marine predator (Negaprion brevirostris). Marine Ecology Progress Series 514:175-190",
+   "url": "https://doi.org/10.3354/meps10966",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "reuder2022",
+   "citation": "Reuder J. 2022. Vertical and diel behavior patterns of adult lemon sharks around the southeastern Florida and western Bahamas coastal shelves. MS thesis, Nova Southeastern University",
+   "url": "https://nsuworks.nova.edu/hcas_etd_all/122",
+   "type": "academic_other"
+  },
+  {
+   "id": "guttridge2025",
+   "citation": "Guttridge TL, Heim V, Dedman S, Guttridge AE, Bain SA, Keller BA, Matich P. 2025. Stay or go? Space and resource use of the great hammerhead (Sphyrna mokarran) off Andros Island, The Bahamas. Frontiers in Marine Science 12:1544482",
+   "url": "https://doi.org/10.3389/fmars.2025.1544482",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "usgs_ofr2026_1012",
+   "citation": "USGS 2026. Continuous stream discharge, salinity, and associated data collected in the lower St. Johns River and its tributaries, Florida, 2023 water year (Open-File Report 2026-1012). Station min/median/mean/max salinity table.",
+   "url": "https://pubs.usgs.gov/publication/ofr20261012/full",
+   "type": "agency_report"
+  },
+  {
+   "id": "procarione1993",
+   "citation": "Procarione LS, King TL. 1993. Upper and lower temperature tolerance limits for juvenile red drums from Texas and South Carolina. Journal of Aquatic Animal Health 5(3):208-212.",
+   "url": "https://pure.psu.edu/en/publications/upper-and-lower-temperature-tolerance-limits-for-juvenile-red-dru/",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "massie2022",
+   "citation": "Massie JA, Santos RO, Rezek RJ, James WR, Viadero NM, Boucek RE, Blewett DA, Trotter AA, Stevens PW, Rehage JS. 2022. Long-term acoustic telemetry links annual and seasonal freshwater flow to Common Snook spawning migrations in the Florida Everglades. Movement Ecology 10. FIU (Rehage lab) + FWRI. (Full text partly read; title paraphrased by DOAJ.)",
+   "url": "https://doi.org/10.1186/s40462-022-00350-5",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "fim2025",
+   "citation": "FWC-FWRI. 2025 Fisheries-Independent Monitoring Program Annual Data Summary Report (Tables 1-4 read; NE Florida section 4.8 and appendix tables not read).",
+   "url": "https://archive.myfwc.com/archive/Research/Saltwater/FIM/fim-annual-report-2025.pdf",
+   "type": "agency_report"
   }
  ],
- "science_round": "2026-12-18"
+ "science_round": "2026-12-18",
+ "university_round": {
+  "date": "2026-12-19",
+  "what": "Cited changes from university and agency research (NOAA SERFS, FWC-FWRI, SC DNR, FIU, NSU, UGA). Applied by tools/university_2026_12/apply.py.",
+  "sources_added": [
+   "bacheler2019_biodiv",
+   "farmer2017",
+   "mitchell2014",
+   "duffin2018_s59wp08",
+   "marmap2007_gaj",
+   "cheshire2018_s59wp01",
+   "scdnr_gag2015",
+   "streich2013",
+   "lam2016",
+   "asmfc_spm2018",
+   "lowerrebarbieri2020",
+   "feeley2018",
+   "binder2021",
+   "munoz2026",
+   "sanchez2017",
+   "sanchez2016_gcfi",
+   "brownscombe2023",
+   "kessel2014",
+   "reuder2022",
+   "guttridge2025",
+   "usgs_ofr2026_1012",
+   "procarione1993",
+   "massie2022",
+   "fim2025"
+  ]
+ }
 }

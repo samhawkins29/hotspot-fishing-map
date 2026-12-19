@@ -80,7 +80,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water temp °F (min / best / max) | 66 / 72-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.5 |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | May, Jun |
+| Spawning | Jun, Jul |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -118,11 +118,12 @@ NE: peak none; shown 3/12 months; ECF: not shown; SE: peak Jan, Feb, Mar; shown 
 
 **Info only:** Prohibited from harvest in Florida state waters. The map shows this shark for information only and does not rank spots for it. If you hook one, keep it in the water with its gills submerged and release it without delay. Carolina, scalloped and smooth hammerheads are also prohibited.
 
-**Rules-file sources:** [guttridge2017](https://doi.org/10.3389/fmars.2017.00003); [drymon2010](https://doi.org/10.1577/C09-061.1); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [fwc2025carolina](https://myfwc.com/news/all-news/carolina-hammerhead-1125/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md)
+**Rules-file sources:** [guttridge2017](https://doi.org/10.3389/fmars.2017.00003); [drymon2010](https://doi.org/10.1577/C09-061.1); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [fwc2025carolina](https://myfwc.com/news/all-news/carolina-hammerhead-1125/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md); [guttridge2025](https://doi.org/10.3389/fmars.2025.1544482)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Pupping Jun-Jul off Crystal River. Why: Guttridge 2025 satellite tracks.
 
 ## Where the data lives
 

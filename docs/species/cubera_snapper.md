@@ -67,7 +67,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, depth 0.35, struct 0.55 |
 | Structure | prefers vessel, ledge, coral_reef, concrete, charted_wreck; reach 0.5 nm; relief strong |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jun, Jul |
+| Spawning | Jun, Jul, Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -103,12 +103,13 @@ NE: not shown; ECF: not shown; SE: peak none; shown 2/12 months; KEYS: peak Jun,
 
 **Moon:** Spawning Jun-Jul, 4-8 days after the full moon. Display only.
 
-**Rules-file sources:** [gcoos_cubera](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/)
+**Rules-file sources:** [gcoos_cubera](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/); [binder2021](https://doi.org/10.3389/fmars.2021.671477); [munoz2026](https://doi.org/10.5343/bms.2025.0093)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 14/14 before, 14/14 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 0, 'opt_min': 10, 'opt_max': 120, 'max': 300} -> {'min': 0, 'opt_min': 30, 'opt_max': 180, 'max': 400}; seasonal_depth set
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Jun-Oct at about 200 ft. Why: Binder 2021 (FIU/NOAA Homestead aggregation), Munoz 2026 (Riley's Hump).
 
 ## Where the data lives
 
