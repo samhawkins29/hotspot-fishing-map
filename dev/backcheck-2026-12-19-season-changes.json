@@ -665,6 +665,13 @@
    "basis": "regional-occasional",
    "old_max": 0.4,
    "new_max": 0.5
+  },
+  {
+   "region": "NE",
+   "species": "sand_seatrout",
+   "basis": "regional-occasional (NE white trout: weakfish x sand seatrout hybrid zone, FWC)",
+   "old_max": 0.05,
+   "new_max": 0.5
   }
  ]
 }
