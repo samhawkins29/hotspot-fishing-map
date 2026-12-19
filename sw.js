@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v16-backcheck-1';
+const VERSION = 'v17-backcheck-gulfstream';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -27,6 +27,7 @@ const SHELL_FILES = [
   'js/gpx.js',
   'js/measure.js',
   'js/breaks.js',
+  'js/gulfstream.js',
   'js/ledge.js',
   'js/route.js',
   'js/route-plan.js',

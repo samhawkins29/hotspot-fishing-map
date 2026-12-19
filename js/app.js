@@ -8,6 +8,7 @@ import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
+import { initGulfStream } from './gulfstream.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
@@ -230,7 +231,7 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-ri
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
 let basemap = null;
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
@@ -319,6 +320,7 @@ map.on('load', async () => {
 // Trolling breaks (steep SST edges) and the automatic trolling route
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
+  gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -333,11 +335,11 @@ function initBreaksAndRoute() {
   let seen = null;
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); route.refreshSST(); }
+    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); gulfStream.refresh(m); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 async function loadData() {
@@ -498,6 +500,9 @@ function buildPanel() {
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
     note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+  if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
+    hint: "Today's position, edges and current arrows",
+    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -726,7 +731,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -744,12 +749,13 @@ map.on('click', (e) => {
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk);
+  const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
-async function showInfo(at, structure, zone, hard, wpt, brk) {
+async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
@@ -769,6 +775,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
   }
   if (brk && breaks) html += breaks.describe(brk.properties, at);
+  if (gs && gulfStream) html += gulfStream.describe(gs, at);
   if (structure) html += structureHTML(structure.properties);
   if (zone) {
     const p = zone.properties;
