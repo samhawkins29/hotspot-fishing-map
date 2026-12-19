@@ -550,6 +550,7 @@
     "id": "lunar",
     "applies_to": "mutton snapper, cubera snapper, goliath (spawning, info only); swordfish (night)",
     "rule": "Display only: show moon phase and the species lunar note. Do not change the score.",
+    "implemented": true,
     "basis": "GCOOS/FWC lunar spawning timing; lunar catch effects are weak for most pelagics (Andrzejaczek 2024)."
    },
    {

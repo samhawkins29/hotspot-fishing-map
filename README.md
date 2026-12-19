@@ -55,6 +55,15 @@ Gaps: small tidal creeks the chart doesn't give a depth for are left out unless 
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
+## Card notes: moon, wind and seas, tide
+
+Display only; none of these change a score.
+
+- **Moon** (swordfish, mutton snapper, cubera snapper, goliath grouper): moon phase worked out on the device (`js/moon.js`, mean synodic month, good to about a day) with a one-line note. For a month other than this one, the card lists that month's full or new moons.
+- **Wind and seas** (offshore and coastal cards, once per card): latest reading from the nearest NOAA buoy or C-MAN station within 60 nm, with its age; hidden when older than 6 h. Yellowfin and sailfish get a one-line wind hint. Data: `tools/fetch_wind.py` (NDBC realtime2) writes `data/sat/wind_latest.json` every 2 hours.
+- **Tide** (inshore card): rising or falling, next high and low in the phone's local time, at the nearest NOAA tide station within 25 nm. Data: `tools/fetch_tides.py` (NOAA CO-OPS high/low predictions, ~80 Florida stations, 15 days ahead, refreshed about daily) writes `data/sat/tides_latest.json`, so tides keep working offline for a two-week trip.
+- `node dev/notes-check.mjs` checks moon dates, buoy parsing and tide stage against the samples in `dev/samples/`.
+
 ## Satellite data job
 
 `.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.

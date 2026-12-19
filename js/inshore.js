@@ -12,6 +12,7 @@
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
 import { compileRules, regionOf, trap } from './hotspot-engine.js';
+import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
 
@@ -379,6 +380,7 @@ export async function initInshore(map, opts) {
     if (!results.length) return null;
     const minS = hotspots.minScore ?? 40;
     let h = '<div class="hs">';
+    h += await tideHTML(lon, lat).catch(() => ''); // once per card: tide stage at the nearest station
     for (const { id, r } of results) {
       const spRule = R.species[id], raw = C.byId[id].raw;
       const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
