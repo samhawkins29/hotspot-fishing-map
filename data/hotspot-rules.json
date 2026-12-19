@@ -532,19 +532,108 @@
     "id": "red_tide",
     "applies_to": "reef_bottom and inshore species on the West Florida Shelf",
     "rule": "If an FWC HAB layer shows high Karenia brevis or bottom hypoxia, multiply score by 0.2 inside the bloom footprint and say why.",
-    "basis": "ESTIMATE; 2005 event killed bottom fish 3-23 mi offshore over ~2,162 sq mi (FWC)."
+    "basis": "ESTIMATE; 2005 event killed bottom fish 3-23 mi offshore over ~2,162 sq mi (FWC).",
+    "implemented": true,
+    "where": "js/modifiers.js modMult (engine evalCell and js/inshore.js); samples from tools/fetch_red_tide.py -> data/sat/redtide_latest.json (FWC-FWRI HAB monitoring, Karenia brevis cells/L). No file = no penalty.",
+    "params": {
+     "factor": 0.2,
+     "bloom_cells_per_l": 100000,
+     "footprint_nm": 5,
+     "max_age_days": 21,
+     "regions": [
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ],
+     "groups": [
+      "reef_bottom",
+      "inshore"
+     ]
+    }
    },
    {
     "id": "upwelling",
     "applies_to": "coastal pelagics and inshore species in NE/ECF, Jun-Aug",
     "rule": "If nearshore SST drops >= 8 F (4.4 C) in 1-3 days, multiply nearshore cells (< 66 ft) by 0.6 and add +0.1 to S_front near inlets.",
-    "basis": "ESTIMATE; NWS documents 62 F at Daytona in July 2003 and an inlet tidal temperature front at Sebastian (2013)."
+    "basis": "ESTIMATE; NWS documents 62 F at Daytona in July 2003 and an inlet tidal temperature front at Sebastian (2013).",
+    "implemented": true,
+    "where": "js/modifiers.js modMult + sstHistoryFields (worker: drop = largest fall from the daily SST blend 1-3 days earlier to the newest blend). The +0.1 S_front near inlets part is not implemented.",
+    "params": {
+     "factor": 0.6,
+     "drop_f": 8,
+     "max_days": 3,
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "regions": [
+      "NE",
+      "ECF"
+     ],
+     "max_depth_ft": 66,
+     "groups": [
+      "coastal_pelagic",
+      "inshore"
+     ]
+    }
    },
    {
     "id": "cold_snap",
     "applies_to": "species with lethal_min set",
     "rule": "If SST <= stress temperature (species.cold_rule.stress_c) for 2+ days, show a cold-stress warning and shift weight to deep refuges; never encourage targeting cold-stunned fish.",
-    "basis": "BTT 2026 hydrostation account; Purtlebaugh 2020."
+    "basis": "BTT 2026 hydrostation account; Purtlebaugh 2020.",
+    "implemented": true,
+    "where": "js/modifiers.js modMult (engine evalCell and js/inshore.js). Cold when today's SST and the previous day's daily blend are both <= cold_rule.stress_c (today alone when no history). Cells at or shallower than gates.cold_refuge_depth_ft score 0; deeper refuges keep their score; the card warns and hides technique text.",
+    "params": {
+     "min_days": 2
+    }
+   },
+   {
+    "id": "arrival_cue",
+    "applies_to": "species with arrival_cue (tarpon: NE, ECF, BIGBEND, PAN)",
+    "rule": "Where the species' arrival_cue lists the region and the water here (cell SST; nearest satellite reading for the inshore map) is below arrival_cue.sst_c, multiply the score by factor and say the water has not reached the arrival temperature yet. Residents in south Florida are unaffected.",
+    "basis": "Luo et al. 2020 (University of Miami tarpon tagging): migrating tarpon move along the 26 C isotherm.",
+    "implemented": true,
+    "where": "js/modifiers.js modMult (engine evalCell and js/inshore.js)",
+    "params": {
+     "factor": 0.3
+    }
+   },
+   {
+    "id": "fall_mullet_run",
+    "applies_to": "common_snook, tarpon, red_drum, bluefish, crevalle_jack; both coasts (not the Keys), Sep-Nov",
+    "rule": "Multiply by factor within inlet_nm of an inlet or pass (js/inlets.js; inshore map: FWC inlets layer) or in beach water shallower than beach_depth_ft within beach_nm of land.",
+    "basis": "ESTIMATE; descriptive accounts (FWC, Florida Sea Grant, angler reports) of predators following the fall striped mullet run along beaches and inlets. Kept small, inside the +/-30% modifier cap.",
+    "implemented": true,
+    "where": "js/modifiers.js modMult + mulletZone (worker init)",
+    "params": {
+     "factor": 1.15,
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "regions": [
+      "NE",
+      "ECF",
+      "SE",
+      "SW",
+      "BIGBEND",
+      "PAN"
+     ],
+     "species": [
+      "common_snook",
+      "tarpon",
+      "red_drum",
+      "bluefish",
+      "crevalle_jack"
+     ],
+     "inlet_nm": 2,
+     "beach_depth_ft": 20,
+     "beach_nm": 2
+    }
    },
    {
     "id": "lunar",
