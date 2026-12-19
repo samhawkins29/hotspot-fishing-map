@@ -1,0 +1,129 @@
+# Queen snapper (*Etelis oculatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/queen_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** A true deep-slope snapper, mostly 500-1,300 ft. Look for high-relief bottom on the slope: ridges, steep breaks and pinnacles. In Florida the deep water is closest to shore off SE Florida and the Keys.
+
+### Habitat and depth
+- Depth 427-1,476 ft (130-450 m), with one ROV record at 1,768 ft (539 m) and fisher reports of 330-1,800 ft (100-550 m) [williams2024].
+- Study fish came from 840-1,319 ft (256-402 m) [williams2024].
+- Juveniles occur at about 330 ft (100 m) in the Straits of Florida and at about 195 ft (59 m) off the SE US [williams2024].
+
+### Water temperature
+- Not reported [williams2024]. They live far below the surface layer, so SST is not useful for scoring.
+
+### Structure and bottom type
+- More abundant on high-relief bottom: substrate breaks, ridges and seamounts (Caribbean sites) [williams2024].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Juveniles are documented in the Straits of Florida [williams2024]. Adults should be most accessible in SE and KEYS, where the slope is near shore; elsewhere the slope is far offshore (estimate).
+- Resident year-round; season weights reflect range and access.
+
+### Spawning
+- Not reported [williams2024]. Unknown for Florida.
+
+### Forage
+- A varied, mostly mesopelagic diet, including lanternfish (Diaphus) and bristlemouths (Sigmops elongatus); the prey live at about 650-3,300 ft (200-1,000 m) [williams2024].
+
+### Fishing implications
+- Deep-drop rigs on steep, high-relief slope features in the 500-1,300 ft band fit the evidence best [williams2024].
+- Squid and fish baits match the diet [williams2024].
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: offshore.
+- SST °F: min 66 / opt 72-86 / max 90, uses_sst_for_scoring: false (estimate).
+- Depth ft: min 330 / opt 500-1,300 / max 1,800 (high; [williams2024]).
+- Structure: ledge, rock (high relief or steep slope only).
+- Spawning months: none (unknown).
+- Season weights (Jan-Dec; range and access estimates):
+  - NE 0.2,0.2,0.2,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.2
+  - ECF 0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.3,0.3
+  - SE 0.7 all months
+  - KEYS 0.8 all months
+  - SW 0.2 all months
+  - BIGBEND 0.1 all months
+  - PAN 0.2 all months
+- Regulatory: none flagged.
+
+### Sources
+- [williams2024] Williams SM, Prada C, Beltrán DM. 2024. Prey diversity in the deep ocean: metabarcoding feeding ecology of the commercially important queen snapper in the US Caribbean. Front Mar Sci 11:1409336. https://doi.org/10.3389/fmars.2024.1409336. (peer_reviewed; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 330 / 500-1300 / 1800; confidence high |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 0.6, struct 0.15, slope 0.25 |
+| Structure | prefers ledge, rock; reach 0.75 nm |
+| Drop-off term | shelf_break weight 0.25 |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.2 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.2 | 0.2 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 |
+| SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** A deep bottom fish, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 500-1,300 ft of water.
+- **structure:** Gathers on high-relief bottom on the slope (ridges, steep breaks, pinnacles); almost none of it is mapped, so structure adds little.
+- **season:** Resident year-round; the deep slope is closest to shore off SE Florida and the Keys.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: lanternfish and other mesopelagic fish, squid, shrimp
+
+### Techniques in the app
+
+- all year, SE, KEYS (low): Deep-drop rigs with squid or cut bait on electric reels over high-relief slope bottom.
+
+**Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
+
+**Caveats:** Depth is well supported (Caribbean study plus cited catalogue), but almost nothing is known about Florida seasons, spawning or temperature. Surface temperature is not used. Structure this deep is barely mapped.
+
+**Rules-file sources:** [williams2024](https://doi.org/10.3389/fmars.2024.1409336)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "queen_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `queen_snapper`
+- Science summary (project files): `hotspots/science/species/queen_snapper.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

@@ -14,6 +14,7 @@ import { GRID, compileRules, regionOf, packStructures, explainParts, confName } 
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
+import { rulesBlock } from './fishrules.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -190,6 +191,7 @@ export async function initHotspots(map, opts = {}) {
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+    h += rulesBlock(sp.id, region);
     if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
     return h;
   }
@@ -198,7 +200,7 @@ export async function initHotspots(map, opts = {}) {
     return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
   }
   function rulesLine() {
-    return `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
+    return `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
 
   async function explainAt(lon, lat, skip = null) {
@@ -226,7 +228,7 @@ export async function initHotspots(map, opts = {}) {
       }
       h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
-      h += closedSeasonHTML(r.id, res.region, state.month);
+      if (!rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month); // FWC rules box already shows open/closed
       h += speciesNotesHTML(r.id, state.month);
       h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';

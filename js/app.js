@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
+import { fishRulesReady, rulesSheetHTML } from './fishrules.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
@@ -587,6 +588,8 @@ $('#btn-rules').addEventListener('click', async () => {
     $('#rules-text').textContent = r.text;
     $('#rules-links').innerHTML = (r.links || []).map((l) =>
       `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+    await fishRulesReady;
+    $('#rules-live').innerHTML = rulesSheetHTML();
   } catch {
     $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
   }

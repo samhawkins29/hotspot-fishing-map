@@ -1,0 +1,100 @@
+# Standards
+
+The rules and preferences set for this project, with the reason for each. When a change would break one of these,
+ask the owner first.
+
+## Purpose
+
+Help people catch fish and learn why fish are where they are, all over Florida: offshore, reef, nearshore and inshore.
+The app educates (why a spot scores well, what the fish eat, how to fish it, how to release it) as much as it predicts.
+It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now covers the whole state.
+
+## Safety and legal
+
+- **"Fishing aid only. Not for navigation."** in the footer, the launch note, the terms, every hot spot card and every GPX export.
+- **Launch note is clickwrap**: "I agree" button plus a link to `terms.html`, acceptance stored on the device (`js/safety.js`).
+- **Terms page** (`terms.html`) opens with the owner's line **"Please don't sue me."** in big bold text, with the full legal
+  text intact below it. It is not legal advice; get a lawyer to review it if the app grows or makes money.
+- **Size, bag and season limits are shown, always with the double-check line** (owner, 2026-12-19; this replaces the
+  earlier "never show limits" rule). They come only from `data/fish-rules.json`, rebuilt every morning from FWC and NOAA
+  pages by `.github/workflows/fish-rules.yml` (see `docs/FISH-RULES.md`). Every place that shows them also says they are
+  copied automatically, can be wrong or out of date, and must be confirmed in the FWC Fish Rules app or with FWC/NOAA.
+  Open/closed badges are shown only when the season text was read with confidence and the data is under 3 days old.
+  Keep the rules reminder and links to FWC (state waters: 3 nm Atlantic, 9 nm Gulf) and NOAA Fisheries / SAFMC / GMFMC /
+  HMS (federal waters). Rules change mid-season by emergency order.
+- **Season values mean biology, not law.** "In season" in the app means the fish are around. Label it that way.
+- **Protected and closed areas are information only.** Spawning aggregations, no-take zones, Madison-Swanson and
+  Steamboat Lumps (closed to fishing year-round) and the like are never ranked as fishing spots.
+- **Release tips** for every species, including descending devices for deep reef fish as best practice.
+- Prohibited species (for example sandbar shark) are not targets.
+- Privacy: GPS never leaves the device. No accounts, no tracking, no backend. GPX files stay on the device.
+
+## Data
+
+- **Free public data only**: NOAA, FWC/FWRI, NPS, FL DEP, county reef programs, peer-reviewed papers. Credit each source.
+- **Do not scrape or copy** FishTrack, Garmin/ActiveCaptain, Navionics, paid spot lists (floridagofishing and similar),
+  or any site whose terms forbid republishing.
+- **No divespots.com data.** Their terms forbid copying. Three entries were removed in structure database v2 and must
+  not come back.
+- The owner's own ActiveCaptain waypoints may be added as a built-in layer **only from a GPX file the owner exports and
+  uploads**. The owner has said they can be public.
+- Satellite images must line up exactly with the chart (georeferenced, reprojected to Web Mercator client-side).
+- The app checks for newer satellite data every time it opens or comes back online, and replaces the cached copy.
+- Every satellite layer shows its age on screen. Cloud gaps filled from older readings show their own age.
+- Depth comes from SRTM15+ corrected to NOAA chart soundings. Do not add a depth source that makes the grid disagree with
+  the chart.
+
+## Science and realism
+
+- **`data/hotspot-rules.json` is the source of truth** for species rules. The project-files copy and its `build/*.py`
+  scripts are stale; never regenerate over the app copy. `tools/science_2026_12/apply.py` already ran and refuses to re-run.
+- **Every value has a source or is labeled an estimate** (`season_basis`, `*_confidence`, `caveats`). Source types:
+  peer reviewed, agency, academic, magazine, forum.
+- **Check against the real world.** Compare output with FWC/NOAA data, tagging studies, MRIP catch where reachable,
+  charter reports and forums (The Hull Truth, Florida Sportsman reader reports). Use an independent back-check for
+  big rule changes. Save the evidence in project files.
+- **Local captain knowledge is weighed, not obeyed blindly**: it gets checked against sources (see the wahoo check in
+  [ROUTE.md](ROUTE.md)), and where it holds up it can override the generic model (the wahoo route band does).
+- Scores are **relative habitat suitability**, not catch predictions. Say so.
+- Hot spots must make sense to an angler: offshore pelagics on breaks, drop-offs and the shelf edge, not every deep cell;
+  reef fish on reefs, wrecks and ledges; inshore fish on grass, oysters, docks, bridges and drop-offs; no inshore fish
+  on 60 ft reefs; no hot spots in Bahamas or Georgia water.
+- **Each fish has one knowledge file** in [species/](species/INDEX.md): what we've learned (with sources), live values,
+  changes made and why, and where the data is stored. It is the index for that fish. Regenerate the live parts with
+  `python3 -I tools/build_species_docs.py` after a rules change and add new findings by hand.
+- Every hot spot explains itself: why here, what's holding it back, forage, technique, release tip, rules reminder.
+
+## UI
+
+- **Very simple and seamless.** Few knobs, good defaults, advanced options folded under "⋯" or "Adjust".
+- **Large touch targets** (at least 48 px), readable in direct sun, with a high-contrast "Sun" mode.
+- One searchable panel for every layer and fish, with filter chips (Offshore blue water, Reef/bottom, Nearshore,
+  Inshore and flats) and season dots (green peak, yellow fair, gray slow).
+- Each layer has an on/off switch and a see-through slider. Sub-layers sit under their parent (trolling route under
+  Wahoo, cobia beach run under Cobia).
+- Temperatures in °F, depths in feet, distances in nautical miles, bearings in degrees true, coordinates in degrees
+  and decimal minutes.
+- Starts centered on Mayport (30.4 N, 81.4 W) with the view out to the Gulf Stream.
+- Plain angler language everywhere: "kingfish", "the ledge", "breaks". No code names in the UI.
+- Updates must reach the tablet: bump `VERSION` in `sw.js`; the app reloads itself on a new version.
+
+## Platform
+
+- Plain HTML, CSS and JavaScript (ES modules), MapLibre GL JS vendored in `vendor/`. No framework, no bundler, no backend.
+- Hosted on GitHub Pages from the GitHub Actions workflow (Pages source = **GitHub Actions**).
+- Offline: service worker plus Cache API / IndexedDB. Charts are cached as viewed; draw-a-box area download is step 4.
+- **Target: Samsung Galaxy Tab S11, Chrome.** Windows Chrome second. Not iPad-first.
+- Heavy scoring runs in a Web Worker (`js/hotspot-worker.js`) so the map stays smooth.
+
+## Working in the repo
+
+- **GitHub account: `samhawkins29` only** for commits, pushes and PRs. Do not use any other account.
+- Work on a branch and open a PR. The owner merges.
+- Run `node dev/hotspot-checks.mjs`, `node dev/route-check.mjs` and the species audit before a PR; smoke-test in headless
+  Chrome with no console errors.
+- PR descriptions: what the person on the boat will see, the reason, what was tested, what is not done.
+- Several pieces of work run at once. Keep PRs focused, merge `main` before pushing, and don't rewrite other people's files
+  without need.
+- Update `terms.html` credits when a data source changes and its privacy section when data handling changes.
+- **Every change adds an entry to [CHANGELOG.md](../CHANGELOG.md) in the same PR**: when it was made, what changed, and why.
+  Keep [HISTORY.md](HISTORY.md) (in progress, known gaps) current when the big picture changes.

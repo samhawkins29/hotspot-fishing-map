@@ -1,0 +1,138 @@
+# Red hind (*Epinephelus guttatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_hind.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Red hind are a coral-reef grouper of the Keys and southeast Florida. Look on patch reefs, coral reef and shelf-edge reef from about 30 to 150 ft. They are scarce north of Palm Beach and on the Gulf shelf.
+
+### Habitat and depth
+- US Virgin Islands spawning aggregations sit on shelf-edge reef at about 98-197 ft (30-60 m) [nemeth2007; depth from page metadata].
+- Resident fish are on reefs from about 10 to 150 ft (estimate; no Florida study).
+
+### Water temperature
+- USVI spawning happens as water cools, inside 78.8-81.5 °F (26-27.5 °C) [nemeth2007].
+- No temperature preference study for Florida. The app range is an estimate for a tropical reef fish.
+
+### Structure and bottom type
+- Coral reef, patch reef and shelf-edge reef [nemeth2007]; ledges and rock by extension (estimate).
+
+### Fronts, water color, current
+- USVI spawning coincided with slack currents of about 1-1.4 in/s (2.5-3.5 cm/s) [nemeth2007]. Not tested in Florida.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Mainly KEYS and SE. Uncommon in ECF, rare to absent in NE and on the Gulf shelf (SW, BIGBEND, PAN) (unsourced, from the research agent's memory).
+- Resident year-round, so the season weights below mostly reflect range.
+- No Florida spawning aggregation is documented (unsourced).
+
+### Spawning
+- USVI: aggregations from about Dec 20 to Feb 20, peaking 20-40 days after the winter solstice (mid to late January) [nemeth2007].
+- Fish migrate 3-20 miles (5-33 km) to aggregation sites [nemeth2007].
+- Puerto Rico: Dec-Feb around the full moon; protogynous (females turn into males) [sadovy1994, not verified].
+- Keys timing is unknown; the app assumes the same months.
+
+### Forage
+- Crabs and other crustaceans, small reef fish, octopus (unsourced; low confidence).
+
+### Fishing implications
+- Winter shelf-edge reefs in the Keys are the most likely place for spawning groups, if the Caribbean pattern holds (inference from [nemeth2007]).
+- Red hind fall under the Atlantic shallow-water grouper seasonal spawning closure, which covers Monroe County state waters too (confirmed by [backcheck2026]). Show "check current rules".
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 68 / opt 74-85 / max 89 (estimate, low).
+- Depth ft: min 10 / opt 30-150 / max 330 (medium; aggregation depth from [nemeth2007]).
+- Structure: coral_reef, patch_reef, ledge, hardbottom_polygon, rock.
+- Spawning months 12, 1, 2 (USVI timing assumed for the Keys).
+- Season weights (Jan-Dec; range-based estimates):
+  - NE 0,0,0,0,0.05,0.05,0.05,0.05,0.05,0,0,0
+  - ECF 0.1,0.1,0.1,0.15,0.2,0.2,0.2,0.2,0.2,0.15,0.1,0.1
+  - SE 0.6 all months
+  - KEYS 1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,1
+  - SW 0.1,0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.1,0.1
+  - BIGBEND 0.05 all months
+  - PAN 0.02 all months
+- Regulatory: subject to the Atlantic shallow-water grouper seasonal closure [backcheck2026]. Related note: warsaw grouper and speckled hind are NOT prohibited in Florida state waters; they are prohibited in federal Atlantic waters. Nassau grouper is prohibited in state waters [backcheck2026].
+
+### Sources
+- [nemeth2007] Nemeth RS, Blondeau J, Herzlieb S, Kadison E. 2007. Spatial and temporal patterns of movement and migration at spawning aggregations of red hind, Epinephelus guttatus, in the US Virgin Islands. Environ Biol Fishes. https://doi.org/10.1007/s10641-006-9161-x. (peer_reviewed; verified this round: yes)
+- [sadovy1994] Sadovy Y, Rosario A, Román A. 1994. Reproduction in an aggregating grouper, the red hind, Epinephelus guttatus. Environ Biol Fishes 41:269-286. No URL. (peer_reviewed; verified this round: no)
+- [backcheck2026] Project back-check, regulatory confirmations fetched from myfwc.com on 2026-12-18 (BACKCHECK.md section 3). https://myfwc.com. (agency; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 10 / 30-150 / 330; confidence medium |
+| Water temp °F (min / best / max) | 68 / 73.9-84.9 / 89.1; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
+| Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
+| ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 |
+| SE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| KEYS | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** A tropical reef grouper; surface water of about 74-85°F suits it, but surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 30-150 ft of water.
+- **structure:** Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher.
+- **season:** Resident year-round, mainly in the Keys and SE Florida; scarce north of Palm Beach and on the Gulf shelf.
+
+**Forage:**
+- all year: crabs, shrimp, small reef fish, octopus
+
+### Techniques in the app
+
+- all year, KEYS, SE (low): Fish live or cut bait on the bottom right on patch reefs and reef edges.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Spawning timing, temperature and depth come from US Virgin Islands studies; transfer to Florida is uncertain and no Florida aggregation is documented. The temperature range is a best guess. Seasons mostly reflect range (Keys and SE Florida), not migration.
+
+**Rules note:** Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one.
+
+**Rules-file sources:** [nemeth2007](https://doi.org/10.1007/s10641-006-9161-x); `sadovy1994`; [fwc_regs](https://myfwc.com/fishing/saltwater/recreational/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "red_hind"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `red_hind`
+- Science summary (project files): `hotspots/science/species/red_hind.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
