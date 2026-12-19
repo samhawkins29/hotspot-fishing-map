@@ -1,0 +1,480 @@
+#!/usr/bin/env python3
+"""Build the per-fish knowledge base in docs/species/.
+
+One markdown file per species plus docs/species/INDEX.md.
+
+Each species file has two kinds of content:
+  * Hand-kept sections (what we've learned, notes). Written once from the science summary in project files,
+    then edited by hand. The script never overwrites them.
+  * Generated sections between <!-- live:start --> and <!-- live:end -->: the values the app uses right now
+    (from data/hotspot-rules.json, data/inshore-rules.json, data/cobia-run.json), the change log for the fish,
+    and where every piece of data lives. Re-run this script after any rules change.
+
+Usage:
+  python3 -I tools/build_species_docs.py [--project-files /mnt/project-files] [--repo .]
+
+The project-files folder (the project's shared folder) is required: the audit table, science summaries,
+trolling library and evidence lists come from there.
+"""
+import argparse
+import json
+import os
+import re
+
+MONTHS = "J F M A M J J A S O N D".split()
+MONTH_NAMES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+REGION_NAMES = {"NE": "Northeast (Jax to Volusia)", "ECF": "East-central", "SE": "Southeast", "KEYS": "Keys",
+                "SW": "Southwest", "BIGBEND": "Big Bend", "PAN": "Panhandle"}
+GROUP_LABEL = {"offshore_pelagic": "Offshore blue water", "coastal_pelagic": "Nearshore (coastal pelagic)",
+               "reef_bottom": "Reef / bottom", "inshore": "Inshore and flats"}
+AUDIT_GROUP = {"offshore_pelagic": "offshore", "coastal_pelagic": "coastal", "reef_bottom": "reef", "inshore": "inshore"}
+TROLLED_EXTRA = {"king_mackerel", "spanish_mackerel", "cero", "bluefish", "little_tunny", "great_barracuda"}
+NOT_TROLLED = {"swordfish"}
+LIVE_START, LIVE_END = "<!-- live:start -->", "<!-- live:end -->"
+
+# Names that are ordinary words: search evidence files by scientific name or a specific phrase instead.
+SEARCH_OVERRIDE = {
+    "spot": [r"Leiostomus", r"\bspot (and|or) (atlantic )?croaker", r"croaker (and|or) spot\b", r"\bspot_?\b(?=[^\n]{0,40}(drum|panfish|Leiostomus))"],
+    "permit": [r"Trachinotus falcatus", r"\b[Pp]ermit\b(?=[^\n]{0,30}(flats|crab|wreck|Trachinotus|bonefish|tarpon))",
+               r"(bonefish|tarpon|pompano)[^\n]{0,30}\b[Pp]ermit\b"],
+    "cero": [r"\bcero\b", r"Scomberomorus regalis"],
+    "gag": [r"\bgag\b", r"Mycteroperca microlepis"],
+}
+
+# Changes made to individual fish that are not in tools/science_2026_12/changelog.json or the audit table.
+# (date, PR, status, text). Status "merged" or "open". Keep the why in the text.
+MANUAL_CHANGES = {
+    "wahoo": [
+        ("2026-12-17", 3, "merged", "Weights tuned for wahoo while adding the see-through slider."),
+        ("2026-12-18", 15, "merged", "Core depth 150-600 ft, hard max 6,000 ft. Why: 'very good' wahoo water off NE Florida had 2,538 cells deeper than 1,000 ft."),
+        ("2026-12-18", 16, "merged", "Offshore depth gate: shallowest water within ~0.5 nm must be at least min + 10 ft, so wahoo never scores shallower than 110 ft. Why: hot spots showed where the chart reads 100 ft or less."),
+        ("2026-12-18", 17, "merged", "Trolling route (wahoo line): waypoints 120-300 ft, prefer 150-250 ft, no leg under 110 ft (route override in js/route.js, BAND_OVERRIDES). Why: the line ran at 80-107 ft on the tablet, too shallow; 120-300 ft is the Jacksonville captain band, checked against forums."),
+        ("2026-12-18", 21, "open", "Temperature breaks on the ledge boost wahoo there (PR open)."),
+    ],
+    "sailfish": [("2026-12-18", 15, "merged", "Core depth 90-300 ft, hard max 3,000 ft. Why: SE Florida 'very good' cells deeper than 1,000 ft fell from 905 to 89.")],
+    "blackfin_tuna": [("2026-12-18", 15, "merged", "Core depth 150-800 ft, hard max 6,000 ft, to keep spots on the ledge.")],
+    "yellowfin_tuna": [("2026-12-18", 15, "merged", "Panhandle Dec-Feb season 0.6 -> 0.3. Why: it painted ~27k cells of deep Gulf; December reports show only sporadic FAD fish.")],
+    "little_tunny": [("2026-12-18", 15, "merged", "Panhandle December season 0.8 -> 0.5 (December realism check).")],
+    "southern_flounder": [("2026-12-18", 15, "merged", "December season cut (NE/PAN 1.0 -> 0.6, Big Bend 0.9 -> 0.6, ECF/SW 0.8 -> 0.5); December uses the inshore pattern; offshore spawning depths in January only. Why: offshore water off Jax and Destin scored 100 in December, but adults are spawning offshore then and December catches are inshore and at jetties.")],
+    "cobia": [("2026-12-18", 11, "merged", "Species now means cobia on reefs and wrecks; the spring beach run is its own layer (data/cobia-run.json, data/cobia-run.png). Why: the run is a beach-band sight fishery the hot spot grid didn't show.")],
+    "red_snapper": [
+        ("2026-12-17", 10, "merged", "Heat-colored rings on top-scoring reefs and Top spots by local peaks. Why: with red snapper picked, Top spots showed nothing off NE Florida."),
+        ("2026-12-18", 22, "open", "NE + ECF core depth starts at 80 ft instead of 60 ft, so Top spots favor mid-shelf reefs (91-123 ft, 23-45 nm off Mayport); 60-70 ft reefs still show, lower. Why: USGS/SERFS habitat study finds highest abundance mid-shelf off east Florida; FS NE reports put Jax red snapper mostly at 70-130 ft."),
+    ],
+    "scamp": [("2026-12-18", 22, "open", "NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.")],
+}
+INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
+ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
+
+
+def fmt(v):
+    if v is None:
+        return "-"
+    if isinstance(v, float):
+        return f"{v:g}"
+    return str(v)
+
+
+def months_str(ms):
+    ms = sorted(ms or [])
+    if not ms:
+        return "-"
+    if ms == list(range(1, 13)):
+        return "all year"
+    return ", ".join(MONTH_NAMES[m - 1] for m in ms)
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def is_trolled(sp):
+    if sp.get("info_only_note"):
+        return False
+    if sp["id"] in TROLLED_EXTRA:
+        return True
+    if sp["id"] in NOT_TROLLED:
+        return False
+    return sp.get("group") == "offshore_pelagic"
+
+
+def search_patterns(sp):
+    if sp["id"] in SEARCH_OVERRIDE:
+        return [re.compile(p) for p in SEARCH_OVERRIDE[sp["id"]]]
+    names = {sp["id"].replace("_", " ")}
+    cn = sp.get("common_name", "")
+    names.add(re.sub(r"\s*\(.*?\)", "", cn).strip())
+    for alt in re.findall(r"\(([^)]*)\)", cn):
+        for a in alt.split(","):
+            a = a.strip(" '\"")
+            if len(a) > 3:
+                names.add(a)
+    pats = [re.compile(r"\b" + re.escape(n) + r"\b", re.I) for n in names if n]
+    if sp.get("scientific_name"):
+        pats.append(re.compile(re.escape(sp["scientific_name"]), re.I))
+    return pats
+
+
+def evidence_files(pf):
+    """Project-files documents worth pointing to, by folder."""
+    out = []
+    for sub in ["hotspots/science/evidence", "hotspots/science/offshore-review", "hotspots/realism-2026-12-18",
+                "hotspots/audit-2026-12-18/findings", "hotspots/research_notes/Florida fish hot spot habitat rules",
+                "hotspots/reports", "inshore", "trolling"]:
+        d = os.path.join(pf, sub)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if fn.endswith((".md", ".txt")) and not fn.startswith("_"):
+                p = os.path.join(d, fn)
+                with open(p, encoding="utf-8", errors="replace") as f:
+                    out.append((f"{sub}/{fn}", f.read()))
+    for fn in ["hotspots/science/BACKCHECK.md", "hotspots/science/CHANGES.md", "hotspots/audit-2026-12-18/backcheck.md"]:
+        p = os.path.join(pf, fn)
+        if os.path.exists(p):
+            with open(p, encoding="utf-8", errors="replace") as f:
+                out.append((fn, f.read()))
+    return out
+
+
+def audit_rows(pf):
+    p = os.path.join(pf, "hotspots/audit-2026-12-18/species-pass-fail.md")
+    rows = {}
+    if not os.path.exists(p):
+        return rows
+    for line in open(p, encoding="utf-8"):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 8 and cells[0] not in ("Fish", "---"):
+            rows[cells[0].lower()] = cells
+    return rows
+
+
+def strip_stale(md):
+    """Drop the science summary's front matter and its 'What the app uses' section (pre-v1.1 values)."""
+    md = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)
+    md = re.sub(r"\n## What the app uses\n.*?(?=\n## |\Z)", "\n", md, flags=re.S)
+    md = re.sub(r"\A# .*\n", "", md)
+    return md.strip() + "\n"
+
+
+def season_table(season):
+    lines = ["| Region | " + " | ".join(MONTHS) + " |", "|---|" + "---|" * 12]
+    for rid, vals in season.items():
+        lines.append(f"| {rid} | " + " | ".join(f"{v:.1f}".rstrip("0").rstrip(".") if v else "0" for v in vals) + " |")
+    return "\n".join(lines)
+
+
+def peak_summary(season):
+    out = []
+    for rid, vals in season.items():
+        peak = [MONTH_NAMES[i] for i, v in enumerate(vals) if v >= 0.75]
+        shown = sum(1 for v in vals if v >= 0.5)
+        if not shown:
+            out.append(f"{rid}: not shown")
+        elif len(peak) == 12:
+            out.append(f"{rid}: peak all year")
+        else:
+            out.append(f"{rid}: peak {', '.join(peak) if peak else 'none'}; shown {shown}/12 months")
+    return out
+
+
+def live_block(sp, ctx):
+    sid = sp["id"]
+    L = []
+    w = sp.get("weights", {})
+    d = sp.get("depth_ft") or {}
+    t = sp.get("sst_f") or {}
+    L.append("## Live values in the app")
+    L.append("")
+    L.append(f"Generated from `data/hotspot-rules.json` (v{ctx['rules_version']}) by `tools/build_species_docs.py`. "
+             "Do not edit this section by hand; change the rules and re-run the script.")
+    L.append("")
+    L.append("| | Value |")
+    L.append("|---|---|")
+    L.append(f"| Group | {GROUP_LABEL.get(sp.get('group'), sp.get('group'))} (zones: {', '.join(sp.get('zones') or [])}) |")
+    L.append(f"| Overall confidence | {sp.get('overall_confidence', '-')}; season basis: {sp.get('season_basis', '-')} |")
+    L.append(f"| Depth ft (min / core / max) | {fmt(d.get('min'))} / {fmt(d.get('opt_min'))}-{fmt(d.get('opt_max'))} / {fmt(d.get('max'))}"
+             f"{' (soft max: deep water tapers)' if d.get('gate_max') is False else ''}; confidence {sp.get('depth_confidence', '-')} |")
+    if sp.get("depth_ft_by_region"):
+        for rid, b in sp["depth_ft_by_region"].items():
+            if isinstance(b, dict):
+                L.append(f"| Depth in {rid} | {fmt(b.get('min'))} / {fmt(b.get('opt_min'))}-{fmt(b.get('opt_max'))} / {fmt(b.get('max'))} |")
+    for sd in d.get("seasonal_depth") or sp.get("seasonal_depth") or []:
+        L.append(f"| Seasonal depth ({months_str(sd.get('months'))}{', ' + '/'.join(sd['regions']) if sd.get('regions') else ''}) | "
+                 f"core {fmt(sd.get('opt_min'))}-{fmt(sd.get('opt_max'))} ft{': ' + sd['note'] if sd.get('note') else ''} |")
+    if sp.get("uses_sst_for_scoring") is False:
+        L.append("| Water temp | not used for scoring (deep or bottom fish) |")
+    else:
+        L.append(f"| Water temp °F (min / best / max) | {fmt(t.get('min'))} / {fmt(t.get('opt_min'))}-{fmt(t.get('opt_max'))} / {fmt(t.get('max'))}; "
+                 f"cold kill {fmt(t.get('lethal_min'))}; confidence {sp.get('sst_confidence', '-')} |")
+    L.append("| Weights | " + ", ".join(f"{k} {fmt(v)}" for k, v in w.items() if v) + " |")
+    st = sp.get("structure") or {}
+    if st.get("weight"):
+        L.append(f"| Structure | prefers {', '.join(st.get('preferred_types') or []) or '-'}; reach {fmt(st.get('max_distance_nm'))} nm"
+                 f"{'; relief ' + st['relief_pref'] if st.get('relief_pref') else ''}"
+                 f"{'; avoids ' + ', '.join(st['avoid_types']) if st.get('avoid_types') else ''} |")
+    fr = sp.get("front") or {}
+    if fr.get("weight"):
+        L.append(f"| Temperature breaks | weight {fmt(fr.get('weight'))}, {fr.get('side', 'any')} side{', floor ' + fmt(fr['floor']) if fr.get('floor') is not None else ''} |")
+    ch = sp.get("chlorophyll") or {}
+    if ch.get("weight"):
+        L.append(f"| Water color (chlorophyll) | prefers {ch.get('preferred_mg_m3')} mg/m³, edge weight {fmt(ch.get('edge_weight'))} |")
+    sl = sp.get("slope") or {}
+    if sl.get("weight"):
+        L.append(f"| Drop-off term | {sl.get('target')} weight {fmt(sl.get('weight'))} |")
+    sw = sp.get("spawning") or {}
+    if sw.get("months"):
+        L.append(f"| Spawning | {months_str(sw.get('months'))} |")
+    L.append(f"| Trolling route | {'yes: listed for the trolling route' if is_trolled(sp) else 'no (route hides for this fish)'} |")
+    L.append("")
+    if sp.get("season"):
+        L.append("### Season by region (0-1, biology not legal season; under 0.5 is hidden)")
+        L.append("")
+        L.append(season_table(sp["season"]))
+        L.append("")
+        L.append("; ".join(peak_summary(sp["season"])) + ".")
+        L.append("")
+    why = sp.get("why") or {}
+    if why:
+        L.append("### What the card says (why)")
+        L.append("")
+        for k, v in why.items():
+            if v:
+                L.append(f"- **{k}:** {v}")
+        L.append("")
+    if sp.get("forage"):
+        L.append("**Forage:**")
+        for fo in sp["forage"]:
+            if isinstance(fo, dict):
+                L.append(f"- {months_str(fo.get('months'))}{' (' + ', '.join(fo['regions']) + ')' if fo.get('regions') else ''}: "
+                         + ", ".join(fo.get("items") or []))
+            else:
+                L.append(f"- {fo}")
+        L.append("")
+    if sp.get("techniques"):
+        L.append("### Techniques in the app")
+        L.append("")
+        for tq in sp["techniques"]:
+            L.append(f"- {months_str(tq.get('months'))}, {', '.join(tq.get('regions') or []) or 'all regions'} "
+                     f"({tq.get('confidence', '-')}): {tq.get('text', '')}")
+        L.append("")
+    for k, label in [("release_tip", "Release tip"), ("caveats", "Caveats"), ("cold_rule", "Cold rule"),
+                     ("arrival_cue", "Arrival cue"), ("lunar_note", "Moon"), ("season_note", "Season note"),
+                     ("regulatory_note", "Rules note"), ("info_only_note", "Info only")]:
+        v = sp.get(k)
+        if v:
+            L.append(f"**{label}:** {v if isinstance(v, str) else json.dumps(v)}")
+            L.append("")
+    if sp.get("sources"):
+        L.append("**Rules-file sources:** " + "; ".join(
+            f"[{s}]({ctx['sources'][s]['url']})" if ctx["sources"].get(s, {}).get("url") else f"`{s}`" for s in sp["sources"]))
+        L.append("")
+
+    inshore = ctx["inshore"].get(sid)
+    if inshore:
+        L.append("### Inshore grid rules (`data/inshore-rules.json`)")
+        L.append("")
+        aff = inshore.get("affinity") or {}
+        L.append("- Habitat: " + ", ".join(f"{k} {fmt(v)}" for k, v in sorted(aff.items(), key=lambda x: -x[1])))
+        di = inshore.get("depth_ft") or {}
+        L.append(f"- Depth ft: {fmt(di.get('min'))} / {fmt(di.get('opt_min'))}-{fmt(di.get('opt_max'))} / {fmt(di.get('max'))}; "
+                 f"cold trigger {fmt(inshore.get('cold_trigger_f'))} °F; confidence {inshore.get('confidence', '-')}")
+        for s in inshore.get("seasonal") or []:
+            L.append(f"- {months_str(s.get('months'))}"
+                     f"{' (' + ', '.join(s['regions']) + ')' if s.get('regions') and len(s['regions']) < 7 else ''}: {s.get('why', '')}")
+        L.append("")
+    if sid == "cobia":
+        L.append("### Cobia beach run layer")
+        L.append("")
+        L.append("`data/cobia-run.json` (per-region monthly status, depth band, distance off the beach, start temperature, sources) and "
+                 "`data/cobia-run.png` built by `tools/build_cobia_run.py`. Rebuild the PNG after changing depth or distance values.")
+        L.append("")
+
+    tr = ctx["trolling"].get(sid, [])
+    if tr:
+        L.append("### Trolling library (project files `trolling/trolling-library.json`)")
+        L.append("")
+        for t2 in tr:
+            sk = t2.get("speed_kn") or {}
+            bd = t2.get("bottom_depth_ft") or {}
+            sf = t2.get("sst_f") or {}
+            L.append(f"- **{t2.get('region')} {t2.get('method', '').replace('_', ' ')}** ({months_str(t2.get('months'))}, "
+                     f"confidence {t2.get('confidence', '-')}): {fmt(sk.get('min'))}-{fmt(sk.get('max'))} kn, bottom "
+                     f"{fmt(bd.get('min'))}-{fmt(bd.get('max'))} ft, water {fmt(sf.get('best_min'))}-{fmt(sf.get('best_max'))} °F, "
+                     f"pattern {t2.get('pattern', '-')}")
+        L.append("")
+        if sid == "wahoo":
+            L.append("Jacksonville captain advice check: see [docs/ROUTE.md](../ROUTE.md#the-wahoo-advice-check-summary).")
+            L.append("")
+
+    # Change log for this fish
+    L.append("## Changes made to this fish")
+    L.append("")
+    changes = []
+    if sid in ctx["inshore"]:
+        changes.append(INSHORE_PR)
+    if sid in ctx["audit"]:
+        c = ctx["audit"][sid]
+        changes.append(("2026-12-18", 14, "merged", f"Species audit {c[6].replace('*', '')}: fixed {c[7]}. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: {c[3]} before, {c[5]} after)."))
+    sci = ctx["sci_changes"].get(sid)
+    if sci:
+        txt = "Added in the science round (rules v1.1) with sources." if sci == ["new species"] else "Science round (rules v1.1): " + " ".join(sci)
+        changes.append(("2026-12-18", 18, "merged", txt))
+    if is_trolled(sp):
+        changes.append(ROUTE_PR)
+    changes += MANUAL_CHANGES.get(sid, [])
+    changes.sort(key=lambda c: (c[0], c[1]))
+    if changes:
+        for date, pr, status, text in changes:
+            tag = "" if status == "merged" else " **(PR open, not live yet)**"
+            L.append(f"- {date} [#{pr}](https://github.com/samhawkins29/hotspot-fishing-map/pull/{pr}){tag}: {text}")
+    else:
+        L.append("- No fish-specific changes since the first rule set (2026-12-17).")
+    L.append("")
+
+    # Where the data lives
+    L.append("## Where the data lives")
+    L.append("")
+    L.append(f"- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `\"id\": \"{sid}\"` (source of truth)")
+    if sid in ctx["inshore"]:
+        L.append(f"- Inshore grid rules: `data/inshore-rules.json` → `species.{sid}`")
+    if sid == "cobia":
+        L.append("- Beach run: `data/cobia-run.json`, `data/cobia-run.png`, `tools/build_cobia_run.py`")
+    if sid == "wahoo":
+        L.append("- Route depth band override: `js/route.js` → `BAND_OVERRIDES.wahoo` and `WAHOO_DEFAULT`; tests in `dev/route-check.mjs`")
+    if sid in ctx["sci_changes"]:
+        L.append(f"- Science round patch: `tools/science_2026_12/changelog.json` → `{sid}`")
+    L.append(f"- Science summary (project files): `hotspots/science/species/{sid}.md`" + ("" if ctx["has_summary"](sid) else " (none)"))
+    if tr:
+        L.append("- Trolling techniques (project files): `trolling/trolling-library.json` → `techniques[]` where `species` is `" + sid + "`")
+    if sid in ctx["audit"]:
+        L.append("- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`")
+    ev = ctx["evidence_hits"].get(sid)
+    if ev is not None:
+        if ev:
+            L.append("- Evidence and reviews that mention this fish (project files):")
+            for p in ev:
+                L.append(f"  - `{p}`")
+        else:
+            L.append("- No other project-files evidence mentions this fish by name.")
+    return "\n".join(L).rstrip() + "\n"
+
+
+def new_file_body(sp, summary_md):
+    head = [f"# {sp.get('common_name', sp['id'])}" + (f" (*{sp['scientific_name']}*)" if sp.get("scientific_name") else ""), "",
+            "[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; "
+            "check FWC and NOAA Fisheries rules.", "",
+            "## What we've learned", "",
+            "Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/"
+            f"{sp['id']}.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live "
+            "values below where the review chose otherwise.", "", ""]
+    body = strip_stale(summary_md) if summary_md else "Nothing written yet.\n"
+    body = re.sub(r"^## ", "### ", body, flags=re.M)
+    return "\n".join(head) + body + "\n## Notes\n\nHand-kept: forum and on-the-water notes, open questions.\n\n- None yet.\n\n" + LIVE_START + "\n" + LIVE_END + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--project-files", default="/mnt/project-files")
+    a = ap.parse_args()
+    repo, pf = a.repo, a.project_files
+    rules = load_json(os.path.join(repo, "data/hotspot-rules.json"))
+    inshore = load_json(os.path.join(repo, "data/inshore-rules.json")).get("species", {})
+    sci_path = os.path.join(repo, "tools/science_2026_12/changelog.json")
+    sci = load_json(sci_path) if os.path.exists(sci_path) else {}
+    have_pf = os.path.isdir(os.path.join(pf, "hotspots"))
+    if not have_pf:
+        raise SystemExit(f"Project files not found at {pf}: the audit table, science summaries and evidence lists come "
+                         "from there. Pass --project-files PATH.")
+    trolling = {}
+    tl = os.path.join(pf, "trolling/trolling-library.json")
+    if os.path.exists(tl):
+        for t in load_json(tl).get("techniques", []):
+            trolling.setdefault(t.get("species"), []).append(t)
+    sum_dir = os.path.join(pf, "hotspots/science/species")
+    audit = audit_rows(pf)
+    files = evidence_files(pf) if have_pf else []
+
+    out_dir = os.path.join(repo, "docs/species")
+    os.makedirs(out_dir, exist_ok=True)
+    ctx = {"rules_version": rules.get("version"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
+           "sources": {s["id"]: s for s in rules.get("sources", [])},
+           "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
+    index_rows = []
+    for sp in rules["species"]:
+        sid = sp["id"]
+        cn = re.sub(r"\s*\(.*?\)", "", sp.get("common_name", "")).strip().lower()
+        row = audit.get(sp.get("common_name", "").lower()) or audit.get(cn)
+        if row:
+            ctx["audit"][sid] = row
+        if have_pf:
+            pats = search_patterns(sp)
+            ctx["evidence_hits"][sid] = [p for p, txt in files if any(pt.search(txt) for pt in pats)]
+        path = os.path.join(out_dir, sid + ".md")
+        if os.path.exists(path):
+            text = open(path, encoding="utf-8").read()
+        else:
+            summ = None
+            sp_sum = os.path.join(sum_dir, sid + ".md")
+            if os.path.exists(sp_sum):
+                summ = open(sp_sum, encoding="utf-8").read()
+            text = new_file_body(sp, summ)
+        block = LIVE_START + "\n" + live_block(sp, ctx) + LIVE_END
+        if LIVE_START in text and LIVE_END in text:
+            text = re.sub(re.escape(LIVE_START) + r".*?" + re.escape(LIVE_END), lambda m: block, text, flags=re.S)
+        else:
+            text = text.rstrip() + "\n\n" + block + "\n"
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+        evs = re.search(r"evidence_strength: (\w+)", open(os.path.join(sum_dir, sid + ".md")).read()) if ctx["has_summary"](sid) else None
+        open_prs = sorted({c[1] for c in MANUAL_CHANGES.get(sid, []) if c[2] == "open"})
+        index_rows.append((GROUP_LABEL.get(sp.get("group"), sp.get("group")), sp.get("common_name", sid), sid,
+                           sp.get("overall_confidence", "-"), evs.group(1) if evs else "-",
+                           "yes" if sid in inshore else "", "yes" if is_trolled(sp) else "",
+                           ", ".join(f"#{p}" for p in open_prs)))
+
+    order = list(GROUP_LABEL.values())
+    index_rows.sort(key=lambda r: (order.index(r[0]) if r[0] in order else 9, r[1].lower()))
+    I = ["# Fish index", "",
+         "The source-of-truth index for everything we know about each fish: what we've learned, the values the app uses, "
+         "what changed and why, and where every piece of data is stored. One file per fish.", "",
+         f"{len(index_rows)} species in `data/hotspot-rules.json` v{rules.get('version')}. Fishing aid only. Not for navigation.", "",
+         "## How these files work", "",
+         "- **What we've learned** and **Notes** are hand-kept. Edit them when you learn something (forum report, paper, "
+         "on-the-water result). Cite the source.",
+         "- **Live values**, **Changes made** and **Where the data lives** are generated from the rules files. After any rules "
+         "change run `python3 -I tools/build_species_docs.py` (with project files mounted at `/mnt/project-files` for the "
+         "evidence lists) and commit the result with the change. Add fish-specific change notes to `MANUAL_CHANGES` in that script.",
+         "- The rules files in `data/` are the source of truth for what the app does. These docs explain them.", "",
+         "## Where things are stored", "",
+         "| What | Where |", "|---|---|",
+         "| Scoring rules, seasons, techniques, release tips (live) | `data/hotspot-rules.json` |",
+         "| Inshore grid rules (16 fish) | `data/inshore-rules.json` |",
+         "| Cobia beach run | `data/cobia-run.json`, `data/cobia-run.png` |",
+         "| Wahoo route depth band | `js/route.js` (`BAND_OVERRIDES`) |",
+         "| Science round patches and per-fish change list | `tools/science_2026_12/` |",
+         "| Science summaries per fish | project files `hotspots/science/species/` (copied into each file here) |",
+         "| Evidence, offshore review, back-check | project files `hotspots/science/evidence/`, `offshore-review/`, `BACKCHECK.md` |",
+         "| Species audit (every fish in season shows) | project files `hotspots/audit-2026-12-18/` |",
+         "| December realism check | project files `hotspots/realism-2026-12-18/` |",
+         "| First research report and notes | project files `hotspots/reports/`, `hotspots/research_notes/` |",
+         "| Inshore research notes | project files `inshore/` |",
+         "| Trolling techniques by region | project files `trolling/trolling-library.json` |",
+         "| Structures (reefs, wrecks, ledges) | `data/structures.json`; build in project files `structures/` |", "",
+         "Project files are the project's shared folder, outside this repo.", "",
+         "## All fish", "",
+         "| Group | Fish | Confidence | Evidence | Inshore grid | Trolling route | Open PRs |", "|---|---|---|---|---|---|---|"]
+    for g, name, sid, conf, evs, ins, trl, prs in index_rows:
+        I.append(f"| {g} | [{name}]({sid}.md) | {conf} | {evs} | {ins} | {trl} | {prs} |")
+    I += ["", "## Not scored", ""]
+    for ex in rules.get("excluded_species", []):
+        I.append(f"- **{ex.get('common_name')}**: {ex.get('reason')}")
+    with open(os.path.join(out_dir, "INDEX.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(I) + "\n")
+    print(f"wrote {len(index_rows)} species files and INDEX.md to {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

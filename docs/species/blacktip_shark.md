@@ -1,0 +1,124 @@
+# Blacktip shark (*Carcharhinus limbatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blacktip_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Off SE Florida, blacktips gather in huge winter schools just off the beach from January to March, but only while the water is below about 77 °F. Peak numbers have dropped sharply since 2011 as the schools stop farther north, toward Palm Beach-Jupiter. Along the Gulf coast they are mainly a warm-season fish and move south in fall and winter.
+
+### Habitat and depth
+- Palm Beach County aerial surveys counted sharks within ~220 yd (200 m) of shore, up to ~800 per km² in water under 13 ft (4 m) [kajiura_sicb, kajiura2016]. The 200 m is the **survey belt**, not a habitat edge; sharks farther out were not counted [crosscheck_prior].
+- An offshore shift outside the survey area cannot be ruled out [kajiura2026].
+
+### Water temperature
+- Large numbers only below 77 °F (25 °C); abundance falls as water warms [kajiura_sicb].
+- They leave Bulls Bay SC in October below ~70 °F (21 °C) and pass Daytona northbound in Mar-Apr at 64-70 °F (18-21 °C) [kajiura2016]. That is migration timing, not a lower limit.
+
+### Structure and bottom type
+- No structure link. Surf zone and nearshore.
+
+### Fronts, water color, current
+- Turbidity effect is tiny (R² 0.024) and may just reflect harder counting in murky water [kajiura2026].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- SE: peak Jan-Mar, more than 12,000 sharks at peak; near zero in summer [kajiura_sicb]. Peak counts fell from >12,000 to <1,200 between 2011 and 2021, with a northward shift toward Palm Beach-Jupiter [kajiura2026].
+- ECF: northbound pass at Daytona in Mar-Apr [kajiura2016].
+- SW/BIGBEND/PAN: west-coast tags (17) moved more in fall-winter than summer, mostly southbound [friess2021]; app summer peaks (May-Oct) fit.
+- NE: spring-fall in the app (estimate). KEYS: low and flat (estimate).
+
+### Spawning
+- Pupping in late spring in Gulf nurseries such as Terra Ceia Bay is reported from memory only (unverified).
+
+### Forage
+- Small schooling fish (app list; nothing new).
+
+### Fishing implications
+- SE Florida winter: the schools are right off the beach in cool water; warm spells thin them out [kajiura_sicb].
+- Recent winters: try farther north (Palm Beach-Jupiter) [kajiura2026].
+- Regulatory: blacktips are not among the prohibited sharks named in this round's files; check FWC shark rules.
+
+
+### Sources
+- [kajiura_sicb] Kajiura SM, Tellman SL. Seasonal shark abundance in south Florida. SICB meeting abstract (year not shown). https://sicb.org/?p=15260 (academic_other; verified this round: yes)
+- [kajiura2016] Kajiura SM, Tellman SL. 2016. Quantification of massive seasonal aggregations of blacktip sharks in southeast Florida. PLoS ONE 11:e0150911. doi:10.1371/journal.pone.0150911 (peer_reviewed; verified this round: no, confirmed 2026-12-17)
+- [kajiura2026] Kajiura SM, Waldron, Freeman, Bowers. 2026. Eleven-year aerial survey of blacktip sharks, SE Florida. Front Mar Sci 13. doi:10.3389/fmars.2026.1938996 (peer_reviewed; verified this round: no, confirmed 2026-12-17)
+- [friess2021] Friess C, Lowerre-Barbieri SK, Poulakis GR, Hammerschlag N, et al. 2021. Regional-scale variability in the movement ecology of marine fishes revealed by an integrative acoustic tracking network. MEPS 663:157-177. doi:10.3354/meps13637 (peer_reviewed; verified this round: yes)
+- [crosscheck_prior] Project fact-check research_notes/crosscheck_round1.md, 2026-12-17. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore, inshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 0-15 / 60; confidence low |
+| Water temp °F (min / best / max) | 62.6 / 66.2-86.9 / 93.2; cold kill -; confidence medium |
+| Weights | sst 0.35, front 0.05, depth 0.2 |
+| Temperature breaks | weight 0.05, any side |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.1 |
+| ECF | 0.5 | 0.5 | 0.7 | 0.7 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.5 |
+| SE | 1 | 1 | 1 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.7 |
+| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.2 | 0.2 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
+
+NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Jan, Feb, Mar; shown 4/12 months; KEYS: not shown; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
+
+### What the card says (why)
+
+- **sst:** Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Usually in the surf and shallow water, mostly under about 15 ft.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Huge winter schools off Palm Beach to Jupiter Jan-Mar, peaking around mid-February; they pass Daytona heading north in Mar-Apr. In summer they are common off NE Florida beaches and along the Gulf coast.
+
+**Forage:**
+- all year: small schooling fish
+
+### Techniques in the app
+
+- Jan, Feb, Mar, Apr, Dec, SE, ECF (low): Winter schools run just outside the surf. Cast lures to them or fish cut bait on a circle hook and wire leader, from the beach or a small boat; mind swimmers and follow FWC shore-based shark rules.
+- all year, NE, ECF, SE, KEYS, SW, BIGBEND, PAN (low): Fish fresh cut bait (mullet, ladyfish, bonito) on a circle hook and wire leader along beaches, inlets and shallow bays, from shore or an anchored boat. Keep a cutter ready, and when fishing from land follow FWC shore-based shark rules.
+
+**Release tip:** Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.
+
+**Caveats:** The SE Florida winter schools are well studied; peak counts dropped sharply after 2011 as fish shifted north toward Palm Beach-Jupiter and possibly offshore. Summer presence elsewhere is an estimate.
+
+**Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
+
+**Rules-file sources:** [kajiura2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911); [kajiura2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, why text, techniques, caveats, release tip. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 6/9 before, 33/33 after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "blacktip_shark"` (source of truth)
+- Science summary (project files): `hotspots/science/species/blacktip_shark.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

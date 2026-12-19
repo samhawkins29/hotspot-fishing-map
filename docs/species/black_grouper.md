@@ -1,0 +1,130 @@
+# Black grouper (*Mycteroperca bonaci*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/black_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Black grouper are a Keys and southeast Florida fish. Adults hold on rocky bottom, reefs, ledges and drop-off walls deeper than about 60 ft [fwc_keys], and they move deeper with age [noaa_bg]. They gather in large groups to spawn in winter and spring [noaa_bg]. No new Florida numbers were confirmed this round.
+
+### Habitat and depth
+- Inshore to about 656 ft (200 m), moving deeper with age. Adults use rocky bottom, drop-off walls, ledges, caves, crevices, and coral and artificial reefs [noaa_bg].
+- Adults on rocky bottom, reefs and drop-off walls deeper than 60 ft (18 m) [fwc_keys].
+- Juveniles in Keys inshore and patch-reef habitat (crabtree1998, not read; no numbers used).
+
+### Water temperature
+- No source. As a tropical-affinity species, a mild penalty below about 61 °F (16 °C) is a placeholder [gapfill_notes].
+
+### Structure and bottom type
+- High-relief drop-offs, ledges, coral reef and wrecks [noaa_bg]. Site-attached in Dry Tortugas tracking (farmer2011, not read). A strong preference for high relief was proposed (estimate [reef_weights_review]).
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **KEYS / SE:** core. **SW / ECF:** fewer fish. **NE / BIGBEND / PAN:** rare. All regional weights are estimates [current_values].
+- Winter spawning groups on the Keys reef tract and at Riley's Hump are reported (eklund2000, not read; no depth numbers used).
+
+### Spawning
+- Peak Jan-Apr. Adults aggregate in large numbers [noaa_bg]. Exact Florida peak months were not confirmed this round [grouper_evidence].
+- Some waters have seasonal closures. Info only; check current rules.
+
+### Forage
+- Adults eat mainly fish and squid [noaa_bg].
+
+### Fishing implications
+- Work Keys and SE reef-edge drop-offs, ledges and wrecks deeper than about 60 ft [fwc_keys]. Bigger fish are deeper [noaa_bg].
+
+
+### Sources
+- [noaa_bg] NOAA Fisheries. Species page: Black grouper. https://www.fisheries.noaa.gov/species/black-grouper (agency; verified this round: no, round 1)
+- [fwc_keys] FWC Florida Keys boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html (agency; verified this round: no, round 1)
+- [crabtree1998] Crabtree RE, Bullock LH. 1998. Age, growth, and reproduction of black grouper in Florida waters. Fish Bull 96:735-753 (peer_reviewed; verified this round: no)
+- [eklund2000] Eklund AM, McClellan DB, Harper DE. 2000. Black grouper aggregations in relation to protected areas within the Florida Keys National Marine Sanctuary. Bull Mar Sci 66:721-728 (peer_reviewed; verified this round: no)
+- [farmer2011] Farmer NA, Ault JS. 2011. Grouper and snapper movements and habitat use in Dry Tortugas, Florida. MEPS 433:169-184 (peer_reviewed; verified this round: no)
+- [gapfill_notes], [grouper_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 10 / 60-220 / 500; confidence high |
+| Seasonal depth (Jan, Feb, Mar, Dec, SE/KEYS) | core 80-180 ft: Winter spawning groups on the reef edge and Riley's Hump; protected areas apply. |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.1, depth 0.35, struct 0.55 |
+| Structure | prefers ledge, coral_reef, vessel, concrete, reef_modules, charted_wreck; reach 0.5 nm; relief strong |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Apr |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 64-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 60-250 ft of water.
+- **structure:** Sticks close to bottom structure such as ledges, coral reef, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher.
+- **season:** Year-round in the Keys and SE Florida.
+
+**Forage:**
+- all year: fish, squid
+
+### Techniques in the app
+
+- all year, KEYS, SE, SW (low): Live bait or trolled deep plugs along the reef drop-off.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Depth and habitat come from NOAA and FWC. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [noaa_blackgrouper](https://www.fisheries.noaa.gov/species/black-grouper); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 10, 'opt_min': 60, 'opt_max': 250, 'max': 656} -> {'min': 10, 'opt_min': 60, 'opt_max': 220, 'max': 500}; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "black_grouper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `black_grouper`
+- Science summary (project files): `hotspots/science/species/black_grouper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_depth_location.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

@@ -1,0 +1,135 @@
+# White grunt (*Haemulon plumierii*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/white_grunt.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish low ledges, live bottom and patch reefs from the nearshore out to mid-shelf, roughly 25-120 ft. By day they hold tight to structure; at night they spread over nearby sand and grass to feed. In north Florida, expect them deeper in winter.
+
+### Habitat and depth
+- Spawning fish were found on natural reefs off Tampa Bay at 33-82 ft (10-25 m) [stallings2016].
+- Common at about 10-115 ft (3-35 m), with some on SE US live bottom to about 200 ft (60 m) [darcy1983, not verified this round].
+- In NE Florida and the Carolinas they move to deeper shelf live bottom in winter [darcy1983, not verified].
+
+### Water temperature
+- No thermal study found. The app range below is an estimate for a subtropical reef fish that stays in NE Florida year-round on deeper bottom.
+
+### Structure and bottom type
+- Ledges, live/hard bottom, rock and patch reefs, plus artificial reefs, with sand or seagrass nearby for night feeding [darcy1983, not verified].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Present statewide. Year-round in SE and KEYS; strongest in spring-summer in NE, BIGBEND and PAN, with a winter shift to deeper bottom (estimate based on [darcy1983]).
+- The only Florida-specific study is from the eastern Gulf off Tampa Bay (SW) [stallings2016].
+
+### Spawning
+- Eastern Gulf: Apr-Sep, peak Apr-May, with a strong full-moon peak (about 91% of females actively spawning) [stallings2016].
+- Minimum size at maturity in the eastern Gulf is about 7 in (18 cm TL) [stallings2016].
+- Atlantic-side timing has not been studied here (low confidence).
+
+### Forage
+- Feeds at night on crabs, shrimp, worms, small molluscs and sea urchins/brittle stars [darcy1983, not verified].
+
+### Fishing implications
+- Spring full moons on reefs at 33-82 ft off the Gulf coast should concentrate spawning fish [stallings2016].
+- For daytime fishing, anchor tight on ledges. For night fishing, the sand and grass edges next to reefs are worth trying (inference from [darcy1983]).
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: nearshore, offshore.
+- SST °F: min 58 / opt 68-84 / max 89 (estimate, low confidence).
+- Depth ft: min 5 / opt 25-120 / max 200 (medium; based on [stallings2016], [darcy1983]).
+- Seasonal depth: Dec-Mar in NE, BIGBEND and PAN, opt 60-150 ft (low; estimate).
+- Structure: ledge, hardbottom_polygon, rock, patch_reef, coral_reef, reef_modules, concrete, vessel.
+- Spawning months 4-9, peak 4-5 [stallings2016].
+- Season weights (Jan-Dec; estimates):
+  - NE 0.4,0.4,0.5,0.7,0.9,1,1,1,0.9,0.8,0.6,0.4
+  - ECF 0.6,0.6,0.7,0.8,1,1,1,1,0.9,0.8,0.7,0.6
+  - SE 0.8,0.8,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.8
+  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,0.9,0.9,0.9
+  - SW 0.6,0.6,0.7,1,1,0.9,0.9,0.8,0.8,0.8,0.7,0.6
+  - BIGBEND 0.4,0.4,0.6,0.9,1,0.9,0.8,0.8,0.8,0.7,0.6,0.4
+  - PAN 0.3,0.3,0.4,0.6,0.8,0.8,0.8,0.8,0.7,0.6,0.4,0.3
+- Regulatory: none flagged.
+
+### Sources
+- [stallings2016] Stallings CD, Peebles EB, Ayala O, Curtis JS, Wall KR. 2016. Lunar periodicity in spawning of white grunt, Haemulon plumierii. Bull Mar Sci 92(4):545-550. https://doi.org/10.5343/bms.2016.1071. (peer_reviewed; verified this round: yes)
+- [darcy1983] Darcy GH. 1983. Synopsis of biological data on the grunts Haemulon aurolineatum and H. plumieri. NOAA Tech Rep NMFS Circ 448 / FAO Fish Synop 133. No URL. (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 5 / 25-120 / 200; confidence medium |
+| Water temp °F (min / best / max) | 57.9 / 68-84 / 89.1; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
+| Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, coral_reef, reef_modules, concrete, vessel; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
+| ECF | 0.6 | 0.6 | 0.7 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 | 0.6 |
+| SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
+| KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.9 |
+| SW | 0.6 | 0.6 | 0.7 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 |
+| BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
+| PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
+
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 68-84°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 25-120 ft of water.
+- **structure:** Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher.
+- **season:** Present statewide. Year-round in SE Florida and the Keys; strongest in spring and summer in the north, with fish moving to deeper bottom in winter.
+
+**Forage:**
+- all year: crabs, shrimp, worms, small molluscs, sea urchins and brittle stars
+
+### Techniques in the app
+
+- all year, all regions (low): Anchor tight on low ledges and live bottom and fish small pieces of squid or shrimp on the bottom; at night the sand and grass edges next to the reef are worth trying.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** Spawning depth and timing come from one eastern Gulf (Tampa Bay) study; general depth and habitat come from an older synopsis not re-checked. No temperature study exists; the range is a best guess. The proposed winter shift to deeper bottom in NE, BIGBEND and PAN (about 60-150 ft, Dec-Mar) is NOT encoded as seasonal_depth because seasonal_depth has no per-region option and would wrongly move Keys fish deeper. Seasons are estimates.
+
+**Moon:** Eastern Gulf spawning peaks around the full moon in Apr-May (stallings2016). Display only.
+
+**Rules-file sources:** [stallings2016](https://doi.org/10.5343/bms.2016.1071); `darcy1983`
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "white_grunt"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `white_grunt`
+- Science summary (project files): `hotspots/science/species/white_grunt.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

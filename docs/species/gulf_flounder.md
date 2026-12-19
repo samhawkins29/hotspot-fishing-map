@@ -1,0 +1,139 @@
+# Gulf flounder (*Paralichthys albigutta*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gulf_flounder.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Gulf flounder favor firmer sand and shell bottom in saltier water near estuary mouths, and adults also live offshore on reefs and hard bottom. In NW Florida they migrate offshore to spawn, peaking in late October-November, so fall is a time to look at nearshore structure as well as passes.
+
+### Habitat and depth
+- Offshore adults in NW Florida were sampled by divers spearing them (pointing to reef and hard-bottom use); inshore fish by trammel nets [fitzhugh2008].
+- Ripe fish at 66-131 ft (20-40 m), Nov-Feb, eastern Gulf [topp1972, not verified this round].
+- Firmer sand, shell or coral bottom, salinity above 20 ppt, common near estuary mouths, sparse or no vegetation as adults: USFWS habitat model as summarized in the inshore notes (full citation not given there).
+- The app's 0-200 ft band (best 3-60 ft) is an estimate.
+
+### Water temperature
+- No sourced data. The app's 50-89.6°F range (best 60.8-82.4°F) is an estimate.
+
+### Structure and bottom type
+- Reefs and hard bottom offshore [fitzhugh2008, inferred from spearfishing samples]; sand and shell inshore (inshore notes).
+
+### Fronts, water color, current
+- No sourced information.
+
+### Where and when in Florida
+- PAN, BIGBEND: the only Florida life-history study is from NW Florida [fitzhugh2008].
+- SW, NE, ECF, SE, KEYS: app weights are estimates (flat 0.2-0.6); no regional data.
+- Inshore numbers should drop in Oct-Nov while fish are offshore spawning (inference from fitzhugh2008).
+
+### Spawning
+- Annual migratory spawning cycle; gonads develop in fall and winter; GSI and oocyte density peak late Oct-Nov, with nearly daily spawning [fitzhugh2008].
+- Offshore, ripe fish at 66-131 ft (20-40 m), Nov-Feb [topp1972, not verified].
+- Females reached 22.6 in (575 mm TL) at age 7; males 14.7 in (373 mm) at age 11 [fitzhugh2008].
+
+### Forage
+- Small fish and shrimp (app list; not sourced).
+
+### Fishing implications
+- Late Oct-Dec (NW Florida): nearshore reefs and hard bottom in roughly 40-130 ft, as well as passes on the way out [fitzhugh2008; topp1972].
+- Rest of the year: sandy, salty water near passes and estuary mouths (inshore notes, habitat model).
+
+
+### Sources
+- [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
+- [topp1972] Topp RW, Hoff FH 1972. Flatfishes (Pleuronectiformes). Memoirs of the Hourglass Cruises 4(2), Florida Dept of Natural Resources. No URL. (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 3-60 / 200; confidence low |
+| Water temp °F (min / best / max) | 50 / 60.8-82.4 / 89.6; cold kill -; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.2 |
+| Structure | prefers reef_modules, rock, concrete, hardbottom_polygon, survey_hardbottom_station; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Oct, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| ECF | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 61-82°F water; below about 50°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 3-60 ft of water.
+- **structure:** Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little.
+- **season:** Found year-round; more common on the Gulf coast.
+
+**Forage:**
+- all year: small fish, shrimp
+
+### Techniques in the app
+
+- -, all regions (low): Drag mud minnows, finger mullet or soft plastics slowly along the bottom near jetties, nearshore reefs and sandy drop-offs.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Little research on this fish; most numbers are a rough guide.
+
+**Rules note:** Flounder harvest is closed for part of the year; check FWC before keeping one.
+
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [fitzhugh2008](https://doi.org/10.18785/goms.2602.02)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: inlet 0.9, hard_structure 0.7, seagrass 0.6, channel_edge 0.6, bridges 0.5, oyster 0.4, docks 0.4, marsh_edge 0.3
+- Depth ft: 0 / 3-15 / 40; cold trigger - °F; confidence low
+- Oct, Nov, Dec: In fall Gulf flounder gather near passes and jetties before moving offshore to spawn.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/36 before, 36/36 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Oct-Jan, peak late Oct-Nov, offshore (fitzhugh2008). PAN/BIGBEND season proposal rejected (no catch data).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gulf_flounder"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.gulf_flounder`
+- Science round patch: `tools/science_2026_12/changelog.json` → `gulf_flounder`
+- Science summary (project files): `hotspots/science/species/gulf_flounder.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

@@ -1,0 +1,144 @@
+# Ladyfish (*Elops saurus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/ladyfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Ladyfish are common on nearshore beaches, bays and estuaries, especially in the warmer half of the state. They are cold-sensitive and die in hard freezes. Note that two ladyfish species occur on Florida's east coast and older data lump them together.
+
+### Habitat and depth
+- Common in nearshore beaches, bays and estuaries [levesque2015].
+- Brackish lagoons, bays and mangroves; open channels with moderate current, shallow bars and eddies at river bends: Florida Museum and FWC pages, as summarized in the inshore notes (full citations not given there).
+- No adult depth data. The app's 0-40 ft band (best 2-20 ft) is an estimate.
+
+### Water temperature
+- No adult temperature data. Ladyfish died in the Jan 1977 Florida freeze (Gilmore et al. 1978, cited in blewett2014).
+- The app's 52°F lethal flag is a general tropical-flats value [btt2026], not ladyfish-specific.
+
+### Structure and bottom type
+- No sourced structure association. Docks and bridges at night are angler knowledge.
+
+### Fronts, water color, current
+- Channels with moderate current and eddies (inshore notes, unsourced in detail).
+
+### Where and when in Florida
+- ECF: juveniles recruit year-round in the Indian River Lagoon, smallest in September; in Volusia (Mosquito Lagoon, Ponce Inlet) smallest in February, largest in August [levesque2015].
+- SE, KEYS, SW: year-round in the app (estimate). NE, BIGBEND, PAN: warm months only (estimate).
+- Two species, Elops saurus and E. smithi, both occur on the east coast [levesque2015; mcbride2010].
+
+### Spawning
+- Offshore, with larvae (leptocephali) that drift into estuaries (memory). Year-round juvenile recruitment in the IRL suggests a long season [levesque2015]. No months are sourced.
+
+### Forage
+- Small fish and shrimp (app list; not sourced).
+
+### Fishing implications
+- Warm months: channels, bars and eddies with moving water in bays and lagoons.
+- After a freeze, expect few fish in shallow water.
+
+
+### Sources
+- [levesque2015] Levesque JC 2015. Age, growth, and recruitment patterns of juvenile ladyfish (Elops sp) from the east coast of Florida (USA). PeerJ 3:e1392. doi 10.7717/peerj.1392 (peer_reviewed; verified this round: yes)
+- [mcbride2010] McBride RS, Rocha CR, Ruiz-Carus R, Bowen BW 2010. A new species of ladyfish, of the genus Elops, from the western Atlantic Ocean. Zootaxa 2346. (peer_reviewed; verified this round: no, cited in levesque2015)
+- [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, no temperature)
+- [btt2026] Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries. https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/ (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 2-20 / 40; confidence low |
+| Water temp °F (min / best / max) | 60.8 / 71.6-87.8 / 93.2; cold kill 52; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+| ECF | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 |
+| SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.2 | 0.2 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
+
+NE: peak none; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 6/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 72-88°F water; below about 61°F they thin out or move on, and water near 52°F can kill them.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 2-20 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Year-round in south Florida, warm months up north.
+
+**Forage:**
+- all year: small fish, shrimp
+
+### Techniques in the app
+
+- -, all regions (low): Cast small jigs, spoons or shrimp around passes, bridges, channel edges and grass flats; they school and jump a lot.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Little research on this fish; treated like other tropical inshore fish for cold risk. Two ladyfish species (Elops saurus and E. smithi) live on Florida's east coast, and older data can't tell them apart.
+
+**Cold rule:** {"stress_c": 15.6, "lethal_c": 11.1, "rule": "Tropical flats species: stress below 60 F; 52 F for 4+ days is lethal to many (BTT 2010 hydrostation account). Shift weight to deep refuges; warn users not to target cold-stressed fish."}
+
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [levesque2015](https://doi.org/10.7717/peerj.1392)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: channel_edge 0.8, bridges 0.7, inlet 0.7, seagrass 0.6, marsh_edge 0.5, docks 0.5, hard_structure 0.4, oyster 0.3
+- Depth ft: 0 / 2-10 / 30; cold trigger 64 °F; confidence low
+- Jan, Feb, Dec: Ladyfish do not like cold, so in winter they bunch up in deeper channels, canals and river bends.
+- Sep, Oct, Nov: Ladyfish head toward the passes in fall, when they spawn offshore.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 51/63 before, 63/63 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning.where filled (year-round juvenile recruitment, levesque2015; months left empty); caveat adds two Elops species (levesque2015).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "ladyfish"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.ladyfish`
+- Science round patch: `tools/science_2026_12/changelog.json` → `ladyfish`
+- Science summary (project files): `hotspots/science/species/ladyfish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

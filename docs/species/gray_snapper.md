@@ -1,0 +1,155 @@
+# Gray (mangrove) snapper (*Lutjanus griseus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gray_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Gray snapper use everything from mangroves and docks to offshore reefs and wrecks. Adults are rarely found north of Florida [hare2012]. They are a warm-water fish: growth stops below about 63 °F [hare2012]. A hard freeze pushes them out of shallow water, especially on the Gulf coast [trotter2025]. In summer, adults gather on offshore reefs to spawn [morley2021].
+
+### Habitat and depth
+- Coastal waters near structure: reefs, mangroves and seagrass. No depth is given [fwc_gs]. Juveniles live in creeks, mangroves and grass beds. Adults live nearshore or offshore on coral or rocky reefs [fwc_keys].
+- SE US video: substrate highly significant. A southern, shallower species (31% deviance explained) [bacheler2016].
+- No study gives an offshore adult depth range. The app's 0-300 ft band is an estimate [current_values].
+
+### Water temperature
+- Growth threshold: 62.6 °F (17 °C). Chronic tolerance is about 211 ± 122 days below 17 °C [hare2012].
+- January 2010 cold event: few adults died and the population did not decline. The effect was a growth check, seen in 91% of Gulf fish against 48% of Atlantic fish [trotter2025].
+- Cold-kill risk is a shallow-water (<~33 ft) and estuary problem, below about 50-54 °F (10-12 °C). This is an inference from trotter2025, medium confidence [snapper_jack_evidence].
+- A juvenile lethal limit exists in wuenschel2012, but the number was not seen. Don't use it.
+
+### Structure and bottom type
+- Reefs, wrecks, ledges and patch reefs [fwc_keys, current_values]. Adults rest on structure and feed at night over sand and grass (unverified [reef_weights_review]).
+
+### Fronts, water color, current
+- No evidence. Unsourced.
+
+### Where and when in Florida (by region)
+- **KEYS / SE / SW:** year-round core (estimate [current_values]).
+- **NE / BIGBEND / PAN:** range edge, with a strong winter drop. That fits the Gulf coast being more cold-stressed [trotter2025] and adults being rare north of Florida [hare2012].
+- **KEYS:** Western Dry Rocks, about 10 mi SW of Key West, is a tagged spawning site for gray snapper, along with mutton snapper and permit [morley2021].
+
+### Spawning
+- Jun-Aug [fwc_gs]. Adults move to offshore reefs and wrecks in summer [morley2021]. The 40-150 ft offshore depth is an estimate [reef_depth_review].
+
+### Forage
+- Crustaceans and small fish [fwc_gs].
+
+### Fishing implications
+- After a hard freeze, check deeper water and the Atlantic side before shallow Gulf flats [trotter2025].
+- In summer, big adults are on offshore reefs and wrecks. Western Dry Rocks has a seasonal closure (check FWC) [morley2021].
+
+
+### Sources
+- [hare2012] Hare JA, Wuenschel MJ, Kimball ME. 2012. Projecting range limits with coupled thermal tolerance-climate change models: gray snapper along the U.S. East Coast. PLoS ONE 7(12):e52294. https://doi.org/10.1371/journal.pone.0052294 (peer_reviewed; verified this round: yes)
+- [trotter2025] Trotter A, Carroll J, Onorato G, et al. 2025. Changes in growth and timing of sex change in subtropical fishes as compensatory responses to a severe cold event in Florida. Marine and Coastal Fisheries 17:vtaf029. https://doi.org/10.1093/mcfafs/vtaf029 (peer_reviewed; verified this round: yes)
+- [morley2021] Morley D, Acosta A. 2021. Expansion of telemetry efforts at Western Dry Rocks, Florida Keys. FWC final report to FDEP. https://floridadep.gov/sites/default/files/FWC%20final%20report%20for%205452%2061821_FINAL_508.pdf (agency; verified this round: yes)
+- [bacheler2016] Bacheler NM et al. 2016. PLoS ONE 11(9):e0162653. https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447 (peer_reviewed; verified this round: yes)
+- [wuenschel2012] Wuenschel MJ, Hare JA, Kimball ME, Able KW. 2012. Evaluating juvenile thermal tolerance as a constraint on adult range of gray snapper. J Exp Mar Biol Ecol. https://www.sciencedirect.com/science/article/abs/pii/S0022098112003176 (peer_reviewed; verified this round: no, title only)
+- [fwc_gs] FWC. Species profile: Gray snapper. https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/ (agency; verified this round: no, round 1)
+- [fwc_keys] FWC Florida Keys boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html (agency; verified this round: no, round 1)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 5-120 / 300; confidence low |
+| Seasonal depth (Jun, Jul, Aug, Sep) | core 40-150 ft: Adults spawn on offshore reefs and wrecks in summer. |
+| Water temp °F (min / best / max) | 57.2 / 62.6-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.15, depth 0.4, struct 0.45 |
+| Structure | prefers coral_reef, patch_reef, vessel, concrete, reef_modules, ledge, rock, charted_wreck, hardbottom_polygon, survey_hardbottom_station; reach 0.75 nm; relief moderate |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 | 0.5 |
+| SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 | 0.2 |
+
+NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
+
+### What the card says (why)
+
+- **sst:** Grows best in water above about 63°F; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 5-120 ft of water.
+- **structure:** Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher.
+- **season:** Year-round in south Florida; mostly warm months up north.
+
+**Forage:**
+- all year: crustaceans, small fish
+
+### Techniques in the app
+
+- all year, KEYS, SE, SW, NE, ECF, BIGBEND, PAN (low): Light leader and small live or cut bait in a chum slick over reefs and wrecks, or around docks, jetties and mangrove edges inshore.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63°F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.
+
+**Rules-file sources:** [fwc_graysnapper](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [hare2012](https://doi.org/10.1371/journal.pone.0052294); [trotter2025](https://doi.org/10.1093/mcfafs/vtaf029)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: docks 1, bridges 1, hard_structure 1, marsh_edge 0.9, inlet 0.7, seagrass 0.6, channel_edge 0.6, oyster 0.4
+- Depth ft: 0 / 3-20 / 40; cold trigger 62 °F; confidence medium
+- Jan, Feb, Dec (NE, ECF, BIGBEND, PAN): In north Florida winters mangrove snapper move to deeper structure near inlets or leave the bays.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/66 before, 66/66 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 64.4->62.6F (17C growth threshold, hare2012); caveat notes few adult deaths in 2010 (trotter2025). Proposed lethal_min 11C and cold_rule not adopted (number only in unread wuenschel2012). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45}; seasonal_depth set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gray_snapper"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.gray_snapper`
+- Science round patch: `tools/science_2026_12/changelog.json` → `gray_snapper`
+- Science summary (project files): `hotspots/science/species/gray_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/audit-2026-12-18/findings/reef_rules.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `inshore/fwc-habitat-data-notes.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `inshore/noaa-enc-data-notes.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

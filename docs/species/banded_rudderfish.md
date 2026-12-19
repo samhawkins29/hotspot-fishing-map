@@ -1,0 +1,131 @@
+# Banded rudderfish (*Seriola zonata*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/banded_rudderfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** A small amberjack relative that schools around wrecks, reefs, buoys and platforms, roughly 50-250 ft. It is common on NE and east-central Florida wrecks and on Gulf rigs. Young fish look like small amberjack, so check ID.
+
+### Habitat and depth
+- Adults are coastal-pelagic around reefs, wrecks and buoys at about 30-430 ft (10-130 m) [smithvaniz2002, not verified this round].
+- Juveniles live in open water under Sargassum, jellyfish and drifting objects [smithvaniz2002, not verified].
+
+### Water temperature
+- No study found. Juveniles range north to Nova Scotia, which points to a warm-temperate species. The app range is an estimate.
+
+### Structure and bottom type
+- Wrecks, reefs, buoys and platforms [smithvaniz2002, not verified].
+
+### Fronts, water color, current
+- No evidence for adults. Juveniles use Sargassum and drifting objects [smithvaniz2002].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common on NE and ECF nearshore wrecks and around Gulf rigs and wrecks (unsourced). Less common in SE and KEYS (estimate).
+- Spring-summer peak in the north (estimate).
+
+### Spawning
+- No Florida spawning months documented.
+
+### Forage
+- Small fish, squid and shrimp (unsourced).
+
+### Fishing implications
+- Wrecks and artificial reefs from about 50 to 250 ft in the north Florida warm season are the logical target (estimate).
+- ID caveat: juveniles look like small greater or lesser amberjack.
+
+### What the app uses (new entry this round)
+- Group: coastal_pelagic. Zones: nearshore, offshore.
+- SST °F: min 60 / opt 68-84 / max 88 (estimate, low).
+- Depth ft: min 20 / opt 50-250 / max 430 (low; [smithvaniz2002]).
+- Structure: vessel, charted_wreck, reef_modules, metal, obstruction, wellhead, ledge, hardbottom_polygon.
+- Spawning months: none (unknown).
+- Season weights (Jan-Dec; estimates):
+  - NE 0.3,0.3,0.4,0.7,0.9,0.9,0.8,0.8,0.8,0.7,0.5,0.3
+  - ECF 0.4,0.4,0.5,0.7,0.8,0.8,0.7,0.7,0.7,0.7,0.5,0.4
+  - SE 0.4 all months
+  - KEYS 0.3 all months
+  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
+  - BIGBEND 0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.4,0.3
+  - PAN 0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.4,0.3
+- Regulatory: no status flag. Part of the federal South Atlantic snapper-grouper complex; add the amberjack ID caveat.
+
+### Sources
+- [smithvaniz2002] Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) The Living Marine Resources of the Western Central Atlantic, Vol 3. FAO, Rome. No URL. (agency; verified this round: no)
+- [fwc_brf] FWC species profile: Banded rudderfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish. (agency; verified this round: no, not fetched)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 20 / 50-250 / 430; confidence low |
+| Water temp °F (min / best / max) | 60.1 / 68-84 / 88; cold kill -; confidence low |
+| Weights | sst 0.15, front 0.05, depth 0.3, struct 0.5 |
+| Structure | prefers vessel, charted_wreck, reef_modules, metal, obstruction, wellhead, ledge, hardbottom_polygon; reach 0.75 nm |
+| Temperature breaks | weight 0.05, any side |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.4 | 0.7 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.5 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.5 | 0.7 | 0.8 | 0.8 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.4 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
+| BIGBEND | 0.3 | 0.3 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.4 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.4 | 0.3 |
+
+NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun; shown 9/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 68-84°F water; below about 60°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 50-250 ft of water.
+- **structure:** Schools around wrecks, artificial reefs, rigs and buoys; spots near mapped structure score higher.
+- **season:** Common on NE and east-central Florida wrecks in spring to fall and around Gulf rigs and wrecks.
+
+**Forage:**
+- all year: small baitfish, squid, shrimp
+
+### Techniques in the app
+
+- all year, all regions (low): Small jigs or live baits around wrecks and rigs; often caught while fishing for amberjack.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Group kept as coastal_pelagic (evidence file) but weighted like greater amberjack because it is structure-bound. No Florida-specific science; depth, temperature and seasons are best guesses. Juveniles are easily confused with small amberjack.
+
+**Rules note:** Part of the federal South Atlantic snapper-grouper complex. Young fish look like small greater or lesser amberjack, which have different rules; check ID and current rules before keeping one.
+
+**Rules-file sources:** `smithvaniz2002`; [fwc_brf](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish)
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "banded_rudderfish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `banded_rudderfish`
+- Science summary (project files): `hotspots/science/species/banded_rudderfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

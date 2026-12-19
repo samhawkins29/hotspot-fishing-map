@@ -1,0 +1,123 @@
+# Lane snapper (*Lutjanus synagris*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/lane_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Lane snapper are small fish of mixed sand, shell and low hard bottom, most common in south Florida [fwc_keys]. Spawning fish use shelf hard bottom in about 23-85 ft [trejo2021]. Groups gather near the Dry Tortugas in about 56-131 ft, but that figure is secondhand [trejo2021].
+
+### Habitat and depth
+- Juveniles live inshore over grass beds or shallow reefs. Adults live offshore and are most common in south Florida. No depth is given [fwc_keys].
+- Southern Gulf (Campeche Bank): spawning females at 23-85 ft (7-26 m), sampled at 3-27 m [trejo2021].
+- Dry Tortugas aggregations at 56-131 ft (17-40 m). This is cited inside trejo2021; the original paper was not seen.
+
+### Water temperature
+- No source. The app's 57.2-91.4 °F band is an estimate [current_values]. As a tropical species, a shallow-water cold rule is suggested (low confidence) [snapper_jack_evidence].
+
+### Structure and bottom type
+- Mixed sand, shell and low-relief hard bottom (estimate [reef_weights_review]). Seagrass juvenile habitat is not on the map.
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **KEYS / SE:** most common [fwc_keys]. Regional weights are estimates [current_values].
+- **ECF:** lane snapper on 80-90 ft reefs off Sebastian in December is an anecdotal report, not evidence [snapper_jack_evidence].
+- **SW / BIGBEND / PAN / NE:** present in smaller numbers (estimate).
+
+### Spawning
+- Southern Gulf: Mar-Jul, peaks in May and July. Batch spawner, every 1.5-3.3 days, over about a 120-day season per female [trejo2021]. That study is from Mexico, so apply it to Florida with care.
+
+### Forage
+- Not sourced.
+
+### Fishing implications
+- In spring and summer, hard-bottom patches in roughly 20-130 ft are the place to look [trejo2021]. Near the Tortugas, look at the deeper end (secondhand).
+
+
+### Sources
+- [trejo2021] Trejo-Martínez J, Brulé T, Morales-López N, Colás-Marrufo T, Sánchez-Crespo M. 2021. Reproductive strategy of a continental shelf lane snapper population from the southern Gulf of Mexico. Marine and Coastal Fisheries 13(2). https://doi.org/10.1002/mcf2.10142 (peer_reviewed; verified this round: yes)
+- [sedar49] SEDAR 49. Gulf of Mexico data-limited species, DW-05 life history compilation. https://sedarweb.org/documents/sedar-49-dw-05-gulf-of-mexico-data-limited-species-life-history-compilation (agency; verified this round: no, title only; not used for numbers)
+- [fwc_keys] FWC Florida Keys boating and angling guide, sport fish. https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html (agency; verified this round: no, round 1)
+- [snapper_jack_evidence], [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 0 / 20-130 / 400; confidence low |
+| Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
+| Weights | sst 0.15, depth 0.5, struct 0.35 |
+| Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 1 nm; relief none |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Mar, Apr, May, Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| ECF | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 20-120 ft of water.
+- **structure:** Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher.
+- **season:** Year-round, most common in south Florida.
+
+### Techniques in the app
+
+- all year, KEYS, SE, SW, ECF (low): Small hooks with cut bait or live shrimp over patch reefs and hard bottom, often while chumming.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
+
+**Caveats:** No good source was found for depth, temperature or season; these are best guesses.
+
+**Rules-file sources:** [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [trejo2021](https://doi.org/10.1002/mcf2.10142)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/36 before, 36/36 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Jul, peaks May/Jul, 7-26 m (trejo2021; Tortugas aggregations secondary). Proposed Aug not in source, dropped. ECF season proposal rejected (anecdote). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.3} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.5, 'struct': 0.35}; depth {'min': 0, 'opt_min': 20, 'opt_max': 120, 'max': 400} -> {'min': 0, 'opt_min': 20, 'opt_max': 130, 'max': 400}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "lane_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `lane_snapper`
+- Science summary (project files): `hotspots/science/species/lane_snapper.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_snapper_jack.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_gulf.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/reef_scoring.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

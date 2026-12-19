@@ -1,0 +1,130 @@
+# Blackfin snapper (*Lutjanus buccanella*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blackfin_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** A shelf-edge snapper of deep reef and drop-offs, about 200-450 ft. It is best in the Keys and SE Florida. Its depth, habitat and season are poorly studied in Florida.
+
+### Habitat and depth
+- Adults on shelf-edge drop-offs and deep reef at about 200-460 ft (60-140 m); juveniles on shallower reef at about 65-200 ft (20-60 m) [allen1985, not verified this round].
+
+### Water temperature
+- No study found. A deep fish, so SST is not useful for scoring.
+
+### Structure and bottom type
+- Shelf-edge ledges, reef drop-offs and deep rock or coral reef [allen1985, not verified].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Mainly KEYS and SE, some in ECF; scarce in NE and the Gulf (estimate).
+- Resident year-round; season weights reflect range.
+
+### Spawning
+- Caribbean: reported year-round with a spring-summer peak [allen1985, not verified]. No Florida study.
+- Growth rings form Mar-Jul (peak Apr-Jun). This is growth timing, not spawning [burton2016].
+
+### Forage
+- Small fish, shrimp, crabs and squid [allen1985, not verified].
+
+### Fishing implications
+- Shelf-edge ledges in the 200-450 ft band are the logical target (inference from [allen1985]).
+- Fish live a long time: ages 1-27 years in SE US and Caribbean samples, length 7-24 in (180-609 mm TL) [burton2016]. Heavily fished deep spots may take a long time to recover (inference).
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: offshore.
+- SST °F: min 66 / opt 72-86 / max 90, uses_sst_for_scoring: false (estimate).
+- Depth ft: min 80 / opt 200-450 / max 600 (low; [allen1985]).
+- Structure: ledge, rock, hardbottom_polygon, coral_reef (deep only).
+- Spawning months 4-8 (placeholder, low).
+- Season weights (Jan-Dec; range estimates):
+  - NE 0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.1,0.1
+  - ECF 0.3,0.3,0.3,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.3,0.3
+  - SE 0.6 all months
+  - KEYS 0.8 all months
+  - SW 0.2 all months
+  - BIGBEND 0.05 all months
+  - PAN 0.05 all months
+- Regulatory: none flagged.
+
+### Sources
+- [burton2016] Burton ML, Potts JC, Carr DR. 2016. Age, growth and natural mortality of blackfin snapper Lutjanus buccanella from the southeastern United States and U.S. Caribbean. Gulf Caribb Res 27(1):66-73. https://doi.org/10.18785/gcr.2701.10. (peer_reviewed; verified this round: yes)
+- [allen1985] Allen GR. 1985. FAO Species Catalogue Vol 6: Snappers of the world. FAO, Rome. No URL. (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 80 / 200-450 / 600; confidence low |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 0.6, struct 0.15, slope 0.25 |
+| Structure | prefers ledge, rock, hardbottom_polygon, coral_reef; reach 0.75 nm |
+| Drop-off term | shelf_break weight 0.25 |
+| Spawning | Apr, May, Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** A deep bottom fish, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 200-450 ft of water.
+- **structure:** Lives on shelf-edge ledges and deep reef drop-offs; spots near mapped structure score higher.
+- **season:** Resident year-round, best in the Keys and SE Florida.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: small fish, shrimp, crabs, squid
+
+### Techniques in the app
+
+- all year, SE, KEYS (low): Deep-drop baited rigs along the shelf-edge drop-off and deep reef.
+
+**Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
+
+**Caveats:** Only age and growth were verified (burton2016); depth comes from the FAO catalogue and spawning months are a placeholder. Surface temperature is not used. Seasons reflect range.
+
+**Rules-file sources:** [burton2016](https://doi.org/10.18785/gcr.2701.10); `allen1985`
+
+## Changes made to this fish
+
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "blackfin_snapper"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `blackfin_snapper`
+- Science summary (project files): `hotspots/science/species/blackfin_snapper.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
