@@ -1,0 +1,131 @@
+# Yellowfin tuna (*Thunnus albacares*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowfin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** In the Gulf, yellowfin are caught mostly off the shelf in deep water, near eddies and Loop Current edges. Surface temperature alone predicts them poorly. In Florida, start with deep water off the Panhandle (DeSoto Canyon area) and the Gulf Stream edge, and look for eddies. Florida-specific data are lacking.
+
+### Habitat and depth
+- Gulf longline model (6,633 yellowfin, Mar-Jun): catch was higher off the shelf in deeper water. Bottom depth was a strong term (ΔAICc 49.3); bottom slope was only marginal (ΔAICc 2.8) [teo_block2010, backcheck].
+- Gulf tags (fish released near oil platforms, ~28-29°N, 88-90°W, off LA-MS): 90% of daytime and 99.8% of night-time above 328 ft (100 m); most fish stayed within ~62 mi (100 km); one fish went ~255 mi (411 km) SE into the Loop Current [hoolihan2014]. The paper reports no bottom depth.
+
+### Water temperature
+- SST dropped out of the Gulf catch model [teo_block2010].
+- The app's 68-87.8 °F range was not re-checked this round. Treat it as an estimate.
+
+### Structure and bottom type
+- No app structure. The Gulf tags were put out at oil platforms [hoolihan2014], but platforms are not part of the app's evidence for Florida.
+
+### Fronts, water color, current
+- Eddy energy (EKE) mattered, with a bowl-shaped effect. An SST-gradient (front) term was tested and **dropped** [teo_block2010, backcheck].
+- Yellowfin rode Loop Current and eddy edges [luo2015].
+- Every term changed catch by less than 10% per standard deviation: yellowfin are broadly spread and hard to predict from the surface [teo_block2010].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- PAN: the app gives a spring bump (Mar-May 0.6); the Gulf model data are from Mar-Jun [teo_block2010]. No Florida monthly data.
+- All other regions: flat low weights (0.2-0.35), estimates.
+
+### Spawning
+- Not covered by any source read this round.
+
+### Forage
+- No new diet study. App list: flyingfish, squid, small fish.
+
+### Fishing implications
+- Deep water off the shelf is the one consistent signal [teo_block2010]. Eddies and Loop Current edges help [luo2015].
+- Do not rely on a surface temperature break alone.
+- Fish stay in the upper ~330 ft, so trolling and chunking depths need not go deep [hoolihan2014].
+
+
+### Sources
+- [teo_block2010] Teo SLH, Block BA. 2010. Comparative influence of ocean conditions on yellowfin and Atlantic bluefin tuna catch from longlines in the Gulf of Mexico. PLoS ONE 5(5):e10756. doi:10.1371/journal.pone.0010756; https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/ (peer_reviewed; verified this round: yes, with back-check corrections)
+- [hoolihan2014] Hoolihan JP, Wells RJD, Luo J, Falterman B, Prince ED, Rooker JR. 2014. Vertical and horizontal movements of yellowfin tuna in the Gulf of Mexico. Mar Coast Fish 6:211-222. doi:10.1080/19425120.2014.935900 (peer_reviewed; verified this round: yes, full text read by the depth review)
+- [luo2015] Luo J et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE. https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419 (peer_reviewed; verified this round: no, confirmed 2026-12-17)
+- [pdl_review] / [pw_review] / [backcheck] Project reviews, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 300 / 600-6000 / 25000; confidence low |
+| Water temp °F (min / best / max) | 68 / 75.2-84.2 / 87.8; cold kill -; confidence low |
+| Weights | sst 0.25, front 0.3, chl 0.1, depth 0.25, slope 0.1 |
+| Temperature breaks | weight 0.3, warm side, floor 0.35 |
+| Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
+| Drop-off term | shelf_break weight 0.1 |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 |
+
+NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 75-84°F water; below about 68°F they thin out or move on.
+- **front:** Gathers on the edges of warm eddies and current edges (Loop Current, Gulf Stream), where bait gets trapped.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Needs open water: best over bottom deeper than about 1000 ft, rarely over less than 600 ft.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Best in the central and northern Gulf in winter and spring; mostly a far-offshore fish in Florida.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: flyingfish, squid, small fish
+
+### Techniques in the app
+
+- all year, PAN (low): Troll or chunk along Loop Current eddy edges and around deep rigs far offshore.
+
+**Release tip:** Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.
+
+**Caveats:** The temperature range is rough. Stays in the top 330 ft of water most of the day. Eddy and current maps would help, but they are not in the app.
+
+**Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
+
+**Rules-file sources:** [hoolihan2014](https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf); [utmsi_yellowfin2024](https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/); [aoml2016](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, release tip, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/6 before, 6/6 after).
+- 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Panhandle Dec-Feb season 0.6 -> 0.3. Why: it painted ~27k cells of deep Gulf; December reports show only sporadic FAD fish.
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.25, 'front': 0.3, 'chl': 0.1, 'depth': 0.25, 'slope': 0.1, 'struct': 0}; depth {'min': 600, 'opt_min': 1000, 'opt_max': 20000, 'max': 25000} -> {'min': 300, 'opt_min': 600, 'opt_max': 6000, 'max': 25000}; slope set; front floor 0.35
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "yellowfin_tuna"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `yellowfin_tuna`
+- Science summary (project files): `hotspots/science/species/yellowfin_tuna.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_depth_location.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/ocean_science_and_scoring_methods.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

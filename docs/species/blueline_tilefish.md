@@ -1,0 +1,122 @@
+# Blueline tilefish (*Caulolatilus microps*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blueline_tilefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Blueline tilefish live at the shelf break and upper slope, at 98-774 ft, on irregular bottom with ledges, boulders and rubble. They also burrow into sand piles [noaa_bt]. No Florida-specific study was read this round.
+
+### Habitat and depth
+- 98-774 ft (30-236 m). Irregular bottom with ledges or crevices, boulders or rubble. Burrows head-first into cone-shaped sand piles or uses existing holes [noaa_bt].
+- A SAFMC map label shows tilefish at about 591-705 ft (180-215 m) [safmc_spawn].
+- The 774 ft maximum looks arbitrary; check it against SEDAR 50 [reef_depth_review].
+
+### Water temperature
+- 59-73.4 °F (15-23 °C) [noaa_bt]. That is bottom water, so SST is not used.
+
+### Structure and bottom type
+- Rocky ledges plus burrowed mud and sand [noaa_bt]. The structure database has almost no mapped points this deep [reef_weights_review].
+
+### Fronts, water color, current
+- No evidence.
+
+### Where and when in Florida (by region)
+- **NE / ECF:** main Florida areas (estimate [current_values]). **Others:** lower; estimates.
+
+### Spawning
+- Year-round, peak May [noaa_bt].
+
+### Forage
+- Crabs, shrimp, snails, worms, urchins and small fish [noaa_bt].
+
+### Fishing implications
+- Work the shelf break and upper slope at about 250-700 ft. Rough bottom and ledges at the break are the best bet [noaa_bt].
+
+
+### Sources
+- [noaa_bt] NOAA Fisheries. Species page: Blueline tilefish. https://www.fisheries.noaa.gov/species/blueline-tilefish (agency; verified this round: no, verified in round 1)
+- [safmc_spawn] SAFMC. Timing and location of reef fish spawning activity. https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf (agency; verified this round: no, round 1)
+- [harris2004bt] Harris PJ, Wyanski DM, Mikell PTP. 2004. Age, growth, and reproductive biology of blueline tilefish along the SE coast of the US, 1982-1999. Trans Am Fish Soc 133:1190-1204 (SEDAR50-RD12). https://sedarweb.org (peer_reviewed; verified this round: no; no numbers used)
+- [schobernd2009] Schobernd CM, Sedberry GR. 2009. Bull Mar Sci 84:67-92 (peer_reviewed; verified this round: existence only)
+- [reef_depth_review], [reef_weights_review], [current_values]: internal project files.
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: offshore) |
+| Overall confidence | medium; season basis: estimate |
+| Depth ft (min / core / max) | 98 / 250-700 / 774; confidence high |
+| Water temp | not used for scoring (deep or bottom fish) |
+| Weights | depth 0.55, struct 0.15, slope 0.3 |
+| Structure | prefers ledge, rock, hardbottom_polygon, charted_wreck, survey_hardbottom_station; reach 0.75 nm |
+| Drop-off term | shelf_break weight 0.3 |
+| Spawning | all year |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| SE | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** A deep bottom fish, so surface temperature is not used.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 250-700 ft of water.
+- **structure:** Sticks close to bottom structure such as ledges, rock piles, hard bottom and wrecks; spots near mapped structure score higher.
+- **season:** Present year-round.
+- **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
+
+**Forage:**
+- all year: crabs, shrimp, snails, worms, urchins, small fish
+
+### Techniques in the app
+
+- all year, NE, ECF, SE (low): Deep-drop baits near ledges and rubble in about 250-700 ft.
+
+**Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
+
+**Caveats:** Depth comes from NOAA; regions are best guesses.
+
+**Rules-file sources:** [noaa_bluelinetile](https://www.fisheries.noaa.gov/species/blueline-tilefish)
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.3} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.15, 'slope': 0.3}; slope set
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "blueline_tilefish"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `blueline_tilefish`
+- Science summary (project files): `hotspots/science/species/blueline_tilefish.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/science/offshore-review/reef_weights_structure.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/reef_bottom_fish.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

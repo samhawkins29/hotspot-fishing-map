@@ -1,0 +1,144 @@
+# Permit (*Trachinotus falcatus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/permit.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Permit split their time between inshore flats, channels and holes and offshore wrecks and reefs. From spring through summer the big fish gather on wrecks and reefs in 33-100 ft to spawn, especially in the Keys and southeast Florida. They are cold-sensitive.
+
+### Habitat and depth
+- Adults: offshore wrecks, oil platforms and artificial reefs; inshore grass and sand flats, deep channels and holes [fwc_permit].
+- Spawning over reefs 33-100 ft deep [fwc_permit].
+- Newly settled juveniles (under 1 in) were found along windward Keys beaches every month except July [fwc_permit].
+- Keys telemetry shows seasonal use of reef and wreck sites in spring-summer [brownscombe_permit, numbers not read].
+
+### Water temperature
+- No species-specific temperature data. Permit died in the Jan 1977 Florida freeze (Gilmore et al. 1978, cited in blewett2014).
+- The app's 52°F lethal flag is a general tropical-flats value [btt2026], and the 64-86°F best range is an estimate.
+
+### Structure and bottom type
+- Wrecks, artificial reefs and platforms offshore; flats, channels and holes inshore [fwc_permit].
+
+### Fronts, water color, current
+- No sourced information.
+
+### Where and when in Florida
+- KEYS, SE: core; prime season Apr-Oct "coincides more or less with spawning season" [fwc_permit]. Spawning may be year-round in the Keys [fwc_permit].
+- SW: moderate (app estimate). ECF: low. NE, BIGBEND, PAN: very low (app estimate).
+- Western Dry Rocks, about 10 mi SW of Key West, is a multi-species spawning aggregation site closed Apr 1-Jul 31 [fwc_wdr]. The FWC page names mutton and gray snapper as the tagged species and does not mention permit.
+
+### Spawning
+- Offshore over reefs at 33-100 ft; Apr-Oct, possibly year-round in the Keys; multiple-batch spawners; larvae settle 15-20 days after hatching [fwc_permit].
+- Moon phase, temperature and aggregation counts are unsourced.
+
+### Forage
+- Crabs (app list; not re-sourced).
+
+### Fishing implications
+- Spring-summer: offshore wrecks and reefs in 33-100 ft in the Keys and SE [fwc_permit].
+- Rest of the year: flats, channels and holes nearby.
+- After cold snaps, expect fish off the shallow flats.
+
+
+### Sources
+- [fwc_permit] FWC FWRI. Permit life history. https://myfwc.com/research/saltwater/fish/permit/life-history/ (agency; verified this round: no, verified 2026-12-17)
+- [fwc_wdr] FWC FWRI. Western Dry Rocks research. https://myfwc.com/research/saltwater/wdr/ (agency; verified this round: no, verified 2026-12-17)
+- [brownscombe_permit] Brownscombe JW et al. (around 2019-2020). Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA. https://discovery.fiu.edu/display/pub251353 (peer_reviewed; verified this round: title only)
+- [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, no temperature)
+- [btt2026] Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries. https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/ (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 2-100 / 150; confidence medium |
+| Seasonal depth (Apr, May, Jun, Jul) | core 33-100 ft: Offshore spawning over reefs and wrecks 33-100 ft (FWC). |
+| Water temp °F (min / best / max) | 64.4 / 71.6-86 / 91.4; cold kill 52; confidence low |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.3 |
+| Structure | prefers vessel, charted_wreck, concrete, reef_modules, metal; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.3 |
+| SE | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
+| KEYS | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| SW | 0.5 | 0.5 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.5 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak Apr, May, Jun, Jul; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Best in about 72-86°F water; below about 64°F they thin out or move on, and water near 52°F can kill them.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 2-100 ft of water.
+- **structure:** Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and artificial reef modules; spots near mapped structure score higher.
+- **season:** Prime season Apr-Oct, which matches spawning on offshore wrecks; Keys fish may spawn year-round.
+
+**Forage:**
+- all year: crabs
+
+### Techniques in the app
+
+- -, KEYS, SE, SW, ECF (low): Live crabs drifted over wrecks (best in spring and summer, when they school to spawn), or sight-cast crabs and flies on flats.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Spawning depth and season come from FWC. Temperature limits and regional seasons are a rough guide.
+
+**Cold rule:** {"stress_c": 15.6, "lethal_c": 11.1, "rule": "Tropical flats species: stress below 60 F; 52 F for 4+ days is lethal to many (BTT 2010 hydrostation account). Shift weight to deep refuges; warn users not to target cold-stressed fish."}
+
+**Rules note:** South Florida has a special permit zone with its own rules, and some spawning sites are closed at times; check FWC.
+
+**Rules-file sources:** [fwc_permit](https://myfwc.com/research/saltwater/fish/permit/life-history/); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: channel_edge 0.9, seagrass 0.8, bridges 0.6, inlet 0.5, hard_structure 0.4, marsh_edge 0.2, docks 0.1, oyster 0
+- Depth ft: 1 / 2-8 / 30; cold trigger 68 °F; confidence low
+- Jan, Feb, Dec: In cooler weather permit spend more time in channels and deeper flat edges.
+- Mar, Apr, May, Jun, Jul (KEYS, SE): In spring and early summer permit gather in channels and near passes on their way to spawn on offshore wrecks and reefs.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "permit"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.permit`
+- Science summary (project files): `hotspots/science/species/permit.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/inshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_reef_inshore.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+<!-- live:end -->

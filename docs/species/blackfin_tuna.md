@@ -1,0 +1,146 @@
+# Blackfin tuna (*Thunnus atlanticus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blackfin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Blackfin are warm-water surface tunas, mostly in 71-80 °F water in the top ~190 ft. SE Florida and the Keys are the core, with a May-Jun spawning peak there. Humps and drop-offs are where anglers catch them, but that link comes from anglers, not science.
+
+### Habitat and depth
+- 90% of time at 0-187 ft (0-57 m) swim depth, with dives to 712 ft (217 m) [iccatblf]. Concentrations reported most often at 130-165 ft (40-50 m) [iccatblf].
+- No study gives a preferred **bottom** depth.
+- Larvae and juveniles in the N Gulf were in offshore, low-chlorophyll water **farther from** the shelf break [pruzinsky2020, backcheck].
+
+### Water temperature
+- Lower limit about the 68 °F (20 °C) isotherm; 89% of time at 71.4-79.9 °F (21.9-26.6 °C) [iccatblf].
+- Spawning starts when water reaches ~80.6 °F (27 °C) [iccatblf].
+
+### Structure and bottom type
+- No science source links blackfin to ledges, hard bottom or wrecks. The app's structure list and the Islamorada Hump reputation are angler knowledge.
+
+### Fronts, water color, current
+- Larvae in oligotrophic (clear, low-chlorophyll), high-salinity offshore water [iccatblf, pruzinsky2020].
+- Often school with skipjack, yellowfin and little tunny [iccatblf].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- SE and KEYS: core range; SE Florida spawning peaks May-Jun [iccatblf]. App: year-round 0.8-0.9, May-Jun 1.0.
+- PAN: Gulf spawning peaks Jun-Jul [iccatblf]; app Jun-Sep 0.5.
+- NE, ECF, SW, BIGBEND: app weights are estimates.
+
+### Spawning
+- SE US Apr-Nov, peak May-Jul; SE Florida peak May-Jun; Gulf Apr-Nov, peak Jun-Jul [iccatblf].
+- Pruzinsky 2020 does **not** say where blackfin spawn [backcheck]. The app's "offshore of the shelf break" wording should be removed.
+
+### Forage
+- Fish over ~24 in (62 cm) FL: molluscs (mainly squid) were 55% of stomach volume [iccatblf]. App list adds small fish and pilchards (chum).
+
+### Fishing implications
+- Surface temperature is a good guide because the fish stay shallow [iccatblf].
+- In SE Florida and the Keys, May-Jun is spawning peak [iccatblf].
+- Squid-type baits match the diet of bigger fish [iccatblf].
+
+
+### Sources
+- [iccatblf] ICCAT Manual 2.1.10.7 Blackfin tuna (cites Fenton et al. 2015 and others). https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf (agency; verified this round: no, read 2026-12-17)
+- [pruzinsky2020] Pruzinsky JR, Milligan RJ, Sutton TT. 2020. Pelagic habitat partitioning of late-larval and juvenile tunas in the oceanic Gulf of Mexico. Front Mar Sci 7:257. doi:10.3389/fmars.2020.00257 (peer_reviewed; verified this round: yes, by back-check, which corrected how it was used)
+- [pdl_review] / [pw_review] / [backcheck] Project reviews, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Offshore blue water (zones: offshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 100 / 150-1200 / 3000 (soft max: deep water tapers); confidence low |
+| Water temp °F (min / best / max) | 68 / 71.6-83.3 / 90.5; cold kill -; confidence medium |
+| Weights | sst 0.389, front 0.222, chl 0.167, depth 0.111, slope 0.056, struct 0.056 |
+| Structure | prefers ledge, hardbottom_polygon, vessel, charted_wreck, survey_hardbottom_station; reach 3 nm |
+| Temperature breaks | weight 0.222, any side, floor 0.4 |
+| Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.65 |
+| Drop-off term | steep weight 0.056 |
+| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
+| Trolling route | yes: listed for the trolling route |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
+| SE | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| SW | 0.2 | 0.2 | 0.2 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.2 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
+
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 72-83°F water; below about 68°F they thin out or move on.
+- **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Most often found in about 150-1500 ft of water.
+- **structure:** Often feeds around ledges, hard bottom, sunken ships and wrecks, so nearby structure adds a little.
+- **season:** Year-round off SE Florida and the Keys with a May-Jun spawning peak; year-round at the Gulf Stream edge farther north, best spring to fall.
+- **slope:** Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher.
+
+**Forage:**
+- all year: squid (over half the diet of bigger fish), small fish, pilchards (chum)
+
+### Techniques in the app
+
+- all year, KEYS (low): Chum with live pilchards over deep humps and free-line live baits.
+- all year, SE, ECF, NE, PAN (low): Troll small lures or drift live baits along the reef edge, deep wrecks and ledges; often caught while fishing for sailfish or kingfish.
+
+**Release tip:** Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.
+
+**Caveats:** Tagged fish spent most of their time in 71-80°F water and swam in the top 190 ft (swimming depth, not bottom depth). Monthly patterns by region are rough.
+
+**Rules note:** Check current FWC rules before keeping blackfin.
+
+**Rules-file sources:** [iccat_blf](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf); [lead_islamorada_hump](https://georgepoveromo.com/blackfin_tuna_on_the_islamorada_hump.html)
+
+### Trolling library (project files `trolling/trolling-library.json`)
+
+- **KEYS feather troll and live chum** (Jan, Feb, Mar, Apr, May, Sep, Oct, Nov, Dec, confidence medium): --- kn, bottom 90-400 ft, water --- °F, pattern ['ahead_of_birds', 'grid_on_sign']
+
+## Changes made to this fish
+
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, why text, techniques, caveats, release tip, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/44 before, 52/52 after).
+- 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Core depth 150-800 ft, hard max 6,000 ft, to keep spots on the ledge.
+- 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): BACKCHECK fail: pruzinsky2020 does not say where blackfin spawn (puts juveniles farther from the shelf break); removed 'offshore of the shelf break' from spawning.where and dropped pruzinsky2020 from sources. weights {'sst': 0.35, 'front': 0.25, 'chl': 0.15, 'depth': 0.15, 'struct': 0.15} -> {'sst': 0.389, 'front': 0.222, 'chl': 0.167, 'depth': 0.111, 'slope': 0.056, 'struct': 0.056}; depth {'min': 100, 'opt_min': 150, 'opt_max': 800, 'max': 6000} -> {'min': 100, 'opt_min': 150, 'opt_max': 1200, 'max': 3000, 'gate_max': False}; slope set; front floor 0.4
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "blackfin_tuna"` (source of truth)
+- Science round patch: `tools/science_2026_12/changelog.json` → `blackfin_tuna`
+- Science summary (project files): `hotspots/science/species/blackfin_tuna.md`
+- Trolling techniques (project files): `trolling/trolling-library.json` → `techniques[]` where `species` is `blackfin_tuna`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/offshore_pelagic.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_rules.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/offshore_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/offshore_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->

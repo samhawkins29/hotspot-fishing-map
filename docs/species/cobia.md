@@ -1,0 +1,162 @@
+# Cobia (*Rachycentron canadum*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cobia.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Cobia are structure fish (wrecks, reefs, markers, buoys) in 68-86 °F water. On the east coast the timing shifts from north to south: Cape Canaveral peaks Jan-Feb, St Lucie/Jupiter Mar-May, and the Keys get east-coast fish in Apr-early May. In the Gulf the spring run heads north from the Keys. In winter, look deeper and farther offshore, at about 100 ft.
+
+### Habitat and depth
+- Virginia-tagged fish wintering offshore NC-FL: mean depth rose from 12 ft (3.8 m) in Aug to **105 ft (32.1 m) in Feb**, max 387 ft (118 m); after mid-November they were at least 9 mi (15 km) offshore [jensen2020].
+- Florida receiver arrays give no depth data, and fish may have moved deeper, outside the arrays [perkinson2018].
+
+### Water temperature
+- Florida tags (70 fish): mean SST at detection 81.1 °F (27.3 °C) in south Florida and 77.4 °F (25.2 °C) in central Florida; range about 64.9-90.3 °F (18.3-32.4 °C); **most detections at 68-86 °F (20-30 °C)** [perkinson2018].
+- Offshore in winter, mean temperature fell to 66 °F (19 °C) in Feb; only 2.2% of records were below 64.4 °F (18 °C) [jensen2020].
+- Cobia leave nearshore and estuarine water when it drops below 68 °F (20 °C) in fall [perkinson2019].
+
+### Structure and bottom type
+- Strong structure association (wrecks, artificial reefs, markers, buoys) per prior-round sources; a cobia distribution model is temperature-led [crear2020; not re-read].
+
+### Fronts, water color, current
+- Summer upwelling off Canaveral (Aug 2015 and 2016) cooled the water about 4-5 °F (2-3 °C), and detections **rose** during those events [perkinson2018].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- ECF (Canaveral): detections peak in late fall-winter (Jan-Feb), low in summer and early fall; fish move south in spring, return Jul-Aug, often absent Sep-Oct [perkinson2018].
+- SE (St Lucie/Jupiter): detections peak Mar-May [perkinson2018].
+- KEYS: 60% of tagging events Dec-Mar [perkinson2019]; east-coast fish arrive mostly Apr-early May [perkinson2018].
+- SW/BIGBEND/PAN: Gulf recaptures peak in April, 84% in Apr-Sep [perkinson2019]; northbound in spring, southbound in fall [friess2021].
+- Movements: 7 of 38 St Lucie/Jupiter fish reached the Keys (~250 mi); 2 reached Tampa (~500 mi) [perkinson2018].
+- NE: nothing Florida-specific.
+
+### Spawning
+- App: Mar-Aug in Florida, Apr-Sep in the northern Gulf (not re-checked this round).
+
+### Forage
+- Crabs, squid, eels and small fish (app list; nothing new).
+
+### Fishing implications
+- Time the east coast by region: Canaveral in winter, Jupiter in spring, Keys in Apr-May [perkinson2018].
+- In winter, try deeper offshore wrecks and reefs around 100 ft [jensen2020].
+- Summer upwelling on the east coast does not push cobia away; detections went up [perkinson2018].
+
+
+### Sources
+- [perkinson2018] Perkinson M, Darden T, Denson MR, Brenkert K, Reyier E, Whittington J, Young J. 2018. Determining the stock boundary between South Atlantic and Gulf of Mexico managed stocks of cobia through the use of telemetry and population genetics. NOAA CRP final report; SEDAR58-RD22. https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics (agency; verified this round: yes)
+- [jensen2020] Jensen DR, Graves JE. 2020. Movements, habitat utilization, and post-release survival of cobia that summer in Virginia waters assessed using pop-up satellite archival tags. Anim Biotelem 8:24. doi:10.1186/s40317-020-00212-0 (peer_reviewed; verified this round: yes)
+- [friess2021] Friess C, Lowerre-Barbieri SK, Poulakis GR, Hammerschlag N, et al. 2021. Regional-scale variability in the movement ecology of marine fishes revealed by an integrative acoustic tracking network. MEPS 663:157-177. doi:10.3354/meps13637 (peer_reviewed; verified this round: yes)
+- [perkinson2019] Perkinson M et al. 2019. Cobia stock structure and movement. Fish Bull 117(3):220-233. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf (peer_reviewed; verified this round: no, confirmed 2026-12-17)
+- [crear2020] Crear DP, Watkins BE, Saba VS, Graves JE, Jensen DR, Hobday AJ, Weng KC. 2020. Contemporary and future distributions of cobia. Divers Distrib 26:1002-1015. doi:10.1111/ddi.13079 (peer_reviewed; verified this round: no, exists only)
+- [pw_review] / [backcheck] Project reviews offshore-review/pelagic_weights.md and BACKCHECK.md, 2026-12-18. (academic_other; internal)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 10-130 / 390; confidence medium |
+| Seasonal depth (Mar, Apr, May) | core 10-60 ft: Spring: nearshore wrecks, reefs and markers in 20-60 ft while the run passes. |
+| Seasonal depth (Jun, Jul, Aug, Sep) | core 30-110 ft: Summer: wrecks and reefs in 30-110 ft (Panhandle wrecks 80-100 ft; NE Florida 60-115 ft when upwelling cools the beach). |
+| Seasonal depth (Oct, Nov) | core 40-90 ft: Fall: wrecks and markers along the migration path in 40-90 ft. |
+| Seasonal depth (Jan, Feb, Dec) | core 50-150 ft: Winter: deeper wrecks and reefs (telemetry mean about 105 ft, rarely below 64 F water). |
+| Water temp °F (min / best / max) | 64.4 / 68-84.2 / 90.5; cold kill -; confidence medium |
+| Weights | sst 0.4, chl 0.05, depth 0.1, struct 0.45 |
+| Structure | prefers vessel, charted_wreck, reef_modules, concrete, metal, wellhead, obstruction; reach 1.5 nm |
+| Water color (chlorophyll) | prefers [0.2, 2.0] mg/m³, edge weight 0 |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 |
+| ECF | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.5 | 0.6 | 0.6 | 0.3 | 0.4 | 0.6 | 0.8 |
+| SE | 0.6 | 0.7 | 0.8 | 0.8 | 0.7 | 0.3 | 0.2 | 0.2 | 0.2 | 0.3 | 0.5 | 0.6 |
+| KEYS | 0.9 | 0.9 | 0.8 | 0.7 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.3 | 0.6 | 0.8 |
+| SW | 0.3 | 0.3 | 0.6 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.5 | 0.3 |
+| BIGBEND | 0.1 | 0.1 | 0.2 | 0.7 | 0.9 | 0.8 | 0.6 | 0.5 | 0.6 | 0.7 | 0.2 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 |
+
+NE: peak Jun; shown 7/12 months; ECF: peak Jan, Feb, Dec; shown 9/12 months; SE: peak Mar, Apr; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 7/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 5/12 months.
+
+### What the card says (why)
+
+- **sst:** Florida-tagged cobia were mostly in 68-86°F water, best around 68-84°F, and rarely in water below about 64°F.
+- **front:** Temperature breaks help a little because they gather bait.
+- **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
+- **depth:** Spring 10-60 ft, summer 30-110 ft, fall 40-90 ft, winter deeper (50-150 ft, sometimes much deeper).
+- **structure:** Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher.
+- **season:** Winter off Cape Canaveral and in the Keys, a spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs.
+
+**Forage:**
+- all year: crabs, squid, eels, small fish
+
+### Techniques in the app
+
+- Mar, Apr, May, PAN, BIGBEND, NE, ECF, SW (medium): Spring run: sight-cast a bucktail jig, plastic eel or live bait to cobia cruising the beach or riding rays and turtles. Cast between the ray and your boat, never at the ray. Check markers and nearshore wrecks too.
+- Jun, Jul, Aug, Sep, all regions (medium): Summer: anchor or hold up-current of a wreck or reef, chum, and freeline live menhaden, pinfish or cigar minnows. Keep a pitch bait or jig ready for fish that come up to look.
+- Oct, Nov, all regions (medium): Fall: jig wrecks and channel markers along the migration path and sight-cast to fish as they pass.
+- Jan, Feb, Dec, KEYS, SE, ECF, NE (medium): Winter: chum on wrecks and reefs, bottom-jig a 3/4 to 4 oz bucktail tipped with squid or a pinfish, or fish live bait on the bottom. In the Keys check Gulf-side wrecks and the color change.
+
+**Release tip:** Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.
+
+**Caveats:** East-coast monthly patterns and the temperature range come from Florida acoustic tagging (70 fish), which only sees fish near receivers. NE Florida winter fishing rests on one magazine report. The Panhandle spring run has been weaker since about 2014.
+
+**Season note:** These arrays are for cobia on structure (wrecks, reefs, markers, rigs). The spring beach run with rays has its own layer: data/cobia-run.json.
+
+**Rules-file sources:** [perkinson2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf); [crear2020](https://repository.library.noaa.gov/view/noaa/37497/noaa_37497_DS1.pdf); [gottesman2024](https://sedarweb.org/documents/sedar-95-rd07-investigating-the-seasonal-migration-of-cobia-rachycentron-canadum-and-the-influence-of-temperature-on-movement-ecology); [ifas_franklin_cobia](https://blogs.ifas.ufl.edu/franklinco/2021/03/10/cobia-an-amazing-fish-and-fishery-for-north-florida/); [ifas_escambia_cobia](https://blogs.ifas.ufl.edu/escambiaco/2022/07/08/ling-of-the-florida-panhandle-or-should-i-say-cobia-of-the-florida-panhandle/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [sedar95_rd07](https://sedarweb.org/documents/sedar-95-rd07-investigating-the-seasonal-migration-of-cobia-rachycentron-canadum-and-the-influence-of-temperature-on-movement-ecology); [cobia_run_2026](https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/); [perkinson2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics)
+
+### Cobia beach run layer
+
+`data/cobia-run.json` (per-region monthly status, depth band, distance off the beach, start temperature, sources) and `data/cobia-run.png` built by `tools/build_cobia_run.py`. Rebuild the PNG after changing depth or distance values.
+
+## Changes made to this fish
+
+- 2026-12-18 [#11](https://github.com/samhawkins29/hotspot-fishing-map/pull/11): Species now means cobia on reefs and wrecks; the spring beach run is its own layer (data/cobia-run.json, data/cobia-run.png). Why: the run is a beach-band sight fishery the hot spot grid didn't show.
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, structure, weights, depth by month, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 23/34 before, 50/50 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst 66.2/69.8/80.6/91.4 -> 64.4/68.0/84.2/90.5F (Florida telemetry: most detections 20-30C, range 18.3-32.4C; replaces Chesapeake optimum); ECF/SE/KEYS seasons from Florida acoustic detections (Canaveral Jan-Feb peak, Sep-Oct absence; St Lucie/Jupiter Mar-May peak; Keys Apr-May arrivals) (perkinson2018). weights {'sst': 0.35, 'front': 0.05, 'chl': 0.05, 'depth': 0.15, 'struct': 0.4} -> {'sst': 0.4, 'front': 0.0, 'chl': 0.05, 'depth': 0.1, 'struct': 0.45}
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "cobia"` (source of truth)
+- Beach run: `data/cobia-run.json`, `data/cobia-run.png`, `tools/build_cobia_run.py`
+- Science round patch: `tools/science_2026_12/changelog.json` → `cobia`
+- Science summary (project files): `hotspots/science/species/cobia.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/coastal_pelagic.md`
+  - `hotspots/science/evidence/new_sharks_inshore.md`
+  - `hotspots/science/offshore-review/pelagic_depth_location.md`
+  - `hotspots/science/offshore-review/pelagic_weights.md`
+  - `hotspots/realism-2026-12-18/claims_atl.txt`
+  - `hotspots/realism-2026-12-18/claims_gulf.txt`
+  - `hotspots/realism-2026-12-18/claims_south.txt`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/realism-2026-12-18/evidence_south.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_rules.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_scoring.md`
+  - `hotspots/audit-2026-12-18/findings/coastal_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/coastal_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/gapfill_pelagics.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+  - `hotspots/reports/Florida fish hot spot habitat rules.md`
+  - `hotspots/science/BACKCHECK.md`
+  - `hotspots/science/CHANGES.md`
+  - `hotspots/audit-2026-12-18/backcheck.md`
+<!-- live:end -->

@@ -1,0 +1,142 @@
+# Florida pompano (*Trachinotus carolinus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/florida_pompano.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Pompano are surf and pass fish of sandy beaches, oyster bars and grass beds, often in murky water, with spring and fall runs along the beaches. New FWC work shows they spawn near beaches and passes over a long season, not only far offshore. They are a high-salinity, cold-sensitive fish.
+
+### Habitat and depth
+- Sandy beaches, oyster bars and grass beds, often in turbid water, as deep as 130 ft [fwc_tampa].
+- Juveniles use gently sloping sandy surf zones; adults use low-energy sand or mud beaches and shallow tidal flats; some caught at about 200 ft (60 m) in DeSoto Canyon [gilbert1986].
+- Adults prefer 28-37 ppt and rarely enter brackish water [gilbert1986].
+
+### Water temperature (all from one 1986 report, partly pond-reared fish)
+- Tampa Bay range 63-90°F (17-32°C); below 59°F (15°C) unfavorable [gilbert1986].
+- Lab stress near 54°F (12.2°C); near-total mortality at about 51.4°F (10.8°C) [gilbert1986].
+- Juveniles leave beaches when water falls below 66°F (19°C) [gilbert1986].
+- The report's 82-90°F "preference" would put the peak in midsummer, which does not match Florida's spring and fall runs; the 2026-12-17 cross-check advised a broad optimum instead. No newer Florida temperature study was found.
+
+### Structure and bottom type
+- Sand beaches and troughs, oyster bars, grass beds [fwc_tampa]. No source ties pompano to artificial structure.
+
+### Fronts, water color, current
+- Often in turbid water [fwc_tampa]. Oxygen stress at 3 ppm, death at 2.5 ppm [gilbert1986].
+
+### Where and when in Florida
+- All coasts. App season arrays (mixed basis): spring and fall peaks in NE, ECF, SW, BIGBEND, PAN; winter peak in SE; low in KEYS.
+- Juveniles reach Florida beaches mid-Apr to mid-May, with more waves into late Oct or early Dec [gilbert1986].
+- Winter pompano in ICW channels and passes is angler knowledge, not verified.
+
+### Spawning
+- Mature females in every month except November, mostly Feb-Jul; peak spring to early summer [fwc_pomp_res].
+- Fish within 24 h of spawning were taken in Apr, May, Jul and Sep, 8 am-4 pm, **near beaches and passes**; spawning "may occur nearly year-round" and may be "more inshore than previously thought" [fwc_pomp_res].
+- Older view: ripe fish at 177-197 ft (54-60 m) near DeSoto Canyon, larvae up to 15 mi (24 km) offshore [gilbert1986].
+- 50% of females mature at age 1 (12-13 in / 300-325 mm FL), all by age 3 [fwc_pomp_res].
+
+### Forage
+- Sand fleas (mole crabs), small clams, shrimp (app list; not re-sourced).
+
+### Fishing implications
+- Spring and fall: surf troughs, beaches and passes, especially in water between about 66°F and the low 80s°F [gilbert1986; estimate for the upper end].
+- Murky surf is not a reason to skip a beach [fwc_tampa].
+- Cold fronts that drop surf water below 66°F push young fish off the beach [gilbert1986].
+
+
+### Sources
+- [fwc_pomp_res] FWC FWRI. Florida pompano research (Gulf coast reproduction and age study). https://myfwc.com/research/saltwater/fish/pompano-permit/research/ (agency; verified this round: yes)
+- [gilbert1986] Gilbert CR 1986. Species profiles: Florida pompano. USFWS Biological Report 82(11.42). https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf (agency; verified this round: no, verified 2026-12-17)
+- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 0 / 1-15 / 60; confidence medium |
+| Water temp °F (min / best / max) | 59 / 68-86 / 95; cold kill 51.4; confidence medium |
+| Weights | sst 0.4, front 0.05, depth 0.4, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Feb, Mar, Apr, May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.2 | 0.2 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.5 | 1 | 1 | 0.2 |
+| ECF | 0.6 | 0.6 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 1 | 1 |
+| SE | 0.9 | 0.9 | 0.9 | 0.7 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.9 |
+| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SW | 0.6 | 0.6 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 | 0.6 |
+| BIGBEND | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 | 0.3 | 0.3 | 0.9 | 0.9 | 0.9 | 0.3 |
+| PAN | 0.1 | 0.1 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.1 |
+
+NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: not shown; SW: peak Mar, Apr, Oct, Nov; shown 8/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 9/12 months.
+
+### What the card says (why)
+
+- **sst:** Best in about 68-86°F water; below about 59°F the beaches go quiet, and near 51°F is deadly.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 1-15 ft of water.
+- **structure:** Not tied to bottom structure in this map.
+- **season:** Spring and fall beach runs, and winter in southeast Florida; small pompano leave the beaches when water drops below about 66°F.
+
+**Forage:**
+- all year: sand fleas (mole crabs), small clams, shrimp
+
+### Techniques in the app
+
+- -, all regions (low): Surf fish sand fleas or small jigs in the troughs; pompano are often in turbid water.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** A broad temperature range is used; the spring and fall runs come from the season calendar, not from temperature.
+
+**Cold rule:** {"stress_c": 12.2, "lethal_c": 10.8, "rule": "Stress near 12.2 C; near-total lab mortality at ~10.8 C; juveniles leave beaches below 19 C."}
+
+**Rules-file sources:** [gilbert1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [fwc_pomp_res](https://myfwc.com/research/saltwater/fish/pompano-permit/research/)
+
+### Inshore grid rules (`data/inshore-rules.json`)
+
+- Habitat: inlet 1, channel_edge 0.8, seagrass 0.6, bridges 0.6, oyster 0.5, hard_structure 0.4, docks 0.3, marsh_edge 0.1
+- Depth ft: 1 / 3-10 / 30; cold trigger 62 °F; confidence medium
+- Jan, Feb, Dec: In cold weather pompano drop into deeper channels and passes.
+- Mar, Apr, May, Oct, Nov: Spring and fall runs push pompano through inlets and onto sandy edges of grass flats near passes.
+
+## Changes made to this fish
+
+- 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
+- 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 39/46 before, 46/46 after).
+- 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning contradicted: Apr-Jun,Sep-Oct -> Feb-Sep (peak Mar-Jun), near beaches and passes (fwc_pomp_res).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "florida_pompano"` (source of truth)
+- Inshore grid rules: `data/inshore-rules.json` → `species.florida_pompano`
+- Science round patch: `tools/science_2026_12/changelog.json` → `florida_pompano`
+- Science summary (project files): `hotspots/science/species/florida_pompano.md`
+- Audit result (project files): `hotspots/audit-2026-12-18/species-pass-fail.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/inshore.md`
+  - `hotspots/realism-2026-12-18/evidence_atl.md`
+  - `hotspots/realism-2026-12-18/evidence_data.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/crosscheck_round1.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/inshore_flats_fish.md`
+  - `inshore/inshore-habitat-research-notes.md`
+  - `hotspots/science/CHANGES.md`
+<!-- live:end -->
