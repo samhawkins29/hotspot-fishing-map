@@ -207,8 +207,8 @@ def inshore(I):
 
 
 def main():
-    hot = json.load(open(HOT))
-    ins = json.load(open(INS))
+    hot_raw, ins_raw = open(HOT).read(), open(INS).read()
+    hot, ins = json.loads(hot_raw), json.loads(ins_raw)
     S = {s['id']: s for s in hot['species']}
     offshore(S)
     inshore(ins)
@@ -230,10 +230,10 @@ def main():
     print('\n'.join(log) if log else 'Nothing to change (already applied).')
     if not CHECK:
         with open(HOT, 'w') as fh:
-            json.dump(hot, fh, indent=1, ensure_ascii=False)
+            json.dump(hot, fh, indent=1, ensure_ascii='\\u' in hot_raw)  # keep the file's existing escaping
             fh.write('\n')
         with open(INS, 'w') as fh:
-            json.dump(ins, fh, indent=1, ensure_ascii=False)
+            json.dump(ins, fh, indent=1, ensure_ascii='\\u' in ins_raw)
             fh.write('\n')
 
 
