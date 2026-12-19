@@ -11,6 +11,7 @@ import { initBreaks } from './breaks.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
+import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
@@ -260,7 +261,9 @@ map.on('load', async () => {
       beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
       getInputs: async () => {
         const r = await sat.getHotspotInputs();
+        const mi = await loadModInputs(r.manifest); // SST history and red tide samples (written modifiers)
         return {
+          sstHist: mi.sstHist, sstDate: r.sst?.time ? String(r.sst.time).slice(0, 10) : null, redTide: mi.redTide,
           sst: r.sst?.grid || null,
           front: r.front?.grid || null,
           chl: r.chl?.grid || null,
@@ -287,6 +290,11 @@ map.on('load', async () => {
         hotspots,
         beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
         getSST: async () => (sat ? (await sat.getHotspotInputs()).sst?.grid || null : null),
+        getModInputs: async () => {
+          if (!sat) return null;
+          const r = await sat.getHotspotInputs();
+          return { ...(await loadModInputs(r.manifest)), sstDate: r.sst?.time ? String(r.sst.time).slice(0, 10) : null };
+        },
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
     initTopSpots(map, {

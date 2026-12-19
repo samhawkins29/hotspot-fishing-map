@@ -143,6 +143,11 @@ export async function initHotspots(map, opts = {}) {
       msg[k] = g && g.data ? { ...g, data: g.data.slice() } : null;
       if (msg[k]) transfer.push(msg[k].data.buffer);
     }
+    // written modifiers (js/modifiers.js): daily SST history, date of the SST in use, red tide samples
+    msg.sstHist = (inp.sstHist || []).filter((h) => h?.grid?.data).map((h) => ({ date: h.date, grid: { ...h.grid, data: h.grid.data.slice() } }));
+    msg.sstHist.forEach((h) => transfer.push(h.grid.data.buffer));
+    msg.sstDate = inp.sstDate || null;
+    msg.redTide = inp.redTide || null;
     await call(msg, transfer);
     inputsLoaded = true;
   }
@@ -182,6 +187,10 @@ export async function initHotspots(map, opts = {}) {
     if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
     return h;
   }
+  // written modifier notes (cold stress, red tide, upwelling, tarpon arrival, mullet run)
+  function modNotesHTML(notes) {
+    return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
+  }
   function rulesLine() {
     return `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
@@ -191,7 +200,7 @@ export async function initHotspots(map, opts = {}) {
     const ids = [...state.selected].filter((id) => !skip || !skip.includes(id));
     if (!ids.length) return null;
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
-    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
+    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     if (!shown.length && !info.length) return null;
     let h = '<div class="hs">';
@@ -207,8 +216,9 @@ export async function initHotspots(map, opts = {}) {
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
         if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       }
+      h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
-      h += speciesCardExtras(sp, res.region, state.month, p.cold);
+      h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';
     }
     for (const sp of info) {

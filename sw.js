@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v14-ledge-1';
+const VERSION = 'v14-ledge-1-mods';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -38,6 +38,7 @@ const SHELL_FILES = [
   'js/topspots.js',
   'js/safety.js',
   'js/hotspot-engine.js',
+  'js/modifiers.js',
   'js/inshore.js',
   'js/cobia-run.js',
   'manifest.webmanifest',

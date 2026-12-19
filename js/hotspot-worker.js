@@ -1,6 +1,8 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
 import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hotspot-engine.js';
 import { breakStrength } from './ledge.js';
+import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
+import { INLETS } from './inlets.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
@@ -14,6 +16,10 @@ const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0 };
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
 const structCache = new Map();
+// written modifiers (js/modifiers.js): yesterday's SST and the 1-3 day SST drop (daily blend
+// history), the red tide bloom footprint and the fall mullet run zone (inlets and beaches)
+const hist = { prev: null, prevMap: null, drop: null, dropMap: null };
+let redTide = null, mullet = null;
 
 function mapGrid(g) {
   // nearest source index for each GRID cell (-1 = outside)
@@ -66,6 +72,7 @@ function init(msg) {
     }
   }
   ({ dSteep, dBreak } = slopeDistances(msg.rules.scoring?.slope || {}));
+  mullet = mulletZone(C.mods, GRID, depthCell, INLETS);
 }
 
 // Bathymetric slope from the depth grid (ft per nm), then distance (nm) from every cell
@@ -156,6 +163,14 @@ function setInputs(msg) {
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
   rasterLedgeBreaks(msg.ledgeBreaks || []);
+  setModInputs(msg);
+}
+
+function setModInputs(msg) {
+  const h = sstHistoryFields((msg.sstHist || []).map((x) => ({ date: x.date, grid: fillGaps(x.grid) })), msg.sstDate, C.mods.up.max_days);
+  hist.prev = h.prev; hist.prevMap = h.prev ? mapGrid(h.prev) : null;
+  hist.drop = h.drop; hist.dropMap = h.drop ? mapGrid(h.grid) : null;
+  redTide = msg.redTide ? redTideMask(msg.redTide, C.mods, GRID) : null;
 }
 
 // Distance from every GRID cell (within LEDGE_REACH_NM) to the nearest ledge-break line,
@@ -209,6 +224,10 @@ function envAt(i, x, y, env) {
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
   if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
   env.chlAgeDays = inputs.chlAgeDays;
+  env.sstPrevF = hist.prevMap && (j = hist.prevMap[i]) >= 0 ? hist.prev.data[j] : NaN;
+  env.sstDropF = hist.dropMap && (j = hist.dropMap[i]) >= 0 ? hist.drop[j] : NaN;
+  env.redTide = redTide ? redTide[i] : 0;
+  env.mullet = mullet ? mullet[i] : 0;
   return env;
 }
 

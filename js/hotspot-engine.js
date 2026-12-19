@@ -6,6 +6,8 @@
 // SST, front, chlorophyll, depth and structure factors, scaled to 0..100.
 // Scores are relative habitat suitability, not catch predictions.
 
+import { compileModifiers, modMult } from './modifiers.js';
+
 export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
 
 const CONF_NAMES = ['low', 'medium', 'high'];
@@ -89,7 +91,9 @@ export function compileRules(rules) {
     };
   });
   const ra = rules.region_assignment || {};
+  const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
   return {
+    mods,
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
@@ -274,7 +278,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
 
   let gateLethal = 1;
   if (sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal) gateLethal = depth > C.coldRefugeFt ? 0.5 : 0;
-  if (gateLethal === 0) return null;
+  if (gateLethal === 0 && !detail) return null; // the card still explains the cold-kill warning
 
   if (sp.w.sst > 0) {
     if (Number.isFinite(sstC)) {
@@ -342,12 +346,15 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   let ledgeK = 0;
   const lb = sp.ledgeBreak;
   if (lb && env.dLB <= lb.maxNm && env.sLB > 0) ledgeK = env.sLB * Math.exp(-Math.max(0, env.dLB - 0.25) / lb.decayNm);
-  const score = Math.min(100, Math.round(100 * season * gateLethal * hsi * (1 + (lb ? lb.bonus : 0) * ledgeK)));
+  // written modifiers (tarpon arrival, upwelling, cold snap, red tide, mullet run): 1 when their inputs are missing
+  const mo = detail ? { notes: [], cold: false } : null;
+  const modK = modMult(C.mods, sp, env, month, sstC, depth, C.coldRefugeFt, mo);
+  const score = Math.min(100, Math.round(100 * season * gateLethal * hsi * (1 + (lb ? lb.bonus : 0) * ledgeK) * modK));
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf };
-  return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, conf, season, gateLethal, modK, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
@@ -409,5 +416,8 @@ export function explainParts(C, sp, r) {
     limiting: limits.length ? limits.join('; ') : null,
     season: raw.why?.season || '',
     cold: r.gateLethal < 1,
+    // written modifier notes (js/modifiers.js); the cold-kill warning already covers cold stress
+    notes: (r.modNotes || []).filter((n) => !(r.gateLethal < 1 && n.id === 'cold')),
+    coldStress: !!r.coldStress,
   };
 }
