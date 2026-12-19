@@ -40,8 +40,11 @@ from fetch_satellite import (  # noqa: E402
 
 AOML = "https://cwcgom.aoml.noaa.gov/erddap"
 # preferred first: 7-day composite (fewer cloud gaps), then the 1-day field
-DATASETS = [("noaa_aoml_atlantic_oceanwatch_AFAI_7D", "7-day composite"),
-            ("noaa_aoml_atlantic_oceanwatch_AFAI_1D", "1-day")]
+# 1-day first: the 3- and 7-day products are cumulative (they keep the highest reading), which
+# piles up sensor noise into fake "weed" (Dec 19 2026: a third of clear water flagged).
+DATASETS = [("noaa_aoml_atlantic_oceanwatch_AFAI_1D", "1-day"),
+            ("noaa_aoml_atlantic_oceanwatch_AFAI_3D", "3-day composite"),
+            ("noaa_aoml_atlantic_oceanwatch_AFAI_7D", "7-day composite")]
 VAR = "AFAI"
 
 AFAI_THRESHOLD = 1.79e-4   # Wang & Hu 2016: ~1% Sargassum cover
@@ -49,7 +52,9 @@ AFAI_FULL = 1.79e-3        # ~10% cover = density index 1
 MIN_INDEX = 0.2            # floor for any detected pixel so thin lines still show
 SHALLOW_FT = 66            # same as the coastal chlorophyll mask: AFAI not trusted inside
 BG_BLOCK = 17              # background median block, pixels (~25 km at 0.015 deg)
-MAX_DETECT_FRAC = 0.2      # more than this share of clear water "detected" = bad units/scene
+MAX_DETECT_FRAC = 0.05     # more than this share of clear water "detected" = noisy or bad scene: skip it
+NOISE_K = 4.0              # anomaly must also beat NOISE_K x the scene's robust noise level (MAD)
+MIN_BLOB = 4               # smallest weed patch kept, native pixels (drops speckle)
 MAX_AGE_DAYS = 10          # older than this and the app (and the restore step) ignore it
 FILL_DAYS = 2              # 1-day dataset: fill cloud gaps from up to this many earlier days
 
@@ -134,19 +139,23 @@ def density_index(afai, shallow=None):
         valid &= ~shallow
     a = np.where(valid, afai, np.nan)
     anom = a - background(a)
-    near_cloud = ndimage.binary_dilation(~np.isfinite(afai), iterations=1)
-    det = valid & ~near_cloud & (np.nan_to_num(anom, nan=-1) > AFAI_THRESHOLD)
+    near_cloud = ndimage.binary_dilation(~np.isfinite(afai), iterations=2)
+    ok = valid & ~near_cloud & np.isfinite(anom)
+    # noise floor: robust spread of the anomaly over clear water (weed is rare, so this is the noise)
+    sigma = 1.4826 * float(np.nanmedian(np.abs(anom[ok] - np.nanmedian(anom[ok])))) if ok.sum() > 100 else 0.0
+    thr = max(AFAI_THRESHOLD, NOISE_K * sigma)
+    det = ok & (np.nan_to_num(anom, nan=-1) > thr)
     # drop isolated single pixels (noise); keep thin lines (8-connected)
     if det.any():
         lab, n = ndimage.label(det, structure=np.ones((3, 3)))
         sizes = ndimage.sum(det, lab, index=np.arange(1, n + 1))
         keep = np.zeros(n + 1, bool)
-        keep[1:] = sizes >= 2
+        keep[1:] = sizes >= MIN_BLOB
         det = keep[lab]
     clear = int((valid & ~near_cloud).sum())
     if clear > 1000 and det.sum() > MAX_DETECT_FRAC * clear:
-        raise ValueError(f"{int(det.sum())} of {clear} clear pixels flagged: AFAI units or scene look wrong")
-    d = np.clip((np.nan_to_num(anom) - AFAI_THRESHOLD) / (AFAI_FULL - AFAI_THRESHOLD), 0, 1)
+        raise ValueError(f"{int(det.sum())} of {clear} clear pixels flagged (threshold {thr:.2e}): scene too noisy, skipped")
+    d = np.clip((np.nan_to_num(anom) - thr) / max(AFAI_FULL - thr, 1e-4), 0, 1)
     d = np.where(det, np.maximum(d, MIN_INDEX), 0.0).astype("f4")
     # widen lines by one pixel (~1 mile) so a weedline 1 pixel wide still registers after regrid
     d = ndimage.grey_dilation(d, size=(3, 3))
@@ -218,7 +227,7 @@ def main():
             if age > MAX_AGE_DAYS:
                 raise RuntimeError(f"newest {times[-1][:10]} is older than {MAX_AGE_DAYS} days")
             desc = aoml_lat_desc(ds)
-            use = times[-1:] if ds.endswith("_7D") else times[-(FILL_DAYS + 1):]
+            use = times[-(FILL_DAYS + 1):] if ds.endswith("_1D") else times[-1:]
             dens = []
             lat = lon = None
             for t in reversed(use):  # newest first
@@ -245,7 +254,7 @@ def main():
             fname = write(os.path.join(a.out, f"sargassum_{tag}.bin"), enc)
             seen = int(((enc > 0) & (enc != 255)).sum())
             manifest["products"]["sargassum"] = {
-                "label": "Weedlines (Sargassum)", "kind": "sargassum", "grid": "chl", "max_age_days": MAX_AGE_DAYS,
+                "label": "Weedlines (Sargassum)", "kind": "sargassum", "grid": "chl", "max_age_days": MAX_AGE_DAYS, "version": 2,
                 "source": f"USF Alternative Floating Algae Index, {label} (NOAA AOML ERDDAP {ds}); "
                           f"weed = AFAI anomaly > {AFAI_THRESHOLD:g} (Wang & Hu 2016)",
                 "items": [{"date": use[-1][:10], "time": use[-1], "file": fname, "cells": seen,

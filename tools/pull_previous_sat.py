@@ -1,86 +1,116 @@
 #!/usr/bin/env python3
-"""If today's satellite fetch failed, copy the last good data/sat from the live site
-so a deploy never wipes out the data the app already had."""
-import argparse, datetime as dt, json, os, sys, urllib.request
+"""Keep the last good satellite data when today's download fails.
+
+For every product (SST, chlorophyll, Gulf Stream, weedlines, ...) that this run could not build,
+copy the last good copy back so a deploy never wipes out data the app already had. Sources, in order:
+  1. the live site (--site), i.e. what the app is serving right now;
+  2. a local cache of earlier builds (--cache, kept by actions/cache in the workflow), which still
+     has products the live site lost after several failed runs in a row.
+Old copies are restored as they are, with their real dates; the app labels them "out of date"
+and does not use stale weedlines for scoring (js/satellite.js).
+"""
+import argparse, json, os, shutil, sys, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--site", required=True)
 ap.add_argument("--out", default="data/sat")
+ap.add_argument("--cache", default="", help="folder with an earlier build's data/sat (optional)")
 a = ap.parse_args()
-base = a.site.rstrip("/") + "/data/sat/"
 os.makedirs(a.out, exist_ok=True)
+base = a.site.rstrip("/") + "/data/sat/"
 
 
-def get(name):
+def live_get(name):
     with urllib.request.urlopen(base + name, timeout=120) as r:
         return r.read()
 
 
-# stand-alone files outside the manifest (buoy wind, tide predictions): keep the last good copy
-for extra in ("wind_latest.json", "tides_latest.json"):
-    dest = os.path.join(a.out, extra)
-    if not os.path.exists(dest):
+def cache_get(name):
+    with open(os.path.join(a.cache, name), "rb") as f:
+        return f.read()
+
+
+sources = [("live site", live_get)]
+if a.cache and os.path.isdir(a.cache):
+    sources.append(("build cache", cache_get))
+
+
+def fetch_any(name):
+    """First source that has the file -> (bytes, source name); raises if none."""
+    err = None
+    for label, get in sources:
         try:
-            open(dest, "wb").write(get(extra))
-            print("restored", extra)
-        except Exception as e:
-            print("skip", extra, e)
-
-try:
-    manifest = json.loads(get("manifest.json"))
-except Exception as e:
-    print("no previous manifest:", e)
-    sys.exit(0)
+            return get(name), label
+        except Exception as e:  # noqa: BLE001
+            err = e
+    raise err or FileNotFoundError(name)
 
 
-def too_old(prod):
-    """Products with max_age_days (e.g. sargassum: weed drifts) are not restored once stale."""
-    lim = prod.get("max_age_days")
-    items = prod.get("items") or []
-    if not lim or not items or not items[-1].get("date"):
-        return False
-    age = (dt.date.today() - dt.date.fromisoformat(items[-1]["date"][:10])).days
-    if age > lim:
-        print("not restoring stale", prod.get("label"), items[-1]["date"])
-        return True
-    return False
-
-
-mpath = os.path.join(a.out, "manifest.json")
-fresh = json.load(open(mpath)) if os.path.exists(mpath) else None
-if fresh is None:
-    fresh = manifest
-    wanted = [k for k in manifest.get("products", {}) if not too_old(manifest["products"][k])]
-    fresh["products"] = {k: manifest["products"][k] for k in wanted}
-else:
-    # only bring back products the fresh run could not build
-    wanted = [k for k in manifest.get("products", {}) if k not in fresh.get("products", {}) and not too_old(manifest["products"][k])]
-    for k in wanted:
-        fresh["products"][k] = manifest["products"][k]
-files = set()
-for k in wanted:
-    for it in manifest["products"][k].get("items", []):
-        for f in ("file", "age", "outline"):
-            if it.get(f):
-                files.add(it[f])
-ok = 0
-for f in sorted(files):
-    dest = os.path.join(a.out, f)
+# stand-alone files outside the manifest: keep the last good copy
+for extra in ("wind_latest.json", "tides_latest.json", "redtide_latest.json"):
+    dest = os.path.join(a.out, extra)
     if os.path.exists(dest):
         continue
     try:
-        open(dest, "wb").write(get(f))
-        ok += 1
-    except Exception as e:
-        print("skip", f, e)
-json.dump(fresh, open(mpath, "w"), indent=1)
-print(f"restored {len(wanted)} products, {ok} files from the live site")
+        data, src = fetch_any(extra)
+        open(dest, "wb").write(data)
+        print("restored", extra, "from the", src)
+    except Exception as e:  # noqa: BLE001
+        print("skip", extra, e)
 
-# red tide samples (tools/fetch_red_tide.py): keep the last good file if today's fetch failed
-rt = os.path.join(a.out, "redtide_latest.json")
-if not os.path.exists(rt):
+mpath = os.path.join(a.out, "manifest.json")
+fresh = json.load(open(mpath)) if os.path.exists(mpath) else None
+
+old = []  # (label, manifest, getter)
+for label, get in sources:
     try:
-        open(rt, "wb").write(get("redtide_latest.json"))
-        print("restored redtide_latest.json from the live site")
-    except Exception as e:
-        print("no previous redtide_latest.json:", e)
+        old.append((label, json.loads(get("manifest.json")), get))
+    except Exception as e:  # noqa: BLE001
+        print("no previous manifest from the", label, e)
+if not old:
+    sys.exit(0)
+
+if fresh is None:
+    fresh = {k: v for k, v in old[0][1].items() if k != "products"}
+    fresh["products"] = {}
+fresh.setdefault("products", {})
+for k in ("grids", "encoding"):
+    for _, m, _ in old:
+        if k in m:
+            for kk, vv in m[k].items():
+                fresh.setdefault(k, {}).setdefault(kk, vv)
+
+restored = 0
+for label, m, get in old:
+    for pid, prod in m.get("products", {}).items():
+        if pid in fresh["products"]:
+            continue
+        if pid == "sargassum" and prod.get("version", 1) < 2:
+            print(f"skip sargassum from the {label}: built by the old noisy method (Dec 19 2026)")
+            continue
+        prod = json.loads(json.dumps(prod))  # copy: optional extras may be dropped below
+        try:
+            for it in prod.get("items", []):
+                for f in ("file", "age", "outline"):
+                    name = it.get(f)
+                    if not name:
+                        continue
+                    dest = os.path.join(a.out, name)
+                    if os.path.exists(dest):
+                        continue
+                    try:
+                        open(dest, "wb").write(get(name))
+                    except Exception:  # noqa: BLE001
+                        if f == "file":
+                            raise
+                        it.pop(f)  # age map / cloud outline are optional extras
+        except Exception as e:  # noqa: BLE001
+            print(f"skip {pid} from the {label}: {e}")
+            continue
+        fresh["products"][pid] = prod
+        last = (prod.get("items") or [{}])[-1].get("date", "?")
+        print(f"restored {pid} (newest {last}) from the {label}")
+        restored += 1
+
+json.dump(fresh, open(mpath, "w"), indent=1)
+print(f"restored {restored} products")
