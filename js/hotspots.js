@@ -10,6 +10,7 @@
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+import { rulesBlock } from './fishrules.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -135,7 +136,7 @@ export async function initHotspots(map, opts = {}) {
   async function pushInputs() {
     let inp = {};
     try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
-    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0 };
+    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [] };
     const transfer = [];
     for (const k of ['sst', 'front', 'chl', 'edge']) {
       const g = inp[k];
@@ -179,11 +180,12 @@ export async function initHotspots(map, opts = {}) {
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+    h += rulesBlock(sp.id, region);
     if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
     return h;
   }
   function rulesLine() {
-    return `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
+    return `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
 
   async function explainAt(lon, lat, skip = null) {

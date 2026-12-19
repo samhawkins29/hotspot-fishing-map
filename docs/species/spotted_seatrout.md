@@ -143,7 +143,7 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: peak all year; SW: p
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 72/72 before, 72/72 after).
-- 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32) **(PR open, not live yet)**: NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges.
+- 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges.
 
 ## Where the data lives
 

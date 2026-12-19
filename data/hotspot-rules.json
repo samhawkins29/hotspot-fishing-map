@@ -640,7 +640,11 @@
    "max_distance_nm": 15,
    "evidence": "Descriptive and agency evidence (ICCAT manuals, Kraus et al. 2011 blue marlin, Teo & Block 2010 yellowfin, SAFMC dolphin-wahoo EFH-HAPCs); no Florida model gives a weight, so weights are 0.05-0.30. Thresholds come from the app depth grid (pelagic depth review, 2026-12-18)."
   },
-  "front_floor": "S_front = floor + (1 - floor) * F with species.front.floor (default 0.5). A cell with no front data gets max(floor, 0.5) and its confidence drops one level."
+  "front_floor": "S_front = floor + (1 - floor) * F with species.front.floor (default 0.5). A cell with no front data gets max(floor, 0.5) and its confidence drops one level.",
+  "ledge_break": {
+   "about": "Optional per-species boost where a temperature break (data/sat/breaks_latest.json: 3 F+ change within ~5 nm) crosses the shelf-edge ledge. Ledge = bottom 100-300 ft with bottom at least 120 ft deeper within ~3 nm, grown ~1 nm (js/ledge.js, from the app depth grid). The worker finds the distance d (nm) from each cell to the nearest ledge-break line and that break's strength s (0.6 at 3 F, 1.0 at 5 F+). K = s * exp(-max(0, d - 0.25) / decay_nm) within max_distance_nm. Score *= 1 + bonus * K (capped at 100). It is an interaction term: the weighted geometric mean already rewards a break and the drop separately, but the two together are the setup captains fish.",
+   "evidence": "NE Florida captains fish temperature breaks at the Ledge in winter (magazine, see wahoo front notes); local captain advice (Dec 2026) puts wahoo on 120-300 ft along the drop; SAFMC dolphin-wahoo EFH notes banks and shelf-edge features. No study gives a size for the interaction, so bonus is an estimate within the +/-30% modifier cap."
+  }
  },
  "species": [
   {
@@ -1246,6 +1250,13 @@
     "floor": 0.4,
     "notes": "Banks, humps and drop-offs (ICCAT manual; Sepulveda 2011 bank residency off Baja; SAFMC dolphin-wahoo EFH-HAPCs at the Point off Jupiter, Islamorada and Marathon Humps and the Keys Wall). Descriptive evidence only. Shelf-break target so the NE ledge/drop (150-300 ft) and the Keys humps both count; core band follows local captains (120-300 ft off Mayport) and the drop below it.",
     "weight": 0.2
+   },
+   "ledge_break": {
+    "bonus": 0.25,
+    "max_distance_nm": 2,
+    "decay_nm": 1,
+    "why": "Where a break runs over the drop, bait gets pinned between the edge and the ledge, and wahoo patrol right along it. NE Florida captains fish exactly this: winter breaks (like 75 to 73°F) at the Ledge in 150-300 ft.",
+    "notes": "Estimate (no study sizes the interaction). Requested by Samuel 2026-12-18."
    }
   },
   {

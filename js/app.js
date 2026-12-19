@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
+import { fishRulesReady, rulesSheetHTML } from './fishrules.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
@@ -8,11 +9,13 @@ import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
+import { initGulfStream } from './gulfstream.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
+import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 
 showSafetyNote();
 
@@ -115,7 +118,9 @@ function saveSettings() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch { /* storage full or blocked */ }
 }
 settings.layers = settings.layers || {};
+settings.basemap = { mode: 'chart', overlay: 0, lastPhoto: 'photo', ...(settings.basemap || {}) };
 for (const l of LAYERS) {
+  if (l.id === 'chart') continue; // the chart follows the base map picker (syncChart)
   const s = settings.layers[l.id];
   if (s) { l.on = !!s.on; l.opacity = typeof s.opacity === 'number' ? s.opacity : l.opacity; }
 }
@@ -225,10 +230,14 @@ function contourColorExpr(colors) {
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null;
+let basemap = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
+  basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); } });
+  if (basemap.mode !== 'chart') basemap.set(basemap.mode);
+  syncChart();
   applyAllLayers();
   applyContrast();
   loadData();
@@ -259,10 +268,13 @@ map.on('load', async () => {
           chl: r.chl?.grid || null,
           edge: r.edge?.grid || null,
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
+          // temperature breaks that cross the shelf-edge ledge (wahoo boost)
+          ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
         };
       },
     });
     hotspots.onChange(() => route?.schedule());
+    breaks?.onChange(() => hotspots?.refresh?.());
     try {
       cobiaRun = await initCobiaRun(map, {
         beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
@@ -299,6 +311,7 @@ map.on('load', async () => {
 // Trolling breaks (steep SST edges) and the automatic trolling route
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
+  gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -313,11 +326,11 @@ function initBreaksAndRoute() {
   let seen = null;
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); route.refreshSST(); }
+    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); gulfStream.refresh(m); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 async function loadData() {
@@ -376,6 +389,35 @@ function applyLayer(l) {
 }
 function applyAllLayers() { LAYERS.forEach(applyLayer); }
 
+// Base map: the chart is full strength in Chart mode; over a satellite photo it shows only as much as
+// the "Chart on top" slider says (0 = photo only).
+function syncChart() {
+  const l = LAYERS.find((x) => x.id === 'chart');
+  const mode = basemap?.mode || settings.basemap.mode;
+  l.on = mode === 'chart' || settings.basemap.overlay > 0;
+  l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
+  applyLayer(l);
+}
+function setBasemap(mode) {
+  settings.basemap.mode = mode;
+  if (mode !== 'chart') settings.basemap.lastPhoto = mode;
+  saveSettings();
+  basemap?.set(mode);
+  buildPanel();
+}
+function basemapItem() {
+  const mode = basemap?.mode || settings.basemap.mode;
+  return {
+    id: 'basemap', label: 'Base map', choices: BASEMAP_CHOICES, value: mode,
+    hint: basemap ? basemap.hint() : '',
+    keywords: 'base map satellite photo aerial imagery picture chart nautical noaa today clouds sentinel naip nasa',
+    opacity: settings.basemap.overlay, opacityLabel: 'Chart on top', showOpacity: mode !== 'chart',
+    note: 'Chart: NOAA nautical chart. Satellite: cloud-free photo (newest yearly Sentinel-2 mosaic, 10 m) with sharp USGS aerial photos when you zoom in close; clear water shows reefs, sand and shoals. Today: the latest NASA satellite pass (afternoon, 250 m), clouds included; good for mud lines, weed and water color. Depth lines, reefs, water temp and hot spots stay on top of any base map. Photos are cached as you view them.',
+    onChoose: (id) => setBasemap(id),
+    onOpacity: (x) => { settings.basemap.overlay = x; saveSettings(); syncChart(); },
+  };
+}
+
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
@@ -385,9 +427,16 @@ function satItem(it, extra = {}) {
 
 // Quick on-map buttons for the trolling breaks and the trolling route
 function syncQuick() {
+  $('#btn-basemap')?.setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
 }
+// quick chart <-> photo flip, wired only if the page has a #btn-basemap control
+$('#btn-basemap')?.addEventListener('click', () => {
+  const mode = (basemap?.mode || settings.basemap.mode) === 'chart' ? (settings.basemap.lastPhoto || 'photo') : 'chart';
+  setBasemap(mode);
+  syncQuick();
+});
 $('#btn-breaks').addEventListener('click', () => {
   if (!breaks) return;
   breaks.item.setOn(!breaks.item.on);
@@ -421,7 +470,7 @@ map.on('moveend', () => {
 });
 
 function buildPanel() {
-  const mapItems = LAYERS.map((l) => ({
+  const mapItems = LAYERS.filter((l) => l.id !== 'chart').map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
@@ -431,15 +480,19 @@ function buildPanel() {
     },
     onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
   }));
+  mapItems.unshift(basemapItem());
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
   })) : [];
 
-  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change', swatches: breaks.swatches,
+  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. Tap a line for details.' }));
+    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+  if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
+    hint: "Today's position, edges and current arrows",
+    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -524,6 +577,8 @@ $('#btn-rules').addEventListener('click', async () => {
     $('#rules-text').textContent = r.text;
     $('#rules-links').innerHTML = (r.links || []).map((l) =>
       `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+    await fishRulesReady;
+    $('#rules-live').innerHTML = rulesSheetHTML();
   } catch {
     $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
   }
@@ -668,7 +723,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-line', 'breaks-line-minor'].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -682,16 +737,17 @@ map.on('click', (e) => {
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
   const wpt = hits.find((f) => f.layer.id === 'gpx-icon');
   const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
-  const brk = hits.filter((f) => f.layer.id.startsWith('breaks-line')).sort((a, b) => b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
+  const brk = hits.filter((f) => f.layer.id.startsWith('breaks-')).sort((a, b) => !!b.properties.ledge - !!a.properties.ledge || b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk);
+  const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
-async function showInfo(at, structure, zone, hard, wpt, brk) {
+async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
@@ -710,7 +766,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
     html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
   }
-  if (brk && breaks) html += breaks.describe(brk.properties);
+  if (brk && breaks) html += breaks.describe(brk.properties, at);
+  if (gs && gulfStream) html += gulfStream.describe(gs, at);
   if (structure) html += structureHTML(structure.properties);
   if (zone) {
     const p = zone.properties;

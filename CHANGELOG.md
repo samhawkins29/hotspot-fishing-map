@@ -11,10 +11,35 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
+  the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
+  "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
+  emergency orders and NOAA bulletins for that fish. Every rules block says it is copied automatically and must be
+  confirmed in the FWC Fish Rules app or with FWC/NOAA. A GitHub Actions job (`fish-rules.yml`) re-reads the FWC and NOAA
+  pages every morning, updates `data/fish-rules.json`, redeploys the site, and opens a GitHub issue when rules change or
+  something can't be read, or when the hand-kept closed-season notes disagree with FWC. Rules sheet shows the last check date and recent notices; terms updated. SW v16-fishrules-1.
+  Why: Samuel wanted the app's rules and "closed season now" notes to stay correct automatically, with a clear reminder to
+  double-check so nobody relies on the app alone. This replaces the earlier "never show limits" rule.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
-- [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32) Jacksonville winter sheepshead, flounder and trout. **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so they scored as docks) and St Marys Entrance counts as an inlet; winter sheepshead and fall flounder crowd toward the jetties and inlets instead of piling up downtown and far up the St Johns; sheepshead show on nearshore reefs in Feb-Mar (NE depth to 90 ft, core 15-55 ft); flounder follow the Atlantic run (out Nov-mid Dec, offshore 50-120 ft Jan-Feb, back Mar-Apr; inshore only faint in Jan-Feb); Gulf flounder kept near inlets; NE trout scored on marsh, oyster, creek-mouth drop-offs and docks instead of seagrass (none mapped in NE Florida), with a 55°F+ inshore comfort band; NE-specific card text and techniques for all four fish; Naval Station and Coast Guard Station Mayport restricted areas never show as hot spots. New inshore rule keys: `season_by_region`, `why_by_region`, `sst_f_by_region`, seasonal `inlet_pull` and `replace_why`. SW v13-jax-inshore-1. **Why:** Samuel asked to focus on sheepshead and flounder around Jacksonville this winter, and to tailor trout to the local fishery; research and a back-check are in project files `hotspots/jax-inshore-2026-12-19/`.
+- [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
 - [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
+
+## 2026-12-19
+
+### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
+- **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so
+  they scored as docks), and St Marys Entrance counts as an inlet. Winter sheepshead and fall flounder crowd toward the jetties
+  and inlets instead of piling up downtown and far up the St Johns. Sheepshead show on nearshore reefs in Feb-Mar (NE depth to
+  90 ft, core 15-55 ft). Flounder follow the Atlantic run: out Nov to mid-Dec, offshore 50-120 ft in Jan-Feb, back Mar-Apr,
+  and only faint inshore in Jan-Feb. Gulf flounder stay near the inlets. NE trout score on marsh, oyster, creek-mouth
+  drop-offs and docks instead of seagrass (none is mapped in NE Florida), with a 55°F+ inshore comfort band. All four fish get
+  NE card text and techniques. Naval Station and Coast Guard Station Mayport restricted areas never show as hot spots.
+  New inshore rule keys: `season_by_region`, `why_by_region`, `sst_f_by_region`, seasonal `inlet_pull` and `replace_why`.
+  SW v17-jax-inshore-1.
+- **Why:** Samuel asked to focus on sheepshead and flounder around Jacksonville this winter and to tailor trout to the local
+  fishery. Research and back-check: project files `hotspots/jax-inshore-2026-12-19/`. No local report of flounder on the Jax
+  reefs in winter; Samuel and Ben have no evidence either way yet, so they show there faintly from tagging depth.
 
 ## 2026-12-18
 
@@ -26,7 +51,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
   default view.
 
-### Project docs, this changelog and the fish knowledge base — pending merge
+### Project docs, this changelog and the fish knowledge base (reached main through #28 and #30; PR #20 closed)
 - **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added
   `docs/species/`: one file per fish (85) with what we've learned, the values the app uses, every change made and why,
   and where each piece of data is stored, plus `docs/species/INDEX.md` linking them all. `tools/build_species_docs.py`

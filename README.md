@@ -33,6 +33,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 - **Trolling breaks**: lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
 - **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns sit in each fish's core depth band (wahoo 120–300 ft, preferring 150–250 ft along the ledge; other fish use depth_ft.opt_min–opt_max from the rules) and the runs between them never go under a safety floor (wahoo 110 ft). Lone deep pixels in shallow water are skipped and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
+- **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built every 2 hours by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
 - `node dev/route-check.mjs` checks the planner (line only, wahoo 120–300 ft waypoints, 110 ft legs and S-turns, length budget, mixed fish).
 
 ## Inshore hot spots
@@ -73,6 +74,18 @@ Coming next: draw-a-box offline download and install steps (step 4).
 
 Chart tiles come live from NOAA and are cached as you view them.
 
+## Base maps
+
+Pick the base map under Layers > Map > **Base map**. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to ~3,000).
+
+| Choice | Source | Freshness | Notes |
+|---|---|---|---|
+| Chart | NOAA Chart Display Service (WMS) | Updated weekly by NOAA | Default |
+| Satellite | [Sentinel-2 cloudless](https://s2maps.eu) by EOX (10 m, newest yearly mosaic the server has; the app tries 2025, then 2024, then 2023) + USGS/USDA NAIP aerial photos (`imagery.nationalmap.gov` USGSNAIPImagery ImageServer, 0.3-0.6 m, newest flight first) from zoom 12 | Yearly / NAIP every ~2-3 years | EOX tiles are CC BY-NC-SA 4.0: free for non-commercial use with the on-map credit. NAIP is public domain. Slider "Chart on top" lays the chart over the photo. |
+| Today | NASA GIBS VIIRS true color (NOAA-20, then NOAA-21, then MODIS Terra) | Most recent full day (afternoon pass) | 250 m, clouds included. Public domain. |
+
+No keys, no paid services. MapLibre needs each host to allow cross-origin loading (CORS); the build machine could not reach these hosts, so this was checked on the device, not in CI. If one host fails, the others keep working.
+
 ## Rebuild the depth data
 
 ```
@@ -83,4 +96,4 @@ python tools/build_bathy.py srtm.nc
 
 ## Licenses
 
-MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records.
+MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records, except the Sentinel-2 cloudless base map (EOX IT Services GmbH, CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).

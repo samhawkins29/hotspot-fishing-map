@@ -1,11 +1,14 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v13-jax-inshore-1';
+const VERSION = 'v17-jax-inshore-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
 const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
+const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
+const MAX_IMAGERY_TILES = 3000;
+const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
 
 const SHELL_FILES = [
   './',
@@ -16,6 +19,7 @@ const SHELL_FILES = [
   'js/geo.js',
   'js/depth.js',
   'js/raster.js',
+  'js/basemap.js',
   'js/satellite.js',
   'js/hotspots.js',
   'js/hotspot-worker.js',
@@ -23,6 +27,8 @@ const SHELL_FILES = [
   'js/gpx.js',
   'js/measure.js',
   'js/breaks.js',
+  'js/gulfstream.js',
+  'js/ledge.js',
   'js/route.js',
   'js/route-plan.js',
   'js/inlets.js',
@@ -35,6 +41,8 @@ const SHELL_FILES = [
   'js/hotspot-engine.js',
   'js/inshore.js',
   'js/cobia-run.js',
+  'js/fishrules.js',
+  'css/hotspots.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -50,6 +58,7 @@ const CORE_DATA = [
   'data/depth.json',
   'data/depth.bin',
   'data/regulations.json',
+  'data/fish-rules.json',
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
   'data/inshore/index.json',
@@ -72,7 +81,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL, DATA, SAT, CHARTS]);
+    const keep = new Set([SHELL, DATA, SAT, CHARTS, IMAGERY]);
     for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -85,6 +94,10 @@ self.addEventListener('fetch', (event) => {
 
   if (url.hostname === 'gis.charttools.noaa.gov') {
     event.respondWith(chartTile(req));
+    return;
+  }
+  if (IMAGERY_HOSTS.has(url.hostname)) {
+    event.respondWith(chartTile(req, IMAGERY, MAX_IMAGERY_TILES));
     return;
   }
   if (url.origin !== self.location.origin) return;
@@ -128,16 +141,16 @@ async function staleWhileRevalidate(req, cacheName) {
   return new Response('Offline', { status: 503 });
 }
 
-async function chartTile(req) {
+async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
   // area downloads (step 4) live in caches named area-*
   const hit = await caches.match(req);
   if (hit) return hit;
-  const cache = await caches.open(CHARTS);
+  const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req);
     if (res.ok) {
       await cache.put(req, res.clone());
-      trimCache(cache, MAX_CHART_TILES);
+      trimCache(cache, max);
     }
     return res;
   } catch {

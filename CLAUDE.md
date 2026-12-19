@@ -13,9 +13,10 @@ Live: https://samhawkins29.github.io/hotspot-fishing-map/
 1. **Free public data only.** US government and Florida public records (NOAA, FWC/FWRI, NPS, FL DEP, county reef programs).
    Never scrape or copy FishTrack, Garmin/ActiveCaptain, Navionics, divespots.com, paid spot lists or any site whose terms
    forbid republishing. See [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
-2. **Never show bag limits, size limits or season dates.** Rules change by emergency order. Point people to FWC (state
-   waters) and NOAA Fisheries / SAFMC / GMFMC / HMS (federal waters) instead. Season values in the app mean
-   *when the fish are around*, not legal seasons.
+2. **Size, bag and season rules come only from `data/fish-rules.json`**, which a daily job rebuilds from FWC and NOAA
+   pages (`tools/fetch_fish_rules.py`, see [docs/FISH-RULES.md](docs/FISH-RULES.md)). Never type limits into code or
+   other data files. Every place that shows them must also say to confirm in the FWC Fish Rules app or with FWC/NOAA.
+   Season values in the hot spot rules mean *when the fish are around*, not legal seasons.
 3. **Very simple UI with good defaults.** Few knobs, big touch targets, advanced options folded away. If a feature needs a
    setting, pick a sensible default first and hide the setting.
 4. **`data/hotspot-rules.json` is the source of truth** for species scoring. Do not regenerate it from the old build
@@ -43,6 +44,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
+| [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
 | [README.md](README.md) | User-facing feature list and rebuild commands |
 | [terms.html](terms.html) | Terms of Use, disclaimer, privacy notice |
 
@@ -52,10 +54,10 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA manifest, service worker
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, safety.js, depth.js, raster.js, geo.js
+           cobia-run.js, safety.js, depth.js, raster.js, geo.js, fishrules.js (size/bag/season block on fish cards)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
-           contours.json, regulations.json, cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
+           contours.json, regulations.json, fish-rules.json (daily job), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
            build_inshore.py, build_cobia_run.py, build_species_docs.py, science_2026_12/ (applied once, do not re-run)
@@ -63,6 +65,7 @@ docs/      standards, history, data sources, scoring, route; docs/species/ one f
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 .github/workflows/pages.yml   builds data every 2 h and deploys Pages
+.github/workflows/fish-rules.yml   daily FWC/NOAA rules check: commits data/fish-rules.json, opens an issue on changes
 ```
 
 ## Before you open a PR

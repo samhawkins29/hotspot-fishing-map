@@ -5,14 +5,27 @@
 //   br.refresh(manifest)  reload when the satellite manifest changes
 //   br.features   current GeoJSON features
 //   br.describe(props)    HTML for the tap sheet
+//   br.ledgeSegments      break pieces that run over the shelf-edge ledge (js/ledge.js),
+//                         drawn with a magenta glow and fed to the wahoo hot spot boost
+import { loadDepthGrid } from './depth.js';
+import { buildLedge, splitLedgeBreaks, LEDGE } from './ledge.js';
+
 const SRC = 'breaks';
+const SRC_LEDGE = 'breaks-ledge';
+const LEDGE_COLOR = '#ff2bd6';
 const KEY_F = 77;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function initBreaks(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.breaks.v1')) || {}; } catch { return {}; } })();
-  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null };
+  const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, file: null, info: null,
+    ledgeFc: { type: 'FeatureCollection', features: [] } };
+  let ledge = null;
+  async function getLedge() {
+    if (!ledge) ledge = loadDepthGrid().then((g) => buildLedge(g)).catch((e) => { ledge = null; throw e; });
+    return ledge;
+  }
   const listeners = new Set();
   const save = () => { try { localStorage.setItem('hotspot.breaks.v1', JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
 
@@ -20,7 +33,12 @@ export function initBreaks(map, opts = {}) {
   function ensureLayers() {
     if (map.getSource(SRC)) return;
     map.addSource(SRC, { type: 'geojson', data: state.fc });
+    map.addSource(SRC_LEDGE, { type: 'geojson', data: state.ledgeFc });
     const before = opts.beforeLayerId && map.getLayer(opts.beforeLayerId) ? opts.beforeLayerId : undefined;
+    // breaks that cross the ledge: a wide magenta glow under the line, so they jump out
+    map.addLayer({ id: 'breaks-ledge-glow', type: 'line', source: SRC_LEDGE, layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': LEDGE_COLOR, 'line-opacity': 0.85, 'line-blur': 2,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 6, 9, 9, 14, 12, 20] } }, before);
     const lineFilter = (minor) => (minor
       ? ['all', ['!', ['get', 'key']], ['!=', ['%', ['get', 't'], 2], 0]]
       : ['any', ['get', 'key'], ['==', ['%', ['get', 't'], 2], 0]]);
@@ -37,9 +55,13 @@ export function initBreaks(map, opts = {}) {
       layout: { 'symbol-placement': 'line', 'symbol-spacing': 300, 'text-field': ['concat', ['to-string', ['get', 't']], '°'],
         'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'key'], 16, 13], 'text-max-angle': 40 },
       paint: { 'text-color': '#000', 'text-halo-color': ['case', ['get', 'key'], '#ffffff', '#ffe9a8'], 'text-halo-width': 2.2 } }, before);
+    map.addLayer({ id: 'breaks-ledge-label', type: 'symbol', source: SRC_LEDGE, minzoom: 8,
+      layout: { 'symbol-placement': 'line', 'symbol-spacing': 400, 'text-field': 'LEDGE BREAK', 'text-font': ['Noto Sans Regular'],
+        'text-size': 13, 'text-offset': [0, 1.3], 'text-max-angle': 40, 'text-letter-spacing': 0.08 },
+      paint: { 'text-color': '#fff', 'text-halo-color': '#7a0066', 'text-halo-width': 2.4 } }, before);
     apply();
   }
-  const LAYERS = [['breaks-casing', 'line-opacity', 0.55], ['breaks-line-minor', 'line-opacity', 1], ['breaks-line', 'line-opacity', 1], ['breaks-label', 'text-opacity', 1]];
+  const LAYERS = [['breaks-ledge-glow', 'line-opacity', 0.85], ['breaks-ledge-label', 'text-opacity', 1], ['breaks-casing', 'line-opacity', 0.55], ['breaks-line-minor', 'line-opacity', 1], ['breaks-line', 'line-opacity', 1], ['breaks-label', 'text-opacity', 1]];
   function apply() {
     for (const [id, prop, f] of LAYERS) {
       if (!map.getLayer(id)) continue;
@@ -60,18 +82,33 @@ export function initBreaks(map, opts = {}) {
       state.file = it.file; state.info = it;
       ensureLayers();
       map.getSource(SRC).setData(state.fc);
+      try {
+        state.ledgeFc = { type: 'FeatureCollection', features: splitLedgeBreaks(state.fc.features, await getLedge()) };
+      } catch (e) { console.warn('ledge breaks unavailable', e); state.ledgeFc = { type: 'FeatureCollection', features: [] }; }
+      map.getSource(SRC_LEDGE).setData(state.ledgeFc);
       listeners.forEach((fn) => fn());
     } catch (e) { console.warn('breaks unavailable', e); }
   }
 
-  function describe(p) {
+  /** p = break properties; at = {lon, lat} of the tap (to tell if this part of the line is on the ledge). */
+  function describe(p, at = null) {
     const strong = p.dT >= 5 ? 'Strong break' : 'Break';
-    let h = `<h3>🌡 ${strong}: ${esc(p.t)}°F line</h3>`;
+    const onLedge = !!p.ledge || (at && ledgeAt(at.lon, at.lat));
+    let h = `<h3>🌡 ${strong}${onLedge ? ' on the ledge' : ''}: ${esc(p.t)}°F line</h3>`;
     h += `<p>Water changes about <strong>${esc(p.dT)}°F within ~5 nm</strong> here. Bait and pelagics stack up along edges like this; troll along it and weave across it.</p>`;
+    if (onLedge) {
+      h += `<p class="ledge-note"><strong>This break crosses the ledge</strong> (the ${LEDGE.minFt}-${LEDGE.maxFt} ft water at the top of the shelf-edge drop). `
+        + 'A temperature break over the drop is the classic wahoo setup: bait gets pinned between the edge and the ledge. '
+        + 'Work the magenta stretch, S-turning across the break and the drop.</p>';
+    }
     if (p.key) h += `<p><strong>This is the ${KEY_F}°F line.</strong> Local captains key wahoo and other blue-water fish on water right around ${KEY_F}°F.</p>`;
     if (state.info?.time) h += `<p class="small muted">From the latest satellite temperature (${esc(new Date(state.info.time).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}). Breaks move a few miles a day.</p>`;
     return h;
   }
+
+  let ledgeSync = null;
+  getLedge().then((L) => { ledgeSync = L; }).catch(() => {});
+  const ledgeAt = (lon, lat) => !!ledgeSync?.at(lon, lat);
 
   const item = {
     id: 'breaks', label: 'Trolling breaks',
@@ -84,8 +121,10 @@ export function initBreaks(map, opts = {}) {
   return {
     item, refresh, describe,
     get features() { return state.fc.features; },
+    get ledgeSegments() { return state.ledgeFc.features; },
+    ledgeAt,
     get info() { return state.info; },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-    swatches: [{ label: '3°F', color: '#ffe100', line: true }, { label: '5°F+', color: '#ff2d00', line: true }, { label: '77° line', color: '#ffffff', line: true }],
+    swatches: [{ label: '3°F', color: '#ffe100', line: true }, { label: '5°F+', color: '#ff2d00', line: true }, { label: '77° line', color: '#ffffff', line: true }, { label: 'On the ledge', color: LEDGE_COLOR, line: true }],
   };
 }
