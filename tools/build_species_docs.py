@@ -63,6 +63,11 @@ MANUAL_CHANGES = {
     ],
     "scamp": [("2026-12-18", 22, "open", "NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.")],
 }
+JAX_PR = 32
+MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver."))
+MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
+MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
+MANUAL_CHANGES.setdefault("spotted_seatrout", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges."))
 # University research round, 2026-12-19 (PR open): cited changes from tools/university_2026_12/apply.py.
 _UNI = {
     "greater_amberjack": "NE + ECF depth 50 / 100-250 ft (was 40 / 90-250); spawning Jan-Jun. Why: FWC observers put east-Florida headboat catches at 89-108 ft and charter catches at 114-227 ft; MARMAP tagging (Atlantic spawning Jan-Jun). Off Jax the share of bright heat under 80 ft fell from 53% to about 30%.",
@@ -80,7 +85,7 @@ _UNI = {
     "great_hammerhead": "Pupping Jun-Jul off Crystal River. Why: Guttridge 2025 satellite tracks.",
     "red_drum": "Cold-kill level 37.4F (3C) for winter-acclimated fish. Why: Procarione & King 1993.",
     "common_snook": "Inshore: April joins the inlet/pass spawning pattern. Why: FIU/FWRI Shark River telemetry, over half of spawning runs Apr-Jun (Massie 2022).",
-    "gulf_flounder": "Inshore NE: salty-water reach up the St Johns 10 -> 18 km (applies once PR 32 merges). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.",
+    "gulf_flounder": "Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.",
     "gray_triggerfish": "Atlantic spawning text (Jun-Jul, 160-255 ft). Why: Farmer 2017.",
     "vermilion_snapper": "Atlantic spawning text (170-205 ft). Why: Farmer 2017.",
     "white_grunt": "Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.",

@@ -49,11 +49,19 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, citation only)
 - [iversen1962] Iversen ES, Tabb DC 1962. Subpopulations based on growth and tagging studies of spotted seatrout in Florida. Copeia 1962. (peer_reviewed; verified this round: no, from memory)
 
+### Northeast Florida (Jacksonville), researched 2026-12-19
+- **No seagrass:** FWC's seagrass mapping (SIMM) stops at the northern Indian River Lagoon; FL DEP's Northeast aquatic preserves list salt marsh, oyster beds, mud flats and deep creek holes, not seagrass [fwc_simm1; fldep_ne_seacar]. The app's inshore data has zero mapped seagrass cells from Matanzas to the St Marys.
+- **Habitat instead (3+ magazine/guide sources):** spartina edges with oyster clumps, ledges and holes at creek mouths, creek bends, docks (lighted at night in summer), bridges, seawalls, ICW drop-offs.
+- **Seasons:** Dec-Feb deep creek bends and river/creek mouths 4-7 ft (10-15 ft in hard cold; ICW drop-offs 6-12 ft); Mar-May trophy season on spartina and oyster flats 2-5 ft; Jun-Sep spread up the St Johns, 8-15 ft around docks and bridges, spawn lower estuary/inlets Apr-Sep; Oct-Nov creek mouths and grass lines on the shrimp and mullet runs.
+- **Cold (science):** move to deep channels below 50°F [asmfc_trout_habitat2025]; winterkill below ~44.6°F [ellis2017_winterkill]; SC lab: loss of balance 39°F, 100% deaths near 36°F; shallow creeks can drop 1°F an hour.
+- **How (3+ sources):** live shrimp under a float or popping cork (a top local winter method); jig and soft plastic fished slowly; suspending plugs twitch-twitch-pause in cold water; falling/low tide pulls fish into creek-mouth holes, high/incoming puts them on shallow edges.
+- **Spots (1-2 sources each):** Clapboard/Sisters Creek and Mill Cove/Chicopit Bay, ICW drop-offs, creek bends off the St Johns, downtown docks, 14th St bridge channel (Amelia), Fort George, creeks around Matanzas and St Augustine.
+Evidence: project files `hotspots/jax-inshore-2026-12-19/` (seatrout_ne.md, backcheck.md).
+
 ## Notes
 
 Hand-kept: forum and on-the-water notes, open questions.
-
-- None yet.
+- 2026-12-19: winter hot cells in NE went from ~1% to ~7% of inshore cells after the NE temperature band (creek-mouth drop-offs everywhere score well). Watch on the water whether that is too broad.
 
 <!-- live:start -->
 ## Live values in the app
@@ -101,18 +109,22 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 ### Techniques in the app
 
+- Jan, Feb, Dec, NE (medium): Northeast Florida winter: deep creek bends and creek mouths off the St Johns and ICW (Clapboard, Sisters, Mill Cove area), ICW drop-offs and docks in about 4-12 ft. Fish slowly: a jig and soft plastic bounced on the bottom, live shrimp (often under a float), or a suspending twitchbait worked twitch-twitch-long pause. On cold low tides they slide into the deeper creek-mouth holes.
+- Mar, Apr, May, NE (medium): Northeast Florida spring: big trout move onto spartina edges, oyster bars and creek mouths in 2-5 ft. Live shrimp under a popping cork or a jig along marsh points; topwater on calm mornings.
+- Jun, Jul, Aug, Sep, NE (low): Northeast Florida summer: dawn and dusk around docks, bridges and ICW drop-offs 8-15 ft, and lighted docks at night. Live shrimp or topwater at first light.
+- Oct, Nov, NE (medium): Northeast Florida fall: shrimp and mullet runs. Fish creek mouths, marsh points and oyster bars on the falling tide with live shrimp under a cork or a jig.
 - Jan, Feb, Dec, all regions (low): In winter fish deep holes, creek bends and channel edges slowly with soft plastics or live shrimp; warm afternoons after a cold front are best.
 - all year, all regions (low): Drift grass flats with soft plastics or live shrimp under a float; topwater at dawn and dusk in spring.
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Cold-stun limits come from Carolina studies and may differ in Florida. Seagrass is the key habitat but is not mapped. The best-temperature range is a rough guide.
+**Caveats:** Cold-stun limits come from Carolina studies and may differ in Florida. Northeast Florida has almost no seagrass, so marsh, oyster and creek habitat drive the map there. The best-temperature range is a rough guide.
 
 **Cold rule:** {"stress_c": 10.0, "lethal_c": 5.0, "rule": "Below 10 C (50 F) fish move to deep channels; cold-stun die-offs if the drop lasts > 12 h; 5 C lethal with long exposure, 3 C lethal (Carolina data)."}
 
 **Rules note:** Seatrout rules differ by region; check FWC before keeping one.
 
-**Rules-file sources:** [asmfc_seatrout](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/)
+**Rules-file sources:** [asmfc_seatrout](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [sfm_jax](https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/); [asmfc_trout_habitat2025](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf); [ellis2017_winterkill](https://int-res.com/abstracts/meps/v564/p145-161); [fwc_simm1](https://archive.myfwc.com/Archive/Research/Habitat/Seagrass/simm/simm-report-1.pdf); [fldep_ne_seacar](https://floridadep.gov/sites/default/files/Northeast-SEACAR-synopsis.pdf); [swsm_ne_trout](https://www.saltwatersportsman.com/?p=52820); [fs_winter_trout_bump](https://floridasportsman.com/editorial/wintertime-trout-fishing/398520); [fs_florida_creeks](https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -121,11 +133,17 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - Jan, Feb, Dec: When the water turns cold, trout leave the shallow grass for deep holes, creek bends, residential canals and channel drop-offs that hold heat.
 - Apr, May, Jun: Trout spawn in spring and summer in the lower bay and near inlets, so grass close to a pass gets a small boost.
 - Jul, Aug, Sep: In midsummer heat trout slide to deeper grass edges and bite best at dawn and dusk.
+- all year (NE): Northeast Florida has almost no seagrass, so trout here live along spartina marsh edges, oyster bars, creek mouths, docks and drop-offs.
+- Jan, Feb, Dec (NE): Northeast Florida has almost no seagrass, so winter trout here hold in deep creek bends, creek mouths off the St Johns and the ICW, and drop-offs by docks in about 4-12 ft, sliding into the deeper holes on cold low tides.
+- Mar, Apr, May (NE): Spring is big-trout time in Northeast Florida: they move up onto spartina edges, oyster bars and creek mouths in 2-5 ft.
+- Jun, Jul, Aug, Sep (NE): Summer trout spawn near the inlets and sounds and hold deeper around docks, bridges and drop-offs; best at dawn, dusk and under dock lights at night.
+- Oct, Nov (NE): Fall shrimp and mullet runs pull trout to creek mouths, marsh points and oyster bars, best on a falling tide.
 
 ## Changes made to this fish
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 72/72 before, 72/72 after).
+- 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges.
 
 ## Where the data lives
 

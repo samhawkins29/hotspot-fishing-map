@@ -45,11 +45,15 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
 - [topp1972] Topp RW, Hoff FH 1972. Flatfishes (Pleuronectiformes). Memoirs of the Hourglass Cruises 4(2), Florida Dept of Natural Resources. No URL. (agency; verified this round: no)
 
+### Northeast Florida (Jacksonville), researched 2026-12-19
+- Needs salinity above ~20 ppt, rarely enters low-salinity water, never fresh [gilbert1986]; FWC: "occasionally caught on nearshore rocky reefs" [fwc_gulf_flounder]. Spawns offshore mid-fall to mid-winter, ripe fish at 20-40 m (eastern Gulf).
+- No NE Florida catch share found; habitat suggests southern flounder dominate the river, creeks and ICW while Gulf flounder share the inlets, beaches and nearshore reefs. The app keeps them faint (season 0.5) and near the inlets in NE Florida.
+Evidence: project files `hotspots/jax-inshore-2026-12-19/` (flounder_ne.md, backcheck.md).
+
 ## Notes
 
 Hand-kept: forum and on-the-water notes, open questions.
-
-- None yet.
+- 2026-12-19: share of Gulf vs southern flounder in NE Florida catches unknown.
 
 <!-- live:start -->
 ## Live values in the app
@@ -61,6 +65,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Inshore and flats (zones: inshore, nearshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 0 / 3-60 / 200; confidence low |
+| Seasonal depth (Jan, Feb, Nov, Dec, NE) | core 60-130 ft: Spawns offshore mid-fall to mid-winter; ripe fish at 20-40 m (Gilbert 1986, eastern Gulf). |
 | Water temp °F (min / best / max) | 50 / 60.8-82.4 / 89.6; cold kill -; confidence low |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.2 |
 | Structure | prefers reef_modules, rock, concrete, hardbottom_polygon, survey_hardbottom_station; reach 0.5 nm |
@@ -89,13 +94,14 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 3-60 ft of water.
 - **structure:** Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little.
-- **season:** Found year-round; more common on the Gulf coast.
+- **season:** Found year-round in salty water: inlets, passes, beaches, nearshore reefs and high-salinity bays; rarely in brackish rivers. Spawns offshore in late fall and winter.
 
 **Forage:**
 - all year: small fish, shrimp
 
 ### Techniques in the app
 
+- -, NE (low): Northeast Florida: same rigs as southern flounder, but look in salty, clearer water: jetty tips, inlet mouths, the beach just outside the inlets and nearshore reefs. They rarely go up the rivers.
 - -, all regions (low): Drag mud minnows, finger mullet or soft plastics slowly along the bottom near jetties, nearshore reefs and sandy drop-offs.
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
@@ -104,20 +110,22 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Rules note:** Flounder harvest is closed for part of the year; check FWC before keeping one.
 
-**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [fitzhugh2008](https://doi.org/10.18785/goms.2602.02)
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [fitzhugh2008](https://doi.org/10.18785/goms.2602.02); [fwc_gulf_flounder](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder); [gilbert1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
 - Habitat: inlet 0.9, hard_structure 0.7, seagrass 0.6, channel_edge 0.6, bridges 0.5, oyster 0.4, docks 0.4, marsh_edge 0.3
 - Depth ft: 0 / 3-15 / 40; cold trigger - °F; confidence low
 - Oct, Nov, Dec: In fall Gulf flounder gather near passes and jetties before moving offshore to spawn.
+- all year (NE): Gulf flounder need salty water (above about 20 ppt), so in Northeast Florida they stay near the inlets, jetties and beaches, not up the rivers.
 
 ## Changes made to this fish
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Oct-Jan, peak late Oct-Nov, offshore (fitzhugh2008). PAN/BIGBEND season proposal rejected (no catch data).
-- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore NE: salty-water reach up the St Johns 10 -> 18 km (applies once PR 32 merges). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.
+- 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.
 
 ## Where the data lives
 

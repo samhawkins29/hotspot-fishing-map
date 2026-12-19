@@ -1,7 +1,7 @@
 {
  "version": "1.1",
  "generated": "2026-12-18",
- "status": "research draft \u2014 not validated against catch data",
+ "status": "research draft — not validated against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Predictions show relative habitat suitability, not guaranteed fish.",
  "units": {
   "temperature": "sst_f in degrees F, sst_c in degrees C (sst_f is converted from sst_c)",
@@ -1009,7 +1009,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Best in about 77-84\u00b0F water; below about 66\u00b0F they thin out or move on.",
+    "sst": "Best in about 77-84°F water; below about 66°F they thin out or move on.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Clear blue water scores best; a nearby edge between blue and greener water adds a bonus.",
     "depth": "Needs open water: best over bottom deeper than about 150 ft, rarely over less than 60 ft.",
@@ -1325,7 +1325,7 @@
    ],
    "release_tip": "Wahoo are usually kept. If releasing one, keep it in the water and unhook it quickly, holding it headfirst while the boat idles forward until it swims off.",
    "why": {
-    "sst": "Best around 72-80\u00b0F; local captains say about 77\u00b0F is the sweet spot. NE Florida captains also fish winter breaks around 73-75\u00b0F.",
+    "sst": "Best around 72-80°F; local captains say about 77°F is the sweet spot. NE Florida captains also fish winter breaks around 73-75°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 150-300 ft of water along the ledge and shelf edge, though they roam deeper.",
@@ -1334,7 +1334,7 @@
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
-   "caveats": "The temperature range rests on 4 Florida-tagged fish plus a large Pacific tagging study (108 fish, average about 77\u00b0F), so treat it as a guide. Winter timing off NE Florida is backed by fishing magazines; other regions are rough. The 72-80\u00b0F core, 150-300 ft depth band and the link to snapper structure come from local captain advice.",
+   "caveats": "The temperature range rests on 4 Florida-tagged fish plus a large Pacific tagging study (108 fish, average about 77°F), so treat it as a guide. Winter timing off NE Florida is backed by fishing magazines; other regions are rough. The 72-80°F core, 150-300 ft depth band and the link to snapper structure come from local captain advice.",
    "sources": [
     "theisen2012",
     "fwri_efh_dw",
@@ -1358,7 +1358,7 @@
     "bonus": 0.25,
     "max_distance_nm": 2,
     "decay_nm": 1,
-    "why": "Where a break runs over the drop, bait gets pinned between the edge and the ledge, and wahoo patrol right along it. NE Florida captains fish exactly this: winter breaks (like 75 to 73\u00b0F) at the Ledge in 150-300 ft.",
+    "why": "Where a break runs over the drop, bait gets pinned between the edge and the ledge, and wahoo patrol right along it. NE Florida captains fish exactly this: winter breaks (like 75 to 73°F) at the Ledge in 150-300 ft.",
     "notes": "Estimate (no study sizes the interaction). Requested by Samuel 2026-12-18."
    }
   },
@@ -1632,7 +1632,7 @@
    ],
    "release_tip": "Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.",
    "why": {
-    "sst": "Usually found in about 76-84\u00b0F water, and tagged sailfish spent most of their time in that range.",
+    "sst": "Usually found in about 76-84°F water, and tagged sailfish spent most of their time in that range.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 90-1500 ft of water.",
@@ -1899,7 +1899,7 @@
    ],
    "release_tip": "Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.",
    "why": {
-    "sst": "Likes the warmest water around, about 79\u00b0F and up; rarely in water below about 66\u00b0F.",
+    "sst": "Likes the warmest water around, about 79°F and up; rarely in water below about 66°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.",
@@ -1908,7 +1908,7 @@
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "medium",
-   "caveats": "The 66\u00b0F lower limit comes from a Gulf tagging study; the best range and the Atlantic-coast months are rough.",
+   "caveats": "The 66°F lower limit comes from a Gulf tagging study; the best range and the Atlantic-coast months are rough.",
    "sources": [
     "kraus2011",
     "luo2015",
@@ -2147,7 +2147,7 @@
    ],
    "release_tip": "Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.",
    "why": {
-    "sst": "Best in about 75-84\u00b0F water and seldom where the surface is below about 72\u00b0F.",
+    "sst": "Best in about 75-84°F water and seldom where the surface is below about 72°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.",
@@ -2658,7 +2658,7 @@
    ],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Best in about 75-84\u00b0F water; below about 68\u00b0F they thin out or move on.",
+    "sst": "Best in about 75-84°F water; below about 68°F they thin out or move on.",
     "front": "Gathers on the edges of warm eddies and current edges (Loop Current, Gulf Stream), where bait gets trapped.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 1000 ft, rarely over less than 600 ft.",
@@ -2946,7 +2946,7 @@
    ],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Best in about 72-83\u00b0F water; below about 68\u00b0F they thin out or move on.",
+    "sst": "Best in about 72-83°F water; below about 68°F they thin out or move on.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 150-1500 ft of water.",
@@ -2955,7 +2955,7 @@
     "slope": "Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher."
    },
    "overall_confidence": "medium",
-   "caveats": "Tagged fish spent most of their time in 71-80\u00b0F water and swam in the top 190 ft (swimming depth, not bottom depth). Monthly patterns by region are rough.",
+   "caveats": "Tagged fish spent most of their time in 71-80°F water and swam in the top 190 ft (swimming depth, not bottom depth). Monthly patterns by region are rough.",
    "sources": [
     "iccat_blf",
     "lead_islamorada_hump"
@@ -3194,7 +3194,7 @@
    ],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Best in about 70-84\u00b0F water; below about 64\u00b0F they thin out or move on.",
+    "sst": "Best in about 70-84°F water; below about 64°F they thin out or move on.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 400 ft, rarely over less than 200 ft.",
@@ -3418,7 +3418,7 @@
    "techniques": [],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Spawning bluefin in the Gulf use about 75-81\u00b0F water and avoid water warmer than about 86\u00b0F.",
+    "sst": "Spawning bluefin in the Gulf use about 75-81°F water and avoid water warmer than about 86°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Needs open water: best over bottom deeper than about 1500 ft, rarely over less than 600 ft.",
@@ -3698,7 +3698,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Seldom found in water below 68\u00b0F; best around 70-82\u00b0F.",
+    "sst": "Seldom found in water below 68°F; best around 70-82°F.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 30-150 ft of water.",
@@ -3706,7 +3706,7 @@
     "season": "Winter in SE Florida and the Keys; spring and fall runs on the west coast; summer up north."
    },
    "overall_confidence": "medium",
-   "caveats": "The 68\u00b0F lower limit is well supported; the best range and the regional how common it is by month are estimates.",
+   "caveats": "The 68°F lower limit is well supported; the best range and the regional how common it is by month are estimates.",
    "sources": [
     "safmc_kgm2018",
     "iccat_kgm",
@@ -3974,7 +3974,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Likes water above about 70\u00b0F and leaves north Florida when it drops below that; best around 70-84\u00b0F.",
+    "sst": "Likes water above about 70°F and leaves north Florida when it drops below that; best around 70-84°F.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 5-40 ft of water.",
@@ -3982,7 +3982,7 @@
     "season": "Winter in south Florida, then runs up both coasts in spring (early April in north Florida) and back down in fall."
    },
    "overall_confidence": "medium",
-   "caveats": "The 70\u00b0F threshold is well supported; depth and regional how common it is by month are estimates.",
+   "caveats": "The 70°F threshold is well supported; depth and regional how common it is by month are estimates.",
    "sources": [
     "noaa_spanish",
     "gsmfc_spm",
@@ -4227,7 +4227,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Best in about 75-84\u00b0F water; below about 70\u00b0F they thin out or move on.",
+    "sst": "Best in about 75-84°F water; below about 70°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 10-66 ft of water.",
@@ -4508,7 +4508,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Florida-tagged cobia were mostly in 68-86\u00b0F water, best around 68-84\u00b0F, and rarely in water below about 64\u00b0F.",
+    "sst": "Florida-tagged cobia were mostly in 68-86°F water, best around 68-84°F, and rarely in water below about 64°F.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Spring 10-60 ft, summer 30-110 ft, fall 40-90 ft, winter deeper (50-150 ft, sometimes much deeper).",
@@ -4813,7 +4813,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "A cool-water fish in Florida: best about 61-72\u00b0F; it leaves when water gets much warmer.",
+    "sst": "A cool-water fish in Florida: best about 61-72°F; it leaves when water gets much warmer.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 0-40 ft of water.",
@@ -5087,7 +5087,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Best in about 70-88\u00b0F water; below about 64\u00b0F they thin out or move on.",
+    "sst": "Best in about 70-88°F water; below about 64°F they thin out or move on.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 0-60 ft of water.",
@@ -5323,7 +5323,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Best in about 75-86\u00b0F water; below about 68\u00b0F they thin out or move on.",
+    "sst": "Best in about 75-86°F water; below about 68°F they thin out or move on.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
@@ -5331,7 +5331,7 @@
     "season": "Mainly spring through fall; some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
-   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75\u00b0F, were gone by about 70\u00b0F, and came back from late March.",
+   "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.",
    "sources": [
     "fwc_tripletail",
     "gcfi_tripletail",
@@ -5574,7 +5574,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off. Use a long dehooker or pliers: barracuda have sharp teeth.",
    "why": {
-    "sst": "Best in about 75-86\u00b0F water; below about 68\u00b0F they thin out or move on.",
+    "sst": "Best in about 75-86°F water; below about 68°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-100 ft of water.",
@@ -5830,7 +5830,7 @@
    ],
    "release_tip": "Use circle hooks with bait, fight the fish quickly, and if you release it keep it in the water and revive it headfirst into the current until it swims off.",
    "why": {
-    "sst": "Best in about 75-86\u00b0F water; below about 68\u00b0F they thin out or move on.",
+    "sst": "Best in about 75-86°F water; below about 68°F they thin out or move on.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
     "depth": "Most often found in about 20-200 ft of water.",
@@ -5838,7 +5838,7 @@
     "season": "Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast."
    },
    "overall_confidence": "medium",
-   "caveats": "The best range (about 75-86\u00b0F) is well supported; how common it is in each region are estimates.",
+   "caveats": "The best range (about 75-86°F) is well supported; how common it is in each region are estimates.",
    "sources": [
     "iccat_lta",
     "flmnh_littletunny"
@@ -6081,7 +6081,7 @@
    ],
    "release_tip": "Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.",
    "why": {
-    "sst": "Comfortable in about 66-84\u00b0F water. The big SE Florida winter schools form when the surf cools below about 77-79\u00b0F and move on as it warms.",
+    "sst": "Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Usually in the surf and shallow water, mostly under about 15 ft.",
@@ -6335,7 +6335,7 @@
    ],
    "release_tip": "Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.",
    "why": {
-    "sst": "Best in about 68-83\u00b0F water; below about 64\u00b0F they thin out or move on.",
+    "sst": "Best in about 68-83°F water; below about 64°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 0-20 ft of water.",
@@ -6590,7 +6590,7 @@
    ],
    "release_tip": "Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish. Bull sharks are big and dangerous: keep hands clear of the mouth.",
    "why": {
-    "sst": "Adults are most common in about 73-86\u00b0F water and thin out below about 63\u00b0F.",
+    "sst": "Adults are most common in about 73-86°F water and thin out below about 63°F.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
@@ -6821,7 +6821,7 @@
      9,
      10
     ],
-    "where": "Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84\u00b0F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m.",
+    "where": "Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m.",
     "protected_sites_note": "None specific; check current rules."
    },
    "techniques": [
@@ -6853,7 +6853,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-300 ft of water.",
@@ -7148,7 +7148,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 80-180 ft of water.",
@@ -7402,7 +7402,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Grows best in water above about 63\u00b0F; below about 57\u00b0F they thin out or move on.",
+    "sst": "Grows best in water above about 63°F; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 5-120 ft of water.",
@@ -7410,7 +7410,7 @@
     "season": "Year-round in south Florida; mostly warm months up north."
    },
    "overall_confidence": "low",
-   "caveats": "No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63\u00b0F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.",
+   "caveats": "No good source for depth; inshore mangrove and dock habitat is not on the map. Water temperature counts only a little: only a growth threshold (about 63°F) is published, adults rode out the 2010 cold event with few deaths, and surface temperature says little about the bottom. Seasons are best guesses.",
    "sources": [
     "fwc_graysnapper",
     "fwc_keys_guide",
@@ -7616,7 +7616,7 @@
      7,
      8
     ],
-    "where": "Shelf-edge reef promontories (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West). Tagged fish travel up to 20 miles, arrive on the full moon, stay about a week and spawn 1-5 days after the full moon in late afternoon, April-August as water warms from 77 to 86\u00b0F (Feeley 2018).",
+    "where": "Shelf-edge reef promontories (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West). Tagged fish travel up to 20 miles, arrive on the full moon, stay about a week and spawn 1-5 days after the full moon in late afternoon, April-August as water warms from 77 to 86°F (Feeley 2018).",
     "protected_sites_note": "Riley's Hump is in a no-take reserve and Western Dry Rocks is closed part of the year. Info only; check current rules."
    },
    "techniques": [
@@ -7646,7 +7646,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-120 ft of water.",
@@ -7922,7 +7922,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 40-150 ft of water.",
@@ -8149,7 +8149,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 20-120 ft of water.",
@@ -8373,7 +8373,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 10-120 ft of water.",
@@ -8644,7 +8644,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-250 ft of water.",
@@ -8960,7 +8960,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-300 ft of water.",
@@ -9245,7 +9245,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 64-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 64-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-250 ft of water.",
@@ -9495,7 +9495,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 130-300 ft of water.",
@@ -9763,7 +9763,7 @@
    "techniques": [],
    "release_tip": "Keep big goliath in the water and don't lift them by the jaw; use a dehooker, and a descending device if it comes up bloated. Let it go fast.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 5-150 ft of water.",
@@ -10024,7 +10024,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks help a little because they gather bait.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 60-240 ft of water.",
@@ -10303,7 +10303,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 100-400 ft of water.",
@@ -10561,7 +10561,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 80-200 ft of water.",
@@ -10820,7 +10820,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; below about 57\u00b0F they thin out or move on.",
+    "sst": "Best in about 64-86°F water; below about 57°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 10-100 ft of water.",
@@ -11085,7 +11085,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Best in about 61-86\u00b0F water; below about 54\u00b0F they thin out or move on.",
+    "sst": "Best in about 61-86°F water; below about 54°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-150 ft of water.",
@@ -11309,7 +11309,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 61-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 80-300 ft of water.",
@@ -12559,7 +12559,7 @@
       "ECF",
       "KEYS"
      ],
-     "text": "In cool weather snook move into deep canals, creeks and river bends; during cold snaps (water below about 60\u00b0F) leave them alone.",
+     "text": "In cool weather snook move into deep canals, creeks and river bends; during cold snaps (water below about 60°F) leave them alone.",
      "confidence": "medium"
     },
     {
@@ -12569,7 +12569,7 @@
    ],
    "release_tip": "Support big snook horizontally, don't hang them vertically by the jaw, and measure quickly in the water or on a wet surface. Leave cold-stunned snook alone.",
    "why": {
-    "sst": "Comfortable above about 75\u00b0F; stressed below about 60\u00b0F, and water near 54\u00b0F can kill them.",
+    "sst": "Comfortable above about 75°F; stressed below about 60°F, and water near 54°F can kill them.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-20 ft of water.",
@@ -12577,7 +12577,7 @@
     "season": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Range is creeping north."
    },
    "overall_confidence": "medium",
-   "caveats": "Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50\u00b0F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11\u00b0F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.",
+   "caveats": "Cold limits come from FWC and fish-research studies; the 2010 freeze killed snook mainly where water stayed at or below about 50°F for 6+ hours and cut SW Florida beach numbers by about three quarters. Satellite water temperature misses cold pockets in shallow bays (Florida Bay ran 11°F colder than Key West in 2026), so check local water temps if you can. The best-temperature range is a rough guide.",
    "sources": [
     "purtlebaugh2020",
     "nsf_snook",
@@ -12843,7 +12843,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Tough in cold or hot water (about 48-92\u00b0F); moves to deep channels in the coldest and hottest weather.",
+    "sst": "Tough in cold or hot water (about 48-92°F); moves to deep channels in the coldest and hottest weather.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-30 ft of water.",
@@ -12906,7 +12906,7 @@
     "max_distance_nm": 0.5,
     "decay_nm": 0.167,
     "floor": 0.3,
-    "notes": "Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+    "notes": "Inshore habitat comes from the inshore grid (data/inshore-rules.json). Northeast Florida has almost no seagrass (FWC SIMM, FL DEP), so trout there use spartina edges, oyster bars, creek mouths, docks and drop-offs."
    },
    "front": {
     "weight": 0.05,
@@ -13081,6 +13081,54 @@
       1,
       2
      ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "medium",
+     "text": "Northeast Florida winter: deep creek bends and creek mouths off the St Johns and ICW (Clapboard, Sisters, Mill Cove area), ICW drop-offs and docks in about 4-12 ft. Fish slowly: a jig and soft plastic bounced on the bottom, live shrimp (often under a float), or a suspending twitchbait worked twitch-twitch-long pause. On cold low tides they slide into the deeper creek-mouth holes."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "medium",
+     "text": "Northeast Florida spring: big trout move onto spartina edges, oyster bars and creek mouths in 2-5 ft. Live shrimp under a popping cork or a jig along marsh points; topwater on calm mornings."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "low",
+     "text": "Northeast Florida summer: dawn and dusk around docks, bridges and ICW drop-offs 8-15 ft, and lighted docks at night. Live shrimp or topwater at first light."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "medium",
+     "text": "Northeast Florida fall: shrimp and mullet runs. Fish creek mouths, marsh points and oyster bars on the falling tide with live shrimp under a cork or a jig."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
      "text": "In winter fish deep holes, creek bends and channel edges slowly with soft plastics or live shrimp; warm afternoons after a cold front are best.",
      "confidence": "low"
     },
@@ -13105,7 +13153,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best around 64-82\u00b0F on the grass flats; below 50\u00b0F they head for deep channels.",
+    "sst": "Best around 64-82°F on the grass flats; below 50°F they head for deep channels.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-8 ft of water.",
@@ -13113,11 +13161,18 @@
     "season": "Year-round on seagrass; spawns spring through fall. Very local fish (95% recaptured within ~30 miles)."
    },
    "overall_confidence": "medium",
-   "caveats": "Cold-stun limits come from Carolina studies and may differ in Florida. Seagrass is the key habitat but is not mapped. The best-temperature range is a rough guide.",
+   "caveats": "Cold-stun limits come from Carolina studies and may differ in Florida. Northeast Florida has almost no seagrass, so marsh, oyster and creek habitat drive the map there. The best-temperature range is a rough guide.",
    "sources": [
     "asmfc_seatrout",
     "fwc_tampa_guide",
-    "sfm_jax"
+    "sfm_jax",
+    "asmfc_trout_habitat2025",
+    "ellis2017_winterkill",
+    "fwc_simm1",
+    "fldep_ne_seacar",
+    "swsm_ne_trout",
+    "fs_winter_trout_bump",
+    "fs_florida_creeks"
    ],
    "cold_rule": {
     "stress_c": 10.0,
@@ -13374,7 +13429,7 @@
    ],
    "release_tip": "Keep tarpon over 40 inches in the water, even for photos. Fight them fast and revive them facing into the current. In shark-heavy passes, release quickly and move away from feeding sharks.",
    "why": {
-    "sst": "Arrive up north once the water reaches about 79\u00b0F; in south Florida some live year-round. Water near 52\u00b0F can kill them.",
+    "sst": "Arrive up north once the water reaches about 79°F; in south Florida some live year-round. Water near 52°F can kill them.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-25 ft of water.",
@@ -13382,7 +13437,7 @@
     "season": "Spring run moves from the Keys (April) to Boca Grande and SW Florida (May-Jun) and north Florida by summer."
    },
    "overall_confidence": "medium",
-   "caveats": "Fish move north as water warms to about 79\u00b0F, but that is a migration cue, not a hard cutoff; satellite tags show winter fish mostly in 68-79\u00b0F water. The cold-kill value is a general one for tropical flats fish (about 52\u00b0F for 4+ days), not tarpon-specific.",
+   "caveats": "Fish move north as water warms to about 79°F, but that is a migration cue, not a hard cutoff; satellite tags show winter fish mostly in 68-79°F water. The cold-kill value is a general one for tropical flats fish (about 52°F for 4+ days), not tarpon-specific.",
    "sources": [
     "btt2026",
     "fwc_bocagrande",
@@ -13614,7 +13669,7 @@
    ],
    "release_tip": "Keep bonefish in the water, revive them gently facing into the current, and release away from sharks and barracuda.",
    "why": {
-    "sst": "Feeds on flats in about 72-88\u00b0F water; leaves the flats when they overheat (above about 95\u00b0F) and dies in hard cold snaps.",
+    "sst": "Feeds on flats in about 72-88°F water; leaves the flats when they overheat (above about 95°F) and dies in hard cold snaps.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 0.5-6 ft of water.",
@@ -13622,7 +13677,7 @@
     "season": "Keys and Biscayne Bay flats year-round; cold snaps hurt them."
    },
    "overall_confidence": "low",
-   "caveats": "Heat limit comes from Bahamas research. There is no published cold limit, so a general value for tropical flats fish (about 52\u00b0F) is used. Flats are much smaller than the satellite and depth-map grid. Seasons are a rough guide.",
+   "caveats": "Heat limit comes from Bahamas research. There is no published cold limit, so a general value for tropical flats fish (about 52°F) is used. Flats are much smaller than the satellite and depth-map grid. Seasons are a rough guide.",
    "sources": [
     "murchie2011",
     "btt2026",
@@ -13852,7 +13907,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 72-86\u00b0F water; below about 64\u00b0F they thin out or move on, and water near 52\u00b0F can kill them.",
+    "sst": "Best in about 72-86°F water; below about 64°F they thin out or move on, and water near 52°F can kill them.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-100 ft of water.",
@@ -14098,12 +14153,12 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 68-86\u00b0F water; below about 59\u00b0F the beaches go quiet, and near 51\u00b0F is deadly.",
+    "sst": "Best in about 68-86°F water; below about 59°F the beaches go quiet, and near 51°F is deadly.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-15 ft of water.",
     "structure": "Not tied to bottom structure in this map.",
-    "season": "Spring and fall beach runs, and winter in southeast Florida; small pompano leave the beaches when water drops below about 66\u00b0F."
+    "season": "Spring and fall beach runs, and winter in southeast Florida; small pompano leave the beaches when water drops below about 66°F."
    },
    "overall_confidence": "medium",
    "caveats": "A broad temperature range is used; the spring and fall runs come from the season calendar, not from temperature.",
@@ -14198,8 +14253,8 @@
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.8
+     0.7,
+     0.9
     ],
     "ECF": [
      1.0,
@@ -14312,13 +14367,40 @@
    ],
    "spawning": {
     "months": [
+     2,
      3,
      4
     ],
-    "where": "Sources conflict: 'inshore waters' (FWC profile) vs nearshore rocks, reefs and markers (FWC Tampa guide).",
+    "where": "Atlantic: nearshore reefs, wrecks, live bottom and jetties in late winter-spring (GA Jan-May, peak April; SC DNR). NE Florida not studied directly; neighbors point to Feb-Apr, peak about March. FWC profile says \"inshore waters\" Mar-Apr. Gulf peak about March (Render & Wilson 1992).",
     "protected_sites_note": "None."
    },
    "techniques": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "medium",
+     "text": "Northeast Florida: the Mayport and Fernandina jetties, bridge pilings and channel markers. Fiddler crabs (or shrimp, sand fleas) on a short 10-18 in leader and a strong 1/0 hook, with just enough sliding sinker to hold, dropped straight down within inches of the rocks or pilings. Scrape barnacles to chum, keep the line tight and set the hook on any tap or extra weight. Moving water usually beats dead slack."
+    },
+    {
+     "months": [
+      2,
+      3
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "low",
+     "text": "On calm days some anglers fish the nearshore reefs and wrecks inside about 60 ft: anchor up-current so the boat swings over the structure and use a 2-6 oz sinker with fiddlers or shrimp."
+    },
     {
      "text": "Fiddler crabs, shrimp or barnacles fished tight to pilings, jetties and nearshore reefs. Best in late winter and early spring.",
      "confidence": "low"
@@ -14326,20 +14408,30 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 57-79\u00b0F water; below about 50\u00b0F they thin out or move on.",
+    "sst": "Best in about 57-79°F water; below about 50°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-30 ft of water.",
     "structure": "Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher.",
-    "season": "Gathers on nearshore reefs, jetties and pilings in late winter and early spring to spawn."
+    "season": "Gathers on jetties, bridge pilings, channel markers and nearshore reefs in winter and spawns about February to April, then spreads back into the bays and creeks."
    },
    "overall_confidence": "medium",
-   "caveats": "Season comes from FWC; temperatures are a rough guide. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).",
+   "caveats": "Season comes from FWC and SC/GA agency work; no NE Florida spawning study exists. Temperatures are a rough guide (one NC study: spawning at 62-70°F bottom water). Naval Station Mayport and the Coast Guard Station Mayport waterfront are federal restricted areas (33 CFR 334.500 and 334.505): no entering, anchoring or fishing there. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).",
    "sources": [
     "fwc_sheepshead",
     "fwc_tampa_guide",
     "fwc_howtofish",
-    "bacheler2019_biodiv"
+    "bacheler2019_biodiv",
+    "scdnr_sheepshead",
+    "gadnr_sheepshead_fmp2017",
+    "gadnr_winter2024",
+    "ncsg_sheepshead_spawn",
+    "fwc_duval_guide",
+    "fs_sheepshead_elcheapo",
+    "fs_big_sheepshead",
+    "fishjax_2024",
+    "gon_sheepshead_reefs",
+    "fwc_duval_reefs"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -14354,7 +14446,21 @@
      "opt_max": 30,
      "max": 120
     }
-   }
+   },
+   "seasonal_depth": [
+    {
+     "months": [
+      2,
+      3
+     ],
+     "regions": [
+      "NE"
+     ],
+     "opt_min": 15,
+     "opt_max": 55,
+     "note": "NE Florida: pre-spawn and spawning fish use the jetty tips and nearshore reefs and wrecks in roughly 15-55 ft; SC DNR puts the fall offshore move in water under ~90 ft; a Georgia angler-writer (GON) finds reefs at 50 ft or less best."
+    }
+   ]
   },
   {
    "id": "black_drum",
@@ -14567,7 +14673,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Adults handle about 46-91\u00b0F and do best above about 57\u00b0F; spawning schools gather in late winter and early spring.",
+    "sst": "Adults handle about 46-91°F and do best above about 57°F; spawning schools gather in late winter and early spring.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-30 ft of water.",
@@ -14650,15 +14756,15 @@
      0.6,
      0.6,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
+     0.8,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
      1.0,
      1.0,
-     0.6
+     0.7
     ],
     "ECF": [
      0.5,
@@ -14776,10 +14882,45 @@
      12,
      1
     ],
-    "where": "Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts.",
+    "where": "Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run.",
     "protected_sites_note": "None."
    },
    "techniques": [
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "medium",
+     "text": "Northeast Florida fall run: the Mayport and Fernandina jetties, the Little Jetties, Sisters Creek and Fort George docks, and Nassau Sound as fish head for the ocean. Mud minnows or finger mullet on a Carolina rig with a short fluorocarbon leader, or a 1/4-3/8 oz jig head (heavier in hard current) with a 3-5 in white or chartreuse soft plastic. Work it slowly where the rocks or pilings meet sand, pause often, and give a bite a few seconds before setting the hook. The end of the falling tide into the first of the incoming is a favorite."
+    },
+    {
+     "months": [
+      1,
+      2
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "low",
+     "text": "Most adults are offshore spawning in about 50-100 ft now. A few stay in deep creek holes, channel edges and along the jetties: fish mud minnows or a jig very slowly on the low tide. Little is published about catching them on the Jacksonville reefs in winter."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "regions": [
+      "NE"
+     ],
+     "confidence": "low",
+     "text": "Flounder come back in through the inlets in March and April. Try the ocean side of the jetties and creek mouths near the inlets with mud minnows or a slow-dragged jig."
+    },
     {
      "months": [
       10,
@@ -14803,21 +14944,44 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 57-79\u00b0F water; below about 46\u00b0F they thin out or move on.",
+    "sst": "Best in about 57-79°F water; below about 46°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-30 ft of water.",
     "structure": "Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little.",
-    "season": "In bays spring and summer; runs out through passes in fall (mid-Oct to mid-Nov) to spawn offshore."
+    "season": "In the bays spring through fall; runs out through the inlets in fall and early winter (Atlantic: mostly October to December, later farther south) to spawn offshore, and comes back in March-April."
    },
    "overall_confidence": "low",
-   "caveats": "Run timing and spawning depth come from Gulf research. Temperatures are a rough guide.",
+   "caveats": "Atlantic run timing comes from NC/SC/GA tagging; no NE Florida tagging study was found. Temperatures are a rough guide.",
    "sources": [
     "gcoos_flounder",
     "fwc_duval_guide",
-    "fwc_tampa_guide"
+    "fwc_tampa_guide",
+    "ncdmf_flounder_tags2024",
+    "ncsg_flounder_winter",
+    "scdnr_flounder",
+    "gilbert1986",
+    "steffen2023",
+    "gadnr_flounder2024",
+    "gadnr_winter2024",
+    "fs_flounder_jax",
+    "fs_flounder_5tactics",
+    "cam_staug_dec2018",
+    "fwc_duval_reefs"
    ],
    "seasonal_depth": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "regions": [
+      "NE"
+     ],
+     "opt_min": 50,
+     "opt_max": 120,
+     "note": "NE Florida/South Atlantic: 2020-22 satellite tags (NCDMF, SC DNR, GA DNR) put spawning fish on the mid-shelf at about 50-100 ft, moving straight offshore, not south."
+    },
     {
      "months": [
       1
@@ -15031,26 +15195,51 @@
    },
    "techniques": [
     {
+     "regions": [
+      "NE"
+     ],
+     "confidence": "low",
+     "text": "Northeast Florida: same rigs as southern flounder, but look in salty, clearer water: jetty tips, inlet mouths, the beach just outside the inlets and nearshore reefs. They rarely go up the rivers."
+    },
+    {
      "text": "Drag mud minnows, finger mullet or soft plastics slowly along the bottom near jetties, nearshore reefs and sandy drop-offs.",
      "confidence": "low"
     }
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 61-82\u00b0F water; below about 50\u00b0F they thin out or move on.",
+    "sst": "Best in about 61-82°F water; below about 50°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-60 ft of water.",
     "structure": "Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little.",
-    "season": "Found year-round; more common on the Gulf coast."
+    "season": "Found year-round in salty water: inlets, passes, beaches, nearshore reefs and high-salinity bays; rarely in brackish rivers. Spawns offshore in late fall and winter."
    },
    "overall_confidence": "low",
    "caveats": "Little research on this fish; most numbers are a rough guide.",
    "sources": [
     "crosscheck_r1",
-    "fitzhugh2008"
+    "fitzhugh2008",
+    "fwc_gulf_flounder",
+    "gilbert1986"
    ],
-   "regulatory_note": "Flounder harvest is closed for part of the year; check FWC before keeping one."
+   "regulatory_note": "Flounder harvest is closed for part of the year; check FWC before keeping one.",
+   "seasonal_depth": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2
+     ],
+     "regions": [
+      "NE"
+     ],
+     "opt_min": 60,
+     "opt_max": 130,
+     "note": "Spawns offshore mid-fall to mid-winter; ripe fish at 20-40 m (Gilbert 1986, eastern Gulf)."
+    }
+   ]
   },
   {
    "id": "weakfish",
@@ -15260,7 +15449,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 61-79\u00b0F water; below about 54\u00b0F they thin out or move on.",
+    "sst": "Best in about 61-79°F water; below about 54°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
@@ -15489,7 +15678,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 57-81\u00b0F water; below about 50\u00b0F they thin out or move on.",
+    "sst": "Best in about 57-81°F water; below about 50°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-15 ft of water.",
@@ -15702,7 +15891,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 72-88\u00b0F water; below about 61\u00b0F they thin out or move on, and water near 52\u00b0F can kill them.",
+    "sst": "Best in about 72-88°F water; below about 61°F they thin out or move on, and water near 52°F can kill them.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-20 ft of water.",
@@ -15952,7 +16141,7 @@
    ],
    "release_tip": "Return mullet you won't use to the water quickly.",
    "why": {
-    "sst": "Best in about 61-86\u00b0F water; below about 50\u00b0F they thin out or move on.",
+    "sst": "Best in about 61-86°F water; below about 50°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 1-20 ft of water.",
@@ -16199,7 +16388,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Surface water of about 68-84\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 68-84°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 25-120 ft of water.",
@@ -16415,7 +16604,7 @@
      1,
      2
     ],
-    "where": "USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81\u00b0F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar.",
+    "where": "USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar.",
     "protected_sites_note": "Spawning-season closures apply; check current rules."
    },
    "techniques": [
@@ -16444,7 +16633,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "A tropical reef grouper; surface water of about 74-85\u00b0F suits it, but surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "A tropical reef grouper; surface water of about 74-85°F suits it, but surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-150 ft of water.",
@@ -16685,7 +16874,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 70-85\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 70-85°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 30-180 ft of water.",
@@ -16928,7 +17117,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "A tropical reef grouper; surface water of about 73-86\u00b0F suits it, but surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "A tropical reef grouper; surface water of about 73-86°F suits it, but surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 40-200 ft of water.",
@@ -17912,7 +18101,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "A tropical reef fish; surface water of about 72-86\u00b0F suits it, but surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "A tropical reef fish; surface water of about 72-86°F suits it, but surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 20-200 ft of water.",
@@ -18152,7 +18341,7 @@
    ],
    "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
    "why": {
-    "sst": "Best in about 70-86\u00b0F water; presence is mostly temperature-driven, so warm months are best in the north.",
+    "sst": "Best in about 70-86°F water; presence is mostly temperature-driven, so warm months are best in the north.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 15-100 ft of water.",
@@ -18390,7 +18579,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Surface water of about 72-86\u00b0F suits them; surface temperature says little about the bottom, so it counts only a little.",
+    "sst": "Surface water of about 72-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 100-300 ft of water.",
@@ -18625,7 +18814,7 @@
    ],
    "release_tip": "Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.",
    "why": {
-    "sst": "Best in about 68-84\u00b0F water; below about 60\u00b0F they thin out or move on.",
+    "sst": "Best in about 68-84°F water; below about 60°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 50-250 ft of water.",
@@ -18880,7 +19069,7 @@
    ],
    "release_tip": "Invasive: removal is encouraged, so do not release it. The spines are venomous: use puncture-resistant gloves or a containment tube, and if stung soak the wound in hot (not scalding) water and seek medical care if symptoms are severe.",
    "why": {
-    "sst": "Stops feeding below about 61\u00b0F and dies near 50\u00b0F (lab study); bottom temperature matters more than the surface, so it counts only a little.",
+    "sst": "Stops feeding below about 61°F and dies near 50°F (lab study); bottom temperature matters more than the surface, so it counts only a little.",
     "front": "Temperature breaks are not used for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 40-300 ft of water.",
@@ -18888,7 +19077,7 @@
     "season": "Resident year-round statewide; in the north, cold bottom water in winter slows feeding."
    },
    "overall_confidence": "medium",
-   "caveats": "The cold limits (50\u00b0F lethal, 61\u00b0F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly from memory. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.",
+   "caveats": "The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly from memory. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.",
    "sources": [
     "kimball2004",
     "dahl2014",
@@ -19091,7 +19280,7 @@
    ],
    "spawning": {
     "months": [],
-    "where": "Tropical waters above about 75\u00b0F; not documented in Florida.",
+    "where": "Tropical waters above about 75°F; not documented in Florida.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -19116,7 +19305,7 @@
    ],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Surface water of about 70-82\u00b0F; this tuna feeds deep by day in much colder water, so surface temperature is only a rough guide.",
+    "sst": "Surface water of about 70-82°F; this tuna feeds deep by day in much colder water, so surface temperature is only a rough guide.",
     "front": "Current edges and temperature breaks may concentrate bait; counted as an estimate.",
     "chlorophyll": "Water color counts a little: clear blue water near colour edges.",
     "depth": "A blue-water fish found well beyond the shelf break, over 1,000 ft or more of water.",
@@ -19348,7 +19537,7 @@
    ],
    "release_tip": "Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.",
    "why": {
-    "sst": "Best in about 76-85\u00b0F water; below about 70\u00b0F they thin out or move on.",
+    "sst": "Best in about 76-85°F water; below about 70°F they thin out or move on.",
     "front": "Weedlines and temperature breaks gather the floating debris and bait it lives under.",
     "chlorophyll": "Water color counts a little: clear blue water near colour edges.",
     "depth": "An open-water fish of the outer shelf and beyond, over about 200 ft or more of water.",
@@ -19579,7 +19768,7 @@
    ],
    "release_tip": "Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.",
    "why": {
-    "sst": "Comfortable in about 70-86\u00b0F water; in cool months they move deeper rather than leave.",
+    "sst": "Comfortable in about 70-86°F water; in cool months they move deeper rather than leave.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 10-100 ft of water.",
@@ -19813,7 +20002,7 @@
    ],
    "release_tip": "Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.",
    "why": {
-    "sst": "Comfortable in about 70-88\u00b0F water; in the north they leave as water cools in late fall.",
+    "sst": "Comfortable in about 70-88°F water; in the north they leave as water cools in late fall.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-15 ft of water.",
@@ -20033,7 +20222,7 @@
    "techniques": [],
    "release_tip": "Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.",
    "why": {
-    "sst": "Usually in about 74-86\u00b0F water and tracks surface temperature closely (tag data, not Florida).",
+    "sst": "Usually in about 74-86°F water and tracks surface temperature closely (tag data, not Florida).",
     "front": "Temperature breaks are not known to matter for this shark.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 20-330 ft of water.",
@@ -20249,7 +20438,7 @@
    "techniques": [],
    "release_tip": "Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.",
    "why": {
-    "sst": "Mainly in about 72-81\u00b0F water, with a wide tolerance (tag data from the western North Atlantic and Gulf).",
+    "sst": "Mainly in about 72-81°F water, with a wide tolerance (tag data from the western North Atlantic and Gulf).",
     "front": "Temperature breaks are not known to matter in Florida.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "An offshore shark over deep water beyond the shelf, rarely close to shore.",
@@ -20476,7 +20665,7 @@
    "techniques": [],
    "release_tip": "Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.",
    "why": {
-    "sst": "Usually in about 72-86\u00b0F water (estimate).",
+    "sst": "Usually in about 72-86°F water (estimate).",
     "front": "Temperature breaks are not known to matter for this shark.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 10-100 ft of water.",
@@ -20702,12 +20891,12 @@
    "techniques": [],
    "release_tip": "Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.",
    "why": {
-    "sst": "Juveniles are mostly in 59-68\u00b0F water at Cape Canaveral in winter; below 59\u00b0F they head south, and the last leave near 54\u00b0F.",
+    "sst": "Juveniles are mostly in 59-68°F water at Cape Canaveral in winter; below 59°F they head south, and the last leave near 54°F.",
     "front": "Temperature breaks matter little for this shark.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-30 ft of water.",
     "structure": "Adults gather over reefs and wrecks off Jupiter in winter; juveniles use sandbar troughs in the surf.",
-    "season": "Juveniles winter in the Cape Canaveral surf (about mid-Nov to Feb-Apr) and leave in spring; adults gather off Jupiter in winter. A cold snap below 59\u00b0F pushes them south toward SE Florida."
+    "season": "Juveniles winter in the Cape Canaveral surf (about mid-Nov to Feb-Apr) and leave in spring; adults gather off Jupiter in winter. A cold snap below 59°F pushes them south toward SE Florida."
    },
    "overall_confidence": "medium",
    "caveats": "Juvenile temperature, depth and timing at Cape Canaveral come from a verified telemetry study (reyier2014, 54 juveniles). Adult Jupiter months and depths, and the upper temperature bound, are from memory. Shown for information only, never scored.",
@@ -20949,7 +21138,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 72-86\u00b0F water; below about 64\u00b0F they thin out or move on.",
+    "sst": "Best in about 72-86°F water; below about 64°F they thin out or move on.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 15-120 ft of water.",
@@ -21186,7 +21375,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 61-84\u00b0F water; below about 50\u00b0F they leave the shallows.",
+    "sst": "Best in about 61-84°F water; below about 50°F they leave the shallows.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 5-40 ft of water.",
@@ -21423,7 +21612,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 64-86\u00b0F water; in cold snaps they drop into deeper channels.",
+    "sst": "Best in about 64-86°F water; in cold snaps they drop into deeper channels.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 8-40 ft of water.",
@@ -21655,7 +21844,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 66-86\u00b0F water; below about 57\u00b0F they thin out.",
+    "sst": "Best in about 66-86°F water; below about 57°F they thin out.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 2-10 ft of water.",
@@ -21895,7 +22084,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 59-80\u00b0F water; more of a cool-season fish than the Gulf kingfish.",
+    "sst": "Best in about 59-80°F water; more of a cool-season fish than the Gulf kingfish.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-20 ft of water.",
@@ -22122,7 +22311,7 @@
    ],
    "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
    "why": {
-    "sst": "Best in about 59-82\u00b0F water; below about 50\u00b0F they leave the shallows.",
+    "sst": "Best in about 59-82°F water; below about 50°F they leave the shallows.",
     "front": "Temperature breaks matter little for this fish.",
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 4-30 ft of water.",
@@ -22326,7 +22515,7 @@
     2,
     3
    ],
-   "why": "Thousands of blacktips crowd the surf in winter when water is below about 77-79\u00b0F, peaking around mid-February; the core has shifted north toward Jupiter as winters warmed.",
+   "why": "Thousands of blacktips crowd the surf in winter when water is below about 77-79°F, peaking around mid-February; the core has shifted north toward Jupiter as winters warmed.",
    "structure_type_or_feature": "surf zone",
    "depth_ft_range": [
     0,
@@ -22770,7 +22959,7 @@
     7,
     8
    ],
-   "why": "During summer upwelling, the incoming tide brings cool ocean water while the outgoing tide brings low-80s \u00b0F lagoon water, making a temperature front right at the inlet.",
+   "why": "During summer upwelling, the incoming tide brings cool ocean water while the outgoing tide brings low-80s °F lagoon water, making a temperature front right at the inlet.",
    "structure_type_or_feature": "inlet tidal front",
    "depth_ft_range": [
     5,
@@ -22799,7 +22988,7 @@
     8,
     9
    ],
-   "why": "Young bull sharks live in the river in summer, most often in 7-17.5 ppt salinity and water above about 84\u00b0F; newborns appear in Jun-Jul.",
+   "why": "Young bull sharks live in the river in summer, most often in 7-17.5 ppt salinity and water above about 84°F; newborns appear in Jun-Jul.",
    "structure_type_or_feature": "river nursery",
    "depth_ft_range": [
     1,
@@ -23816,7 +24005,7 @@
   {
    "id": "local_captain_2026",
    "type": "forum",
-   "title": "Respected local Jacksonville/Mayport captain, relayed by the app owner (Dec 2026): wahoo around 77\u00b0F in 120-300 ft, often where snapper are caught. Used as weighted factors, not gates.",
+   "title": "Respected local Jacksonville/Mayport captain, relayed by the app owner (Dec 2026): wahoo around 77°F in 120-300 ft, often where snapper are caught. Used as weighted factors, not gates.",
    "url": null
   },
   {
@@ -24241,7 +24430,7 @@
   },
   {
    "id": "bacheler2019_biodiv",
-   "citation": "Bacheler NM, Schobernd ZH, Gregalis KC, Schobernd CM, Teer BZ, Gillum Z, Glasgow DM, McNeill N, Burton M, Mu\u00f1oz R. 2019. Patterns in fish biodiversity associated with temperate reefs on the southeastern US continental shelf. Marine Biodiversity 49:2411-2428. NOAA SEFSC Beaufort (SERFS/SEFIS)",
+   "citation": "Bacheler NM, Schobernd ZH, Gregalis KC, Schobernd CM, Teer BZ, Gillum Z, Glasgow DM, McNeill N, Burton M, Muñoz R. 2019. Patterns in fish biodiversity associated with temperate reefs on the southeastern US continental shelf. Marine Biodiversity 49:2411-2428. NOAA SEFSC Beaufort (SERFS/SEFIS)",
    "url": "https://repository.library.noaa.gov/view/noaa/52521",
    "type": "peer_reviewed"
   },
@@ -24319,19 +24508,19 @@
   },
   {
    "id": "munoz2026",
-   "citation": "Mu\u00f1oz RC, Ebert EF, Keller JA, Morley D, Taylor JC. 2026. Cubera snapper (Lutjanus cyanopterus) aggregation at Riley's Hump, Tortugas South Conservation Area: indirect evidence for multispecies spawning aggregation recovery. Bulletin of Marine Science 102(2):153-176 (NOAA SEFSC, FWC-FWRI, NCCOS)",
+   "citation": "Muñoz RC, Ebert EF, Keller JA, Morley D, Taylor JC. 2026. Cubera snapper (Lutjanus cyanopterus) aggregation at Riley's Hump, Tortugas South Conservation Area: indirect evidence for multispecies spawning aggregation recovery. Bulletin of Marine Science 102(2):153-176 (NOAA SEFSC, FWC-FWRI, NCCOS)",
    "url": "https://doi.org/10.5343/bms.2025.0093",
    "type": "peer_reviewed"
   },
   {
    "id": "sanchez2017",
-   "citation": "Sanchez PJ, Appeldoorn RS, Sch\u00e4rer-Umpierre MT, Locascio JV. 2017. Patterns of courtship acoustics and geophysical features at spawning sites of black grouper (Mycteroperca bonaci). Fishery Bulletin 115(2):186-195 (UPR Mayag\u00fcez, Mote Marine Lab)",
+   "citation": "Sanchez PJ, Appeldoorn RS, Schärer-Umpierre MT, Locascio JV. 2017. Patterns of courtship acoustics and geophysical features at spawning sites of black grouper (Mycteroperca bonaci). Fishery Bulletin 115(2):186-195 (UPR Mayagüez, Mote Marine Lab)",
    "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sanchez.pdf",
    "type": "peer_reviewed"
   },
   {
    "id": "sanchez2016_gcfi",
-   "citation": "Sanchez PJ, Appeldoorn RS, Sch\u00e4rer MT, Locascio JV. 2016. Acoustic patterns of black grouper spawning aggregations in South Florida and Puerto Rico. Proc. 68th Gulf and Caribbean Fisheries Institute",
+   "citation": "Sanchez PJ, Appeldoorn RS, Schärer MT, Locascio JV. 2016. Acoustic patterns of black grouper spawning aggregations in South Florida and Puerto Rico. Proc. 68th Gulf and Caribbean Fisheries Institute",
    "url": "https://proceedings.gcfi.org/wp-content/uploads/2018/10/GCFI_68_26.pdf",
    "type": "peer_reviewed"
   },
@@ -24382,6 +24571,181 @@
    "citation": "FWC-FWRI. 2025 Fisheries-Independent Monitoring Program Annual Data Summary Report (Tables 1-4 read; NE Florida section 4.8 and appendix tables not read).",
    "url": "https://archive.myfwc.com/archive/Research/Saltwater/FIM/fim-annual-report-2025.pdf",
    "type": "agency_report"
+  },
+  {
+   "id": "scdnr_sheepshead",
+   "citation": "SC DNR species page: Sheepshead",
+   "url": "https://dnr.sc.gov/marine/species/sheepshead.html",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "gadnr_sheepshead_fmp2017",
+   "citation": "Georgia DNR Coastal Resources Division. Sheepshead Fishery Management Plan, June 2017",
+   "url": "https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "gadnr_winter2024",
+   "citation": "Georgia DNR CRD Coastlines. Ask a CRD Pro: Tips for Winter Fishing, Dec 2024",
+   "url": "https://gadnrle.org/Coastlines/December2024/WinterFishing",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "ncsg_sheepshead_spawn",
+   "citation": "NC Sea Grant Hook, Line & Science: Where do sheepshead spawn along the North Carolina coast (Morley et al. 2026)",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/where-do-sheepshead-spawn-along-the-north-carolina-coast/",
+   "type": "academic_other",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fwc_duval_reefs",
+   "citation": "FWC Nassau/Duval boating and angling guide, artificial reefs list",
+   "url": "https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_sheepshead_elcheapo",
+   "citation": "Florida Sportsman. Sheepshead Fishing El Cheapo Style (Mayport, NE Florida)",
+   "url": "https://www.floridasportsman.com/editorial/northeast-sheepshead-fishing-jacksonville_el_cheapo/397123",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_big_sheepshead",
+   "citation": "Florida Sportsman. Catch More Big Sheepshead (F. Sargeant)",
+   "url": "https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fishjax_2024",
+   "citation": "Fish Jax Charters, Jacksonville fishing reports, Feb 2024",
+   "url": "https://www.fishjaxcharters.com/post/jacksonville-fishing-report-2-28-24",
+   "type": "charter_report",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "gon_sheepshead_reefs",
+   "citation": "Georgia Outdoor News. Sheepshead On Nearshore Reefs (R. Brooks)",
+   "url": "https://gon.com/fishing/sheepshead-on-nearshore-reefs",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "ncdmf_flounder_tags2024",
+   "citation": "White, Loeffler, Markwith, Collins, Scharf. Migration and spawning habitats of southern flounder in the South Atlantic (satellite tags 2020-22), NCDMF Southern Flounder Symposium 2024",
+   "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "ncsg_flounder_winter",
+   "citation": "NC Sea Grant Hook, Line & Science: Where do southern flounder go in the winter? Dec 2021",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/where-do-southern-flounder-go-in-the-winter/",
+   "type": "academic_other",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "scdnr_flounder",
+   "citation": "SC DNR species page: Southern flounder",
+   "url": "https://www.dnr.sc.gov/marine/species/southernflounder.html",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "steffen2023",
+   "citation": "Steffen et al. 2023. Southern flounder egress telemetry, Galveston Bay. Estuarine, Coastal and Shelf Science",
+   "url": "https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf",
+   "type": "peer_reviewed",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fwc_gulf_flounder",
+   "citation": "FWC species profile: Gulf flounder",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "gadnr_flounder2024",
+   "citation": "Georgia DNR CRD Coastlines. Ask a Biologist: Finding Flounder, Apr 2024",
+   "url": "https://gadnrle.org/Coastlines/April2024/Flounder",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_flounder_jax",
+   "citation": "Florida Sportsman. Best flounder fishing in Jacksonville",
+   "url": "https://www.floridasportsman.com/editorial/best-flounder-fishing-in-jacksonville-florida/472537",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_flounder_5tactics",
+   "citation": "Florida Sportsman. 5 Proven Ways to Catch Flounder in Florida (T. Lacoss), May 2025",
+   "url": "https://www.floridasportsman.com/editorial/flounder-fishing-five-tactics/524030",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "cam_staug_dec2018",
+   "citation": "Coastal Angler Magazine NE Florida. St. Augustine inshore December report, 2018",
+   "url": "https://coastalanglermag.com/?p=140251",
+   "type": "charter_report",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "asmfc_trout_habitat2025",
+   "citation": "ASMFC 2025. Atlantic Sciaenid Habitat: Spotted Seatrout",
+   "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "ellis2017_winterkill",
+   "citation": "Ellis, Buckel, Hightower 2017. Winter severity and spotted seatrout winterkill. MEPS 564:145-161",
+   "url": "https://int-res.com/abstracts/meps/v564/p145-161",
+   "type": "peer_reviewed",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fwc_simm1",
+   "citation": "FWC-FWRI Seagrass Integrated Mapping and Monitoring (SIMM) Report 1 (NE Florida not mapped; no seagrass reported north of the northern Indian River Lagoon)",
+   "url": "https://archive.myfwc.com/Archive/Research/Habitat/Seagrass/simm/simm-report-1.pdf",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fldep_ne_seacar",
+   "citation": "FL DEP Northeast SEACAR synopsis (NE aquatic preserves: salt marsh, oyster, mud flats; seagrass metrics only for the Indian River Lagoon)",
+   "url": "https://floridadep.gov/sites/default/files/Northeast-SEACAR-synopsis.pdf",
+   "type": "agency",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "swsm_ne_trout",
+   "citation": "Salt Water Sportsman. Northeast Florida Seatrout Fishing Tactics (B. McNally)",
+   "url": "https://www.saltwatersportsman.com/?p=52820",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_winter_trout_bump",
+   "citation": "Florida Sportsman. Wintertime Trout Fishing (NE guide Capt. Roger Bump)",
+   "url": "https://floridasportsman.com/editorial/wintertime-trout-fishing/398520",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "fs_florida_creeks",
+   "citation": "Florida Sportsman. Fishing Florida Creeks",
+   "url": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653",
+   "type": "magazine",
+   "added": "2026-12-19 jax_inshore"
   }
  ],
  "science_round": "2026-12-18",
@@ -24414,5 +24778,13 @@
    "massie2022",
    "fim2025"
   ]
- }
+ },
+ "tuneups": [
+  {
+   "id": "jax_inshore_2026_12",
+   "date": "2026-12-19",
+   "summary": "NE Florida winter tune-up: sheepshead (jetties, nearshore reef depth Feb-Mar, Dec season), southern flounder (Atlantic run timing, Jan-Feb 50-120 ft), Gulf flounder (NE visible near inlets), spotted seatrout (NE marsh/oyster habitat, local techniques).",
+   "evidence": "project files hotspots/jax-inshore-2026-12-19/"
+  }
+ ]
 }

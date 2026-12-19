@@ -27,6 +27,20 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
+- **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so
+  they scored as docks), and St Marys Entrance counts as an inlet. Winter sheepshead and fall flounder crowd toward the jetties
+  and inlets instead of piling up downtown and far up the St Johns. Sheepshead show on nearshore reefs in Feb-Mar (core 15-55 ft;
+  NE max depth 120 ft from #33). Flounder follow the Atlantic run: out Nov to mid-Dec, offshore 50-120 ft in Jan-Feb, back Mar-Apr,
+  and only faint inshore in Jan-Feb. Gulf flounder stay near the inlets. NE trout score on marsh, oyster, creek-mouth
+  drop-offs and docks instead of seagrass (none is mapped in NE Florida), with a 55°F+ inshore comfort band. All four fish get
+  NE card text and techniques. Naval Station and Coast Guard Station Mayport restricted areas never show as hot spots.
+  New inshore rule keys: `season_by_region`, `why_by_region`, `sst_f_by_region`, seasonal `inlet_pull` and `replace_why`.
+  SW v19-jax-inshore-1.
+- **Why:** Samuel asked to focus on sheepshead and flounder around Jacksonville this winter and to tailor trout to the local
+  fishery. Research and back-check: project files `hotspots/jax-inshore-2026-12-19/`. No local report of flounder on the Jax
+  reefs in winter; Samuel and Ben have no evidence either way yet, so they show there faintly from tagging depth.
+
 ### 5:40 PM — Hot spots grounded in university fish research ([#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33))
 - **What:** 20 fish get cited rule changes and 24 new sources. Off Jax: amberjack core 100-250 ft (min 50 ft), red snapper NE season 1.0, scamp NE/ECF 0.5, offshore sheepshead out to 120 ft, tripletail leave NE in October-November. Also Spanish mackerel 64.4°F floor; spawning months and places for gag, mutton, cubera, black grouper, permit, lemon and great hammerhead sharks; red drum cold-kill level 37.4°F; snook April inlet run (inshore); sailfish citation fix. Applied by `tools/university_2026_12/apply.py` (safe to re-run after other rule PRs merge; gulf flounder's St Johns reach applies once PR 32 is in).
 - **Why:** Samuel and Ben want the algorithm grounded in peer-reviewed marine biology (NOAA SERFS reef survey, FWC-FWRI, SC DNR, FIU, Nova Southeastern, USGS). Back-checked by running the engine: off Jax the amberjack heat under 80 ft fell from 53% to about 30%.
@@ -41,7 +55,7 @@ Move each one into its date below, with the merge time, when it merges.
 - **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
   default view.
 
-### Project docs, this changelog and the fish knowledge base — pending merge
+### Project docs, this changelog and the fish knowledge base (reached main through #28 and #30; PR #20 closed)
 - **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added
   `docs/species/`: one file per fish (85) with what we've learned, the values the app uses, every change made and why,
   and where each piece of data is stored, plus `docs/species/INDEX.md` linking them all. `tools/build_species_docs.py`

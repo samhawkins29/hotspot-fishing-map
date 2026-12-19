@@ -45,11 +45,19 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
 - [render1992] Render JH, Wilson CA 1992. Reproductive biology of sheepshead in the northern Gulf of Mexico. Trans Am Fish Soc 121. (peer_reviewed; verified this round: no, from memory)
 
+### Northeast Florida (Jacksonville), researched 2026-12-19
+- **When:** move onto the jetties, bridge pilings and channel markers as water cools (Nov-Dec); spawn about Feb-Apr, peak around March. No NE Florida spawning study; Georgia puts spawning Jan-May with an April peak and SC/GA say part of the population moves offshore to water under ~90 ft [gadnr_sheepshead_fmp2017; scdnr_sheepshead].
+- **Where (2+ local sources):** Mayport (St Johns) jetties are the top winter spot; Fernandina jetties and bridges; Dames Point Bridge with river hard bottom; channel markers. Feb-Mar fish also on nearshore artificial reefs and wrecks (two Jax charter reports, no depth named). Duval/Nassau FWC reefs under 80 ft sit at 56-78 ft [fwc_duval_reefs].
+- **Depth:** inshore mostly 5-30 ft (jetties 3-30 ft; river hard bottom 35-50 ft in strong current). A St Marys reef study found reefs at 50 ft or less held the most fish (GON, angler-writer).
+- **Temperature:** Jax jetty fish reported biting in 56-60°F January water; the bite slows in the low 50s (one magazine source). One NC study: spawning at 62-70°F bottom water [ncsg_sheepshead_spawn].
+- **How (3+ sources):** fiddler crabs first (shrimp, sand fleas also); 10-18 in leader, #1-2/0 hook (1/0 most common), sliding sinker; straight down, inches from the structure; scrape barnacles to chum; tight line, set on any tap or added weight. Tide: sources disagree; moving water mildly better.
+- **Safety:** Naval Station Mayport and Coast Guard Station Mayport waters are federal restricted areas (33 CFR 334.500, 334.505); the app never scores cells inside them.
+Evidence: project files `hotspots/jax-inshore-2026-12-19/` (sheepshead_ne.md, backcheck.md).
+
 ## Notes
 
 Hand-kept: forum and on-the-water notes, open questions.
-
-- None yet.
+- 2026-12-19: Jax forums (The Hull Truth, reddit) could not be read by the research tools; local checks came from charter reports and Coastal Angler Magazine NE Florida. Open: which Duval reefs hold Feb-Mar spawners and at what depth; Samuel's own experience welcome here.
 
 <!-- live:start -->
 ## Live values in the app
@@ -63,18 +71,19 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Depth ft (min / core / max) | 0 / 2-30 / 60; confidence low |
 | Depth in NE | 0 / 2-30 / 120 |
 | Depth in ECF | 0 / 2-30 / 120 |
+| Seasonal depth (Feb, Mar, NE) | core 15-55 ft: NE Florida: pre-spawn and spawning fish use the jetty tips and nearshore reefs and wrecks in roughly 15-55 ft; SC DNR puts the fall offshore move in water under ~90 ft; a Georgia angler-writer (GON) finds reefs at 50 ft or less best. |
 | Water temp °F (min / best / max) | 50 / 57.2-78.8 / 89.6; cold kill -; confidence low |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.35 |
 | Structure | prefers reef_modules, concrete, rock, obstruction, vessel; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Mar, Apr |
+| Spawning | Feb, Mar, Apr |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
+| NE | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.9 |
 | ECF | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
@@ -91,20 +100,22 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 2-30 ft of water.
 - **structure:** Sticks close to bottom structure such as artificial reef modules, concrete rubble and bridge spans, rock piles and bottom snags; spots near mapped structure score higher.
-- **season:** Gathers on nearshore reefs, jetties and pilings in late winter and early spring to spawn.
+- **season:** Gathers on jetties, bridge pilings, channel markers and nearshore reefs in winter and spawns about February to April, then spreads back into the bays and creeks.
 
 **Forage:**
 - all year: crustaceans (barnacles, crabs, shrimp), small fish
 
 ### Techniques in the app
 
+- Jan, Feb, Mar, Apr, Nov, Dec, NE (medium): Northeast Florida: the Mayport and Fernandina jetties, bridge pilings and channel markers. Fiddler crabs (or shrimp, sand fleas) on a short 10-18 in leader and a strong 1/0 hook, with just enough sliding sinker to hold, dropped straight down within inches of the rocks or pilings. Scrape barnacles to chum, keep the line tight and set the hook on any tap or extra weight. Moving water usually beats dead slack.
+- Feb, Mar, NE (low): On calm days some anglers fish the nearshore reefs and wrecks inside about 60 ft: anchor up-current so the boat swings over the structure and use a 2-6 oz sinker with fiddlers or shrimp.
 - -, all regions (low): Fiddler crabs, shrimp or barnacles fished tight to pilings, jetties and nearshore reefs. Best in late winter and early spring.
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Season comes from FWC; temperatures are a rough guide. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).
+**Caveats:** Season comes from FWC and SC/GA agency work; no NE Florida spawning study exists. Temperatures are a rough guide (one NC study: spawning at 62-70°F bottom water). Naval Station Mayport and the Coast Guard Station Mayport waterfront are federal restricted areas (33 CFR 334.500 and 334.505): no entering, anchoring or fishing there. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).
 
-**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
+**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [scdnr_sheepshead](https://dnr.sc.gov/marine/species/sheepshead.html); [gadnr_sheepshead_fmp2017](https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf); [gadnr_winter2024](https://gadnrle.org/Coastlines/December2024/WinterFishing); [ncsg_sheepshead_spawn](https://ncseagrant.ncsu.edu/hooklinescience/where-do-sheepshead-spawn-along-the-north-carolina-coast/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fs_sheepshead_elcheapo](https://www.floridasportsman.com/editorial/northeast-sheepshead-fishing-jacksonville_el_cheapo/397123); [fs_big_sheepshead](https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302); [fishjax_2024](https://www.fishjaxcharters.com/post/jacksonville-fishing-report-2-28-24); [gon_sheepshead_reefs](https://gon.com/fishing/sheepshead-on-nearshore-reefs); [fwc_duval_reefs](https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -113,11 +124,13 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 - Oct, Nov (NE, ECF): Sheepshead start arriving on Atlantic inlet jetties as the water cools in fall.
 - Jan, Feb, Mar, Dec: In late winter big sheepshead stack up on jetties, bridge pilings, rock piles and channel edges before and during their spawn.
 - May, Jun, Jul, Aug, Sep: After spawning, sheepshead spread back into the bays, creeks and canals around docks and oyster bars.
+- Jan, Feb, Mar, Dec (NE): In Northeast Florida sheepshead pile onto the Mayport and Fernandina jetties, bridge pilings, channel markers and rock piles near the inlets from December, then many move out to the jetty tips and nearshore reefs to spawn about February to April (peak around March).
 
 ## Changes made to this fish
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 49/72 before, 72/72 after).
+- 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
 
 ## Where the data lives

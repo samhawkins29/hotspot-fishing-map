@@ -48,6 +48,13 @@ score = 100 × season[region][month] × gates × weighted geometric mean of term
 mangrove and marsh edges, inlets, docks, bridges, jetties, seawalls, nearshore reefs, drop-offs), chart depth at low tide
 shifted by season, region season and nearest satellite SST (a cold snap switches to the winter pattern).
 
+Regional inshore keys (`data/inshore-rules.json`, added 2026-12-19 for NE Florida): `season_by_region` (inshore-only season,
+e.g. flounder mostly offshore in Jan-Feb while the offshore layer still shows them), `sst_f_by_region` (inshore comfort band in °F),
+`why_by_region` (card text per habitat), seasonal `inlet_pull` {near_m, far_m, floor, why} (habitat x1 near an inlet, fading to
+`floor` far up the river) and `replace_why` (drop the statewide wording that month). `restricted_areas` (GeoJSON, e.g. Naval Station
+Mayport, 33 CFR 334.500/505) are never scored. Tile patches that fix chart coding (Mayport and Fernandina jetties coded as piers)
+live in `tools/inshore_patches/` and are applied on a full rebuild too. Check NE output with `node dev/jax-inshore.mjs --month 12 --sst 58`.
+
 ## Every card explains itself
 
 Why here, what's holding it back (weighted by importance), forage, technique for the region and month, release tip, rules
