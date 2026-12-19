@@ -37,6 +37,10 @@ jobs:
         continue-on-error: true
         run: python tools/fetch_satellite.py --out data/sat --goes-hours 12
 
+      - name: Fetch red tide samples (FWC-FWRI Karenia brevis)
+        continue-on-error: true
+        run: python tools/fetch_red_tide.py --out data/sat
+
       - name: Restore any product that failed from the live site
         continue-on-error: true
         run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat

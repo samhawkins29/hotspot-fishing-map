@@ -50,3 +50,12 @@ for f in sorted(files):
         print("skip", f, e)
 json.dump(fresh, open(mpath, "w"), indent=1)
 print(f"restored {len(wanted)} products, {ok} files from the live site")
+
+# red tide samples (tools/fetch_red_tide.py): keep the last good file if today's fetch failed
+rt = os.path.join(a.out, "redtide_latest.json")
+if not os.path.exists(rt):
+    try:
+        open(rt, "wb").write(get("redtide_latest.json"))
+        print("restored redtide_latest.json from the live site")
+    except Exception as e:
+        print("no previous redtide_latest.json:", e)
