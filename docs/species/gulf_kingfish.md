@@ -87,10 +87,10 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | SE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.4 |
-| BIGBEND | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 |
+| BIGBEND | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 |
 | PAN | 0.2 | 0.2 | 0.4 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: not shown; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
 
 ### What the card says (why)
 

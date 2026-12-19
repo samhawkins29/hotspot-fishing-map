@@ -90,13 +90,13 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
+| SE | 0.5 | 0.5 | 0.5 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 |
+| KEYS | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 5/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
 
 ### What the card says (why)
 

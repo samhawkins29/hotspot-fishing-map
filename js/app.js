@@ -13,6 +13,7 @@ import { initGulfStream } from './gulfstream.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
+import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
@@ -262,7 +263,9 @@ map.on('load', async () => {
       beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
       getInputs: async () => {
         const r = await sat.getHotspotInputs();
+        const mi = await loadModInputs(r.manifest); // SST history and red tide samples (written modifiers)
         return {
+          sstHist: mi.sstHist, sstDate: r.sst?.time ? String(r.sst.time).slice(0, 10) : null, redTide: mi.redTide,
           sst: r.sst?.grid || null,
           front: r.front?.grid || null,
           chl: r.chl?.grid || null,
@@ -270,6 +273,8 @@ map.on('load', async () => {
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
           // temperature breaks that cross the shelf-edge ledge (wahoo boost)
           ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
+          // weedlines (Sargassum) for mahi, wahoo, tripletail and the open-water jacks
+          sarg: r.sarg?.grid || null, sargDate: r.sarg?.date || '',
         };
       },
     });
@@ -289,6 +294,11 @@ map.on('load', async () => {
         hotspots,
         beforeLayerId: map.getLayer('breaks-casing') ? 'breaks-casing' : 'tap-point',
         getSST: async () => (sat ? (await sat.getHotspotInputs()).sst?.grid || null : null),
+        getModInputs: async () => {
+          if (!sat) return null;
+          const r = await sat.getHotspotInputs();
+          return { ...(await loadModInputs(r.manifest)), sstDate: r.sst?.time ? String(r.sst.time).slice(0, 10) : null };
+        },
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
     initTopSpots(map, {
@@ -484,7 +494,8 @@ function buildPanel() {
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
-    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : 'clouds gaps filled outline age',
+    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,

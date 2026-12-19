@@ -67,9 +67,9 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 60 / 90-400 / 1500 (soft max: deep water tapers); confidence low |
 | Water temp °F (min / best / max) | 69.8 / 76.1-84.2 / 89.6; cold kill -; confidence medium |
-| Weights | sst 0.3, front 0.25, chl 0.2, depth 0.1, slope 0.1, struct 0.05 |
+| Weights | sst 0.3, front 0.35, chl 0.1, depth 0.1, slope 0.1, struct 0.05 |
 | Structure | prefers coral_reef, ledge; reach 3 nm |
-| Temperature breaks | weight 0.25, any side, floor 0.35 |
+| Temperature breaks | weight 0.35, any side, floor 0.35 |
 | Water color (chlorophyll) | prefers [0.05, 0.4] mg/m³, edge weight 0.5 |
 | Drop-off term | shelf_break weight 0.1 |
 | Spawning | May, Jun, Jul, Aug, Sep |

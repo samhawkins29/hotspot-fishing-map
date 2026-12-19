@@ -6,6 +6,8 @@
 // SST, front, chlorophyll, depth and structure factors, scaled to 0..100.
 // Scores are relative habitat suitability, not catch predictions.
 
+import { compileModifiers, modMult } from './modifiers.js';
+
 export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
 
 const CONF_NAMES = ['low', 'medium', 'high'];
@@ -50,6 +52,9 @@ export function compileRules(rules) {
   const regions = rules.regions.map((r) => ({ id: r.id, name: r.name, bbox: r.bbox }));
   const order = (rules.region_assignment?.priority_order || regions.map((r) => r.id)).map((id) => regions.findIndex((r) => r.id === id)).filter((i) => i >= 0);
   const structCfg = sc.structure_scoring;
+  // weedlines: satellite Sargassum lifts S_front for open-water weed fish (rules optional_modifiers "sargassum")
+  const sargMod = (sc.optional_modifiers || []).find((m) => m.id === 'sargassum' && m.implemented);
+  const sargSet = new Set(sargMod?.species || []);
   const species = rules.species.map((sp) => {
     const w = { ...(sc.group_default_weights?.[sp.group] || {}), ...(sp.weights || {}) };
     const usesSst = sp.uses_sst_for_scoring !== false && sp.sst_c && sp.sst_c.min != null;
@@ -73,6 +78,7 @@ export function compileRules(rules) {
       slope: sp.slope?.target ? { target: sp.slope.target, decayNm: sp.slope.decay_nm || 2, maxNm: sp.slope.max_distance_nm || 8, floor: sp.slope.floor ?? 0.4 } : null,
       // boost where a temperature break crosses the shelf-edge ledge (js/ledge.js); env.dLB/sLB from the worker
       ledgeBreak: sp.ledge_break?.bonus > 0 ? { bonus: sp.ledge_break.bonus, maxNm: sp.ledge_break.max_distance_nm ?? 2, decayNm: sp.ledge_break.decay_nm ?? 1 } : null,
+      weed: sargSet.has(sp.id),
       chlPref: sp.chlorophyll?.preferred_mg_m3 || null,
       chlEdgeW: sp.chlorophyll?.edge_weight || 0,
       struct: {
@@ -89,7 +95,9 @@ export function compileRules(rules) {
     };
   });
   const ra = rules.region_assignment || {};
+  const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
   return {
+    mods,
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
@@ -99,6 +107,7 @@ export function compileRules(rules) {
     classes: sc.display?.classes || [{ min: 40, label: 'fair' }, { min: 60, label: 'good' }, { min: 75, label: 'very good' }],
     coldRefugeFt: sc.gates?.cold_refuge_depth_ft ?? 6,
     chlMaskFt: sc.coastal_chl_mask?.inside_depth_ft ?? 66,
+    sargReachNm: sargMod?.reach_nm ?? 2,
   };
 }
 
@@ -252,7 +261,8 @@ export function structK(idx, S, lon, lat, out) {
 /**
  * Evaluate one species at one cell. env = {lon, lat, region, depth (ft or NaN),
  * sstF (NaN = none), front (-1..1 signed, NaN = none), chl (mg/m3, NaN = none),
- * edge (0..1 S_edge, NaN = none), chlAgeDays}. month 1..12.
+ * edge (0..1 S_edge, NaN = none), chlAgeDays, sarg (0..1 Sargassum within reach, NaN = none),
+ * sargDate}. month 1..12.
  * Returns null when gated out, else a detail object.
  */
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
@@ -274,7 +284,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
 
   let gateLethal = 1;
   if (sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal) gateLethal = depth > C.coldRefugeFt ? 0.5 : 0;
-  if (gateLethal === 0) return null;
+  if (gateLethal === 0 && !detail) return null; // the card still explains the cold-kill warning
 
   if (sp.w.sst > 0) {
     if (Number.isFinite(sstC)) {
@@ -295,6 +305,12 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
       S_.front = Math.max(sp.frontFloor, 0.5);
       dropped = true;
     }
+  }
+  // weedline seen by satellite at/near this cell (env.sarg 0..1, NaN = none/cloud): no weed = no effect
+  let weedLift = false;
+  if (sp.weed && sp.w.front > 0 && env.sarg > 0) {
+    const s = 0.5 + 0.5 * env.sarg;
+    if (s > S_.front) { S_.front = s; weedLift = true; }
   }
   let inMask = false;
   if (sp.w.chl > 0) {
@@ -342,13 +358,17 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   let ledgeK = 0;
   const lb = sp.ledgeBreak;
   if (lb && env.dLB <= lb.maxNm && env.sLB > 0) ledgeK = env.sLB * Math.exp(-Math.max(0, env.dLB - 0.25) / lb.decayNm);
-  const score = Math.min(100, Math.round(100 * season * gateLethal * hsi * (1 + (lb ? lb.bonus : 0) * ledgeK)));
+  // written modifiers (tarpon arrival, upwelling, cold snap, red tide, mullet run): 1 when their inputs are missing
+  const mo = detail ? { notes: [], cold: false } : null;
+  const modK = modMult(C.mods, sp, env, month, sstC, depth, C.coldRefugeFt, mo);
+  const score = Math.min(100, Math.round(100 * season * gateLethal * hsi * (1 + (lb ? lb.bonus : 0) * ledgeK) * modK));
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf };
-  return { score, conf, season, gateLethal, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, conf, season, gateLethal, modK, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
+    weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
@@ -378,6 +398,13 @@ function ledgeText(raw, r) {
   return `A ${dT}temperature break crosses the ledge ${where} (magenta on the map). ${raw.ledge_break?.why || ''}`.trim();
 }
 
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function weedText(date) {
+  const m = /^\d{4}-(\d{2})-(\d{2})/.exec(date || '');
+  const when = m ? `, ${MON[+m[1] - 1]} ${+m[2]}` : '';
+  return `Weedline/Sargassum nearby (satellite${when}). Fish hang under floating weed. Only big mats show from space and clouds leave gaps; mostly an April to October thing.`;
+}
+
 const MIN_W = 0.1;        // factors lighter than this never lead the card
 const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually good here
 const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
@@ -403,11 +430,17 @@ export function explainParts(C, sp, r) {
     confidence: confName(r.conf),
     why: [
       ...(onLedgeBreak ? [ledgeText(raw, r)] : []),
-      ...top.filter((k) => !(onLedgeBreak && k === 'front')).map((k) => raw.why?.[WHY_KEY[k]]),
+      ...(r.weedLift ? [weedText(r.weedDate)] : []),
+      // a front score lifted by weed is not a temperature break: don't give the break reason
+      ...top.filter((k) => !((onLedgeBreak || r.weedLift) && k === 'front')).map((k) => raw.why?.[WHY_KEY[k]]),
     ].filter(Boolean),
+    weed: !!r.weedLift,
     ledgeBoost: onLedgeBreak ? Math.round(100 * (sp.ledgeBreak?.bonus || 0) * r.ledgeK) : 0,
     limiting: limits.length ? limits.join('; ') : null,
     season: raw.why?.season || '',
     cold: r.gateLethal < 1,
+    // written modifier notes (js/modifiers.js); the cold-kill warning already covers cold stress
+    notes: (r.modNotes || []).filter((n) => !(r.gateLethal < 1 && n.id === 'cold')),
+    coldStress: !!r.coldStress,
   };
 }

@@ -58,9 +58,30 @@ Gaps: small tidal creeks the chart doesn't give a depth for are left out unless 
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
+## Written score modifiers
+
+`js/modifiers.js` applies the rules written in `data/hotspot-rules.json` `scoring.optional_modifiers` (offshore/coastal map and inshore map). Each one needs its own input; without it the score does not change.
+
+- **Tarpon arrival**: in NE, ECF, Big Bend and the Panhandle, migrating tarpon score x0.3 until the water reaches 26 °C (about 79 °F; Luo et al. 2020). South Florida residents are unaffected.
+- **Summer upwelling** (NE, ECF, Jun–Sep): where nearshore water (< 66 ft) has dropped 8 °F or more in 1–3 days (daily SST blend history), coastal pelagics and inshore fish score x0.6.
+- **Cold snap**: when the water is at a fish's cold-stress level (`cold_rule.stress_c`) today and in yesterday's blend, the card warns and asks people not to target cold-stunned fish; shallow flats score 0, deeper refuges keep their score.
+- **Red tide** (SW, Big Bend, Panhandle; reef and inshore fish): x0.2 within ~5 nm of an FWC sample with 100,000+ Karenia brevis cells/L. `tools/fetch_red_tide.py` writes `data/sat/redtide_latest.json` from the FWC-FWRI HAB service on each data run (sample: `dev/redtide_sample.json`).
+- **Fall mullet run** (Sep–Nov, not the Keys): snook, tarpon, redfish, bluefish and jacks score x1.15 near inlets and beaches.
+
+`node dev/modifiers-check.mjs` checks each one through the real engine, worker and inshore map.
+
+## Card notes: moon, wind and seas, tide
+
+Display only; none of these change a score.
+
+- **Moon** (swordfish, mutton snapper, cubera snapper, goliath grouper): moon phase worked out on the device (`js/moon.js`, mean synodic month, good to about a day) with a one-line note. For a month other than this one, the card lists that month's full or new moons.
+- **Wind and seas** (offshore and coastal cards, once per card): latest reading from the nearest NOAA buoy or C-MAN station within 60 nm, with its age; hidden when older than 6 h. Yellowfin and sailfish get a one-line wind hint. Data: `tools/fetch_wind.py` (NDBC realtime2) writes `data/sat/wind_latest.json` every 2 hours.
+- **Tide** (inshore card): rising or falling, next high and low in the phone's local time, at the nearest NOAA tide station within 25 nm. Data: `tools/fetch_tides.py` (NOAA CO-OPS high/low predictions, ~80 Florida stations, 15 days ahead, refreshed about daily) writes `data/sat/tides_latest.json`, so tides keep working offline for a two-week trip.
+- `node dev/notes-check.mjs` checks moon dates, buoy parsing and tide stage against the samples in `dev/samples/`.
+
 ## Satellite data job
 
-`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. Pages source must be set to **GitHub Actions**.
+`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. `tools/fetch_sargassum.py` adds weedlines (floating Sargassum from the USF/NOAA AOML AFAI; check it offline with `python3 dev/sargassum-check.py`). Pages source must be set to **GitHub Actions**.
 
 ## Data
 
@@ -97,3 +118,10 @@ python tools/build_bathy.py srtm.nc
 ## Licenses
 
 MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records, except the Sentinel-2 cloudless base map (EOX IT Services GmbH, CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).
+
+## Back-check changes (19 Dec 2026)
+
+- **Closed season note**: `data/closed-seasons.json` (read by `js/closed-seasons.js`) adds "Closed season now" to the card, with the dates, a release tip and "check the FWC Fish Rules app". Seeded with Atlantic gag, scamp, black, red and other shallow-water grouper (Jan 1–Apr 30), Atlantic amberjack (April) and Gulf gag outside its 2026 September season. The daily FWC rules check keeps the file current. `node dev/closed-seasons-check.mjs` tests it.
+- **Season only where the fish are caught**: fish caught in a region but hidden by a low season number were raised (researched values, or peak 0.5 occasional / 0.6 common from the regional species list). Yellowfin stays hidden off NE, east-central and southeast Florida. List of changes: `dev/backcheck-2026-12-19-season-changes.json`.
+- **Wahoo months**: NE and east-central Florida reworked from tournament timing, tagging and temperature preference: winter peak with January best; NE summer stays hidden.
+- **Sailfish**: water color 20% to 10%, temperature break 25% to 35%. **Scamp**: Atlantic spawning depth starts at about 140 ft (SAFMC: 130–210 ft); the Gulf keeps 190 ft.
