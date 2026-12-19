@@ -1,0 +1,97 @@
+{
+ "count": 7,
+ "units": null,
+ "stations": [
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8720218",
+   "name": "Mayport (Bar Pilots Dock)",
+   "lat": 30.3982,
+   "lng": -81.4279,
+   "type": "R",
+   "reference_id": "8720218",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8720030",
+   "name": "Fernandina Beach",
+   "lat": 30.6714,
+   "lng": -81.4658,
+   "type": "R",
+   "reference_id": "8720030",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8720587",
+   "name": "St. Augustine Beach",
+   "lat": 29.8567,
+   "lng": -81.2633,
+   "type": "R",
+   "reference_id": "8720587",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8724580",
+   "name": "Key West",
+   "lat": 24.5508,
+   "lng": -81.8081,
+   "type": "R",
+   "reference_id": "8724580",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8726520",
+   "name": "St. Petersburg",
+   "lat": 27.7606,
+   "lng": -82.6269,
+   "type": "R",
+   "reference_id": "8726520",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "FL",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8720226",
+   "name": "Dames Point",
+   "lat": 30.3867,
+   "lng": -81.5583,
+   "type": "S",
+   "reference_id": "8720226",
+   "timezonecorr": -5,
+   "self": null
+  },
+  {
+   "state": "GA",
+   "tidal": true,
+   "greatlakes": false,
+   "id": "8670870",
+   "name": "Fort Pulaski",
+   "lat": 32.0367,
+   "lng": -80.9017,
+   "type": "R",
+   "reference_id": "8670870",
+   "timezonecorr": -5,
+   "self": null
+  }
+ ]
+}

@@ -7,11 +7,15 @@
 // const inshore = await initInshore(map, { hotspots, getSST, beforeLayerId, onChange });
 //   hotspots: controller from js/hotspots.js (picked fish, month, on/off, opacity)
 //   getSST: async () => grid { north, south, west, east, width, height, data (°F, NaN = none) } or null
+//   getModInputs: async () => ({ sstHist, sstDate, redTide }) or null (js/modifiers.js loadModInputs):
+//     yesterday's SST for the 2-day cold-stress rule and red tide samples; optional
 //
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { compileRules, regionOf, trap } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, trap } from './hotspot-engine.js';
+import { modMult, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
+import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
 import { rulesBlock } from './fishrules.js';
@@ -142,6 +146,9 @@ export async function initInshore(map, opts) {
   let spots = [];
   let last = null; // { key, x0, y0, w, h, score, best, ids }
   let sstGrid = null;
+  let prevGrid = null, rtMask = null; // written modifiers: yesterday's SST, red tide bloom footprint
+  const prevCache = new Map();
+  const MULLET_INLET_M = 3704; // fall mullet run: within ~2 nm of an inlet or pass
   let lastMs = 0;
   const sstCache = new Map();
 
@@ -210,11 +217,10 @@ export async function initInshore(map, opts) {
   const latOf = (gy) => G.north - (gy + 0.5) * G.step;
 
   // ---- water temperature near the coast: nearest satellite reading within ~15 km ----
-  function sstNear(lon, lat) {
-    const g = sstGrid;
+  function sstNear(lon, lat, g = sstGrid, cache = sstCache) {
     if (!g) return NaN;
     const key = `${Math.round(lon * 20)},${Math.round(lat * 20)}`;
-    if (sstCache.has(key)) return sstCache.get(key);
+    if (cache.has(key)) return cache.get(key);
     const dx = (g.east - g.west) / (g.width - 1), dy = (g.north - g.south) / (g.height - 1);
     const cx = Math.round((lon - g.west) / dx), cy = Math.round((g.north - lat) / dy);
     const rMax = Math.ceil(0.15 / dx);
@@ -229,7 +235,7 @@ export async function initInshore(map, opts) {
       }
       if (Number.isFinite(best)) { v = best; break outer; }
     }
-    sstCache.set(key, v);
+    cache.set(key, v);
     return v;
   }
 
@@ -254,9 +260,16 @@ export async function initInshore(map, opts) {
     }
     const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
     const h = habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
-    const score = Math.round(100 * season * h.hab * temp);
+    // written modifiers (js/modifiers.js): tarpon arrival, 2-day cold stress, red tide, fall mullet run
+    const ctx = { region: reg, sstF, sstPrevF: pre ? pre.sstPrevF : sstNear(lon, lat, prevGrid, prevCache),
+      redTide: pre ? pre.rt : maskAt(rtMask, GRID, lon, lat), mullet: cell.d.inlet <= MULLET_INLET_M };
+    const mo = detail ? { notes: [], cold: false } : null;
+    const modK = modMult(C.mods, sp, ctx, month, sstC, cell.depth, C.coldRefugeFt, mo);
+    const score = Math.round(100 * season * h.hab * temp * modK);
     if (!detail) return score;
-    return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal: sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal, ...h };
+    const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
+    return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold,
+      notes: mo.notes.filter((n) => !(lethal && n.id === 'cold')), ...h };
   }
 
   function scoreTile(tile, id, month) {
@@ -278,9 +291,19 @@ export async function initInshore(map, opts) {
       tile.blocked = new Uint8Array(tile.N);
       for (let i = 0; i < tile.N; i++) tile.blocked[i] = restrictedAt(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i])) ? 1 : 0;
     }
-    const pre = { reg: 0, sstF: NaN, blocked: 0 };
+    if (tile.modFor !== prevGrid || tile.rtFor !== rtMask) {
+      tile.sstPrev = new Float32Array(tile.N).fill(NaN);
+      tile.rt = new Uint8Array(tile.N);
+      for (let i = 0; i < tile.N; i++) {
+        const lon = lonOf(tile.ox + tile.lx[i]), lat = latOf(tile.oy + tile.ly[i]);
+        if (prevGrid) tile.sstPrev[i] = sstNear(lon, lat, prevGrid, prevCache);
+        if (rtMask) tile.rt[i] = maskAt(rtMask, GRID, lon, lat);
+      }
+      tile.modFor = prevGrid; tile.rtFor = rtMask;
+    }
+    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0 };
     for (let i = 0; i < tile.N; i++) {
-      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.blocked = tile.blocked[i];
+      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i];
       const s = evalCell(sp, spRule, month, 0, 0, cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
     }
@@ -435,12 +458,14 @@ export async function initInshore(map, opts) {
     if (!results.length) return null;
     const minS = hotspots.minScore ?? 40;
     let h = '<div class="hs">';
+    h += await tideHTML(lon, lat).catch(() => ''); // once per card: tide stage at the nearest station
     for (const { id, r } of results) {
       const spRule = R.species[id], raw = C.byId[id].raw;
       const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
       h += `<div class="hs-card hs-${cls.replace(' ', '-')}">`;
       h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
       if (r.lethal) h += '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>';
+      h += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
       const top = r.terms.slice(0, 2);
       if (top.length) {
         h += `<p><strong>Why here:</strong> ${esc(top.map((t) => featureText(t)).join('; '))}. `;
@@ -458,7 +483,7 @@ export async function initInshore(map, opts) {
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
       if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      h += cardExtras(raw, r.region, hotspots.month);
+      h += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
       h += rulesBlock(id, r.region);
       h += '</div>';
     }
@@ -469,12 +494,12 @@ export async function initInshore(map, opts) {
   }
 
   // same extras as the offshore card: what they eat now, how people catch them, releasing
-  function cardExtras(raw, region, month) {
+  function cardExtras(raw, region, month, cold = false) {
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
     let h = '';
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
-    if (tech.length) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
+    if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
     return h;
@@ -485,6 +510,11 @@ export async function initInshore(map, opts) {
   async function refreshSST() {
     try { sstGrid = (await opts.getSST?.()) || null; } catch { sstGrid = null; }
     sstCache.clear();
+    let mi = null;
+    try { mi = (await opts.getModInputs?.()) || null; } catch { mi = null; }
+    prevGrid = sstHistoryFields(mi?.sstHist, mi?.sstDate).prev;
+    rtMask = mi?.redTide ? redTideMask(mi.redTide, C.mods, GRID) : null;
+    prevCache.clear();
     for (const p of tiles.values()) if (p.resolved) p.resolved.scored.clear();
   }
 

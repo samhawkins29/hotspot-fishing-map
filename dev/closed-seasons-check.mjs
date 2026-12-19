@@ -1,0 +1,25 @@
+// node dev/closed-seasons-check.mjs : closed-season card notes from data/closed-seasons.json
+import { readFileSync } from 'node:fs';
+import { setClosedSeasons, closureFor, closedSeasonHTML, cardDate } from '../js/closed-seasons.js';
+setClosedSeasons(JSON.parse(readFileSync(new URL('../data/closed-seasons.json', import.meta.url))));
+let fails = 0;
+const ok = (name, cond) => { console.log((cond ? 'PASS ' : 'FAIL ') + name); if (!cond) fails++; };
+const d = (y, m, dd) => new Date(y, m - 1, dd);
+ok('NE gag closed Feb 10', !!closureFor('gag', 'NE', d(2026, 2, 10)));
+ok('NE gag closed Apr 30', !!closureFor('gag', 'NE', d(2026, 4, 30)));
+ok('NE gag open May 1', !closureFor('gag', 'NE', d(2026, 5, 1)));
+ok('NE scamp closed Mar', !!closureFor('scamp', 'NE', d(2026, 3, 1)));
+ok('NE red snapper no note', !closureFor('red_snapper', 'NE', d(2026, 3, 1)));
+ok('Gulf gag open Sep 15 2026', !closureFor('gag', 'PAN', d(2026, 9, 15)));
+ok('Gulf gag closed Dec 19 2026', !!closureFor('gag', 'BIGBEND', d(2026, 12, 19)));
+ok('Gulf gag 2027 not claimed (dates set yearly)', !closureFor('gag', 'SW', d(2027, 2, 1)));
+ok('Atlantic amberjack closed April only', !!closureFor('greater_amberjack', 'ECF', d(2026, 4, 9)) && !closureFor('greater_amberjack', 'ECF', d(2026, 5, 1)));
+ok('card date: selected Feb from Dec = next Feb', cardDate(2, d(2026, 12, 19)).getFullYear() === 2027);
+const h = closedSeasonHTML('gag', 'NE', 2, d(2026, 12, 19));
+ok('card text has FWC app line and dates', /FWC Fish Rules app/.test(h) && /Jan 1 to Apr 30/.test(h));
+ok('Atlantic gag closed Dec 2026 (season ended Aug 1)', !!closureFor('gag', 'NE', d(2026, 12, 19)));
+ok('Atlantic gag open Jul 2026', !closureFor('gag', 'NE', d(2026, 7, 15)));
+ok('Gulf amberjack closed Dec 2026, open Sep 2026', !!closureFor('greater_amberjack', 'PAN', d(2026, 12, 19)) && !closureFor('greater_amberjack', 'PAN', d(2026, 9, 20)));
+ok('no note for red snapper NE in Dec', closedSeasonHTML('red_snapper', 'NE', 12, d(2026, 12, 19)) === '');
+console.log(fails ? `${fails} FAILED` : 'all closed-season checks passed');
+process.exit(fails ? 1 : 0);

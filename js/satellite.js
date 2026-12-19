@@ -1,4 +1,4 @@
-// Sea surface temperature and chlorophyll layers.
+// Sea surface temperature, chlorophyll and weedline (Sargassum) layers.
 // Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
 // so the browser never talks to NOAA directly and everything works offline once cached.
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
@@ -51,6 +51,7 @@ export function initSatellite(map, opts = {}) {
     sst: { on: saved.sst?.on ?? true, opacity: saved.v === 2 ? (saved.sst?.opacity ?? 0.55) : 0.55 },
     chl: { on: saved.chl?.on ?? false, opacity: saved.v === 2 ? (saved.chl?.opacity ?? 0.55) : 0.55 },
     filled: { on: saved.filled?.on ?? false, opacity: saved.filled?.opacity ?? 1 },
+    sarg: { on: saved.sarg?.on ?? false, opacity: saved.sarg?.opacity ?? 1 },
   };
 
   function loadSaved() {
@@ -88,6 +89,20 @@ export function initSatellite(map, opts = {}) {
     for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : Math.pow(10, raw[i] / 10000 - 3);
     const age = item.age ? await get(item.age, Uint8Array) : null;
     return { grid: { ...gridDef('chl'), data }, age, item };
+  }
+
+  // Weedlines: newest Sargassum grid (uint8 0..100, 255 none), skipped once older than
+  // max_age_days because the weed drifts (tools/fetch_sargassum.py).
+  function pickSarg() {
+    const p = products().sargassum;
+    const it = p?.items?.at(-1);
+    if (!it?.date) return null;
+    const ageDays = (Date.now() - Date.parse(it.date + 'T12:00:00Z')) / 864e5;
+    return ageDays <= (p.max_age_days || 10) ? it : null;
+  }
+  async function loadSarg(item) {
+    const data = await get(item.file, Uint8Array);
+    return { grid: { ...gridDef('chl'), data }, item };
   }
 
   function products() { return state.manifest?.products || {}; }
@@ -173,6 +188,14 @@ export function initSatellite(map, opts = {}) {
     showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity, 'raster-resampling': 'linear' });
     applyVisibility();
   }
+  function renderSarg() {
+    if (!state.sarg || !layerState.sarg.on) { removeLayer('sat-sarg'); return; }
+    const d = state.sarg.grid.data;
+    // yellow-green pixels, stronger where the mat is denser
+    const r = renderMercator(state.sarg.grid, (i) => { const v = d[i]; return v && v !== 255 ? rgba(198, 255, 0, Math.round(150 + v)) : 0; });
+    showCanvas(map, 'sat-sarg', r, beforeId, { 'raster-opacity': layerState.sarg.opacity });
+    applyVisibility();
+  }
   function removeLayer(id) {
     if (map.getLayer(id)) map.removeLayer(id);
     if (map.getSource(id)) map.removeSource(id);
@@ -212,6 +235,8 @@ export function initSatellite(map, opts = {}) {
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     vis('sat-sst', layerState.sst.on);
     vis('sat-chl', layerState.chl.on);
+    vis('sat-sarg', layerState.sarg.on);
+    if (map.getLayer('sat-sarg')) map.setPaintProperty('sat-sarg', 'raster-opacity', layerState.sarg.opacity);
     vis('sat-filled-line', layerState.filled.on);
     vis('sat-filled-label', layerState.filled.on);
     if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity);
@@ -241,6 +266,13 @@ export function initSatellite(map, opts = {}) {
     } catch (e) {
       console.warn('satellite load failed', e);
     }
+    // weedlines on their own so an SST/chlorophyll failure never hides them (and vice versa)
+    const sargItem = pickSarg();
+    const sarg = sargItem && layerState.sarg.on ? await loadSarg(sargItem).catch(() => null) : null;
+    if (seq !== loadSeq) return;
+    state.sargPick = sargItem;
+    state.sarg = sarg;
+    renderSarg();
     refreshUI();
   }
 
@@ -294,6 +326,7 @@ export function initSatellite(map, opts = {}) {
       const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
       parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}`);
     }
+    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}` : 'Weedlines: no recent image');
     return parts.join('   |   ');
   }
 
@@ -336,11 +369,15 @@ export function initSatellite(map, opts = {}) {
         <div class="sat-ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10 mg/m³</span></div>
         <p class="sat-note">Blue = clear offshore water, green/brown = greener coastal water.</p>
       </div>` : '';
+    const sargNote = layerState.sarg.on ? `<p class="sat-note">${state.sargPick
+      ? `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(state.sargPick.date))}. Only big mats show and clouds leave gaps. Mostly April to October.`
+      : 'No recent weedline image (none in the last 10 days).'}</p>` : '';
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${dailyToggle}
       ${layerState.sst.on ? sstLegend : ''}
       ${chlLegend}
+      ${sargNote}
       <p class="sat-note">${esc(badgeText())}</p>`;
   }
 
@@ -405,7 +442,8 @@ export function initSatellite(map, opts = {}) {
       get opacity() { return layerState[id].opacity; },
       setOn(b) {
         layerState[id].on = !!b; save();
-        if (b && ((id === 'sst' && !state.sst) || (id === 'chl' && !state.chl))) loadView({ keepRange: false });
+        if (b && ((id === 'sst' && !state.sst) || (id === 'chl' && !state.chl) || (id === 'sarg' && !state.sarg))) loadView({ keepRange: false });
+        else if (id === 'sarg') { renderSarg(); refreshUI(); }
         else if (id === 'filled') renderOutline();
         else { applyVisibility(); refreshUI(); }
         if (id === 'chl' || id === 'sst') renderOutline();
@@ -419,6 +457,7 @@ export function initSatellite(map, opts = {}) {
       item('sst', 'Sea surface temperature'),
       item('chl', 'Chlorophyll (water color)'),
       item('filled', 'Cloud-filled areas (outline)'),
+      item('sarg', 'Weedlines (Sargassum)'),
     ],
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
@@ -464,13 +503,15 @@ export function initSatellite(map, opts = {}) {
       else if (p.sst_pass?.items?.length) sstPick = ['sst_pass', p.sst_pass.items.at(-1)];
       else if (p.sst_blend?.items?.length) sstPick = ['sst_blend', p.sst_blend.items.at(-1)];
       const chlItems = p.chl?.items || [];
-      const [sst, chl, front, edge] = await Promise.all([
+      const sargItem = pickSarg();
+      const [sst, chl, front, edge, sarg] = await Promise.all([
         sstPick ? safe(loadSST(...sstPick).then((x) => ({ grid: x.grid, time: x.item.time, product: x.productId }))) : null,
         chlItems.length ? safe(loadCHL(chlItems.at(-1)).then((x) => ({ grid: x.grid, time: x.item.time }))) : null,
         p.front?.items?.length ? safe(get(p.front.items[0].file, Int8Array).then((data) => ({ grid: { ...m.grids.sst, data } }))) : null,
         p.chledge?.items?.length ? safe(get(p.chledge.items[0].file, Uint8Array).then((data) => ({ grid: { ...m.grids.chl, data }, date: p.chledge.items[0].date }))) : null,
+        sargItem ? safe(loadSarg(sargItem).then((x) => ({ grid: x.grid, date: sargItem.date }))) : null,
       ]);
-      return { manifest: m, sst, front, chl, edge };
+      return { manifest: m, sst, front, chl, edge, sarg };
     },
     refresh: refreshManifest,
     get manifest() { return state.manifest; },
