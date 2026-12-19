@@ -104,18 +104,18 @@ Project files are the project's shared folder, outside this repo.
 | Inshore and flats | [Bonnethead](bonnethead.md) | low | weak |  |  |  |
 | Inshore and flats | [Common snook](common_snook.md) | medium | strong | yes |  |  |
 | Inshore and flats | [Florida pompano](florida_pompano.md) | medium | moderate | yes |  |  |
-| Inshore and flats | [Gulf flounder](gulf_flounder.md) | low | moderate | yes |  | #31 |
+| Inshore and flats | [Gulf flounder](gulf_flounder.md) | low | moderate | yes |  | #32 |
 | Inshore and flats | [Gulf kingfish (whiting)](gulf_kingfish.md) | low | weak |  |  |  |
 | Inshore and flats | [Ladyfish](ladyfish.md) | low | weak | yes |  |  |
 | Inshore and flats | [Northern kingfish](northern_kingfish.md) | low | weak |  |  |  |
 | Inshore and flats | [Permit](permit.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Red drum (redfish)](red_drum.md) | medium | moderate | yes |  |  |
 | Inshore and flats | [Sand seatrout (white trout)](sand_seatrout.md) | low | weak |  |  |  |
-| Inshore and flats | [Sheepshead](sheepshead.md) | medium | weak | yes |  | #31 |
-| Inshore and flats | [Southern flounder](southern_flounder.md) | low | weak | yes |  | #31 |
+| Inshore and flats | [Sheepshead](sheepshead.md) | medium | weak | yes |  | #32 |
+| Inshore and flats | [Southern flounder](southern_flounder.md) | low | weak | yes |  | #32 |
 | Inshore and flats | [Southern kingfish (whiting)](southern_kingfish.md) | low | weak |  |  |  |
 | Inshore and flats | [Spot](spot.md) | low | weak |  |  |  |
-| Inshore and flats | [Spotted seatrout](spotted_seatrout.md) | medium | moderate | yes |  | #31 |
+| Inshore and flats | [Spotted seatrout](spotted_seatrout.md) | medium | moderate | yes |  | #32 |
 | Inshore and flats | [Striped mullet](striped_mullet.md) | low | weak |  |  |  |
 | Inshore and flats | [Tarpon](tarpon.md) | medium | strong | yes |  |  |
 | Inshore and flats | [Weakfish](weakfish.md) | low | weak | yes |  |  |
