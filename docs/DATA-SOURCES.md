@@ -1,0 +1,62 @@
+# Data sources
+
+Every source is free and public. Endpoints were verified on 2026-12-17 and 2026-12-18; check them again before relying on them,
+because NOAA moves and drops services without notice. Region covered: Florida plus about 80 nm, roughly 23.5–31.5 N, 88.5–78.5 W.
+
+## What the app uses
+
+| Layer | Source | Endpoint | CORS | How it reaches the app |
+|---|---|---|---|---|
+| Nautical charts | NOAA Chart Display Service (WMS) | `gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer` | OK | Live from the browser, cached as viewed. The old `tileservice.charts.noaa.gov` is shut down. |
+| Depth grid and contours | SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`) corrected to 21,765 NOAA ENC chart soundings | `coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus`; soundings from ENC Direct `gis.charttools.noaa.gov/arcgis/rest/services/encdirect/` (enc_general/50, enc_coastal/61) | n/a | Prebuilt into `data/depth.bin`, `depth.json`, `contours.json` by `tools/build_bathy.py --soundings` and `tools/fetch_chart_soundings.py`. |
+| SST, latest | GOES-19 ABI-L2-SSTF (hourly, ~1 h lag) | `noaa-goes19.s3.amazonaws.com` | n/a | CI job |
+| SST, blend (cloud-free) | NOAA CoastWatch `noaacwBLENDEDsstDNDaily` (~2 day lag) | `coastwatch.noaa.gov/erddap/griddap` | **No CORS** | CI job |
+| SST, single pass | `noaacwLEOACSPOSSTL3SnrtCDaily` | same | No CORS | Dataset gone since S-NPP retired (2026-11); kept as a fallback in code |
+| Chlorophyll | NOAA-21 VIIRS 750 m `noaacwN21VIIRSchlaNSWUSDaily`, else NOAA-20 4 km `noaacwN20VIIRSchlaDaily`; gaps from Sentinel-3A/B OLCI (`noaacwS3AOLCIchlaDaily`, `noaacwS3BOLCIchlaDaily`) | same | No CORS | CI job picks the freshest that answers |
+| Gulf Stream / Loop Current | NOAA CoastWatch near-real-time geostrophic currents from altimetry `noaacwBLENDEDNRTcurrentsDaily` (0.25°, ~2 day lag), edge snapped to the latest SST | `coastwatch.noaa.gov/erddap/griddap` | No CORS | CI job (`tools/gulf_stream.py`). The Navy (NAVOCEANO) north wall text at `ocean.weather.gov/gulf_stream_latest.txt` was not used: it comes out only about 3 weekdays a week and was 12 days old when checked on 2026-12-19. |
+| Structures | FWC artificial reefs, NOAA ENC wrecks/obstructions/seabed notes, FKNMS, NPS, FL DEP, FWC CREMP, county programs, SEAMAP-SA stations | e.g. FWC `gis.myfwc.com/mapping/rest/services/Open_Data/Artificial_Reef_Locations_in_Florida/MapServer/12` | OK | Prebuilt `data/structures.json`, `hardbottom.json`, `reef_zones.json` |
+| Inshore habitat | FWC-FWRI Seagrass, Oyster Beds, Mangroves, Salt Marsh, Tidal Flats, Inlets and Passes; NOAA ENC Direct depth areas, dredged areas, shoreline construction, bridges | `gis.myfwc.com/hosting/rest/services/Open_Data/...`; `gis.charttools.noaa.gov/.../encdirect/enc_harbour|enc_approach|enc_coastal` | n/a | Prebuilt `data/inshore/` tiles by `tools/build_inshore.py` (credit FWC-FWRI) |
+| Rules reminder | FWC, NOAA Fisheries, SAFMC, GMFMC, HMS links | — | — | `data/regulations.json` and `regulations_reminder` in `data/hotspot-rules.json` (links only, no limits) |
+
+## Satellite data job (why there is no proxy)
+
+CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` redirects there), so the browser can't
+read it directly. Instead of a proxy server:
+
+1. `.github/workflows/pages.yml` runs every 2 hours (and on every push to `main`).
+2. `tools/fetch_satellite.py --out data/sat` downloads the raw grids, fills cloud gaps from the newest older clear reading
+   (earlier hours, then earlier days) with a per-pixel age, writes `manifest.json`.
+3. The same script (using `tools/sst_breaks.py`) writes `data/sat/breaks_latest.json` (trolling breaks), and (using
+   `tools/gulf_stream.py`) `data/sat/gulfstream_latest.json` (Gulf Stream band, edges and flow arrows).
+4. If a product fails, `tools/pull_previous_sat.py` restores it from the live site so the app never loses a layer.
+5. The site is deployed to GitHub Pages. `data/sat/` is gitignored and only exists in the deployed site.
+6. The app reads `manifest.json` on open and when it comes back online, colorizes grids in the browser and reprojects them
+   to Web Mercator so they line up with the chart.
+
+Pages source must be set to **GitHub Actions** in the repo settings.
+
+## Structure database
+
+Built outside the app (project files `structures/`, scripts included) and copied in as `data/structures.json`.
+v2 (2026-12-18): 10,741 points (artificial reef, wreck, obstruction, natural bottom) with `structure_type`, `depth_ft`,
+confidence, material, history, and `regulated_areas` / `regulation_note` for points inside one of 103 official closed or
+regulated areas. 20,096 hard bottom polygons. Survey station positions are rounded to ~1 km by the publisher.
+
+## Off limits
+
+- FishTrack, Garmin/ActiveCaptain servers, Navionics, any paid service or paid spot list: never scraped or copied.
+- divespots.com: their terms forbid republishing; removed in v2, do not re-add.
+- The owner's own ActiveCaptain waypoints are fine once exported to GPX and uploaded by the owner.
+
+## Blocked or missing (as of 2026-12-18)
+
+- NCEI Coastal Relief Model THREDDS (`www.ngdc.noaa.gov`, `www.ncei.noaa.gov`) times out; the chart-sounding correction
+  stands in for it. Rebuild with CRM when it answers (adds St Johns, ICW and lagoon depths).
+- AWOIS wreck names/history: service stopped, no working download found.
+- MRIP catch query tool: blocked from the build environment.
+- `geodata.myfwc.com` and `www.arcgis.com`: blocked from the build environment; use `gis.myfwc.com` services.
+- CoastWatch drops datasets intermittently; the job tries alternates and keeps the last good copy.
+
+## Credits
+
+If a source is added or removed, update section 8 of `terms.html` and the Data table in `README.md`.
