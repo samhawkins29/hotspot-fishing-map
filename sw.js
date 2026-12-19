@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v19-jax-inshore-1';
+const VERSION = 'v20-land-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -57,6 +57,7 @@ const SHELL_FILES = [
 ];
 const CORE_DATA = [
   'data/contours.json',
+  'data/land.json',
   'data/structures.json',
   'data/structure_types.json',
   'data/depth.json',

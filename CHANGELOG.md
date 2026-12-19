@@ -11,6 +11,22 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- Roads and towns on land (PR number pending, pending merge)
+  - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
+    US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
+    census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
+    appear as you zoom in. Roads are muted slate grays with a white edge so they read clearly but never compete with the
+    colored fishing layers, and reef, hot spot and break labels always win over town labels. Sun mode makes roads
+    darker and thicker and town names bigger. On by default as "Roads and towns" in Layers, with the usual on/off and
+    fade. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
+    rest of the app. New builder `tools/build_land.py`. SW v20-land-1. Terms section 8 credits FDOT and USGS.
+  - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
+    names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
+    USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
+    OpenStreetMap tiles were skipped to stay with government data. A second review checked the style and the data:
+    it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
+    reef labels near shore, all fixed before the PR.
+
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
   "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC

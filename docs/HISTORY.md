@@ -42,3 +42,5 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - No federal closed-season badge yet (Gulf red snapper, gag, amberjack, triggerfish): open decision.
 - AWOIS wreck names and history not obtained.
 - Inshore: no tide input; small creeks without chart depth left out; Big Bend depths coarse.
+- Roads and towns layer: only numbered state, US and interstate roads (no county or city streets); GNIS communities have no
+  population, so all show from zoom 11 and collisions decide which appear. Rebuild `data/land.json` once or twice a year.
