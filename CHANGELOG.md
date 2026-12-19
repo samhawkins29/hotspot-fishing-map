@@ -11,7 +11,6 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) University and agency research round: 20 fish get cited changes (amberjack off Jax 100-250 ft core, red snapper NE up, scamp NE/ECF down, offshore sheepshead to 120 ft, tripletail leave NE in October, Spanish mackerel 64°F floor, spawning months/places for gag, mutton, cubera, black grouper, permit, lemon and great hammerhead sharks, red drum cold-kill level, snook April inlet run, sailfish citation fix), 24 new sources. Why: Samuel and Ben want the algorithm grounded in peer-reviewed marine biology (NOAA SERFS, FWC-FWRI, SC DNR, FIU, NSU, USGS). Applied by `tools/university_2026_12/apply.py`, which can be re-run safely after other rule PRs merge.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
   "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
@@ -25,6 +24,12 @@ Move each one into its date below, with the merge time, when it merges.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
 - [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
+
+## 2026-12-19
+
+### 5:40 PM — Hot spots grounded in university fish research ([#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33))
+- **What:** 20 fish get cited rule changes and 24 new sources. Off Jax: amberjack core 100-250 ft (min 50 ft), red snapper NE season 1.0, scamp NE/ECF 0.5, offshore sheepshead out to 120 ft, tripletail leave NE in October-November. Also Spanish mackerel 64.4°F floor; spawning months and places for gag, mutton, cubera, black grouper, permit, lemon and great hammerhead sharks; red drum cold-kill level 37.4°F; snook April inlet run (inshore); sailfish citation fix. Applied by `tools/university_2026_12/apply.py` (safe to re-run after other rule PRs merge; gulf flounder's St Johns reach applies once PR 32 is in).
+- **Why:** Samuel and Ben want the algorithm grounded in peer-reviewed marine biology (NOAA SERFS reef survey, FWC-FWRI, SC DNR, FIU, Nova Southeastern, USGS). Back-checked by running the engine: off Jax the amberjack heat under 80 ft fell from 53% to about 30%.
 
 ## 2026-12-18
 
