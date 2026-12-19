@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T19:57:05Z",
+ "generated": "2026-12-19T22:36:15Z",
  "checked_date": "2026-12-19",
  "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
  "fish_rules_app": {
@@ -4968,17 +4968,163 @@
  },
  "monitors": {
   "ecfr_622": {
-   "error": "offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=622&issue_date%5Bgte%5D=2026-08-21"
+   "latest_change": "2026-12-10",
+   "sections": [
+    "622.193"
+   ],
+   "url": "https://www.ecfr.gov/current/title-50/part-622"
   },
-  "fedreg_622": {
-   "error": "offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oceanic-and-atmospheric-administration&conditions%5Bcfr%5D%5Btitle%5D=50&condition"
-  },
+  "fedreg_622": [
+   {
+    "document_number": "2026-25959",
+    "title": "Reef Fish Fishery of the Gulf of America; Partial Holdback of Commercial Quota for the Deep-Water Grouper Complex",
+    "publication_date": "2026-12-21",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25959/reef-fish-fishery-of-the-gulf-of-america-partial-holdback-of-commercial-quota-for-the-deep-water"
+   },
+   {
+    "document_number": "2026-25040",
+    "title": "Fisheries of the Caribbean, Gulf of America, and South Atlantic; Snapper-Grouper Fishery of the South Atlantic Region; Abbreviated Framework Amendment 5",
+    "publication_date": "2026-12-10",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/10/2026-25040/fisheries-of-the-caribbean-gulf-of-america-and-south-atlantic-snapper-grouper-fishery-of-the-south"
+   },
+   {
+    "document_number": "2026-24772",
+    "title": "Coastal Migratory Pelagic Resources in the Gulf of America and Atlantic Region; Framework Amendment 14",
+    "publication_date": "2026-12-07",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/07/2026-24772/coastal-migratory-pelagic-resources-in-the-gulf-of-america-and-atlantic-region-framework-amendment"
+   },
+   {
+    "document_number": "2026-24490",
+    "title": "Reef Fish Fishery of the Gulf of America; 2027 Red Grouper Commercial Quota Retention",
+    "publication_date": "2026-12-03",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24490/reef-fish-fishery-of-the-gulf-of-america-2027-red-grouper-commercial-quota-retention"
+   },
+   {
+    "document_number": "2026-24118",
+    "title": "Reef Fish Fishery of the Gulf of America; Amendment 63",
+    "publication_date": "2026-11-27",
+    "type": "Proposed Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/27/2026-24118/reef-fish-fishery-of-the-gulf-of-america-amendment-63"
+   },
+   {
+    "document_number": "2026-23681",
+    "title": "Reef Fish Fishery in the Gulf of America; 2026 Recreational Private Angling Component Closure for Red Snapper in Federal Waters off Texas",
+    "publication_date": "2026-11-20",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23681/reef-fish-fishery-in-the-gulf-of-america-2026-recreational-private-angling-component-closure-for-red"
+   },
+   {
+    "document_number": "2026-23020",
+    "title": "Coral, Coral Reefs, and Live/Hardbottom Habitats of the South Atlantic and the Shrimp Fishery of the South Atlantic Region; Amendments 11/12",
+    "publication_date": "2026-11-12",
+    "type": "Proposed Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23020/coral-coral-reefs-and-livehardbottom-habitats-of-the-south-atlantic-and-the-shrimp-fishery-of-the"
+   },
+   {
+    "document_number": "2026-21205",
+    "title": "Fishery Management Plans of St. Croix and St. Thomas and St. John; Spiny Lobster Management Measures",
+    "publication_date": "2026-10-16",
+    "type": "Proposed Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21205/fishery-management-plans-of-st-croix-and-st-thomas-and-st-john-spiny-lobster-management-measures"
+   },
+   {
+    "document_number": "2026-20435",
+    "title": "Reef Fish Fishery of the Gulf of America; Amendment 62",
+    "publication_date": "2026-10-06",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20435/reef-fish-fishery-of-the-gulf-of-america-amendment-62"
+   },
+   {
+    "document_number": "2026-20330",
+    "title": "Fisheries of the Caribbean, Gulf of America, and South Atlantic; Puerto Rico Fishery Management Plan; Amendment 4",
+    "publication_date": "2026-10-05",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/05/2026-20330/fisheries-of-the-caribbean-gulf-of-america-and-south-atlantic-puerto-rico-fishery-management-plan"
+   }
+  ],
   "ecfr_635": {
-   "error": "offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=635&issue_date%5Bgte%5D=2026-08-21"
+   "latest_change": "2025-08-07",
+   "sections": [
+    "Appendix A to Part 635"
+   ],
+   "url": "https://www.ecfr.gov/current/title-50/part-635"
   },
-  "fedreg_635": {
-   "error": "offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oceanic-and-atmospheric-administration&conditions%5Bcfr%5D%5Btitle%5D=50&condition"
-  },
+  "fedreg_635": [
+   {
+    "document_number": "2026-25963",
+    "title": "Atlantic Highly Migratory Species; Pelagic and Demersal Indicator Species Regulations",
+    "publication_date": "2026-12-21",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25963/atlantic-highly-migratory-species-pelagic-and-demersal-indicator-species-regulations"
+   },
+   {
+    "document_number": "2026-25218",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; General Category January Through March Quota Transfer",
+    "publication_date": "2026-12-11",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25218/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-general-category-january-through"
+   },
+   {
+    "document_number": "2026-24872",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; Closure of the General Category December Fishery for 2026",
+    "publication_date": "2026-12-08",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/08/2026-24872/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-closure-of-the-general-category"
+   },
+   {
+    "document_number": "2026-23477",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; General Category December Quota Transfer",
+    "publication_date": "2026-11-18",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23477/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-general-category-december-quota"
+   },
+   {
+    "document_number": "2026-21450",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; Closure of the General Category October Through November Fishery for 2026",
+    "publication_date": "2026-10-20",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21450/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-closure-of-the-general-category"
+   },
+   {
+    "document_number": "2026-21080",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; Angling Category Quota Transfer",
+    "publication_date": "2026-10-15",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/15/2026-21080/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-angling-category-quota-transfer"
+   },
+   {
+    "document_number": "2026-20652",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; General Category October Through November Quota Transfer and Adjustment",
+    "publication_date": "2026-10-08",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/10/08/2026-20652/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-general-category-october-through"
+   },
+   {
+    "document_number": "2026-19681",
+    "title": "Atlantic Highly Migratory Species; Atlantic Bluefin Tuna Fisheries; Closure of the General Category September Fishery for 2026",
+    "publication_date": "2026-09-25",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/25/2026-19681/atlantic-highly-migratory-species-atlantic-bluefin-tuna-fisheries-closure-of-the-general-category"
+   },
+   {
+    "document_number": "2026-16870",
+    "title": "Atlantic Highly Migratory Species; North Atlantic Swordfish, South Atlantic Swordfish, North Atlantic Albacore, and Atlantic Bluefin Tuna Quotas",
+    "publication_date": "2026-08-19",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/08/19/2026-16870/atlantic-highly-migratory-species-north-atlantic-swordfish-south-atlantic-swordfish-north-atlantic"
+   },
+   {
+    "document_number": "2026-16591",
+    "title": "Atlantic Highly Migratory Species; Revisions to Fishing Gear Regulations",
+    "publication_date": "2026-08-14",
+    "type": "Proposed Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/08/14/2026-16591/atlantic-highly-migratory-species-revisions-to-fishing-gear-regulations"
+   }
+  ],
   "hms_guide_links": [
    "https://www.fisheries.noaa.gov/s3/2026-02/HMS-Recreational-Compliance-Guide-2026-020325-Final.pdf"
   ]
@@ -5323,10 +5469,5 @@
    "source": "https://myfwc.com/fishing/saltwater/recreational/bonefish/"
   }
  ],
- "problems": [
-  "monitor ecfr_622 failed (offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=622&issue_date%5Bgte%5D=2026-0)",
-  "monitor ecfr_635 failed (offline and not cached: https://www.ecfr.gov/api/versioner/v1/versions/title-50.json?part=635&issue_date%5Bgte%5D=2026-0)",
-  "monitor fedreg_622 failed (offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oc)",
-  "monitor fedreg_635 failed (offline and not cached: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=national-oc)"
- ]
+ "problems": []
 }
