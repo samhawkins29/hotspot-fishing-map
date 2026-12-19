@@ -1,0 +1,149 @@
+# Changelog
+
+Every change to the app, newest first: **when** it was made, **what** changed, and **why**.
+Times are US Eastern (Jacksonville) and are when the change was merged into `main` and went live.
+
+**Rule: every change adds an entry here in the same pull request.** Use the template at the bottom.
+
+---
+
+## Open pull requests (not live yet)
+
+Move each one into its date below, with the merge time, when it merges.
+
+- [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
+- [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
+- [#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
+- [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
+
+## 2026-12-18
+
+### 5:13 PM — Trolling route: pop-open Line settings ([#19](https://github.com/samhawkins29/hotspot-fishing-map/pull/19))
+- **What:** A small "⚙ Line settings" button in the route card, closed by default. Inside: Straight or S-turns, S-turn size
+  (Tight 15°/0.25 nm, Standard 20°/0.5 nm, Wide 25°/1 nm), show or hide the run out from port, start near (Auto, my position
+  or any inlet), waypoint depth (Auto per fish, or one fixed band for the whole line with a safety margin for legs), max from
+  port, line length, number of stops, and Reset to defaults. Defaults are unchanged; settings are saved on the device.
+- **Why:** The owner wanted to adjust the line (pattern, depth, start, stops) without cluttering the card, keeping the simple
+  default view.
+
+### Project docs, this changelog and the fish knowledge base — pending merge
+- **What:** Added `CLAUDE.md`, `CHANGELOG.md` and `docs/` (STANDARDS, HISTORY, DATA-SOURCES, SCORING, ROUTE). Added
+  `docs/species/`: one file per fish (85) with what we've learned, the values the app uses, every change made and why,
+  and where each piece of data is stored, plus `docs/species/INDEX.md` linking them all. `tools/build_species_docs.py`
+  regenerates the live parts from the rules files and keeps the hand-written parts.
+- **Why:** Write down what has been built, the standards set along the way, and how things should be done, so every
+  future change follows the same rules and the timeline of changes is kept in one place. The fish files give one place to
+  find everything gathered about each fish instead of digging through research folders.
+
+### 8:06 AM — Wahoo line in 120–300 ft with a 110 ft safety floor ([#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17))
+- **What:** Wahoo waypoints and S-turns stay in 120–300 ft (150–250 ft along the ledge ranks higher); runs between them
+  never go under 110 ft (the old 90 ft graze is gone). Every other trolled fish uses its own core depth band from the rules.
+  Lone deep pixels inside shallow water no longer count as stops.
+- **Why:** On the tablet the line ran at 80–107 ft, right on the 100 ft line, which is too shallow for wahoo. 120–300 ft is
+  the Jacksonville captain's band, checked against forums and magazines.
+
+### 8:05 AM — Science round: offshore spots on drop-offs, 26 new fish ([#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18))
+- **What:** Rules v1.1 (85 species, 194 sources). New drop-off/shelf-break term, per-species front floor, soft maximum depth,
+  regional depth bands, structure scoring by relief and type (tall wrecks for amberjack, natural bottom for red grouper).
+- **Why:** Offshore hot spots felt wrong: wahoo depth bands were so wide that depth did nothing (about 30,000 "good" cells
+  off Mayport), nothing knew where the bottom drops off, and reef fish piled onto shallow artificial reef fields.
+
+### 6:09 AM — Inshore hot spots ([#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13))
+- **What:** 16 inshore fish (trout, redfish, sheepshead, snook, flounder, black drum, tarpon, pompano and others) scored on a
+  ~200 m grid of bays, rivers and the ICW from FWC seagrass, oyster, mangrove and marsh maps and NOAA chart depth and
+  structures, shifted by season and water temperature.
+- **Why:** The app should help with every Florida recreational fish, not just offshore species.
+
+### 6:06 AM — Chart-true depths, route under Wahoo, breaks explained ([#16](https://github.com/samhawkins29/hotspot-fishing-map/pull/16))
+- **What:** Depth grid pulled toward 21,765 NOAA chart soundings (p90 error 43 → 12 ft). Offshore fish need the shallowest
+  water within ~0.5 nm to be min + 10 ft. Trolling route moved under Wahoo in the panel. One-line explanation for trolling breaks.
+- **Why:** Wahoo hot spots showed where the chart reads 100 ft or shallower; the satellite depth grid was off by 100+ ft
+  in places near the SE Florida shelf. "What are trolling breaks?" needed an answer in the app.
+
+### 5:57 AM — Realism fixes ([#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15))
+- **What:** December southern flounder moved inshore; Panhandle yellowfin and little tunny winter values cut; pelagic depth
+  bands tightened; chlorophyll falls back to NOAA-20 when NOAA-21 is missing.
+- **Why:** A check of December output against charter reports, FWC pages, MRIP catch and tagging found offshore flounder
+  scoring as the top NE Florida fish and the chlorophyll layer silently missing (CoastWatch dropped the dataset).
+
+### 5:57 AM — Hot spots audit ([#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14))
+- **What:** All 59 species fixed so each shows heat-map water and Top spots wherever it's in season (2,430 of 2,430 checks).
+  Bahamas, Cay Sal and Georgia water excluded. Plain-language text for every fish. Added `dev/species-audit.mjs`.
+- **Why:** 39 of 57 scored species failed at least one check: fish vanished in summer water, in season off NE Florida, or
+  showed inshore fish on 60 ft reefs.
+
+## 2026-12-17
+
+### 9:13 PM — Structure database v2 ([#12](https://github.com/samhawkins29/hotspot-fishing-map/pull/12))
+- **What:** 10,741 reefs, wrecks, obstructions and natural bottom sites; 20,096 hard bottom polygons; 103 official closed and
+  regulated areas tagged on points. divespots.com entries removed.
+- **Why:** More natural bottom and named wrecks for better reef fish spots, and divespots.com's terms forbid republishing.
+
+### 9:10 PM — Cobia beach run and season dots ([#11](https://github.com/samhawkins29/hotspot-fishing-map/pull/11))
+- **What:** Cobia beach-run band layer (sight-fishing with rays) by region and month; cobia species now means cobia on
+  reefs and wrecks; green/yellow/gray season dots in the fish list.
+- **Why:** The spring cobia run is a beach-band fishery the hot spot grid didn't show, and anglers want to see at a glance
+  which fish are around now.
+
+### 9:06 PM — Terms of Use, disclaimer and privacy ([#9](https://github.com/samhawkins29/hotspot-fishing-map/pull/9))
+- **What:** `terms.html` with "Please don't sue me." at the top, full disclaimer, liability and privacy text; linked from
+  the footer, launch note and GPX save.
+- **Why:** Protect the owner now that the app is public and gives fishing and route suggestions.
+
+### 9:05 PM — Depth shading and daily safety note ([#8](https://github.com/samhawkins29/hotspot-fishing-map/pull/8))
+- **What:** Rainbow depth shading toggle; a daily safety note.
+- **Why:** Easier to read depth at a glance; remind people this is a fishing aid, not for navigation.
+
+### 8:51 PM — Route: trolling line only, depth floors, close to port ([#7](https://github.com/samhawkins29/hotspot-fishing-map/pull/7))
+- **What:** GPX holds only the trolling line (run out from the inlet drawn dashed); waypoints at each fish's minimum depth;
+  stops within 60 nm of an inlet (auto stretch to 100); route hidden unless a trolled fish is picked.
+- **Why:** Owner feedback: the GPX should be what you troll, not the run out; the line went too shallow and too far; a
+  trolling line makes no sense for bottom fish. (Depth rule replaced by #17.)
+
+### 8:51 PM — Reef fish hot spots ([#10](https://github.com/samhawkins29/hotspot-fishing-map/pull/10))
+- **What:** Heat-colored rings on top-scoring reefs and wrecks; Top spots lists the best local peaks in view.
+- **Why:** With red snapper picked, Top spots showed nothing off NE Florida because single reefs never formed a "zone".
+
+### 7:56 PM — Bigger touch targets ([#6](https://github.com/samhawkins29/hotspot-fishing-map/pull/6))
+- **What:** Larger checkboxes, filter chips, rows and satellite chips.
+- **Why:** Hard to hit on the tablet on a moving boat.
+
+### 7:48 PM — Fish filter, heat map, top spots ([#5](https://github.com/samhawkins29/hotspot-fishing-map/pull/5))
+- **What:** Filter chips (offshore, reef, nearshore, inshore); graded heat map with legend; Top spots card; Breaks and Route
+  buttons; the app updates itself on the tablet.
+- **Why:** Tablet testing: too many fish to scroll, hot spots hard to read, updates didn't reach the tablet.
+
+### 7:21 PM — See-through slider ([#3](https://github.com/samhawkins29/hotspot-fishing-map/pull/3))
+- **What:** Opacity slider for temperature and chlorophyll; wahoo weight tuning.
+- **Why:** See the chart under the satellite layers.
+
+### 7:20 PM — Trolling breaks and automatic route ([#4](https://github.com/samhawkins29/hotspot-fishing-map/pull/4))
+- **What:** Lines where water changes 3 °F+ within ~5 nm (77 °F flagged); automatic trolling route ("wahoo line") through hot
+  spots and breaks with S-turns and GPX export.
+- **Why:** Temperature breaks are where pelagics feed; the owner wanted a ready-made line to load on the chartplotter.
+
+### 6:45 PM — Step 3: fishing layers ([#2](https://github.com/samhawkins29/hotspot-fishing-map/pull/2))
+- **What:** SST (hourly, single pass, blend) and chlorophyll with date chips, °F legend and age badge; cloud gaps filled with
+  age; fish hot spots with explanations; searchable panel; GPX import; measure tool; GitHub Actions data job every 2 hours.
+- **Why:** Stage 3 of the plan. NOAA's ERDDAP sends no CORS header, so a scheduled job fetches the data instead of a proxy.
+
+### 2:00 PM — Step 2: core map ([#1](https://github.com/samhawkins29/hotspot-fishing-map/pull/1))
+- **What:** NOAA charts, labeled depth contours, live GPS, tap-to-read, Florida structures, Sun mode, rules reminder.
+- **Why:** Stage 2 of the plan: the base everything else sits on.
+
+### Initial commit
+- Repository created on the `samhawkins29` GitHub account and hosted on GitHub Pages.
+
+---
+
+## Template for new entries
+
+Add at the top of the right date (create the date heading if needed). Use the merge time in Eastern time.
+
+```
+### H:MM AM/PM — Short title ([#N](https://github.com/samhawkins29/hotspot-fishing-map/pull/N))
+- **What:** What changed, in plain words, as the person on the boat sees it.
+- **Why:** The reason: owner feedback, a bug, a science finding, a data source change.
+```
+
+Before merge, write "pending merge" in place of the time, and fix it after merging.
