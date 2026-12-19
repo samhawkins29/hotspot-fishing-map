@@ -66,7 +66,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 40 / 130-280 / 620; confidence medium |
-| Seasonal depth (Mar, Apr, May, Jun) | core 190-330 ft: Spawning on shelf-edge reefs. |
+| Seasonal depth (Mar, Apr, May, Jun, NE/ECF/SE) | core 140-330 ft: Spawning on shelf-edge scarps; Atlantic females average about 170 ft (130-210 ft, SAFMC spawning survey, peak May). |
+| Seasonal depth (Mar, Apr, May, Jun, KEYS/SW/BIGBEND/PAN) | core 190-330 ft: Spawning on complex shelf-edge bottom at about 200-330 ft (60-100 m) in the Gulf. |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.4, struct 0.45, slope 0.1 |
 | Structure | prefers ledge, hardbottom_polygon, survey_hardbottom_station, rock, charted_wreck, vessel, concrete, metal, reef_modules, coral_reef, unverified_reef_site; reach 0.5 nm; relief strong |
@@ -79,15 +80,15 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| ECF | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
-| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 
-NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
 ### What the card says (why)
 
@@ -105,15 +106,16 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+**Caveats:** Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Scamp are scarcer off Florida than farther north: seen on 5% of NOAA reef-survey videos off Florida against 15-19% from Georgia to North Carolina.
 
-**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [gsmfc_scamp](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf)
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [gsmfc_scamp](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning Apr-Jun -> Mar-Jun (Gulf late Feb-early Jun, 60-100 m; gsmfc_scamp). SST proposal not adopted: the 14-28C range is bottom temperature, not SST. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45, 'slope': 0.1}; depth {'min': 60, 'opt_min': 130, 'opt_max': 300, 'max': 400} -> {'min': 40, 'opt_min': 130, 'opt_max': 280, 'max': 620}; seasonal_depth set; slope set
 - 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF season 0.8 / 0.7 -> 0.5. Why: NOAA SERFS video saw scamp on 5% of Florida stations vs 15-19% from Georgia to North Carolina (Bacheler 2019).
 
 ## Where the data lives
 

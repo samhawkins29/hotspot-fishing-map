@@ -81,7 +81,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.45, front 0.05, depth 0.4, struct 0.1 |
 | Structure | prefers charted_wreck, vessel, reef_modules, ledge; reach 1 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Apr, May, Jun |
+| Spawning | May, Jun |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -90,13 +90,13 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.2 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.2 | 0.1 |
 | ECF | 0.9 | 0.9 | 0.8 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.9 |
-| SE | 1 | 1 | 1 | 0.8 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 |
+| SE | 1 | 1 | 1 | 0.9 | 0.7 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.5 | 0.9 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.2 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.2 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 |
 
-NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Dec; shown 8/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 9/12 months; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 9/12 months; BIGBEND: not shown; PAN: not shown.
 
 ### What the card says (why)
 
@@ -118,11 +118,12 @@ NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 month
 
 **Info only:** Prohibited from harvest in Florida state waters. The map shows this shark for information only and does not rank spots for it. If you hook one, keep it in the water with its gills submerged and release it without delay.
 
-**Rules-file sources:** [reyier2014](https://doi.org/10.1371/journal.pone.0088470); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md)
+**Rules-file sources:** [reyier2014](https://doi.org/10.1371/journal.pone.0088470); [fwc_sharks](https://myfwc.com/fishing/saltwater/recreational/sharks/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md); [kessel2014](https://doi.org/10.3354/meps10966); [reuder2022](https://nsuworks.nova.edu/hcas_etd_all/122)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: SE summer season 0.4 -> 0.15 (Jun-Sep); pupping May-Jun. Why: adults at Jupiter Dec-May only (Reuder 2022, Kessel 2014).
 
 ## Where the data lives
 

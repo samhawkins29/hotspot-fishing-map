@@ -95,15 +95,15 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| NE | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | ECF | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
-| SE | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
+NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
 
 ### What the card says (why)
 
@@ -123,9 +123,9 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak 
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess.
+**Caveats:** The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess. Florida has the most red snapper of any South Atlantic state: they were seen on 53% of NOAA reef-survey videos off Florida, against 15-35% from Georgia to North Carolina.
 
-**Rules-file sources:** [noaa_redsnapper](https://www.fisheries.noaa.gov/species/red-snapper); [bacheler2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+**Rules-file sources:** [noaa_redsnapper](https://www.fisheries.noaa.gov/species/red-snapper); [bacheler2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [mitchell2014](https://doi.org/10.1080/19425120.2014.920743)
 
 ## Changes made to this fish
 
@@ -133,6 +133,7 @@ NE: peak all year; ECF: peak all year; SE: not shown; KEYS: not shown; SW: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 30, 'opt_min': 60, 'opt_max': 300, 'max': 620} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 450}; depth_ft_by_region set
 - 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF core depth starts at 80 ft instead of 60 ft, so Top spots favor mid-shelf reefs (91-123 ft, 23-45 nm off Mayport); 60-70 ft reefs still show, lower. Why: USGS/SERFS habitat study finds highest abundance mid-shelf off east Florida; FS NE reports put Jax red snapper mostly at 70-130 ft.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season 0.9 -> 1.0 and Atlantic spawning text (80-100 ft off NE Florida, Jun-Jul). Why: NOAA SERFS video saw red snapper on 53% of Florida stations, the most of any state (Bacheler 2019); Farmer 2017 spawning model.
 
 ## Where the data lives
 

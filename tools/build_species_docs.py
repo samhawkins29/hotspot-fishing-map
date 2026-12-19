@@ -68,6 +68,30 @@ MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR,
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
 MANUAL_CHANGES.setdefault("spotted_seatrout", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges."))
+# University research round, 2026-12-19 (PR open): cited changes from tools/university_2026_12/apply.py.
+_UNI = {
+    "greater_amberjack": "NE + ECF depth 50 / 100-250 ft (was 40 / 90-250); spawning Jan-Jun. Why: FWC observers put east-Florida headboat catches at 89-108 ft and charter catches at 114-227 ft; MARMAP tagging (Atlantic spawning Jan-Jun). Off Jax the share of bright heat under 80 ft fell from 53% to about 30%.",
+    "red_snapper": "NE season 0.9 -> 1.0 and Atlantic spawning text (80-100 ft off NE Florida, Jun-Jul). Why: NOAA SERFS video saw red snapper on 53% of Florida stations, the most of any state (Bacheler 2019); Farmer 2017 spawning model.",
+    "scamp": "NE + ECF season 0.8 / 0.7 -> 0.5. Why: NOAA SERFS video saw scamp on 5% of Florida stations vs 15-19% from Georgia to North Carolina (Bacheler 2019).",
+    "sheepshead": "NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).",
+    "tripletail": "NE season Mar 0.05 -> 0.25, Oct 0.9 -> 0.7, Nov 0.7 -> 0.3. Why: Georgia estuary tagging (Streich 2013): fish leave in early October near 75F, return late March.",
+    "spanish_mackerel": "Coldest workable water 68 -> 64.4F; Atlantic spawning Jul-Sep off Florida. Why: ASMFC habitat sheet (rarely below 18C).",
+    "gag": "Spawning months Feb-Mar -> Jan-Apr (text only). Why: FWRI saw active spawning Feb 1-Apr 18 at 230-330 ft; SC DNR gives Atlantic Jan-Apr.",
+    "mutton_snapper": "Spawning Apr-Aug and Florida lunar timing. Why: Feeley 2018 Riley's Hump telemetry.",
+    "cubera_snapper": "Spawning Jun-Oct at about 200 ft. Why: Binder 2021 (FIU/NOAA Homestead aggregation), Munoz 2026 (Riley's Hump).",
+    "black_grouper": "Spawning Dec-May, peak April. Why: Sanchez 2017 courtship-sound recordings at Riley's Hump.",
+    "permit": "Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).",
+    "lemon_shark": "SE summer season 0.4 -> 0.15 (Jun-Sep); pupping May-Jun. Why: adults at Jupiter Dec-May only (Reuder 2022, Kessel 2014).",
+    "great_hammerhead": "Pupping Jun-Jul off Crystal River. Why: Guttridge 2025 satellite tracks.",
+    "red_drum": "Cold-kill level 37.4F (3C) for winter-acclimated fish. Why: Procarione & King 1993.",
+    "common_snook": "Inshore: April joins the inlet/pass spawning pattern. Why: FIU/FWRI Shark River telemetry, over half of spawning runs Apr-Jun (Massie 2022).",
+    "gulf_flounder": "Inshore NE: salty-water reach up the St Johns 10 -> 18 km (with PR 32). Why: USGS 2023 salinity, 22-24 ppt at Dames Point.",
+    "gray_triggerfish": "Atlantic spawning text (Jun-Jul, 160-255 ft). Why: Farmer 2017.",
+    "vermilion_snapper": "Atlantic spawning text (170-205 ft). Why: Farmer 2017.",
+    "white_grunt": "Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.",
+}
+for _sid, _txt in _UNI.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-19", 33, "open", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

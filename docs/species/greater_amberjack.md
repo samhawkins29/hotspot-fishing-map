@@ -64,15 +64,15 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 30 / 80-250 / 525; confidence medium |
-| Depth in NE | 40 / 90-250 / 500 |
-| Depth in ECF | 40 / 90-250 / 500 |
+| Depth in NE | 50 / 100-250 / 500 |
+| Depth in ECF | 50 / 100-250 / 500 |
 | Seasonal depth (Mar, Apr, May, SE/KEYS) | core 120-330 ft: Spawning on deep reefs and wrecks; seasonal closures apply, check current rules. |
 | Seasonal depth (Jan, Feb, Dec, SE/KEYS) | core 110-280 ft: Winter: fish hold on deeper, warmer outer-shelf structure. Low confidence. |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, front 0.1, depth 0.35, struct 0.5 |
 | Structure | prefers vessel, metal, concrete, charted_wreck, shipwreck, ledge, reef_modules, wellhead; reach 0.75 nm; relief strong |
 | Temperature breaks | weight 0.1, any side |
-| Spawning | Mar, Apr, May, Jun |
+| Spawning | Jan, Feb, Mar, Apr, May, Jun |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -107,14 +107,15 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Most fish are in about 60-240 ft (NOAA); some go deeper, to about 500 ft. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+**Caveats:** Most fish are in about 60-240 ft (NOAA); some go deeper, to about 500 ft. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses. Off east Florida, headboat catches average about 90-110 ft and charter catches 115-225 ft (FWC observers, 2004-2017), so the best depth starts at 100 ft there even though amberjack also sit on shallower reefs. Some stay put and some roam: in a 2,277-fish tagging study a third moved less than 1.5 miles and a third moved more than 115 miles.
 
-**Rules-file sources:** [noaa_amberjack](https://www.fisheries.noaa.gov/species/greater-amberjack); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf)
+**Rules-file sources:** [noaa_amberjack](https://www.fisheries.noaa.gov/species/greater-amberjack); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [duffin2018_s59wp08](https://sedarweb.org/documents/s59wp08-a-summary-of-greater-amberjack-discard-data-from-recreational-fishery-surveys-on-the-east-coast-of-florida); [marmap2007_gaj](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states); [cheshire2018_s59wp01](https://sedarweb.org/documents/s59wp01-standardized-video-counts-of-southeast-u-s-atlantic-greater-amberjack-seriola-dumerili-from-the-southeast-reef-fish-survey)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 84/84 before, 84/84 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5} -> {'sst': 0.05, 'front': 0.1, 'chl': 0.0, 'depth': 0.35, 'struct': 0.5}; depth {'min': 30, 'opt_min': 60, 'opt_max': 240, 'max': 525} -> {'min': 30, 'opt_min': 80, 'opt_max': 250, 'max': 525}; depth_ft_by_region set; seasonal_depth set
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF depth 50 / 100-250 ft (was 40 / 90-250); spawning Jan-Jun. Why: FWC observers put east-Florida headboat catches at 89-108 ft and charter catches at 114-227 ft; MARMAP tagging (Atlantic spawning Jan-Jun). Off Jax the share of bright heat under 80 ft fell from 53% to about 30%.
 
 ## Where the data lives
 

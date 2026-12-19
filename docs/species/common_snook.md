@@ -83,7 +83,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 |
+| NE | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.1 |
 | ECF | 0.4 | 0.4 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.4 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 |
@@ -91,7 +91,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | BIGBEND | 0.1 | 0.1 | 0.2 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.2 | 0.1 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: not shown; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: not shown.
+NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: not shown.
 
 ### What the card says (why)
 
@@ -120,15 +120,15 @@ NE: not shown; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak Ma
 
 **Rules note:** Keeping a snook needs a snook permit with your saltwater license, and some regions and times are closed to harvest; check FWC.
 
-**Rules-file sources:** [purtlebaugh2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751); [nsf_snook](https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells); [btt2026](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [blewett2014](https://doi.org/10.18785/goms.3201.04); [adams2012](https://doi.org/10.18785/gcr.2401.03)
+**Rules-file sources:** [purtlebaugh2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751); [nsf_snook](https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells); [btt2026](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [blewett2014](https://doi.org/10.18785/goms.3201.04); [adams2012](https://doi.org/10.18785/gcr.2401.03); [massie2022](https://doi.org/10.1186/s40462-022-00350-5)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
 - Habitat: marsh_edge 1, docks 0.9, bridges 0.9, hard_structure 0.7, inlet 0.7, channel_edge 0.6, seagrass 0.5, oyster 0.4
 - Depth ft: 0 / 2-10 / 40; cold trigger 64 °F; confidence high
 - Jan, Feb, Dec: Snook cannot take cold, so in winter they hide in deep canals, creeks, river bends and dark mud bottoms that hold heat.
-- Mar, Apr, Oct, Nov: In spring and fall snook spread over the flats and mangrove shorelines to feed.
-- May, Jun, Jul, Aug: In summer snook gather at passes, inlets, jetties and bridges to spawn.
+- Mar, Oct, Nov: In spring and fall snook spread over the flats and mangrove shorelines to feed.
+- Apr, May, Jun, Jul, Aug: In summer snook gather at passes, inlets, jetties and bridges to spawn.
 - Sep, Oct (ECF, SE, SW): The fall mullet run pulls snook to inlets and passes.
 
 ## Changes made to this fish
@@ -136,6 +136,7 @@ NE: not shown; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak Ma
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/45 before, 51/51 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): cold_rule text and caveats: actual 2010 kill trigger <=10C for >=6 h, survival days at 10-12C, lab 7.6-8.9C (blewett2014); 75.6% abundance drop (adams2012). Thresholds unchanged (evidence says keep 12C flag).
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Inshore: April joins the inlet/pass spawning pattern. Why: FIU/FWRI Shark River telemetry, over half of spawning runs Apr-Jun (Massie 2022).
 
 ## Where the data lives
 

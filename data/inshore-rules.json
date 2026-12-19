@@ -777,7 +777,6 @@
     {
      "months": [
       3,
-      4,
       10,
       11
      ],
@@ -798,6 +797,7 @@
     },
     {
      "months": [
+      4,
       5,
       6,
       7,
@@ -861,7 +861,8 @@
     "fwc_tampa_guide",
     "fwc_howtofish",
     "https://blogs.ifas.ufl.edu/sarasotaco/2025/08/28/snook-of-florida-the-common-snook-ecology-and-regulations/",
-    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031"
+    "https://www.floridasportsman.com/editorial/florida-fishing-inshore-winter/399031",
+    "massie2022"
    ],
    "seagrass_inside": {
     "dense": 1.0,
@@ -1156,7 +1157,7 @@
      },
      "inlet_pull": {
       "near_m": 2500,
-      "far_m": 10000,
+      "far_m": 18000,
       "floor": 0.5,
       "why": "too far up the river for Gulf flounder, which stay in salty water near the inlets"
      },
@@ -1179,7 +1180,8 @@
     "crosscheck_r1",
     "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
     "gilbert1986",
-    "fwc_gulf_flounder"
+    "fwc_gulf_flounder",
+    "usgs_ofr2026_1012"
    ]
   },
   "tarpon": {
@@ -1977,6 +1979,8 @@
   "usfws_hsi_flounder": "https://www.arlis.org/docs/vol1/AK_Heritage/FWS/OBS/82/FWS-OBS-82-10-92.pdf",
   "fs_black_drum": "https://www.floridasportsman.com/editorial/giant-black-drum-fishing/518439",
   "mahoney2018_edge": "https://par.nsf.gov/servlets/purl/10075876",
+  "massie2022": "https://doi.org/10.1186/s40462-022-00350-5",
+  "usgs_ofr2026_1012": "https://pubs.usgs.gov/publication/ofr20261012/full",
   "scdnr_sheepshead": "https://dnr.sc.gov/marine/species/sheepshead.html",
   "gadnr_sheepshead_fmp2017": "https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf",
   "gadnr_winter2024": "https://gadnrle.org/Coastlines/December2024/WinterFishing",

@@ -69,7 +69,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Inshore and flats (zones: inshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 2-30 / 60; confidence low |
-| Depth in NE | 0 / 2-30 / 90 |
+| Depth in NE | 0 / 2-30 / 120 |
+| Depth in ECF | 0 / 2-30 / 120 |
 | Seasonal depth (Feb, Mar, NE) | core 15-55 ft: NE Florida: pre-spawn and spawning fish use the jetty tips and nearshore reefs and wrecks in roughly 15-55 ft; SC DNR puts the fall offshore move in water under ~90 ft; a Georgia angler-writer (GON) finds reefs at 50 ft or less best. |
 | Water temp °F (min / best / max) | 50 / 57.2-78.8 / 89.6; cold kill -; confidence low |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.35 |
@@ -85,12 +86,12 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | NE | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.9 |
 | ECF | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 |
+| KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 | BIGBEND | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 | PAN | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 
-NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; BIGBEND: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; PAN: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months.
+NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; BIGBEND: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; PAN: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months.
 
 ### What the card says (why)
 
@@ -112,9 +113,9 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Season comes from FWC and SC/GA agency work; no NE Florida spawning study exists. Temperatures are a rough guide (one NC study: spawning at 62-70°F bottom water). Naval Station Mayport and the Coast Guard Station Mayport waterfront are federal restricted areas (33 CFR 334.500 and 334.505): no entering, anchoring or fishing there.
+**Caveats:** Season comes from FWC and SC/GA agency work; no NE Florida spawning study exists. Temperatures are a rough guide (one NC study: spawning at 62-70°F bottom water). Naval Station Mayport and the Coast Guard Station Mayport waterfront are federal restricted areas (33 CFR 334.500 and 334.505): no entering, anchoring or fishing there. Off Northeast and east-central Florida sheepshead also live on offshore reefs out to about 120 ft: they were on 18% of NOAA reef-survey videos off Florida (2% or less in other states).
 
-**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [scdnr_sheepshead](https://dnr.sc.gov/marine/species/sheepshead.html); [gadnr_sheepshead_fmp2017](https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf); [gadnr_winter2024](https://gadnrle.org/Coastlines/December2024/WinterFishing); [ncsg_sheepshead_spawn](https://ncseagrant.ncsu.edu/hooklinescience/where-do-sheepshead-spawn-along-the-north-carolina-coast/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fs_sheepshead_elcheapo](https://www.floridasportsman.com/editorial/northeast-sheepshead-fishing-jacksonville_el_cheapo/397123); [fs_big_sheepshead](https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302); [fishjax_2024](https://www.fishjaxcharters.com/post/jacksonville-fishing-report-2-28-24); [gon_sheepshead_reefs](https://gon.com/fishing/sheepshead-on-nearshore-reefs); [fwc_duval_reefs](https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html)
+**Rules-file sources:** [fwc_sheepshead](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [scdnr_sheepshead](https://dnr.sc.gov/marine/species/sheepshead.html); [gadnr_sheepshead_fmp2017](https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf); [gadnr_winter2024](https://gadnrle.org/Coastlines/December2024/WinterFishing); [ncsg_sheepshead_spawn](https://ncseagrant.ncsu.edu/hooklinescience/where-do-sheepshead-spawn-along-the-north-carolina-coast/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fs_sheepshead_elcheapo](https://www.floridasportsman.com/editorial/northeast-sheepshead-fishing-jacksonville_el_cheapo/397123); [fs_big_sheepshead](https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302); [fishjax_2024](https://www.fishjaxcharters.com/post/jacksonville-fishing-report-2-28-24); [gon_sheepshead_reefs](https://gon.com/fishing/sheepshead-on-nearshore-reefs); [fwc_duval_reefs](https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -130,6 +131,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 49/72 before, 72/72 after).
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks.
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
 
 ## Where the data lives
 
