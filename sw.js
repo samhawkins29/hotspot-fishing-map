@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v16-fishrules-1';
+const VERSION = 'v18-backcheck';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -39,8 +39,12 @@ const SHELL_FILES = [
   'js/topspots.js',
   'js/safety.js',
   'js/hotspot-engine.js',
+  'js/modifiers.js',
   'js/inshore.js',
   'js/cobia-run.js',
+  'js/moon.js',
+  'js/conditions.js',
+  'js/closed-seasons.js',
   'js/fishrules.js',
   'css/hotspots.css',
   'manifest.webmanifest',
@@ -58,6 +62,7 @@ const CORE_DATA = [
   'data/depth.json',
   'data/depth.bin',
   'data/regulations.json',
+  'data/closed-seasons.json',
   'data/fish-rules.json',
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
@@ -65,6 +70,8 @@ const CORE_DATA = [
   'data/cobia-run.json',
   'data/cobia-run.png',
   'data/sat/manifest.json',
+  'data/sat/wind_latest.json',
+  'data/sat/tides_latest.json',
 ];
 
 self.addEventListener('install', (event) => {

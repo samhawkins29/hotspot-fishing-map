@@ -7,9 +7,13 @@
 //       front data Int8Array     -100..100 (sign = warm/cold side), 0 = none
 //       chl   data Float32Array  mg/m³, NaN = none
 //       edge  data Uint8Array    0..100 chlorophyll-edge score, 255 = none
+//       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
+//     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
 import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
+import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
 import { rulesBlock } from './fishrules.js';
 
 const LAYER_ID = 'hotspots';
@@ -41,6 +45,8 @@ export async function initHotspots(map, opts = {}) {
   ]);
   const C = compileRules(rules);
   const S = packStructures(structFC);
+  preloadConditions(base); // wind and tide files, cached for offline use
+  preloadClosedSeasons(base); // closed-season notes (kept current by the daily FWC rules check)
   const dv = new DataView(depthBuf);
   const depthData = new Uint16Array(depthHdr.width * depthHdr.height);
   for (let i = 0; i < depthData.length; i++) depthData[i] = dv.getUint16(i * 2, true);
@@ -136,14 +142,19 @@ export async function initHotspots(map, opts = {}) {
   async function pushInputs() {
     let inp = {};
     try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
-    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [] };
+    const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [], sargDate: inp.sargDate || '' };
     const transfer = [];
-    for (const k of ['sst', 'front', 'chl', 'edge']) {
+    for (const k of ['sst', 'front', 'chl', 'edge', 'sarg']) {
       const g = inp[k];
       // copy so the caller's arrays stay usable on the main thread
       msg[k] = g && g.data ? { ...g, data: g.data.slice() } : null;
       if (msg[k]) transfer.push(msg[k].data.buffer);
     }
+    // written modifiers (js/modifiers.js): daily SST history, date of the SST in use, red tide samples
+    msg.sstHist = (inp.sstHist || []).filter((h) => h?.grid?.data).map((h) => ({ date: h.date, grid: { ...h.grid, data: h.grid.data.slice() } }));
+    msg.sstHist.forEach((h) => transfer.push(h.grid.data.buffer));
+    msg.sstDate = inp.sstDate || null;
+    msg.redTide = inp.redTide || null;
     await call(msg, transfer);
     inputsLoaded = true;
   }
@@ -184,6 +195,10 @@ export async function initHotspots(map, opts = {}) {
     if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
     return h;
   }
+  // written modifier notes (cold stress, red tide, upwelling, tarpon arrival, mullet run)
+  function modNotesHTML(notes) {
+    return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
+  }
   function rulesLine() {
     return `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${regsLinks.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
   }
@@ -193,10 +208,12 @@ export async function initHotspots(map, opts = {}) {
     const ids = [...state.selected].filter((id) => !skip || !skip.includes(id));
     if (!ids.length) return null;
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
-    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
+    const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     if (!shown.length && !info.length) return null;
     let h = '<div class="hs">';
+    // once per card: nearest buoy wind and seas (offshore and coastal fish only)
+    if (shown.some((r) => C.byId[r.id]?.group !== 'inshore')) h += await windHTML(lon, lat).catch(() => '');
     for (const r of shown) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
@@ -209,12 +226,15 @@ export async function initHotspots(map, opts = {}) {
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
         if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       }
+      h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
-      h += speciesCardExtras(sp, res.region, state.month, p.cold);
+      if (!rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month); // FWC rules box already shows open/closed
+      h += speciesNotesHTML(r.id, state.month);
+      h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';
     }
     for (const sp of info) {
-      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesCardExtras(sp, res.region, state.month)}</div>`;
+      h += `<div class="hs-card hs-info"><h3>${esc(sp.common)}: ${esc(sp.raw.info_label || 'see and release')}</h3><p>${esc(sp.raw.info_only_note)}</p>${speciesNotesHTML(sp.id, state.month)}${speciesCardExtras(sp, res.region, state.month)}</div>`;
     }
     h += rulesLine() + '</div>';
     return h;

@@ -62,6 +62,20 @@ check('pompano NE July', r?.score ?? 0, 45, 6);
 sp = C.byId.king_mackerel;
 r = evalCell(C, sp, { ...base, lon: -80.4, lat: 28.4, region: reg('ECF'), depth: 80, sstF: F(19), front: 0 }, 1, null, S0);
 check('kings ECF January 19C', r?.score ?? 0, 0, 0);
+// 5. weedlines (Sargassum): lift S_front for weed fish only where weed was seen
+{
+  const mahi = C.byId.dolphinfish;
+  const e = { ...base, lon: -79.9, lat: 26.5, region: reg('SE'), depth: 600, sstF: F(27), front: 0, dBreak: 0, dSteep: 0 };
+  const plain = evalCell(C, mahi, e, 5, null, S0, true);
+  const weed = evalCell(C, mahi, { ...e, sarg: 1, sargDate: '2026-06-03' }, 5, null, S0, true);
+  check('mahi no weed data = unchanged', evalCell(C, mahi, { ...e, sarg: NaN }, 5, null, S0).score - plain.score, 0, 0);
+  check('mahi clear water, no weed = unchanged', evalCell(C, mahi, { ...e, sarg: 0 }, 5, null, S0).score - plain.score, 0, 0);
+  check('mahi on a dense weedline scores higher', weed.score > plain.score ? 1 : 0, 1, 0);
+  check('mahi weed card line', /Weedline\/Sargassum nearby \(satellite, Jun 3\)/.test(explainParts(C, mahi, weed).why[0] || '') ? 1 : 0, 1, 0);
+  const sail = C.byId.sailfish;
+  const se = { ...e, region: reg('SE') };
+  check('sailfish (not a weed fish) unchanged', (evalCell(C, sail, { ...se, sarg: 1 }, 1, null, S0)?.score ?? 0) - (evalCell(C, sail, se, 1, null, S0)?.score ?? 0), 0, 0);
+}
 // region assignment
 console.log('region Mayport offshore', C.regions[regionOf(C, -80.6, 30.3)].id, '| Key West', C.regions[regionOf(C, -81.8, 24.5)].id, '| Destin', C.regions[regionOf(C, -86.5, 30.2)].id);
 process.exit(fails ? 1 : 0);
