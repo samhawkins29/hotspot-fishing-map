@@ -47,11 +47,19 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
 - [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
 
+### Northeast Florida (Jacksonville), researched 2026-12-19
+- **When they leave:** NC tags: ~80% left the estuary mid-Oct to mid-Nov in 7-10 day pulses. 2020-22 South Atlantic satellite tags (NCDMF with SC DNR and GA DNR): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), straight offshore, no long run south [ncdmf_flounder_tags2024; ncsg_flounder_winter]. NE Florida: mostly Nov to mid-Dec; a Jax captain reported fish "moving straight east in the river" on 13 Dec 2019. Trigger: sharp water temperature drops (Texas: ~23 to 14°C) [gilbert1986; steffen2023]. Moon: no evidence.
+- **Winter:** most adults offshore Jan-Feb. A few stay in deep creek holes, channels and at the jetties ("the occasional flounder": GA DNR, Jax and St Augustine guides). Flounder on the Jax reefs in winter: **not confirmed** by any local report; SC divers report flounder at ~100 ft in Dec-Jan.
+- **Return:** March and especially April; ocean side of the Mayport south jetty is a late-April fishery [fs_flounder_jax].
+- **Where (fall):** Mayport jetties and ferry slips, Little Jetties, Sisters Creek and Fort George docks, Nassau Sound (George Crady bridge), Fort Clinch and Egans Creek, Matanzas Inlet.
+- **How (3+ sources):** mud minnows, finger mullet or shrimp; 1/4-3/8 oz jig head (up to 1 oz in current) with 3-5 in white or chartreuse plastic, dragged slowly with pauses; Carolina rig with short fluorocarbon leader; where rocks or pilings meet sand; wait a few seconds before the hookset; end of the falling tide into the start of the incoming.
+- **Rules pointer:** FWC has a fall flounder harvest closure; the app only points to FWC.
+Evidence: project files `hotspots/jax-inshore-2026-12-19/` (flounder_ne.md, backcheck.md).
+
 ## Notes
 
 Hand-kept: forum and on-the-water notes, open questions.
-
-- None yet.
+- 2026-12-19: open question for Samuel/Ben: do you catch flounder on the Jax nearshore reefs in Dec-Feb? No local report found; the app shows them there faintly based on tagging depth only.
 
 <!-- live:start -->
 ## Live values in the app
@@ -63,6 +71,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Inshore and flats (zones: inshore, nearshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 2-30 / 230; confidence low |
+| Seasonal depth (Jan, Feb, NE) | core 50-120 ft: NE Florida/South Atlantic: 2020-22 satellite tags (NCDMF, SC DNR, GA DNR) put spawning fish on the mid-shelf at about 50-100 ft, moving straight offshore, not south. |
 | Seasonal depth (Jan) | core 50-230 ft: January: most adults are on offshore spawning grounds in about 50-230 ft. December fish are still caught inshore and at jetties and inlets, so December uses the inshore pattern. |
 | Water temp °F (min / best / max) | 46.4 / 57.2-78.8 / 87.8; cold kill -; confidence low |
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.1 |
@@ -75,7 +84,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 0.6 |
+| NE | 0.6 | 0.6 | 0.6 | 0.8 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 0.7 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.5 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
@@ -83,7 +92,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | BIGBEND | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.9 | 0.6 |
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 0.6 |
 
-NE: peak Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Oct, Nov; shown 12/12 months; BIGBEND: peak Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 12/12 months.
+NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Oct, Nov; shown 12/12 months; BIGBEND: peak Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 12/12 months.
 
 ### What the card says (why)
 
@@ -92,23 +101,26 @@ NE: peak Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; S
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 2-30 ft of water.
 - **structure:** Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little.
-- **season:** In bays spring and summer; runs out through passes in fall (mid-Oct to mid-Nov) to spawn offshore.
+- **season:** In the bays spring through fall; runs out through the inlets in fall and early winter (Atlantic: mostly October to December, later farther south) to spawn offshore, and comes back in March-April.
 
 **Forage:**
 - all year: small fish, shrimp
 
 ### Techniques in the app
 
+- Oct, Nov, Dec, NE (medium): Northeast Florida fall run: the Mayport and Fernandina jetties, the Little Jetties, Sisters Creek and Fort George docks, and Nassau Sound as fish head for the ocean. Mud minnows or finger mullet on a Carolina rig with a short fluorocarbon leader, or a 1/4-3/8 oz jig head (heavier in hard current) with a 3-5 in white or chartreuse soft plastic. Work it slowly where the rocks or pilings meet sand, pause often, and give a bite a few seconds before setting the hook. The end of the falling tide into the first of the incoming is a favorite.
+- Jan, Feb, NE (low): Most adults are offshore spawning in about 50-100 ft now. A few stay in deep creek holes, channel edges and along the jetties: fish mud minnows or a jig very slowly on the low tide. Little is published about catching them on the Jacksonville reefs in winter.
+- Mar, Apr, May, NE (low): Flounder come back in through the inlets in March and April. Try the ocean side of the jetties and creek mouths near the inlets with mud minnows or a slow-dragged jig.
 - Oct, Nov, Dec, NE, PAN, BIGBEND, ECF, SW (low): Fish passes, inlets and lower-estuary channels with mud minnows or finger mullet during the fall run, especially after a cold front.
 - -, all regions (low): Drag mud minnows, finger mullet or soft plastics slowly along the bottom near docks, creek mouths and drop-offs.
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Run timing and spawning depth come from Gulf research. Temperatures are a rough guide.
+**Caveats:** Atlantic run timing comes from NC/SC/GA tagging; no NE Florida tagging study was found. Temperatures are a rough guide.
 
 **Rules note:** Flounder harvest is closed for part of the year; check FWC before keeping one.
 
-**Rules-file sources:** [gcoos_flounder](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html)
+**Rules-file sources:** [gcoos_flounder](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [fwc_tampa_guide](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html); [ncdmf_flounder_tags2024](https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open); [ncsg_flounder_winter](https://ncseagrant.ncsu.edu/hooklinescience/where-do-southern-flounder-go-in-the-winter/); [scdnr_flounder](https://www.dnr.sc.gov/marine/species/southernflounder.html); [gilbert1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf); [steffen2023](https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf); [gadnr_flounder2024](https://gadnrle.org/Coastlines/April2024/Flounder); [gadnr_winter2024](https://gadnrle.org/Coastlines/December2024/WinterFishing); [fs_flounder_jax](https://www.floridasportsman.com/editorial/best-flounder-fishing-in-jacksonville-florida/472537); [fs_flounder_5tactics](https://www.floridasportsman.com/editorial/flounder-fishing-five-tactics/524030); [cam_staug_dec2018](https://coastalanglermag.com/?p=140251); [fwc_duval_reefs](https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -116,12 +128,16 @@ NE: peak Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; S
 - Depth ft: 0 / 2-8 / 30; cold trigger - °F; confidence medium
 - Mar, Apr, May, Jun, Jul, Aug, Sep: In warm months flounder lie in sand and mud near grass flats, creek mouths and oyster bars in the bays.
 - Oct, Nov, Dec: In fall, especially after cold fronts, flounder move down the bays and stack up at passes, inlets and jetties on the way offshore to spawn.
+- Nov, Dec (NE): In Northeast Florida flounder leave the creeks with the first strong cold fronts and stage at the jetties, inlets and lower-river docks on the way offshore to spawn (mostly November to mid-December).
+- Jan, Feb (NE): Most adult flounder are offshore spawning now. The few that stay inshore hold in deep creek holes, channel edges and along the jetties.
+- Mar, Apr (NE): Flounder come back in through the inlets in March and April; the ocean side of the jetties and creek mouths near the inlets fill first.
 
 ## Changes made to this fish
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth by month, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 42/60 before, 60/60 after).
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): December season cut (NE/PAN 1.0 -> 0.6, Big Bend 0.9 -> 0.6, ECF/SW 0.8 -> 0.5); December uses the inshore pattern; offshore spawning depths in January only. Why: offshore water off Jax and Destin scored 100 in December, but adults are spawning offshore then and December catches are inshore and at jetties.
+- 2026-12-19 [#31](https://github.com/samhawkins29/hotspot-fishing-map/pull/31) **(PR open, not live yet)**: NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver.
 
 ## Where the data lives
 

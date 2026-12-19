@@ -52,8 +52,44 @@ export function habitatScore(R, spRule, month, cold, cell, region = null) {
   // scaled so the best possible mix of habitat for this fish this month scores 1
   const Hn = p.Hmax > 0 ? Math.min(1, H / p.Hmax) : 0;
   const depthR = Number.isFinite(cell.depth) ? trap(cell.depth, p.depth, 0) : 0.5;
-  const hab = Hn * (0.25 + 0.75 * depthR);
-  return { hab, H: Hn, depthR, terms, params: p };
+  // some fish crowd toward the inlet at times (winter spawning runs): full credit within near_m
+  // of an inlet, fading to floor at far_m and beyond
+  let pull = 1;
+  if (p.inletPull) {
+    const { near_m: n0, far_m: f0, floor } = p.inletPull;
+    const d = Number.isFinite(cell.d.inlet) ? cell.d.inlet : f0;
+    pull = d <= n0 ? 1 : d >= f0 ? floor : 1 - (1 - floor) * (d - n0) / (f0 - n0);
+  }
+  const hab = Hn * (0.25 + 0.75 * depthR) * pull;
+  return { hab, H: Hn, depthR, pull, terms, params: p };
+}
+
+/** Compile restricted areas (no entering, anchoring or fishing; GeoJSON features with Polygon or
+ *  MultiPolygon geometry) into rings with bounding boxes. Returns (lon, lat) => feature properties or null. */
+export function restrictedLookup(features = []) {
+  const areas = features.map((f) => {
+    const g = f.geometry || {};
+    const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+    let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+    for (const p of polys) for (const [x, y] of p[0]) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y); }
+    return { polys, bbox: [w, s, e, n], props: f.properties || {} };
+  }).filter((a) => a.polys.length);
+  const inRing = (x, y, ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  return (x, y) => {
+    for (const a of areas) {
+      const [w, s, e, n] = a.bbox;
+      if (x < w || x > e || y < s || y > n) continue;
+      for (const p of a.polys) if (inRing(x, y, p[0]) && !p.slice(1).some((h) => inRing(x, y, h))) return a.props;
+    }
+    return null;
+  };
 }
 
 /** Affinity, depth and the reason text for this month (later seasonal entries override earlier ones). */
@@ -69,17 +105,20 @@ export function seasonalParams(spRule, month, cold, region = null) {
 function buildParams(spRule, m, region) {
   const affinity = { ...spRule.affinity };
   let depth = { ...spRule.depth_ft };
-  const why = [];
+  let why = [];
+  let inletPull = null;
   for (const e of spRule.seasonal || []) {
     if (!e.months.includes(m)) continue;
     if (region && e.regions && !e.regions.includes(region)) continue; // some patterns are regional
     Object.assign(affinity, e.affinity_override || {});
     if (e.depth_ft_override) depth = { ...depth, ...e.depth_ft_override };
+    if (e.inlet_pull !== undefined) inletPull = e.inlet_pull; // null switches it off again
+    if (e.replace_why) why = []; // a local pattern can replace the statewide wording
     if (e.why) why.push(e.why);
   }
   const aff = FEATURES.map((f) => affinity[f] || 0).sort((x, y) => y - x);
   const Hmax = 0.55 * aff[0] + 0.3 * aff[1] + 0.15 * aff[2];
-  return { affinity, depth: { min: depth.min, opt_min: depth.opt_min, opt_max: depth.opt_max, max: depth.max }, why, Hmax };
+  return { affinity, depth: { min: depth.min, opt_min: depth.opt_min, opt_max: depth.opt_max, max: depth.max }, why, Hmax, inletPull };
 }
 
 export async function initInshore(map, opts) {
@@ -98,6 +137,7 @@ export async function initInshore(map, opts) {
   const lut = makeLUT(HEAT_STOPS, 255);
   const tiles = new Map(); // key -> Promise<tile>
   const listeners = new Set();
+  const restrictedAt = restrictedLookup(R.restricted_areas || []);
   let spots = [];
   let last = null; // { key, x0, y0, w, h, score, best, ids }
   let sstGrid = null;
@@ -194,15 +234,22 @@ export async function initInshore(map, opts) {
 
   // ---- scoring ----
   function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
+    // federal restricted areas (e.g. Naval Station Mayport): never a hot spot
+    if (pre ? pre.blocked : restrictedAt(lon, lat)) return null;
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
-    const season = sp.season[reg][month - 1] || 0;
+    // inshore-only season by region (e.g. most flounder leave the creeks for the ocean in winter
+    // while the offshore layer still shows them), else the rules-file season
+    const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg][month - 1]) || 0;
     if (season <= 0) return null;
     const sstF = pre ? pre.sstF : sstNear(lon, lat);
     const sstC = Number.isFinite(sstF) ? (sstF - 32) * 5 / 9 : NaN;
     let temp = 1;
+    // optional inshore temperature band (°F) by region: e.g. NE Florida trout feed in 55°F creeks
+    // once they are on their winter holes, so the statewide grass-flat optimum is too warm there
+    const bandF = spRule.sst_f_by_region?.[C.regions[reg]?.id];
     if (sp.sst && Number.isFinite(sstC)) {
       if (sp.lethal != null && sstC <= sp.lethal) temp = 0.3; // cold stress: fish crowd into deep refuges, do not target
-      else temp = 0.35 + 0.65 * trap(sstC, sp.sst, 0);
+      else temp = 0.35 + 0.65 * (bandF ? trap(sstF, bandF, 0) : trap(sstC, sp.sst, 0));
     }
     const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
     const h = habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
@@ -226,9 +273,13 @@ export async function initInshore(map, opts) {
       for (let i = 0; i < tile.N; i++) tile.sst[i] = sstNear(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
       tile.sstFor = sstGrid;
     }
-    const pre = { reg: 0, sstF: NaN };
+    if (!tile.blocked) {
+      tile.blocked = new Uint8Array(tile.N);
+      for (let i = 0; i < tile.N; i++) tile.blocked[i] = restrictedAt(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i])) ? 1 : 0;
+    }
+    const pre = { reg: 0, sstF: NaN, blocked: 0 };
     for (let i = 0; i < tile.N; i++) {
-      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i];
+      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.blocked = tile.blocked[i];
       const s = evalCell(sp, spRule, month, 0, 0, cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
     }
@@ -374,6 +425,10 @@ export async function initInshore(map, opts) {
     const c = cellAt(lon, lat);
     if (!c) return null;
     const cell = cellOf(c.tile, c.i);
+    const blockedBy = restrictedAt(c.lon, c.lat);
+    if (blockedBy) {
+      return { html: `<div class="hs"><div class="hs-card"><h3>Restricted area</h3><p class="hs-warn">${esc(blockedBy.name || 'Restricted area')} (${esc(blockedBy.rule || 'federal rule')}): no entering, anchoring or fishing. No hot spots are shown here.</p></div></div>`, ids };
+    }
     const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))
       .filter((x) => x.r).sort((a, b) => b.r.score - a.r.score);
     if (!results.length) return null;
@@ -388,13 +443,16 @@ export async function initInshore(map, opts) {
       const top = r.terms.slice(0, 2);
       if (top.length) {
         h += `<p><strong>Why here:</strong> ${esc(top.map((t) => featureText(t)).join('; '))}. `;
-        h += `${esc(top.map((t) => spRule.why?.[t.f]).filter(Boolean).join(' '))}</p>`;
+        const whyF = (f) => spRule.why_by_region?.[r.region]?.[f] ?? spRule.why?.[f];
+        h += `${esc(top.map((t) => whyF(t.f)).filter(Boolean).join(' '))}</p>`;
       } else {
         h += '<p><strong>Why here:</strong> no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.</p>';
       }
       const lim = [];
       if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart says about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart says about ${Math.round(cell.depth)} ft)`);
       if (r.season < 0.5) lim.push('not their best season in this area');
+      else if (r.season <= 0.5 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
+      if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
       if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
