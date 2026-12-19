@@ -82,15 +82,15 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 1 | 1 | 1 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 1 | 1 |
-| ECF | 0.8 | 0.8 | 0.8 | 0.6 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.8 | 0.8 |
+| NE | 1 | 0.9 | 0.8 | 0.6 | 0.5 | 0.4 | 0.3 | 0.3 | 0.4 | 0.7 | 0.8 | 0.9 |
+| ECF | 0.9 | 0.9 | 0.8 | 0.7 | 0.6 | 0.5 | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 0.9 |
 | SE | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 |
-| SW | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
+| SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.3 |
 
-NE: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
+NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 9/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
 
 ### What the card says (why)
 
@@ -99,7 +99,7 @@ NE: peak Jan, Feb, Mar, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, No
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Most often found in about 150-300 ft of water along the ledge and shelf edge, though they roam deeper.
 - **structure:** Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot.
-- **season:** Best in winter off NE and east-central Florida (Nov-Mar at the Jacksonville Ledge); fall to spring farther south.
+- **season:** Mainly a winter fish off NE Florida: best about November through March, with January usually the peak, where the warm Gulf Stream edge meets cooler shelf water near the Jacksonville Ledge. In summer they spawn offshore and spread out, so catches at the Ledge are scattered; from Canaveral south the Gulf Stream is closer and spring and fall runs are more dependable.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**

@@ -74,10 +74,10 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 |
-| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 |
-| PAN | 0 | 0 | 0 | 0 | 0 | 0.4 | 0.4 | 0.4 | 0.4 | 0 | 0 | 0 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
 
-NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 6/12 months; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 4/12 months; PAN: peak none; shown 4/12 months.
 
 ### What the card says (why)
 

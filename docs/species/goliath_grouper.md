@@ -78,15 +78,15 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| ECF | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 |
+| NE | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 0.9 | 0.8 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | SW | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 |
-| PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
-NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 6/12 months; ECF: peak none; shown 10/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 12/12 months.
 
 ### What the card says (why)
 
@@ -104,7 +104,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: peak 
 
 **Caveats:** Habitat and spawning timing come from FWC; depth numbers are best guesses. Cold snaps and red tide cause large kills.
 
-**Moon:** Spawning aggregations around the Aug-Sep full moons. Display only.
+**Moon:** Spawning aggregations around the Aug-Sep new moons. Display only.
 
 **Rules note:** Release goliath unless you hold an FWC goliath harvest permit (a small lottery). Harvest is closed in many areas, including all federal waters; check current FWC rules.
 

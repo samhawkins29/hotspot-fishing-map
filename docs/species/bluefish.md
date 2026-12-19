@@ -74,11 +74,11 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
 | SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
 | KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
-| SW | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 |
-| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.3 |
-| PAN | 0.4 | 0.4 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.4 | 0.4 |
+| SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2 | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 |
+| BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 |
 
-NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 6/12 months.
 
 ### What the card says (why)
 

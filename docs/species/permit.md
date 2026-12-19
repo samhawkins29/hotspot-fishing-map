@@ -70,7 +70,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4, struct 0.3 |
 | Structure | prefers vessel, charted_wreck, concrete, reef_modules, metal; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
@@ -78,14 +78,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| ECF | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 |
 | SE | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | SW | 0.5 | 0.5 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.5 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: not shown; ECF: not shown; SE: peak Apr, May, Jun, Jul; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
+NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
 
 ### What the card says (why)
 
@@ -105,13 +105,13 @@ NE: not shown; ECF: not shown; SE: peak Apr, May, Jun, Jul; shown 12/12 months; 
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Spawning depth and season come from FWC. Temperature limits and regional seasons are a rough guide.
+**Caveats:** Spawning depth and season come from FWC. Temperature limits and regional seasons are a rough guide. Keys tagging found permit already gathering at a spawning site in March, and spending the most time on wrecks and artificial reefs (Brownscombe 2023).
 
 **Cold rule:** {"stress_c": 15.6, "lethal_c": 11.1, "rule": "Tropical flats species: stress below 60 F; 52 F for 4+ days is lethal to many (BTT 2010 hydrostation account). Shift weight to deep refuges; warn users not to target cold-stressed fish."}
 
 **Rules note:** South Florida has a special permit zone with its own rules, and some spawning sites are closed at times; check FWC.
 
-**Rules-file sources:** [fwc_permit](https://myfwc.com/research/saltwater/fish/permit/life-history/); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/)
+**Rules-file sources:** [fwc_permit](https://myfwc.com/research/saltwater/fish/permit/life-history/); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [brownscombe2023](https://doi.org/10.1007/s10641-022-01332-7)
 
 ### Inshore grid rules (`data/inshore-rules.json`)
 
@@ -124,6 +124,7 @@ NE: not shown; ECF: not shown; SE: peak Apr, May, Jun, Jul; shown 12/12 months; 
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 31/36 before, 36/36 after).
+- 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning adds March. Why: Brownscombe 2023 Keys telemetry (FIU/BTT/FWRI).
 
 ## Where the data lives
 
