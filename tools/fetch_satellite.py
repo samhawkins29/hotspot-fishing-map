@@ -19,6 +19,9 @@ Products
   chledge      Chlorophyll edge score from chl, for hot spots.
   breaks       Trolling breaks: isotherm lines where SST changes 3 F or more within
                about 5 nm, from sst_latest (see tools/sst_breaks.py).
+  gulfstream   Today's Gulf Stream / Loop Current band, edges and flow arrows, from
+               NOAA altimetry currents snapped to the sst_latest warm wall
+               (see tools/gulf_stream.py).
 
 Grids are row 0 = north. Encodings (little-endian):
   SST   uint16  degrees F * 100, 0 = no data
@@ -35,6 +38,7 @@ import contourpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sst_breaks import breaks_geojson  # noqa: E402
+from gulf_stream import gulfstream_geojson  # noqa: E402
 
 ERDDAP = "https://coastwatch.noaa.gov/erddap/griddap"
 GOES_BUCKET = "https://noaa-goes19.s3.amazonaws.com"
@@ -372,7 +376,7 @@ def main():
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--goes-hours", type=int, default=12)
     ap.add_argument("--work", default="/tmp/satwork")
-    ap.add_argument("--skip", default="", help="comma list: goes,pass,blend,chl")
+    ap.add_argument("--skip", default="", help="comma list: goes,pass,blend,chl,gulfstream")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
     os.makedirs(a.out, exist_ok=True)
@@ -532,6 +536,46 @@ def main():
             log("breaks", st)
         except Exception as e:
             err("breaks", e)
+
+    # ---- Gulf Stream: altimetry currents, edge snapped to the latest SST ----
+    if "gulfstream" not in skip:
+        try:
+            ds = "noaacwBLENDEDNRTcurrentsDaily"
+            ct = erddap_times(ds)
+            got = None
+            for t in reversed(ct[-3:]):  # newest day that downloads cleanly
+                try:
+                    pad = 0.5  # a little outside the box so the edges interpolate
+                    la = f"[({SOUTH - pad}):1:({NORTH + pad})]"
+                    lo = f"[({WEST - pad}):1:({EAST + pad})]"
+                    q = ",".join(f"{v}[({t})]{la}{lo}" for v in ("u_current", "v_current"))
+                    path = os.path.join(a.work, "currents.nc")
+                    http_get(f"{ERDDAP}/{ds}.nc?{urllib.parse.quote(q, safe='[]():,')}", path, timeout=300)
+                    d = netCDF4.Dataset(path)
+                    u = np.ma.filled(d["u_current"][:].astype("f8"), np.nan).reshape(d["u_current"].shape[-2:])
+                    v = np.ma.filled(d["v_current"][:].astype("f8"), np.nan).reshape(d["v_current"].shape[-2:])
+                    got = (t, u, v, np.asarray(d["latitude"][:], "f8"), np.asarray(d["longitude"][:], "f8"))
+                    d.close(); os.remove(path)
+                    if np.isfinite(u).sum() > 50:
+                        break
+                    got = None
+                except Exception as e:
+                    err(f"gulfstream_{t[:10]}", e)
+            if got is None:
+                raise RuntimeError("no currents day available")
+            t, u, v, cla, clo = got
+            src = manifest["products"].get("sst_latest") or manifest["products"].get("sst_pass") or {}
+            sit = (src.get("items") or [{}])[-1]
+            fc, st = gulfstream_geojson(latest, slat, slon, u, v, cla, clo, depth_ft=depth_on(dhdr, dgrid, slat, slon),
+                                        sst_info=sit.get("time"), cur_time=t)
+            json.dump(fc, open(f"{a.out}/gulfstream_latest.json", "w"), separators=(",", ":"))
+            manifest["products"]["gulfstream"] = {
+                "label": "Gulf Stream", "kind": "gulfstream",
+                "source": "NOAA CoastWatch altimetry currents (noaacwBLENDEDNRTcurrentsDaily, 0.25 deg) with the edge snapped to the latest satellite SST",
+                "items": [{"file": "gulfstream_latest.json", "date": t[:10], "time": t, "sst_time": sit.get("time"), **st}]}
+            log("gulfstream", t, st)
+        except Exception as e:
+            err("gulfstream", e)
 
     # ---- chlorophyll ----
     if "chl" not in skip:

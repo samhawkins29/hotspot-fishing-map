@@ -13,6 +13,7 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | SST, blend (cloud-free) | NOAA CoastWatch `noaacwBLENDEDsstDNDaily` (~2 day lag) | `coastwatch.noaa.gov/erddap/griddap` | **No CORS** | CI job |
 | SST, single pass | `noaacwLEOACSPOSSTL3SnrtCDaily` | same | No CORS | Dataset gone since S-NPP retired (2026-11); kept as a fallback in code |
 | Chlorophyll | NOAA-21 VIIRS 750 m `noaacwN21VIIRSchlaNSWUSDaily`, else NOAA-20 4 km `noaacwN20VIIRSchlaDaily`; gaps from Sentinel-3A/B OLCI (`noaacwS3AOLCIchlaDaily`, `noaacwS3BOLCIchlaDaily`) | same | No CORS | CI job picks the freshest that answers |
+| Gulf Stream / Loop Current | NOAA CoastWatch near-real-time geostrophic currents from altimetry `noaacwBLENDEDNRTcurrentsDaily` (0.25°, ~2 day lag), edge snapped to the latest SST | `coastwatch.noaa.gov/erddap/griddap` | No CORS | CI job (`tools/gulf_stream.py`). The Navy (NAVOCEANO) north wall text at `ocean.weather.gov/gulf_stream_latest.txt` was not used: it comes out only about 3 weekdays a week and was 12 days old when checked on 2026-12-19. |
 | Structures | FWC artificial reefs, NOAA ENC wrecks/obstructions/seabed notes, FKNMS, NPS, FL DEP, FWC CREMP, county programs, SEAMAP-SA stations | e.g. FWC `gis.myfwc.com/mapping/rest/services/Open_Data/Artificial_Reef_Locations_in_Florida/MapServer/12` | OK | Prebuilt `data/structures.json`, `hardbottom.json`, `reef_zones.json` |
 | Inshore habitat | FWC-FWRI Seagrass, Oyster Beds, Mangroves, Salt Marsh, Tidal Flats, Inlets and Passes; NOAA ENC Direct depth areas, dredged areas, shoreline construction, bridges | `gis.myfwc.com/hosting/rest/services/Open_Data/...`; `gis.charttools.noaa.gov/.../encdirect/enc_harbour|enc_approach|enc_coastal` | n/a | Prebuilt `data/inshore/` tiles by `tools/build_inshore.py` (credit FWC-FWRI) |
 | Rules reminder | FWC, NOAA Fisheries, SAFMC, GMFMC, HMS links | — | — | `data/regulations.json` and `regulations_reminder` in `data/hotspot-rules.json` (links only, no limits) |
@@ -25,7 +26,8 @@ read it directly. Instead of a proxy server:
 1. `.github/workflows/pages.yml` runs every 2 hours (and on every push to `main`).
 2. `tools/fetch_satellite.py --out data/sat` downloads the raw grids, fills cloud gaps from the newest older clear reading
    (earlier hours, then earlier days) with a per-pixel age, writes `manifest.json`.
-3. The same script (using `tools/sst_breaks.py`) writes `data/sat/breaks_latest.json` (trolling breaks).
+3. The same script (using `tools/sst_breaks.py`) writes `data/sat/breaks_latest.json` (trolling breaks), and (using
+   `tools/gulf_stream.py`) `data/sat/gulfstream_latest.json` (Gulf Stream band, edges and flow arrows).
 4. If a product fails, `tools/pull_previous_sat.py` restores it from the live site so the app never loses a layer.
 5. The site is deployed to GitHub Pages. `data/sat/` is gitignored and only exists in the deployed site.
 6. The app reads `manifest.json` on open and when it comes back online, colorizes grids in the browser and reprojects them
