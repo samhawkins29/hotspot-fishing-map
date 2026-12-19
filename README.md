@@ -73,6 +73,18 @@ Coming next: draw-a-box offline download and install steps (step 4).
 
 Chart tiles come live from NOAA and are cached as you view them.
 
+## Base maps
+
+Pick the base map under Layers > Map > **Base map**. Everything else (depth lines, reefs, water temp, hot spots, route) draws on top. Tiles are cached as you view them (up to ~3,000).
+
+| Choice | Source | Freshness | Notes |
+|---|---|---|---|
+| Chart | NOAA Chart Display Service (WMS) | Updated weekly by NOAA | Default |
+| Satellite | [Sentinel-2 cloudless](https://s2maps.eu) by EOX (10 m, newest yearly mosaic the server has; the app tries 2025, then 2024, then 2023) + USGS/USDA NAIP aerial photos (`imagery.nationalmap.gov` USGSNAIPImagery ImageServer, 0.3-0.6 m, newest flight first) from zoom 12 | Yearly / NAIP every ~2-3 years | EOX tiles are CC BY-NC-SA 4.0: free for non-commercial use with the on-map credit. NAIP is public domain. Slider "Chart on top" lays the chart over the photo. |
+| Today | NASA GIBS VIIRS true color (NOAA-20, then NOAA-21, then MODIS Terra) | Most recent full day (afternoon pass) | 250 m, clouds included. Public domain. |
+
+No keys, no paid services. MapLibre needs each host to allow cross-origin loading (CORS); the build machine could not reach these hosts, so this was checked on the device, not in CI. If one host fails, the others keep working.
+
 ## Rebuild the depth data
 
 ```
@@ -83,4 +95,4 @@ python tools/build_bathy.py srtm.nc
 
 ## Licenses
 
-MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records.
+MapLibre GL JS (BSD-3-Clause, `vendor/maplibre/LICENSE.txt`). Noto Sans glyphs (SIL OFL 1.1, `vendor/fonts/OFL.txt`). Data are US government or Florida public records, except the Sentinel-2 cloudless base map (EOX IT Services GmbH, CC BY-NC-SA 4.0, contains modified Copernicus Sentinel data).

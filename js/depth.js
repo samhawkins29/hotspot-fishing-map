@@ -1,8 +1,15 @@
 // Tap-to-read depth from the prebuilt grid (data/depth.bin + data/depth.json).
 
 let grid = null;
+let loading = null;
 
-export async function loadDepthGrid(base = 'data/') {
+/** Load once; later callers share the same promise. */
+export function loadDepthGrid(base = 'data/') {
+  if (!loading) loading = fetchGrid(base).catch((e) => { loading = null; throw e; });
+  return loading;
+}
+
+async function fetchGrid(base) {
   const [hdrRes, binRes] = await Promise.all([fetch(base + 'depth.json'), fetch(base + 'depth.bin')]);
   if (!hdrRes.ok || !binRes.ok) throw new Error('depth grid not available');
   const hdr = await hdrRes.json();

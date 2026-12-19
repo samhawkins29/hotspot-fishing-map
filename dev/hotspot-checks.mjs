@@ -1,7 +1,7 @@
 // Unit checks for js/hotspot-engine.js against the README sanity numbers.
 // Run: node dev/hotspot-checks.mjs
 import { readFileSync } from 'node:fs';
-import { compileRules, evalCell, regionOf, packStructures, buildStructIndex } from '../js/hotspot-engine.js';
+import { compileRules, evalCell, regionOf, packStructures, buildStructIndex, explainParts } from '../js/hotspot-engine.js';
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
 const C = compileRules(rules);
 const reg = (id) => C.regions.findIndex((r) => r.id === id);
@@ -27,6 +27,18 @@ const wa = { ...base, lon: -80.4, lat: 30.3, region: reg('NE'), depth: 200, sstF
 const wOn = evalCell(C, sp, { ...wa, dBreak: 0, dSteep: 0 }, 1, null, S0)?.score ?? 0;
 const wOff = evalCell(C, sp, { ...wa, dBreak: 10, dSteep: 10 }, 1, null, S0)?.score ?? 0;
 check('wahoo on the shelf break beats 10 nm away by 10+ points', wOn - wOff >= 10 ? 1 : 0, 1, 0);
+// 1b2. ledge break: a 5°F break crossing the ledge right here boosts wahoo ~25%; 3 nm away does nothing
+{
+  const wl = { ...wa, front: 0.6, dBreak: 0.5, dSteep: 0.5 };
+  const plain = evalCell(C, sp, { ...wl, dLB: Infinity, sLB: 0 }, 1, null, S0, true);
+  const onLb = evalCell(C, sp, { ...wl, dLB: 0.1, sLB: 1, dTLB: 5 }, 1, null, S0, true);
+  const farLb = evalCell(C, sp, { ...wl, dLB: 3, sLB: 1, dTLB: 5 }, 1, null, S0, true);
+  check('wahoo ledge break boost ~25%', Math.round(100 * (onLb.score / plain.score - 1)), 25, 2);
+  check('wahoo ledge break 3 nm away: no boost', farLb.score - plain.score, 0, 0);
+  const ex = explainParts(C, sp, onLb);
+  check('wahoo card names the ledge break first', /crosses the ledge/.test(ex.why[0] || '') ? 1 : 0, 1, 0);
+  console.log('   ', ex.why[0]);
+}
 // 1c. per-region depth band: amberjack NE core starts at 90 ft, so 70 ft scores below 120 ft
 sp = C.byId.greater_amberjack;
 const aj = (d) => evalCell(C, sp, { ...base, lon: -80.9, lat: 30.3, region: reg('NE'), depth: d, sstF: F(22), front: 0 }, 6, null, S0)?.score ?? 0;
