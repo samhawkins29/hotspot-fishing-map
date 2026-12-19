@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """If today's satellite fetch failed, copy the last good data/sat from the live site
 so a deploy never wipes out the data the app already had."""
-import argparse, json, os, sys, urllib.request
+import argparse, datetime as dt, json, os, sys, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--site", required=True)
@@ -22,14 +22,29 @@ except Exception as e:
     print("no previous manifest:", e)
     sys.exit(0)
 
+
+def too_old(prod):
+    """Products with max_age_days (e.g. sargassum: weed drifts) are not restored once stale."""
+    lim = prod.get("max_age_days")
+    items = prod.get("items") or []
+    if not lim or not items or not items[-1].get("date"):
+        return False
+    age = (dt.date.today() - dt.date.fromisoformat(items[-1]["date"][:10])).days
+    if age > lim:
+        print("not restoring stale", prod.get("label"), items[-1]["date"])
+        return True
+    return False
+
+
 mpath = os.path.join(a.out, "manifest.json")
 fresh = json.load(open(mpath)) if os.path.exists(mpath) else None
 if fresh is None:
     fresh = manifest
-    wanted = list(manifest.get("products", {}))
+    wanted = [k for k in manifest.get("products", {}) if not too_old(manifest["products"][k])]
+    fresh["products"] = {k: manifest["products"][k] for k in wanted}
 else:
     # only bring back products the fresh run could not build
-    wanted = [k for k in manifest.get("products", {}) if k not in fresh.get("products", {})]
+    wanted = [k for k in manifest.get("products", {}) if k not in fresh.get("products", {}) and not too_old(manifest["products"][k])]
     for k in wanted:
         fresh["products"][k] = manifest["products"][k]
 files = set()
