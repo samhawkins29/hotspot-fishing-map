@@ -14,6 +14,7 @@
 import { compileRules, regionOf, trap } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
+import { rulesBlock } from './fishrules.js';
 
 const LAYER_ID = 'inshore';
 export const INSHORE_MIN_ZOOM = 9;
@@ -400,10 +401,11 @@ export async function initInshore(map, opts) {
       if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
       h += cardExtras(raw, r.region, hotspots.month);
+      h += rulesBlock(id, r.region);
       h += '</div>';
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
-    h += `<p class="hs-rules">Rules: check FWC and NOAA before you fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
+    h += `<p class="hs-rules">Rules: confirm in the FWC Fish Rules app or with FWC and NOAA before you keep a fish. ${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p>`;
     h += '</div>';
     return { html: h, ids: results.map((x) => x.id) };
   }

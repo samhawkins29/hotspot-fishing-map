@@ -15,9 +15,13 @@ It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now c
 - **Launch note is clickwrap**: "I agree" button plus a link to `terms.html`, acceptance stored on the device (`js/safety.js`).
 - **Terms page** (`terms.html`) opens with the owner's line **"Please don't sue me."** in big bold text, with the full legal
   text intact below it. It is not legal advice; get a lawyer to review it if the app grows or makes money.
-- **Never show bag limits, size limits, slot limits or season dates.** Show the rules reminder from
-  `regulations_reminder` in `data/hotspot-rules.json` and link FWC (state waters: 3 nm Atlantic, 9 nm Gulf) and NOAA
-  Fisheries / SAFMC / GMFMC / HMS (federal waters). Rules change mid-season by emergency order.
+- **Size, bag and season limits are shown, always with the double-check line** (owner, 2026-12-19; this replaces the
+  earlier "never show limits" rule). They come only from `data/fish-rules.json`, rebuilt every morning from FWC and NOAA
+  pages by `.github/workflows/fish-rules.yml` (see `docs/FISH-RULES.md`). Every place that shows them also says they are
+  copied automatically, can be wrong or out of date, and must be confirmed in the FWC Fish Rules app or with FWC/NOAA.
+  Open/closed badges are shown only when the season text was read with confidence and the data is under 3 days old.
+  Keep the rules reminder and links to FWC (state waters: 3 nm Atlantic, 9 nm Gulf) and NOAA Fisheries / SAFMC / GMFMC /
+  HMS (federal waters). Rules change mid-season by emergency order.
 - **Season values mean biology, not law.** "In season" in the app means the fish are around. Label it that way.
 - **Protected and closed areas are information only.** Spawning aggregations, no-take zones, Madison-Swanson and
   Steamboat Lumps (closed to fishing year-round) and the like are never ranked as fishing spots.
