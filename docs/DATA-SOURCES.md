@@ -15,7 +15,8 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | Chlorophyll | NOAA-21 VIIRS 750 m `noaacwN21VIIRSchlaNSWUSDaily`, else NOAA-20 4 km `noaacwN20VIIRSchlaDaily`; gaps from Sentinel-3A/B OLCI (`noaacwS3AOLCIchlaDaily`, `noaacwS3BOLCIchlaDaily`) | same | No CORS | CI job picks the freshest that answers |
 | Structures | FWC artificial reefs, NOAA ENC wrecks/obstructions/seabed notes, FKNMS, NPS, FL DEP, FWC CREMP, county programs, SEAMAP-SA stations | e.g. FWC `gis.myfwc.com/mapping/rest/services/Open_Data/Artificial_Reef_Locations_in_Florida/MapServer/12` | OK | Prebuilt `data/structures.json`, `hardbottom.json`, `reef_zones.json` |
 | Inshore habitat | FWC-FWRI Seagrass, Oyster Beds, Mangroves, Salt Marsh, Tidal Flats, Inlets and Passes; NOAA ENC Direct depth areas, dredged areas, shoreline construction, bridges | `gis.myfwc.com/hosting/rest/services/Open_Data/...`; `gis.charttools.noaa.gov/.../encdirect/enc_harbour|enc_approach|enc_coastal` | n/a | Prebuilt `data/inshore/` tiles by `tools/build_inshore.py` (credit FWC-FWRI) |
-| Rules reminder | FWC, NOAA Fisheries, SAFMC, GMFMC, HMS links | — | — | `data/regulations.json` and `regulations_reminder` in `data/hotspot-rules.json` (links only, no limits) |
+| Rules reminder | FWC, NOAA Fisheries, SAFMC, GMFMC, HMS links | — | — | `data/regulations.json` and `regulations_reminder` in `data/hotspot-rules.json` |
+| Size, bag and season rules | FWC species pages (`myfwc.com/fishing/saltwater/recreational/<page>/`), NOAA South Atlantic and Gulf seasonal-closure tables, FWC executive orders, NOAA Fishery Bulletins; watched only: eCFR 50 CFR 622/635 change dates, Federal Register, NOAA HMS compliance guide | see `docs/FISH-RULES.md` | n/a (server side) | Daily job `.github/workflows/fish-rules.yml` → `data/fish-rules.json` |
 
 ## Satellite data job (why there is no proxy)
 

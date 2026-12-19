@@ -1,0 +1,77 @@
+# Fishing rules job (FWC + NOAA, daily)
+
+Size limits, bag limits and seasons on the fish cards come from `data/fish-rules.json`. A GitHub Actions job rebuilds
+that file every morning. Nothing in the app types in a limit by hand, except the federal HMS limits explained below.
+
+**Every place that shows rules must also say they are copied automatically and must be confirmed in the FWC Fish Rules
+app or with FWC/NOAA** (owner's rule, 2026-12-19). `js/fishrules.js` adds that line to every rules block.
+
+## How it runs
+
+- Workflow: `.github/workflows/fish-rules.yml`, daily at 10:23 UTC (5:23 AM Eastern), or by hand from the Actions tab.
+- Script: `tools/fetch_fish_rules.py` (+ `fishrules_fwc.py` page parser, `fishrules_season.py` open/closed reader,
+  `fishrules_map.py` which FWC block belongs to which fish).
+- It commits `data/fish-rules.json` to `main` when anything changed, then starts the Pages deploy.
+- It posts to one open GitHub issue labeled `fish-rules` when rule text changed, a new FWC executive order or NOAA
+  bulletin appeared, a watched source changed, or the list of things it could not read changed.
+- If a page fails, that fish keeps its last good values (marked `stale`) and the problem is listed in the issue.
+- The app hides open/closed badges when the file is more than 3 days old.
+
+Run it locally (needs `beautifulsoup4`):
+
+```
+python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/report.md --cache /tmp/frcache
+python3 tools/fetch_fish_rules.py --out data/fish-rules.json --report /tmp/report.md --cache /tmp/frcache --offline   # re-parse cached pages
+```
+
+## What it reads
+
+| Source | What we take | Allowed? |
+|---|---|---|
+| FWC species pages, `myfwc.com/fishing/saltwater/recreational/<page>/` (about 33 pages) | Size, bag/vessel limit and season text for each fish, per coast or management region, in FWC's own words; alert banners | robots.txt allows `/` for all agents with `Content-Signal: search=yes, ai-train=no, use=reference`; we fetch once a day, one page every 3 s, honest User-Agent, and link back. No images copied. |
+| NOAA South Atlantic seasonal closures table | Recreational closure text per species | US government, public domain; robots.txt does not block it |
+| NOAA Gulf regulations and seasonal closures table | Recreational closure text and "currently CLOSED" notes | same |
+| FWC executive orders page | Saltwater orders from the last ~13 months (title + PDF link) | same as FWC above |
+| NOAA Fishery Bulletins (Gulf, South Atlantic, HMS) | Title, date, link | public domain |
+| eCFR 50 CFR 622 and 635 (versions API), Federal Register API | Change dates only, to flag a re-check | public APIs |
+| NOAA Atlantic HMS compliance guide page | The PDF link, to notice a new guide | public domain |
+
+Not used: the Fish Rules app (Fish Rules LLC / Fishbrain). Its regulation API is a paid business product, so the app only
+links to it. No other paid or third-party rule sites (e.g. eRegulations) are read.
+
+## What it cannot read reliably (shown as text or links, never as a badge)
+
+1. **Federal HMS limits (tunas, billfish, swordfish, sharks)** are only in NOAA's PDF compliance guide. They are typed into
+   `HMS_CURATED` in `tools/fishrules_map.py` with the guide date. The job flags when the guide link changes; re-check by hand then.
+2. **Bluefin tuna** limits change during the season (hmspermits.noaa.gov). The card says so and links out.
+3. **Emergency orders** are PDFs. The job lists their titles on the fish card and the rules sheet but does not read them.
+   FWC species pages can lag behind an order (on 2026-12-19, EO 26-54 closing Atlantic red snapper Jan 1 - May 31, 2027
+   was not yet on the snapper page).
+4. **Temporary federal quota closures** appear only in Fishery Bulletins and the Federal Register. Bulletin titles are listed
+   for the matching fish; the closure dates inside are not read.
+5. **eCFR and Federal Register** are watched for change dates only. They could not be tested from the build environment;
+   the first Actions run shows whether they answer.
+6. **Fish with no season line on the FWC page** (dolphin, cobia, black sea bass, weakfish, some tilefish entries) get no
+   open/closed badge, only the size and bag text.
+7. **Regions are approximate.** App regions map to FWC coasts and management regions (`REGION_COAST`): ECF shows the
+   Indian River Lagoon region first, KEYS the Southwest region, Monroe County exceptions are not modeled. The card lists
+   every other region under "Other areas and federal closures".
+8. **State vs federal**: when FWC gives one value for both, the badge covers both. Where NOAA's table says closed and FWC
+   doesn't, the card adds a separate "Closed now in federal waters (NOAA)" badge.
+9. **"Unregulated" fish** (almaco jack, queen triggerfish, white grunt, spadefish, whiting, jacks, ladyfish) show the default
+   Florida bag limit; federal limits can still apply offshore and the card says so where known.
+10. **Season wording FWC hasn't used before** makes the reader return "unknown" (no badge) and the issue lists it. Fix by
+    adding a test to `fishrules_season.py`, never by typing the season in.
+
+## When FWC changes a page
+
+- "nothing found on ... (block ...)" in the issue: FWC renamed a block. Fix the `match` regex in `tools/fishrules_map.py`.
+- Many fish failing on one page: the page layout changed. Look at `parse_page()` in `tools/fishrules_fwc.py`.
+- "NOAA closure table failed ... only N rows": NOAA changed the table. Check `parse_closure_table()`.
+
+## Data file
+
+`data/fish-rules.json`: `checked_date`, `disclaimer`, `fish_rules_app` links, `region_coast`, `species[id]` with
+`places[]` (coasts, label, size, bag, season, notes, `status_state`/`status_federal` = open|closed|unknown),
+`federal` (NOAA closure rows), `hms`, `notices`, plus `closed_now` (every fish closed today and where), `notices`,
+`monitors` and `problems`.

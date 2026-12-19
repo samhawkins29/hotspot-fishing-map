@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- Fishing rules from FWC and NOAA, checked daily (this PR): every fish card shows size limit, bag limit and season for
+  the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
+  "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
+  emergency orders and NOAA bulletins for that fish. Every rules block says it is copied automatically and must be
+  confirmed in the FWC Fish Rules app or with FWC/NOAA. A GitHub Actions job (`fish-rules.yml`) re-reads the FWC and NOAA
+  pages every morning, updates `data/fish-rules.json`, redeploys the site, and opens a GitHub issue when rules change or
+  something can't be read. Rules sheet shows the last check date and recent notices; terms updated. SW v15-fishrules-1.
+  Why: Samuel wanted the app's rules and "closed season now" notes to stay correct automatically, with a clear reminder to
+  double-check so nobody relies on the app alone. This replaces the earlier "never show limits" rule.
+
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
