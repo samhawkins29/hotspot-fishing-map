@@ -17,6 +17,13 @@ Users can also save their own views. Code: `js/views.js` (presets, saved views, 
   and zoom. Opening it goes to that spot. Saved in `localStorage` key `hotspot.views.v1` on the device (works offline,
   not synced between devices). Saving with a name that exists replaces that view.
 - After any view is applied, a toast offers **Undo** (back to the map as it was) for 7 seconds.
+- **Views turn off like a switch** (Dec 20). The view you used is marked "On · tap to turn off" on its card, and its pin
+  on the rail lights up. Tap it again (card, pin or Search) and the map goes back to how it was before the view: only
+  the layers, fish, base map and chart-on-top amount the view changed and that are still the way the view left them.
+  Anything you changed yourself since stays. Switching straight from one view to another and then turning it off goes
+  back to the map before the first one. The map does not move back. Which view is on (with the map before and after)
+  is kept in `localStorage` key `hotspot.views.active.v1`, so it survives the app reloading. The put-back logic is
+  `restoreState()` in `js/restore.js`, checked by `node dev/toggle-check.mjs`.
 
 ## Presets and why
 

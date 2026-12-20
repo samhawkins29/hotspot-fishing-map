@@ -14,6 +14,12 @@ The 77 °F line is dashed white. Breaks show in shallow water too; only the rout
 An automatic trolling line through the best hot spots and breaks on screen. It is listed under Wahoo in the panel and
 follows whichever trolled fish are picked. With no fish picked there is no line (owner's PR 7 rule; restored 2026-12-20).
 
+Turning it on from **Tools > Trolling route** with no fish picked also turns on wahoo hot spots, so a line shows.
+Turning it off (from Tools or the Layers panel) puts back what turning it on changed: wahoo comes off and hot spots go
+back off, unless you changed the fish since (fish you added stay). Layers you had on before are never turned off. The
+route's line settings (gear on the route card) are kept. What to put back is saved in `localStorage` key
+`hotspot.routeUndo.v1`, so it still works after the app reloads (`setRouteTool()` in `js/app.js`, `js/restore.js`).
+
 ### Rules
 
 | Rule | Value | Why |
