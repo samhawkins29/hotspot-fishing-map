@@ -91,9 +91,12 @@ app's science to agree *and* at least one more independent check (a second perso
 
 ### Captain tips are graded too
 
-The same script grades every tip in `data/expert-tips.json` and every captain. Those grades are in
-`data/tip-grades.json` but **don't yet change what Trip prep shows for captains** (it still uses the rules in
-[EXPERT-TIPS.md](EXPERT-TIPS.md)). Whether captain tips should also be hidden until they earn a C is Samuel's call.
+The same script grades every tip in `data/expert-tips.json` and every captain, with the same numbers.
+**Zero trust applies to captains too** (Samuel's pick, Dec 20): Trip prep shows a captain tip only when its grade says
+use (C or better, 40+ points), on top of the rules in [EXPERT-TIPS.md](EXPERT-TIPS.md). A new captain tip that isn't
+in `data/tip-grades.json` yet is not shown. On Dec 20 that left 13 of 198 captain tips usable (8 for NE Florida in
+December), so back-checking captain tips (`review.status`, and links from forum/club tips that say the same) is the
+fastest way to fill Trip prep back in.
 
 ### Grades never change scoring
 

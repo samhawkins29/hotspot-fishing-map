@@ -82,10 +82,18 @@ const fakeTips = {
 };
 const tf = tipsFor(fakeTips, 'wahoo', 'NE', 12).map((t) => t.claim);
 if (tf.join('|') !== 'ok|ok general') fail(`captain tips filter wrong: ${tf.join('|')}`);
+// zero trust for captains: with grades loaded, only use=true tips show
+const tg = tipsFor(fakeTips, 'wahoo', 'NE', 12, 4, { tips: { t1: { use: false, score: 10, grade: 'F' }, t2: { use: true, score: 45, grade: 'C' } } }).map((t) => t.claim);
+if (tg.join('|') !== 'ok general') fail(`graded captain tips filter wrong: ${tg.join('|')}`);
 try {
   const real = JSON.parse(readFileSync(new URL('../data/expert-tips.json', import.meta.url)));
   const n = ruleIds.reduce((a, id) => a + tipsFor(real, id, 'NE', 12).length, 0);
-  console.log(`captain tips: ${n} shown across all fish for NE in December`);
+  console.log(`captain tips: ${n} ungraded across all fish for NE in December`);
+  try {
+    const g = JSON.parse(readFileSync(new URL('../data/tip-grades.json', import.meta.url)));
+    const ng = ruleIds.reduce((a, id) => a + tipsFor(real, id, 'NE', 12, 4, g).length, 0);
+    console.log(`captain tips: ${ng} shown with zero-trust grades for NE in December`);
+  } catch { /* no grades */ }
 } catch { console.log('captain tips: data/expert-tips.json not present (optional)'); }
 
 // Forum/club tips (zero trust): only graded use=true, right region/month, best first
