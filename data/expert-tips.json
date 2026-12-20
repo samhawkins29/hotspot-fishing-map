@@ -3765,9 +3765,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Circle hooks match tackle.json shark_circle; check FWC's rule against multiple hooks with natural bait before copying a two-hook rig.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -3802,9 +3807,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json shark setup/profile (wire leader long enough to stop tail and skin chafe).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -3872,9 +3882,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.shark_circle (circle hook crimped to wire/cable leader). FWC also requires non-offset, non-stainless circle hooks with natural bait. Check that the hook model meets this.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -3907,9 +3922,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json shark_circle (circle hook with natural bait, FWC). Hook size is his choice; use non-offset, non-stainless.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -3944,9 +3964,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json shark_circle (circle hook). Tiger and great hammerhead are prohibited in state waters (FWC): keep in the water.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -3979,9 +4004,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "differs",
+    "note": "Far heavier than tackle.json shark setup (50-80 lb); his 130-class gear is for 9 ft-plus tigers from the beach.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4014,9 +4044,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "conflicts",
+    "note": "Backup hook is a 14/0 J hook; FWC requires non-offset, non-stainless circle hooks when shark fishing with natural bait. Not shown.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4049,9 +4084,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json shark profile baits (bonito) and tiger_shark (large whole fish).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4084,9 +4124,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json release.shark and FWC handling. Note FWC lists tiger shark as prohibited in state waters: keep it in the water.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+      "note": "FWC shark page: record tag info, leave the tag on and report it to the agency listed on the tag; release quickly, keep gills in water."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4122,9 +4173,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json: kingfish_stinger (haywire-twisted single-strand wire) and the wahoo focus line (wire or cable, wahoo cut mono). #15 is heavier than the No. 3-4 wire the app gives for kings.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4402,6 +4458,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_live_leader_mainline"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -4714,9 +4777,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json tarpon_live (circle hooks hurt fish less) and tarpon baits (mullet).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4753,9 +4821,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "SE September mullet-run tarpon fits inshore-rules seasonal (Sep-Nov Atlantic).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4897,9 +4970,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches inshore-rules tarpon seasonal (Sep-Nov NE/ECF/SE: fall mullet run draws tarpon to Atlantic inlets).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -4934,9 +5012,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits hotspot king technique (slow-troll live bait) and tackle.json live_flatline.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "starling_kings_slow_troll",
+     "ray_markham_slow_troll_live"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -5117,9 +5203,14 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "30-40 ft inside app goliath core (5-150); app spawning note names Palm Beach-Martin (Jupiter) wrecks; FWC says adults use wrecks and high-relief structure.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5225,9 +5316,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches FWC goliath rules and tackle.json species.goliath_grouper focus.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.myfwc.com/Goliath",
+      "note": "FWC goliath page: every goliath must be released alive unless the angler holds the limited harvest permit and tag."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5258,9 +5360,23 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json release.inshore (keep fish in the water) and the FWRI release-mortality page used as source fwc_snook_release.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/",
+      "note": "FWRI: 'Whatever you do, do it quickly'; use proper weight-class tackle, heavier if fish arrive exhausted."
+     }
+    ],
+    "supported_by": [
+     "starling_bull_red_release",
+     "dingman_release_8min"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -5360,6 +5476,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_dat_yat_kayak_safety"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -5425,9 +5548,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json species.greater_amberjack focus (heavy tackle; AJ dive for the wreck) and profiles.reef_heavy (lock the drag).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5466,9 +5594,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "80 ft inside app gray_snapper core (5-120); snapper rising in the water fits tackle.json red_snapper focus that fish suspend. One trip report.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5506,9 +5639,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json profiles.reef_heavy ('catch live bait first: grouper eat live bait best') and rigs.vertical_jig (amberjack, almaco).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5619,6 +5757,24 @@
     "status": "agrees",
     "note": "~1,500 ft fits the app daytime band.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS (swordfish tagged in the Florida Straits): deeper than 400 m (~1,300 ft) by day"
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+      "note": "Univ. of Washington report on swordfish tagged off Miami: day spent about 550 m (~1,800 ft) deep, near surface at night"
+     }
+    ],
+    "supported_by": [
+     "stanczyk_sword_where"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -5655,9 +5811,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait rig: 'Sailfish (and kings, tuna, dolphin) off Southeast Florida'.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5692,9 +5853,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json dolphinfish focus (weedlines, debris and birds) and trolling library keys_mahi/se_mahi pattern 'ahead_of_birds'.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -5915,9 +6081,23 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json cobia focus (sight-cast to fish on manta rays) and bucktail/live bait.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://blogs.ifas.ufl.edu/franklinco/2021/03/10/cobia-an-amazing-fish-and-fishery-for-north-florida/",
+      "note": "UF/IFAS Franklin Co. Extension: cobia 'shadow large rays, sharks, whales, tarpon, and even sea turtles'."
+     }
+    ],
+    "supported_by": [
+     "tim_altman_cobia_rays_height",
+     "glyn_austin_cobia_ray_cast"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -5950,9 +6130,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json cobia baits (crabs; dead bait in the chum).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/",
+      "note": "FWC cobia profile: 'Live crabs and small fish are good baits for cobia'; found around buoys, pilings and wrecks."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6060,6 +6251,14 @@
     "status": "differs",
     "note": "App/science (SE Florida): daytime swordfish 1,300-2,600 ft swim depth, app drops in ~1,200-2,000 ft. Rigby fishes 1,000-1,700 ft bottom in the north-central Gulf, outside Florida. Regional difference, not a Florida rule change.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "boyle_sword_light_lead",
+     "panos_sword_day_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6095,6 +6294,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_weight"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6127,9 +6333,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig step: watch the rod tip for the small pecks of a sword.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_rodtips"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6267,9 +6480,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json big_game setup (50-130 lb class, 200-400 lb leader) for big yellowfin.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6302,9 +6520,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "200-250 lb mono sits inside tackle.json big_game leader (200-400 lb). Note yellowfin focus says tuna are leader-shy; heavy leader is for trolled big fish.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6340,6 +6563,17 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+      "note": "FWC fish handling: circle hooks are 90% more likely to hook fish in the mouth, not the gut"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6372,9 +6606,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json chunk rig: free-line a hooked chunk in the trail at the same speed.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6442,9 +6681,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json yellowfin_tuna lures (poppers and metal jigs) on heavy_spin.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6599,9 +6843,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json swordfish baits: swordfish or bonito belly strips.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_day_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6673,9 +6924,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "differs",
+    "note": "tackle.json sword_rig uses 15 ft of 250 lb and an 18/0 circle; Stanczyk uses a 10/0 J on 6 ft of 300 lb, as Panos and Genoun do.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_day_rig",
+     "mike_genoun_sword_night_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6747,9 +7006,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword setup: 80 lb class reel, electric assist common.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_day_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6784,9 +7050,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "differs",
+    "note": "tackle.json sword_rig puts one strobe 5 ft above the hook; Stanczyk and Panos run lights 15-40 ft up.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6822,9 +7093,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig breakaway sinker (sled or lead tied on with 12 lb mono).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "taute_sword_sled"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6862,6 +7140,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -6896,9 +7179,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig step: watch the rod tip for small pecks.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "rigby_sword_bite"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -6936,6 +7226,14 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "boyle_sword_stall_set",
+     "boyle_sword_light_hookset"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7014,6 +7312,26 @@
     "status": "agrees",
     "note": "Matches app daytime deep-drop band (~1,200-2,000 ft) and Lerner 2013.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS (swordfish tagged in the Florida Straits): deeper than 400 m (~1,300 ft) by day"
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+      "note": "Univ. of Washington report on swordfish tagged off Miami: day spent about 550 m (~1,800 ft) deep, near surface at night"
+     }
+    ],
+    "supported_by": [
+     "josh_jorgensen_swordfish_daytime_depth",
+     "panos_sword_day_depth",
+     "boyle_sword_line_to_bottom"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7055,6 +7373,11 @@
     "status": "new_info",
     "note": "Buoy line ~900 ft down; not in app text.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7089,9 +7412,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json swordfish baits (belly strips).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7126,9 +7454,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig breakaway sinker on light mono.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "taute_sword_sled"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7170,6 +7505,25 @@
     "status": "agrees",
     "note": "~1,750 ft bottom fits the app daytime band.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS (swordfish tagged in the Florida Straits): deeper than 400 m (~1,300 ft) by day"
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+      "note": "Univ. of Washington report on swordfish tagged off Miami: day spent about 550 m (~1,800 ft) deep, near surface at night"
+     }
+    ],
+    "supported_by": [
+     "stanczyk_sword_where",
+     "panos_sword_day_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7244,6 +7598,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bouncer_sword_day_lines"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7285,6 +7646,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7322,6 +7688,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7434,6 +7805,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bouncer_sword_day_lines"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7471,6 +7849,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_hookset"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7549,6 +7934,22 @@
     "status": "agrees",
     "note": "Same direction as Lerner 2013 (deeper near full moon); his 900 ft is deeper than the paper's typical 330-1,640 ft range only at its top end. App does not model moon.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS: significant positive relationship between swordfish depth and moon illumination"
+     },
+     {
+      "kind": "agency",
+      "url": "https://ncseagrant.ncsu.edu/hooklinescience/how-does-the-moon-phase-affect-fish/",
+      "note": "NC Sea Grant summary of Andrzejaczek et al. 2024: pelagic fish, billfish included, move deeper as moon illumination rises"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7660,6 +8061,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7736,9 +8142,14 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "2,000 ft is inside app swordfish core (1,200-3,000 ft); mahi belly matches tackle.json belly strips.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -7776,6 +8187,14 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_sword_night_tackle",
+     "mike_genoun_sword_night_weight_light"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7817,6 +8236,20 @@
     "status": "agrees",
     "note": "Lerner 2013: at night 71% of time within ~330 ft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS: swordfish in surface waters shallower than 100 m (~330 ft) at night"
+     }
+    ],
+    "supported_by": [
+     "mike_genoun_sword_night_float_loops",
+     "mike_genoun_sword_night_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7854,6 +8287,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_sword_night_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7888,9 +8328,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword setup (80 lb class, electric assist); leader length differs from sword_rig's 15 ft.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_electric"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7932,6 +8379,25 @@
     "status": "agrees",
     "note": "Matches app daytime band and Lerner 2013.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS (swordfish tagged in the Florida Straits): deeper than 400 m (~1,300 ft) by day"
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+      "note": "Univ. of Washington report on swordfish tagged off Miami: day spent about 550 m (~1,800 ft) deep, near surface at night"
+     }
+    ],
+    "supported_by": [
+     "stanczyk_sword_where",
+     "boyle_sword_line_to_bottom"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -7970,9 +8436,16 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "1,200-1,800 ft is inside app swordfish core (1,200-3,000 ft).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_sword_night_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -8010,6 +8483,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8081,9 +8559,20 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "conflicts",
-    "note": "Common advice and Lerner 2013 (fish deeper at full moon at night) point away from the full moon; Price prefers days around it. App has no moon factor, so no change; keep as one captain's view.",
+    "status": "differs",
+    "note": "Evidence is mixed: Lerner et al. 2013 (Florida Straits tags) found swordfish sit deeper as the moon brightens; NC Sea Grant summary of Andrzejaczek et al. 2024 reports catch rates rise with moon brightness, which fits his full-moon window. No longer a conflict; one study each way.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://ncseagrant.ncsu.edu/hooklinescience/how-does-the-moon-phase-affect-fish/",
+      "note": "NC Sea Grant summary of Andrzejaczek et al. 2024: swordfish catch rate increased as moon illumination increased"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8122,9 +8611,17 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig (15 ft 250 lb, strobe 5 ft up, 18/0 circle, breakaway sled on 12 lb mono); same Florida Sportsman article the rig cites.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_family_block",
+     "stanczyk_sword_weight"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -8159,9 +8656,20 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sword_rig 18/0 circle hook.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+      "note": "FWC fish handling: circle hooks are 90% more likely to hook fish in the mouth, not the gut"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8199,6 +8707,11 @@
     "status": "new_info",
     "note": "Buoy line 1,200-1,500 ft down is not in the app technique text; candidate for trip-prep rig list.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8279,9 +8792,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "tackle.json lists shrimp as a bait for red_drum, sheepshead and black_drum, and as a variation for spotted_seatrout.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8326,9 +8844,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.popping_cork and spotted_seatrout variations ('Live shrimp free-lined or under a cork').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_trout_corks_cooling"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -8411,9 +8936,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "hotspot-rules NE: florida_pompano Apr 1.0, Oct 1.0; spotted_seatrout 0.9 all year; red_drum Oct 1.0, Jan-Mar 0.8-0.9.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8453,6 +8983,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8531,9 +9066,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json red_drum baits (shrimp, mullet) and southern_flounder baits (finger mullet, live shrimp).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8571,9 +9111,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "App season: southern_flounder NE Oct-Nov is 1.0 (the peak). Docks and creek mouths fit tackle.json southern_flounder focus.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8649,9 +9194,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json red_drum focus ('oyster bars ... on the incoming tide') and baits (cut mullet, crab).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_redfish_pine_island_incoming",
+     "william_toney_redfish_cut_pinfish_no_cork"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -8688,9 +9241,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json southern_flounder baits (mud minnows, finger mullet), rigs.jig_soft and focus (creek mouths).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8767,9 +9325,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json black_drum baits (halved blue crab), rigs.fishfinder/cut_bait_bottom and focus ('Circle hooks').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8807,9 +9370,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json black_drum focus ('channels') and night_before.bottom ('Bring a range of sinkers ... as the current changes').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8844,9 +9412,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json black_drum focus ('Circle hooks; reel down before lifting') and rigs.cut_bait_bottom.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+      "note": "FWC handling: don't 'set' a circle hook, let the fish run and reel; land quickly; revive head-first into the current."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -8883,9 +9462,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.topwater ('Walk-the-dog plug ... at first light') and spotted_seatrout lures ('Topwater at sunrise').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tom_van_horn_big_trout_lowlight"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -8922,9 +9508,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.jig_soft and spotted_seatrout lures (suspending twitch baits).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -9000,9 +9591,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "differs",
+    "note": "Pogy bait fits tackle.json tarpon baits, but leader (<=3 ft of 80 lb) is much shorter/lighter than tarpon_live (about 11 ft of 100-130 lb, FWC Boca Grande gear). Float rig is a beach-pod method the app doesn't list for tarpon.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "chris_cameron_july_bunker_pods"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9039,9 +9637,18 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json king baits (live pogies) and trolling library ne_king_pogy (NE, May-Oct).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_pogies",
+     "josfc_club_july_kings_pogies_wahoo",
+     "kyle_kosiba_kings_chum_heavy"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9076,9 +9683,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json red_drum focus ('on the incoming tide; tailing fish on flooded marsh').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_redfish_pine_island_incoming",
+     "cockerham_summer_reds_incoming"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9113,9 +9728,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.weedless_spoon (1/8-1/4 oz; 'Cast past the fish and wobble it back slowly over the grass').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_dull_weedless_spoon"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9229,9 +9851,22 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json red_drum baits ('whole 4-5 in crab for bull reds') and focus ('heavier tackle'). App NE red_drum Aug-Nov 1.0.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf",
+      "note": "ASMFC red drum habitat: spawning 'late summer to late fall' (peak Aug-Sep) near inlets, passes and channels in the South Atlantic."
+     }
+    ],
+    "supported_by": [
+     "dingman_bull_red_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9271,9 +9906,23 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json release.inshore ('keep fish in the water when you can').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+      "note": "FWC fish handling: land fish quickly, use heavier tackle if fish come in exhausted, keep them in the water, revive head-first into the current."
+     }
+    ],
+    "supported_by": [
+     "dingman_release_8min",
+     "cockerham_circle_no_hookset"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9349,9 +9998,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json species.red_snapper focus ('big fish often suspend').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "george_mitchell_snapper_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9388,9 +10044,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json king focus (catch bait first, slow-troll) and sabiki rig; baits in king baits list; hotspot technique Apr-Nov.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joe_palermo_kings_slow_troll",
+     "ray_markham_slow_troll_live"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9474,6 +10138,11 @@
     "status": "agrees",
     "note": "Matches app NE wahoo technique (high-speed along the Ledge, Oct-Apr).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -9555,9 +10224,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits hotspot cobia fall technique (Oct-Nov: jig wrecks along the migration path).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_cobia_wreck_jig_december",
+     "eden_cobia_fall_winter"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9596,9 +10273,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json sheepshead baits (fiddler crabs) and rigs.crab_freeline (fiddler for sheepshead and reds).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+      "note": "FWC sheepshead profile: feed 'mostly on crustaceans'."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -9681,9 +10369,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json spotted_seatrout focus ('creek mouths') and rigs.jig_soft.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -9721,9 +10414,28 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json tripletail focus (buoys, markers) and shrimp_float/popping_cork rigs.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/",
+      "note": "FWC tripletail profile: 'Associate strongly with floating objects such as buoys or channel markers.'"
+     },
+     {
+      "kind": "agency",
+      "url": "https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/",
+      "note": "UF/IFAS Pasco Extension: tripletail almost always near floating objects (channel markers, buoys, debris); shrimp a good bait."
+     }
+    ],
+    "supported_by": [
+     "ray_markham_tripletail_crab_traps",
+     "scott_lum_tripletail_shrimpboats"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9761,9 +10473,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json red_drum lures ('3-5 in jerkbait (rigged weedless)') and focus ('tailing fish on flooded marsh').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -9805,6 +10522,19 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf",
+      "note": "ASMFC red drum habitat: spawning late summer to late fall (peak Aug-Sep) near inlets, passes, channels and sounds."
+     }
+    ],
+    "supported_by": [
+     "starling_bull_reds_river"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9843,9 +10573,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json red_drum baits (crab for bull reds) and focus ('Bull reds: heavier tackle and a big circle hook').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "starling_bull_reds_river"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9887,6 +10624,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_new_moon_slack"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -9966,9 +10710,23 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json release.inshore.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+      "note": "FWC handling: land quickly; revive by holding the fish 'head-first into the current'."
+     }
+    ],
+    "supported_by": [
+     "starling_bull_red_release",
+     "cockerham_circle_no_hookset"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10080,6 +10838,22 @@
     "status": "agrees",
     "note": "68-69 F start matches app cobia opt_min 68 F.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019 (Fishery Bulletin): cobia gather inshore as water approaches 20 C (68 F) and leave nearshore waters when it drops below 20 C."
+     }
+    ],
+    "supported_by": [
+     "tom_van_horn_cobia_upper60s",
+     "willy_le_cobia_start_temp",
+     "glyn_austin_cobia_69",
+     "chris_cameron_cobia_march_70"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10121,6 +10895,20 @@
     "status": "agrees",
     "note": "68-72 F matches app cobia optimum start.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019: in winter cobia move from nearshore to deeper, warmer offshore water; present on shelf waters off north Florida/Georgia in winter (data limited)."
+     }
+    ],
+    "supported_by": [
+     "tim_altman_cobia_winter_depth",
+     "bump_cobia_spoon"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10155,9 +10943,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits hotspot cobia winter technique (bottom-jig a bucktail) and tackle.json bucktail rig.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10196,9 +10989,14 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json hst_wahoo (300 lb mono shock, cable, heavy in-line weights); 180-200 ft inside app wahoo core.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10270,9 +11068,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json ballyhoo_troll (5-8 kt, mono/fluoro leader).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "gp_slow_troll_dolphin"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10344,9 +11149,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Is tackle.json hst_wahoo (same article); mono shock to cable matched by two others.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10381,9 +11191,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json hst_wahoo step: slow to 4-5 kt on a strike.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10542,9 +11357,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches trolling library se_sailfish spread (riggers 100-300 ft, centre rigger 400-500 ft).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10652,6 +11472,13 @@
     "status": "differs",
     "note": "App wahoo text says about 14-18 kn high-speed; Poveromo says 10-15 kn, Maire runs 16.5 kn. Suggest app text read \"about 12-18 kn\".",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_wahoo_live_bonita_and_troll"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10723,9 +11550,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json ballyhoo_troll (5-8 kt, split beak, egg sinker under chin).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10795,9 +11627,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json hst_wahoo (32 oz weights, 300 lb mono shock to cable).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -10916,9 +11753,22 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches trolling library se_sailfish (Dec-Mar) and tackle.json kite_bait (circle hook, bridle, herring/sardines/goggle-eyes).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+      "note": "Rooker et al. 2016 Sci Rep: Florida East Coast sailfish abundance peaked in late fall and early spring (tag recaptures)"
+     }
+    ],
+    "supported_by": [
+     "skip_dana_sail_kite_bait_order"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -10953,9 +11803,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json conv_live (20 lb mono) and kite_bait (1/2-1 oz weight).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11041,6 +11896,27 @@
     "status": "agrees",
     "note": "Matches the app release tips (descending device for fish from deep water).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
+      "note": "FWC: barotrauma usually in fish pulled from deeper than 50 ft; descending devices most effective."
+     },
+     {
+      "kind": "agency",
+      "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+      "note": "UF/IFAS Monroe Co.: barotrauma can start around 50 ft."
+     },
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+      "note": "FWC gear rules: descending device or venting tool rigged and ready in state waters (backs 'set it up before you fish')."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11082,9 +11958,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches FWC barotrauma page (1 lb per 5 lb of fish) and tackle.json release.reef_bottom (descending device ready).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
+      "note": "FWC barotrauma page: about 1 lb of weight for every 5 lb of fish descended; also covers legal venting tools."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11126,9 +12013,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches FWC barotrauma page word for word on signs, no stomach puncture, descend fish that can't swim down.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
+      "note": "FWC: never pierce a protruding stomach or intestines; same signs listed; use descender if fish can't swim down."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11165,9 +12063,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.jig_soft (paddle tail) and spotted_seatrout lures (suspending twitch baits; '1/4 oz jig with paddle tail').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11235,9 +12138,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chum_freeline and species.yellowtail_snapper focus (steady chum, four blocks or more).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_yellowtail_chum_first"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11270,9 +12180,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json species.yellowtail_snapper focus (anchor up-current in a fast current).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_atlantic_mound_ledges"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11312,6 +12229,17 @@
     "status": "agrees",
     "note": "App yellowtail depth range 33-230 ft (core 40-150); his 200-ft ledges sit at the deep edge.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/yellowtail-snapper",
+      "note": "NOAA Fisheries: adult yellowtail at 10-70 m (about 33-230 ft); schooling."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11344,9 +12272,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chum_freeline (15-20 lb fluorocarbon up to 10 ft, free-spool bait back with the chum) and setups.light_spin roughly (Genoun's 4000 reel/20 lb braid is a bit heavier).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11414,9 +12347,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json species.yellowtail_snapper baits (shelled shrimp, small baits) and rigs.sabiki.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11451,9 +12389,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Close to tackle.json setups.bottom_med (conventional, 30-50 lb line; Genoun uses mono not braid); circle hooks match release.reef_bottom.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11488,9 +12431,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Leader-by-water-clarity rule is not in the app tackle text; good trip-prep detail.",
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.fishfinder and species.gray_snapper focus (long fluorocarbon leader, lighter in clear water); Genoun's 6-10 ft is shorter than the 10-30 ft offshore figure.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11525,9 +12473,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json species.gray_snapper baits (pilchard/sardine halves, small live baits).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11562,9 +12515,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json profiles.reef_light ('anchor tight on the spot: 20 ft off can mean no bites') and gray_snapper focus (chum up-current).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11647,6 +12605,17 @@
     "status": "agrees",
     "note": "App gray snapper spawning months 6-8 and ECF season 0.8 May-Oct.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/",
+      "note": "FWC gray snapper profile: spawn June through August (moon phase not stated)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11686,9 +12655,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chicken (two-hook rig) and species.vermilion_snapper focus (a few cranks up); 60-200 ft inside app core for gag/red snapper.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -11731,6 +12705,20 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: swordfish depth fits app core 1200-3000 ft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS: swordfish in surface waters shallower than 100 m (~330 ft) at night"
+     }
+    ],
+    "supported_by": [
+     "panos_sword_night_spread",
+     "price_sword_night_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11769,6 +12757,13 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_night_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11811,6 +12806,19 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://academic.oup.com/tafs/article-abstract/142/1/95/7831922?redirectedFrom=fulltext",
+      "note": "Lerner et al. 2013 TAFS: swordfish in surface waters shallower than 100 m (~330 ft) at night"
+     }
+    ],
+    "supported_by": [
+     "panos_sword_night_spread"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11849,6 +12857,13 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_night_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11887,6 +12902,13 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "panos_sword_night_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -11955,9 +12977,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.vertical_jig ('Drop to the bottom ... let it flutter back'; assist hooks).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12069,6 +13096,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: golden_tilefish depth fits app core 490-950 ft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/golden-tilefish",
+      "note": "NOAA Fisheries: golden tilefish burrow in mud/sand, about 250-1,500 ft (700-1,000 ft inside)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12105,9 +13143,20 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Daytime feeding matches NOAA species page; squid bait matches tackle.json profiles.deep baits (squid, fish strips); 50 lb braid lighter than setups.deep_drop 80-120 lb (manual option).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/golden-tilefish",
+      "note": "NOAA Fisheries: golden tilefish feed during the day, on the bottom."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12144,9 +13193,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.deep_drop_tandem (keep the weight in the mud for tilefish) and NOAA burrow habitat (fish stay by burrows).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12180,9 +13234,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.deep_drop_tandem (mono dropper loops, up to 9/0 hooks, 2-15 lb weights; circle hooks where reef rules require).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12217,9 +13276,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Matches tackle.json blackfin focus (deep humps) and trolling library keys_blackfin (90-400 ft).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_december_blackfin_humps_floaters"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12254,9 +13320,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches trolling library keys_blackfin (live-chum pilchards over humps).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_lewis_blackfin_live_chum"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12291,9 +13364,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json blackfin (medium_spin, live_flatline small hook); 20 lb fluoro is lighter than the app's 30 lb.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12332,9 +13410,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "70 F+ is inside app wahoo SST (min 63.5, best 72-82 F); color changes and weedlines match.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12369,9 +13452,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json drift_wire (titanium/single-strand wire, live-bait hook) for wahoo.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12443,9 +13531,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json wahoo baits: live blue runners or bonito slow trolled.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_wahoo_live_bonita_and_troll"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12708,9 +13803,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json wahoo_hst (80 lb class reel, 130 lb hollow-core braid).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12745,9 +13845,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "differs",
+    "note": "About 20 kn is above the app's 14-18 kn high-speed text; JOSFC says about 18 kn.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_club_wahoo_18kt_timing"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12807,9 +13914,7 @@
    ],
    "where_note": "Deeper wrecks off Amelia Island / Jacksonville",
    "months": [
-    12,
-    1,
-    2
+    12
    ],
    "category": "timing",
    "summary": "Jig cobia on deeper wrecks from early December",
@@ -12829,9 +13934,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores cobia scarce in NE in Feb. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "agrees",
+    "note": "Fits hotspot cobia winter technique (Dec-Feb, NE included: jig wrecks and reefs). Claim names only early December.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eden_cobia_fall_winter",
+     "bump_cobia_spoon"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12866,9 +13979,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json sheepshead variations ('Nearshore reefs inside about 60 ft on calm days'). App sheepshead depth max is 60 ft.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_club_offshore_sheepshead_45_60ft"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12911,6 +14031,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel months fit app season in NE; tarpon months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_club_aug_tarpon_shrimp_boats"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -12948,9 +14075,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in NE.",
+    "status": "agrees",
+    "note": "Matches tackle.json bucktail/live_eel leaders (50-80 lb fluoro) and cobia backups (jig and live bait).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -12991,6 +14123,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13028,9 +14165,23 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in NE.",
+    "status": "agrees",
+    "note": "Matches tackle.json cobia focus (spring: fish on manta rays, someone high up spotting).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://blogs.ifas.ufl.edu/franklinco/2021/03/10/cobia-an-amazing-fish-and-fishery-for-north-florida/",
+      "note": "UF/IFAS Franklin Co. Extension: cobia 'shadow large rays, sharks, whales, tarpon, and even sea turtles'."
+     }
+    ],
+    "supported_by": [
+     "josh_jorgensen_cobia_cobia_manta",
+     "glyn_austin_cobia_ray_cast"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13073,9 +14224,20 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores cobia scarce in NE in Feb. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "agrees",
+    "note": "Depth 85-120 ft fits hotspot cobia winter depth note (50-150 ft) and core (10-130). Claim is about the few fish that stay, so the app's low NE winter season score is not contradicted.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019: in winter cobia move from nearshore to deeper, warmer offshore water; present on shelf waters off north Florida/Georgia in winter (data limited)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13155,6 +14317,14 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: blackfin_tuna months fit app season in NE; wahoo months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_club_wahoo_season_nov_jan",
+     "bump_wahoo_inside_ledge"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13198,6 +14368,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: blackfin_tuna months fit app season in NE; wahoo months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_season"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13238,6 +14415,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: dolphinfish months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_robert_vermillion_spring_dolphin_400ft"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13284,6 +14468,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: gag months fit app season in NE; gray_snapper months fit app season in NE; gray_triggerfish months fit app season in NE; mutton_snapper months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/",
+      "note": "FWC: gray snapper spawn June-August (backs the June-July big-mangrove window)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13328,6 +14523,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: blackfin_tuna months fit app season in NE; dolphinfish months fit app season in NE; sailfish months fit app season in NE; wahoo months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_robert_vermillion_spring_dolphin_400ft"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13412,6 +14614,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: gray_snapper months fit app season in NE; gray_triggerfish months fit app season in NE; mutton_snapper months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/",
+      "note": "FWC: gray snapper spawn June-August (backs summer mangroves)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13453,6 +14666,14 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: blackfin_tuna months fit app season in NE; wahoo months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_season",
+     "josfc_jeff_rodda_dec_ledge_wahoo"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13541,6 +14762,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: gray_snapper months fit app season in ECF; gray_snapper months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/",
+      "note": "FWC: spawn June-August; gray snapper caught offshore are commonly 8-10 lb (backs big offshore fish)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13582,6 +14814,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://safmc.net/documents/a5a_mcap_kingmack_fprinfo-pdf/",
+      "note": "SAFMC king mackerel info doc (2018): kings 'are seldom found in water temperatures less than 20 C' (68 F)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13622,6 +14865,22 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019 (Fishery Bulletin): cobia gather inshore as water approaches 20 C (68 F) and leave nearshore waters when it drops below 20 C."
+     }
+    ],
+    "supported_by": [
+     "jones_cobia_68",
+     "willy_le_cobia_start_temp",
+     "glyn_austin_cobia_69",
+     "chris_cameron_cobia_march_70"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13659,9 +14918,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Fits tackle.json species.spotted_seatrout focus: 'Winter: deep creek bends, holes ... slow down.'",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/",
+      "note": "FWC seatrout profile: trout 'move into deeper, still waters during colder months'."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13696,9 +14966,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "unchecked",
-    "note": null,
-    "last_checked": null
+    "status": "agrees",
+    "note": "Fits tackle.json spotted_seatrout lures ('Topwater at sunrise') and focus ('lighted docks at night'), and rigs.topwater ('first light, sunset or under low light').",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eggers_trout_topwater_dawn"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13777,6 +15054,22 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019 (Fishery Bulletin): cobia gather inshore as water approaches 20 C (68 F) and leave nearshore waters when it drops below 20 C."
+     }
+    ],
+    "supported_by": [
+     "jones_cobia_68",
+     "tom_van_horn_cobia_upper60s",
+     "glyn_austin_cobia_69",
+     "chris_cameron_cobia_march_70"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13814,9 +15107,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Fits hotspot cobia spring technique (never cast at the ray).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -13854,9 +15152,22 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json cobia baits (pinfish, menhaden, crabs).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/",
+      "note": "FWC cobia profile: 'Live crabs and small fish are good baits for cobia'; found around buoys, pilings and wrecks."
+     }
+    ],
+    "supported_by": [
+     "glyn_austin_cobia_live_circle"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13894,9 +15205,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json bucktail rig (soft tail adds action) and cobia lures (plastic eels).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "glyn_austin_cobia_ray_sounds"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -13934,9 +15252,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Fits tackle.json fly setup (12-13 wt for cobia; his 11-12 overlaps).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14018,6 +15341,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel depth fits app core 30-150 ft; king_mackerel months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joe_palermo_kings_structure_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14055,9 +15385,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json kingfish_stinger (No. 3-4 wire, No. 4 treble) and drift_wire (6 in of No. 4 wire); fluorocarbon for picky fish matches the king variation (80 lb fluoro for sardines).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_smoker_stinger",
+     "carlos_rodriguez_kings_light_wire"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14092,9 +15430,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json conv_live (20 lb class conventional) for slow-trolling kings.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_smoker_tackle"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14174,6 +15519,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14212,9 +15562,18 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json king baits (live pogies/menhaden) and ne_king_pogy.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eggers_kings_beach_pogy",
+     "kyle_kosiba_kings_chum_heavy",
+     "josfc_club_aug_bait_pogies_sabiki"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14259,6 +15618,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14293,9 +15657,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json king baits (pogies, blue runners, threadfins, pilchards).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14330,9 +15699,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json kingfish_stinger (front hook in the nose, stinger behind) and the trolling library se_king_winter 3-hook wire stinger.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14374,6 +15748,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel depth fits app core 30-150 ft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joe_palermo_kings_structure_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14411,6 +15792,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_smoker_summer_heat"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14448,6 +15836,11 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14531,9 +15924,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: tripletail months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Fits tackle.json tripletail variation (drift a jig or shrimp near the bottom by markers when none are floating).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14568,9 +15966,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json medium_spin (30 lb braid, 30-40 lb fluoro) / inshore_spin and tripletail lure (jig tipped with shrimp).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -14642,9 +16045,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json popping_cork/shrimp_float and tripletail lure (jig tipped with shrimp).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_tripletail_buoys",
+     "ray_markham_tripletail_crab_traps"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14877,6 +16288,14 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel depth fits app core 30-150 ft; king_mackerel months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_depth_band",
+     "kyle_kosiba_kings_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14911,9 +16330,18 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json king focus (slow-troll at idle), king baits (pogies, blue runners, threadfins) and hotspot technique.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "starling_kings_slow_troll",
+     "ray_markham_slow_troll_live",
+     "mike_genoun_smoker_presentation"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14953,6 +16381,22 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019 (Fishery Bulletin): cobia gather inshore as water approaches 20 C (68 F) and leave nearshore waters when it drops below 20 C."
+     }
+    ],
+    "supported_by": [
+     "jones_cobia_68",
+     "tom_van_horn_cobia_upper60s",
+     "willy_le_cobia_start_temp",
+     "glyn_austin_cobia_69"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -14989,9 +16433,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json bucktail rig and cobia baits (live pinfish, menhaden).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15028,9 +16477,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json bucktail/live_eel (50-80 lb fluoro) and heavy_spin for cobia.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "glyn_austin_cobia_gear"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15114,6 +16570,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in ECF; king_mackerel months fit app season in ECF; tarpon months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "eggers_tarpon_pogy_float"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15159,6 +16622,19 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: dolphinfish depth fits app core 150-1500 ft; dolphinfish months fit app season in ECF; sailfish depth fits app core 90-400 ft; sailfish months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm",
+      "note": "FWRI EFH metadata: dolphin/wahoo essential fish habitat includes pelagic Sargassum (weed lines)"
+     }
+    ],
+    "supported_by": [
+     "jamie_connell_mahi_300ft_weedlines"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15203,6 +16679,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: greater_amberjack depth fits app core 80-250 ft; greater_amberjack months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15244,9 +16725,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gag months fit app season in ECF; gray_triggerfish months fit app season in ECF; red_porgy months fit app season in ECF; red_snapper months fit app season in ECF; vermilion_snapper months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.vermilion_snapper/gray_triggerfish (small squid baits) and profiles.reef_heavy (live bait for grouper and big snapper).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15288,6 +16774,22 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in ECF.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+      "note": "Perkinson et al. 2019 (Fishery Bulletin): cobia gather inshore as water approaches 20 C (68 F) and leave nearshore waters when it drops below 20 C."
+     }
+    ],
+    "supported_by": [
+     "jones_cobia_68",
+     "tom_van_horn_cobia_upper60s",
+     "willy_le_cobia_start_temp",
+     "chris_cameron_cobia_march_70"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15326,9 +16828,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Fits hotspot cobia spring technique (never cast at the ray).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15367,9 +16874,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in ECF.",
+    "status": "agrees",
+    "note": "Matches tackle.json bucktail rig (2-4 oz, soft tail).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "willy_le_cobia_bucktail_fast"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15448,9 +16962,16 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json heavy_spin and bucktail rig (2-4 oz, 50-80 lb fluoro; his 40-50 lb at the low end).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "chris_cameron_cobia_tackle_lead"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15485,9 +17006,22 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json cobia baits and live_eel circle-hook rig.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/Cobia/",
+      "note": "FWC cobia profile: 'Live crabs and small fish are good baits for cobia'; found around buoys, pilings and wrecks."
+     }
+    ],
+    "supported_by": [
+     "willy_le_cobia_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15535,9 +17069,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores king_mackerel scarce in NE in Mar, Dec. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "agrees",
+    "note": "Depth 50-150 ft inside king core (30-150) and mid-high 70s inside best band (70-82 F) in hotspot-rules; spring/late-fall migration fits ECF/SE curves. Only the NE edge months (Mar, Dec) are low in the app.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15581,6 +17120,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: king_mackerel months fit app season in ECF; king_mackerel months fit app season in NE; king_mackerel months fit app season in SE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kyle_kosiba_kings_wind_time"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15617,9 +17163,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json kingfish_stinger (coffee single-strand wire, nose hook plus No. 4 treble stinger) and the ne_king_pogy fluoro shock leader; his 4/0-6/0 nose hook is larger than the rig's 2/0-3/0.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15656,9 +17209,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json conv_live (20 lb class, 7 ft rod) and medium_spin for kings.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_tackle"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15695,9 +17255,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json release.coastal_pelagic (circle hooks with natural bait).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15738,9 +17303,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in ECF; king_mackerel months fit app season in NE; king_mackerel months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches hotspot king techniques (slow-troll live bait) and trolling library (planers, ne_king_pogy flatlines).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15752,11 +17322,7 @@
    "species": [
     "king_mackerel"
    ],
-   "regions": [
-    "SE",
-    "ECF",
-    "NE"
-   ],
+   "regions": [],
    "where_note": "Reefs and wrecks, Florida east coast",
    "months": [
     3,
@@ -15781,9 +17347,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores king_mackerel scarce in NE in Mar. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "new_info",
+    "note": "Replaces auto note. tackle.json has no king jigging setup: vertical_jig mentions slow-pitch jigs for amberjack, and 20 lb line matches conv_live's line class. Article (opened) is statewide ('entire length of Florida on both the Gulf & East Coast'), no port named, so the NE-in-March flag came from a guessed region tag.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15820,9 +17391,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json kingfish_stinger (No. 3-4 wire); heavy fluoro option matches king variation (double 7/0 on 80 lb fluorocarbon).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_rig",
+     "mike_genoun_smoker_stinger"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -15834,11 +17413,7 @@
    "species": [
     "king_mackerel"
    ],
-   "regions": [
-    "SE",
-    "ECF",
-    "NE"
-   ],
+   "regions": [],
    "where_note": "Reefs and wrecks, Florida east coast",
    "months": [
     3,
@@ -15863,9 +17438,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores king_mackerel scarce in NE in Mar. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "agrees",
+    "note": "Matches tackle.json king lures (trolled spoons) and variation 'Spoons ... on planers (spring, East-central)', and trolling library ecf_king_spring (large Drone spoon on a planer, Mar-May).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15944,9 +17524,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json conv_live (7 ft rod, 20 lb class reel).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -15986,9 +17571,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (40 lb leader, 6/0 circle).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "scott_fawcett_sail_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -16028,9 +17620,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (bridle so the hook stays free).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16111,6 +17708,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: black_sea_bass months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/",
+      "note": "FWC profile: sea bass especially aggressive and hungry in the winter months; most common on central and northern coasts."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16158,6 +17766,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: black_sea_bass depth fits app core 45-160 ft; black_sea_bass months fit app season in NE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/",
+      "note": "FWC profile: mature sea bass generally in about 20-80 ft (tip's 65-90 ft mostly overlaps)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16192,9 +17811,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json setups.bottom_med (30-50 lb braid, 30-60 lb leader) roughly and rigs.chicken (named as the alternative); the 'leader breaks first' point is the same as JOSFC's knocker-rig tip.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16229,9 +17853,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "tackle.json profiles.reef_light warns small fish crowd the bait; Fishbites strips are already listed in profiles.surf baits. No agency check.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16428,9 +18057,16 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: blackfin_tuna depth fits app core 150-1200 ft; blackfin_tuna months fit app season in ECF; blackfin_tuna months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json live_flatline and blackfin focus (90-400 ft, 30 lb fluoro, 2/0-4/0 J).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "shannon_attales_blackfin_pilchard_chum"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -16511,9 +18147,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json troll_lures and trolling library keys_blackfin (same article).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16554,6 +18195,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: sailfish months fit app season in SE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+      "note": "Rooker et al. 2016 Sci Rep: Straits of Florida is a known sailfish spawning ground; peak spawning July-August"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16628,9 +18280,17 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (6/0 circle, bridled, 40 lb leader).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "carlos_rodriguez_sail_drift_rig",
+     "john_dudas_sail_kite_bait_depth"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -16665,9 +18325,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (three baits per kite).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16705,9 +18370,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (helium balloon on no-wind days) and sailfish variations (slow-troll live baits).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16797,6 +18467,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: sailfish depth fits app core 90-400 ft; sailfish months fit app season in SE.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "wpbfc_tom_twyford_jan_sail_kites"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -16835,9 +18512,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json sailfish focus (best after a winter cold front) and sailfish variations (slow-troll live baits).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16950,9 +18632,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (rubber-band bridle, 6/0 circle, keep bait splashing on the surface).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -16991,9 +18678,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "agrees",
+    "note": "Matches tackle.json kite_bait (three baits per kite) and se_sailfish spread.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17032,9 +18724,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish months fit app season in SE.",
+    "status": "differs",
+    "note": "tackle.json kite_bait uses a 6/0 circle; Doll goes down to 3/0-4/0.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17069,9 +18766,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.fishfinder/long_leader_3way (up to 30 ft of 40 lb fluorocarbon for deep muttons) and species.mutton_snapper focus.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_awgustadawg_mutton_drift_hogfish"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17097,9 +18801,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Consistent with tackle.json rigs (hook sized to the bait; grouper_slider sizes hooks by bait). General practice; no outside check.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17128,6 +18837,11 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17248,9 +18962,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chum_freeline (free-spool the bait back with the chum).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "genoun_ytail_freeline"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17285,9 +19006,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.yellowtail_snapper (light fluoro or no leader when finicky; hide the hook).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17313,9 +19039,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chum_freeline ('close the bail when line speeds up').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17459,6 +19190,17 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/basics/",
+      "note": "FWC fishing basics: 'Insert a circle hook through the head and avoid dark spots' to keep live shrimp alive."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17489,6 +19231,13 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "genoun_ytail_chum"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17598,9 +19347,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cero depth fits app core 10-66 ft; cero months fit app season in KEYS; spanish_mackerel depth fits app core 5-40 ft; spanish_mackerel months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Fits tackle.json cero (chum_freeline, chum slick) and Spanish depth core 5-40 ft; KEYS Nov-Jan season 0.9 for both.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17694,9 +19448,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sailfish depth fits app core 90-400 ft; sailfish months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches trolling library keys_sailfish (60-250 ft) and tackle.json kite_bait (goggle-eye splashing on surface).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17736,9 +19495,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Fits hotspot cobia winter technique (Keys: Gulf-side wrecks) and KEYS Nov-Feb season (0.55-0.9).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_gulf_wreck_chum"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17782,9 +19548,16 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: wahoo depth fits app core 130-600 ft; wahoo months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches trolling library keys_wahoo (90-300 ft, 7-16 kn) and tackle.json wahoo live bonito bait.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_live_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17865,9 +19638,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gray_snapper depth fits app core 5-120 ft; gray_snapper months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "4-8 ft inside app gray_snapper range (0-300) with KEYS season 1.0; FWC profile lists seagrass as gray snapper habitat.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17904,6 +19682,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: black_grouper depth fits app core 60-220 ft; black_grouper months fit app season in KEYS; mutton_snapper depth fits app core 30-120 ft; mutton_snapper months fit app season in KEYS; yellowtail_snapper depth fits app core 40-150 ft; yellowtail_snapper months fit app season in KEYS.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/yellowtail-snapper",
+      "note": "NOAA Fisheries: adult yellowtail at 10-70 m (about 33-230 ft), schooling; tip's 20-100 ft mostly inside."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -17936,6 +19725,19 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: blackfin_tuna months fit app season in KEYS; dolphinfish months fit app season in KEYS; wahoo months fit app season in KEYS.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf",
+      "note": "ICCAT wahoo manual: wahoo form small aggregations around floating objects"
+     }
+    ],
+    "supported_by": [
+     "shannon_attales_blackfin_humps"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -17963,9 +19765,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Fits hotspot cobia winter technique (chum on wrecks; Keys Gulf-side wrecks) and tackle.json cobia focus (anchor up-current, chum).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18004,9 +19811,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in KEYS; sailfish months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches trolling library keys_sailfish (slow-troll live ballyhoo).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18043,9 +19855,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: yellowtail_snapper months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.chum_freeline ('anchor up-current of the reef ... wait 15-20 min after the chum goes in').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "genoun_ytail_chum"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18167,6 +19986,13 @@
     "status": "new_info",
     "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: blackfin_tuna months fit app season in KEYS; king_mackerel months fit app season in KEYS; wahoo months fit app season in KEYS.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mark_hotza_blackfin_fluoro_then_wire"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18234,6 +20060,19 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: dolphinfish depth fits app core 150-1500 ft; dolphinfish months fit app season in KEYS.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm",
+      "note": "FWRI EFH metadata: dolphin/wahoo essential fish habitat includes pelagic Sargassum (weed lines)"
+     }
+    ],
+    "supported_by": [
+     "chris_cameron_fall_mahi_weeds"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18261,9 +20100,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: tarpon months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches tackle.json tarpon baits (live crabs, pinfish).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18300,9 +20144,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: tarpon months fit app season in KEYS.",
+    "status": "differs",
+    "note": "20-30 lb braid is lighter than tackle.json heavy_spin (40-65 lb); 40-50 lb leader is at/below heavy_spin's 50-80 lb, but FWC's jig data show 40-50 lb leaders are normal.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/research/saltwater/tarpon/catch-release/gear/",
+      "note": "FWC tarpon catch-and-release gear: jig anglers used short 40-50 lb mono leaders (average 3 ft)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18344,9 +20199,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: blackfin_tuna depth fits app core 150-1200 ft; blackfin_tuna months fit app season in KEYS; sailfish depth fits app core 90-400 ft; sailfish months fit app season in KEYS.",
+    "status": "agrees",
+    "note": "Matches trolling library keys_sailfish (60-250 ft) and tackle.json sailfish baits.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18455,9 +20315,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_drum months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json species.red_drum focus (grass edges, oyster bars and docks) and rigs.popping_cork (reds near oyster bars).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18497,6 +20362,14 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: red_drum months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_summer_reds_incoming",
+     "william_toney_redfish_cut_pinfish_no_cork"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18572,9 +20445,18 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: black_drum months fit app season in SW.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.black_drum baits ('Halved or quartered blue crab') and lures (shrimp on a jig).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_black_drum_rig",
+     "josfc_robert_vermillion_may_drum_rocks_crab",
+     "josfc_jeff_rodda_dec_black_drum_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18613,6 +20495,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: red_snapper depth fits app core 70-220 ft; red_snapper months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ray_markham_offshore_depth_ladder"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18645,9 +20534,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gray_snapper depth fits app core 5-120 ft; gray_snapper months fit app season in SW.",
+    "status": "agrees",
+    "note": "70-100 ft inside app gray_snapper core (5-120); chumming first matches tackle.json species.gray_snapper focus (chunk chum before dropping).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18731,9 +20625,16 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: permit depth fits app core 2-100 ft; permit months fit app season in SW.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.crab_freeline (live crab, 1/0-3/0 or circle hook) and permit focus ('Wrecks in spring and summer').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_red_grouper_30ft"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18776,9 +20677,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_grouper depth fits app core 70-300 ft; red_grouper months fit app season in SW.",
+    "status": "agrees",
+    "note": "90-110 ft inside app red_grouper core (70-300); squid matches tackle.json species.red_grouper baits; 6-8 oz near rigs.grouper_slider 8-12 oz.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18815,9 +20721,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: common_snook months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json species.common_snook (live baitfish; rigs.float_live uses a circle hook). Threadfin is not in that bait list, but it is the same kind of live bait.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18861,6 +20772,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: tarpon depth fits app core 3-25 ft; tarpon months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf",
+      "note": "FWC FWRI Boca Grande Pass tarpon catch-and-release report: tarpon fishing season sampled April-July 2002-2004."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -18934,9 +20856,18 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout depth fits app core 2-8 ft; spotted_seatrout months fit app season in SW.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.popping_cork ('Trout ... in 3-6 ft near grass'). Water cooling from the low 70s to the 60s stays inside the app's trout best band (64-82 F).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_trout_popping_cork",
+     "sipler_float_rig_shrimp",
+     "bump_shrimp_flip"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -18965,9 +20896,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: cobia months fit app season in SW.",
+    "status": "agrees",
+    "note": "66-76 F inside hotspot cobia range (64.4-90.5, best 68-84); SW Nov 0.5.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "garrett_drogue_fall_mullet_run_snook_reds"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19004,9 +20942,17 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: sheepshead months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json species.sheepshead: baits include shrimp, lures 'Small jig tipped with ...', and fish tight to rocks.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "william_toney_rockpiles_live_shrimp",
+     "josfc_robert_vermillion_may_rocks_jighead_shrimp"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19078,6 +21024,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: cobia months fit app season in SW; common_snook months fit app season in SW; permit months fit app season in SW; red_drum months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19113,6 +21064,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: common_snook months fit app season in SW; florida_pompano months fit app season in SW; red_drum months fit app season in SW; spotted_seatrout months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751",
+      "note": "Purtlebaugh et al. 2020: snook are highly cold-sensitive and 'migrate into rivers, creeks, and channels ... to endure cold events'."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19186,9 +21148,16 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout depth fits app core 2-8 ft; spotted_seatrout months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.popping_cork (jig head with soft plastic option; 3-6 ft).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_trout_corks_cooling"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19298,6 +21267,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: common_snook months fit app season in BIGBEND.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19385,9 +21359,16 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout depth fits app core 2-8 ft; spotted_seatrout months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.jig_soft (1/8-3/8 oz head; trout around channel edges and holes).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_robert_vermillion_may_rocks_jighead_shrimp"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19468,9 +21449,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_drum months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "Matches tackle.json red_drum baits ('Cut mullet or ladyfish'), rigs.cut_bait_bottom and focus ('on the incoming tide').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_summer_reds_incoming"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19513,9 +21501,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout depth fits app core 2-8 ft; spotted_seatrout months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "hotspot-rules spotted_seatrout: depth 8-10 ft is inside the wider range (max 30), and 81 F is inside the best band (64.4-82.4 F). Lures fit tackle.json rigs.jig_soft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19590,6 +21583,17 @@
     "status": "differs",
     "note": "Auto back-check vs data/hotspot-rules.json: black_sea_bass: 6-10 ft is outside the app's core 45-160 ft (range 15-350). Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/black-seabass",
+      "note": "UF Florida Museum profile: common around jetties and over rocky bottoms in shallow water; Gulf population treated as its own stock/subspecies. (FWC profile says adults generally 20-80 ft, juveniles shallower.)"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19628,9 +21632,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_drum months fit app season in BIGBEND; spotted_seatrout months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "Fits tackle.json spotted_seatrout focus ('Winter: ... slow down') and rigs.jig_soft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19675,6 +21684,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: hogfish depth fits app core 15-120 ft; hogfish months fit app season in BIGBEND.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19706,9 +21720,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_drum months fit app season in BIGBEND; southern_flounder months fit app season in BIGBEND; spotted_seatrout months fit app season in BIGBEND.",
+    "status": "agrees",
+    "note": "Fits tackle.json spotted_seatrout focus ('Winter: deep creek bends, holes').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/",
+      "note": "FWC seatrout profile: trout 'move into deeper, still waters during colder months'."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19778,9 +21803,20 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: common_snook months fit app season in SW.",
+    "status": "agrees",
+    "note": "hotspot-rules common_snook sst min is 60.1 F (lethal 53.6 F), and tackle.json common_snook focus says 'In cold snaps leave them alone'.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751",
+      "note": "Purtlebaugh et al. 2020: snook are 'highly sensitive to cold'; first sign is they stop feeding; lethal near 12.5 C (54.5 F). The low 60s is a safety margin above that."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19822,9 +21858,14 @@
    },
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spotted_seatrout depth fits app core 2-8 ft; spotted_seatrout months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json spotted_seatrout lures ('Suspending twitch baits'). A depth of 10 ft is inside the app's range.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19861,9 +21902,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: red_drum months fit app season in SW.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.weedless_spoon ('gold, or black Johnson Silver Minnow').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -19905,6 +21951,25 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: tripletail months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/",
+      "note": "FWC tripletail profile: 'Associate strongly with floating objects such as buoys or channel markers.'"
+     },
+     {
+      "kind": "agency",
+      "url": "https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/",
+      "note": "UF/IFAS Pasco Extension: tripletail almost always near floating objects (channel markers, buoys, debris); shrimp a good bait."
+     }
+    ],
+    "supported_by": [
+     "bump_tripletail_buoys",
+     "travis_tanner_tripletail_weedline_cork"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -19943,9 +22008,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spanish_mackerel months fit app season in SW.",
+    "status": "agrees",
+    "note": "Matches tackle.json spoon_spanish (Clarkspoon size 0-1, short wire or 30-40 lb mono).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20020,6 +22090,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: gray_snapper depth fits app core 5-120 ft; gray_snapper months fit app season in SW; hogfish depth fits app core 15-120 ft; hogfish months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20062,6 +22137,14 @@
     "status": "differs",
     "note": "Auto back-check vs data/hotspot-rules.json: app scores sailfish scarce in SW in Sep, Oct. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_capt_st_live_hardtail_kings",
+     "joe_palermo_kings_slow_troll"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20101,6 +22184,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: tarpon months fit app season in SW.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20137,9 +22225,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: florida_pompano months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json rigs.pompano_jig and florida_pompano lures ('Two small crappie jigs in tandem'). His 1/2 oz is heavier than tackle.json's 1/4 oz default, which makes sense in passes.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20168,6 +22261,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dingman_slack_current"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20204,9 +22304,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: common_snook months fit app season in SW.",
+    "status": "agrees",
+    "note": "Fits tackle.json common_snook focus ('at night') and lures ('Jigs and swimbaits'); also setups.medium_spin ('Big snook at night').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20278,6 +22383,17 @@
     "status": "differs",
     "note": "Auto back-check vs data/hotspot-rules.json: black_sea_bass: 10-20 ft is outside the app's core 45-160 ft (range 15-350). Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/black-seabass",
+      "note": "UF Florida Museum profile: common over rocky bottoms in shallow water and around jetties."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20303,9 +22419,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "js/checklist.js boat checklist has 'Bilge pump works' (docs/BEFORE-YOU-GO.md).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_dat_yat_kayak_safety"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20346,9 +22469,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gulf_flounder months fit app season in PAN; southern_flounder months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json southern_flounder focus ('Fish-finder with 18 in of 20 lb leader, Kahle hook') and rigs.fishfinder.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20383,6 +22511,17 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: gulf_flounder months fit app season in PAN; southern_flounder months fit app season in PAN.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://ncseagrant.ncsu.edu/hooklinescience/where-do-southern-flounder-go-in-the-winter/",
+      "note": "NC Sea Grant (tagging): adult southern flounder leave estuaries in fall, winter offshore to spawn, and return in spring."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20452,9 +22591,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: black_drum months fit app season in PAN; red_drum months fit app season in PAN; sheepshead months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Fits tackle.json sheepshead focus (pilings, jetty rocks) and setups.inshore_spin.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_jeff_rodda_dec_sheepshead_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20493,9 +22639,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: black_drum months fit app season in PAN; red_drum months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json black_drum baits ('Clams, oysters') and rigs.surf_dropper (black drum in the trough). Shrimp for reds is in red_drum baits.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20562,9 +22713,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: swordfish months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json swordfish baits (rigged squid, bonito belly strips).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_baits"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20602,9 +22760,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: greater_amberjack months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.greater_amberjack baits (blue runners, jumbo pinfish).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20641,9 +22804,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "Auto back-check vs data/hotspot-rules.json: app scores blackfin_tuna scarce in PAN in Oct. Likely a local or seasonal exception (one report); re-check against FWC/SEAMAP data before any rules change.",
+    "status": "agrees",
+    "note": "Gear fits tackle.json species.blackfin_tuna focus (30 lb fluorocarbon for live baits). The month disagrees: the app scores blackfin 0.2 in PAN in Oct. The tip text says blackfin were caught off 30A/Destin in Oct, so months:[10] is correct. That is a season lead for the rules back-check, not a data error.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_fluoro_then_wire"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20678,6 +22848,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: red_snapper depth fits app core 70-220 ft; red_snapper months fit app season in PAN.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "george_mitchell_snapper_sweet_spot"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20749,9 +22926,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gag months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Fits tackle.json species.gag variation (trolled deep plugs over Big Bend rocks); that entry says May-Nov, Lanier trolls in winter.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20789,9 +22971,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gag months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json rigs.grouper_slider (5-6 ft of 100 lb mono) and species.gag focus (80-100 lb leader, live bait).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20820,9 +23007,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gag months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.gag focus ('lock the drag and turn the fish in the first seconds').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20859,9 +23051,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json drift_wire (short No. 4 wire, 2/0-5/0 hook; his 6/0 is a size larger) and king technique (live cigar minnows/pinfish slow-trolled).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joey_spoerle_kings_rig"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -20898,9 +23097,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: king_mackerel months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Fits tackle.json king lures (rigged cigar minnows) and hotspot technique; 4 mph (~3.5 kn) close to trolling library bb_mackerel 4-5 kn.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20954,9 +23158,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Fits tackle.json night_before.bottom ('Bring a range of sinkers so you can stay on bottom as the current changes').",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -20993,9 +23202,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: wahoo months fit app season in PAN.",
+    "status": "agrees",
+    "note": "14-18 mph (about 12-16 kn) in May fits trolling library pan_wahoo_hst (Mar-Nov, 14-18 kn).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "gp_wahoo_speed"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21111,9 +23327,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: scamp months fit app season in PAN; vermilion_snapper months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.vermilion_snapper (small hooks, cut squid, try a few cranks up).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "chris_cameron_bottom_bait_size"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21151,9 +23374,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: spanish_mackerel months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json spoon_spanish and light_spin (15-20 lb fluoro leader).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_alxtgr_navarre_surf_kastmaster"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21192,9 +23422,23 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: black_drum months fit app season in PAN; florida_pompano months fit app season in PAN; red_drum months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Fits tackle.json red_drum rigs (weedless_spoon) and florida_pompano baits (sand fleas, shrimp). App season PAN Apr pompano 1.0.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/research/saltwater/fish/pompano-permit/research/",
+      "note": "FWRI pompano research: pompano 'feed on coquina clams, mole crabs [sand fleas], and other invertebrates'."
+     }
+    ],
+    "supported_by": [
+     "eggers_grass_point_spoon",
+     "ray_markham_dull_weedless_spoon"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21233,9 +23477,16 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: gag months fit app season in PAN; red_snapper months fit app season in PAN.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.red_snapper baits (cut squid, sardine, bonito) and profiles.reef_heavy (cut bonito when live is scarce).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "sipler_shrimpboat_reefs"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21264,6 +23515,13 @@
     "status": "unchecked",
     "note": null,
     "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_smoker_summer_heat"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21296,6 +23554,13 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: red_snapper depth fits app core 70-220 ft.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mark_hotza_snapper_50_or_100plus"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21408,9 +23673,14 @@
    "depth_ft": null,
    "evidence": "reported",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json species.red_snapper baits (live pinfish/grunts/sardines; cut squid, sardine, bonito).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -21464,9 +23734,14 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified.",
+    "status": "agrees",
+    "note": "Matches tackle.json profiles.reef_heavy focus (lock the drag and pull the fish off the bottom at once).",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   },
   {
@@ -21498,6 +23773,19 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: sheepshead months fit app season in PAN.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+      "note": "FWC sheepshead profile: spawning typically March-April; they 'move nearshore during late winter and early spring'."
+     }
+    ],
+    "supported_by": [
+     "josfc_john_moscarillo_mar_inshore_calendar"
+    ],
+    "contradicted_by": []
    }
   },
   {
@@ -21530,6 +23818,11 @@
     "status": "agrees",
     "note": "Auto back-check vs data/hotspot-rules.json: red_snapper months fit app season in PAN; tarpon months fit app season in PAN.",
     "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
    }
   }
  ]
