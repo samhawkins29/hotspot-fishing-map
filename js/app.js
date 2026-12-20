@@ -19,6 +19,8 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
+import { initCatchLog } from './catchlog.js';
+import { conditionsFor, distNM } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
@@ -307,6 +309,7 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-ri
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
 let basemap = null;
+let catchLog = null;
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
@@ -335,6 +338,7 @@ map.on('load', async () => {
   mb.innerHTML = '<span class="tm-ico">📏</span>Measure distance';
   mb.addEventListener('click', () => { if (measure.isActive()) closeMenus(); });
   new MutationObserver(syncQuick).observe(mb, { attributes: true, attributeFilter: ['aria-pressed'] });
+  catchLog = initCatchLogUI();
   renderMapsMenu();
   initBreaksAndRoute();
   buildPanel();
@@ -1027,6 +1031,61 @@ document.addEventListener('visibilitychange', applyWakeLock);
 applyWakeLock();
 
 // ---------------------------------------------------------------------------
+// Catch log ("Fish on!"): Tools row, "Log a catch here" on the tap card, yellow dots on the map
+// ---------------------------------------------------------------------------
+function nearestStructure(lon, lat, maxNM = 1) {
+  let best = null, bd = Infinity;
+  for (const f of structuresData?.features || []) {
+    const [x, y] = f.geometry?.coordinates || [];
+    if (Math.abs(y - lat) > 0.02 || Math.abs(x - lon) > 0.025) continue; // ~1.2 nm box first
+    const d = distNM(lat, lon, y, x);
+    if (d < bd) { bd = d; best = f; }
+  }
+  if (!best || bd > maxNM) return null;
+  const p = best.properties || {};
+  return { name: p.name || structureTypes[p.structure_type]?.label || 'Unnamed structure', type: p.structure_type || p.category || null, dist_nm: Math.round(bd * 100) / 100 };
+}
+
+async function catchContext(lon, lat, speciesId) {
+  const c = {};
+  const grid = depthAt(lon, lat);
+  const chartFt = inshore?.chartDepthAt(lon, lat) ?? null;
+  if (grid && !(grid < 40 && chartFt != null)) { c.depth_ft = grid; c.depth_source = 'depth grid (~500 m)'; }
+  else if (chartFt != null) { c.depth_ft = Math.max(1, Math.round(chartFt)); c.depth_source = 'chart (low tide)'; }
+  const v = sat ? sat.valueAt(lon, lat) : {};
+  if (v?.sstF != null) { c.sst_f = v.sstF; c.sst_source = v.sstProduct || 'satellite'; c.sst_age_h = v.sstAgeH; }
+  if (v?.chl != null) c.chl_mg_m3 = Math.round(v.chl * 1000) / 1000;
+  let hotspot = null;
+  if (hotspots && !String(speciesId).startsWith('other:')) {
+    try {
+      const r = await hotspots.scoreAt(lon, lat, [speciesId]);
+      const sc = r.scores.find((x) => x.id === speciesId);
+      hotspot = { score: sc ? sc.score : null, region: r.region, month: r.month, fish_on_map: hotspots.item.on ? hotspots.selected : [],
+        struct_match: sc?.structName && sc.structDist < 1 ? { name: sc.structName, dist_nm: Math.round(sc.structDist * 100) / 100 } : null };
+      // water temp from the hot spot inputs when the SST layer is off
+      if (c.sst_f == null && Number.isFinite(r.env?.sstF)) { c.sst_f = Math.round(r.env.sstF * 10) / 10; c.sst_source = 'hot spot SST'; }
+      if (c.chl_mg_m3 == null && Number.isFinite(r.env?.chl)) c.chl_mg_m3 = Math.round(r.env.chl * 1000) / 1000;
+    } catch (e) { console.warn('catch log: hot spot score failed', e); }
+  }
+  try { Object.assign(c, await conditionsFor(lon, lat)); } catch { /* offline with no cached tide/wind files */ }
+  return { conditions: c, structure: nearestStructure(lon, lat), hotspot };
+}
+
+function initCatchLogUI() {
+  const log = initCatchLog(map, {
+    getMyPosition: () => myPosition,
+    getContext: catchContext,
+    getSpecies: () => (hotspots?.species || []).filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name })).sort((a, b) => a.name.localeCompare(b.name)),
+    getSuggested: (lon, lat) => [
+      ...(hotspots?.item.on ? hotspots.selected : []),
+      ...(hotspots?.suggestedSpecies(lon, lat) || []).map((s) => s.id),
+    ],
+  });
+  $('#btn-catch').addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); log.open(); });
+  return log;
+}
+
+// ---------------------------------------------------------------------------
 // Live GPS
 // ---------------------------------------------------------------------------
 let watchId = null;
@@ -1085,7 +1144,7 @@ function onFix(pos) {
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
   lastFix = { lon, lat, t: now };
-  myPosition = { lon, lat };
+  myPosition = { lon, lat, acc: accuracy, t: now };
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -1124,7 +1183,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -1143,12 +1202,13 @@ map.on('click', (e) => {
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
   const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs);
+  const caught = catchLog ? hits.find((f) => f.layer.id === catchLog.tapLayer) : null;
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs, caught);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
-async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
+async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
@@ -1162,6 +1222,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
+  if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
+  if (caught && catchLog) html += catchLog.describe(caught.properties);
   if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
   if (myPosition) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
@@ -1181,6 +1243,10 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
+  $('#btn-catch-here')?.addEventListener('click', () => {
+    const mark = structure?.properties?.name || wpt?.properties?.name || null;
+    catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
+  });
   togglePanel('info-sheet', true);
   if (hotspots) {
     try {

@@ -27,6 +27,10 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 10:15 PM — Catch log, "Fish on!" ([#43](https://github.com/samhawkins29/hotspot-fishing-map/pull/43))
+- **What:** **Tools > Fish on! Log a catch** (or **Log a catch here** on any tap card) logs a fish with one tap on big fish buttons. It saves the species, time and spot (GPS, or the reef, wreck or waypoint you tapped) and fills in the conditions by itself: depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish at that spot. Kept/released, count, length and notes are optional; a mis-tap has Undo. Stored on the device, works offline, yellow dots on the map. **My catches** sends a catch file to the shared Google Drive folder, or saves CSV or GPX (GPX carries the not-for-navigation line). `tools/merge_catches.py` merges Samuel's and Ben's files and writes a hot spot check report. New docs/CATCH-LOG.md (record format, Drive workflow, and the open pre-launch item on collecting catches from other users with its privacy and consent questions); terms privacy section updated. SW v29-catchlog-1.
+- **Why:** Samuel asked for a quick catch logger so the two of them can check whether the hot spots actually put them on fish; Drive was his pick for the shared log (private, free).
+
 ### 10:10 PM — Layer back-check: closed areas, a real wahoo line, closed fish labeled, cleaner weedlines and dots ([#42](https://github.com/samhawkins29/hotspot-fishing-map/pull/42))
 - **What:** (1) inshore hot spots drew nothing anywhere on screen when the view
   touched Georgia, Alabama or inland river cells outside every region (Fernandina, Ponce Inlet, Mosquito Lagoon, far west
