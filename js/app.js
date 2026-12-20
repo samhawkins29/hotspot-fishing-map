@@ -841,8 +841,8 @@ function syncChromeSize() {
   const atBottom = r.width >= W - 1 && r.top > 0;
   root.setProperty('--rail-w', `${atBottom ? 0 : Math.round(r.right)}px`);
   root.setProperty('--rail-h', `${atBottom ? Math.round(H - r.top) : 0}px`);
-  const f = $('#footer').getBoundingClientRect();
-  root.setProperty('--bottom-h', `${Math.round(H - f.top)}px`);
+  // nothing else sits along the bottom now (the safety line moved to the start screen and Settings)
+  root.setProperty('--bottom-h', `${atBottom ? Math.round(H - r.top) : 0}px`);
   const tr = $('#top-right').getBoundingClientRect();
   root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
   root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
@@ -850,7 +850,7 @@ function syncChromeSize() {
 syncChromeSize();
 if ('ResizeObserver' in window) {
   const ob = new ResizeObserver(syncChromeSize);
-  ['#rail', '#footer', '#top-right'].forEach((sel) => ob.observe($(sel)));
+  ['#rail', '#top-right'].forEach((sel) => ob.observe($(sel)));
 }
 window.addEventListener('resize', syncChromeSize);
 window.addEventListener('orientationchange', () => setTimeout(syncChromeSize, 300));
@@ -1056,6 +1056,9 @@ async function applyWakeLock() {
   } catch { /* denied, e.g. battery saver */ }
 }
 wakeBtn.addEventListener('click', () => { settings.wake = !settings.wake; saveSettings(); applyWakeLock(); });
+
+// Settings > Safety note: the start screen again (safety list, "Not for navigation", Terms link)
+$('#btn-safety').addEventListener('click', () => { closeMenus(); showSafetyNote({ force: true }); });
 document.addEventListener('visibilitychange', applyWakeLock);
 applyWakeLock();
 
