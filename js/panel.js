@@ -68,6 +68,10 @@ function matches(hay, qWords) {
   });
 }
 
+/** Shared with the rail search (js/rail.js): split a query into words, and test a text against them. */
+export function queryWords(q) { return norm(q).split(' ').filter(Boolean); }
+export function textMatches(text, words) { return matches(' ' + norm(text) + ' ', words); }
+
 export function createSearchPanel(containerEl, { sections = [] } = {}) {
   let data = sections;
   let query = '';

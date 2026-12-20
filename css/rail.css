@@ -1,0 +1,163 @@
+/* Left rail, top-right position box and settings gear (js/app.js, js/rail.js).
+   Colors come from the theme variables below so a Day / Night theme can restyle everything in one place.
+   Sizes come from --rail-btn, --touch... in css/app.css, which grow on the tablet (see the end of this file). */
+body {
+  /* set on body (not :root) so Sun mode's body-level colors flow through; local names mapped onto the shared theme tokens (css/theme.css); fallbacks = today's colors */
+  --rail-bg: var(--surface, var(--bg));
+  --rail-fg: var(--text, var(--fg));
+  --rail-hover: var(--surface-2, rgba(255, 255, 255, .10));
+  --rail-active-bg: var(--accent);
+  --rail-active-fg: var(--accent-fg, #000);
+  --rail-line: var(--border, rgba(255, 255, 255, .25));
+  --box-bg: var(--readout-bg, var(--bg));
+  --box-fg: var(--readout-fg, var(--fg));
+  --box-line: var(--border-strong, rgba(255, 255, 255, .55));
+  --row-bg: var(--surface, #fff);
+  --row-fg: var(--text, var(--panel-fg));
+  --row-line: var(--border, #c9d5dc);
+  --row-sel: var(--accent-soft, #fff4ea);
+  --row-hint: var(--text-2, var(--muted));
+}
+:root { --rail-size: 76px; } /* rail width; grows on the tablet (end of file) */
+
+/* ---- Rail ---- */
+#rail {
+  position: absolute; z-index: 10; top: 0; bottom: 0; left: 0; width: calc(var(--rail-size) + env(safe-area-inset-left));
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  padding: calc(8px + env(safe-area-inset-top)) 6px calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+  background: var(--rail-bg); color: var(--rail-fg); box-shadow: var(--shadow-2, 2px 0 8px rgba(0, 0, 0, .3));
+}
+.rail-top { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.rail-top::-webkit-scrollbar { display: none; }
+.rail-pins { display: contents; }
+.rail-btn {
+  position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 100%; min-height: var(--rail-btn); padding: 4px 2px;
+  border: none; border-radius: var(--radius); background: transparent; color: inherit;
+  font-size: .72rem; font-weight: 600; line-height: 1.1; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rail-btn:hover { background: var(--rail-hover); }
+.rail-btn[aria-expanded="true"], .rail-btn[aria-pressed="true"] { background: var(--rail-active-bg); color: var(--rail-active-fg); }
+.rail-ico { font-size: 1.45rem; line-height: 1; }
+.rail-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-pin .rail-lbl { white-space: normal; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .64rem; hyphens: auto; }
+.rail-add { border: 2px dashed var(--rail-line); margin-top: 4px; }
+.rail-add .rail-ico { font-weight: 700; }
+.rail-pin { border-top: 1px solid var(--rail-line); border-radius: 0 0 var(--radius) var(--radius); }
+.rail-pin + .rail-pin { border-top: none; border-radius: var(--radius); }
+.rail-me { flex: none; }
+.rail-avatar {
+  display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
+  background: var(--rail-hover); font-size: 1.2rem;
+}
+#btn-tools.has-on::before { top: 6px; right: 10px; }
+
+/* ---- Top right: gear + position box ---- */
+#top-right {
+  position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right));
+  display: flex; align-items: flex-start; gap: 8px; max-width: calc(100% - var(--rail-w) - 16px);
+}
+.gear-btn {
+  position: relative; flex: none; width: var(--touch); height: var(--touch); border-radius: var(--radius);
+  border: 2px solid var(--box-line); background: var(--box-bg); color: var(--box-fg);
+  font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .35));
+}
+.gear-btn[aria-expanded="true"] { background: var(--rail-active-bg); border-color: var(--rail-active-bg); color: var(--rail-active-fg); }
+.readout {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 0;
+  min-height: var(--touch); justify-content: center; padding: 6px 12px;
+  background: var(--box-bg); color: var(--box-fg); border: 2px solid var(--box-line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .35));
+  font-variant-numeric: tabular-nums; font-weight: 700; font-size: .95rem; line-height: 1.25; text-align: right;
+  cursor: pointer; user-select: none;
+}
+.readout .ro-pos { font-size: 1.05rem; white-space: nowrap; }
+.readout .ro-nav { font-size: .85rem; font-weight: 600; opacity: .92; white-space: nowrap; }
+
+/* ---- Menus beside the rail ---- */
+.tm-head { margin: 2px 6px 0; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--row-hint); }
+a.tm-item { text-decoration: none; }
+#theme-slot:empty { display: none; }
+.tm-pinrow { display: flex; gap: 6px; align-items: stretch; }
+.tm-pinrow .tm-item { flex: 1; min-width: 0; }
+.tm-unpin {
+  flex: none; min-width: var(--touch); border: 2px solid var(--row-line); border-radius: var(--radius);
+  background: var(--row-bg); color: var(--row-fg); font-size: 1.1rem; cursor: pointer;
+}
+.tm-item.is-pinned::after { content: '📌'; margin-left: auto; font-size: .95rem; }
+
+/* ---- Search panel ---- */
+.srch-box { position: sticky; top: 0; z-index: 1; padding: 0 0 8px; background: var(--panel); }
+.srch-box .sp-input { width: 100%; min-height: var(--touch-lg); }
+.srch-group h3 { margin: 10px 2px 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--row-hint); }
+.srch-row { display: flex; gap: 6px; align-items: stretch; margin: 0 0 6px; }
+.srch-go {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: var(--touch-lg); padding: 6px 12px;
+  border: 2px solid var(--row-line); border-radius: var(--radius); background: var(--row-bg); color: var(--row-fg);
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.srch-go[aria-pressed="true"] { border-color: var(--accent); background: var(--row-sel); }
+.srch-go[aria-pressed="true"]::after { content: 'ON'; margin-left: auto; font-size: .75rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--rail-active-fg); }
+.srch-ico { width: 1.5em; flex: none; text-align: center; font-size: 1.2rem; }
+.srch-txt { display: flex; flex-direction: column; min-width: 0; }
+.srch-txt small { font-weight: 400; font-size: .8rem; color: var(--row-hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srch-pin {
+  flex: none; min-width: var(--touch); border: 2px solid var(--row-line); border-radius: var(--radius);
+  background: var(--row-bg); color: var(--row-fg); font-size: 1.05rem; cursor: pointer;
+}
+.srch-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.srch-empty { color: var(--row-hint); padding: 8px 2px; }
+
+/* Map views sheet opens beside the rail like the other panels */
+#views-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
+}
+.vw-card-wrap { position: relative; display: flex; }
+.vw-card-wrap .vw-card { padding-right: calc(var(--touch-sm) + 12px); }
+.vw-pin {
+  position: absolute; top: 6px; right: 6px; width: var(--touch-sm); height: var(--touch-sm);
+  border: 2px solid var(--row-line); border-radius: 50%; background: var(--row-bg); color: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer;
+}
+.vw-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--rail-active-fg); font-size: 1rem; }
+
+/* ---------------------------------------------------------------------------
+   Screen-size steps. Bigger on the tablet so buttons are easy to hit on a moving boat.
+   Defaults in css/app.css suit a small window.
+   --------------------------------------------------------------------------- */
+/* Tablet portrait (Galaxy Tab S11 upright is about 800 x 1280) */
+@media (min-width: 700px) and (orientation: portrait) {
+  :root { --fs: 18.5px; --touch: 58px; --touch-sm: 50px; --touch-lg: 66px; --check: 44px; --rail-btn: 68px; --map-btn: 54px; --rail-size: 84px; }
+}
+/* Tablet landscape (Tab S11 sideways is about 1280 x 800) and laptop / desktop windows */
+@media (min-width: 1000px) and (min-height: 650px) and (orientation: landscape) {
+  :root { --fs: 19px; --touch: 60px; --touch-sm: 52px; --touch-lg: 68px; --check: 46px; --rail-btn: 72px; --map-btn: 56px; --rail-size: 90px; }
+  .rail-btn { font-size: .74rem; }
+  .rail-ico { font-size: 1.6rem; }
+}
+/* Phones upright: the rail becomes a bottom bar. Pinned icons and "+" scroll sideways after Tools; Me stays at the end. */
+@media (max-width: 640px) and (orientation: portrait) {
+  #rail {
+    top: auto; right: 0; width: auto; flex-direction: row; align-items: stretch; gap: 4px;
+    padding: 4px calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));
+    box-shadow: var(--shadow-2, 0 -2px 8px rgba(0, 0, 0, .3));
+  }
+  .rail-top { flex: 1; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 2px; }
+  .rail-btn { width: 60px; min-height: 56px; }
+  .rail-top .rail-btn { flex: 0 0 auto; }
+  .rail-add { margin: 0; }
+  .rail-pin, .rail-pin + .rail-pin { border-top: none; border-radius: var(--radius); }
+  .rail-me { width: 56px; }
+  .readout { padding: 5px 9px; font-size: .85rem; }
+  .readout .ro-pos { font-size: .92rem; }
+  .readout .ro-nav { font-size: .78rem; }
+  .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
+  #views-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+/* Phone on its side: short screen, slim rail buttons */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --rail-btn: 50px; --touch-lg: 54px; --rail-size: 64px; }
+  .rail-btn { font-size: .66rem; }
+  .rail-ico { font-size: 1.25rem; }
+  .rail-avatar { width: 1.7em; height: 1.7em; font-size: 1rem; }
+}
