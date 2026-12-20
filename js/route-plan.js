@@ -4,6 +4,8 @@
 //   The result is the trolling line only (first stop to last stop); runIn is the
 //   separate run out from the inlet to the first stop, which is not part of points.
 //   opts.origin     { lon, lat, name }  inlet or boat position the line should start near
+//   opts.portFree   true = no home port: pick the best line on screen wherever it is, with no run out
+//                   (origin is then only used to start the line from its nearer end)
 //   opts.candidates [{ lon, lat, value 0..1, kind: 'hotspot'|'break', label, axis? (deg) }]
 //   opts.maxStops   number of fishing stops
 //   opts.maxNm      trolling-line length budget in nm (Infinity = no limit)
@@ -260,10 +262,26 @@ export function planRoute(o) {
     return r;
   }
   const d = (a, b) => leg(a, b).nm;            // between stops, in deep water
-  const dIn = (b) => leg(origin, b, false).nm; // run out from the inlet
+  const portFree = !!o.portFree;
+  const dRun = (b) => leg(origin, b, false).nm; // run out from the inlet
+  // with no home port the run out costs nothing, so the best water wins wherever it is
+  const dIn = portFree ? () => 0 : dRun;
+  // which end the line starts from: the end nearer the inlet or boat (straight distance when port-free)
+  const nearEnd = portFree ? (b) => distNm(origin, b) : dRun;
 
   const deepFor = (c) => (o.deepFor ? o.deepFor(c) : isDeep);
-  const pool = selectCandidates(o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat)), o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
+  const okCands = o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat));
+  const pool = selectCandidates(okCands, o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
+  // A short line length: the best spots are usually spread across the screen, too far apart for one
+  // short line. Add the neighbours of the top few spots that fit within the length, so a line can form.
+  if (Number.isFinite(maxNm)) {
+    const near = [];
+    for (const seed of pool.slice(0, 6)) {
+      const around = okCands.filter((c) => c !== seed && distNm(c, seed) <= maxNm && pool.every((q) => q !== c));
+      near.push(...selectCandidates(around, o.minSepNm || 1, 6));
+    }
+    for (const c of selectCandidates(near, 0.01, 36)) if (pool.every((q) => distNm(q, c) >= 0.01)) pool.push(c);
+  }
 
   // Greedy insertion by value per added mile. The run out counts toward the order
   // (so the line starts near the inlet) but not toward the trolling-line budget.
@@ -276,7 +294,7 @@ export function planRoute(o) {
     for (let ci = 0; ci < pool.length; ci++) {
       if (used.has(ci)) continue;
       const c = pool[ci];
-      if (!Number.isFinite(dIn(c))) continue;
+      if (!portFree && !Number.isFinite(dRun(c))) continue;
       for (let k = 0; k <= stops.length; k++) {
         const prev = stops[k - 1], next = stops[k];
         let addTroll, addAll;
@@ -310,7 +328,7 @@ export function planRoute(o) {
       }
     }
   }
-  if (stops.length > 1 && dIn(stops[stops.length - 1]) < dIn(stops[0])) stops.reverse();
+  if (stops.length > 1 && nearEnd(stops[stops.length - 1]) < nearEnd(stops[0])) stops.reverse();
   troll = trollLen();
 
   // expand into the trolling line: stops become S-turn runs when asked
@@ -332,7 +350,9 @@ export function planRoute(o) {
         const st = sTurns(s, ax, sCfg, approach, deepFor(s), o.legFor ? o.legFor(s) : isDeepLeg);
         if (st.pts.length >= 3) { sPts = st.pts.map((q) => ({ ...q, floor: s.floor })); entry = sPts[0]; exit = sPts[sPts.length - 1]; }
       }
-      if (!prevPt) {
+      if (!prevPt && portFree) {
+        runIn = null;
+      } else if (!prevPt) {
         const r = leg(origin, entry, false);
         runIn = { from: origin.name, to: tag, nm: r.nm, brg: bearing(origin, r.path ? r.path[1] : entry), path: r.path };
       } else {
@@ -360,7 +380,7 @@ export function planRoute(o) {
     let wi = 0;
     stops.forEach((q, k) => { if (q.value < stops[wi].value) wi = k; });
     stops.splice(wi, 1);
-    if (stops.length > 1 && dIn(stops[stops.length - 1]) < dIn(stops[0])) stops.reverse();
+    if (stops.length > 1 && nearEnd(stops[stops.length - 1]) < nearEnd(stops[0])) stops.reverse();
     res = expand(stops);
   }
   return res;
