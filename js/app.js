@@ -37,6 +37,9 @@ const CHART_WMS =
 // reads clearly but never competes with the colored fishing layers on the water.
 const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
+// Shore communities ("w") are usually printed on the NOAA chart already: show them only when the chart isn't
+// the main picture (satellite base), so the same name never appears twice.
+const townFilter = (chartShown) => ['all', ['has', 'n'], ['>=', ['zoom'], ['get', 'z']], ...(chartShown ? [['!', ['has', 'w']]] : [])];
 const TOWN_COLOR = ['case', ['==', ['get', 'c'], 2], '#455a64', '#1b1b1b'];
 const roadColorExpr = (c) => ['match', ['get', 'k'], 'i', c.i, 't', c.t, 'u', c.u, c.s];
 const roadWidthExpr = (boost = 1) => ['interpolate', ['linear'], ['zoom'],
@@ -240,7 +243,7 @@ const map = new maplibregl.Map({
       },
       {
         // Town names: bigger towns show sooner (z = zoom they appear at) and win when labels collide.
-        id: 'land-town', type: 'symbol', source: 'land', filter: ['all', ['has', 'n'], ['>=', ['zoom'], ['get', 'z']]],
+        id: 'land-town', type: 'symbol', source: 'land', filter: townFilter(true),
         layout: {
           'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': townSizeExpr(),
           'text-max-width': 8, 'text-padding': 3, 'symbol-sort-key': TOWN_SORT,
@@ -470,6 +473,7 @@ function syncChart() {
   l.on = mode === 'chart' || settings.basemap.overlay > 0;
   l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
   applyLayer(l);
+  if (map.getLayer('land-town')) map.setFilter('land-town', townFilter(l.on && l.opacity >= 0.5));
 }
 function setBasemap(mode) {
   settings.basemap.mode = mode;

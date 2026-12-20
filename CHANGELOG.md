@@ -35,14 +35,18 @@ Move each one into its date below, with the merge time, when it merges.
   appear as you zoom in. Roads are muted slate grays with a white edge so they read clearly but never compete with the
   colored fishing layers, and reef, hot spot and break labels always win over town labels. Sun mode makes roads
   darker and thicker and town names bigger. On by default as "Roads and towns" in Layers, with the usual on/off and
-  fade. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
-  rest of the app. New builder `tools/build_land.py`. SW v21-land-1. Terms section 8 credits FDOT and USGS.
+  fade. Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
+  Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
+  already prints (Mayport, East Mayport) are hidden while the chart is the base map and shown on the satellite base.
+  The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
+  rest of the app. New builder `tools/build_land.py`. SW v21-land-2. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
   names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
   USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
   OpenStreetMap tiles were skipped to stay with government data. A second review checked the style and the data:
   it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
-  reef labels near shore, all fixed before the PR.
+  reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
+    names repeated from the chart; Samuel chose to fix those before merging.
 
 ### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
 - **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so

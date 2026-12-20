@@ -21,6 +21,9 @@ Output (GeoJSON FeatureCollection, ~1-2 MB, gzipped by Pages):
   roads: {"k": "i" | "t" | "u" | "s", "r": "I-95"}   interstate, toll expressway, US highway, state road
   towns: {"n": "Jacksonville", "p": 970600, "z": 5}  z = zoom the label appears at (bigger towns sooner)
          GNIS places carry "c": 1 (census place, from zoom 9) or "c": 2 (community, from zoom 11) and p = 0
+         "w": 1 = shore community the NOAA chart usually names itself (hidden while the chart is the base map)
+Town points that fall in the water (city limits that run offshore, a centroid in a river) are moved to the nearest land
+using the TIGER water areas (FDOT copy: FL_Water_Boundaries_TIGER).
 """
 import csv
 import io
@@ -127,6 +130,71 @@ def covered_share(a, cover):
     return got / (e - b)
 
 
+class Water:
+    """TIGER water polygons (FDOT copy) for 'is this label point in the water?' Pure Python, bbox-indexed."""
+    CELL = 0.1
+
+    def __init__(self):
+        feats = query('FL_Water_Boundaries_TIGER', {
+            'where': 'AREA > 2000000', 'outFields': 'LANDNAME,AREA', 'returnGeometry': 'true',
+            'maxAllowableOffset': 0.0002, 'geometryPrecision': 5}, layer=3)
+        self.polys, self.index = [], {}
+        for f in feats:
+            rings = (f.get('geometry') or {}).get('rings') or []
+            if not rings:
+                continue
+            name = (f['attributes'].get('LANDNAME') or '').strip()
+            # Ocean, gulf, bays, sounds, rivers and lagoons: the water a nautical chart names. Lakes are not.
+            coastal = (f['attributes'].get('AREA') or 0) > 5e7 and not name.startswith('Lk') and 'Lake' not in name
+            xs = [x for r in rings for x, _ in r]
+            ys = [y for r in rings for _, y in r]
+            i = len(self.polys)
+            self.polys.append((rings, coastal))
+            for cx in range(int(min(xs) // self.CELL), int(max(xs) // self.CELL) + 1):
+                for cy in range(int(min(ys) // self.CELL), int(max(ys) // self.CELL) + 1):
+                    self.index.setdefault((cx, cy), []).append(i)
+        print(f'   {len(self.polys)} water areas')
+
+    @staticmethod
+    def _inside(rings, x, y):
+        hit = False  # even-odd over all rings handles holes (islands)
+        for r in rings:
+            j = len(r) - 1
+            for i in range(len(r)):
+                xi, yi = r[i]
+                xj, yj = r[j]
+                if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                    hit = not hit
+                j = i
+        return hit
+
+    def at(self, xy, coastal_only=False):
+        for i in self.index.get((int(xy[0] // self.CELL), int(xy[1] // self.CELL)), []):
+            rings, coastal = self.polys[i]
+            if (coastal or not coastal_only) and self._inside(rings, *xy):
+                return True
+        return False
+
+    def to_land(self, xy):
+        """The point itself if on land, else the nearest land point found within 8 km (None if none)."""
+        if not self.at(xy):
+            return xy
+        for r_km in (0.15, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8):
+            for b in range(0, 360, 15):
+                q = (xy[0] + r_km * math.sin(math.radians(b)) / (111.32 * math.cos(math.radians(xy[1]))),
+                     xy[1] + r_km * math.cos(math.radians(b)) / 110.57)
+                if not self.at(q):
+                    # step a little further inland so the text isn't half over the water
+                    q2 = (xy[0] + (q[0] - xy[0]) * (r_km + 0.25) / r_km, xy[1] + (q[1] - xy[1]) * (r_km + 0.25) / r_km)
+                    return q2 if not self.at(q2) else q
+        return None
+
+    def near_coast(self, xy, r_km=1.0):
+        return any(self.at((xy[0] + r_km * math.sin(math.radians(b)) / (111.32 * math.cos(math.radians(xy[1]))),
+                            xy[1] + r_km * math.cos(math.radians(b)) / 110.57), coastal_only=True)
+                   for b in range(0, 360, 45)) or self.at(xy, coastal_only=True)
+
+
 def km(a, b):
     dx = (a[0] - b[0]) * 111.32 * math.cos(math.radians((a[1] + b[1]) / 2))
     return math.hypot(dx, (a[1] - b[1]) * 110.57)
@@ -202,12 +270,19 @@ def main():
     print('  ', add([f for f in tolls if not (f['attributes'].get('ROUTE') or '').strip().startswith('SR')], 's', toll_label))
 
     print('US highways...')
+    sr_all = lines('State_Roads_TDA')
+    # Where a US route runs on the beach road (US 90 Alt on 3rd St, Jax Beach), locals call it A1A: label it that.
+    a1a = {}
+    for f in sr_all:
+        a = f['attributes']
+        if (a.get('ROUTE') or '').split()[-1:] == ['A1A']:
+            a1a.setdefault(key(a), []).append(interval(a))
     us = [f for f in lines('US_Routes_TDA') if covered_share(f['attributes'], cover) < 0.5]
-    print('  ', add(us, 'u', lambda a: route_label(a.get('ROUTE'))))
+    print('  ', add(us, 'u', lambda a: 'A1A' if covered_share(a, a1a) >= 0.5 else route_label(a.get('ROUTE'))))
 
     print('State roads...')
     # FDOT's 'F' routes (SR 5F, SR 826F...) are frontage roads beside the main road: leave them out.
-    sr = [f for f in lines('State_Roads_TDA')
+    sr = [f for f in sr_all
           if not (f['attributes'].get('ROUTE') or '').strip().endswith('F') and covered_share(f['attributes'], cover) < 0.5]
     print('  ', add(sr, 's', lambda a: route_label(a.get('ROUTE'))))
 
@@ -265,6 +340,32 @@ def main():
         placed.append((nm, xy))
         n_pp += 1
     print(f'   {n_cdp} census places, {n_pp} communities')
+
+    print('Keeping town names on land...')
+    water = Water()
+    moved = dropped = coast = 0
+    kept = []
+    for f in features:
+        p = f['properties']
+        if 'n' not in p:
+            kept.append(f)
+            continue
+        xy = tuple(f['geometry']['coordinates'])
+        land = water.to_land(xy)
+        if land is None:  # a GNIS point out in open water with no land nearby: not useful
+            dropped += 1
+            continue
+        if land != xy:
+            moved += 1
+            f['geometry']['coordinates'] = [round(land[0], DIGITS), round(land[1], DIGITS)]
+        # Communities on the shore are usually printed on the NOAA chart already; the app hides these ("w": 1)
+        # while the chart is the base map, so the same name doesn't show twice.
+        if p.get('c') == 2 and water.near_coast(land):
+            p['w'] = 1
+            coast += 1
+        kept.append(f)
+    features = kept
+    print(f'   moved {moved} onto land, dropped {dropped} in open water, {coast} shore communities marked')
 
     fc = {'type': 'FeatureCollection',
           'source': 'FDOT Transportation Data and Analytics open data (roads, cities; population: BEBR estimates via FDOT); USGS GNIS (other places)',
