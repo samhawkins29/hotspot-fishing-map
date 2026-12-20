@@ -82,6 +82,7 @@ expert is featured by name; `owner_review_status` pending/done).
 | `gear` | rod, reel, main_line, leader, hook, weight, lure_or_bait, other (null when not given) |
 | `depth_ft` | `{min, max, of: "bottom" or "bait"}` |
 | `evidence` | first_hand (their own words) or reported (a writer's paraphrase) |
+| `verification` | optional, same as forum tips: `supported_by` (tip ids from a different person and source saying the same thing), `science_support` (`{kind, url, note}`, agency or peer-reviewed page actually opened), `contradicted_by`. Read by `tools/grade_tips.py` ([TIP-TRUST.md](TIP-TRUST.md)) |
 | `review` | `status` (unchecked, agrees, differs, conflicts, new_info, retired), `note`, `last_checked` |
 
 ## How other features should use it

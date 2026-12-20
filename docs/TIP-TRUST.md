@@ -22,6 +22,8 @@ checked against something we can measure:
 2. **Agency and peer-reviewed sources**: FWC/FWRI, NOAA (SEFSC, SERFS, SEAMAP), Sea Grant, UF/IFAS, papers.
    Magazines and charter sites don't count here.
 3. **Independent agreement**: a different person, in a different thread or article, saying the same thing.
+   Two tips that cite the same page (same URL once the scheme, `www.`, query string and trailing slash are dropped)
+   count as the same article even when they were filed under different source ids.
    Two people in the same thread or the same article are not independent. A forum poster who is a known captain
    counts as that captain, not as a second voice.
 4. **The catch log** (later): logged catches that match or don't match the tip.
@@ -97,6 +99,9 @@ use (C or better, 40+ points), on top of the rules in [EXPERT-TIPS.md](EXPERT-TI
 in `data/tip-grades.json` yet is not shown. On Dec 20 that left 77 of 465 captain tips usable (14 for NE Florida in
 December), so back-checking captain tips (`review.status`, and links from forum/club tips that say the same) is the
 fastest way to fill Trip prep back in.
+After the same-day cross-check (links between captains, agency sources, a strict link audit; see
+[expert-tips-research/2026-12-20-crosscheck-leads.md](expert-tips-research/2026-12-20-crosscheck-leads.md)), 211 of 465
+are usable (35 for NE Florida in December).
 
 ### Grades never change scoring
 
