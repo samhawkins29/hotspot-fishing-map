@@ -279,6 +279,9 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    // water temp fades while fish hot spots show, so the two color scales don't blend together
+    const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
+    hotspots.onChange(dimSat); dimSat();
     breaks?.onChange(() => hotspots?.refresh?.());
     try {
       cobiaRun = await initCobiaRun(map, {
@@ -515,6 +518,7 @@ function buildPanel() {
   const water = sat ? sat.items.map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 

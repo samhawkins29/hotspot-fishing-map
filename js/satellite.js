@@ -177,7 +177,7 @@ export function initSatellite(map, opts = {}) {
       const t = Math.max(0, Math.min(255, Math.round((v - min) / span * 255)));
       return SST_LUT[t];
     });
-    showCanvas(map, 'sat-sst', r, beforeId, { 'raster-opacity': layerState.sst.opacity, 'raster-resampling': 'linear' });
+    showCanvas(map, 'sat-sst', r, beforeId, { 'raster-opacity': layerState.sst.opacity * dim, 'raster-resampling': 'linear' });
     applyVisibility();
   }
   function renderCHL() {
@@ -189,7 +189,7 @@ export function initSatellite(map, opts = {}) {
       const t = Math.max(0, Math.min(255, Math.round((Math.log10(v) - CHL_MIN_LOG) / (CHL_MAX_LOG - CHL_MIN_LOG) * 255)));
       return CHL_LUT[t];
     });
-    showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity, 'raster-resampling': 'linear' });
+    showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity * dim, 'raster-resampling': 'linear' });
     applyVisibility();
   }
   function renderSarg() {
@@ -235,6 +235,9 @@ export function initSatellite(map, opts = {}) {
     applyVisibility();
   }
 
+  // Fade water temp and chlorophyll while fish hot spots are showing: both use rainbow-like colors,
+  // and at full strength you can't tell warm water from a high hot spot score (captain back-check).
+  let dim = 1;
   function applyVisibility() {
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     vis('sat-sst', layerState.sst.on);
@@ -243,8 +246,8 @@ export function initSatellite(map, opts = {}) {
     if (map.getLayer('sat-sarg')) map.setPaintProperty('sat-sarg', 'raster-opacity', layerState.sarg.opacity);
     vis('sat-filled-line', layerState.filled.on);
     vis('sat-filled-label', layerState.filled.on);
-    if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity);
-    if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity);
+    if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity * dim);
+    if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity * dim);
     if (map.getLayer('sat-filled-line')) map.setPaintProperty('sat-filled-line', 'line-opacity', layerState.filled.opacity);
     if (map.getLayer('sat-filled-label')) map.setPaintProperty('sat-filled-label', 'text-opacity', layerState.filled.opacity);
   }
@@ -440,6 +443,8 @@ export function initSatellite(map, opts = {}) {
   }
 
   const controller = {
+    /** 1 = normal; below 1 fades water temp and chlorophyll (used while fish hot spots show). */
+    setDim(f) { const v = Math.max(0.1, Math.min(1, f)); if (v !== dim) { dim = v; applyVisibility(); } },
     items: [
       item('sst', 'Sea surface temperature'),
       item('chl', 'Chlorophyll (water color)'),
