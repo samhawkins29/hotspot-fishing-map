@@ -27,6 +27,14 @@ Move each one into its date below, with the merge time, when it merges.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
 
+## 2026-12-20
+
+### 10:10 AM — Captain and expert tips library ([#53](https://github.com/samhawkins29/hotspot-fishing-map/pull/53))
+
+New `data/expert-tips.json` with 198 paraphrased, source-linked tips from 33 named experts: Josh Jorgensen (BlacktipH), swordfish captains (Blake Rigby of Venice, Louisiana; Nick Stanczyk; RJ Boyle; Dean Panos; Pat Price; Bob Taute; Bouncer Smith), 16 Jacksonville captains and anglers (Sipler, Cockerham, Eggers, Starling, Dingman, Bump and others), and seminar speakers (Poveromo, Vernon, Jimbo Thomas, Mike Anderson). Each tip has species, region, months, category (rig, tackle, bait, depth, technique...), gear fields, and a back-check status against the hot spot rules (14 agree, 4 differ, 4 conflict, 2 new, the rest queued). New `tools/check_expert_tips.py` checks the file and lists what needs a back-check; docs/EXPERT-TIPS.md covers the schema, credit and permission rules, the captain roster by city and the monthly back-check process. Notes added to the swordfish, wahoo and red snapper files. Not shown in the app yet; the trip prep planner will read it. YouTube transcripts are blocked from the build machines, so tips come from articles, captains' reports, podcast pages and video descriptions.
+
+**Why:** Samuel asked (voice, Dec 20) for a knowledge base of tips from trusted creators and local seminar captains, credited by name, kept in one editable place and back-checked over time.
+
 ## 2026-12-19
 
 ### 10:30 PM — Day, Night and Sunlight looks ([#45](https://github.com/samhawkins29/hotspot-fishing-map/pull/45))
