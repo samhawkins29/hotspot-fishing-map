@@ -69,8 +69,9 @@ rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 Tools > Before you go > **Trip prep**: pick the day (tomorrow by default), the area and up to 4 fish, and get a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
 gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
-PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Works
-offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
+PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Each fish
+also shows up to 3 rigs from Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) with the rig drawing, parts
+and knots, and a button to step through it in the Rig Book. Works offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
 
 ## Water outline
 
@@ -153,6 +154,7 @@ Display only; none of these change a score.
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
 | `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
+| `data/rigbook.json`, `js/rigbook-diagram.js` | Florida rigs and the rig drawing code copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
