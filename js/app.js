@@ -28,6 +28,7 @@ import { mountThemeSwitch, getTheme } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
+import { initTripPrep } from './tripprep.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -769,6 +770,7 @@ const views = initViews({
 function openViews() {
   closeMenus();
   ramps?.close();
+  tripPrep?.close();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.open();
 }
@@ -788,7 +790,18 @@ $('#tm-ramps')?.addEventListener('click', () => {
   closeMenus();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.close();
+  tripPrep.close();
   ramps.open();
+});
+
+// Trip prep (Tools > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
+const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
+$('#tm-trip')?.addEventListener('click', () => {
+  closeMenus();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.close();
+  ramps.close();
+  tripPrep.open();
 });
 
 // ---------------------------------------------------------------------------
@@ -969,7 +982,7 @@ rail = initRail({
     const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
     showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
   },
-  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); tripPrep.close(); },
 });
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
@@ -1336,4 +1349,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep };
