@@ -94,7 +94,7 @@ app's science to agree *and* at least one more independent check (a second perso
 The same script grades every tip in `data/expert-tips.json` and every captain, with the same numbers.
 **Zero trust applies to captains too** (Samuel's pick, Dec 20): Trip prep shows a captain tip only when its grade says
 use (C or better, 40+ points), on top of the rules in [EXPERT-TIPS.md](EXPERT-TIPS.md). A new captain tip that isn't
-in `data/tip-grades.json` yet is not shown. On Dec 20 that left 13 of 198 captain tips usable (8 for NE Florida in
+in `data/tip-grades.json` yet is not shown. On Dec 20 that left 77 of 465 captain tips usable (14 for NE Florida in
 December), so back-checking captain tips (`review.status`, and links from forum/club tips that say the same) is the
 fastest way to fill Trip prep back in.
 
@@ -107,7 +107,7 @@ well-graded tips disagree with `data/hotspot-rules.json`, that's a proposal for 
 ## Where the tips come from (2026-12-20)
 
 96 tips from 46 posters and 40 sources across 30 sites checked (13 blocked, 8 partial). After the first back-check:
-36 tips usable (A 6, B 15, C 15), 32 D, 28 F.
+37 tips usable (A 7, B 14, C 16), 31 D, 28 F (some forum tips gained support from the new captain tips).
 
 | Site | Kind | Access | Tips |
 |---|---|---|---|
