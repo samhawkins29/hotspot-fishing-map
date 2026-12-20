@@ -92,7 +92,7 @@ const LAYERS = [
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
-    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show from zoom 9 (zoom in past the 25 nm scale); reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
+    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
