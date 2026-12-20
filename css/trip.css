@@ -1,0 +1,78 @@
+/* Before you go: float plan and boat checklist sheets (js/floatplan.js, js/checklist.js).
+   Colors only from theme tokens (css/theme.css); sizes from the --touch variables (css/rail.css). */
+
+/* open beside the rail like the Views and Best ramp sheets */
+#floatplan-sheet, #checklist-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(40em, calc(100% - var(--rail-w) - 16px)); z-index: 8;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #floatplan-sheet, #checklist-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+
+/* Checklist */
+.ck-modes { display: flex; gap: 8px; margin: 4px 0 8px; }
+.ck-prog { margin: 4px 0 8px; font-weight: 700; font-size: 1.05rem; }
+.ck-prog.ck-all { padding: 8px 12px; border-radius: var(--radius); background: var(--success); color: var(--success-fg); }
+.ck-stage { margin: 14px 0 6px; font-size: 1rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+.ck-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ck-item {
+  width: 100%; min-height: var(--touch); display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 8px 12px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 1.05rem; cursor: pointer;
+}
+.ck-item[aria-pressed="true"] { background: var(--surface-2); color: var(--text-2); }
+.ck-item[aria-pressed="true"] .ck-txt { text-decoration: line-through; }
+.ck-box {
+  flex: none; width: var(--check, 30px); height: var(--check, 30px); display: grid; place-items: center;
+  border: 3px solid var(--border-strong); border-radius: 6px; font-weight: 900; font-size: 1.2rem;
+}
+.ck-item[aria-pressed="true"] .ck-box { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ck-n { flex: none; min-width: 1.6em; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ck-txt { flex: 1; }
+.ck-req {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: .75rem; font-weight: 700;
+  background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); text-decoration: none; vertical-align: middle;
+}
+.ck-edit-row {
+  display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; min-height: var(--touch);
+  border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+}
+.ck-edit-txt { flex: 1; }
+.ck-mini {
+  flex: none; width: var(--touch-sm, 48px); height: var(--touch-sm, 48px); border-radius: var(--radius);
+  border: var(--border-w) solid var(--border-strong); background: var(--surface-2); color: var(--text); font-size: 1rem; cursor: pointer;
+}
+.ck-mini:disabled { opacity: .35; cursor: default; }
+.ck-del { color: var(--danger); }
+.ck-add { margin-top: 12px; }
+.ck-add select { min-height: var(--touch); padding: 0 10px; font: inherit; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); }
+.ck-float, .fp-go { margin: 10px 0 4px; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); min-height: var(--touch-lg, 60px); font-size: 1.1rem; }
+.ck-done-edit { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+/* Float plan */
+.fp-h { margin: 14px 0 2px; }
+.fp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .fp-two { grid-template-columns: 1fr; } }
+.trip-sheet .cl-field select, .trip-sheet textarea { font: inherit; }
+.trip-sheet .cl-field textarea { min-height: calc(var(--touch) * 1.6); resize: vertical; }
+.fp-fill { flex: none; width: 100%; margin: 2px 0 6px; }
+.fp-more { margin: 10px 0; border: var(--border-w) solid var(--border); border-radius: var(--radius); padding: 0 10px; }
+.fp-more > summary {
+  position: relative; min-height: var(--touch); display: flex; flex-direction: column; justify-content: center;
+  cursor: pointer; list-style: none; padding: 6px 5em 6px 0;
+}
+.fp-more > summary::-webkit-details-marker { display: none; }
+.fp-more > summary::after { content: 'Change'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--link); font-weight: 700; }
+.fp-more[open] > summary::after { content: 'Hide'; }
+.fp-more > summary small { color: var(--muted); font-weight: var(--weight-body); }
+.fp-todo { color: var(--warn-fg); }
+.fp-send { margin-top: 8px; }
+.fp-preview {
+  white-space: pre-wrap; font: inherit; font-size: .92rem; margin: 8px 0; padding: 10px 12px; max-height: 18em; overflow-y: auto;
+  border-radius: var(--radius); background: var(--surface-2); color: var(--text); border: var(--border-w) solid var(--border);
+}
+.fp-note { margin: 8px 0; padding: 8px 12px; border-radius: var(--radius); background: var(--info-bg); color: var(--text); border-left: 4px solid var(--info-line); font-weight: 600; }
+.fp-backbox { margin: 12px 0; padding: 10px 12px; border-radius: var(--radius); border: var(--border-w) solid var(--border-strong); }
+.fp-backbox p { margin: 0 0 6px; }
+.fp-back { background: var(--success); border-color: var(--success); color: var(--success-fg); min-height: var(--touch-lg, 60px); font-size: 1.1rem; }
