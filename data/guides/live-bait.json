@@ -1,0 +1,11 @@
+{
+  "id": "live-bait",
+  "title": "Live bait: catch it, keep it, use it",
+  "icon": "🐟",
+  "summary": "Draft. Full guide coming in this PR.",
+  "updated": "2026-12-20",
+  "sources": {},
+  "sections": [
+    { "id": "draft", "title": "Draft", "blocks": [ { "p": "This guide is being written." } ] }
+  ]
+}

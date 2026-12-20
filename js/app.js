@@ -31,6 +31,7 @@ import { initRamps } from './ramps.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
+import { initGuides } from './guides.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -806,7 +807,9 @@ const floatPlan = initFloatPlan({
 const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
 // Trip prep (Tools > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
 const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
-tripSheets = [floatPlan, checklist, tripPrep];
+// Guides (Tools > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
+const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
+tripSheets = [floatPlan, checklist, tripPrep, guides];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -819,6 +822,7 @@ function openTrip(sheet) {
 $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
+$('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus
