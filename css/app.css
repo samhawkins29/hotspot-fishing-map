@@ -12,7 +12,7 @@
   /* measured by js/app.js (syncChromeSize); these fallbacks are only used before the first measure */
   --rail-w: 76px;      /* width of the left rail (0 on phones, where it is a bottom bar) */
   --rail-h: 0px;       /* height of the bottom bar on phones (0 when the rail is on the left) */
-  --bottom-h: 28px;    /* everything along the bottom: phone bar + safety line */
+  --bottom-h: 0px;     /* everything along the bottom: the phone bar (set by js/app.js) */
   --top-h: 80px;       /* bottom edge of the position box */
   --ro-w: 280px;       /* width of the gear + position box from the right edge */
 }
@@ -78,12 +78,6 @@ button { font: inherit; }
 #rules-links li { margin: 6px 0; }
 #rules-links a { color: var(--link); }
 
-#footer {
-  position: absolute; z-index: 4; left: var(--rail-w); right: 0; bottom: var(--rail-h);
-  padding: 3px 8px calc(3px + env(safe-area-inset-bottom)); text-align: center;
-  background: var(--surface-glass); color: var(--text-2); border-top: var(--border-w) solid var(--border); font-size: .8rem; font-weight: 600;
-}
-#footer a { color: var(--link); text-decoration: underline; margin-left: 10px; padding: 4px 6px; }
 
 /* Move MapLibre controls clear of the position box and the bottom bar */
 .maplibregl-ctrl-top-right { top: var(--top-h); right: env(safe-area-inset-right); }
