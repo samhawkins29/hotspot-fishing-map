@@ -93,12 +93,16 @@ export function initSatellite(map, opts = {}) {
 
   // Weedlines: newest Sargassum grid (uint8 0..100, 255 none), skipped once older than
   // max_age_days because the weed drifts (tools/fetch_sargassum.py).
-  function pickSarg() {
+  // Newest image even when the latest download failed: shown with an "out of date" label, but a
+  // stale one (older than max_age_days) is not used for hot spot scores because weed drifts.
+  function pickSarg(forScoring = false) {
     const p = products().sargassum;
     const it = p?.items?.at(-1);
     if (!it?.date) return null;
     const ageDays = (Date.now() - Date.parse(it.date + 'T12:00:00Z')) / 864e5;
-    return ageDays <= (p.max_age_days || 10) ? it : null;
+    const stale = ageDays > (p.max_age_days || 10);
+    if (forScoring && stale) return null;
+    return { ...it, ageDays, stale };
   }
   async function loadSarg(item) {
     const data = await get(item.file, Uint8Array);
@@ -320,13 +324,13 @@ export function initSatellite(map, opts = {}) {
       const ageH = (Date.now() - Date.parse(item.time)) / 3600000;
       parts.push(productId === 'sst_latest'
         ? `SST: Latest hourly · ${fmtAge(ageH)}`
-        : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}`);
+        : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
     if (layerState.chl.on && state.chlPick) {
       const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
-      parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}`);
+      parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}${ageH > 96 ? ' · out of date' : ''}`);
     }
-    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}` : 'Weedlines: no recent image');
+    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}${state.sargPick.ageDays > 3 ? ` · out of date (${Math.round(state.sargPick.ageDays)} days old)` : ''}` : 'Weedlines: no image yet');
     return parts.join('   |   ');
   }
 
@@ -369,9 +373,12 @@ export function initSatellite(map, opts = {}) {
         <div class="sat-ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10 mg/m³</span></div>
         <p class="sat-note">Blue = clear offshore water, green/brown = greener coastal water.</p>
       </div>` : '';
-    const sargNote = layerState.sarg.on ? `<p class="sat-note">${state.sargPick
-      ? `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(state.sargPick.date))}. Only big mats show and clouds leave gaps. Mostly April to October.`
-      : 'No recent weedline image (none in the last 10 days).'}</p>` : '';
+    const sp = state.sargPick;
+    const sargNote = layerState.sarg.on ? `<p class="sat-note">${!sp
+      ? 'No weedline image yet.'
+      : sp.ageDays > 3
+        ? `<strong>Out of date:</strong> the newest weed image is from ${esc(fmtDay(sp.date))} (${Math.round(sp.ageDays)} days old), because newer downloads failed or were too cloudy. Weed drifts, so treat it as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`
+        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(sp.date))}. Only big mats show and clouds leave gaps. Mostly April to October.`}</p>` : '';
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${dailyToggle}
@@ -410,28 +417,8 @@ export function initSatellite(map, opts = {}) {
     }
     const t = badgeText();
     for (const el of badges) { el.textContent = t; el.hidden = !t; }
-    for (const el of fadeEls) renderFade(el);
   }
 
-  // Small on-map "see-through" slider for whichever water layers are on.
-  const fadeEls = new Set();
-  function renderFade(el) {
-    const rows = [['sst', 'Temp'], ['chl', 'Color']].filter(([id]) => layerState[id].on);
-    el.hidden = !rows.length;
-    const key = rows.map(([id]) => id).join(',');
-    if (el.dataset.key === key) {
-      for (const [id] of rows) { const r = el.querySelector(`input[data-id="${id}"]`); if (r && document.activeElement !== r) r.value = Math.round(layerState[id].opacity * 100); }
-      return;
-    }
-    el.dataset.key = key;
-    el.innerHTML = rows.map(([id, label]) => `
-      <label class="sat-fade-row"><span>${label}</span>
-        <input type="range" min="10" max="100" step="5" data-id="${id}" value="${Math.round(layerState[id].opacity * 100)}" aria-label="${label} layer strength"></label>`).join('');
-    el.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
-      layerState[r.dataset.id].opacity = Number(r.value) / 100; save(); applyVisibility();
-      opts.onOpacity?.(r.dataset.id, layerState[r.dataset.id].opacity);
-    }));
-  }
   setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; }, 60000);
 
   // ---------- public API ----------
@@ -448,7 +435,7 @@ export function initSatellite(map, opts = {}) {
         else { applyVisibility(); refreshUI(); }
         if (id === 'chl' || id === 'sst') renderOutline();
       },
-      setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); for (const el of fadeEls) renderFade(el); },
+      setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); },
     };
   }
 
@@ -461,7 +448,6 @@ export function initSatellite(map, opts = {}) {
     ],
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
-    renderFadeSlider(el) { fadeEls.add(el); renderFade(el); },
     valueAt(lon, lat) {
       const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {
@@ -503,7 +489,7 @@ export function initSatellite(map, opts = {}) {
       else if (p.sst_pass?.items?.length) sstPick = ['sst_pass', p.sst_pass.items.at(-1)];
       else if (p.sst_blend?.items?.length) sstPick = ['sst_blend', p.sst_blend.items.at(-1)];
       const chlItems = p.chl?.items || [];
-      const sargItem = pickSarg();
+      const sargItem = pickSarg(true);
       const [sst, chl, front, edge, sarg] = await Promise.all([
         sstPick ? safe(loadSST(...sstPick).then((x) => ({ grid: x.grid, time: x.item.time, product: x.productId }))) : null,
         chlItems.length ? safe(loadCHL(chlItems.at(-1)).then((x) => ({ grid: x.grid, time: x.item.time }))) : null,

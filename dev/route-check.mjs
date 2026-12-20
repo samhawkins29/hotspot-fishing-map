@@ -86,4 +86,49 @@ for (let k = 0; k < 20; k++) {
   if (rr.points.some((p) => p.floor === 30)) sawKing++;
 }
 check(`mixed wahoo + kingfish (20 routes): legs keep their floor (${legBad}), waypoints keep their band (${ptBad}), kingfish stops used (${sawKing})`, !legBad && !ptBad && sawKing > 0);
+
+// home port off (Line settings): no run out, the best water wins even when it's far from the inlet,
+// and the line still keeps the depth band and floors
+{
+  seed = 9001;
+  const cs = [];
+  for (let i = 0; i < 60; i++) cs.push({ lon: -81.3 + rnd() * 1.2, lat: 29.4 + rnd() * 1.4, value: 0.3 + rnd() * 0.3, kind: 'hotspot', label: 'near ' + i, axis: 20, floor: 120 });
+  // a strong cluster well south of Mayport
+  for (let i = 0, tries = 0; i < 6 && tries < 5000; tries++) {
+    const q = { lon: -81.2 + rnd() * 1.0, lat: 29.35 + rnd() * 0.3 };
+    if (!inWahoo(q.lon, q.lat)) continue;
+    cs.push({ ...q, value: 1, kind: 'hotspot', label: 'best ' + i, axis: 20, floor: 120 }); i++;
+  }
+  const withPort = planRoute({ ...base, candidates: cs, maxStops: 3, minSepNm: 3 });
+  const free = planRoute({ ...base, candidates: cs, maxStops: 3, minSepNm: 3, portFree: true });
+  const bestFree = free.points.filter((q) => q.desc?.startsWith('best')).length;
+  const bestPort = withPort.points.filter((q) => q.desc?.startsWith('best')).length;
+  check(`home port off: no run out (${free.runIn === null}), ${free.stops} stops`, free.runIn === null && free.stops >= 2);
+  check(`home port off picks the best water at least as often (${bestFree} vs ${bestPort} with port)`, bestFree >= bestPort && bestFree >= 2);
+  check(`home port off keeps the band and 110 ft floor (${free.points.filter((q) => !ptOk(q)).length} off, ${segBad(free.points, isDeepLeg)} samples)`,
+    free.points.every((q) => ptOk(q)) && segBad(free.points, isDeepLeg) === 0);
+  const fs = planRoute({ ...base, candidates: cs, maxStops: 3, minSepNm: 3, portFree: true, sTurns: { lengthNm: 5.5, swingNm: 0.5, zigs: 2 } });
+  check(`home port off with S-turns stays in band (${fs.points.filter((q) => !ptOk(q)).length} off)`, fs.runIn === null && fs.points.every((q) => ptOk(q)) && segBad(fs.points, isDeepLeg) === 0);
+}
+
+// short line lengths on a wide view: the line still gets 2+ stops (straight runs), inside the length
+{
+  let ok = 0, tot = 0, overB = 0, offB = 0;
+  for (const maxNm of [5, 10]) {
+    for (let k = 0; k < 10; k++) {
+      seed = 7000 + k * 13 + maxNm;
+      const cs = [];
+      for (let i = 0, t = 0; i < 150 && t < 20000; t++) {
+        const q = { lon: -81.4 + rnd() * 1.6, lat: 29.2 + rnd() * 1.6 };
+        if (!inWahoo(q.lon, q.lat)) continue;
+        cs.push({ ...q, value: rnd(), kind: 'hotspot', label: 's' + i, axis: rnd() * 360, floor: 120 }); i++;
+      }
+      const rr = planRoute({ ...base, candidates: cs, maxStops: 6, maxNm, minSepNm: Math.max(1, maxNm / 3) });
+      tot++; if (rr.stops >= 2) ok++;
+      if (rr.totalNm > maxNm + 0.01) overB++;
+      if (rr.points.some((q) => !ptOk(q)) || segBad(rr.points, isDeepLeg)) offB++;
+    }
+  }
+  check(`short lines (5 and 10 nm, wide view): ${ok}/${tot} have 2+ stops, ${overB} over length, ${offB} outside the band`, ok >= tot * 0.9 && !overB && !offB);
+}
 process.exit(fails ? 1 : 0);

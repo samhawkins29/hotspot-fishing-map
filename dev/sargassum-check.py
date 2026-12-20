@@ -50,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sat", help="copy this data/sat folder first (read only)")
     ap.add_argument("--out", default=None)
-    ap.add_argument("--fail7d", action="store_true", help="make the 7-day dataset fail (tests the 1-day fallback)")
+    ap.add_argument("--fail1d", action="store_true", help="make the 1-day dataset fail (tests the 3-day fallback)")
     a = ap.parse_args()
     out = a.out or tempfile.mkdtemp(prefix="sargassum-out-")
     if a.sat:
@@ -65,7 +65,7 @@ def main():
 
     def stub(url, dest=None, tries=3, timeout=180):
         calls.append(url)
-        if a.fail7d and "_7D" in url:
+        if a.fail1d and "_1D" in url:
             raise OSError("HTTP Error 404: Not Found (stub)")
         if url.endswith(".csv0?time"):
             return ("\n".join(days) + "\n").encode()
@@ -96,8 +96,8 @@ def main():
         return int(enc[max(0, y - 1):y + 2, max(0, x - 1):x + 2].max())
 
     print("source:", p["source"]); print("item:", it)
-    check("used the 7-day dataset" if not a.fail7d else "fell back to the 1-day dataset",
-          ("_7D" in p["source"]) != a.fail7d)
+    check("used the 1-day dataset" if not a.fail1d else "fell back to the 3-day dataset",
+          ("_3D" in p["source"]) if a.fail1d else ("_1D" in p["source"]))
     check("weedline off Jupiter detected (>= 60)", at(-79.9, 26.9) >= 60)
     check("weedline off Jacksonville detected (>= 60)", at(-80.2, 30.25) >= 60)
     check("open water away from lines reads 0", at(-79.5, 25.5) == 0 and at(-86.0, 27.0) == 0)

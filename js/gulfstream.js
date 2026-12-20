@@ -121,6 +121,8 @@ export function initGulfStream(map, opts = {}) {
     if (state.info?.sst_time) src.push(`water temp ${esc(fmtTime(state.info.sst_time, true))}`);
     if (state.info?.time) src.push(`currents ${esc(fmtTime(state.info.time, false))}`);
     h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}. The stream shifts a few miles a day. Display only: it does not change hot spot scores.</p>`;
+    const ageD = state.info?.time ? (Date.now() - Date.parse(state.info.time)) / 864e5 : 0;
+    if (ageD > 3) h += `<p class="small"><strong>Out of date:</strong> newer downloads failed, so this is the last good map (${Math.round(ageD)} days old). The stream may have moved several miles since.</p>`;
     return h;
   }
 

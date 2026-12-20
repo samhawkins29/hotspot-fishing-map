@@ -31,6 +31,8 @@
 .sp-extra { padding: 0 0 10px 52px; }
 .sp-opacity { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted, #5a6b75); }
 .sp-opacity input { flex: 1; height: 36px; accent-color: var(--accent, #ff7a00); }
+.sp-opacity.sp-inline-op { padding: 0 6px 8px 54px; }
+.sp-item:not(.on) .sp-inline-op { display: none; }
 .sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 .sp-swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .85rem; margin-top: 4px; }
 .sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
