@@ -51,7 +51,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain tips (2026-12-20, [EXPERT-TIPS.md](../EXPERT-TIPS.md)): Florida daytime drop depths from Stanczyk (1,400-1,800 ft), Panos (1,600-1,800), Boyle (~1,750) and Jorgensen (~1,500) fit the app's band. Capt. Blake Rigby fishes shallower (1,000-1,700 ft) in the north-central Gulf off Venice, Louisiana, outside Florida. Bouncer Smith and Stanczyk add a buoy bait hung 900-1,500 ft down. Capt. Pat Price likes the days around the full moon at night, against the usual advice; the app has no moon factor.
 
 <!-- live:start -->
 ## Live values in the app

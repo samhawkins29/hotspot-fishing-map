@@ -6,7 +6,7 @@ Guide for anyone (human or AI) changing this repo. Read this first, then the doc
 plain HTML, CSS and JavaScript with MapLibre GL JS, no backend server, hosted on GitHub Pages.
 Live: https://samhawkins29.github.io/hotspot-fishing-map/
 
-**Fishing aid only. Not for navigation.** This line stays in the footer, the terms page and every GPX export.
+**Fishing aid only. Not for navigation.** This line stays on the start screen (the "I agree" note), in Settings > Safety note, on the terms page and in every GPX export. There is no always-on footer on the map (Samuel's call, Dec 20).
 
 ## The non-negotiables
 
@@ -50,6 +50,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip |
 | [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
+| [docs/EXPERT-TIPS.md](docs/EXPERT-TIPS.md) | Captain and expert tips library (`data/expert-tips.json`): schema, credit rules, captain roster by city, ongoing back-check |
 | [README.md](README.md) | User-facing feature list and rebuild commands |
 | [terms.html](terms.html) | Terms of Use, disclaimer, privacy notice |
 
@@ -63,10 +64,10 @@ js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspo
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
-           contours.json, regulations.json, fish-rules.json (daily job), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
+           contours.json, regulations.json, fish-rules.json (daily job), expert-tips.json (captain tips library), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), build_species_docs.py, science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), build_species_docs.py, science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -83,6 +84,7 @@ node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it
 node dev/catchlog-check.mjs                     # catch log exports and merge tool
 node dev/trip-check.mjs                         # float plan message and boat checklist
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
+python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.
