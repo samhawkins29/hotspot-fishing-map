@@ -27,6 +27,12 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 10:05 PM — Left rail like the Claude app, search everything, pins, bigger buttons on the tablet ([#44](https://github.com/samhawkins29/hotspot-fishing-map/pull/44))
+
+The top bar is gone. A narrow rail of icon buttons runs down the left side like the Claude app: Search, Maps, Layers, Views (out of Tools into its own button), Tools, your pinned icons, a "+" to pin more, and Me at the bottom (your GPX waypoints, saved views, terms). Each opens its panel beside the rail. The coordinates moved into a small blue box at the top right (lat and long on their own lines, then speed, heading and depth; tap it to start GPS), with a ⚙ settings gear next to it (GPS, Sun mode, keep screen on, and a slot for the coming Day/Night switch). New **Search** finds fish, layers, tools, views, inlets and towns, named reefs and wrecks, and your waypoints in one box. **Pins**: + on the rail, + on each view card, or 📌 beside a search result gives a view, tool, fish or layer its own rail button (up to 8, saved on the device). Sizes now step with the screen: tablet landscape gets 60 px buttons, 68 px menu rows and 19 px text; tablet portrait a little less; phones keep today's sizes, and on a phone held upright the rail becomes a bottom bar. All sizes and colors are CSS variables so the Day/Night theme work can restyle everything. SW v27-rail-1.
+
+**Why:** Samuel asked for bigger buttons and text on the Tab S11 in landscape, sizes that adapt to the screen, and a Claude-app-style left rail with search and pinning instead of the top bar.
+
 ### 10:40 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
   US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
