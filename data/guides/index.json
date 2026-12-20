@@ -1,7 +1,62 @@
 {
-  "version": 1,
-  "note": "List of guides shown in Tools > Guides, in this order. One file per guide: data/guides/<id>.json. Format: docs/GUIDES.md.",
-  "guides": [
-    { "id": "live-bait", "title": "Live bait: catch it, keep it, use it", "icon": "🐟", "kind": "bait", "summary": "Sabikis and cast nets, where bait hides by area and season, which bait for which fish, and when live bait is worth it" }
-  ]
+ "version": 1,
+ "note": "List of guides shown in Tools > Guides, in this order. One file per guide: data/guides/<id>.json. Format: docs/GUIDES.md.",
+ "guides": [
+  {
+   "id": "fishing-styles",
+   "title": "Ways to fish: which style for which fish",
+   "icon": "🧭",
+   "kind": "style",
+   "summary": "The main kinds of fishing in Florida in plain words: what each one is, when it works, which fish it catches, and the guide to read next"
+  },
+  {
+   "id": "live-bait",
+   "title": "Live bait: catch it, keep it, use it",
+   "icon": "🐟",
+   "kind": "bait",
+   "summary": "Sabikis and cast nets, where bait hides by area and season, which bait for which fish, and when live bait is worth it"
+  },
+  {
+   "id": "slow-pitch",
+   "title": "Slow pitch jigging",
+   "icon": "🎣",
+   "kind": "jigging",
+   "summary": "A slow, fluttering jig that almost every reef fish will hit, because it looks like an easy meal and draws a reaction strike. How it works, the gear, and how to work it"
+  },
+  {
+   "id": "jigging-styles",
+   "title": "Jigging styles compared",
+   "icon": "⚓",
+   "kind": "jigging",
+   "summary": "Speed jigging, flutter jigging, slow pitch, casting jigs and bucktails: what each one looks like, the gear, and when to use it"
+  },
+  {
+   "id": "bottom-fishing",
+   "title": "Bottom fishing: anchoring, drifting and rigs",
+   "icon": "🪨",
+   "kind": "bottom",
+   "summary": "How to fish reefs, wrecks and ledges: when to anchor and when to drift, how to set up on a spot, the rigs that work, weights, bait, and releasing fish"
+  },
+  {
+   "id": "deep-dropping",
+   "title": "Deep dropping",
+   "icon": "🔦",
+   "kind": "bottom",
+   "summary": "Fishing 300 to 1,000+ ft on the upper slope for tilefish, snowy and yellowedge grouper and deep snapper: rigs, weights, reels, finding the bottom, and drifting"
+  },
+  {
+   "id": "trolling",
+   "title": "Trolling and slow trolling",
+   "icon": "🚤",
+   "kind": "style",
+   "summary": "Pulling lures and baits behind the boat: standard trolling for mahi, tuna and sailfish, high-speed trolling for wahoo, and slow-trolling live bait for kings and wahoo"
+  },
+  {
+   "id": "kite-fishing",
+   "title": "Kite fishing",
+   "icon": "🪁",
+   "kind": "style",
+   "summary": "A kite holds live baits splashing on the surface away from the boat. The go-to for sailfish off Southeast Florida and the Keys in winter, and good for kings, tuna and mahi"
+  }
+ ]
 }

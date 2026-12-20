@@ -1,0 +1,86 @@
+{
+ "id": "kite-fishing",
+ "title": "Kite fishing",
+ "icon": "🪁",
+ "kind": "style",
+ "summary": "A kite holds live baits splashing on the surface away from the boat. The go-to for sailfish off Southeast Florida and the Keys in winter, and good for kings, tuna and mahi",
+ "updated": "2026-12-20",
+ "sources": {
+  "fs_kite": {
+   "title": "Florida Sportsman: Beginner's guide to kite fishing",
+   "url": "https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546",
+   "type": "magazine"
+  }
+ },
+ "sections": [
+  {
+   "id": "what",
+   "title": "Why a kite",
+   "short": "Why",
+   "blocks": [
+    {
+     "p": "The kite lifts the line so the bait swims right at the surface with no line in the water, far from the boat. Best in windy weather after a cold front, late winter into spring for sailfish. In summer, kite fishing on a side drift also catches cobia, mackerel, mahi and blackfin.",
+     "src": [
+      "fs_kite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Gear",
+   "short": "Gear",
+   "blocks": [
+    {
+     "list": [
+      "A short, stiff kite rod with one guide; many crews use an electric kite reel.",
+      "Braided kite line up to about 25 kt of wind (mono in very strong wind). Release clips start about 100 ft from the kite, 80 ft apart.",
+      "Fishing rods: 20 lb class, 7 ft fast-tip, high-vis mono, a 30-turn Bimini, a sliding ring, a float, a small egg sinker, a bead, a snap swivel and 15 ft of 40 lb leader to a 6/0 circle hook.",
+      "Starting weights: 1 oz on the long bait, 3/4 oz middle, 1/2 oz short.",
+      "Baits: goggle-eyes, sardines, threadfin, pilchards, blue runners, bridled with a rubber band so the hook stays free."
+     ],
+     "src": [
+      "fs_kite"
+     ]
+    },
+    {
+     "rigs": [
+      "kite_bait",
+      "keys-kite-sailfish-giliberti"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "Fishing the kite",
+   "short": "How",
+   "blocks": [
+    {
+     "steps": [
+      "Hold position with a sea anchor, bow into the wind, baits off the stern.",
+      "Fly the kite about 25° above the water; a 36 in helium balloon keeps it up in light wind.",
+      "Put the heaviest bait in the long position. Keep the bait splashing at the surface.",
+      "On a bite, keep tension and let the fish eat before coming tight on the circle hook. If the long bait is hooked, lift the others out of the way."
+     ],
+     "src": [
+      "fs_kite"
+     ]
+    },
+    {
+     "tip": "Start with one kite and two baits. Two or three kites with three baits each come later."
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "fwc": "Sailfish are a federal highly migratory species: check NOAA rules and permits before you keep one."
+    }
+   ]
+  }
+ ]
+}

@@ -50,6 +50,15 @@
 
 /* Print or save as PDF: only the rundown, black on white, compact so it fits a page or two */
 #trip-print { display: none; }
+.tp-sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.tp-size { min-height: var(--touch-sm); padding: 0 14px; border: 2px solid var(--border-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+.tp-size[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tp-size-for { margin: 2px 0 0; }
+.tp-guides { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.tp-guide-btn { min-height: var(--touch-sm); padding: 0 12px; border: 2px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--link); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+
 /* Rig Book rigs: drawing on a dark panel beside the parts list (drawing code: js/rigbook-diagram.js) */
 .tp-book { display: grid; grid-template-columns: minmax(84px, 7.5em) minmax(0, 1fr); gap: 10px; align-items: start;
   border-top: var(--border-w) solid var(--border); padding: 8px 0 6px; }

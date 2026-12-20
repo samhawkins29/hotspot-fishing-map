@@ -1,0 +1,145 @@
+{
+ "id": "fishing-styles",
+ "title": "Ways to fish: which style for which fish",
+ "icon": "🧭",
+ "kind": "style",
+ "summary": "The main kinds of fishing in Florida in plain words: what each one is, when it works, which fish it catches, and the guide to read next",
+ "updated": "2026-12-20",
+ "sources": {},
+ "sections": [
+  {
+   "id": "pick",
+   "title": "Pick a style",
+   "short": "Pick",
+   "blocks": [
+    {
+     "p": "Most trips mix two or three styles: catch bait, troll out to the spot, then bottom fish or jig. This table is the short version; each style has its own guide."
+    },
+    {
+     "table": {
+      "head": [
+       "Style",
+       "What you do",
+       "Best for",
+       "Where"
+      ],
+      "rows": [
+       [
+        "Trolling",
+        "Pull lures or rigged baits behind the moving boat at 5-8 kt (15-18 kt for high-speed wahoo)",
+        "Mahi, wahoo, sailfish, tuna, kings",
+        "Weedlines, temperature breaks, ledges, blue water"
+       ],
+       [
+        "Live bait slow troll",
+        "Drag live baits at a walking pace (about 1-3 kt) or bump the motor in and out of gear",
+        "Kings, wahoo, cobia, sailfish",
+        "Nearshore reefs, live bottom, bait schools"
+       ],
+       [
+        "Kite fishing",
+        "A kite holds live baits splashing on the surface far from the boat",
+        "Sailfish, kings, tuna, mahi",
+        "Southeast Florida and the Keys, windy days after a front"
+       ],
+       [
+        "Bottom fishing",
+        "Anchor or drift over a reef, wreck or ledge with bait on the bottom",
+        "Snapper, grouper, sea bass, triggers, porgy",
+        "Reefs, wrecks, ledges, live bottom"
+       ],
+       [
+        "Jigging",
+        "Work a metal jig up and down through the fish",
+        "Amberjack, grouper, snapper, blackfin, kings",
+        "Deep wrecks, ledges, humps"
+       ],
+       [
+        "Deep dropping",
+        "Drop baited multi-hook rigs to 300-1,000+ ft with heavy weights, usually electric reels",
+        "Tilefish, snowy and yellowedge grouper, deep snapper, swordfish",
+        "Upper continental slope"
+       ],
+       [
+        "Chunking and chumming",
+        "Build a slick of chum or chunks and drift a matching bait back in it",
+        "Yellowtail, blackfin, mahi, mangrove snapper",
+        "Reef line, humps, around the boat"
+       ],
+       [
+        "Sight casting",
+        "Spot a fish and cast a jig or live bait in front of it",
+        "Cobia, tripletail, tarpon, permit, redfish",
+        "Beaches, rays, buoys, flats"
+       ],
+       [
+        "Inshore light tackle",
+        "Jigs, corks and live shrimp on spinning gear",
+        "Trout, redfish, snook, flounder, sheepshead",
+        "Grass flats, docks, oyster bars, jetties"
+       ],
+       [
+        "Surf fishing",
+        "Bait on bottom rigs cast from the beach",
+        "Pompano, whiting, redfish, sharks",
+        "Troughs and cuts along the beach"
+       ]
+      ]
+     }
+    },
+    {
+     "tip": "Not sure? Use **Tools > Trip prep**: pick the day, the area and the fish, and it lists the rods, rigs and style that fit."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "title": "Guides for each style",
+   "short": "Guides",
+   "blocks": [
+    {
+     "guide": {
+      "id": "trolling",
+      "label": "Trolling and slow trolling"
+     }
+    },
+    {
+     "guide": {
+      "id": "kite-fishing",
+      "label": "Kite fishing"
+     }
+    },
+    {
+     "guide": {
+      "id": "bottom-fishing",
+      "label": "Bottom fishing: anchoring, drifting and rigs"
+     }
+    },
+    {
+     "guide": {
+      "id": "jigging-styles",
+      "label": "Jigging styles compared"
+     }
+    },
+    {
+     "guide": {
+      "id": "slow-pitch",
+      "label": "Slow pitch jigging"
+     }
+    },
+    {
+     "guide": {
+      "id": "deep-dropping",
+      "label": "Deep dropping"
+     }
+    },
+    {
+     "guide": {
+      "id": "live-bait",
+      "label": "Live bait: catch it, keep it, use it"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "id": "trolling",
+ "title": "Trolling and slow trolling",
+ "icon": "🚤",
+ "kind": "style",
+ "summary": "Pulling lures and baits behind the boat: standard trolling for mahi, tuna and sailfish, high-speed trolling for wahoo, and slow-trolling live bait for kings and wahoo",
+ "updated": "2026-12-20",
+ "sources": {
+  "fs_blackfin": {
+   "title": "Florida Sportsman: Blackfin tuna fishing strategies",
+   "url": "https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693",
+   "type": "magazine"
+  },
+  "fs_hs_wahoo": {
+   "title": "Florida Sportsman: High-speed wahoo tactics (Steve Grant, off Jacksonville)",
+   "url": "https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950",
+   "type": "magazine"
+  },
+  "fs_kings_pogy": {
+   "title": "Florida Sportsman: Bunker busters (Capt. Terry Lacoss, NE Florida kings)",
+   "url": "https://www.floridasportsman.com/editorial/bunker-busters/398221",
+   "type": "magazine"
+  },
+  "fs_stinger": {
+   "title": "Florida Sportsman: Easy stinger rigs (kingfish)",
+   "url": "https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197",
+   "type": "magazine"
+  },
+  "ist_mahi": {
+   "title": "In The Spread: Mahi-mahi fishing tackle guide",
+   "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168",
+   "type": "magazine"
+  },
+  "ist_wahoo": {
+   "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin",
+   "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376",
+   "type": "magazine"
+  },
+  "proj_trolling": {
+   "title": "Project trolling library (speeds, depths, water temps by area and month), kept in data/tackle.json",
+   "url": "https://github.com/samhawkins29/hotspot-fishing-map/blob/main/data/tackle.json",
+   "type": "project"
+  },
+  "rigbook": {
+   "title": "Samuel's Rig Book (rig drawings, step-by-step)",
+   "url": "https://samhawkins29.github.io/Rig-Book/",
+   "type": "project"
+  }
+ },
+ "sections": [
+  {
+   "id": "where",
+   "title": "Where to troll",
+   "short": "Where",
+   "blocks": [
+    {
+     "list": [
+      "Weedlines, floating debris and birds (mahi, tuna).",
+      "Temperature and color breaks: check the water temp and chlorophyll layers on the map.",
+      "Ledges, wrecks and live bottom in 100-250 ft for wahoo and kings; the trolling route on the map draws a line for you."
+     ],
+     "src": [
+      "ist_mahi",
+      "fs_hs_wahoo",
+      "proj_trolling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standard",
+   "title": "Standard trolling (rigged baits and lures)",
+   "short": "Standard",
+   "blocks": [
+    {
+     "list": [
+      "Speed: about 5-8 kt so ballyhoo swim, not spin.",
+      "Spread: 4-7 lines staggered at different distances so they do not cross; small lures and feathers long, a teaser or bird ahead.",
+      "Baits: rigged ballyhoo, plain or with a skirt; feathers and small chuggers for school mahi and blackfin.",
+      "On a mahi strike, keep one fish in the water: the school stays with it, then pitch baits to the others."
+     ],
+     "src": [
+      "ist_mahi",
+      "fs_blackfin"
+     ]
+    },
+    {
+     "rigs": [
+      "ballyhoo_troll",
+      "troll_lures",
+      "skirted-ballyhoo-circle-hook-mono"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hst",
+   "title": "High-speed trolling for wahoo",
+   "short": "High speed",
+   "blocks": [
+    {
+     "p": "Off Jacksonville in winter, boats run heavy skirted lures on wire behind 32-64 oz trolling leads at 15-18 kt over the ledge and live bottom. Five lures at 50, 100, 150, 200 and 250 ft, heavier leads on the short lines; slow to 4-5 kt on a strike."
+    },
+    {
+     "rigs": [
+      "hst_wahoo",
+      "high-speed-wahoo",
+      "nomad-dtx-trolling"
+     ],
+     "src": [
+      "fs_hs_wahoo",
+      "rigbook"
+     ]
+    },
+    {
+     "tip": "Trip prep shows the trolling speed, bottom depth and water temp for your fish, area and month."
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "title": "Slow-trolling live bait",
+   "short": "Slow troll",
+   "blocks": [
+    {
+     "p": "Drag live pogies, blue runners or small bonito at a walking pace, or bump the engine in and out of gear. In NE Florida, big wahoo and kings come on live bait over live bottom; kings take pogies 30-80 ft back on stinger rigs."
+    },
+    {
+     "rigs": [
+      "kingfish_stinger",
+      "kingfish-single-treble-stinger-miller"
+     ],
+     "src": [
+      "fs_kings_pogy",
+      "fs_stinger",
+      "ist_wahoo"
+     ]
+    },
+    {
+     "guide": {
+      "id": "live-bait",
+      "label": "Live bait: catch it, keep it, use it"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "fwc": true
+    }
+   ]
+  }
+ ]
+}

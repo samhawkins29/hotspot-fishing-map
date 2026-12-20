@@ -11,7 +11,15 @@ Check: `node dev/guides-check.mjs`.
 | Guide | File | Thread |
 |---|---|---|
 | Live bait: catch it, keep it, use it | `data/guides/live-bait.json` | live bait guide (PR adding Guides) |
-| Fishing styles, slow pitch, jigging styles, bottom fishing, deep dropping, trolling, kite fishing | `data/guides/<id>.json` | Rig Book thread (separate PR) |
+| Ways to fish (overview table of every style) | `data/guides/fishing-styles.json` | Rig Book thread (PR 62) |
+| Slow pitch jigging | `data/guides/slow-pitch.json` | Rig Book thread (PR 62) |
+| Jigging styles compared (speed, flutter, slow pitch, casting, bucktails) | `data/guides/jigging-styles.json` | Rig Book thread (PR 62) |
+| Bottom fishing: anchoring, drifting and rigs | `data/guides/bottom-fishing.json` | Rig Book thread (PR 62) |
+| Deep dropping | `data/guides/deep-dropping.json` | Rig Book thread (PR 62) |
+| Trolling and slow trolling | `data/guides/trolling.json` | Rig Book thread (PR 62) |
+| Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
+
+Trip prep links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
 
 ## Format
 

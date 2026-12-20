@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v47-livebait-4';
+const VERSION = 'v48-rigsizes-3';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -98,6 +98,13 @@ const CORE_DATA = [
   'data/tackle.json',
   'data/guides/index.json',
   'data/guides/live-bait.json',
+  'data/guides/fishing-styles.json',
+  'data/guides/slow-pitch.json',
+  'data/guides/jigging-styles.json',
+  'data/guides/bottom-fishing.json',
+  'data/guides/deep-dropping.json',
+  'data/guides/trolling.json',
+  'data/guides/kite-fishing.json',
   'data/expert-tips.json',
   'data/community-tips.json',
   'data/tip-grades.json',

@@ -6,7 +6,7 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, MAX_FISH } from '../js/tripprep-engine.js';
 import { RigDiagram } from '../js/rigbook-diagram.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
@@ -29,6 +29,29 @@ const checkRefs = (where, o) => {
 for (const [k, v] of Object.entries(kb.species)) { checkRefs(`fish ${k}`, v); if (v.profile && !kb.profiles[v.profile]) fail(`fish ${k}: unknown profile ${v.profile}`); }
 for (const [k, v] of Object.entries(kb.profiles)) checkRefs(`profile ${k}`, v);
 for (const [k, v] of Object.entries(kb.rigs)) { checkRefs(`rig ${k}`, v); if (!v.parts?.length || !v.steps?.length) fail(`rig ${k}: needs parts and steps`); if (!(v.sources || []).length) fail(`rig ${k}: no source`); }
+// Rig sizes: matched hook, leader, line and weight per size; fish and sources must exist
+for (const [k, v] of Object.entries(kb.rigs)) {
+  if (!v.sizes) continue;
+  const ids = new Set();
+  for (const s of v.sizes) {
+    if (!s.id || !s.label || !s.parts?.length) fail(`rig ${k}: size needs id, label and parts`);
+    if (ids.has(s.id)) fail(`rig ${k}: duplicate size ${s.id}`);
+    ids.add(s.id);
+    for (const f of s.fish || []) if (!ruleIds.includes(f)) fail(`rig ${k} size ${s.id}: unknown fish ${f}`);
+    checkRefs(`rig ${k} size ${s.id}`, s);
+    if (!(s.sources || []).length) fail(`rig ${k} size ${s.id}: no source`);
+  }
+  if (v.default_size && !ids.has(v.default_size)) fail(`rig ${k}: default_size ${v.default_size} is not a size`);
+}
+const chickenRig = { id: 'chicken', ...kb.rigs.chicken };
+if (pickSize(chickenRig, 'black_sea_bass')?.id !== 'light') fail('sea bass should get the light chicken rig');
+if (pickSize(chickenRig, 'red_snapper')?.id !== 'standard') fail('chicken rig default should be standard');
+if (pickSize(chickenRig, 'black_sea_bass', { 'black_sea_bass:chicken': 'heavy' })?.id !== 'heavy') fail('picked size should win');
+const sized = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ['black_sea_bass', 'red_snapper'], sizes: { 'red_snapper:knocker_heavy': 'finesse' } });
+if (!sized.fish[0].rigs.find((r) => r.id === 'chicken')?.parts.some((x) => /1\/0-2\/0/.test(x))) fail('sea bass chicken rig should show 1/0-2/0 hooks');
+if (sized.fish[1].rigs.find((r) => r.id === 'knocker_heavy')?.size !== 'finesse') fail('picked knocker size not used');
+console.log(`rig sizes: ${Object.values(kb.rigs).filter((r) => r.sizes).length} rigs with ${Object.values(kb.rigs).reduce((a, r) => a + (r.sizes?.length || 0), 0)} sizes`);
+
 for (const [k, v] of Object.entries(kb.setups)) { checkRefs(`setup ${k}`, v); for (const f of ['rod', 'reel', 'line', 'leader']) if (!v[f]) fail(`setup ${k}: missing ${f}`); }
 
 // No legal limits typed into tackle text (inches, bag counts, season dates)

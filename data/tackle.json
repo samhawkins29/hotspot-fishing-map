@@ -287,7 +287,77 @@
    "sources": [
     "fs_top10rigs",
     "fs_flounder_rigs"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "inshore",
+     "label": "Inshore",
+     "for": "Flounder, sheepshead and trout around docks, jetties and channels",
+     "fish": [
+      "southern_flounder",
+      "gulf_flounder",
+      "sand_seatrout",
+      "sheepshead"
+     ],
+     "parts": [
+      "15-20 lb braid main line",
+      "1/2-1 oz egg sinker",
+      "Barrel swivel (about 35 lb)",
+      "12-18 in of 15-25 lb fluorocarbon",
+      "1/0-2/0 short-shank hook (circle for reef fish)"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_flounder_rigs",
+      "proj_sheepshead_ne",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "mid",
+     "label": "Redfish and drum",
+     "for": "Reds, black drum and cobia on crabs or cut bait in passes and channels",
+     "fish": [
+      "cobia",
+      "red_drum",
+      "black_drum"
+     ],
+     "parts": [
+      "30-50 lb braid main line",
+      "2-4 oz egg sinker",
+      "Barrel swivel (about 50 lb)",
+      "3-4 ft of 30-40 lb fluorocarbon",
+      "3/0-7/0 circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_redfish",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "deep",
+     "label": "Deep reef",
+     "for": "Muttons and snapper on deep patch reefs with live pilchards",
+     "fish": [
+      "mutton_snapper",
+      "red_snapper"
+     ],
+     "parts": [
+      "30 lb main line",
+      "4-8 oz egg sinker",
+      "Barrel swivel (150 lb class)",
+      "30 ft of 40-50 lb fluorocarbon",
+      "2/0 octopus or circle hook (4/0-6/0 for bigger baits)"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_top10rigs",
+      "rigbook"
+     ]
+    }
+   ],
+   "default_size": "mid"
   },
   "knocker_heavy": {
    "name": "Knocker rig (heavy)",
@@ -307,7 +377,57 @@
    "basis": "sourced",
    "sources": [
     "fs_top10rigs"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "finesse",
+     "label": "Light",
+     "for": "Wary snapper in clear water, cut or small live bait",
+     "fish": [
+      "gray_snapper",
+      "mutton_snapper",
+      "yellowtail_snapper",
+      "lane_snapper"
+     ],
+     "parts": [
+      "20-30 lb fluorocarbon leader, 4-15 ft",
+      "Swivel",
+      "1/2-2 oz egg sinker sliding on the leader",
+      "4/0-5/0 circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "rigbook"
+     ]
+    },
+    {
+     "id": "heavy",
+     "label": "Heavy",
+     "for": "Big snapper and grouper on live bait, hard current",
+     "fish": [
+      "red_snapper",
+      "cubera_snapper",
+      "gag",
+      "red_grouper",
+      "black_grouper",
+      "scamp",
+      "yellowfin_grouper",
+      "goliath_grouper"
+     ],
+     "parts": [
+      "20-30 ft of 60-80 lb mono leader",
+      "Swivel",
+      "4-8 oz egg sinker sliding on the leader",
+      "6/0-9/0 circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_top10rigs",
+      "rigbook"
+     ]
+    }
+   ],
+   "default_size": "heavy"
   },
   "knocker_light": {
    "name": "Knocker rig (light)",
@@ -347,7 +467,71 @@
    "sources": [
     "fs_top10rigs",
     "fs_trigger"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "light",
+     "label": "Light",
+     "for": "Sea bass, porgy, grunts, triggers and beeliners on nearshore and mid-depth reefs",
+     "fish": [
+      "black_sea_bass",
+      "white_grunt",
+      "red_porgy",
+      "gray_triggerfish",
+      "queen_triggerfish",
+      "vermilion_snapper",
+      "lane_snapper",
+      "red_hind",
+      "rock_hind",
+      "atlantic_spadefish"
+     ],
+     "parts": [
+      "30-40 lb mono",
+      "Two or three dropper loops (or three-way swivels) about 16-18 in apart, 4-6 in droppers",
+      "1/0-2/0 circle hooks",
+      "2-4 oz bank sinker nearshore; heavier (up to about 8 oz) on deeper reefs"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_trigger",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "for": "Mixed reef fish in about 60-120 ft",
+     "fish": [],
+     "parts": [
+      "60 lb mono",
+      "Two three-way swivels (100 lb+) about 36 in apart, 18 in droppers",
+      "4/0-5/0 circle hooks",
+      "6-12 oz bank or teardrop sinker on a loop"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_top10rigs"
+     ]
+    },
+    {
+     "id": "heavy",
+     "label": "Heavy",
+     "for": "Bigger snapper, deep reefs or hard current",
+     "fish": [],
+     "parts": [
+      "80 lb mono",
+      "Two three-way swivels (100 lb+) about 36 in apart, 18 in droppers",
+      "6/0-8/0 circle hooks",
+      "12-24 oz sinker, enough to hold bottom"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_top10rigs",
+      "rigbook"
+     ]
+    }
+   ],
+   "default_size": "standard"
   },
   "grouper_slider": {
    "name": "Sliding-sinker grouper rig",
@@ -367,7 +551,75 @@
    "basis": "sourced",
    "sources": [
     "fs_grouper_pros"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "small_bait",
+     "label": "Small bait",
+     "for": "Pilchards, threadfin and herring",
+     "fish": [],
+     "parts": [
+      "100 lb main line",
+      "8 oz egg sinker on the main line",
+      "400 lb swivel",
+      "5-6 ft of 100 lb mono",
+      "5/0 circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_grouper_pros",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "big_bait",
+     "label": "Big bait",
+     "for": "Pinfish, goggle-eyes and blue runners (bridled) for big grouper",
+     "fish": [
+      "gag",
+      "red_grouper",
+      "black_grouper",
+      "scamp",
+      "yellowfin_grouper",
+      "cubera_snapper",
+      "goliath_grouper",
+      "almaco_jack"
+     ],
+     "parts": [
+      "100 lb main line",
+      "10-12 oz egg sinker on the main line",
+      "400 lb swivel",
+      "5-6 ft of 100 lb mono",
+      "9/0 circle hook, bait bridled with Dacron or a tie-wrap"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_grouper_pros",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "amberjack",
+     "label": "Amberjack",
+     "for": "Big amberjack on deep wrecks with big live baits",
+     "fish": [
+      "greater_amberjack"
+     ],
+     "parts": [
+      "150-200 lb main line",
+      "8 oz egg sinker (heavier in current)",
+      "200 lb+ ball-bearing swivel",
+      "4-12 ft of 200 lb mono (or 80-100 lb fluorocarbon)",
+      "7/0-9/0 circle hook (12/0-14/0 for big baits)"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_amberjack",
+      "rigbook"
+     ]
+    }
+   ],
+   "default_size": "big_bait"
   },
   "long_leader_3way": {
    "name": "Long-leader three-way rig",
@@ -526,7 +778,51 @@
    "sources": [
     "fs_surf_rigs",
     "fs_top10rigs"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "calm",
+     "label": "Calm surf",
+     "for": "Pompano, whiting and croaker on fleas, clams and shrimp",
+     "fish": [
+      "florida_pompano",
+      "southern_kingfish",
+      "gulf_kingfish",
+      "northern_kingfish",
+      "atlantic_croaker",
+      "spot"
+     ],
+     "parts": [
+      "34-40 in of 20 lb mono with two 4-6 in snoods 18-20 in apart",
+      "1/0-2/0 circle hooks",
+      "3 oz pyramid sinker"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_surf_rigs",
+      "fs_top10rigs"
+     ]
+    },
+    {
+     "id": "rough",
+     "label": "Rough surf",
+     "for": "Big surf or cut and whole baitfish for blues and reds",
+     "fish": [
+      "bluefish"
+     ],
+     "parts": [
+      "34-40 in of 20 lb mono with two 4-6 in snoods 18-20 in apart",
+      "3/0-5/0 circle hooks",
+      "5-6 oz sputnik sinker"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_surf_rigs",
+      "fs_top10rigs"
+     ]
+    }
+   ],
+   "default_size": "calm"
   },
   "pompano_jig": {
    "name": "Pompano jig",
@@ -685,7 +981,48 @@
    "sources": [
     "fs_blackfin",
     "ist_mahi"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "small",
+     "label": "Small baits",
+     "for": "Pilchards and sardines for blackfin, school mahi and little tunny",
+     "fish": [
+      "blackfin_tuna",
+      "little_tunny",
+      "dolphinfish",
+      "rainbow_runner"
+     ],
+     "parts": [
+      "3-6 ft of 30 lb fluorocarbon",
+      "2/0-4/0 short-shank J or small circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_blackfin",
+      "ist_mahi"
+     ]
+    },
+    {
+     "id": "big",
+     "label": "Big baits",
+     "for": "Goggle-eyes, runners and big sardines for yellowfin, bull mahi and pompano jacks",
+     "fish": [
+      "yellowfin_tuna",
+      "african_pompano"
+     ],
+     "parts": [
+      "3-6 ft of 50 lb fluorocarbon",
+      "5/0 live-bait or circle hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_blackfin",
+      "ist_mahi"
+     ]
+    }
+   ],
+   "default_size": "small"
   },
   "chunk": {
    "name": "Chunk bait",
@@ -799,7 +1136,69 @@
    "basis": "sourced",
    "sources": [
     "fs_tilefish"
-   ]
+   ],
+   "sizes": [
+    {
+     "id": "hand",
+     "label": "Hand crank",
+     "for": "About 250-500 ft on a manual reel (bluelines, upper slope)",
+     "fish": [
+      "blueline_tilefish"
+     ],
+     "parts": [
+      "50-80 lb braid main line",
+      "10-12 ft of 80-100 lb mono or fluorocarbon with two dropper loops",
+      "8/0 circle hooks with glow squid skirts or a light",
+      "16-36 oz sinker on a surgeon's loop"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sws_blueline",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "electric",
+     "label": "Electric",
+     "for": "About 500-1,000 ft on an electric reel (golden tilefish, snowy grouper)",
+     "fish": [
+      "golden_tilefish",
+      "snowy_grouper",
+      "yellowedge_grouper",
+      "queen_snapper",
+      "silk_snapper",
+      "blackfin_snapper"
+     ],
+     "parts": [
+      "80-130 lb braid main line",
+      "130-200 lb backbone with three dropper loops or three-way swivels, 18-24 in apart",
+      "8/0-9/0 circle hooks; a deep-drop light at the top",
+      "2-6 lb weight"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_tilefish",
+      "rigbook"
+     ]
+    },
+    {
+     "id": "heavy",
+     "label": "Heavy current",
+     "for": "Deep water with strong current",
+     "fish": [],
+     "parts": [
+      "80 lb hollow-core braid with a 150 lb wind-on leader",
+      "300 lb backbone with four three-way swivels about 20 in apart",
+      "9/0 circle hooks; a flashing light at the top",
+      "3-8 lb weight"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "rigbook"
+     ]
+    }
+   ],
+   "default_size": "electric"
   },
   "sword_rig": {
    "name": "Daytime swordfish rig",
@@ -4229,6 +4628,18 @@
    "type": "project",
    "title": "Hot spot rules: per-fish technique notes (data/hotspot-rules.json), each fish lists its own sources",
    "url": ""
+  },
+  {
+   "id": "rigbook",
+   "type": "project",
+   "title": "Samuel's Rig Book: sourced rig specs (vermilion chicken rig, Maisano trigger rig, knocker, Goodwin grouper rig, amberjack rig, deep-drop rigs, Rowley mutton rig, Carolina crab rig)",
+   "url": "https://samhawkins29.github.io/Rig-Book/"
+  },
+  {
+   "id": "sws_blueline",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: How to catch blueline tilefish",
+   "url": "https://www.saltwatersportsman.com/how-to-catch-blueline-tilefish/"
   }
  ]
 }
