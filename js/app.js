@@ -18,6 +18,7 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
+import { initViews } from './views.js';
 
 showSafetyNote();
 
@@ -600,6 +601,55 @@ function buildPanel() {
 }
 
 // ---------------------------------------------------------------------------
+// Map views (Tools > Views): presets per kind of fishing plus views the user saves
+// ---------------------------------------------------------------------------
+function viewItems() {
+  return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
+}
+function viewState() {
+  const layers = {};
+  for (const l of LAYERS) if (l.id !== 'chart') layers[l.id] = { on: l.on, opacity: l.opacity };
+  for (const it of viewItems()) if (it.id !== 'filled') layers[it.id] = { on: !!it.on, opacity: it.opacity };
+  const c = map.getCenter();
+  return {
+    basemap: basemap?.mode || settings.basemap.mode, overlay: settings.basemap.overlay, layers,
+    species: hotspots ? (hotspots.item.on ? hotspots.selected : []) : null,
+    camera: { center: [+c.lng.toFixed(4), +c.lat.toFixed(4)], zoom: +map.getZoom().toFixed(2) },
+  };
+}
+async function applyViewState(v, { camera = false } = {}) {
+  if (!v) return;
+  if (camera && v.camera?.center) map.jumpTo({ center: v.camera.center, zoom: v.camera.zoom });
+  if (typeof v.overlay === 'number') settings.basemap.overlay = v.overlay;
+  if (v.basemap) setBasemap(v.basemap); else syncChart();
+  const L = v.layers || {};
+  for (const l of LAYERS) {
+    const s = L[l.id];
+    if (l.id === 'chart' || !s) continue;
+    l.on = !!s.on;
+    if (typeof s.opacity === 'number') l.opacity = s.opacity;
+    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+    applyLayer(l); persistLayer(l);
+  }
+  // fish first, so the trolling route plans for the right fish
+  if (hotspots && Array.isArray(v.species)) {
+    await hotspots.setSelected(v.species);
+    hotspots.item.setOn(v.species.length > 0);
+  }
+  for (const it of viewItems()) {
+    const s = L[it.id];
+    if (!s) continue;
+    if (typeof s.opacity === 'number' && s.opacity !== it.opacity) it.setOpacity(s.opacity);
+    if (!!s.on !== !!it.on) it.setOn(!!s.on);
+  }
+  buildPanel();
+  syncQuick();
+}
+const views = initViews({ capture: viewState, apply: applyViewState, hotspots: () => hotspots, map });
+function openViews() { togglePanel('layers-panel', false); views.open(); }
+$('#tm-views')?.addEventListener('click', () => { closeMenus(); openViews(); });
+
+// ---------------------------------------------------------------------------
 // Panels and buttons
 // ---------------------------------------------------------------------------
 function togglePanel(id, force) {
@@ -941,4 +991,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState };

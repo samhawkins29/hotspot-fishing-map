@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v24-water-outline-1';
+const VERSION = 'v25-water-outline-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -46,6 +46,7 @@ const SHELL_FILES = [
   'js/conditions.js',
   'js/closed-seasons.js',
   'js/fishrules.js',
+  'js/views.js',
   'js/watermask.js',
   'css/hotspots.css',
   'manifest.webmanifest',
