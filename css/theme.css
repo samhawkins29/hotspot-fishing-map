@@ -159,6 +159,14 @@
   --muted: var(--text-2);
 }
 
+/* Rig Book drawings (trip prep): the Rig Book's own part colors, the same in every theme, drawn on a dark panel */
+:root {
+  --rig-bg: #05080c; --rig-text: #ffffff; --rig-muted: #b8c4cc;
+  --rig-braid: #ffd400; --rig-mono: #4dfcff; --rig-fluoro: #66ff99; --rig-wire: #e6e6e6; --rig-metal: #ffffff;
+  --rig-lead: #c9d3dc; --rig-bead: #ff5c8a; --rig-hook: #ff9e3d; --rig-cord: #ffd9a0; --rig-jig: #ff5cf0;
+  --rig-lure: #ff7b5c; --rig-light: #fff36b; --rig-knot: #ffffff; --rig-float: #ff6b6b;
+}
+
 :root[data-theme="sun"] body { font-weight: var(--weight-body); }
 
 /* Theme switch (filled into #theme-slot by js/theme.js) */

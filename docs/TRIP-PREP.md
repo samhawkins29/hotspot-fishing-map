@@ -50,6 +50,36 @@ project's own NE Florida sheepshead, flounder and seatrout research and trolling
 facts (sizes, weights, methods) are used, in our own words; nothing is copied wholesale and no paid or no-reuse
 source (FishTrack, Navionics, divespots) is used.
 
+## Rig Book rigs (optional)
+
+Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) (repo `samhawkins29/Rig-Book`, a rig diagram app for
+Meta Ray-Ban Display glasses, phone and iPad) is the source of truth for these rigs. `tools/import_rigbook.py` copies
+it into `data/rigbook.json` and wraps its drawing code (`js/symbols.js` + `js/diagram.js`) as `js/rigbook-diagram.js`.
+Re-run it whenever the Rig Book changes:
+
+```
+python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mjs
+```
+
+- **Which rigs:** rigs whose Rig Book regions include `gulf`, `south-atlantic` or `florida-keys`, plus Samuel's own
+  rigs (`origin: samuel`). Gulf rigs show in SW, Big Bend and Panhandle; South Atlantic rigs in NE, ECF, SE and Keys;
+  Keys rigs in Keys and SE. Mid-Atlantic, Northeast, Pacific and Bahamas-only rigs are left out (38 of 61 come in).
+- **Which fish:** the Rig Book's free-text targets map to our fish ids in `TARGETS` in the script; unmatched targets
+  (barrelfish, blackbelly rosefish, "small reef fish") print when it runs. Samuel's Nomad DTX and slow pitch jig name
+  no fish in the Rig Book yet, so `SAMUEL_TARGETS` holds our guess (DTX: wahoo, kings; slow pitch: amberjack, almaco,
+  gag, red grouper, scamp, red snapper) and the card says so. Replace it once Samuel names the fish.
+- **What shows:** under each fish, "From the Rig Book" lists up to 3 rigs (`rigBookFor()` in the engine): Samuel's own
+  first, then rigs where this fish is the main target, popular before captain before advanced. Each card has the Rig
+  Book drawing (on a dark panel, the Rig Book's own part colors, `--rig-*` tokens in `css/theme.css`), the parts top to
+  bottom with sizes ("not set" where the Rig Book has no value yet), the knots, who it's from, notes, where sources
+  differ, sources, and a **Step through in Rig Book** link. Print gets one line per rig with the known sizes. The pack
+  list includes them.
+- **Trust:** Rig Book rigs are Samuel's own curated content, so they are not graded like community tips. Researched rigs
+  keep their source links and "sources differ" notes; captains get the no-endorsement line.
+- **Left out:** per-part notes and the Rig Book's fish photos (keeps the rundown short and offline). Sentences with
+  size, bag or season limits are dropped on import (limits come only from `data/fish-rules.json`); the check also
+  scans `data/rigbook.json` for limit text.
+
 ## Captain tips (optional)
 
 If `data/expert-tips.json` (captain and expert tips library, PR 53, see `docs/EXPERT-TIPS.md`) is present, each fish
@@ -68,7 +98,8 @@ trip date. A saved trip older than today is ignored and the planner starts on to
 ## Known gaps
 
 - No weather or sea forecast in the rundown (no offline source); the night-before list says to check it.
-- Knots are named but not illustrated. FWC's fishing basics page has knot how-tos.
+- Knots are named but not illustrated here. The Rig Book has step-by-step knot drawings (`data/knots.json`
+  there); "Step through in Rig Book" reaches them.
 - Tackle is not yet split by region beyond the trolling library and technique notes (for example Panhandle vs Keys
   grouper leaders). Add `regions` notes on a fish when a source shows a real difference.
 - Fish added later to the hot spot rules need a tackle entry (the check fails until they have one).

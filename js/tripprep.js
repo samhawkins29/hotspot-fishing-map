@@ -4,7 +4,8 @@
 //
 // Knowledge base: data/tackle.json (sources listed per rig, setup and fish). Fish seasons, water temps,
 // depths and technique notes come from data/hotspot-rules.json. Limits come only from the daily
-// FWC/NOAA copy (js/fishrules.js). Everything works offline once the files are cached.
+// FWC/NOAA copy (js/fishrules.js). Rig Book rigs (drawings, parts, knots) come from data/rigbook.json, copied
+// from Samuel's Rig Book by tools/import_rigbook.py. Everything works offline once the files are cached.
 //
 // initTripPrep({ map, hotspots }) -> { open(), close(), toggle() }
 // The planned trip is saved in localStorage 'hotspot.tripprep.v1' and announced with a 'tripprep'
@@ -12,6 +13,7 @@
 import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady } from './fishrules.js';
 import { moonPhase } from './moon.js';
+import { RigDiagram } from './rigbook-diagram.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,13 +21,15 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
 
-let kbP = null, rulesP = null, tipsP = null;
+let kbP = null, rulesP = null, tipsP = null, bookP = null;
 function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
   // captain tips are optional: the rundown works without them
   if (!tipsP) tipsP = fetch('data/expert-tips.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  return Promise.all([kbP, rulesP, tipsP, fishRulesReady]);
+  // Rig Book rigs (Samuel's rig diagrams) are optional too
+  if (!bookP) bookP = fetch('data/rigbook.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return Promise.all([kbP, rulesP, tipsP, bookP, fishRulesReady]);
 }
 
 function loadTrip() {
@@ -50,6 +54,49 @@ function tipsHTML(tips, printing) {
   if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
   return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${src(t)}</li>`).join('')}</ul>
     <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
+}
+
+const RIG_BOOK = 'https://samhawkins29.github.io/Rig-Book/';
+const partLine = (p, short = false) => {
+  const bits = [p.size, p.length].map((v) => (v === null ? (short ? '' : 'not set') : v)).filter(Boolean);
+  const kind = { braid: 'braid', mono: 'mono', fluoro: 'fluorocarbon', wire: 'wire' }[p.type];
+  const label = kind && !new RegExp(kind.slice(0, 4), 'i').test(p.label) ? `${p.label} (${kind})` : p.label;
+  return `${label}${p.count > 1 ? ` (x${p.count})` : ''}${bits.length ? `: ${bits.join(', ')}` : ''}`;
+};
+const knots = (r) => [...new Set([...(r.connections || []), ...(r.parts || []).flatMap((p) => p.branch?.connections || [])]
+  .map((c) => c.name).filter((n) => n && !/not specified/i.test(n)))];
+function bookDiagram(r) {
+  try { return RigDiagram.overviewSvg(r); } catch (e) { console.warn('rig drawing', r.id, e); return ''; }
+}
+
+/** Rig Book rigs for one fish (diagram, parts, knots, who it's from, link to step through it). */
+function bookRigsHTML(rigs, printing) {
+  if (!rigs?.length) return '';
+  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
+  const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
+  const cards = rigs.map((r) => {
+    const k = knots(r);
+    const more = [
+      r.notes ? `<p>${esc(r.notes)}</p>` : '',
+      r.differ?.length ? `<p><b>Sources differ:</b></p>${list(r.differ)}` : '',
+      r.verified ? `<p class="tp-muted">Checked: ${esc(r.verified)}</p>` : '',
+      sourcesHTML(r.sources || []),
+    ].join('');
+    return `<div class="tp-book">
+      <div class="tp-book-art">${bookDiagram(r)}</div>
+      <div class="tp-book-text">
+        <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
+        ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
+        <ol class="tp-list tp-book-parts">${r.parts.map((p) => `<li>${esc(partLine(p))}</li>`).join('')}</ol>
+        ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
+        ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
+        ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
+        <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
+      </div>
+    </div>`;
+  }).join('');
+  const capt = rigs.some((r) => r.captain && r.origin !== 'samuel') ? ' Captains are credited for the rig they published; they have not reviewed or endorsed this app.' : '';
+  return `<h4>From the Rig Book</h4>${cards}<p class="tp-muted">Rig drawings from Samuel's Rig Book. "Not set" means the size isn't pinned down yet.${capt}</p>`;
 }
 
 /** One fish's section of the rundown. */
@@ -77,6 +124,7 @@ function fishHTML(f, region, printing) {
     ${troll ? `<h4>Trolling plan for this area and month</h4><ul class="tp-list">${troll}</ul>${printing && timing ? `<p class="tp-inline"><b>When:</b> ${esc(timing)}</p>` : ''}` : ''}
     ${rods}
     ${rigs ? `<h4>Rigs to tie</h4>${rigs}` : ''}
+    ${bookRigsHTML(f.bookRigs, printing)}
     ${block('Bait', f.baits)}
     ${block('Lures', f.lures)}
     ${block('What else people use', f.variations)}
@@ -101,7 +149,7 @@ export function rundownHTML(r, { printing = false } = {}) {
   const moon = moonPhase(new Date(r.dateObj.getFullYear(), r.dateObj.getMonth(), r.dateObj.getDate(), 12));
   const p = r.pack;
   const packRods = p.rods.map((s) => `<li><b>${esc(s.name)}</b> (${esc(s.for.join(', '))}): ${printing ? `${esc(s.rod)}; ${esc(s.reel)}; ` : ''}${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
-  const packRigs = p.rigs.map((x) => `<li><b>${esc(x.name)}</b> (${esc(x.for.join(', '))})</li>`).join('');
+  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b> (${esc(x.for.join(', '))})</li>`).join('');
   const checklist = document.getElementById('tm-checklist') ? '<button type="button" class="tp-btn" data-tp-checklist>Open the boat checklist</button>' : '';
   return `<div class="tp-doc">
     <header class="tp-head">
@@ -128,7 +176,7 @@ export function rundownHTML(r, { printing = false } = {}) {
 }
 
 export function initTripPrep({ map, hotspots }) {
-  let kb = null, rules = null, tips = null, err = '';
+  let kb = null, rules = null, tips = null, book = null, err = '';
   const saved = loadTrip();
   let trip = saved || { date: tomorrow(), region: null, fish: [], kind: null };
 
@@ -190,7 +238,7 @@ export function initTripPrep({ map, hotspots }) {
     if (err) body = `<p class="warn">${esc(err)}</p>`;
     else if (!kb) body = '<p class="rp-busy">Loading tackle notes…</p>';
     else {
-      const r = buildRundown(kb, rules, trip, tips);
+      const r = buildRundown(kb, rules, trip, tips, book);
       body = pickerHTML() + (r.fish.length
         ? `<div class="tp-actions"><button type="button" class="tp-btn tp-print" data-tp-print>Print or save as PDF</button><button type="button" class="tp-btn" data-tp-clear>Start over</button></div><div class="tp-out" aria-live="polite">${rundownHTML(r)}</div>`
         : '<p class="tp-empty">Pick a fish to see your rundown.</p>');
@@ -205,7 +253,7 @@ export function initTripPrep({ map, hotspots }) {
   async function ensure() {
     if (kb) return;
     try {
-      [kb, rules, tips] = await loadData();
+      [kb, rules, tips, book] = await loadData();
       err = '';
       if (!trip.region || !rules.regions.some((r) => r.id === trip.region)) trip.region = defaultRegion();
       if (!trip.kind || !kb.kinds[trip.kind]) trip.kind = 'offshore';
@@ -217,7 +265,7 @@ export function initTripPrep({ map, hotspots }) {
   }
 
   function print() {
-    const r = buildRundown(kb, rules, trip, tips);
+    const r = buildRundown(kb, rules, trip, tips, book);
     let box = document.getElementById('trip-print');
     if (!box) { box = document.createElement('div'); box.id = 'trip-print'; document.body.appendChild(box); }
     box.innerHTML = rundownHTML(r, { printing: true });
