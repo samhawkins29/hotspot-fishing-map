@@ -67,7 +67,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain tips (2026-12-20, [EXPERT-TIPS.md](../EXPERT-TIPS.md)): Capt. Chad Starling (Jacksonville) uses a 3-way rig with 4-5 ft of 80-150 lb leader and an 8/0 circle, and drifts a bait back in the chum for big fish riding up off the bottom. A 2020 Sipler report lists a 200 lb leader and 10/0 hook under a float, which looks mis-tagged and is held out of trip prep.
 
 <!-- live:start -->
 ## Live values in the app

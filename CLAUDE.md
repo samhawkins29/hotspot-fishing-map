@@ -48,6 +48,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
+| [docs/EXPERT-TIPS.md](docs/EXPERT-TIPS.md) | Captain and expert tips library (`data/expert-tips.json`): schema, credit rules, captain roster by city, ongoing back-check |
 | [README.md](README.md) | User-facing feature list and rebuild commands |
 | [terms.html](terms.html) | Terms of Use, disclaimer, privacy notice |
 
@@ -60,10 +61,10 @@ js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspo
            cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
-           contours.json, regulations.json, fish-rules.json (daily job), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
+           contours.json, regulations.json, fish-rules.json (daily job), expert-tips.json (captain tips library), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), build_species_docs.py, science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), build_species_docs.py, science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -78,6 +79,7 @@ node dev/hotspot-checks.mjs                     # engine sanity numbers
 node dev/route-check.mjs                        # route planner rules (wahoo band, floors, length)
 node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it's in season
 node dev/catchlog-check.mjs                     # catch log exports and merge tool
+python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.

@@ -57,7 +57,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain tips (2026-12-20, [EXPERT-TIPS.md](../EXPERT-TIPS.md)): Jacksonville wahoo anglers run 16.5 kn straight lines (Maire) and keep to water no warmer than 75 F on small breaks (Lacovara), which fits the app. George Poveromo prefers 10-15 kn, slower than the app's "14-18 kn" text; a wording change to about 12-18 kn is proposed, not made. Harry Vernon trolls 80-400 ft off Miami, wider than the Jax-tuned 120-300 ft route band.
 
 <!-- live:start -->
 ## Live values in the app

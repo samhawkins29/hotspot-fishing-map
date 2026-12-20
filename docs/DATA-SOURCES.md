@@ -47,6 +47,13 @@ v2 (2026-12-18): 10,741 points (artificial reef, wreck, obstruction, natural bot
 confidence, material, history, and `regulated_areas` / `regulation_note` for points inside one of 103 official closed or
 regulated areas. 20,096 hard bottom polygons. Survey station positions are rounded to ~1 km by the publisher.
 
+## Captain and expert tips
+
+`data/expert-tips.json` holds paraphrased tips from named captains and creators, each linked to a public source
+(captains' sites and reports, magazine articles, podcast pages, video descriptions). Not used for scoring. YouTube pages
+and captions are blocked from the build environment (captcha). Rules for credit, permission and back-checks:
+[EXPERT-TIPS.md](EXPERT-TIPS.md).
+
 ## Off limits
 
 - FishTrack, Garmin/ActiveCaptain servers, Navionics, any paid service or paid spot list: never scraped or copied.
