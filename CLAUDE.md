@@ -6,7 +6,7 @@ Guide for anyone (human or AI) changing this repo. Read this first, then the doc
 plain HTML, CSS and JavaScript with MapLibre GL JS, no backend server, hosted on GitHub Pages.
 Live: https://samhawkins29.github.io/hotspot-fishing-map/
 
-**Fishing aid only. Not for navigation.** This line stays in the footer, the terms page and every GPX export.
+**Fishing aid only. Not for navigation.** This line stays on the start screen (the "I agree" note), in Settings > Safety note, on the terms page and in every GPX export. There is no always-on footer on the map (Samuel's call, Dec 20).
 
 ## The non-negotiables
 

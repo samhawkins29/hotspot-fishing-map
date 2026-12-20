@@ -11,7 +11,7 @@ It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now c
 
 ## Safety and legal
 
-- **"Fishing aid only. Not for navigation."** in the footer, the launch note, the terms, every hot spot card and every GPX export.
+- **"Fishing aid only. Not for navigation."** on the launch ("I agree") note, in Settings > Safety note, the terms, the route card, every hot spot card and every GPX export. No always-on footer on the map screen (Samuel asked, Dec 20).
 - **Launch note is clickwrap**: "I agree" button plus a link to `terms.html`, acceptance stored on the device (`js/safety.js`).
 - **Terms page** (`terms.html`) opens with the owner's line **"Please don't sue me."** in big bold text, with the full legal
   text intact below it. It is not legal advice; get a lawyer to review it if the app grows or makes money.
