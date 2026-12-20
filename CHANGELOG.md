@@ -34,7 +34,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-20
 
-### 4:30 PM — Guides, starting with live bait ([#63](https://github.com/samhawkins29/hotspot-fishing-map/pull/63))
+### 4:35 PM — Guides, starting with live bait ([#63](https://github.com/samhawkins29/hotspot-fishing-map/pull/63))
 
 New **Tools > Before you go > Guides** sheet that lists how-to guides, one file each in `data/guides/`, with jump-to chips, folded sections and pickers that remember your area and fish. First guide: **Live bait: catch it, keep it, use it**: an honest science check of whether live bait really is the best method (partly: it wins some catch records, ties or loses others, catches smaller fish in one controlled test, and kills more released fish; 9 studies and agency reports cited), when to use it and when not, what to look for (birds, flickers, sounder marks, structure), where bait is in each of the 7 areas by season and how far out to start, sabiki and cast net how-to (hook and net sizes), traps, keeping bait alive, which bait for 18 target fish with rigs from trip prep and the Rig Book, hooking, and FWC bait rules (license, cast net size and species, unregulated limit, Keys sanctuary, live FWC rules for mullet, blue runner, croaker and spot, with the confirm-with-FWC note). Check `dev/guides-check.mjs`; docs `docs/GUIDES.md`. The Rig Book thread adds its fishing-style and jigging guides on the same format in its own PR. SW v46-livebait-3.
 
