@@ -101,7 +101,7 @@ function blockHTML(b, ctx) {
   }
   if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => rulesBlock(id, ctx.picks?.region ?? defaultPick('region', REGIONS))).join('')}</div>`;
   if (b.pick) h += pickHTML(b.pick, ctx);
-  if (b.guide) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
+  if (b.guide && (!ctx.index || ctx.index.has(b.guide.id))) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
   h += srcHTML(b.src, ctx);
   return h;
 }
@@ -160,9 +160,11 @@ export function initGuides({ beforeOpen } = {}) {
     const scroll = sheet.scrollTop;
     if (!keepScroll) sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button><p>Loading…</p>`;
     try {
-      const [g, tackle, book] = await Promise.all([loadGuide(id), loadTackle(), loadBook(), fishRulesReady.catch(() => null)]);
+      const [g, tackle, book, idx] = await Promise.all([loadGuide(id), loadTackle(), loadBook(), loadIndex().catch(() => null), fishRulesReady]);
       if (current !== id) return;
-      sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button>${guideHTML(g, { tackle, book, picks, open: openSecs })}`;
+      // links to guides that aren't in this build are hidden
+      const index = idx ? new Set(idx.guides.map((x) => x.id)) : null;
+      sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button>${guideHTML(g, { tackle, book, index, picks, open: openSecs })}`;
       sheet.scrollTop = keepScroll ? scroll : 0;
     } catch {
       sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button><p>This guide could not load. Open the app once with signal so it is saved for offline.</p>`;
