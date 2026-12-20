@@ -650,6 +650,40 @@
    "owner_review": null
   },
   {
+   "id": "mike_genoun",
+   "name": "Capt. Mike Genoun",
+   "role": "founder of Florida Sport Fishing magazine; creator and host of Florida Sport Fishing TV and Capt. Mike's Rigging Station; seminar speaker",
+   "home_port": "Marathon, FL (Florida Keys)",
+   "known_for": [
+    "wahoo",
+    "mutton_snapper",
+    "yellowtail_snapper",
+    "gray_snapper",
+    "yellowfin_tuna"
+   ],
+   "region_ids": [
+    "KEYS"
+   ],
+   "links": [
+    {
+     "label": "website",
+     "url": "https://floridasportfishing.com/"
+    },
+    {
+     "label": "profile",
+     "url": "https://furunousa.com/en/company/brand_ambassadors/mike_genoun"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Samuel confirmed (2026-12-20) his 'Captain Mike' is the Captain Mike of Florida Sport Fishing TV and magazine. Furuno's ambassador page names Capt. Mike Genoun as founder of Florida Sport Fishing Magazine and creator/host of Florida Sport Fishing TV and Capt. Mike's Rigging Station, based in Marathon; FSF seminar pages name him as presenter.",
+   "city": "keys",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
    "id": "nick_stanczyk",
    "name": "Capt. Nick Stanczyk",
    "role": "charter captain",
@@ -701,8 +735,8 @@
     "status": "not_asked",
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
-   "owner_review": "Before featuring by name: a 2022 Louisiana Wildlife and Fisheries news release reports he was cited for swordfish permit/reporting violations (outcome not stated). https://www.wlf.louisiana.gov/news/buras-charter-guide-cited-for-swordfish-violations",
-   "owner_review_status": "pending"
+   "owner_review": "Before featuring by name: a 2022 Louisiana Wildlife and Fisheries news release reports he was cited for swordfish permit/reporting violations (outcome not stated). https://www.wlf.louisiana.gov/news/buras-charter-guide-cited-for-swordfish-violations Decision 2026-12-20: Samuel chose to show his tips.",
+   "owner_review_status": "done"
   },
   {
    "id": "josh_jorgensen",
@@ -832,7 +866,7 @@
     }
    ],
    "identity_confidence": "medium",
-   "identity_note": "Best match for the owner's 'Captain Mike' who gives seminars: Tampa radio/TV host of Reel Animals, documented giving free seminars (Ferman New Port Richey, July 2019, via WFLA) and a seminar slot at Reel in the Sunshine (Florida Keys). Not tied to 'Florida Sport Fishing' magazine, which names no Captain Mike as staff.",
+   "identity_note": "Tampa radio/TV host of Reel Animals, documented giving free seminars (Ferman New Port Richey, July 2019, via WFLA) and a seminar slot at Reel in the Sunshine (Florida Keys). Not tied to 'Florida Sport Fishing' magazine, which names no Captain Mike as staff. Not the owner's 'Captain Mike' (that is Capt. Mike Genoun, confirmed 2026-12-20).",
    "city": "tampa_bay",
    "permission": {
     "status": "not_asked",
@@ -1302,6 +1336,71 @@
    "note": "Chris Holleman; first printed Dec 2008. Title from URL slug."
   },
   {
+   "id": "src_fsf_mad_for_mango",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "article",
+   "title": "Mad for Mango",
+   "url": "https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html",
+   "publisher": "Florida Sport Fishing",
+   "date": "2015-10-02",
+   "read": "summary",
+   "note": "Byline Capt. Mike Genoun; 2015 limits in the article were left out on purpose."
+  },
+  {
+   "id": "src_fsf_queen_snowy_seminar",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "seminar",
+   "title": "Queen Snapper // Snowy Grouper Seminar - Filmed Live - Florida Sport Fishing TV",
+   "url": "https://www.floridasportfishing.com/queen-snapper-snowy-grouper-seminar---filmed-live---florida-sport-fishing-tv/video_24e40213-96b2-50ab-8f79-e2e6f8b8a28e.html",
+   "publisher": "Florida Sport Fishing TV",
+   "date": null,
+   "read": "title_only",
+   "note": "Video page with no description text; not watched. Good candidate for a pasted transcript."
+  },
+  {
+   "id": "src_fsf_terminal_seminar",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "seminar",
+   "title": "Terminal Tackle Seminar",
+   "url": "https://floridasportfishing.com/terminal-tackle-seminar/",
+   "publisher": "Florida Sport Fishing TV",
+   "date": null,
+   "read": "summary",
+   "note": "Filmed at Chaos Tackle, Pompano Beach. Page lists topics only (line, leader, swivels, hooks, sinkers); the video itself was not watched (YouTube blocked). Good candidate for a pasted transcript."
+  },
+  {
+   "id": "src_fsf_tips_for_tails",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "article",
+   "title": "Tips For Tails",
+   "url": "https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html",
+   "publisher": "Florida Sport Fishing",
+   "date": "2011-07-19",
+   "read": "summary",
+   "note": "Byline Capt. Mike Genoun; read through the fetch tool's summary."
+  },
+  {
+   "id": "src_fsf_welcome_aboard",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "article",
+   "title": "Welcome Aboard!",
+   "url": "https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html",
+   "publisher": "Florida Sport Fishing",
+   "date": "2013-10-11",
+   "read": "summary",
+   "note": "Byline Capt. Mike Genoun (photo caption says FSF Staff). Party-boat primer."
+  },
+  {
    "id": "src_ftw_dock_goliath",
    "expert_ids": [
     "josh_jorgensen"
@@ -1313,6 +1412,19 @@
    "date": null,
    "read": "full",
    "note": "News piece by David Strege about Jorgensen's dock goliath in Destin"
+  },
+  {
+   "id": "src_furuno_genoun",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "website",
+   "title": "Capt. Mike Genoun (Furuno brand ambassador)",
+   "url": "https://furunousa.com/en/company/brand_ambassadors/mike_genoun",
+   "publisher": "Furuno USA",
+   "date": null,
+   "read": "full",
+   "note": "Sponsor profile: identity, home port, electronics use."
   },
   {
    "id": "src_gp_highspeed",
@@ -9376,6 +9488,492 @@
    },
    "depth_ft": null,
    "evidence": "reported",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_ytail_chum",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs (author fishes the Keys)",
+   "months": [],
+   "category": "technique",
+   "summary": "Keep a steady chum slick: about one 7-lb box an hour",
+   "claim": "Run a constant chum slick, homemade or frozen, and plan on roughly one 7-lb block per hour, more in strong current. Skip fine-mesh white chum bags, which hold back a lot of the chum. Small pieces of silversides, sardine, herring or bonito can be added, but don't overfeed.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_ytail_current",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs",
+   "months": [],
+   "category": "location",
+   "summary": "No current carrying the chum away? Move",
+   "claim": "Current spreads the chum and switches yellowtail on. If the slick isn't drifting away from the boat, pick up and find another spot over reef or wreck structure.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_ytail_depth",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs",
+   "months": [],
+   "category": "depth",
+   "summary": "30-ft patch reefs to 200-ft ledges; deeper isn't always better",
+   "claim": "He catches yellowtail near 5 lb anywhere from 30-ft patch reefs to rocky ledges past 200 ft; depth alone doesn't make the bigger fish. On the sounder they show as boxy, irregular marks suspended in the water column.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 30,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "App yellowtail depth range 33-230 ft (core 40-150); his 200-ft ledges sit at the deep edge.",
+    "last_checked": "2026-12-20"
+   }
+  },
+  {
+   "id": "genoun_ytail_freeline",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs",
+   "months": [],
+   "category": "rig",
+   "summary": "Free-line: 4000 spinner, 20-lb braid, 8 ft of 20-lb fluoro, 3/0 short-shank",
+   "claim": "Medium-action spinning rod, 4000-size reel and 20-lb braid, joined to about 8 ft of 20-lb fluorocarbon with a surgeon's knot and a loop knot to a 3/0 short-shank hook. Drift the bait back at the same speed as the chum; trim the leader as it chafes and add a split shot if the bait won't sink.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": "medium-action spinning",
+    "reel": "4000 size",
+    "main_line": "20 lb braid",
+    "leader": "about 8 ft 20 lb fluorocarbon (surgeon's knot)",
+    "hook": "3/0 short-shank, loop knot",
+    "weight": "split shot if needed",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_ytail_knocker",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs",
+   "months": [],
+   "category": "rig",
+   "summary": "Knocker rig: sliding egg sinker 1/4 to 2 oz by current",
+   "claim": "On a slightly heavier conventional outfit, a sliding egg sinker from 1/4 to 2 oz (by current) lets you feed the bait down through the water column; beginners can drop a two-hook chicken rig straight to bottom.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": "light conventional",
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "sliding egg sinker 1/4-2 oz",
+    "lure_or_bait": null,
+    "other": "two-hook chicken rig for beginners"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_ytail_bait",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_tips_for_tails"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida reefs",
+   "months": [],
+   "category": "bait",
+   "summary": "Picky tails: tiny live baits or peeled shrimp; keep a sabiki ready",
+   "claim": "When yellowtail are feeding hard almost anything works; when they're picky only tiny live baits or peeled shrimp get bit. Keep a sabiki rod rigged to catch the baitfish that show up in the slick.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "tiny live baits, peeled shrimp; sabiki for bait",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_mango_tackle",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet / Daytona offshore reefs",
+   "months": [],
+   "category": "tackle",
+   "summary": "8-ft grouper rod, 30-40 lb mono, thin-wire circles",
+   "claim": "For offshore mangrove snapper he uses stout 8-ft grouper rods with conventional reels and 30-40 lb mono, light outfits only for catching bait, and thin-wire circle hooks.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": "8 ft grouper rod",
+    "reel": "conventional",
+    "main_line": "30-40 lb mono",
+    "leader": null,
+    "hook": "thin-wire circle",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_mango_leader",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet / Daytona offshore reefs",
+   "months": [],
+   "category": "rig",
+   "summary": "Fish-finder rig, 6-10 ft fluoro: 20 lb clear water, up to 80 lb murky",
+   "claim": "Fish-finder rig with 6-10 ft of fluorocarbon: drop to 20 lb in clear water when fish are picky, go up to 80 lb in murky water when they're aggressive. Use just enough lead to hold the strike zone, and lighten or remove it to free-line when they're feeding hard.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "6-10 ft fluorocarbon, 20-80 lb by water clarity",
+    "hook": null,
+    "weight": "just enough to hold; none when fish are up",
+    "lure_or_bait": null,
+    "other": "fish-finder (sliding sinker) rig"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Leader-by-water-clarity rule is not in the app tackle text; good trip-prep detail.",
+    "last_checked": "2026-12-20"
+   }
+  },
+  {
+   "id": "genoun_mango_bait",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet / Daytona offshore reefs",
+   "months": [],
+   "category": "bait",
+   "summary": "Sardines first; also squid, finger mullet, live pinfish",
+   "claim": "Sardines, whole or cut, are his first choice; squid and finger mullet also work. Live pinfish (spines trimmed or not) are good bottom baits, and live finger mullet should be hooked through the nose.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "sardines; squid; finger mullet (nose-hooked); live pinfish",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_mango_anchor",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet / Daytona offshore reefs",
+   "months": [],
+   "category": "boat_handling",
+   "summary": "Anchor up-current so the chum drifts over the spot",
+   "claim": "Anchor up-current of the waypoint so the chum drifts across the structure; missing by even a few boat lengths hurts. Once fish are biting, stay put, since hooked fish draw in the rest.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "unchecked",
+    "note": null,
+    "last_checked": null
+   }
+  },
+  {
+   "id": "genoun_mango_where",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet: Mango Hole, Party Grounds ledges",
+   "months": [],
+   "category": "location",
+   "summary": "Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi",
+   "claim": "Off Ponce Inlet the well-known numbers (Mango Hole, Party Grounds ledges) are mostly 5-10 mi out in 70-90 ft, with reef extending past 35 mi toward the Gulf Stream.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 70,
+    "max": 90,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside app gray snapper depth range (0-300 ft, core 5-120).",
+    "last_checked": "2026-12-20"
+   }
+  },
+  {
+   "id": "genoun_mango_summer",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_mad_for_mango"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Ponce Inlet / Daytona offshore reefs",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "timing",
+   "summary": "Best in summer spawn, June-August, around the July-August full moons",
+   "claim": "Mangrove snapper bite year-round but peak during the June-August spawn, especially the days around the full moon in July and August.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "App gray snapper spawning months 6-8 and ECF season 0.8 May-Oct.",
+    "last_checked": "2026-12-20"
+   }
+  },
+  {
+   "id": "genoun_partyboat_basics",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_fsf_welcome_aboard"
+   ],
+   "species": [
+    "red_snapper",
+    "gag",
+    "greater_amberjack",
+    "vermilion_snapper"
+   ],
+   "regions": [],
+   "where_note": "Florida party boats",
+   "months": [],
+   "category": "technique",
+   "summary": "Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft",
+   "claim": "Party boats fish natural and artificial reefs and wrecks about 6-30+ mi out in 60-200 ft. Use a two-hook rig with enough lead to hold fresh cut bait a few cranks off the bottom. Book 48 hours ahead and bring sun gear, polarized glasses, a towel and a small cooler.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 60,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
    "review": {
     "status": "unchecked",
     "note": null,

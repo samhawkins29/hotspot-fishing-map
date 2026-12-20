@@ -11,9 +11,9 @@ rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
 | | Count |
 |---|---|
-| Experts | 33 (16 Jacksonville / NE Florida) |
-| Sources | 77, each with a link |
-| Tips | 198 |
+| Experts | 34 (16 Jacksonville / NE Florida) |
+| Sources | 83, each with a link |
+| Tips | 211 |
 
 Main groups:
 
@@ -25,8 +25,11 @@ Main groups:
 - **Jacksonville captains**: Dave Sipler, Chris Cockerham, John Eggers, Chad Starling, Don Dingman, Roger Bump
   (Florida Sportsman NE forecasts), Nathan Stuart, plus Kirk Waltz and Kevin Faver (The Outdoors Show, 1010XL; no text
   tips found yet) and several Jacksonville wahoo and cobia anglers quoted in articles.
+- **Capt. Mike Genoun** (Marathon): Samuel's "Captain Mike", founder of Florida Sport Fishing magazine and host of
+  Florida Sport Fishing TV and Capt. Mike's Rigging Station. Yellowtail chum and rigs, Ponce Inlet mangrove snapper,
+  party-boat basics. His filmed seminars (terminal tackle, queen snapper and snowy grouper) are listed but not watched yet.
 - **Seminar speakers statewide**: George Poveromo, Harry Vernon III, Jimbo Thomas, Capt. Mike Anderson (Tampa,
-  Reel Animals: best match for the "Captain Mike" who gives seminars; not confirmed), John Lloyd (Ponce Inlet).
+  Reel Animals), John Lloyd (Ponce Inlet).
 - **Release**: Nick Haddad (Florida Sea Grant, Return 'Em Right) on descending devices.
 
 ### Why there are no video transcripts
@@ -135,17 +138,18 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
 | Stuart / Treasure Coast | Pat Price, Mike Holliday | Thin |
 | Palm Beach / Jupiter | Josh Jorgensen | Thin |
 | Fort Lauderdale / Miami | Boyle, Panos, Bouncer Smith, Poveromo, Vernon, Jimbo Thomas | Good on swordfish, kites, trolling |
-| Florida Keys | Stanczyk, Taute | Swordfish only |
+| Florida Keys | Stanczyk, Taute, Mike Genoun | Swordfish, yellowtail, mangrove snapper |
 | Naples / Fort Myers | none | To do |
 | Tampa Bay | Mike Anderson | Thin |
 | Big Bend | none | To do |
 | Panhandle | none | To do |
-| Outside Florida | Blake Rigby (Venice, Louisiana) | Owner review pending |
+| Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps
 
 - No YouTube transcripts (see above). BlacktipH swordfish, sailfish and wahoo detail is thin for that reason.
 - Blackfin tuna, black sea bass and kingfish have few tips.
 - All of Rigby's tips come from one podcast, read through a summary, with speakers not labeled.
-- "Captain Mike" from "Florida Sport Fishing" is not confirmed; Florida Sport Fishing magazine names no such captain.
-  Other candidates: Capt. Mike Goodwine (Salt Water Sportsman seminars), Capt. Mike Holliday, Capt. Mike Scanlan (Jacksonville).
+- Capt. Mike Genoun's seminars and TV episodes are video only. His tips so far come from his Florida Sport Fishing
+  articles; pasted transcripts of the Terminal Tackle and Queen Snapper / Snowy Grouper seminars would add a lot.
+  Many Florida Sport Fishing articles carry no byline and are not credited to him.
