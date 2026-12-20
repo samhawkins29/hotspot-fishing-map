@@ -27,6 +27,12 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 10:30 PM — Day, Night and Sunlight looks ([#45](https://github.com/samhawkins29/hotspot-fishing-map/pull/45))
+
+The old navy/orange colors and the yellow-on-black Sun mode are gone. Settings ⚙ now has a **Look** switch with three choices. **Day**: clean white panels, gray text, one blue accent. **Night**: dark gray panels, softer text, and the map itself goes dark: the NOAA chart is inverted and dimmed, photos are dimmed, the water-temp colors are toned down, roads and town names are dimmed, and label halos turn dark so nothing glows in the cockpit. **Sunlight**: black on white with bold text, thick borders and thicker map lines, since a light screen reads better than a dark one in direct sun. The fishing colors (water temp, hot spots, cyan route, magenta ledge, blue Gulf Stream, reef dots) keep the same meaning in all three; only casings, halos and brightness change. Every colored emoji button icon is now a simple line icon that follows the look. The terms page and the Android launch screen follow too. First open picks Night if the device is in dark mode, otherwise Day; anyone who had Sun mode on lands in Sunlight. Colors live in `css/theme.css` (checked by `node dev/theme-contrast.mjs`), map colors in `js/map-theme.js`, icons in `js/icons.js`. SW v31-themes-1. Also themes the catch log and the closed-area labels.
+
+**Why:** Samuel called the old high-vis colors terrible and asked for a proper modern Day mode and a real Night mode that is easy on the eyes on the boat at night, with high contrast kept as its own option.
+
 ### 10:26 PM — Phone bottom bar tidy ([#46](https://github.com/samhawkins29/hotspot-fishing-map/pull/46))
 
 On a phone held upright the five main buttons and Me now share the bar's width evenly, the half-hidden "+ Pin" button is gone from the bar ("Pin buttons to the bar" is in the Me menu instead, on every screen), and the Me label lines up with the others. SW v30-phonebar-1.

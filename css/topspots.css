@@ -3,7 +3,7 @@
   position: absolute; z-index: 5; left: calc(var(--rail-w) + 8px); bottom: calc(var(--bottom-h) + 64px);
   width: min(320px, calc(100% - 16px)); max-height: 50%; overflow-y: auto;
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
-  box-shadow: 0 4px 16px rgba(0,0,0,.35); padding: 6px 8px;
+  box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 6px 8px;
 }
 .ts-toggle {
   width: 100%; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
@@ -14,25 +14,23 @@
 .ts-list { list-style: none; margin: 0; padding: 0; }
 .ts-list button {
   width: 100%; display: flex; align-items: center; gap: 10px; min-height: var(--touch); padding: 4px 6px;
-  border: none; border-top: 1px solid #d5dde2; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  border: none; border-top: var(--border-w) solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 .ts-list span { display: flex; flex-direction: column; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ts-list small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.ts-list small { font-weight: var(--weight-body); color: var(--muted); font-size: .85rem; }
 .ts-n {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  background: #fff; color: #000; border: 2px solid #000;
+  background: var(--surface); color: var(--text); border: 2px solid var(--text);
 }
 .ts-legend { display: flex; align-items: center; gap: 8px; margin: 0 6px; font-size: .8rem; font-variant-numeric: tabular-nums; }
-.ts-legend i { flex: 1; height: 12px; border-radius: 6px; border: 1px solid rgba(0,0,0,.4); }
+.ts-legend i { flex: 1; height: 12px; border-radius: 6px; border: 1px solid var(--border-strong); }
 .ts-legend-cap { display: flex; justify-content: space-between; margin: 2px 30px 6px; font-size: .75rem; color: var(--muted); }
 .ts-note { margin: 4px 6px 6px; font-size: .85rem; color: var(--muted); }
-.ts-closed { color: inherit; font-weight: 700; border-left: 4px solid #c62828; padding-left: 8px; }
+.ts-closed { color: inherit; font-weight: 700; border-left: 4px solid var(--danger); padding-left: 8px; }
 .update-toast {
   position: absolute; z-index: 20; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 40px);
   min-height: var(--touch); padding: 0 20px; border: none; border-radius: 99px;
-  background: var(--accent); color: #000; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,.4); cursor: pointer;
+  background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 1rem; box-shadow: var(--shadow-2); cursor: pointer;
 }
-body.hc .top-card { border: 3px solid #ffff00; }
-body.hc .ts-list button { border-color: #555; }
 /* keep the Layers panel clean: hide the top spots card behind it while it is open */
 body:has(#layers-panel:not([hidden])) #top-card { display: none; }
