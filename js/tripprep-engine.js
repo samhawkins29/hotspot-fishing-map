@@ -78,8 +78,30 @@ export function kindOfGroup(group) {
 const cleanNote = (t) => String(t || '').replace(/\s*\((?:source\s+)?[a-z0-9]+_[a-z0-9_]+[^)]*\)/gi, '').replace(/\s+\./g, '.').trim();
 const inMonths = (months, m) => !Array.isArray(months) || !months.length || months.includes(m);
 
+// Captain tips (data/expert-tips.json, optional): rules in docs/EXPERT-TIPS.md. Hide tips under review as
+// conflicts or retired and experts whose owner review is pending. Tips never change limits or scores.
+const TIP_ORDER = { rig: 0, tackle: 1, bait: 2, technique: 3, depth: 4, timing: 5, location: 6, fight: 7, release: 8, boat_handling: 9, safety: 10 };
+export function tipsFor(tips, id, region, month, max = 4) {
+  if (!tips?.tips?.length) return [];
+  const experts = new Map((tips.experts || []).map((e) => [e.id, e]));
+  const sources = new Map((tips.sources || []).map((x) => [x.id, x]));
+  return tips.tips
+    .filter((t) => (t.species || []).includes(id))
+    .filter((t) => !['conflicts', 'retired'].includes(t.review?.status))
+    .filter((t) => { const e = experts.get(t.expert_id); return e && e.owner_review_status !== 'pending'; })
+    .filter((t) => !t.regions?.length || t.regions.includes(region))
+    .filter((t) => !t.months?.length || t.months.includes(month))
+    .map((t) => ({ t, rank: (t.regions?.includes(region) ? 0 : 10) + (TIP_ORDER[t.category] ?? 11) + (t.review?.status === 'agrees' ? -0.5 : 0) }))
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, max)
+    .map(({ t }) => ({
+      who: experts.get(t.expert_id).name, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
+      category: t.category, source: (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null,
+    }));
+}
+
 /** Rundown for one fish. */
-export function fishRundown(kb, rules, id, region, month) {
+export function fishRundown(kb, rules, id, region, month, tips = null) {
   const rs = (rules.species || []).find((s) => s.id === id);
   const t = resolveFish(kb, id);
   if (!rs || !t) return null;
@@ -119,6 +141,7 @@ export function fishRundown(kb, rules, id, region, month) {
     rigs: t.rigs.map((r) => ({ id: r, ...kb.rigs[r] })).filter((r) => r.name),
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
+    tips: tipsFor(tips, id, region, month),
     basis: t.basis,
     sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),
   };
@@ -142,12 +165,12 @@ function prepKinds(f) {
  * Whole trip: { date, month, region, regionName, coast, fish: [fishRundown...], pack, nightBefore }.
  * trip = { date: 'YYYY-MM-DD', region, fish: [ids] }
  */
-export function buildRundown(kb, rules, trip) {
+export function buildRundown(kb, rules, trip, tips = null) {
   const [y, m, d] = String(trip.date).split('-').map(Number);
   const date = new Date(y, (m || 1) - 1, d || 1);
   const month = date.getMonth() + 1;
   const reg = (rules.regions || []).find((r) => r.id === trip.region) || { id: trip.region, name: trip.region };
-  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month)).filter(Boolean);
+  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips)).filter(Boolean);
   // Pack list: rods, rig parts (one line per rig, deduped), bait, release gear
   const rods = [];
   const seenSetup = new Set();

@@ -19,11 +19,13 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
 
-let kbP = null, rulesP = null;
+let kbP = null, rulesP = null, tipsP = null;
 function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
-  return Promise.all([kbP, rulesP, fishRulesReady]);
+  // captain tips are optional: the rundown works without them
+  if (!tipsP) tipsP = fetch('data/expert-tips.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return Promise.all([kbP, rulesP, tipsP, fishRulesReady]);
 }
 
 function loadTrip() {
@@ -40,6 +42,14 @@ const typical = (o) => (o.basis === 'estimate' ? ' <span class="tp-typ">typical<
 function sourcesHTML(srcs) {
   if (!srcs.length) return '';
   return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title))).join(' · ')}</p>`;
+}
+
+function tipsHTML(tips, printing) {
+  if (!tips?.length) return '';
+  const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
+  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${src(t)}</li>`).join('')}</ul>
+    <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
 }
 
 /** One fish's section of the rundown. */
@@ -63,13 +73,14 @@ function fishHTML(f, region, printing) {
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
-    ${f.focus.length ? `<h4>Focus on</h4>${list(printing ? f.focus.slice(0, 4) : f.focus)}` : ''}
+    ${f.focus.length ? `<h4>Focus on</h4>${list(printing ? f.focus.slice(0, 3) : f.focus)}` : ''}
     ${troll ? `<h4>Trolling plan for this area and month</h4><ul class="tp-list">${troll}</ul>${printing && timing ? `<p class="tp-inline"><b>When:</b> ${esc(timing)}</p>` : ''}` : ''}
     ${rods}
     ${rigs ? `<h4>Rigs to tie</h4>${rigs}` : ''}
     ${block('Bait', f.baits)}
     ${block('Lures', f.lures)}
     ${block('What else people use', f.variations)}
+    ${tipsHTML(f.tips, printing)}
     ${printing ? '' : '<h4>Release and gear rules</h4>'}
     ${f.gearRule ? `<p class="tp-gear">${esc(f.gearRule)} <span class="tp-muted">Copied 2026-12-20; confirm with FWC.</span></p>` : ''}
     ${printing ? '' : list(f.release)}
@@ -117,7 +128,7 @@ export function rundownHTML(r, { printing = false } = {}) {
 }
 
 export function initTripPrep({ map, hotspots }) {
-  let kb = null, rules = null, err = '';
+  let kb = null, rules = null, tips = null, err = '';
   const saved = loadTrip();
   let trip = saved || { date: tomorrow(), region: null, fish: [], kind: null };
 
@@ -179,7 +190,7 @@ export function initTripPrep({ map, hotspots }) {
     if (err) body = `<p class="warn">${esc(err)}</p>`;
     else if (!kb) body = '<p class="rp-busy">Loading tackle notes…</p>';
     else {
-      const r = buildRundown(kb, rules, trip);
+      const r = buildRundown(kb, rules, trip, tips);
       body = pickerHTML() + (r.fish.length
         ? `<div class="tp-actions"><button type="button" class="tp-btn tp-print" data-tp-print>Print or save as PDF</button><button type="button" class="tp-btn" data-tp-clear>Start over</button></div><div class="tp-out" aria-live="polite">${rundownHTML(r)}</div>`
         : '<p class="tp-empty">Pick a fish to see your rundown.</p>');
@@ -194,7 +205,7 @@ export function initTripPrep({ map, hotspots }) {
   async function ensure() {
     if (kb) return;
     try {
-      [kb, rules] = await loadData();
+      [kb, rules, tips] = await loadData();
       err = '';
       if (!trip.region || !rules.regions.some((r) => r.id === trip.region)) trip.region = defaultRegion();
       if (!trip.kind || !kb.kinds[trip.kind]) trip.kind = 'offshore';
@@ -206,7 +217,7 @@ export function initTripPrep({ map, hotspots }) {
   }
 
   function print() {
-    const r = buildRundown(kb, rules, trip);
+    const r = buildRundown(kb, rules, trip, tips);
     let box = document.getElementById('trip-print');
     if (!box) { box = document.createElement('div'); box.id = 'trip-print'; document.body.appendChild(box); }
     box.innerHTML = rundownHTML(r, { printing: true });

@@ -89,6 +89,7 @@ const CORE_DATA = [
   'data/ramps.json',
   'data/ramps-sea.bin',
   'data/tackle.json',
+  'data/expert-tips.json',
   'data/cobia-run.json',
   'data/cobia-run.png',
   'data/sat/manifest.json',

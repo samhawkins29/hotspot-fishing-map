@@ -50,6 +50,14 @@ project's own NE Florida sheepshead, flounder and seatrout research and trolling
 facts (sizes, weights, methods) are used, in our own words; nothing is copied wholesale and no paid or no-reuse
 source (FishTrack, Navionics, divespots) is used.
 
+## Captain tips (optional)
+
+If `data/expert-tips.json` (captain and expert tips library, PR 53, see `docs/EXPERT-TIPS.md`) is present, each fish
+gets up to 4 "What the captains say" lines (2 in print): tips for that fish in that area and month, rig, tackle and
+bait first, credited by name with a source link and a no-endorsement note. Tips marked `conflicts` or `retired` and
+experts whose owner review is pending are left out. Without the file the rundown works as before. Tips never change
+tackle advice, limits or scores (`tipsFor()` in `js/tripprep-engine.js`, tested in `dev/tackle-check.mjs`).
+
 ## The saved trip
 
 The planned trip is kept on the device in `localStorage['hotspot.tripprep.v1']`:

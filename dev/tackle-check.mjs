@@ -6,7 +6,7 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, resolveFish, fishForKind, tipsFor, MAX_FISH } from '../js/tripprep-engine.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
@@ -66,6 +66,27 @@ const off = fishForKind(kb, rules, 'offshore', 'NE', 12);
 if (!off.length || off.some((s, i) => i && s.season > off[i - 1].season)) fail('offshore fish list not sorted by season');
 const big = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ruleIds.slice(0, 9) });
 if (big.fish.length !== MAX_FISH) fail(`rundown should cap at ${MAX_FISH} fish`);
+
+// Captain tips filter (data/expert-tips.json rules): hide conflicts/retired, pending experts, other regions/months
+const fakeTips = {
+  experts: [{ id: 'a', name: 'Capt. A' }, { id: 'p', name: 'Capt. P', owner_review_status: 'pending' }],
+  sources: [{ id: 's', url: 'https://example.org' }],
+  tips: [
+    { id: 't1', expert_id: 'a', source_ids: ['s'], species: ['wahoo'], regions: ['NE'], months: [12], category: 'rig', claim: 'ok', review: { status: 'unchecked' } },
+    { id: 't2', expert_id: 'a', species: ['wahoo'], regions: [], months: [], category: 'timing', claim: 'ok general', review: { status: 'agrees' } },
+    { id: 't3', expert_id: 'a', species: ['wahoo'], regions: [], months: [], category: 'rig', claim: 'bad', review: { status: 'conflicts' } },
+    { id: 't4', expert_id: 'p', species: ['wahoo'], regions: [], months: [], category: 'rig', claim: 'pending', review: { status: 'agrees' } },
+    { id: 't5', expert_id: 'a', species: ['wahoo'], regions: ['KEYS'], months: [], category: 'rig', claim: 'keys', review: { status: 'agrees' } },
+    { id: 't6', expert_id: 'a', species: ['wahoo'], regions: [], months: [6], category: 'rig', claim: 'june', review: { status: 'agrees' } },
+  ],
+};
+const tf = tipsFor(fakeTips, 'wahoo', 'NE', 12).map((t) => t.claim);
+if (tf.join('|') !== 'ok|ok general') fail(`captain tips filter wrong: ${tf.join('|')}`);
+try {
+  const real = JSON.parse(readFileSync(new URL('../data/expert-tips.json', import.meta.url)));
+  const n = ruleIds.reduce((a, id) => a + tipsFor(real, id, 'NE', 12).length, 0);
+  console.log(`captain tips: ${n} shown across all fish for NE in December`);
+} catch { console.log('captain tips: data/expert-tips.json not present (optional)'); }
 
 // Sample: NE December wahoo + blackfin + sheepshead
 const s = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ['wahoo', 'blackfin_tuna', 'sheepshead'] });
