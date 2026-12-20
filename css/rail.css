@@ -135,7 +135,8 @@ a.tm-item { text-decoration: none; }
   .rail-btn { font-size: .74rem; }
   .rail-ico { font-size: 1.6rem; }
 }
-/* Phones upright: the rail becomes a bottom bar. Pinned icons and "+" scroll sideways after Tools; Me stays at the end. */
+/* Phones upright: the rail becomes a bottom bar. The five main buttons and Me share the width evenly; pinned icons
+   scroll sideways after Tools. "+ Pin" moves into the Me menu here (no room for it on the bar). */
 @media (max-width: 640px) and (orientation: portrait) {
   #rail {
     top: auto; right: 0; width: auto; flex-direction: row; align-items: stretch; gap: 4px;
@@ -144,10 +145,13 @@ a.tm-item { text-decoration: none; }
   }
   .rail-top { flex: 1; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 2px; }
   .rail-btn { width: 60px; min-height: 56px; }
-  .rail-top .rail-btn { flex: 0 0 auto; }
-  .rail-add { margin: 0; }
+  .rail-top .rail-btn { flex: 1 1 0; width: auto; min-width: 52px; }
+  .rail-top .rail-pin { flex: 0 0 56px; }
+  .rail-add { display: none; }
   .rail-pin, .rail-pin + .rail-pin { border-top: none; border-radius: var(--radius); }
-  .rail-me { width: 56px; }
+  .rail-me { flex: 1 1 0; width: auto; min-width: 52px; max-width: 72px; }
+  /* avatar the same height as the other icons so all the labels line up */
+  .rail-avatar { width: 1.45rem; height: 1.45rem; font-size: .9rem; }
   .readout { padding: 5px 9px; font-size: .85rem; }
   .readout .ro-pos { font-size: .92rem; }
   .readout .ro-nav { font-size: .78rem; }
