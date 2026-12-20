@@ -30,7 +30,7 @@ read it directly. Instead of a proxy server:
    (earlier hours, then earlier days) with a per-pixel age, writes `manifest.json`.
 3. The same script (using `tools/sst_breaks.py`) writes `data/sat/breaks_latest.json` (trolling breaks), and (using
    `tools/gulf_stream.py`) `data/sat/gulfstream_latest.json` (Gulf Stream band, edges and flow arrows).
-4. If a product fails, `tools/pull_previous_sat.py` restores it from the live site so the app never loses a layer.
+4. If a product fails, `tools/pull_previous_sat.py` restores it from the live site, or from the copy of the last build kept in the GitHub Actions cache (`.sat_cache`), so the app never loses a layer. The app labels old images "out of date" with their date.
 5. The site is deployed to GitHub Pages. `data/sat/` is gitignored and only exists in the deployed site.
 6. The app reads `manifest.json` on open and when it comes back online, colorizes grids in the browser and reprojects them
    to Web Mercator so they line up with the chart.
