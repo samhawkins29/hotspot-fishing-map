@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- (PR pending) Cleaner rivers, ICW and lagoons: water temperature, chlorophyll, sargassum, hot spot, cobia band and depth
+- [#41](https://github.com/samhawkins29/hotspot-fishing-map/pull/41) Cleaner rivers, ICW and lagoons: water temperature, chlorophyll, sargassum, hot spot, cobia band and depth
   colors are now cut to the real shoreline, so their coarse 2 km squares no longer spill over land along the St Johns, the
   ICW, Mosquito Lagoon, the Indian River and every other shore. The cut uses a new water outline built from NOAA chart land,
   depth, river, lake and canal areas (`data/water/`, ~0.6 MB, `tools/build_water_mask.py`, saved for offline use on
