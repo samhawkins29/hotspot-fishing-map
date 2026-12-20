@@ -270,7 +270,18 @@ export function planRoute(o) {
   const nearEnd = portFree ? (b) => distNm(origin, b) : dRun;
 
   const deepFor = (c) => (o.deepFor ? o.deepFor(c) : isDeep);
-  const pool = selectCandidates(o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat)), o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
+  const okCands = o.candidates.filter((c) => isDeep(c.lon, c.lat) && deepFor(c)(c.lon, c.lat));
+  const pool = selectCandidates(okCands, o.minSepNm || 1, Math.max(o.maxStops * 2, 12));
+  // A short line length: the best spots are usually spread across the screen, too far apart for one
+  // short line. Add the neighbours of the top few spots that fit within the length, so a line can form.
+  if (Number.isFinite(maxNm)) {
+    const near = [];
+    for (const seed of pool.slice(0, 6)) {
+      const around = okCands.filter((c) => c !== seed && distNm(c, seed) <= maxNm && pool.every((q) => q !== c));
+      near.push(...selectCandidates(around, o.minSepNm || 1, 6));
+    }
+    for (const c of selectCandidates(near, 0.01, 36)) if (pool.every((q) => distNm(q, c) >= 0.01)) pool.push(c);
+  }
 
   // Greedy insertion by value per added mile. The run out counts toward the order
   // (so the line starts near the inlet) but not toward the trolling-line budget.

@@ -110,4 +110,25 @@ check(`mixed wahoo + kingfish (20 routes): legs keep their floor (${legBad}), wa
   const fs = planRoute({ ...base, candidates: cs, maxStops: 3, minSepNm: 3, portFree: true, sTurns: { lengthNm: 5.5, swingNm: 0.5, zigs: 2 } });
   check(`home port off with S-turns stays in band (${fs.points.filter((q) => !ptOk(q)).length} off)`, fs.runIn === null && fs.points.every((q) => ptOk(q)) && segBad(fs.points, isDeepLeg) === 0);
 }
+
+// short line lengths on a wide view: the line still gets 2+ stops (straight runs), inside the length
+{
+  let ok = 0, tot = 0, overB = 0, offB = 0;
+  for (const maxNm of [5, 10]) {
+    for (let k = 0; k < 10; k++) {
+      seed = 7000 + k * 13 + maxNm;
+      const cs = [];
+      for (let i = 0, t = 0; i < 150 && t < 20000; t++) {
+        const q = { lon: -81.4 + rnd() * 1.6, lat: 29.2 + rnd() * 1.6 };
+        if (!inWahoo(q.lon, q.lat)) continue;
+        cs.push({ ...q, value: rnd(), kind: 'hotspot', label: 's' + i, axis: rnd() * 360, floor: 120 }); i++;
+      }
+      const rr = planRoute({ ...base, candidates: cs, maxStops: 6, maxNm, minSepNm: Math.max(1, maxNm / 3) });
+      tot++; if (rr.stops >= 2) ok++;
+      if (rr.totalNm > maxNm + 0.01) overB++;
+      if (rr.points.some((q) => !ptOk(q)) || segBad(rr.points, isDeepLeg)) offB++;
+    }
+  }
+  check(`short lines (5 and 10 nm, wide view): ${ok}/${tot} have 2+ stops, ${overB} over length, ${offB} outside the band`, ok >= tot * 0.9 && !overB && !offB);
+}
 process.exit(fails ? 1 : 0);

@@ -325,19 +325,26 @@ export function initRoute(map, opts) {
       renderCard();
       return;
     }
+    // S-turns at two stops plus a run between them must fit the line length, or run it straight
+    let sCfg = s.sturns ? sTurnCfg(sepNm, s.ssize) : null, sDropped = false;
+    if (sCfg && Number.isFinite(budget)) {
+      const sLen = sCfg.zigs * Math.hypot(sCfg.lengthNm / sCfg.zigs, 2 * sCfg.swingNm);
+      if (2 * sLen + 1 > budget) { sCfg = null; sDropped = true; }
+    }
     plan = planRoute({
       origin: start, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
       isWater, graph: graphFor(MIN_WATER_FT), isDeep, graphDeep: graphFor(line.lo),
       deepFor: (c) => inBand(c.band || line),
       lineFloorFt: line.lo, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
       isDeepLeg: legDeeper(line.lo), legFor: (c) => legDeeper((c.band || line).lo),
-      sTurns: s.sturns ? sTurnCfg(sepNm, s.ssize) : null, axisAt, portFree: !s.runout,
+      sTurns: sCfg, axisAt, portFree: !s.runout,
     });
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
     note = !plan.stops ? 'Line length is too short for any stop. Slide it longer.'
       : plan.stops === 1 ? 'Only one good spot fits here, so there is no line to troll. Zoom out, move the map or make the line longer.'
         : !hsOn ? 'Using temperature breaks. Pick a fish under Layers to add its hot spots.'
-          : s.runout && s.start === 'gps' && !getMyPosition() ? 'No GPS fix yet, so the line starts from the nearest inlet.' : '';
+          : s.runout && s.start === 'gps' && !getMyPosition() ? 'No GPS fix yet, so the line starts from the nearest inlet.'
+            : sDropped ? 'Line length is too short for S-turns, so it runs straight. Make the line longer for S-turns.' : '';
     draw();
     renderCard();
   }
@@ -390,7 +397,7 @@ ${pts}
     return new File([gpxText()], name, { type: 'application/gpx+xml' });
   }
   function download() {
-    if (!plan) return;
+    if (!plan || plan.stops < 2) return;
     const f = gpxFile();
     const url = URL.createObjectURL(f);
     const a = document.createElement('a');
@@ -398,7 +405,7 @@ ${pts}
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
   async function share() {
-    if (!plan) return;
+    if (!plan || plan.stops < 2) return;
     const f = gpxFile();
     try { await navigator.share({ files: [f], title: 'Fishing route', text: 'GPX route from Hotspot Fishing Map. Fishing aid only. Not for navigation.' }); } catch { /* cancelled */ }
   }
@@ -463,7 +470,7 @@ ${pts}
       <div class="rt-head">
         <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">〰 Route  ${summary}</button>
         <button class="rt-gear" data-act="gear" aria-expanded="${s.open && s.setOpen}" aria-label="Line settings" title="Line settings">⚙${changed() ? '<span class="rt-gear-dot" aria-hidden="true"></span>' : ''}</button>
-        <button class="rt-gpx" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>⬇ GPX</button>
+        <button class="rt-gpx" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>⬇ GPX</button>
       </div>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
@@ -473,8 +480,8 @@ ${pts}
         <ol class="rt-legs">${legs}</ol>
         <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
-          <button class="wide-btn" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>Save GPX route</button>
-          ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
+          <button class="wide-btn" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>Save GPX route</button>
+          ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops > 1 ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
         </div>
         ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
@@ -520,7 +527,7 @@ ${pts}
   setInterval(() => {
     // follow the boat when the route starts from it
     const me = getMyPosition();
-    if (!s.on || !me || !plan || plan.startName !== 'My position') return;
+    if (!s.on || !s.runout || !me || !plan || plan.startName !== 'My position') return;
     if (!lastGpsPlan || distNm(me, lastGpsPlan) > 1) schedule(0);
   }, 15000);
 
