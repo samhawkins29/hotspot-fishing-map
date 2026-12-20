@@ -26,12 +26,14 @@ follows whichever trolled fish are picked. Turning Route on with no fish picked 
 | What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. | The owner runs out, then trolls the line. |
 | Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Closer water ranks higher. | Fuel and time. |
 | S-turns | About 20° each side, optional; narrowed or dropped where they would cross the floor | Captain and forum consensus; straighten on a hookup. |
-| Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings) | Home port first. |
+| Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings). With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
 | Export | GPX `<rte>` for Garmin chartplotters; Terms link next to Save/Share | |
 
-### Line settings menu (PR #19)
+### Line settings menu (PR #19, fixed 2026-12-20)
 
-A small **⚙ Line settings** button in the route card, closed by default, holds every adjustment so the card stays simple.
+A **⚙** button on the route card's top row (next to GPX) opens the Line settings in one tap; the card body also has a
+**⚙ Line settings** row. Closed by default, it holds every adjustment so the card stays simple. While a picker is open or
+a slider is held, the card waits to redraw so the choice isn't lost when the map moves.
 Defaults match the rules above; a "changed" tag shows on the button when anything differs, and **Reset to defaults** appears.
 Settings are saved on the device.
 
@@ -39,12 +41,12 @@ Settings are saved on the device.
 |---|---|---|
 | Pattern | Straight / S-turns | as saved (S-turns optional) |
 | S-turn size | Tight 15°, 0.25 nm; Standard 20°, 0.5 nm; Wide 25°, 1 nm | Standard |
-| Show run out from port | on / off (off also drops it from the GPX note) | on |
+| Home port | On: plan from the inlet (Start near), closer water ranks higher, dashed run out shown. Off: just the line, the best water on screen within Max from port, no run out and no Start near | On |
 | Start near | Auto, My position, any inlet | Auto |
 | Waypoint depth | Auto (each fish's own band, wahoo 120–300 ft) or one fixed band for the whole line (60–120 up to 600–1500 ft); legs keep a safety margin like wahoo's 120 → 110 ft | Auto |
 | Max from port | Auto (60 nm, stretch to 100) or 20–150 nm | Auto |
-| Line length | fit the view, or 5–100 nm | fit the view |
-| Stops | Auto or 1–10 | Auto |
+| Line length | fit the view, or 5–100 nm (short lengths pull stops closer so there are still 2+) | fit the view |
+| Stops | Auto or 2–10 (one stop is not a line) | Auto |
 
 A fixed waypoint depth overrides the wahoo band for that line only; Auto always goes back to the rules above.
 

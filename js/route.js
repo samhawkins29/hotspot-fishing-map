@@ -3,7 +3,8 @@
 // your inlet (or your position); the run out to it is drawn dashed and is not part
 // of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
 // preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
-// Redrawn as you pan and zoom. "Line settings" in the card (collapsed) lets you hide the run out,
+// Redrawn as you pan and zoom. "Line settings" (the ⚙ button on the card) lets you turn the home port
+// off (then the line is simply the best water on screen, with no run out: you run to it yourself),
 // pick straight runs or S-turns (and their size), set one waypoint depth band for the whole line,
 // the start point, max distance from port, line length and number of stops; Reset puts the defaults back.
 // Fishing aid only. Not for navigation.
@@ -40,8 +41,8 @@ const sHint = (size) => { const z = S_SIZES[size] || S_SIZES.std; return `About 
 const DEPTHS = [null, [60, 120], [80, 150], [100, 200], [120, 300], [150, 250], [200, 400], [300, 600], [600, 1500]];
 // Legs between waypoints keep a small safety margin above the band's top-of-ledge (120 -> 110 ft, like wahoo)
 const legFloorOf = (lo) => Math.round((lo - Math.max(10, lo * 0.08)) / 5) * 5;
-// Number of stops: 0 = auto (more on a wider view)
-const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10];
+// Number of stops: 0 = auto (more on a wider view). At least 2, since one stop is not a line.
+const STOPS = [0, 2, 3, 4, 5, 6, 8, 10];
 const DEFAULTS = { start: 'auto', reach: 0, len: 0, sturns: false, runout: true, ssize: 'std', depth: 0, stops: 0 };
 const MIN_WATER_FT = 12;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,11 +61,17 @@ export function initRoute(map, opts) {
     runout: saved.runout ?? true,     // draw the dashed run out from port
     ssize: S_SIZES[saved.ssize] ? saved.ssize : 'std',
     depth: DEPTHS[saved.depth] !== undefined ? saved.depth : 0, // index into DEPTHS
-    stops: STOPS[saved.stops] !== undefined ? saved.stops : 0,  // index into STOPS
+    // index into STOPS. Settings saved before the 1-stop option was dropped (no "sv") hold an index into
+    // the old list [0, 1, 2, 3, 4, 5, 6, 8, 10]: move them to the same number of stops (1 becomes 2)
+    stops: (() => {
+      if (saved.sv === 2) return STOPS[saved.stops] !== undefined ? saved.stops : 0;
+      const n = [0, 1, 2, 3, 4, 5, 6, 8, 10][saved.stops] || 0;
+      return n ? Math.max(1, STOPS.indexOf(n)) : 0;
+    })(),
     open: false, setOpen: false,
   };
   const KEYS = Object.keys(DEFAULTS);
-  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])))); } catch { /* full */ } };
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])), sv: 2 })); } catch { /* full */ } };
   const changed = () => KEYS.some((k) => s[k] !== DEFAULTS[k]);
   let plan = null, lastInfo = null, sst = null, cardEl = null, timer = null, lastGpsPlan = null, note = '';
 
@@ -284,7 +291,8 @@ export function initRoute(map, opts) {
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || Infinity;
     const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
-    const sepNm = clamp(diag / 14, 1, 20);
+    // spacing between stops; a short line length pulls stops closer so the line still has 2+ stops
+    const sepNm = clamp(Math.min(diag / 14, budget / 3), 1, 20);
     const B = lineBands();
     const line = B.line;
     const floor = { ft: line.lo, who: line.who, label: bandLabel(B.bands) };
@@ -304,7 +312,8 @@ export function initRoute(map, opts) {
     let reach = REACH[s.reach] || AUTO_REACH;
     let cands = all.filter((c) => c.port <= reach);
     if (!REACH[s.reach] && cands.length < 2) { reach = AUTO_REACH_MAX; cands = all.filter((c) => c.port <= reach); }
-    cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
+    // with the home port on, water nearer an inlet ranks higher; with it off the best water wins
+    if (s.runout) cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
     const start = pickStart(bx);
     const hsOn = !!getHotspots()?.scoreGrid?.();
     lastInfo = { floor, reach, candidates: cands.length };
@@ -322,11 +331,13 @@ export function initRoute(map, opts) {
       deepFor: (c) => inBand(c.band || line),
       lineFloorFt: line.lo, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
       isDeepLeg: legDeeper(line.lo), legFor: (c) => legDeeper((c.band || line).lo),
-      sTurns: s.sturns ? sTurnCfg(sepNm, s.ssize) : null, axisAt,
+      sTurns: s.sturns ? sTurnCfg(sepNm, s.ssize) : null, axisAt, portFree: !s.runout,
     });
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
-    note = plan.stops ? '' : 'Line length is too short for any stop. Slide it longer.';
-    if (!hsOn && plan.stops) note = 'Using temperature breaks. Pick a fish under Layers to add its hot spots.';
+    note = !plan.stops ? 'Line length is too short for any stop. Slide it longer.'
+      : plan.stops === 1 ? 'Only one good spot fits here, so there is no line to troll. Zoom out, move the map or make the line longer.'
+        : !hsOn ? 'Using temperature breaks. Pick a fish under Layers to add its hot spots.'
+          : s.runout && s.start === 'gps' && !getMyPosition() ? 'No GPS fix yet, so the line starts from the nearest inlet.' : '';
     draw();
     renderCard();
   }
@@ -406,9 +417,10 @@ ${pts}
         <div class="rt-row">Pattern ${seg('pattern', s.sturns ? 's' : 'straight', [['straight', 'Straight'], ['s', 'S-turns']])}</div>
         ${s.sturns ? `<div class="rt-row">S-turn size ${seg('ssize', s.ssize, Object.entries(S_SIZES).map(([k, z]) => [k, z.label]))}</div>
         <p class="small muted rt-hint2">${esc(sHint(s.ssize))}. Narrows (or runs straight) where the edge is too thin. Straighten out on a bite.</p>` : ''}
-        <label class="row-toggle rt-check"><input type="checkbox" data-k="runout" ${s.runout ? 'checked' : ''}> Show run out from port</label>
-        <label class="rt-row">Start near
-          <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>
+        <div class="rt-row">Home port ${seg('port', s.runout ? 'on' : 'off', [['on', 'On'], ['off', 'Off']])}</div>
+        <p class="small muted rt-hint2">${s.runout ? 'Plans from the inlet and shows the run out (dashed).' : 'Just the line: the best water on screen, no run out. You run to the start yourself.'}</p>
+        ${s.runout ? `<label class="rt-row">Start near
+          <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>` : ''}
         <label class="rt-row">Waypoint depth
           <select data-k="depth">${depthOpts}</select></label>
         <label class="rt-row rt-range">Max from port <output>${reachText(s.reach)}</output>
@@ -420,13 +432,25 @@ ${pts}
         ${changed() ? '<button type="button" class="rt-reset" data-act="reset">Reset to defaults</button>' : ''}
       </div>`;
   }
-  function renderCard(el) {
-    if (el) { cardEl = el; el.addEventListener('click', onCardClick); el.addEventListener('change', onCardChange); el.addEventListener('input', onCardInput); }
+  // A redraw replaces the card's HTML. While a picker is open or a slider is held, wait: replacing it
+  // would close Android Chrome's picker (or drop the drag) before the choice lands.
+  let pendingRender = false, holding = false;
+  const busy = () => holding || (cardEl && cardEl.contains(document.activeElement) && document.activeElement.matches('.rt-set select'));
+  function renderCard(el, force = false) {
+    if (el) {
+      cardEl = el; el.addEventListener('click', onCardClick); el.addEventListener('change', onCardChange); el.addEventListener('input', onCardInput);
+      el.addEventListener('pointerdown', (e) => { if (e.target.matches?.('.rt-set input[type=range]')) holding = true; });
+      const release = () => { if (!holding) return; holding = false; if (pendingRender) setTimeout(() => renderCard(), 0); };
+      window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release);
+      el.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !busy()) renderCard(); }, 0));
+    }
     if (!cardEl) return;
+    if (!force && busy()) { pendingRender = true; return; }
+    pendingRender = false;
     cardEl.hidden = !s.on || hiddenForFish;
-    const summary = plan && plan.stops
-      ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stop${plan.stops === 1 ? '' : 's'}`
-      : '<span class="muted">No route</span>';
+    const summary = plan && plan.stops > 1
+      ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stops`
+      : plan && plan.stops === 1 ? '1 spot, no line' : '<span class="muted">No route</span>';
     const ri = s.runout ? plan?.runIn : null;
     const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
@@ -438,11 +462,12 @@ ${pts}
     cardEl.innerHTML = `
       <div class="rt-head">
         <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">〰 Route  ${summary}</button>
+        <button class="rt-gear" data-act="gear" aria-expanded="${s.open && s.setOpen}" aria-label="Line settings" title="Line settings">⚙${changed() ? '<span class="rt-gear-dot" aria-hidden="true"></span>' : ''}</button>
         <button class="rt-gpx" data-act="gpx" ${plan && plan.stops ? '' : 'disabled'}>⬇ GPX</button>
       </div>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
-        ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet</p>` : ''}
+        ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet${s.runout ? '' : '. Home port off: best water on screen, no run out'}</p>` : ''}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
         ${s.setOpen ? settingsHtml() : ''}
         <ol class="rt-legs">${legs}</ol>
@@ -456,15 +481,17 @@ ${pts}
       </div>`;
     cardEl.scrollTop = top;
   }
-  function setAndReplan(k, v) { s[k] = v; save(); renderCard(); replan(); }
+  function setAndReplan(k, v) { s[k] = v; save(); renderCard(null, true); replan(); }
   function onCardClick(e) {
     const btn = e.target.closest('[data-act]');
     const act = btn?.dataset.act;
-    if (act === 'toggle') { s.open = !s.open; renderCard(); }
-    else if (act === 'settings') { s.setOpen = !s.setOpen; renderCard(); }
+    if (act === 'toggle') { s.open = !s.open; renderCard(null, true); }
+    else if (act === 'settings') { s.setOpen = !s.setOpen; renderCard(null, true); }
+    else if (act === 'gear') { const show = !(s.open && s.setOpen); s.open = show || s.open; s.setOpen = show; renderCard(null, true); if (show) cardEl.querySelector('.rt-settings')?.scrollIntoView({ block: 'nearest' }); }
+    else if (act === 'port') { const v = btn.dataset.v === 'on'; if (v !== s.runout) setAndReplan('runout', v); }
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
-    else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); renderCard(); replan(); }
+    else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); renderCard(null, true); replan(); }
     else if (act === 'gpx') download();
     else if (act === 'share') share();
   }
@@ -479,11 +506,11 @@ ${pts}
   function onCardChange(e) {
     const k = e.target.dataset.k;
     if (!k) return;
-    if (k === 'runout') { s.runout = e.target.checked; save(); draw(); renderCard(); return; } // no replan needed
+    holding = false;
     if (k === 'len' || k === 'reach' || k === 'stops' || k === 'depth') s[k] = +e.target.value;
     else s[k] = e.target.value;
     save();
-    renderCard();
+    renderCard(null, true);
     replan();
   }
 

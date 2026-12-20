@@ -16,6 +16,12 @@
   min-height: var(--touch); min-width: 84px; border-radius: var(--radius); border: 2px solid var(--bg);
   background: #00e5ff; color: #00222b; font-weight: 700; cursor: pointer;
 }
+.rt-gear {
+  position: relative; min-height: var(--touch); min-width: var(--touch); border-radius: var(--radius);
+  border: 1px solid #8fa3ad; background: transparent; color: inherit; font-size: 1.4rem; cursor: pointer;
+}
+.rt-gear[aria-expanded="true"] { background: #00a5c0; color: #fff; border-color: #00a5c0; }
+.rt-gear-dot { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: #ff7a00; }
 .rt-gpx:disabled, .route-card .wide-btn:disabled { opacity: .45; cursor: default; }
 .rt-note { margin: 2px 6px 6px; font-size: .85rem; color: var(--muted); }
 .rt-body { padding: 0 6px 6px; }
@@ -62,3 +68,5 @@ body.hc .rt-agree a { color: #7fd4ff; }
 body.hc .rt-settings, body.hc .rt-reset { border-color: #fff; }
 body.hc .rt-seg { border-color: #fff; }
 body.hc .rt-seg button[aria-pressed="true"] { background: #ffff00; color: #000; }
+body.hc .rt-gear { border-color: #fff; }
+body.hc .rt-gear[aria-expanded="true"] { background: #ffff00; color: #000; border-color: #ffff00; }
