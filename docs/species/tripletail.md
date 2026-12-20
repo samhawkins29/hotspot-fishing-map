@@ -63,6 +63,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers wellhead, obstruction; reach 0.5 nm |
 | Temperature breaks | weight 0.1, any side |
 | Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Shrimp under a float (tripletail), Live bait under a small float; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
