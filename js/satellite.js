@@ -29,6 +29,12 @@ function fmtDay(dateStr) {
   const d = new Date(dateStr + 'T12:00:00Z');
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
+// "Dec 16-18" (same month) or "Nov 30 - Dec 2"; one day when from is missing
+function fmtDays(from, to) {
+  if (!from || from === to) return fmtDay(to);
+  if (from.slice(0, 7) === to.slice(0, 7)) return `${fmtDay(from)}–${Number(to.slice(8, 10))}`;
+  return `${fmtDay(from)} – ${fmtDay(to)}`;
+}
 
 export function initSatellite(map, opts = {}) {
   const beforeId = opts.beforeLayerId;
@@ -103,9 +109,11 @@ export function initSatellite(map, opts = {}) {
     const ageDays = (Date.now() - Date.parse(it.date + 'T12:00:00Z')) / 864e5;
     const stale = ageDays > (p.max_age_days || 10);
     // mostly cloud: the few clear patches give square blobs and cloud-edge false weed, so show nothing
-    const cloudy = Number.isFinite(it.clear_pct) && it.clear_pct < SARG_MIN_CLEAR_PCT;
+    const cloudy = Number.isFinite(it.clear_pct) && it.clear_pct < (p.min_clear_pct ?? SARG_MIN_CLEAR_PCT);
     if (forScoring && (stale || cloudy)) return null;
-    return { ...it, ageDays, stale, cloudy };
+    // newer day(s) NOAA had but too cloudy: the build fell back to this older clear one
+    const newer = p.newest?.date > it.date ? p.newest : null;
+    return { ...it, ageDays, stale, cloudy, newer };
   }
   // Weed marks in water colder than this are dropped: Sargassum is a warm-water weed and winter
   // "weed" on the cold shelf is sensor noise (captain back-check, Dec 2026: blobs in 63-66 F water).
@@ -361,8 +369,42 @@ export function initSatellite(map, opts = {}) {
       const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
       parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}${ageH > 96 ? ' · out of date' : ''}`);
     }
-    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}${state.sargPick.cloudy ? ' · too cloudy' : ''}${state.sargPick.ageDays > 3 ? ` · out of date (${Math.round(state.sargPick.ageDays)} days old)` : ''}` : 'Weedlines: no image yet');
+    if (layerState.sarg.on) parts.push(sargBadge(state.sargPick));
     return parts.join('   |   ');
+  }
+
+  // Short weedline label for the top of the map (Samuel's wording: "old image, too cloudy,
+  // no new image from NOAA"); the why sits behind "More info" (sargInfo).
+  function sargBadge(sp) {
+    if (!sp) return 'Weedlines: no image yet';
+    if (sp.cloudy) return 'Weedlines: too cloudy, no new NOAA image';
+    const days = fmtDays(sp.from_date, sp.date);
+    if (sp.newer) return `Weedlines: old image (${days}) · too cloudy, no new NOAA image`;
+    if (sp.ageDays > 3) return `Weedlines: old image (${days}) · no new NOAA image`;
+    return `Weedlines: ${days}`;
+  }
+  // Longer explanation, only when the weed image is not today's normal one
+  function sargInfo(sp) {
+    if (!sp || !(sp.cloudy || sp.newer || sp.ageDays > 3)) return '';
+    const days = fmtDays(sp.from_date, sp.date);
+    const fill = sp.from_date && sp.from_date !== sp.date ? ` Cloud gaps in it were filled from passes back to ${fmtDay(sp.from_date)}.` : '';
+    if (sp.cloudy) return `NOAA's weed satellite picture for ${fmtDay(sp.date)} was mostly cloud (only ${sp.clear_pct}% of the water could be seen), ${products().sargassum?.min_clear_pct ? `and no clear day in the last ${products().sargassum.max_age_days || 10} days was found, ` : ''}so no weed is shown.`;
+    if (sp.newer) return `NOAA's weed satellite picture for ${fmtDay(sp.newer.date)} was mostly cloud (only ${sp.newer.clear_pct}% of the water could be seen), so there is no new one. The map shows the last clear picture, from ${fmtDay(sp.date)}.${fill} Weed drifts with wind and current, so treat older lines as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`;
+    if (sp.ageDays > 3) return `The newest weed picture is from ${days} (${Math.round(sp.ageDays)} days old), because newer downloads failed or were too cloudy. Weed drifts, so treat it as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`;
+    return '';
+  }
+  let badgeInfoOpen = false;
+  function renderBadges() {
+    const t = badgeText();
+    const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
+    if (!info) badgeInfoOpen = false;
+    for (const el of badges) {
+      el.hidden = !t;
+      el.innerHTML = `<span class="sat-badge-text">${esc(t)}</span>${info
+        ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
+        ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
+      el.querySelector('.sat-badge-more')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
+    }
   }
 
   function legendGradient(stops) {
@@ -407,11 +449,9 @@ export function initSatellite(map, opts = {}) {
     const sp = state.sargPick;
     const sargNote = layerState.sarg.on ? `<p class="sat-note">${!sp
       ? 'No weedline image yet.'
-      : sp.cloudy
-        ? `Too cloudy to see weed on ${esc(fmtDay(sp.date))}: only ${esc(sp.clear_pct)}% of the water was clear, so nothing is shown.`
-      : sp.ageDays > 3
-        ? `<strong>Out of date:</strong> the newest weed image is from ${esc(fmtDay(sp.date))} (${Math.round(sp.ageDays)} days old), because newer downloads failed or were too cloudy. Weed drifts, so treat it as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`
-        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(sp.date))}. Only big mats in 68°F+ water show (${esc(sp.clear_pct ?? '?')}% of the water was clear). Mostly April to October.`}</p>` : '';
+      : sp.cloudy || sp.newer || sp.ageDays > 3
+        ? `<strong>${esc(sargBadge(sp).replace(/^Weedlines: /, ''))}.</strong> ${esc(sargInfo(sp))}`
+        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDays(sp.from_date, sp.date))}. Only big mats in 68°F+ water show (${esc(sp.clear_pct ?? '?')}% of the water was clear). Mostly April to October.`}</p>` : '';
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${dailyToggle}
@@ -448,11 +488,10 @@ export function initSatellite(map, opts = {}) {
       if (openAdjust) { const d = el.querySelector('details.sat-adjust'); if (d) d.open = true; }
       wire(el);
     }
-    const t = badgeText();
-    for (const el of badges) { el.textContent = t; el.hidden = !t; }
+    renderBadges();
   }
 
-  setInterval(() => { const t = badgeText(); for (const el of badges) el.textContent = t; }, 60000);
+  setInterval(renderBadges, 60000);
 
   // ---------- public API ----------
   function item(id, label) {

@@ -34,7 +34,9 @@ def fake_nc(path, day, seed=0, cloud=True):
         dist = np.hypot(LON - (x0 + t * (x1 - x0)), LAT - (y0 + t * (y1 - y0)))
         a += np.where(dist < 0.008, 2.5e-3, 0).astype("f4")   # ~14% cover along a 1-pixel line
     a[rng.random(a.shape) < 2e-4] += 3e-3                     # isolated speckle: must be dropped
-    if cloud:
+    if cloud == "heavy":
+        a[LAT > 24.9] = np.nan                                   # nearly all cloud: a "too cloudy" day
+    elif cloud:
         a[(LAT > 28.0) & (LAT < 28.6) & (LON > -80.3)] = np.nan  # a cloud bank off the Cape
     d = netCDF4.Dataset(path, "w")
     d.createDimension("time", 1); d.createDimension("latitude", len(lat)); d.createDimension("longitude", len(lon))
@@ -50,6 +52,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sat", help="copy this data/sat folder first (read only)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cloudy", action="store_true", help="make the three newest days nearly all cloud (tests the walk back)")
     ap.add_argument("--fail1d", action="store_true", help="make the 1-day dataset fail (tests the 3-day fallback)")
     a = ap.parse_args()
     out = a.out or tempfile.mkdtemp(prefix="sargassum-out-")
@@ -58,9 +61,12 @@ def main():
     work = tempfile.mkdtemp(prefix="sargassum-work-")
     src = os.path.join(work, "src.nc")
     fake_nc(src, "x")
+    src_cloudy = os.path.join(work, "cloudy.nc")
+    fake_nc(src_cloudy, "x", cloud="heavy")
     import datetime as dt
     today = dt.datetime.now(dt.timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
-    days = [(today - dt.timedelta(days=k)).strftime("%Y-%m-%dT%H:%M:%SZ") for k in (3, 2, 1)]
+    days = [(today - dt.timedelta(days=k)).strftime("%Y-%m-%dT%H:%M:%SZ") for k in (5, 4, 3, 2, 1)]
+    cloudy_days = {d[:10] for d in days[-3:]} if a.cloudy else set()
     calls = []
 
     def stub(url, dest=None, tries=3, timeout=180):
@@ -72,7 +78,7 @@ def main():
         if "/info/" in url:
             return b"Row Type,Variable Name,Attribute Name,Data Type,Value\ndimension,latitude,,double,\"nValues=534, evenlySpaced=true, averageSpacing=0.015\"\n"
         if ".nc?" in url:
-            shutil.copy(src, dest)
+            shutil.copy(src_cloudy if any(c in url for c in cloudy_days) and "_1D" in url else src, dest)
             return dest
         raise AssertionError(url)
 
@@ -105,7 +111,14 @@ def main():
     check("land is no data (255)", int(enc[round((g["north"] - 28.0) / g["step"]), round((-81.5 - g["west"]) / g["step"])]) == 255)
     weed = (enc > 0) & (enc != 255)
     check(f"only the two lines flagged (cells {int(weed.sum())} < 400; speckle dropped)", 0 < weed.sum() < 400)
-    check("date is the newest time step", it["date"] == days[-1][:10])
+    if a.cloudy:
+        check("cloudy newest days skipped: shows the newest clear day", it["date"] == days[-2][:10])
+        check("fill from an older clear day is dated (from_date)", it.get("from_date") == days[-4][:10])
+        check("manifest notes the cloudy newest day", p.get("newest", {}).get("date") == days[-1][:10])
+        check("shown day is clear enough", it["clear_pct"] >= fs.MIN_CLEAR_PCT)
+    else:
+        check("date is the newest time step", it["date"] == days[-1][:10] or a.fail1d)
+        check("no 'newest' note when the newest day is clear", "newest" not in p)
     print("FAILS:", fails, "| output in", out)
     sys.exit(1 if fails else 0)
 
