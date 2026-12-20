@@ -92,7 +92,7 @@ const LAYERS = [
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
-    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Tap a dot for details.',
+    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show from zoom 9 (zoom in past the 25 nm scale); reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
@@ -188,7 +188,9 @@ const map = new maplibregl.Map({
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
-        id: 'structures-circle', type: 'circle', source: 'structures',
+        // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
+        // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
+        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['!=', ['get', 'hide'], 1],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
@@ -202,7 +204,7 @@ const map = new maplibregl.Map({
       },
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
-        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction']],
+        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'hide'], 1]],
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
           'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
