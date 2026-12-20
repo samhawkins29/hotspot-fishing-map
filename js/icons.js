@@ -44,6 +44,7 @@ const P = {
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
   checklist: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h2.5M14 15.5h2.5"/>',
+  tackle: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
 
 // symbol in the code -> icon
@@ -52,7 +53,7 @@ const BY_SYMBOL = {
   '⚙': 'settings', '〰': 'waves', '➜': 'route', '⬇': 'download', '⇪': 'upload', '⇱': 'follow', '⚖': 'scale',
   '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
   '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
-  '★': 'star', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist',
+  '★': 'star', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle',
 };
 
 export function iconSVG(name, cls = 'ico') {

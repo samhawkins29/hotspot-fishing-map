@@ -48,6 +48,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
+| [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip |
 | [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
 | [README.md](README.md) | User-facing feature list and rebuild commands |
 | [terms.html](terms.html) | Terms of Use, disclaimer, privacy notice |
@@ -58,10 +59,11 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA manifest, service worker
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards)
+           cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
-           contours.json, regulations.json, fish-rules.json (daily job), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
+           contours.json, regulations.json, fish-rules.json (daily job), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
            build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), build_species_docs.py, science_2026_12/ (applied once, do not re-run)
@@ -80,6 +82,7 @@ node dev/route-check.mjs                        # route planner rules (wahoo ban
 node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it's in season
 node dev/catchlog-check.mjs                     # catch log exports and merge tool
 node dev/trip-check.mjs                         # float plan message and boat checklist
+node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.

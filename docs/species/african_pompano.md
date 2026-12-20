@@ -74,6 +74,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers vessel, charted_wreck, metal, ledge, reef_modules, wellhead, rock; reach 0.75 nm |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Vertical (metal) jig, Live bait flat line; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 

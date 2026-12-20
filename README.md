@@ -64,6 +64,14 @@ ramp to launch from (closest to that water, plus the best trips weighing run by 
 the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
+## Trip prep
+
+Tools > Before you go > **Trip prep**: pick the day (tomorrow by default), the area and up to 4 fish, and get a rundown
+of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
+gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
+PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Works
+offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
+
 ## Water outline
 
 Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are cut to the shoreline so their coarse
@@ -144,6 +152,7 @@ Display only; none of these change a score.
 | `data/contours.json`, `data/depth.bin` | Built by `tools/build_bathy.py` from SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`). Will be rebuilt from the NCEI Coastal Relief Model when NCEI's server is back up. |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
+| `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |

@@ -30,6 +30,7 @@ import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
+import { initTripPrep } from './tripprep.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -803,7 +804,9 @@ const floatPlan = initFloatPlan({
   getRoute: () => (route?.item?.on ? route.plan : null),
 });
 const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
-tripSheets = [floatPlan, checklist];
+// Trip prep (Tools > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
+const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
+tripSheets = [floatPlan, checklist, tripPrep];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -815,6 +818,7 @@ function openTrip(sheet) {
 }
 $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
+$('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus
@@ -1362,4 +1366,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep };
