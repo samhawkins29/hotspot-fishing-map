@@ -73,6 +73,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water color (chlorophyll) | prefers [0.2, 2.0] mg/m³, edge weight 0.5 |
 | Spawning | May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | yes: listed for the trolling route |
+| Trip prep tackle | Kingfish stinger rig, Short wire drift rig, Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 

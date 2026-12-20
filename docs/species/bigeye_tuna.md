@@ -81,6 +81,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.3, any side |
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.4 |
 | Trolling route | yes: listed for the trolling route |
+| Trip prep tackle | Small trolling lures and feathers, Chunk bait; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 

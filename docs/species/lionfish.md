@@ -81,6 +81,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers reef_modules, concrete, vessel, metal, charted_wreck, wellhead, ledge, rock, hardbottom_polygon, coral_reef, patch_reef, obstruction; reach 0.5 nm |
 | Spawning | all year |
 | Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Jig head and shrimp (reef); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
