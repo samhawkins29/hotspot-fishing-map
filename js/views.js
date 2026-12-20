@@ -245,7 +245,7 @@ export function initViews({ capture, apply, hotspots, map }) {
     showToast(ok ? `Saved "${name}"` : 'Could not save: this browser blocked storage', false);
   });
 
-  function open() { armedDelete = null; render(); sheet.hidden = false; }
+  function open() { armedDelete = null; toast.hidden = true; render(); sheet.hidden = false; }
   function close() { sheet.hidden = true; }
 
   return { open, close, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };
