@@ -1,0 +1,1444 @@
+{
+ "id": "live-bait",
+ "title": "Live bait: catch it, keep it, use it",
+ "icon": "🐟",
+ "summary": "Where to find bait in your area this time of year, how to catch it with a sabiki or cast net, how to keep it alive, which bait for which fish, and an honest look at when live bait is worth the trouble.",
+ "updated": "2026-12-20",
+ "basis": "Facts from the sources listed, in our own words. Items marked typical are common Florida practice not yet tied to a source.",
+ "sources": {
+  "weltersbach2019": {
+   "title": "Weltersbach et al. 2019, Fisheries Research 210: lures vs natural bait, Baltic cod",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0165783618302716",
+   "type": "academic"
+  },
+  "bartholomew2005": {
+   "title": "Bartholomew & Bohnsack 2005, Rev. Fish Biol. Fisheries 15: catch-and-release mortality review",
+   "url": "https://doi.org/10.1007/s11160-005-2175-1",
+   "type": "academic"
+  },
+  "nmfs209": {
+   "title": "Prince et al. 1989, NOAA Tech Memo NMFS-SEFC-209 (1987 Florida sailfish tournaments, live vs dead bait)",
+   "url": "https://repository.library.noaa.gov/view/noaa/5864/noaa_5864_DS1.pdf",
+   "type": "agency"
+  },
+  "nmfs374": {
+   "title": "Avrigian & Pristas 1995, NOAA Tech Memo NMFS-SEFSC-374 (Gulf billfish catch by bait type, 1993)",
+   "url": "https://repository.library.noaa.gov/view/noaa/8692/noaa_8692_DS1.pdf",
+   "type": "agency"
+  },
+  "fwri_snook": {
+   "title": "FWC/FWRI: reducing snook catch-and-release mortality",
+   "url": "https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/",
+   "type": "agency"
+  },
+  "murphy1995": {
+   "title": "Murphy et al. 1995, N. Am. J. Fish. Mgmt 15: spotted seatrout release mortality, Tampa Bay",
+   "url": "https://marineinfo.org/doc/publication/133764",
+   "type": "academic"
+  },
+  "scdnr_hooks": {
+   "title": "SC DNR: red drum hook study (circle vs J hooks)",
+   "url": "https://dnr.sc.gov/marine/mrri/insh_fish/reddrum/hooks.html",
+   "type": "agency"
+  },
+  "tpwd_bait": {
+   "title": "Texas Parks and Wildlife: Bait use 101 (creel data, what inshore fish were caught on)",
+   "url": "https://tpwd.texas.gov/fishboat/fish/didyouknow/coastal/baituse101.phtml",
+   "type": "agency"
+  },
+  "fs_livebait": {
+   "title": "Florida Sportsman: Learn about live bait",
+   "url": "https://www.floridasportsman.com/editorial/learn-about-livebait/398843",
+   "type": "magazine"
+  },
+  "fs_sabiki": {
+   "title": "Florida Sportsman: Sabiki sense",
+   "url": "https://www.floridasportsman.com/editorial/sabiki-sense/401301",
+   "type": "magazine"
+  },
+  "fs_whitebait": {
+   "title": "Florida Sportsman: Tell apart whitebait and threadfin",
+   "url": "https://floridasportsman.com/editorial/tell-apart-whitebait-threadfin/400155",
+   "type": "magazine"
+  },
+  "fs_bunker": {
+   "title": "Florida Sportsman: Bunker busters (NE Florida menhaden)",
+   "url": "https://www.floridasportsman.com/editorial/bunker-busters/398221",
+   "type": "magazine"
+  },
+  "fs_mullet": {
+   "title": "Florida Sportsman: Mullet run facts",
+   "url": "https://www.floridasportsman.com/editorial/mullet-run-facts/532845",
+   "type": "magazine"
+  },
+  "fs_inshore": {
+   "title": "Florida Sportsman: Inshore live bait tips (Indian River Lagoon)",
+   "url": "https://www.floridasportsman.com/editorial/inshore-livebait-tips/400658",
+   "type": "magazine"
+  },
+  "fs_offshore": {
+   "title": "Florida Sportsman: Live bait offshore (sailfish, bait pens, kites)",
+   "url": "https://www.floridasportsman.com/editorial/live-bait-offshore-fishing/526176",
+   "type": "magazine"
+  },
+  "sws_catch": {
+   "title": "Salt Water Sportsman: How to catch live bait (nets, sabikis, traps)",
+   "url": "https://www.saltwatersportsman.com/?p=53675",
+   "type": "magazine"
+  },
+  "sws_enc": {
+   "title": "Salt Water Sportsman: Bait encyclopedia",
+   "url": "https://www.saltwatersportsman.com/?p=47087",
+   "type": "magazine"
+  },
+  "jax_kings": {
+   "title": "News4Jax: Secrets for summertime kingfish (pogies, NE Florida)",
+   "url": "https://www.news4jax.com/news/2014/06/20/secrets-for-summertime-kingfish-fishing",
+   "type": "magazine"
+  },
+  "destin_bait": {
+   "title": "Destin fishing guide: bait fish common to the Destin area",
+   "url": "https://fishingdestinguide.com/BAIT.html",
+   "type": "guide"
+  },
+  "lsu_bait": {
+   "title": "LSU AgCenter / Sea Grant: Tips for keeping bait alive",
+   "url": "https://www.seagrantfish.lsu.edu/pdfs/Tips_Keeping_Bait_Alive.pdf",
+   "type": "academic"
+  },
+  "fwc_nets": {
+   "title": "Florida saltwater regulations: recreational gear (cast nets, seines, dip nets)",
+   "url": "https://www.eregulations.com/florida/fishing/saltwater/recreational-gear",
+   "type": "agency"
+  },
+  "fwc_unreg": {
+   "title": "FWC: Unregulated species",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "type": "agency"
+  },
+  "fwc_license": {
+   "title": "FWC: Saltwater license shoreline FAQs (nets are not exempt)",
+   "url": "https://myfwc.com/license/recreational/saltwater-fishing/shoreline-faqs/",
+   "type": "agency"
+  },
+  "fwc_shrimp": {
+   "title": "FWC: Recreational shrimp rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/shrimp",
+   "type": "agency"
+  },
+  "fwc_mullet": {
+   "title": "FWC: Recreational mullet rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/mullet",
+   "type": "agency"
+  },
+  "fwc_gear": {
+   "title": "FWC: Gear rules (reef fish circle hooks, dehookers, descending devices)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+   "type": "agency"
+  },
+  "fac_14006": {
+   "title": "Florida rule 68B-14.006 (undersized or over-limit reef fish aboard)",
+   "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68B-14-006",
+   "type": "agency"
+  },
+  "fknms_bait": {
+   "title": "NOAA Florida Keys National Marine Sanctuary: baitfish permits",
+   "url": "https://floridakeys.noaa.gov/permits/baitfish.html",
+   "type": "agency"
+  }
+ },
+ "sections": [
+  {
+   "id": "works",
+   "title": "Is live bait really the best? What the science says",
+   "short": "Does it work?",
+   "blocks": [
+    {
+     "verdict": {
+      "title": "Bottom line",
+      "text": "Partly true. Live bait is one of the most reliable ways to get bites from many Florida fish, and for some (Southeast Florida sailfish, slow-trolled kingfish, snook, tarpon, grouper on wrecks) it is the local standard because it works. But the studies we found do **not** show live bait outfishing lures across the board. It won some comparisons, tied others, caught smaller fish in one test, and it kills more of the fish you release because fish swallow it. Use it when you're on fish or on structure; use lures to cover water, pick bigger fish and release more fish alive."
+     }
+    },
+    {
+     "h": "Where the evidence supports live bait",
+     "list": [
+      "**Florida sailfish tournaments, 1987 (NOAA):** about 0.082 sailfish per hour on live bait (over 16,000 hours) against 0.054 on dead bait. In 1986 dead bait came out ahead, so it doesn't win every year.",
+      "**Texas inshore creel data:** live shrimp produced about 1 in 4 fish landed by private boats, more than any other bait; soft plastics were close behind (about 23%) and live baitfish about 22%. This shows what anglers use as much as what works best."
+     ],
+     "src": [
+      "nmfs209",
+      "tpwd_bait"
+     ]
+    },
+    {
+     "h": "Where it doesn't hold up",
+     "list": [
+      "**Same catch rate, smaller fish:** in a controlled study of cod anglers, bait and lures caught the same number of fish per hour (0.49), but lures caught bigger fish and about four times as many keepers per hour. Bait caught more undersized fish and more unwanted species.",
+      "**Offshore trolling:** in Gulf billfish data (NOAA, 1993), lures caught as many or more billfish per hour than natural baits when both were trolled together.",
+      "**Fish you release:** a big review of release studies found natural bait raised release mortality in 19 paired comparisons and lures in none, because fish swallow bait and get gut-hooked. FWRI found most snook that died after release had been caught on live bait. Gut-hooked seatrout in Tampa Bay died at over 25%, against under 2% for fish hooked in the mouth."
+     ],
+     "src": [
+      "weltersbach2019",
+      "nmfs374",
+      "bartholomew2005",
+      "fwri_snook",
+      "murphy1995"
+     ]
+    },
+    {
+     "tip": "If you fish live bait and release fish, use non-offset circle hooks and don't jerk to set: in a South Carolina red drum study they cut gut-hooking from 35 to 40% (J hooks) to 5 to 10%.",
+     "src": [
+      "scdnr_hooks"
+     ]
+    },
+    {
+     "p": "Honest limits: there are very few head-to-head tests of live bait against lures for Florida saltwater fish. Most numbers come from catch records, where the better anglers and the better days aren't controlled. We'll update this if better studies turn up."
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "title": "When to use live bait, and when not to",
+   "short": "When to use it",
+   "blocks": [
+    {
+     "h": "Live bait shines when",
+     "list": [
+      "You've found the fish or the structure and can anchor, drift or slow-troll on it: wrecks, ledges, reefs, bridges, passes.",
+      "Fish are picky or lazy: cold-front days, clear calm water, heavily fished spots (typical).",
+      "The target lives on live prey and the local method is built around it: kite sailfish, slow-trolled kings, tarpon, snook, cobia, grouper.",
+      "Live-chumming: a few handfuls of live pilchards bring blackfin, mahi and snapper up behind the boat."
+     ]
+    },
+    {
+     "h": "Skip it or keep it secondary when",
+     "list": [
+      "**You need to cover water** to find fish: wahoo, mahi, tuna and marlin are usually found by trolling.",
+      "**You want bigger fish:** big jigs and lures can weed out small fish; live bait gets everything to bite.",
+      "**You'll release most of what you catch** or the season is closed for the fish on that spot: bait gets swallowed. If you do use it, circle hooks.",
+      "**Bait-stealers are thick:** pinfish, grunts and triggers strip live baits on shallow reefs; switch to jigs (typical).",
+      "**Bait is scarce:** an hour of hunting bait is an hour not fishing. In the Northeast Florida winter, bring frozen bait and lures.",
+      "**Fish are blitzing:** Spanish mackerel, bluefish and little tunny tearing up bait on top hit spoons and jigs faster than you can rig a live bait (typical).",
+      "**Your bait is dying:** a lively lure beats a half-dead \"live\" bait (typical)."
+     ]
+    },
+    {
+     "guide": {
+      "id": "slow-pitch",
+      "label": "Guide: slow pitch jigging (the reaction-bite option)"
+     },
+     "src": [
+      "nmfs374",
+      "weltersbach2019",
+      "bartholomew2005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find",
+   "title": "Finding bait: what to look for",
+   "short": "Find bait",
+   "blocks": [
+    {
+     "list": [
+      "**Birds:** terns hovering and dipping over a small patch often mark a bait ball. Diving pelicans mark pogy schools along Northeast Florida beaches.",
+      "**Flickers and nervous water:** silver flashes or a dimpled, rippling patch on calm water is bait near the top. Menhaden schools show as flipping and popping at the surface.",
+      "**Other boats throwing nets** along the beach usually means pogies.",
+      "**Sounder:** bait shows as dense clouds or balls. Dense pogy schools can fill the screen from just under the surface to the bottom. Herring usually hang midwater and pilchards deeper.",
+      "**Structure and current:** bait hangs on the down-current side of markers, buoys, bridge pilings and wrecks. Check just off the structure, not only on top of it.",
+      "**Off-color water** near inlets and back bays can hold menhaden."
+     ],
+     "src": [
+      "fs_livebait",
+      "fs_bunker",
+      "fs_sabiki",
+      "sws_enc"
+     ]
+    },
+    {
+     "h": "Best times",
+     "list": [
+      "Most baitfish bite a sabiki best just after sunrise; plan to be at the bait spot at first light.",
+      "Threadfins and sardines work the beach early and late in the day.",
+      "Goggle-eyes bite at night, best in total darkness.",
+      "Deep bait (cigar minnows on deeper structure) is often best in winter."
+     ],
+     "src": [
+      "fs_sabiki",
+      "fs_livebait"
+     ]
+    },
+    {
+     "tip": "Turn on the app's Structures layer to see public reefs, wrecks and markers near your inlet. Those are the first places to look for bait."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Where bait is, by area and season",
+   "short": "Where and when",
+   "blocks": [
+    {
+     "pick": {
+      "key": "region",
+      "label": "Your area",
+      "options": [
+       {
+        "id": "NE",
+        "label": "Northeast Florida (Nassau to Flagler)",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Spring (Mar to May)",
+             "Menhaden (pogies) start schooling at the inlets and beaches in early March. Blue runners and cigar minnows show up on nearshore reefs and buoys as the water warms (typical)."
+            ],
+            [
+             "Summer (Jun to Aug)",
+             "Peak pogy season: schools along the beaches and inlet mouths; in dry spells they move up the St. Johns and other tidal rivers. Look for diving pelicans and other boats throwing nets. Threadfins along the beach early and late. Sabiki blue runners and cigar minnows at the sea buoy and nearshore reefs."
+            ],
+            [
+             "Fall (Sep to Nov)",
+             "The finger mullet run peaks in October all along the coast. Shrimp run in the river and creeks once the water drops into the low 70s. Pogies thin out as it cools."
+            ],
+            [
+             "Winter (Dec to Feb)",
+             "Hardest time for live bait here. Silver mullet leave once water falls below about 68 °F and beach bait gets scarce. Inshore: mud minnows, fiddler crabs and live shrimp from the bait shop. Offshore: sabiki on deeper ledges and wrecks, or troll dead ballyhoo and lures (typical)."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Summer pogies: from the surf line out to about a mile off the beach and in the inlets. Blue runners and cigar minnows: the St. Johns sea buoy and the nearshore artificial reefs a few miles out (typical; the Structures layer shows the reef sites). In winter, plan to find bait on structure in deeper water or bring it.",
+          "src": [
+           "fs_bunker",
+           "fs_mullet",
+           "sws_enc",
+           "jax_kings",
+           "fs_livebait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ECF",
+        "label": "East-central Florida (Volusia to St. Lucie)",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Spring and summer",
+             "Pogy schools along the beaches and inlets from Ponce Inlet north. Threadfins and sardines (greenies, pilchards) on the beach early and late and at Port Canaveral, Sebastian and Fort Pierce inlets (typical)."
+            ],
+            [
+             "Fall",
+             "Finger mullet run peaks in October; shrimp run in the lagoon as water cools."
+            ],
+            [
+             "Year-round",
+             "Indian River Lagoon: pilchards, pinfish and shrimp on grass flats and spoil islands. Ribbonfish in Port Canaveral harbor for kings."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Most bait is within sight of the beach and in the inlets. Blue runners at channel markers and the sea buoys (typical).",
+          "src": [
+           "fs_bunker",
+           "fs_mullet",
+           "fs_inshore",
+           "sws_enc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SE",
+        "label": "Southeast Florida (Martin to Miami-Dade)",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Winter (sailfish season)",
+             "Goggle-eyes in shallow water at night, biting best in total darkness over glowing sabiki flies. Cigar minnows can be deep (one record derby came on cigs from 110 ft); deep bait is often best in winter. Many crews buy goggle-eyes and pilchards from bait boats (typical)."
+            ],
+            [
+             "All year",
+             "Pilchards over sandy bottom with grass. Threadfins and sardines along the beach early and late. Blue runners, speedos and cigar minnows around buoys. Wrecks and rubble in 20 to 50 ft hold bait: check just off the structure too."
+            ],
+            [
+             "Fall",
+             "Finger mullet run peaks in October; a fall ballyhoo run on the reef."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Short runs: bait is on the beach, the buoys and the reef line, often within a mile or two of shore, and the sailfish grounds are only a few miles out.",
+          "src": [
+           "fs_livebait",
+           "fs_sabiki",
+           "fs_mullet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "KEYS",
+        "label": "Florida Keys and Dry Tortugas",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "All year",
+             "Ballyhoo: anchor or drift on the reef edge, put out frozen chum and throw a cast net when they gather (hook and line catches only a few). Pilchards on the flats and in Hawk Channel with chum. Pinfish in the grass; live shrimp for bonefish."
+            ],
+            [
+             "Winter",
+             "Goggle-eyes at night; kite season for sailfish (typical)."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Bait is on the reef edge and flats a few miles out at most (typical)."
+         },
+         {
+          "warn": "Florida Keys National Marine Sanctuary: no hook-and-line bait catching in Sanctuary Preservation Areas; cast-netting ballyhoo and herring there needs a free Sanctuary baitfish permit (permits are set to end in 2027). No bait fishing at all in the Western Sambo and Tortugas ecological reserves.",
+          "src": [
+           "sws_enc",
+           "fknms_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SW",
+        "label": "Southwest Florida (Tampa Bay to Naples)",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Spring to fall",
+             "Whitebait (scaled sardines) on bay grass flats, often deeper flats, hugging the bottom. Threadfins near passes, beaches and markers, suspended 5 to 10 ft down. Both gather at bridge pilings such as the Skyway. In shallow water, a paste of menhaden oil and bread brings them up to the net."
+            ],
+            [
+             "Fall",
+             "Mullet runs start in bursts in September on the Gulf coast."
+            ],
+            [
+             "All year",
+             "Pinfish on grass; live shrimp from shops; pass crabs drifting out the passes on strong outgoing tides for tarpon (typical)."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Inshore and nearshore: grass flats, bridges, passes and channel markers."
+         },
+         {
+          "warn": "Parts of Pinellas and Charlotte counties have extra seasonal mullet rules. Check FWC before you net mullet there.",
+          "src": [
+           "fs_whitebait",
+           "fs_sabiki",
+           "fs_mullet",
+           "fwc_mullet"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "BIGBEND",
+        "label": "Big Bend",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Spring to fall",
+             "**Typical, not tied to a source yet.** Pinfish and pigfish on the huge grass flats (traps or tiny hooks), mud minnows in the marsh creeks, scaled sardines and menhaden in summer."
+            ],
+            [
+             "Winter",
+             "**Typical, not tied to a source yet.** Bait moves deeper with the cold; pinfish on deeper rocks and channel edges; live shrimp from shops."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "**Typical, not tied to a source yet.** Most bait is on the flats and rocks within a few miles of the coast; the shelf is very shallow and wide here."
+         },
+         {
+          "warn": "Big Bend Shrimp Closed Area (St. Marks to New Port Richey): only dip nets and cast nets may be used for shrimp.",
+          "src": [
+           "sws_enc",
+           "fwc_shrimp"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "PAN",
+        "label": "Panhandle",
+        "blocks": [
+         {
+          "table": {
+           "head": [
+            "When",
+            "Bait and where"
+           ],
+           "rows": [
+            [
+             "Mid-April to fall (water about 70 °F)",
+             "Cigar minnows arrive in April and May: sabiki (size 6 to 8) or cast net at sunup near the passes such as East Pass. Threadfins, Spanish and scaled sardines and menhaden in summer; Spanish sardines need strong livewell flow when hot."
+            ],
+            [
+             "All year",
+             "Pinfish on docks and grass May to October, then on deeper structure (15 to 60 ft) November to April. Tomtates (ruby red lips) on offshore wrecks with a squid-tipped sabiki. Mud minnows in traps baited with cat food."
+            ],
+            [
+             "Spring",
+             "Cobia run: live eels (usually bought) are the top bait."
+            ]
+           ]
+          }
+         },
+         {
+          "h": "How far out to start",
+          "p": "Passes and jetties at dawn for cigs and sardines; offshore wrecks for tomtates and hardtails."
+         },
+         {
+          "warn": "Parts of Franklin County and Apalachicola Bay have seasonal shrimp closures.",
+          "src": [
+           "destin_bait",
+           "fwc_shrimp"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sabiki",
+   "title": "How to fish a sabiki",
+   "short": "Sabiki",
+   "blocks": [
+    {
+     "h": "Gear",
+     "list": [
+      "A soft-tip spinning rod with about 12 lb mono for sardines and small baits; a heavier rod for blue runners.",
+      "Hook size: **4** is the all-round choice, **6** leaves out the smallest baits, **8** for small sardines and cigar minnows.",
+      "Colors: fish skin, green or red tips, white, pink and chartreuse are common. If you see bait but get no bites, go smaller or change color, then switch the whole rig to what's working.",
+      "1.5 to 3 oz of lead. Lighter lets the baits swim up and tangle."
+     ],
+     "src": [
+      "fs_livebait",
+      "fs_sabiki",
+      "sws_catch"
+     ]
+    },
+    {
+     "h": "Steps",
+     "steps": [
+      "Find bait on the sounder or at the surface first, then drop. Keep moving until you find a thick school.",
+      "Keep tension on the line as it sinks so the hooks don't tangle.",
+      "Shake the rod tip to make the flies dance.",
+      "When you feel a bump, wait a few seconds for more baits to load up, then reel up steadily. Don't set the hook.",
+      "Set the drag loose: one blue runner pulling around draws more to the rig.",
+      "Swing the rig over the livewell. One person holds the weight to stretch it out, the other slides a dehooker down each dropper and flips the bait in without touching it."
+     ],
+     "src": [
+      "fs_sabiki",
+      "fs_livebait"
+     ]
+    },
+    {
+     "list": [
+      "Tip the hooks with a bit of squid or shrimp for tomtates and grunts on wrecks.",
+      "Block chum can turn on a slow bite.",
+      "When moving, hook the flies together at the bends and clip the sinker to a rod holder. Store rigs in a PVC tube tied to the rod.",
+      "Don't reuse sabikis: the tiny hooks rust fast. Take tangled rigs home, never overboard.",
+      "Don't crowd other boats on the bait spot."
+     ],
+     "src": [
+      "fs_sabiki",
+      "destin_bait"
+     ]
+    },
+    {
+     "rigs": [
+      "sabiki"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "castnet",
+   "title": "How to use a cast net",
+   "short": "Cast net",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Bait",
+       "Net size and mesh"
+      ],
+      "rows": [
+       [
+        "Shrimp, mud minnows (shallow)",
+        "About 4 ft, 1/4 in mesh"
+       ],
+       [
+        "Finger mullet",
+        "5 to 8 ft, 3/8 in mesh"
+       ],
+       [
+        "Menhaden (pogies)",
+        "8 to 10 ft, 3/8 in mesh, long rope so it reaches bottom"
+       ],
+       [
+        "Pilchards, sardines, ballyhoo",
+        "About 12 ft, 5/8 in mesh, heavier lead to sink fast"
+       ],
+       [
+        "Adult mullet",
+        "10 to 12 ft"
+       ]
+      ]
+     },
+     "src": [
+      "sws_catch",
+      "fs_bunker",
+      "sws_enc"
+     ]
+    },
+    {
+     "h": "On the water",
+     "list": [
+      "Pogies: come in with the wind at your back and shut the engine off just outside throwing range; pogies tend to swim into a wind-driven current.",
+      "Threadfins, pilchards and ballyhoo: chum first (ground chum, fish oil, or a bread and menhaden-oil paste in shallow water) and throw when they ball up behind the boat.",
+      "Let the net sink fully before you pull: in deeper water that means a long rope.",
+      "Florida's legal limit is a net of 14 ft or less stretched length (see Rules for bait)."
+     ],
+     "src": [
+      "fs_bunker",
+      "sws_enc",
+      "fs_sabiki",
+      "fwc_nets"
+     ]
+    },
+    {
+     "warn": "**Typical, not tied to a source yet.** Safety: throw from a stable, dry spot with the boat out of gear, keep the hand line looped around your wrist but never wrapped around your hand or fingers, and keep crew clear of the throw."
+    },
+    {
+     "tip": "**Typical, not tied to a source yet.** Practice on the lawn. Most people learn a reliable throw in an afternoon; a bigger net is heavier and harder to open."
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "title": "Other ways: traps, chum, night lights",
+   "short": "Traps and more",
+   "blocks": [
+    {
+     "list": [
+      "**Pinfish traps:** wire traps on grass, rocks or channel edges, baited with fish scraps, a punctured can of cat food or frozen chum. Soak overnight, mark with a buoy and save it on the GPS. Some anglers find red traps outfish black offshore.",
+      "**Minnow traps:** mud minnows in marsh creeks; bait with cat or dog food.",
+      "**Ballyhoo:** chum on the reef and cast-net them; hook and line catches only a few.",
+      "**Squid:** at night under dock lights or a submerged light, with squid jigs on a jerky retrieve.",
+      "**Shrimp:** cast-net tidal creeks during the fall run; some shrimpers set poles to draw shrimp (FWC has rules on that).",
+      "**Blue crabs:** dip-net swimmers on the tide or trap them.",
+      "**Buy it:** bait shops sell live shrimp, mud minnows and fiddlers almost everywhere; Southeast Florida has live-bait boats for goggle-eyes and pilchards (typical)."
+     ],
+     "src": [
+      "sws_catch",
+      "destin_bait",
+      "sws_enc",
+      "fwc_shrimp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alive",
+   "title": "Keeping bait alive",
+   "short": "Keep it alive",
+   "blocks": [
+    {
+     "list": [
+      "**Check the well before you go:** pump on, overflow clear, no leaks.",
+      "**Flow and oxygen:** constant fresh sea water through the well. Oxygen should stay around 6 to 10 ppm and never under 4. Bait crowding at the surface and gulping is the first sign of trouble.",
+      "**Don't overcrowd:** about 1 lb of bait per 10 gallons, or roughly one pogy per gallon in a round well with a strong pump.",
+      "**Round or oval wells** keep herring, pogies and ballyhoo swimming in circles instead of beating their noses on corners.",
+      "**Shade and temperature:** keep the well out of the sun; warm water holds less oxygen. Around 60 to 80 °F is easiest.",
+      "**Pull out dead bait** right away; it fouls the water.",
+      "**Handle as little as possible:** use a dehooker and a small dip net, and keep hands off to save the slime coat. Tournament crews even pen and feed bait for days to toughen it.",
+      "**Hardy vs fragile:** blue runners, cigar minnows, pinfish and mud minnows are tough. Threadfins, Spanish sardines and ballyhoo need lots of flow and still die easily."
+     ],
+     "src": [
+      "fs_sabiki",
+      "lsu_bait",
+      "fs_bunker",
+      "sws_enc",
+      "fs_offshore",
+      "destin_bait",
+      "fs_whitebait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": "Which bait for which fish",
+   "short": "Bait for my fish",
+   "blocks": [
+    {
+     "pick": {
+      "key": "fish",
+      "label": "I'm fishing for",
+      "options": [
+       {
+        "id": "sailfish",
+        "label": "Sailfish",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Goggle-eyes (Southeast Florida favorite)",
+           "Threadfin herring and pilchards",
+           "Cigar minnows",
+           "Live ballyhoo"
+          ]
+         },
+         {
+          "p": "Fly them from a kite or drift a spread of flat lines and balloon baits along the reef edge in about 90 to 200 ft. Southeast Florida and the Keys after a cold front is the classic setup. Use circle hooks and let the fish come tight."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "kite_bait",
+           "keys-kite-sailfish-giliberti",
+           "live_flatline"
+          ],
+          "src": [
+           "fs_livebait",
+           "fs_offshore",
+           "nmfs209"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "king_mackerel",
+        "label": "King mackerel",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Menhaden (pogies)",
+           "Blue runners (hardtails)",
+           "Threadfin herring",
+           "Cigar minnows",
+           "Ribbonfish (Cape Canaveral area)"
+          ]
+         },
+         {
+          "p": "Slow-troll live baits at idle over nearshore reefs, wrecks and bait schools. In Northeast Florida in summer, cast-net pogies along the beach and slow-troll them over the nearshore artificial reefs. Add a wire stinger: kings bite baits in half."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "kingfish_stinger",
+           "kingfish-single-treble-stinger-miller"
+          ],
+          "src": [
+           "jax_kings",
+           "fs_bunker",
+           "sws_enc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "cobia",
+        "label": "Cobia",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live eels (Panhandle spring run)",
+           "Menhaden (pogies)",
+           "Pinfish",
+           "Blue crabs",
+           "Blue runners"
+          ]
+         },
+         {
+          "p": "Sight-cast to fish on rays, buoys and the surface, or free-line or bottom-fish a live bait on wrecks and around the sea buoy. Keep a bait ready to pitch."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "cobia-live-eel-rig",
+           "live_eel"
+          ],
+          "src": [
+           "sws_enc",
+           "fs_bunker"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "greater_amberjack",
+        "label": "Amberjack",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Blue runners",
+           "Big menhaden",
+           "Tomtates (ruby red lips) and other small reef fish"
+          ]
+         },
+         {
+          "p": "Drop a big live bait on a heavy sliding-sinker rig to the top of deep wrecks. Jigs work very well on amberjack too and skip the bait-catching hour, so carry both."
+         },
+         {
+          "guide": {
+           "id": "slow-pitch",
+           "label": "Guide: slow pitch jigging"
+          }
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "amberjack-heavy-carolina-livebait"
+          ],
+          "src": [
+           "sws_enc",
+           "destin_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gag",
+        "label": "Gag and other grouper",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Pinfish",
+           "Menhaden (pogies)",
+           "Blue runners",
+           "Threadfins and cigar minnows",
+           "Tomtates and small grunts"
+          ]
+         },
+         {
+          "p": "Fish a live bait on a heavy sliding-sinker rig right on the ledge or wreck and keep the fish out of the rocks. Reef fish rules require circle hooks with natural bait in many waters: see Rules for bait."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "goodwin-grouper-sliding-sinker-livebait",
+           "knocker_heavy"
+          ],
+          "src": [
+           "sws_enc",
+           "fs_bunker",
+           "fwc_gear"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "red_snapper",
+        "label": "Red snapper",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Cigar minnows",
+           "Sardines and threadfins",
+           "Small pinfish"
+          ]
+         },
+         {
+          "p": "Live and cut bait both work; bigger live baits tend to pick bigger snapper. You will release many fish, so use circle hooks and a descending device."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "red-snapper-130ft-sliding-sinker",
+           "knocker-rig-gulf"
+          ],
+          "src": [
+           "destin_bait",
+           "fwc_gear"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gray_snapper",
+        "label": "Mangrove (gray) snapper",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live shrimp",
+           "Small whitebait (scaled sardines) and pilchards",
+           "Small pinfish"
+          ]
+         },
+         {
+          "p": "Light fluorocarbon leader and a small hook, fished on docks, bridges, rock piles and reefs, often in a chum slick."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "knocker_light",
+           "chum_freeline"
+          ],
+          "src": [
+           "sws_enc",
+           "fs_whitebait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "dolphinfish",
+        "label": "Dolphin (mahi)",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live pilchards or threadfins (pitch baits)",
+           "Live ballyhoo"
+          ]
+         },
+         {
+          "p": "Find mahi by trolling weed lines and birds first. Once a school is next to the boat, pitch live baits to keep it there."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "live_flatline"
+          ],
+          "src": [
+           "sws_enc",
+           "destin_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "blackfin_tuna",
+        "label": "Blackfin tuna",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live pilchards (live-chummed)",
+           "Threadfins and sardines"
+          ]
+         },
+         {
+          "p": "Toss handfuls of live pilchards as chum over humps or behind shrimp boats and drift a hooked bait back in the slick on light fluorocarbon."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "live_flatline"
+          ],
+          "src": [
+           "fs_offshore",
+           "sws_enc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "wahoo",
+        "label": "Wahoo",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live bait is a side option, not the main one"
+          ]
+         },
+         {
+          "p": "Wahoo are usually caught high-speed trolling or trolling ballyhoo along ledges and the Gulf Stream edge, because that covers miles of water. A slow-trolled blue runner on a ledge can work, but don't spend your morning catching bait for wahoo."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "high-speed-wahoo",
+           "gagliardini-grabber-wahoo-ballyhoo"
+          ],
+          "src": [
+           "nmfs374"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tarpon",
+        "label": "Tarpon",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Pass crabs and blue crabs",
+           "Finger and silver mullet",
+           "Menhaden (pogies)",
+           "Threadfins and pinfish"
+          ]
+         },
+         {
+          "p": "Drift crabs and baitfish under a float or free-lined in passes, at bridges and along beaches. Fall mullet run and summer pogy schools bring tarpon close."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "tarpon_live",
+           "tarpon-live-crab-float-circle-leader"
+          ],
+          "src": [
+           "sws_enc",
+           "fs_mullet",
+           "fs_bunker"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "common_snook",
+        "label": "Snook",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Whitebait (scaled sardines) and pilchards",
+           "Finger mullet",
+           "Pinfish",
+           "Live shrimp",
+           "Threadfins"
+          ]
+         },
+         {
+          "p": "Free-line or float a bait along mangroves, docks, bridges and inlets. Tail-hooking a sardine makes it swim away from you and cover more water. Most snook that die after release were caught on live bait, so use circle hooks and handle them gently."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "float_live",
+           "snook-jupiter-rig"
+          ],
+          "src": [
+           "fs_whitebait",
+           "fs_inshore",
+           "fwri_snook"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "red_drum",
+        "label": "Redfish",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live shrimp",
+           "Mud minnows",
+           "Finger mullet",
+           "Pinfish",
+           "Blue crabs (big reds)"
+          ]
+         },
+         {
+          "p": "Under a popping cork on flats and oyster bars, or on a sliding-sinker rig in passes. Redfish also eat cut bait well. Non-offset circle hooks cut gut-hooking a lot."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "popping_cork",
+           "redfish-carolina-crab-rig"
+          ],
+          "src": [
+           "sws_enc",
+           "tpwd_bait",
+           "scdnr_hooks"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "spotted_seatrout",
+        "label": "Seatrout",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live shrimp (the top inshore bait)",
+           "Pilchards and whitebait",
+           "Croakers and pigfish for big trout"
+          ]
+         },
+         {
+          "p": "A live shrimp under a cork over grass is hard to beat. Trout over about 20 inches eat mostly fish, so a live croaker or pigfish targets the big ones."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "popping-cork-trout-redfish",
+           "shrimp_float"
+          ],
+          "src": [
+           "tpwd_bait",
+           "sws_enc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "southern_flounder",
+        "label": "Flounder",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Mud minnows (killifish)",
+           "Finger mullet",
+           "Small menhaden"
+          ]
+         },
+         {
+          "p": "Drag a live minnow slowly on the bottom along dock edges, creek mouths and jetty rocks; give the fish a few seconds before you set the hook."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "fishfinder"
+          ],
+          "src": [
+           "sws_enc",
+           "destin_bait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "sheepshead",
+        "label": "Sheepshead",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Fiddler crabs",
+           "Live shrimp"
+          ]
+         },
+         {
+          "p": "Short leader, small strong hook, dropped tight to pilings, jetty rocks and wrecks."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "sheepshead-fiddler-carolina-rig"
+          ],
+          "src": [
+           "sws_enc"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tripletail",
+        "label": "Tripletail",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live shrimp",
+           "Small whitebait"
+          ]
+         },
+         {
+          "p": "Float a shrimp beside crab-trap buoys, markers and floating debris."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "shrimp_float"
+          ],
+          "src": [
+           "fs_whitebait"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "permit",
+        "label": "Permit",
+        "blocks": [
+         {
+          "h": "Best live baits",
+          "list": [
+           "Live crabs"
+          ]
+         },
+         {
+          "p": "Free-line a small crab on wrecks and flats."
+         },
+         {
+          "h": "Rigs",
+          "rigs": [
+           "permit-live-crab-wreck-geraghty",
+           "crab_freeline"
+          ],
+          "src": [
+           "sws_enc"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "h": "All baits at a glance",
+     "table": {
+      "head": [
+       "Bait",
+       "How to get it",
+       "Good for",
+       "In the well"
+      ],
+      "rows": [
+       [
+        "Menhaden (pogies, bunker)",
+        "Cast net (8 to 10 ft, 3/8 in mesh)",
+        "Kings, cobia, tarpon, sharks, amberjack, grouper, redfish, sailfish, tuna",
+        "Needs big round wells and lots of flow"
+       ],
+       [
+        "Blue runner (hardtail)",
+        "Sabiki at markers, buoys, rigs",
+        "Kings, cobia, grouper, amberjack",
+        "Very hardy"
+       ],
+       [
+        "Threadfin herring (greenie)",
+        "Sabiki or cast net with chum",
+        "Sailfish, kings, snook, tarpon, amberjack, grouper, snapper",
+        "Fragile: many die in the well"
+       ],
+       [
+        "Scaled sardine (whitebait, pilchard)",
+        "Cast net over grass, chum",
+        "Snook, redfish, trout, cobia, tripletail, small sharks",
+        "Fair"
+       ],
+       [
+        "Spanish sardine",
+        "Sabiki or cast net",
+        "Offshore and reef fish",
+        "Needs strong flow when hot"
+       ],
+       [
+        "Cigar minnow",
+        "Sabiki (size 6 to 8) at dawn",
+        "Sailfish, kings, reef fish",
+        "Very hardy; sharp spines"
+       ],
+       [
+        "Goggle-eye",
+        "Sabiki at night",
+        "Sailfish (Southeast Florida)",
+        "Hardy"
+       ],
+       [
+        "Ballyhoo",
+        "Cast net over chum on the reef",
+        "Sailfish, dolphin, wahoo, grouper, snapper",
+        "Fragile: keep flow high"
+       ],
+       [
+        "Mullet (finger, silver)",
+        "Cast net (5 to 8 ft, 3/8 in)",
+        "Tarpon, snook, redfish, flounder, jacks, sharks",
+        "Hardy"
+       ],
+       [
+        "Pinfish",
+        "Trap, tiny hooks, cast net",
+        "Tarpon, snook, redfish, trout, grouper",
+        "Very hardy"
+       ],
+       [
+        "Shrimp",
+        "Cast net or dip net, or buy",
+        "Trout, redfish, snook, snapper, sheepshead, flounder, bonefish",
+        "Keep aerated and away from fresh water"
+       ],
+       [
+        "Blue crab, pass crab",
+        "Dip net, trap",
+        "Tarpon, black drum, redfish, cobia, permit",
+        "Hardy"
+       ],
+       [
+        "Mud minnow (killifish)",
+        "Minnow trap, cast net",
+        "Flounder, trout, redfish",
+        "Very hardy"
+       ],
+       [
+        "Croaker, pigfish",
+        "Small hooks, trap",
+        "Big seatrout",
+        "Hardy"
+       ],
+       [
+        "Tomtate (ruby red lip)",
+        "Squid-tipped sabiki on wrecks",
+        "Grouper, amberjack",
+        "Hardy"
+       ]
+      ]
+     },
+     "src": [
+      "sws_enc",
+      "fs_bunker",
+      "fs_whitebait",
+      "fs_livebait",
+      "destin_bait",
+      "tpwd_bait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rig",
+   "title": "Hooking and fishing a live bait",
+   "short": "Hook it",
+   "blocks": [
+    {
+     "list": [
+      "**Through the nose or lips:** the bait faces forward; best for slow-trolling and baits in current (typical).",
+      "**In the back, near the dorsal fin:** the bait swims down and away; good for free-lining and kite baits (typical).",
+      "**At the tail:** the bait swims away from you and covers more water; good for casting sardines to snook and trout.",
+      "**Bridled** with a rubber band or rigging floss: no hole in the bait, so it lives longer and the hook point stays clear.",
+      "Match the hook to the bait, not the fish: a big hook drowns a small bait (typical).",
+      "**Circle hooks:** let the fish run and the line come tight, then reel; don't jerk. Required for reef fish and sharks with natural bait in many waters."
+     ],
+     "src": [
+      "fs_inshore",
+      "scdnr_hooks",
+      "fwc_gear"
+     ]
+    },
+    {
+     "h": "Rigs from trip prep",
+     "rigs": [
+      "float_live",
+      "live_flatline",
+      "kite_bait",
+      "kingfish_stinger",
+      "tarpon_live",
+      "fishfinder"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules for bait",
+   "short": "Rules",
+   "blocks": [
+    {
+     "fwc": "Rules change. These were checked on 2026-12-20; confirm with FWC (state waters) and NOAA Fisheries (federal waters) before you go."
+    },
+    {
+     "list": [
+      "**License:** a cast net or dip net does not qualify for the no-license exemptions; you need a saltwater fishing license unless you're exempt.",
+      "**Cast net size:** 14 ft or less stretched length (from the center horn to the lead line, net pulled taut).",
+      "**What a cast net can take:** black drum, bluefish, cobia, flounder, mullet, Florida pompano, red drum, sheepshead, shrimp, Spanish mackerel, weakfish and unregulated species. Everything else is hook and line.",
+      "**No more than two nets** fished from one boat.",
+      "**Most small baitfish** (pinfish, for example) fall under FWC's unregulated species rule, which still has a default daily limit. Taking more than that counts as commercial and needs a saltwater products license.",
+      "**A fish kept for bait is still a kept fish:** size, bag and season rules still apply. Having an undersized or over-limit reef fish aboard is a violation even if it's bait.",
+      "**Reef fish and sharks with natural bait:** circle hooks (non-stainless; non-offset in many waters) and, for reef fish, a dehooking tool and a descending device. See trip prep's gear rules for details.",
+      "**Shrimp:** license needed; some waters are closed all year or part of the year (parts of Nassau and Duval in spring, the Big Bend Shrimp Closed Area, parts of Franklin County and Apalachicola Bay).",
+      "**Mullet:** extra seasonal rules in parts of Pinellas and Charlotte counties.",
+      "**Florida Keys sanctuary:** no hook-and-line bait catching in Sanctuary Preservation Areas; cast-netting there needs a Sanctuary baitfish permit (being phased out in 2027); no bait fishing in the Western Sambo and Tortugas ecological reserves.",
+      "Release anything you didn't mean to catch, alive and right away."
+     ],
+     "src": [
+      "fwc_license",
+      "fwc_nets",
+      "fwc_unreg",
+      "fac_14006",
+      "fwc_gear",
+      "fwc_shrimp",
+      "fwc_mullet",
+      "fknms_bait"
+     ]
+    },
+    {
+     "h": "Today's rules for bait fish that have them",
+     "rules": [
+      "striped_mullet",
+      "blue_runner",
+      "atlantic_croaker",
+      "spot"
+     ]
+    }
+   ]
+  }
+ ]
+}

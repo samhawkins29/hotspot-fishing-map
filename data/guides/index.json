@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "note": "List of guides shown in Tools > Guides, in this order. One file per guide: data/guides/<id>.json. Format: docs/GUIDES.md.",
+  "guides": [
+    { "id": "live-bait", "title": "Live bait: catch it, keep it, use it", "icon": "🐟", "kind": "bait", "summary": "Sabikis and cast nets, where bait hides by area and season, which bait for which fish, and when live bait is worth it" }
+  ]
+}
