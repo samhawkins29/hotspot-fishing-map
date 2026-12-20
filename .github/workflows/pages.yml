@@ -32,6 +32,14 @@ jobs:
       - name: Install Python packages
         run: pip install -r tools/requirements.txt
 
+      - name: Restore last good satellite data from earlier builds
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .sat_cache
+          key: sat-${{ github.run_id }}
+          restore-keys: sat-
+
       - name: Fetch satellite data (SST, chlorophyll, fronts)
         id: fetch
         continue-on-error: true
@@ -56,12 +64,22 @@ jobs:
 
       - name: Restore any product that failed from the live site
         continue-on-error: true
-        run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat
+        run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat --cache .sat_cache
+
+      - name: Keep this build's data for the next build
+        run: rm -rf .sat_cache && cp -r data/sat .sat_cache
+
+      - name: Save last good satellite data
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .sat_cache
+          key: sat-${{ github.run_id }}
 
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'dev' --exclude 'tools' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
           ls -la _site/data/sat | head -20 || true
 
