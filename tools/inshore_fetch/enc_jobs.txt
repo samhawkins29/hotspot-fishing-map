@@ -27,3 +27,9 @@ enc_coastal 48 coastal_pilpnt 0
 enc_harbour 233 harbour_lndare 1
 enc_approach 238 approach_lndare 1
 enc_coastal 171 coastal_lndare 1
+enc_harbour 236 harbour_river 1
+enc_approach 241 approach_river 1
+enc_coastal 174 coastal_river 1
+enc_harbour 170 harbour_canal 1
+enc_approach 175 approach_canal 1
+enc_coastal 129 coastal_canal 1

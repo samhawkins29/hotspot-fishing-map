@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v19-jax-inshore-1';
+const VERSION = 'v20-water-outline-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -46,6 +46,7 @@ const SHELL_FILES = [
   'js/conditions.js',
   'js/closed-seasons.js',
   'js/fishrules.js',
+  'js/watermask.js',
   'css/hotspots.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
@@ -82,9 +83,23 @@ self.addEventListener('install', (event) => {
     await Promise.allSettled(SHELL_FILES.map((u) => shell.add(new Request(u, { cache: 'reload' }))));
     const data = await caches.open(DATA);
     await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
+    await cacheWaterOutline(data);
     await self.skipWaiting();
   })());
 });
+
+// The water outline that clips color layers to water (data/water/, ~0.8 MB): all of it, so
+// rivers and lagoons look right offline anywhere in Florida.
+async function cacheWaterOutline(cache) {
+  try {
+    const res = await fetch('data/water/index.json', { cache: 'reload' });
+    if (!res.ok) return;
+    const idx = await res.clone().json();
+    await cache.put('data/water/index.json', res);
+    const files = [idx.coarse?.f, ...idx.tiles.map((t) => t.f)].filter(Boolean).map((f) => 'data/water/' + f);
+    await Promise.allSettled(files.map((u) => cache.add(u)));
+  } catch { /* optional: layers show unclipped without it */ }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {

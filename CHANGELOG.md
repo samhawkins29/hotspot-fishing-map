@@ -11,6 +11,16 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- (PR pending) Cleaner rivers, ICW and lagoons: water temperature, chlorophyll, sargassum, hot spot, cobia band and depth
+  colors are now cut to the real shoreline, so their coarse 2 km squares no longer spill over land along the St Johns, the
+  ICW, Mosquito Lagoon, the Indian River and every other shore. The cut uses a new water outline built from NOAA chart land,
+  depth, river, lake and canal areas (`data/water/`, ~0.6 MB, `tools/build_water_mask.py`, saved for offline use on
+  install). Inshore hot spots now also cover charted waterways the old grid skipped: channels narrower than a cell (the
+  ICW land cut from Pablo Creek to Palm Valley, marsh creeks around Sisters Creek and Fort George) and charted river and
+  canal areas, about 57,000 more cells statewide (inshore grid rebuilt with today's FWC and NOAA data). Fixed a page
+  error when the inshore layer was scored in a view that reached into Georgia. SW v20-water-outline-1.
+  Why: Samuel said the inland waterway mapping looked bad; the satellite and hot spot squares smeared over land in the
+  rivers and lagoons, and the ICW south of Pablo Creek had no inshore spots at all.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
   "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
