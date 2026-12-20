@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v41-guides-1';
+const VERSION = 'v43-livebait-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -64,6 +64,7 @@ const SHELL_FILES = [
   'js/ramps-engine.js',
   'js/tripprep.js',
   'js/tripprep-engine.js',
+  'js/rigbook-diagram.js',
   'css/tripprep.css',
   'js/guides.js',
   'css/guides.css',
@@ -99,6 +100,7 @@ const CORE_DATA = [
   'data/expert-tips.json',
   'data/community-tips.json',
   'data/tip-grades.json',
+  'data/rigbook.json',
   'data/cobia-run.json',
   'data/cobia-run.png',
   'data/sat/manifest.json',

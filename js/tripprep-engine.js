@@ -104,6 +104,19 @@ export function tipsFor(tips, id, region, month, max = 4, grades = tips?.grades)
     }));
 }
 
+// Rig Book rigs (data/rigbook.json, optional; copied from Samuel's Rig Book by tools/import_rigbook.py).
+// Samuel's own rigs first, then rigs where this fish is the main target, then popular before captain before advanced.
+const TIER_ORDER = { popular: 0, captain: 1, advanced: 2 };
+export function rigBookFor(book, id, region, max = 3) {
+  if (!book?.rigs?.length) return [];
+  return book.rigs
+    .filter((r) => (r.species || []).includes(id) && (!r.regions?.length || r.regions.includes(region)))
+    .map((r) => ({ r, rank: (r.origin === 'samuel' ? 0 : 10) + Math.min(r.species.indexOf(id), 3) + (TIER_ORDER[r.tier] ?? 1) * 0.5 }))
+    .sort((a, b) => a.rank - b.rank || a.r.name.localeCompare(b.r.name))
+    .slice(0, max)
+    .map(({ r }) => r);
+}
+
 // Forum, club and store tips (data/community-tips.json + data/tip-grades.json, optional). Zero trust: only tips
 // whose grade says use (score 40+, not disputed) are shown, best score first. Rules in docs/TIP-TRUST.md.
 export function anglerTipsFor(com, grades, id, region, month, max = 2) {
@@ -130,7 +143,7 @@ export function anglerTipsFor(com, grades, id, region, month, max = 2) {
 }
 
 /** Rundown for one fish. */
-export function fishRundown(kb, rules, id, region, month, tips = null) {
+export function fishRundown(kb, rules, id, region, month, tips = null, book = null) {
   const rs = (rules.species || []).find((s) => s.id === id);
   const t = resolveFish(kb, id);
   if (!rs || !t) return null;
@@ -171,6 +184,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null) {
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
+    bookRigs: rigBookFor(book, id, region),
     anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
     sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),
@@ -193,14 +207,14 @@ function prepKinds(f) {
 
 /**
  * Whole trip: { date, month, region, regionName, coast, fish: [fishRundown...], pack, nightBefore }.
- * trip = { date: 'YYYY-MM-DD', region, fish: [ids] }
+ * trip = { date: 'YYYY-MM-DD', region, fish: [ids] }; book = data/rigbook.json (optional)
  */
-export function buildRundown(kb, rules, trip, tips = null) {
+export function buildRundown(kb, rules, trip, tips = null, book = null) {
   const [y, m, d] = String(trip.date).split('-').map(Number);
   const date = new Date(y, (m || 1) - 1, d || 1);
   const month = date.getMonth() + 1;
   const reg = (rules.regions || []).find((r) => r.id === trip.region) || { id: trip.region, name: trip.region };
-  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips)).filter(Boolean);
+  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips, book)).filter(Boolean);
   // Pack list: rods, rig parts (one line per rig, deduped), bait, release gear
   const rods = [];
   const seenSetup = new Set();
@@ -208,6 +222,9 @@ export function buildRundown(kb, rules, trip, tips = null) {
   const rigs = [];
   const seenRig = new Set();
   for (const f of fish) for (const r of f.rigs) if (!seenRig.has(r.id)) { seenRig.add(r.id); rigs.push({ ...r, for: fish.filter((x) => x.rigs.some((y) => y.id === r.id)).map((x) => x.name) }); }
+  const bookRigs = [];
+  const seenBook = new Set();
+  for (const f of fish) for (const r of f.bookRigs) if (!seenBook.has(r.id)) { seenBook.add(r.id); bookRigs.push({ ...r, for: fish.filter((x) => x.bookRigs.some((y) => y.id === r.id)).map((x) => x.name) }); }
   const bait = uniq(fish.flatMap((f) => f.baits));
   const lures = uniq(fish.flatMap((f) => f.lures));
   const release = uniq(fish.flatMap((f) => f.release));
@@ -215,5 +232,5 @@ export function buildRundown(kb, rules, trip, tips = null) {
   for (const f of fish) for (const k of prepKinds(f)) kinds.add(k);
   const order = ['all', 'troll', 'live', 'bottom', 'deep', 'inshore', 'surf'];
   const nightBefore = uniq(order.filter((k) => kinds.has(k)).flatMap((k) => kb.night_before[k] || []));
-  return { date: trip.date, dateObj: date, month, region: reg.id, regionName: reg.name, coast: coastOf(reg.id), fish, pack: { rods, rigs, bait, lures, release }, nightBefore };
+  return { date: trip.date, dateObj: date, month, region: reg.id, regionName: reg.name, coast: coastOf(reg.id), fish, pack: { rods, rigs, bookRigs, bait, lures, release }, nightBefore };
 }

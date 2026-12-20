@@ -6,7 +6,8 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, MAX_FISH } from '../js/tripprep-engine.js';
+import { RigDiagram } from '../js/rigbook-diagram.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
@@ -95,6 +96,24 @@ try {
     console.log(`captain tips: ${ng} shown with zero-trust grades for NE in December`);
   } catch { /* no grades */ }
 } catch { console.log('captain tips: data/expert-tips.json not present (optional)'); }
+
+// Rig Book rigs (data/rigbook.json, copied by tools/import_rigbook.py): fish exist, regions valid, drawings build,
+// no limit text, and the ranking puts Samuel's own rigs first
+const book = JSON.parse(readFileSync(new URL('../data/rigbook.json', import.meta.url)));
+const regionIds = new Set(rules.regions.map((r) => r.id));
+for (const r of book.rigs) {
+  for (const sp of r.species) if (!ruleIds.includes(sp)) fail(`rig book ${r.id}: unknown fish ${sp}`);
+  for (const g of r.regions) if (!regionIds.has(g)) fail(`rig book ${r.id}: unknown region ${g}`);
+  if (r.parts.length - 1 !== r.connections.length) fail(`rig book ${r.id}: connections must be one fewer than parts`);
+  if (!/<svg[^>]*>.*<\/svg>$/s.test(RigDiagram.overviewSvg(r))) fail(`rig book ${r.id}: drawing did not build`);
+  if (r.origin !== 'samuel' && !(r.sources || []).length) fail(`rig book ${r.id}: researched rig without a source`);
+}
+walk({ rigbook: book.rigs }, 'rigbook');
+const bw = rigBookFor(book, 'wahoo', 'NE');
+if (bw[0]?.origin !== 'samuel') fail(`rig book: Samuel's wahoo rig should come first, got ${bw[0]?.id}`);
+if (rigBookFor(book, 'wahoo', 'NE', 9).some((r) => r.regions.length && !r.regions.includes('NE'))) fail('rig book: rig from another area shown');
+const covered = ruleIds.filter((id) => regions.some((g) => rigBookFor(book, id, g).length));
+console.log(`rig book: ${book.rigs.length} rigs, ${covered.length} fish get at least one (NE wahoo: ${bw.map((r) => r.name).join(', ')})`);
 
 // Forum/club tips (zero trust): only graded use=true, right region/month, best first
 const fakeCom = {

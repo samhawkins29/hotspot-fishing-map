@@ -7,15 +7,17 @@
 //
 // initGuides({ beforeOpen }) -> { open(id?), close(), toggle() }
 // openGuide(id) opens one guide from anywhere (trip prep rundowns link here).
-import { disclaimerHTML } from './fishrules.js';
+import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
+import { RigDiagram } from './rigbook-diagram.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
 const txt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const PICK_KEY = 'hotspot.guides.pick.v1';
+const REGIONS = ['NE', 'ECF', 'SE', 'KEYS', 'SW', 'BIGBEND', 'PAN'].map((id) => ({ id }));
 const TRIP_KEY = 'hotspot.tripprep.v1';
 
-let indexP = null, tackleP = null;
+let indexP = null, tackleP = null, bookP = null;
 const guideP = new Map();
 const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(`${u} ${r.status}`); return r.json(); });
 export function loadIndex() {
@@ -30,6 +32,25 @@ export function loadGuide(id) {
 function loadTackle() {
   if (!tackleP) tackleP = getJSON('data/tackle.json').catch(() => { tackleP = null; return null; });
   return tackleP;
+}
+// Samuel's Rig Book rigs (tools/import_rigbook.py); optional
+function loadBook() {
+  if (!bookP) bookP = getJSON('data/rigbook.json').catch(() => { bookP = null; return null; });
+  return bookP;
+}
+const RIG_BOOK = 'https://samhawkins29.github.io/Rig-Book/';
+function bookRigHTML(r) {
+  let art = '';
+  try { art = RigDiagram.overviewSvg(r); } catch (e) { console.warn('rig drawing', r.id, e); }
+  const part = (p) => `${p.label}${[p.size, p.length].filter(Boolean).length ? `: ${[p.size, p.length].filter(Boolean).join(', ')}` : ''}`;
+  return `<div class="tp-book gd-book">
+    ${art ? `<div class="tp-book-art">${art}</div>` : ''}
+    <div class="tp-book-text">
+      <p class="tp-book-name"><b>${esc(r.name)}</b>${r.origin === 'samuel' ? ' <span class="tp-book-who">Samuel\'s rig</span>' : r.captain ? ` <span class="tp-book-who">${esc(r.captain)}</span>` : ''}</p>
+      ${r.summary ? `<p class="gd-muted">${esc(r.summary)}</p>` : ''}
+      <ol class="gd-list">${(r.parts || []).map((p) => `<li>${esc(part(p))}</li>`).join('')}</ol>
+      <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
+    </div></div>`;
 }
 
 function savedPicks() { try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch { return {}; } }
@@ -69,10 +90,16 @@ function blockHTML(b, ctx) {
   if (b.warn) h += `<p class="gd-warn">${txt(b.warn)}</p>`;
   if (b.verdict) h += `<div class="gd-verdict"><b>${txt(b.verdict.title || 'Bottom line')}</b><p>${txt(b.verdict.text)}</p></div>`;
   if (b.fwc) h += `<div class="gd-fwc">${typeof b.fwc === 'string' ? `<p>${txt(b.fwc)}</p>` : ''}${disclaimerHTML()}</div>`;
-  if (b.rigs && ctx.tackle) {
-    const rigs = b.rigs.map((id) => ctx.tackle.rigs?.[id] && { id, ...ctx.tackle.rigs[id] }).filter(Boolean);
-    h += rigs.map((r) => `<div class="gd-rig"><b>${esc(r.name)}</b>${r.parts?.length ? `<p class="gd-parts">${r.parts.map(esc).join('; ')}</p>` : ''}${r.when ? `<p class="gd-muted">${esc(r.when)}</p>` : ''}</div>`).join('');
+  if (b.rigs) {
+    // ids from data/tackle.json rigs or from Samuel's Rig Book (data/rigbook.json)
+    h += b.rigs.map((id) => {
+      const t = ctx.tackle?.rigs?.[id];
+      if (t) return `<div class="gd-rig"><b>${esc(t.name)}</b>${t.parts?.length ? `<p class="gd-parts">${t.parts.map(esc).join('; ')}</p>` : ''}${t.when ? `<p class="gd-muted">${esc(t.when)}</p>` : ''}</div>`;
+      const r = ctx.book?.rigs?.find((x) => x.id === id);
+      return r ? bookRigHTML(r) : '';
+    }).join('');
   }
+  if (b.rules) h += `<div class="gd-rules">${b.rules.map((id) => rulesBlock(id, ctx.picks?.region ?? defaultPick('region', REGIONS))).join('')}</div>`;
   if (b.pick) h += pickHTML(b.pick, ctx);
   if (b.guide) h += `<p><button type="button" class="gd-link" data-gd-open="${esc(b.guide.id)}">${txt(b.guide.label || 'Open guide')} ›</button></p>`;
   h += srcHTML(b.src, ctx);
@@ -133,9 +160,9 @@ export function initGuides({ beforeOpen } = {}) {
     const scroll = sheet.scrollTop;
     if (!keepScroll) sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button><p>Loading…</p>`;
     try {
-      const [g, tackle] = await Promise.all([loadGuide(id), loadTackle()]);
+      const [g, tackle, book] = await Promise.all([loadGuide(id), loadTackle(), loadBook(), fishRulesReady.catch(() => null)]);
       if (current !== id) return;
-      sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button>${guideHTML(g, { tackle, picks, open: openSecs })}`;
+      sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button>${guideHTML(g, { tackle, book, picks, open: openSecs })}`;
       sheet.scrollTop = keepScroll ? scroll : 0;
     } catch {
       sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button><p>This guide could not load. Open the app once with signal so it is saved for offline.</p>`;

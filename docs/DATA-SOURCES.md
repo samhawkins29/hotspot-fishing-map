@@ -86,6 +86,11 @@ handling and fishing basics pages; FWC-FWRI snook release and Boca Grande tarpon
 Florida Sportsman and In The Spread how-to articles (read 2026-12-20); project research files. Facts only, in our own
 words. No FishTrack, Navionics or divespots content. Details: [TRIP-PREP.md](TRIP-PREP.md).
 
+Rig drawings and rig specs in trip prep come from Samuel's own Rig Book app (github.com/samhawkins29/Rig-Book), copied
+into `data/rigbook.json` by `tools/import_rigbook.py`. Its researched rigs carry their own source links (Florida
+Sportsman, Sport Fishing, Salt Strong and captain articles), shown with each rig. The Rig Book's fish photos are not
+copied.
+
 ## Credits
 
 If a source is added or removed, update section 8 of `terms.html` and the Data table in `README.md`.
