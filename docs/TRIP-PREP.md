@@ -66,8 +66,10 @@ python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mj
   Keys rigs in Keys and SE. Mid-Atlantic, Northeast, Pacific and Bahamas-only rigs are left out (38 of 61 come in).
 - **Which fish:** the Rig Book's free-text targets map to our fish ids in `TARGETS` in the script; unmatched targets
   (barrelfish, blackbelly rosefish, "small reef fish") print when it runs. Samuel's Nomad DTX and slow pitch jig name
-  no fish in the Rig Book yet, so `SAMUEL_TARGETS` holds our guess (DTX: wahoo, kings; slow pitch: amberjack, almaco,
-  gag, red grouper, scamp, red snapper) and the card says so. Replace it once Samuel names the fish.
+  no fish in the Rig Book, so `SAMUEL_TARGETS` holds what Samuel said (2026-12-20): DTX for wahoo and kings; the slow
+  pitch jig is a blanket rig for almost any reef or bottom fish ("anything will hit it", a reaction strike), so it
+  covers every `reef_bottom` fish except `SLOW_PITCH_SKIP` (goliath, lionfish, hogfish, spadefish, deep-drop fish),
+  plus kings, blackfin and cobia. A rig still marked `guessed_fish` says so on its card.
 - **What shows:** under each fish, "From the Rig Book" lists up to 3 rigs (`rigBookFor()` in the engine): Samuel's own
   first, then rigs where this fish is the main target, popular before captain before advanced. Each card has the Rig
   Book drawing (on a dark panel, the Rig Book's own part colors, `--rig-*` tokens in `css/theme.css`), the parts top to

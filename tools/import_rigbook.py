@@ -83,12 +83,19 @@ TARGETS = {
     'black sea bass': ['black_sea_bass'],
 }
 
-# Samuel's own rigs that name no fish in the Rig Book yet. OUR GUESS (2026-12-20), shown until Samuel says
-# otherwise: the Nomad DTX is a high-speed diving minnow, the 300 g slow pitch jig is a deep reef jig.
+# Samuel's own rigs that name no fish in the Rig Book yet. Samuel confirmed 2026-12-20: the Nomad DTX is for wahoo
+# and kings; the slow pitch jig is a blanket rig for almost any reef or bottom fish ("anything will hit it, it gets a
+# reaction strike"). 'REEF' expands to every reef_bottom fish except SLOW_PITCH_SKIP, plus SLOW_PITCH_ALSO.
 SAMUEL_TARGETS = {
     'nomad-dtx-trolling': ['wahoo', 'king_mackerel'],
-    'slow-pitch-jig': ['greater_amberjack', 'almaco_jack', 'gag', 'red_grouper', 'scamp', 'red_snapper'],
+    'slow-pitch-jig': ['REEF'],
 }
+SAMUEL_CONFIRMED = {'nomad-dtx-trolling', 'slow-pitch-jig'}
+# Not for a slow pitch jig: protected or no-take (goliath), speared (lionfish), rarely on jigs (hogfish, spadefish),
+# deep-drop fish past normal slow pitch depth (tilefish, snowy and yellowedge grouper, queen and silk snapper).
+SLOW_PITCH_SKIP = {'goliath_grouper', 'lionfish', 'hogfish', 'atlantic_spadefish', 'golden_tilefish', 'blueline_tilefish',
+                   'snowy_grouper', 'yellowedge_grouper', 'queen_snapper', 'silk_snapper'}
+SLOW_PITCH_ALSO = ['king_mackerel', 'blackfin_tuna', 'cobia', 'banded_rudderfish']
 
 LIMIT = re.compile(r'\b\d+\s*(?:-|to)?\s*\d*\s*(?:inch|inches|in\.)\s*(?:fork|total|minimum)|\bbag limit\b|\bper person\b'
                    r'|\bper vessel\b|\bper boat\b|\bslot\b|\bclosed season\b|\bopen season\b', re.I)
@@ -158,7 +165,13 @@ def main():
             else:
                 unmatched.setdefault(t, []).append(r['id'])
         if not species and r['id'] in SAMUEL_TARGETS:
-            species = SAMUEL_TARGETS[r['id']]
+            species = []
+            for t in SAMUEL_TARGETS[r['id']]:
+                if t == 'REEF':
+                    species += [s['id'] for s in rules['species'] if s['group'] == 'reef_bottom' and s['id'] not in SLOW_PITCH_SKIP]
+                    species += SLOW_PITCH_ALSO
+                else:
+                    species.append(t)
         species = [s for s in dict.fromkeys(species) if s in fish_ids]
         if not species:
             skipped.append(r['id'] + ' (no Florida fish)')
@@ -167,7 +180,7 @@ def main():
         rigs.append({
             'id': r['id'], 'name': r['name'], 'category': r.get('category'), 'origin': r.get('origin'),
             'tier': r.get('tier'), 'species': species, 'regions': fl, 'book_regions': regions,
-            'guessed_fish': r['id'] in SAMUEL_TARGETS and not r.get('targets'),
+            'guessed_fish': r['id'] in SAMUEL_TARGETS and r['id'] not in SAMUEL_CONFIRMED and not r.get('targets'),
             'summary': clean(r.get('summary'), w), 'captain': r.get('captain'), 'boat': r.get('boat'),
             'notes': clean(r.get('notes'), w + '.notes'),
             'parts': [part(p, w) for p in r.get('parts') or []],
