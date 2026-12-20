@@ -4,6 +4,7 @@
 // initRamps({ map, hotspots, showFish(id), beforeLayerId }) -> { open(), close(), toggle() }
 //   hotspots() -> hot spot controller (scoreOnly, species, seasonAt, speciesName, groupOf)
 //   showFish(id) -> turns the hot spot layer on for that fish (keeps the Layers panel in step)
+//   onClear()    -> Clear on the banner: puts back the fish that were showing before (app.js)
 //
 // Scoring lives in js/ramps-engine.js; data in data/ramps.json + data/ramps-sea.bin built by
 // tools/build_ramps.py from the FWC Florida Boat Ramp Inventory. See docs/RAMPS.md.
@@ -59,7 +60,7 @@ export function rampFacts(r) {
   return f;
 }
 
-export function initRamps({ map, hotspots, showFish, beforeLayerId }) {
+export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
   let data = null, sea = null, loading = null;
   let marks = loadMarks();
   let scope = (() => { try { return localStorage.getItem(SCOPE_KEY) || 'state'; } catch { return 'state'; } })();
@@ -218,6 +219,7 @@ export function initRamps({ map, hotspots, showFish, beforeLayerId }) {
   function clearMap() {
     map.getSource(SRC)?.setData({ type: 'FeatureCollection', features: [] });
     banner.hidden = true;
+    onClear?.();
   }
   function ensureLayers() {
     if (map.getSource(SRC)) return;

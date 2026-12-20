@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v45-rigsizes-1';
+const VERSION = 'v46-rigsizes-2';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -53,6 +53,7 @@ const SHELL_FILES = [
   'js/closed-areas.js',
   'js/fishrules.js',
   'js/views.js',
+  'js/restore.js',
   'js/rail.js',
   'css/rail.css',
   'css/theme.css',

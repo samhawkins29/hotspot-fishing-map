@@ -153,6 +153,8 @@ button { font: inherit; }
 .vw-card b { font-size: 1.05rem; }
 .vw-card:hover { background: var(--surface-2); }
 .vw-card:active { border-color: var(--accent); background: var(--accent-soft); }
+.vw-card.is-on { border-color: var(--accent); background: var(--row-sel, var(--accent-soft)); }
+.vw-on { font-size: .8rem; font-weight: 800; color: var(--accent); }
 .vw-why { font-size: .88rem; }
 .vw-what { font-size: .8rem; color: var(--muted); }
 .vw-mine-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }

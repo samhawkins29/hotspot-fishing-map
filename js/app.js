@@ -32,6 +32,7 @@ import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
+import { restoreState } from './restore.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -596,19 +597,41 @@ $('#btn-breaks').addEventListener('click', () => {
   panel?.updateItem('breaks', { on: breaks.item.on });
   syncQuick();
 });
-$('#btn-route').addEventListener('click', () => {
+// What turning the trolling route on changed (fish picked, hot spots on), so turning it off puts it back.
+// Kept on the device so it still works after the app reloads.
+const ROUTE_UNDO_KEY = 'hotspot.routeUndo.v1';
+let routeUndo = (() => { try { return JSON.parse(localStorage.getItem(ROUTE_UNDO_KEY)) || null; } catch { return null; } })();
+function setRouteUndo(u) {
+  routeUndo = u;
+  try { if (u) localStorage.setItem(ROUTE_UNDO_KEY, JSON.stringify(u)); else localStorage.removeItem(ROUTE_UNDO_KEY); } catch { /* storage blocked */ }
+}
+// on: turn the route on or off. pickFish: Tools turns wahoo hot spots on when no fish is picked (the "wahoo line").
+async function setRouteTool(on, { pickFish = true } = {}) {
   if (!route) return;
-  const on = !route.item.on;
-  route.item.setOn(on);
-  panel?.updateItem('route', { on });
-  // the route follows the hot spots, so pick wahoo (the "wahoo line") if no fish is picked yet
-  if (on && hotspots && !hotspots.selected.length) {
-    hotspots.toggleSpecies('wahoo', true);
-    if (!hotspots.item.on) hotspots.item.setOn(true);
-    buildPanel();
+  if (on) {
+    const before = viewState();
+    route.item.setOn(true);
+    // the route follows the hot spots, so pick wahoo if no fish is picked yet
+    if (pickFish && hotspots && !hotspots.selected.length) {
+      hotspots.toggleSpecies('wahoo', true);
+      if (!hotspots.item.on) hotspots.item.setOn(true);
+      buildPanel();
+    }
+    setRouteUndo({ before, after: viewState() });
+  } else {
+    route.item.setOn(false);
+    const u = routeUndo;
+    setRouteUndo(null);
+    if (u) {
+      const back = restoreState(u.before, u.after, viewState());
+      delete back.layers.route;
+      await applyViewState(back, { restore: true });
+    }
   }
+  panel?.updateItem('route', { on: route.item.on });
   syncQuick();
-});
+}
+$('#btn-route').addEventListener('click', () => setRouteTool(!route?.item.on));
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
@@ -685,6 +708,7 @@ function buildPanel() {
     if (route) {
       const wi = species.findIndex((x) => x.id === 'wahoo');
       species.splice(wi >= 0 ? wi + 1 : 0, 0, satItem(route.item, {
+        onToggle: (on) => setRouteTool(on, { pickFish: false }),
         parent: wi >= 0 ? 'wahoo' : undefined, filterKey: 'offshore_pelagic',
         label: 'Trolling route (wahoo line)', hint: 'Auto trolling line through the best water on screen',
         keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns',
@@ -714,7 +738,7 @@ function buildPanel() {
         ...species],
     });
   }
-  else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
+  else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling', onToggle: (on) => setRouteTool(on, { pickFish: false }) })] });
   sections.push({ id: 'map', title: 'Depth, reefs and waypoints', items: mapItems });
   panelSections = sections;
   if (panel) panel.setSections(sections);
@@ -735,11 +759,14 @@ function viewState() {
   return {
     basemap: basemap?.mode || settings.basemap.mode, overlay: settings.basemap.overlay, layers,
     species: hotspots ? (hotspots.item.on ? hotspots.selected : []) : null,
+    picked: hotspots ? hotspots.selected : null,
     camera: { center: [+c.lng.toFixed(4), +c.lat.toFixed(4)], zoom: +map.getZoom().toFixed(2) },
   };
 }
-async function applyViewState(v, { camera = false } = {}) {
+async function applyViewState(v, { camera = false, restore = false } = {}) {
   if (!v) return;
+  // a new view takes over: what the trolling route or a ramp pick turned on is now the view's
+  if (!restore) { setRouteUndo(null); rampUndo = null; }
   if (camera && v.camera?.center) map.jumpTo({ center: v.camera.center, zoom: v.camera.zoom });
   if (typeof v.overlay === 'number') settings.basemap.overlay = v.overlay;
   if (v.basemap) setBasemap(v.basemap); else syncChart();
@@ -747,28 +774,29 @@ async function applyViewState(v, { camera = false } = {}) {
   for (const l of LAYERS) {
     const s = L[l.id];
     if (l.id === 'chart' || !s) continue;
-    l.on = !!s.on;
+    if ('on' in s) l.on = !!s.on;
     if (typeof s.opacity === 'number') l.opacity = s.opacity;
     if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
     applyLayer(l); persistLayer(l);
   }
   // fish first, so the trolling route plans for the right fish
   if (hotspots && Array.isArray(v.species)) {
-    await hotspots.setSelected(v.species);
+    await hotspots.setSelected(Array.isArray(v.picked) ? v.picked : v.species);
     hotspots.item.setOn(v.species.length > 0);
   }
   for (const it of viewItems()) {
     const s = L[it.id];
     if (!s) continue;
     if (typeof s.opacity === 'number' && s.opacity !== it.opacity) it.setOpacity(s.opacity);
-    if (!!s.on !== !!it.on) it.setOn(!!s.on);
+    if ('on' in s && !!s.on !== !!it.on) it.setOn(!!s.on);
   }
   buildPanel();
   syncQuick();
 }
 let rail = null;
 const views = initViews({
-  capture: viewState, apply: applyViewState, hotspots: () => hotspots, map,
+  capture: viewState, apply: applyViewState, restore: restoreState, hotspots: () => hotspots, map,
+  onChange: () => rail?.renderPins(),
   pins: { isPinned: (k, id) => !!rail?.isPinned(k, id), toggle: (p) => rail?.togglePin(p) },
 });
 function openViews() {
@@ -779,15 +807,25 @@ function openViews() {
   views.open();
 }
 
+let rampUndo = null; // { before, after } map state around the last "Show on map" from Best ramp
 // Best ramp (Tools > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
 const ramps = initRamps({
   map, hotspots: () => hotspots, beforeLayerId: 'tap-point',
   async showFish(id) {
     if (!hotspots) return;
+    // remember the map before the first pick, so Clear puts back the fish you had
+    const before = rampUndo ? rampUndo.before : viewState();
     await hotspots.setSelected([id]);
     hotspots.item.setOn(true);
     buildPanel();
     syncQuick();
+    rampUndo = { before, after: viewState() };
+  },
+  // Clear on the ramp banner takes the ramp pick off the map and puts the fish back the way they were
+  async onClear() {
+    const u = rampUndo;
+    rampUndo = null;
+    if (u) await applyViewState(restoreState(u.before, u.after, viewState()), { restore: true });
   },
 });
 $('#tm-ramps')?.addEventListener('click', () => {
@@ -990,6 +1028,7 @@ rail = initRail({
   presets: () => PRESET_VIEWS,
   saved: () => views.saved,
   useView: (kind, id) => (kind === 'preset' ? views.usePreset(id) : views.useSaved(id)),
+  viewOn: (kind, id) => views.isActive(kind, id),
   places: () => [
     ...INLETS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
     ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
@@ -1143,18 +1182,20 @@ function initCatchLogUI() {
 // ---------------------------------------------------------------------------
 let watchId = null;
 let follow = false;
+let followStartedGPS = false; // Follow me turned GPS on, so turning Follow me off turns it back off
 let lastFix = null;      // {lon, lat, t}
 let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
-$('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : stopGPS()));
+$('#btn-gps').addEventListener('click', () => { followStartedGPS = false; return watchId === null ? startGPS() : stopGPS(); });
 // tapping the position box while GPS is off turns it on
 $('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
 $('#btn-follow').addEventListener('click', () => {
   follow = !follow;
   $('#btn-follow').setAttribute('aria-pressed', String(follow));
   syncQuick();
-  if (follow && watchId === null) startGPS();
+  if (!follow) { if (followStartedGPS && watchId !== null) stopGPS(); followStartedGPS = false; }
+  if (follow && watchId === null) { startGPS(); followStartedGPS = true; }
   if (follow && myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], duration: 500 });
   if (follow) closeMenus();
 });
