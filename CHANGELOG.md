@@ -27,6 +27,26 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 10:40 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
+- **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
+  US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
+  census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
+  appear as you zoom in. Roads are muted slate grays with a white edge so they read clearly but never compete with the
+  colored fishing layers, and reef, hot spot and break labels always win over town labels. Sun mode makes roads
+  darker and thicker and town names bigger. On by default as "Roads and towns" in the Maps menu, with an on/off switch.
+  Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
+  Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
+  already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
+  The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
+  rest of the app. New builder `tools/build_land.py`. SW v26-land-1. Terms section 8 credits FDOT and USGS.
+- **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
+  names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
+  USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
+  OpenStreetMap tiles were skipped to stay with government data. A second review checked the style and the data:
+  it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
+  reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
+  names repeated from the chart; Samuel chose to fix those before merging.
+
 ### 9:35 PM — Clean shorelines on rivers, ICW and lagoons; inshore spots in narrow channels ([#41](https://github.com/samhawkins29/hotspot-fishing-map/pull/41))
 - **What:** Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are now cut to the real shoreline, so their coarse 2 km squares no longer spill over land along the St Johns, the ICW, Mosquito Lagoon, the Indian River and every other shore. The cut uses a new water outline built from NOAA chart land, depth, river, lake and canal areas (`data/water/`, ~0.6 MB, `tools/build_water_mask.py`, saved for offline use on install). Inshore hot spots now also cover charted waterways the old grid skipped: channels narrower than a cell (the ICW land cut from Pablo Creek to Palm Valley, marsh creeks around Sisters Creek and Fort George) and charted river and canal areas, about 57,000 more cells statewide (inshore grid rebuilt with today's FWC and NOAA data). Fixed a page error when the inshore layer was scored in a view that reached into Georgia. SW v25-water-outline-1.
 - **Why:** Samuel said the inland waterway mapping looked bad; the satellite and hot spot squares smeared over land in the rivers and lagoons, and the ICW south of Pablo Creek had no inshore spots at all.

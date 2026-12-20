@@ -35,6 +35,32 @@ const CHART_WMS =
   '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=false&STYLES=' +
   '&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}';
 
+// Roads and towns over land (data/land.json, FDOT open data). Neutral slate grays so the land context
+// reads clearly but never competes with the colored fishing layers on the water.
+const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
+const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
+// Shore communities ("w") are usually printed on the NOAA chart already: on the chart base they hide close in,
+// so the same name never appears twice.
+// The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
+const townFilter = (chartShown) => ['all', ['has', 'n'], ['>=', ['zoom'], ['get', 'z']],
+  ...(chartShown ? [['any', ['!', ['has', 'w']], ['<', ['zoom'], 13]]] : [])];
+const TOWN_COLOR = ['case', ['==', ['get', 'c'], 2], '#455a64', '#1b1b1b'];
+const roadColorExpr = (c) => ['match', ['get', 'k'], 'i', c.i, 't', c.t, 'u', c.u, c.s];
+const roadWidthExpr = (boost = 1) => ['interpolate', ['linear'], ['zoom'],
+  5, ['*', boost, ['match', ['get', 'k'], 'i', 1.2, 't', 1, 'u', 0.6, 0.4]],
+  8, ['*', boost, ['match', ['get', 'k'], 'i', 2.4, 't', 2, 'u', 1.5, 0.9]],
+  12, ['*', boost, ['match', ['get', 'k'], 'i', 4.5, 't', 4, 'u', 3.2, 2.2]],
+  15, ['*', boost, ['match', ['get', 'k'], 'i', 7, 't', 6, 'u', 5, 3.5]]];
+// Interstates from zoom 5, US highways from 6, state roads from 8 (the filter keeps the state map clean).
+const ROAD_FILTER = ['any', ['match', ['get', 'k'], ['i', 't'], true, false],
+  ['all', ['==', ['get', 'k'], 'u'], ['>=', ['zoom'], 6]],
+  ['all', ['==', ['get', 'k'], 's'], ['>=', ['zoom'], 8]]];
+// Cities sized by population; census places (c 1) and communities (c 2, from GNIS) are small and show close in.
+const townSizeExpr = (add = 0) => ['case', ['has', 'c'], ['match', ['get', 'c'], 1, 12.5 + add, 12 + add],
+  ['interpolate', ['linear'], ['get', 'p'], 3000, 12.5 + add, 50000, 14 + add, 300000, 17 + add]];
+// Lower sorts first and wins a label collision: biggest city, then census places, then communities.
+const TOWN_SORT = ['+', ['*', ['coalesce', ['get', 'c'], 0], 10000000], ['-', 0, ['get', 'p']]];
+
 const CONTOUR_COLORS = { 100: '#1f9e89', 200: '#1565c0', 600: '#6a1b9a', 1000: '#c2185b', 1500: '#e65100' };
 const CONTOUR_COLORS_HC = { 100: '#00796b', 200: '#0d47a1', 600: '#4a148c', 1000: '#880e4f', 1500: '#bf360c' };
 const CATEGORY_COLORS = {
@@ -77,6 +103,14 @@ const LAYERS = [
     id: 'chart', label: 'NOAA nautical chart', on: true, opacity: 1,
     note: 'NOAA Chart Display Service. Soundings in feet.',
     parts: [['chart', 'raster-opacity', 1]],
+  },
+  {
+    id: 'land', label: 'Roads and towns', on: true, opacity: 1,
+    note: 'Interstates, US highways, state roads and city names on land, so you can see where you are. FDOT roads and cities, USGS place names. Smaller places show as you zoom in.',
+    swatches: [{ label: 'Interstate, toll road', color: ROAD_COLORS.i, line: true }, { label: 'US highway', color: ROAD_COLORS.u, line: true },
+      { label: 'State road', color: ROAD_COLORS.s, line: true }],
+    parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
+      ['land-road-label', 'text-opacity', 1], ['land-town', 'text-opacity', 1]],
   },
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
@@ -154,6 +188,7 @@ const map = new maplibregl.Map({
     sources: {
       chart: { type: 'raster', tiles: [CHART_WMS], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
       contours: { type: 'geojson', data: emptyFC },
+      land: { type: 'geojson', data: emptyFC, attribution: 'Roads, towns: FDOT, USGS' },
       structures: { type: 'geojson', data: emptyFC },
       hardbottom: { type: 'geojson', data: emptyFC },
       reefzones: { type: 'geojson', data: emptyFC },
@@ -164,6 +199,16 @@ const map = new maplibregl.Map({
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#cfe3ee' } },
       { id: 'chart', type: 'raster', source: 'chart', paint: { 'raster-opacity': 1, 'raster-fade-duration': 0 } },
+      {
+        id: 'land-road-casing', type: 'line', source: 'land', filter: ['all', ['has', 'k'], ROAD_FILTER],
+        layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['match', ['get', 'k'], 'i', 4, 't', 3, 'u', 2, 1] },
+        paint: { 'line-color': '#ffffff', 'line-opacity': 0.9, 'line-gap-width': roadWidthExpr(), 'line-width': 1.5 },
+      },
+      {
+        id: 'land-road', type: 'line', source: 'land', filter: ['all', ['has', 'k'], ROAD_FILTER],
+        layout: { 'line-join': 'round', 'line-cap': 'round', 'line-sort-key': ['match', ['get', 'k'], 'i', 4, 't', 3, 'u', 2, 1] },
+        paint: { 'line-color': roadColorExpr(ROAD_COLORS), 'line-width': roadWidthExpr() },
+      },
       { id: 'hardbottom-fill', type: 'fill', source: 'hardbottom', minzoom: 6, paint: { 'fill-color': '#8d6e63', 'fill-opacity': 0.4 } },
       { id: 'hardbottom-line', type: 'line', source: 'hardbottom', minzoom: 8, paint: { 'line-color': '#4e342e', 'line-width': 0.8 } },
       { id: 'reefzones-fill', type: 'fill', source: 'reefzones', paint: { 'fill-color': '#d81b60', 'fill-opacity': 0.2 } },
@@ -186,6 +231,28 @@ const map = new maplibregl.Map({
           'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-max-angle': 35,
         },
         paint: { 'text-color': contourColorExpr(CONTOUR_COLORS), 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
+      },
+      // Land labels sit below every fishing layer's labels, so a reef or hot spot name always wins a collision.
+      {
+        id: 'land-road-label', type: 'symbol', source: 'land', minzoom: 7,
+        filter: ['all', ['has', 'k'], ['any', ['match', ['get', 'k'], ['i', 't'], true, false],
+          ['all', ['==', ['get', 'k'], 'u'], ['>=', ['zoom'], 9]], ['all', ['==', ['get', 'k'], 's'], ['>=', ['zoom'], 10]]]],
+        layout: {
+          'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'r'],
+          'text-font': ['Noto Sans Regular'], 'text-size': ['match', ['get', 'k'], 'i', 14, 't', 13, 'u', 13, 12],
+          'text-max-angle': 30, 'text-padding': 4, 'text-optional': true,
+          'symbol-sort-key': ['match', ['get', 'k'], 'i', 1, 't', 2, 'u', 3, 4],
+        },
+        paint: { 'text-color': roadColorExpr(ROAD_COLORS), 'text-halo-color': '#ffffff', 'text-halo-width': 2.2 },
+      },
+      {
+        // Town names: bigger towns show sooner (z = zoom they appear at) and win when labels collide.
+        id: 'land-town', type: 'symbol', source: 'land', filter: townFilter(true),
+        layout: {
+          'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': townSizeExpr(),
+          'text-max-width': 8, 'text-padding': 3, 'symbol-sort-key': TOWN_SORT,
+        },
+        paint: { 'text-color': TOWN_COLOR, 'text-halo-color': '#ffffff', 'text-halo-width': 2.2 },
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
@@ -356,6 +423,7 @@ async function loadData() {
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
     fetchJSON('data/structures.json').then((d) => { map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    fetchJSON('data/land.json').then((d) => { map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
   ];
@@ -415,6 +483,7 @@ function syncChart() {
   l.on = mode === 'chart' || settings.basemap.overlay > 0;
   l.opacity = mode === 'chart' ? 1 : settings.basemap.overlay;
   applyLayer(l);
+  if (map.getLayer('land-town')) map.setFilter('land-town', townFilter(l.on && l.opacity >= 0.5));
 }
 function setBasemap(mode) {
   settings.basemap.mode = mode;
@@ -743,6 +812,15 @@ function applyContrast() {
     : ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9]);
   map.setLayoutProperty('structures-label', 'text-size', hc ? 16 : 13);
   map.setPaintProperty('structures-label', 'text-halo-width', hc ? 3 : 1.8);
+  map.setPaintProperty('land-road', 'line-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
+  map.setPaintProperty('land-road', 'line-width', roadWidthExpr(hc ? 1.4 : 1));
+  map.setPaintProperty('land-road-casing', 'line-gap-width', roadWidthExpr(hc ? 1.4 : 1));
+  map.setPaintProperty('land-road-casing', 'line-width', hc ? 2.5 : 1.5);
+  map.setPaintProperty('land-road-label', 'text-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
+  map.setPaintProperty('land-road-label', 'text-halo-width', hc ? 3 : 2.2);
+  map.setLayoutProperty('land-town', 'text-size', townSizeExpr(hc ? 3 : 0));
+  map.setPaintProperty('land-town', 'text-color', hc ? '#000000' : TOWN_COLOR);
+  map.setPaintProperty('land-town', 'text-halo-width', hc ? 3 : 2.2);
   map.setPaintProperty('chart', 'raster-contrast', hc ? 0.3 : 0);
   map.setPaintProperty('chart', 'raster-saturation', hc ? 0.2 : 0);
 }

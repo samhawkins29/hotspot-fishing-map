@@ -44,3 +44,5 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - AWOIS wreck names and history not obtained.
 - Inshore: no tide input; Big Bend depths coarse. Narrow channels and charted rivers were added in the water outline PR;
   creeks the NOAA charts don't draw are still missing.
+- Roads and towns layer: only numbered state, US and interstate roads (no county or city streets); GNIS communities have no
+  population, so all show from zoom 11 and collisions decide which appear. Rebuild `data/land.json` once or twice a year.
