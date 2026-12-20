@@ -11,6 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- Keep the last good satellite image (PR pending): when a NOAA download fails, every satellite layer (water temperature, chlorophyll, Gulf Stream, weedlines) keeps showing the last good image, labeled "out of date" with its date and age, instead of disappearing or saying "no recent image". The 2-hour data job now keeps a copy of each build (GitHub Actions cache) and restores from it when the live site has lost a layer too. Weedlines: the 1-day satellite product is used first (the 3- and 7-day products pile up sensor noise), a pixel must beat the scene's own noise level, specks under 4 pixels are dropped, and a scene with more than 5% "weed" is thrown out as noisy; old weed images are shown but not used for scores. SW v20-lastgood-1. Why: Samuel saw "no recent image" for weedlines after CoastWatch went down, and the first weed image (Dec 18) flagged about a third of clear water as weed, which was noise.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
   "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
@@ -28,7 +29,7 @@ Move each one into its date below, with the merge time, when it merges.
 ## 2026-12-19
 
 ### 8:05 PM — Water temp slider moves into the Layers menu ([#37](https://github.com/samhawkins29/hotspot-fishing-map/pull/37))
-- **What:** The floating "Temp" see-through slider over the map is gone. Under Layers > Water an Opacity slider now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The SST age label stays on the map. SW v20-temp-slider-1.
+- **What:** The floating "Temp" see-through slider over the map is gone. Under Layers > Water an Opacity slider now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The SST age label stays on the map. SW v21-temp-slider-1.
 - **Why:** Samuel saw the slider floating over the map on his tablet and wanted it in the Layers menu under the temperature layer.
 
 ### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
