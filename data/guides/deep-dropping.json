@@ -1,0 +1,143 @@
+{
+ "id": "deep-dropping",
+ "title": "Deep dropping",
+ "icon": "🔦",
+ "kind": "bottom",
+ "summary": "Fishing 300 to 1,000+ ft on the upper slope for tilefish, snowy and yellowedge grouper and deep snapper: rigs, weights, reels, finding the bottom, and drifting",
+ "updated": "2026-12-20",
+ "sources": {
+  "fs_sword_day": {
+   "title": "Florida Sportsman: Florida daytime swordfish",
+   "url": "https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335",
+   "type": "magazine"
+  },
+  "fs_tilefish": {
+   "title": "Florida Sportsman: Targeting golden tilefish",
+   "url": "https://floridasportsman.com/editorial/targeting-golden-tilefish/401888",
+   "type": "magazine"
+  },
+  "sws_blueline": {
+   "title": "Salt Water Sportsman: How to catch blueline tilefish",
+   "url": "https://www.saltwatersportsman.com/how-to-catch-blueline-tilefish/",
+   "type": "magazine"
+  }
+ },
+ "sections": [
+  {
+   "id": "what",
+   "title": "What it is",
+   "short": "What",
+   "blocks": [
+    {
+     "p": "Deep dropping sends a multi-hook bait rig and a heavy weight down to the continental slope. Golden tilefish live in mud in about 500-600 ft and deeper; blueline tilefish on flat bottom along the top edge of a drop-off; snowy and yellowedge grouper on hard bottom on the upper slope."
+    },
+    {
+     "list": [
+      "Blueline: best action roughly 300-600 ft (50-100 fathoms), sometimes 150 ft.",
+      "Golden tilefish: soft mud, often 500 ft and deeper; feel the weight stick in mud."
+     ],
+     "src": [
+      "fs_tilefish",
+      "sws_blueline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Gear and rig",
+   "short": "Gear",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "What to use"
+      ],
+      "rows": [
+       [
+        "Reel",
+        "Electric reel for 500 ft and deeper; a 4:1 lever-drag conventional with 300+ yards works in a few hundred feet"
+       ],
+       [
+        "Main line",
+        "50-80 lb braid, high-visibility"
+       ],
+       [
+        "Rig",
+        "Heavy mono or fluorocarbon leader (80-100 lb) with two to five dropper loops, a strong swivel on top"
+       ],
+       [
+        "Hooks",
+        "Circle hooks around 8/0-9/0 on the droppers, with glow squid skirts, glow beads or a small light"
+       ],
+       [
+        "Weight",
+        "1-2 lb in a few hundred feet; 2-15 lb ball weights deeper or in current"
+       ],
+       [
+        "Bait",
+        "Squid, cut albacore or bonito, fish strips; tough baits stay on"
+       ]
+      ]
+     },
+     "src": [
+      "sws_blueline",
+      "fs_tilefish"
+     ]
+    },
+    {
+     "rigs": [
+      "deep_drop_tandem",
+      "deep-drop-dropper-loop-chicken-rig",
+      "golden-tilefish-three-way-handcrank",
+      "gulf-chicken-rig-capt-billy-wells"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How to fish it",
+   "short": "How",
+   "blocks": [
+    {
+     "steps": [
+      "Find the bottom type on the sounder: zoom the bottom view and turn the gain up. Soft mud for golden tilefish, flat bottom near an edge for bluelines, hard bottom for grouper.",
+      "Drift, do not anchor. The captain bumps slowly into the current to keep lines vertical.",
+      "Bounce the weight on the bottom. If the line angles away and the weight lifts off, reel up and drop again.",
+      "Make several drifts over a good spot; the second drift often bites better than the first."
+     ],
+     "src": [
+      "sws_blueline"
+     ]
+    },
+    {
+     "warn": "Deep fish cannot be released alive reliably. Decide what you will keep before you drop, and check limits first."
+    },
+    {
+     "p": "Daytime swordfish is a related deep game: a bait dropped to the bottom in 1,200-1,800 ft off Southeast Florida and the Keys.",
+     "src": [
+      "fs_sword_day"
+     ]
+    },
+    {
+     "rigs": [
+      "sword_rig",
+      "florida-daytime-swordfish-breakaway"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "fwc": "Tilefish, snowy grouper and other deep fish have tight limits and seasons, set by NOAA in federal water. Check them before you go."
+    }
+   ]
+  }
+ ]
+}

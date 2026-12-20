@@ -14,6 +14,7 @@ import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady } from './fishrules.js';
 import { moonPhase } from './moon.js';
 import { RigDiagram } from './rigbook-diagram.js';
+import { openGuide } from './guides.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -135,6 +136,7 @@ function fishHTML(f, region, printing) {
     ${rods}
     ${rigs ? `<h4>Rigs to tie</h4>${rigs}` : ''}
     ${bookRigsHTML(f.bookRigs, printing)}
+    ${!printing && f.guides?.length ? `<p class="tp-guides"><b>How-to guides:</b> ${f.guides.map((g) => `<button type="button" class="tp-guide-btn" data-tp-guide="${esc(g.id)}">${esc(g.title)} ›</button>`).join(' ')}</p>` : ''}
     ${block('Bait', f.baits)}
     ${block('Lures', f.lures)}
     ${block('What else people use', f.variations)}
@@ -299,6 +301,8 @@ export function initTripPrep({ map, hotspots }) {
       return;
     }
     if (e.target.closest('[data-tp-print]')) { print(); return; }
+    const gd = e.target.closest('[data-tp-guide]');
+    if (gd) { openGuide(gd.dataset.tpGuide); return; }
     if (e.target.closest('[data-tp-clear]')) { trip = { date: tomorrow(), region: defaultRegion(), fish: [], kind: trip.kind }; save(); render(); return; }
     if (e.target.closest('[data-tp-checklist]')) { close(); document.getElementById('tm-checklist')?.click(); }
   });

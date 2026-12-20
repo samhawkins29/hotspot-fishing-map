@@ -100,6 +100,8 @@ SLOW_PITCH_ALSO = ['king_mackerel', 'blackfin_tuna', 'cobia', 'banded_rudderfish
 LIMIT = re.compile(r'\b\d+\s*(?:-|to)?\s*\d*\s*(?:inch|inches|in\.)\s*(?:fork|total|minimum)|\bbag limit\b|\bper person\b'
                    r'|\bper vessel\b|\bper boat\b|\bslot\b|\bclosed season\b|\bopen season\b', re.I)
 dropped = []
+# Sites the project never copies from (CLAUDE.md rule 1). Their links are dropped from rig sources on import.
+BLOCKED_SOURCES = re.compile(r'fishtrack\.com|navionics|garmin\.com|activecaptain|divespots\.com', re.I)
 
 
 def clean(text, where):
@@ -186,9 +188,13 @@ def main():
             'parts': [part(p, w) for p in r.get('parts') or []],
             'connections': [conn(c, w) for c in r.get('connections') or []],
             'differ': [clean(c.get('issue'), w + '.checks') for c in r.get('checks') or [] if c.get('issue')],
-            'sources': [{'title': s.get('title'), 'url': s.get('url')} for s in r.get('sources') or [] if s.get('title')],
+            'sources': [{'title': s.get('title'), 'url': s.get('url')} for s in r.get('sources') or []
+                        if s.get('title') and not BLOCKED_SOURCES.search(s.get('url') or '')],
             'verified': clean(r.get('verified'), w + '.verified'),
         })
+        for s in r.get('sources') or []:
+            if BLOCKED_SOURCES.search(s.get('url') or ''):
+                dropped.append(f'{w}: blocked source {s.get("url")}')
         if len(rigs[-1]['parts']) - 1 != len(rigs[-1]['connections']):
             sys.exit(f'{w}: connections must be one fewer than parts')
 

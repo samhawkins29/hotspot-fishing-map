@@ -82,6 +82,14 @@ python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mj
   size, bag or season limits are dropped on import (limits come only from `data/fish-rules.json`); the check also
   scans `data/rigbook.json` for limit text.
 
+## How-to guides
+
+Each fish gets up to 4 **How-to guides** buttons (`guidesFor()` in `js/tripprep-engine.js`) that open guides in
+Tools > Guides (`openGuide(id)` from `js/guides.js`, data in `data/guides/<id>.json`, see docs/GUIDES.md): deep
+dropping for deep-drop fish, else bottom fishing for reef fish; slow pitch when the Rig Book slow pitch jig fits;
+jigging styles for other jig rigs; trolling for trolled fish; kite fishing for kite rigs; live bait for live-bait
+rigs. Screen only, not in print.
+
 ## Captain tips (optional)
 
 If `data/expert-tips.json` (captain and expert tips library, PR 53, see `docs/EXPERT-TIPS.md`) is present, each fish

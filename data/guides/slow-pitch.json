@@ -1,0 +1,217 @@
+{
+ "id": "slow-pitch",
+ "title": "Slow pitch jigging",
+ "icon": "🎣",
+ "kind": "jigging",
+ "summary": "A slow, fluttering jig that almost every reef fish will hit, because it looks like an easy meal and draws a reaction strike. How it works, the gear, and how to work it",
+ "updated": "2026-12-20",
+ "sources": {
+  "fwc_gear": {
+   "title": "FWC: Recreational gear rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+   "type": "agency"
+  },
+  "fwc_handling": {
+   "title": "FWC: Fish handling and release",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+   "type": "agency"
+  },
+  "ifas_descend": {
+   "title": "UF/IFAS: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+   "type": "academic"
+  },
+  "rigbook": {
+   "title": "Samuel's Rig Book (rig drawings, step-by-step)",
+   "url": "https://samhawkins29.github.io/Rig-Book/",
+   "type": "project"
+  },
+  "sf_spj": {
+   "title": "Sport Fishing: The finer points of slow-pitch jigging (Benny Ortiz, Rick DePaiva, Florida)",
+   "url": "https://www.sportfishingmag.com/?p=47427",
+   "type": "magazine"
+  },
+  "sws_spj": {
+   "title": "Salt Water Sportsman: How to slow-pitch jig",
+   "url": "https://www.saltwatersportsman.com/howto/slow-pitch-jig/",
+   "type": "magazine"
+  }
+ },
+ "sections": [
+  {
+   "id": "what",
+   "title": "What it is and why it works",
+   "short": "What",
+   "blocks": [
+    {
+     "p": "Slow pitch jigging (SPJ) started in Japan in the early 1990s. Instead of ripping a jig fast, you lift it a little with a soft rod and let it **flutter and glide back down**, like a hurt baitfish. Most bites come on that fall."
+    },
+    {
+     "p": "Because the jig spends most of its time slowly falling near the bottom, almost anything on the structure will hit it: amberjack, grouper, snapper, triggers, porgies, almaco, African pompano, and kings, blackfin and cobia passing through. Florida jiggers report 70+ species on slow pitch."
+    },
+    {
+     "verdict": {
+      "title": "Why Samuel calls it a blanket rig",
+      "text": "It gets a reaction strike from fish that will not chase a fast jig and are not interested in bait. Drop it on any reef, wreck or ledge you would bottom fish."
+     },
+     "src": [
+      "sws_spj",
+      "sf_spj"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Gear",
+   "short": "Gear",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Part",
+       "What to use"
+      ],
+      "rows": [
+       [
+        "Rod",
+        "A purpose-built slow pitch rod, about 6 ft 3 in to 6 ft 10 in, rated by jig weight (100-300 g is the most used class; 400-1,000 g for deep water). The soft, springy blank does the work."
+       ],
+       [
+        "Reel",
+        "Small conventional with a narrow spool, lever drag preferred, about 38-45 in of line per crank. Gear ratios from about 5:1 to 7:1."
+       ],
+       [
+        "Main line",
+        "Thin braid, 15-40 lb. 30 lb or lighter is common; go lighter (14-20 lb) in deep water or strong current so the line stays straight down."
+       ],
+       [
+        "Leader",
+        "Fluorocarbon, about 30-50 lb, roughly four arm lengths (Ortiz) joined to the braid with a low-profile knot."
+       ],
+       [
+        "Jig",
+        "Short, wide jigs flutter more (shallower, slower water). Long, slim jigs sink fast and work deeper or in current. Glow helps deep."
+       ],
+       [
+        "Hooks",
+        "Assist hooks on cord at the top of the jig (and sometimes the bottom), hung from a solid ring with a split ring and a swivel to the leader."
+       ]
+      ]
+     },
+     "src": [
+      "sws_spj",
+      "sf_spj"
+     ]
+    },
+    {
+     "h": "Samuel's slow pitch rig (Rig Book)",
+     "p": "300 g slow pitch jig with **twin 6/0-8/0 assist hooks on 250 lb assist cord**, braid main line and a leader. Open it in the Rig Book to step through it."
+    },
+    {
+     "rigs": [
+      "slow-pitch-jig",
+      "vertical_jig"
+     ],
+     "src": [
+      "rigbook"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "title": "Picking jig weight",
+   "short": "Weight",
+   "blocks": [
+    {
+     "p": "**Use the lightest jig that keeps your line straight up and down.** If the line angles off, the jig is too light for the depth or current; go heavier or lighter line."
+    },
+    {
+     "table": {
+      "head": [
+       "Depth",
+       "Starting jig weight"
+      ],
+      "rows": [
+       [
+        "Up to about 150 ft",
+        "100-200 g"
+       ],
+       [
+        "About 200 ft",
+        "About 300 g"
+       ],
+       [
+        "About 600 ft",
+        "About 750 g"
+       ],
+       [
+        "About 1,000 ft",
+        "About 1,000 g"
+       ]
+      ]
+     },
+     "src": [
+      "sws_spj"
+     ]
+    },
+    {
+     "tip": "A sea anchor (drift sock) slows the drift so you can stay vertical longer. Slow pitch shines past about 150 ft but works from 50 ft down.",
+     "src": [
+      "sf_spj"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How to work it",
+   "short": "How",
+   "blocks": [
+    {
+     "steps": [
+      "Drop to the bottom with light thumb pressure on the spool so the jig falls straight.",
+      "Reel up a turn or two so you are just off the bottom.",
+      "Rest the rod butt under your forearm. **Lift the rod a short way while turning the reel handle** (a quarter, half or full turn) so the rod loads, then let the rod tip spring back. That spring throws the jig up.",
+      "Drop the rod tip and let the jig flutter down on a slack-ish line. **Most bites come here**: watch for the line stopping or jumping.",
+      "Repeat, working the jig in the **bottom 15-30 ft** (the bottom third of the water). Drop back to the bottom every so often.",
+      "Change the rhythm until fish answer: short pitch (small lifts, soft) or long pitch (bigger lifts, more aggressive), fast or slow."
+     ],
+     "src": [
+      "sf_spj",
+      "sws_spj"
+     ]
+    },
+    {
+     "tip": "Keep the rod no higher than level with the water. Fight fish with the rod between level and about 45° down and win the first 5-10 seconds, before an amberjack or grouper reaches the wreck."
+    },
+    {
+     "warn": "The soft rod is not for winching. Set the drag about a quarter to a third of the braid strength and let the rod bend."
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "title": "Rules and releasing fish",
+   "short": "Rules",
+   "blocks": [
+    {
+     "h": "Releasing reef fish",
+     "list": [
+      "Fish from 60 ft and deeper often come up bloated. Send them back down on a **descending device** (a weighted clip or lip-gripper) rather than letting them float.",
+      "Keep the descending device rigged where you can grab it, plus a dehooker."
+     ],
+     "src": [
+      "fwc_handling",
+      "ifas_descend",
+      "fwc_gear"
+     ]
+    },
+    {
+     "fwc": "Size limits, bag limits and closed seasons change for these fish. Check them before you keep anything."
+    }
+   ]
+  }
+ ]
+}

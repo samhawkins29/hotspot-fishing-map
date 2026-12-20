@@ -1,0 +1,231 @@
+{
+ "id": "jigging-styles",
+ "title": "Jigging styles compared",
+ "icon": "⚓",
+ "kind": "jigging",
+ "summary": "Speed jigging, flutter jigging, slow pitch, casting jigs and bucktails: what each one looks like, the gear, and when to use it",
+ "updated": "2026-12-20",
+ "sources": {
+  "fs_amberjack": {
+   "title": "Florida Sportsman: Amberjack fishing how-to",
+   "url": "https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067",
+   "type": "magazine"
+  },
+  "fs_cobia_jig": {
+   "title": "Florida Sportsman: The jig and switch for cobia",
+   "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296",
+   "type": "magazine"
+  },
+  "fs_redfish": {
+   "title": "Florida Sportsman: 10 best redfish baits and lures",
+   "url": "https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747",
+   "type": "magazine"
+  },
+  "fwc_gear": {
+   "title": "FWC: Recreational gear rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+   "type": "agency"
+  },
+  "fwc_handling": {
+   "title": "FWC: Fish handling and release",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+   "type": "agency"
+  },
+  "ifas_descend": {
+   "title": "UF/IFAS: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+   "type": "academic"
+  },
+  "sf_spj": {
+   "title": "Sport Fishing: The finer points of slow-pitch jigging (Benny Ortiz, Rick DePaiva, Florida)",
+   "url": "https://www.sportfishingmag.com/?p=47427",
+   "type": "magazine"
+  },
+  "sws_flutter": {
+   "title": "Salt Water Sportsman: Flutter jigs (Capt. Schmidt, Key West; Blum, Sarasota)",
+   "url": "https://www.saltwatersportsman.com/?p=52715",
+   "type": "magazine"
+  },
+  "sws_spj": {
+   "title": "Salt Water Sportsman: How to slow-pitch jig",
+   "url": "https://www.saltwatersportsman.com/howto/slow-pitch-jig/",
+   "type": "magazine"
+  }
+ },
+ "sections": [
+  {
+   "id": "table",
+   "title": "At a glance",
+   "short": "Compare",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Style",
+       "The jig",
+       "How you work it",
+       "Best for"
+      ],
+      "rows": [
+       [
+        "Speed (vertical) jigging",
+        "Long, slim knife jig, about 150-400 g",
+        "Rip the rod up 3-5 ft and crank fast, let it fall on a tight line, repeat up 30-50 ft",
+        "Amberjack, almaco, blackfin, kings, wahoo"
+       ],
+       [
+        "Flutter jigging",
+        "Flat, offset jig, about 2-7 oz (60-200 g) in Florida",
+        "Let it settle, jerk the rod up hard and let it fall, 6 or so times within 15 ft of bottom, then fast back up",
+        "Grouper and snapper near bottom, then jacks, kings, blackfin and mahi on the way up"
+       ],
+       [
+        "Slow pitch",
+        "Short, wide or flat-fall jig, 100-300 g (heavier deep)",
+        "Short lifts with a soft rod and reel turns, long flutter on the fall, bottom 15-30 ft",
+        "Almost every reef fish; pressured fish that ignore fast jigs"
+       ],
+       [
+        "Casting jigs",
+        "Diamond or metal jig, 1-6 oz",
+        "Cast to breaking fish, crank fast with twitches",
+        "Blackfin, little tunny, Spanish mackerel, bluefish"
+       ],
+       [
+        "Bucktails and jig heads",
+        "Bucktail or jig head with a soft tail, 1/8 oz to 4 oz",
+        "Cast and hop or swim it slowly along bottom",
+        "Cobia (2-4 oz), redfish, trout, flounder, snook"
+       ]
+      ]
+     },
+     "src": [
+      "sws_flutter",
+      "sf_spj",
+      "sws_spj",
+      "fs_amberjack",
+      "fs_cobia_jig",
+      "fs_redfish"
+     ]
+    },
+    {
+     "tip": "Fast styles cover water and find active fish. Slow pitch catches the fish that are there but not chasing. Many boats drop a speed jig first, then slow pitch when the bites stop."
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "Speed (vertical) jigging",
+   "short": "Speed",
+   "blocks": [
+    {
+     "p": "Heavy tackle and lots of work. Drop to the bottom or to the marks on the sounder, then rip the jig up with fast cranks and big rod lifts. Amberjack and almaco eat it on the way up."
+    },
+    {
+     "list": [
+      "Rod: short, heavy jigging rod (about 5 ft 6 in to 6 ft 6 in).",
+      "Reel: high-speed conventional or big spinning reel; 50-80 lb braid.",
+      "Leader: 40-80 lb fluorocarbon; assist hooks at the top of the jig."
+     ],
+     "src": [
+      "fs_amberjack"
+     ]
+    },
+    {
+     "rigs": [
+      "vertical_jig",
+      "speed-jig-amberjack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flutter",
+   "title": "Flutter jigging",
+   "short": "Flutter",
+   "blocks": [
+    {
+     "p": "Popular off Sarasota and Key West. The flat jig darts and flutters on the fall, so the rod lifts it and the reel only takes up slack."
+    },
+    {
+     "list": [
+      "Weight: the lightest jig that holds bottom. About 1 1/2-2 oz on 25-30 ft wrecks, 2 1/2-5 oz at 180 ft and deeper (Schmidt); 4 1/2 oz standard, 6 1/2 oz in fast drift (Blum).",
+      "Color: natural (mackerel, mullet) to about 200 ft; glow or pink deeper.",
+      "Line: 80 lb braid with about 20 ft of 80 lb fluorocarbon (Blum). A light 38-40 lb wire if mackerel and wahoo are biting you off.",
+      "Hook: a single assist or in-line circle catches as well as two and is easier on fish. Tie to the solid eye with a loop knot; never tie straight to a split ring."
+     ],
+     "src": [
+      "sws_flutter"
+     ]
+    },
+    {
+     "rigs": [
+      "flutter-jig-gulf-bottom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slow",
+   "title": "Slow pitch",
+   "short": "Slow pitch",
+   "blocks": [
+    {
+     "p": "The soft-rod style that almost every reef fish hits. It has its own guide."
+    },
+    {
+     "guide": {
+      "id": "slow-pitch",
+      "label": "Slow pitch jigging"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cast",
+   "title": "Casting jigs and bucktails",
+   "short": "Casting",
+   "blocks": [
+    {
+     "list": [
+      "Breaking tuna, little tunny and Spanish: cast past the school and crank fast; most fish want speed.",
+      "Cobia: a 2-4 oz bucktail (a soft tail adds action) cast ahead of the fish so it sinks into view, then hopped back. If a cobia follows and won't eat, switch to a live bait (\"jig and switch\").",
+      "Inshore: 1/8-3/8 oz jig head and a soft plastic on 20-25 lb fluorocarbon, the lightest head that touches bottom, hopped with the current."
+     ],
+     "src": [
+      "fs_cobia_jig",
+      "fs_redfish"
+     ]
+    },
+    {
+     "rigs": [
+      "bucktail",
+      "jig_soft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules and releasing fish",
+   "short": "Rules",
+   "blocks": [
+    {
+     "h": "Releasing reef fish",
+     "list": [
+      "Fish from 60 ft and deeper often come up bloated. Send them back down on a **descending device** (a weighted clip or lip-gripper) rather than letting them float.",
+      "Keep the descending device rigged where you can grab it, plus a dehooker."
+     ],
+     "src": [
+      "fwc_handling",
+      "ifas_descend",
+      "fwc_gear"
+     ]
+    },
+    {
+     "fwc": true
+    }
+   ]
+  }
+ ]
+}

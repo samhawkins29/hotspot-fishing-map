@@ -1,0 +1,244 @@
+{
+ "id": "bottom-fishing",
+ "title": "Bottom fishing: anchoring, drifting and rigs",
+ "icon": "🪨",
+ "kind": "bottom",
+ "summary": "How to fish reefs, wrecks and ledges: when to anchor and when to drift, how to set up on a spot, the rigs that work, weights, bait, and releasing fish",
+ "updated": "2026-12-20",
+ "sources": {
+  "fs_anchor": {
+   "title": "Florida Sportsman: Offshore reef anchoring",
+   "url": "https://www.floridasportsman.com/editorial/offshore-reef-anchoring/396506",
+   "type": "magazine"
+  },
+  "fs_drift": {
+   "title": "Florida Sportsman: Drifting and anchoring techniques for wreck fishing (Capt. Pepe Gonzalez, Key West; Carlos Jimenez, Islamorada)",
+   "url": "https://www.floridasportsman.com/editorial/drifting_anchoring_techniques_wreck_fishing/396289",
+   "type": "magazine"
+  },
+  "fs_grouper_pros": {
+   "title": "Florida Sportsman: Grouper bottom rigs and baits by the pros",
+   "url": "https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790",
+   "type": "magazine"
+  },
+  "fs_top10rigs": {
+   "title": "Florida Sportsman: Top 10 best rigs for Florida fishing",
+   "url": "https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753",
+   "type": "magazine"
+  },
+  "fs_yellowtail": {
+   "title": "Florida Sportsman: Florida Keys yellowtail snapper fishing",
+   "url": "https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653",
+   "type": "magazine"
+  },
+  "fwc_gear": {
+   "title": "FWC: Recreational gear rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+   "type": "agency"
+  },
+  "fwc_handling": {
+   "title": "FWC: Fish handling and release",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+   "type": "agency"
+  },
+  "ifas_descend": {
+   "title": "UF/IFAS: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+   "type": "academic"
+  }
+ },
+ "sections": [
+  {
+   "id": "basics",
+   "title": "The idea",
+   "short": "Basics",
+   "blocks": [
+    {
+     "p": "Snapper, grouper and most reef fish live on or near structure: ledges, wrecks, rock piles and live bottom. Bottom fishing puts a bait on or just above that structure and keeps it there. Find the fish on the sounder first; mark them, then set up so the current carries your baits to them."
+    },
+    {
+     "list": [
+      "Fish often hold on the **down-current side** of a wreck or ledge, sometimes well away from it. Keep marking after you pass it.",
+      "Use the **lightest weight that holds bottom**; add weight as the current picks up.",
+      "If you catch only small fish, move a little, change bait size, or try a jig."
+     ],
+     "src": [
+      "fs_drift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anchor",
+   "title": "Anchoring on a spot",
+   "short": "Anchor",
+   "blocks": [
+    {
+     "p": "Anchor when the current is moderate, the fish are tight to one piece of structure, or you want to chum."
+    },
+    {
+     "steps": [
+      "Throw a marker jug on the spot and watch which way it drifts (wind and current together).",
+      "Run **up-current of the spot, about 150 ft** in moderate depth, often farther than you think. Never anchor on or down-current of the wreck.",
+      "Drop the anchor (a Danforth-style with at least 6 ft of chain) and back down slowly toward the jug so you do not rip it out.",
+      "Tie off when the stern is a few feet from the jug. Short? Let out more line or drop baits back to the ledge.",
+      "To get the anchor back, use an anchor ball: run up-current at an angle and the ball floats the anchor up."
+     ],
+     "src": [
+      "fs_anchor",
+      "fs_drift"
+     ]
+    },
+    {
+     "tip": "Carry at least three times the water depth in anchor line. On a crowded spot, line up with the other boats and keep the same spacing."
+    }
+   ]
+  },
+  {
+   "id": "drift",
+   "title": "Drifting",
+   "short": "Drift",
+   "blocks": [
+    {
+     "p": "Drift when the current is light, the fish are scattered, the water is deep, or you want to cover live bottom. A drift lets you feel the bottom with less weight and shows baits to new fish."
+    },
+    {
+     "steps": [
+      "Mark the spot, put the engine in neutral and drop a test jig (about 1 oz per 50 ft of depth to start).",
+      "After a few minutes note the bearing and distance back to the spot.",
+      "Run back up-drift on the opposite bearing far enough for the bait to reach bottom by the time you reach the spot.",
+      "\"Stop and drop\" on deep wrecks: start well up-current, let line out no faster than about 100 ft a minute, and stop every 50 ft so the bait lands on bottom as you reach the wreck.",
+      "Hung up a lot? Start the drift a little to one side. No bites? Drift closer."
+     ],
+     "src": [
+      "fs_drift"
+     ]
+    },
+    {
+     "tip": "A drift sock slows the boat in wind. Power drifting (bumping the motor) keeps lines straight in a strong current."
+    }
+   ]
+  },
+  {
+   "id": "rigs",
+   "title": "Rigs that work",
+   "short": "Rigs",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Rig",
+       "Use it for"
+      ],
+      "rows": [
+       [
+        "Knocker rig (sinker slides down to the hook)",
+        "Snapper and grouper in current: the bait sits right on the bottom at the weight"
+       ],
+       [
+        "Sliding-sinker grouper rig (sinker above a swivel, 5-6 ft of 100 lb leader)",
+        "Gag, red and black grouper with live bait on ledges and wrecks; lock the drag"
+       ],
+       [
+        "Long-leader fish-finder (Carolina) rig",
+        "Wary snapper in clear water: a long fluorocarbon leader lets the bait drift naturally"
+       ],
+       [
+        "Chicken rig (two or three hooks on droppers)",
+        "Sea bass, vermilion, porgy, triggers and grunts"
+       ],
+       [
+        "Free-line in a chum slick",
+        "Yellowtail and mangrove snapper on the reef line"
+       ]
+      ]
+     },
+     "src": [
+      "fs_top10rigs",
+      "fs_grouper_pros",
+      "fs_yellowtail"
+     ]
+    },
+    {
+     "rigs": [
+      "knocker_heavy",
+      "grouper_slider",
+      "long_leader_3way",
+      "chicken",
+      "knocker-rig-gulf",
+      "goodwin-grouper-sliding-sinker-livebait",
+      "vermilion-chicken-rig"
+     ]
+    },
+    {
+     "p": "A Keys example (Capt. Pepe Gonzalez): 7 ft medium rod, 20-25 lb line, 3 ft Bimini double line, 4-6 oz egg sinker, swivel, 5-6 ft of 60 lb leader and a 5/0 hook, in 80-220 ft.",
+     "src": [
+      "fs_drift"
+     ]
+    },
+    {
+     "tip": "Try a slow pitch jig on the same spot: it often catches the fish that ignore bait."
+    },
+    {
+     "guide": {
+      "id": "slow-pitch",
+      "label": "Slow pitch jigging"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bait",
+   "title": "Bait",
+   "short": "Bait",
+   "blocks": [
+    {
+     "list": [
+      "Live bait catches the biggest grouper and snapper: pinfish, pilchards, cigar minnows, threadfin, goggle-eyes, blue runners.",
+      "Cut bait and squid in dirty water and for sea bass, porgy and triggers; live cigar minnows in clear water.",
+      "Match hook size to the bait; bridle big live baits so the hook point stays clear."
+     ],
+     "src": [
+      "fs_anchor",
+      "fs_grouper_pros",
+      "fs_drift"
+     ]
+    },
+    {
+     "guide": {
+      "id": "live-bait",
+      "label": "Live bait: catch it, keep it, use it"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Hooks, release and rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "p": "Florida reef fish rules call for circle hooks with natural bait, a dehooking tool, and a descending device or venting tool rigged and ready. The exact rules differ by coast and state or federal water: check them.",
+     "src": [
+      "fwc_gear"
+     ]
+    },
+    {
+     "h": "Releasing reef fish",
+     "list": [
+      "Fish from 60 ft and deeper often come up bloated. Send them back down on a **descending device** (a weighted clip or lip-gripper) rather than letting them float.",
+      "Keep the descending device rigged where you can grab it, plus a dehooker."
+     ],
+     "src": [
+      "fwc_handling",
+      "ifas_descend",
+      "fwc_gear"
+     ]
+    },
+    {
+     "fwc": true
+    }
+   ]
+  }
+ ]
+}
