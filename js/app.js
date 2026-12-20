@@ -21,10 +21,11 @@ import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
-import { mountThemeSwitch } from './theme.js';
+import { mountThemeSwitch, getTheme } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 
+hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
 
 // ---------------------------------------------------------------------------
@@ -44,7 +45,7 @@ const CHART_WMS =
 // reads clearly but never competes with the colored fishing layers on the water.
 const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
-const ROAD_COLORS_NIGHT = { i: '#d5dbe0', t: '#c2cad1', u: '#a9b4bd', s: '#86929c' };
+const ROAD_COLORS_NIGHT = { i: '#8a949c', t: '#7d8790', u: '#6f7a83', s: '#5a646c' }; // dim: land is context, not the point
 // Shore communities ("w") are usually printed on the NOAA chart already: on the chart base they hide close in,
 // so the same name never appears twice.
 // The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
@@ -115,15 +116,15 @@ const LAYERS = [
   {
     id: 'land', label: 'Roads and towns', on: true, opacity: 1,
     note: 'Interstates, US highways, state roads and city names on land, so you can see where you are. FDOT roads and cities, USGS place names. Smaller places show as you zoom in.',
-    swatches: [{ label: 'Interstate, toll road', color: ROAD_COLORS.i, line: true }, { label: 'US highway', color: ROAD_COLORS.u, line: true },
-      { label: 'State road', color: ROAD_COLORS.s, line: true }],
+    get swatches() { const c = { day: ROAD_COLORS, night: ROAD_COLORS_NIGHT, sun: ROAD_COLORS_HC }[getTheme()];
+      return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }]; },
     parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
       ['land-road-label', 'text-opacity', 1], ['land-town', 'text-opacity', 1]],
   },
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
     note: '100, 200, 600, 1000 and 1500 ft lines.',
-    swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
+    get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
   },
   {
@@ -952,7 +953,7 @@ $('#btn-rules').addEventListener('click', async () => {
 // Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
 // the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
 mountThemeSwitch();
-hydrateIcons();
+document.addEventListener('themechange', () => { if (panel) buildPanel(); }); // legends follow the theme
 function appMapTheme() {
   const T = (day, night, sun = day) => ({ day, night, sun });
   const contour = T(contourColorExpr(CONTOUR_COLORS), contourColorExpr(CONTOUR_COLORS_NIGHT), contourColorExpr(CONTOUR_COLORS_HC));
@@ -966,7 +967,7 @@ function appMapTheme() {
     'land-road-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff'), 'line-gap-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)), 'line-width': T(1.5, 1.5, 2.5) },
     'land-road-label': { 'text-color': road, 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3) },
     'land-town': {
-      'text-color': T(TOWN_COLOR, ['case', ['==', ['get', 'c'], 2], '#a9b4bd', '#e3e6e9'], '#000000'),
+      'text-color': T(TOWN_COLOR, ['case', ['==', ['get', 'c'], 2], '#8a949c', '#b8bec4'], '#000000'),
       'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3), 'layout:text-size': T(townSizeExpr(0), townSizeExpr(0), townSizeExpr(3)),
     },
   };

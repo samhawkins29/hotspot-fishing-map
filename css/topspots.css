@@ -17,7 +17,7 @@
   border: none; border-top: var(--border-w) solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 .ts-list span { display: flex; flex-direction: column; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ts-list small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.ts-list small { font-weight: var(--weight-body); color: var(--muted); font-size: .85rem; }
 .ts-n {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface); color: var(--text); border: 2px solid var(--text);

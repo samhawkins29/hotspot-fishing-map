@@ -114,7 +114,7 @@ button { font: inherit; }
 .tm-item:disabled { opacity: .45; cursor: default; }
 .tm-ico { width: 1.6em; flex: none; text-align: center; font-size: 1.25rem; }
 .tm-txt { display: flex; flex-direction: column; }
-.tm-txt small { font-weight: 400; font-size: .82rem; color: var(--muted); line-height: 1.25; }
+.tm-txt small { font-weight: var(--weight-body); font-size: .82rem; color: var(--muted); line-height: 1.25; }
 .tm-item:hover { background: var(--surface-2); }
 .tm-item:focus-visible { outline: none; box-shadow: var(--focus); }
 .tm-item[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }

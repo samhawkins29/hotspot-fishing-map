@@ -65,7 +65,7 @@ export const iconFor = (sym) => BY_SYMBOL[clean(sym || '')] || null;
 // Where an icon sits: the whole first text of these elements is the icon...
 const WHOLE = '.rail-ico, .tm-ico, .srch-ico, .gear-btn, .close-btn, .tm-unpin, .srch-pin, .vw-pin, .vw-del, .rt-gear';
 // ...and these start with an icon followed by words
-const LEADING = '.rt-toggle, .rt-gpx, .rt-settings';
+const LEADING = '.rt-toggle, .rt-gpx, .rt-settings, .measure-btn, .sheet h3';
 
 function swap(el, leading) {
   const tn = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());

@@ -96,7 +96,7 @@ export function initRail(actions) {
       ${pins.length ? `<p class="tm-hint">Tap ✕ to take one off. Up to ${MAX_PINS}.</p>${mine}` : '<p class="tm-hint">Your pins show as their own buttons on the bar, one tap away.</p>'}
       <p class="tm-head">Map views</p>${views.filter((v) => !isPinned(v.kind, v.id)).map((v) => pinRow(v, '')).join('')}
       <p class="tm-head">Tools</p>${tools.filter((t) => !isPinned(t.kind, t.id)).map((t) => pinRow(t, '')).join('')}
-      <p class="tm-hint">To pin a fish or a layer, find it in 🔍 Search and tap 📌.</p>`;
+      <p class="tm-hint">To pin a fish or a layer, find it in Search and tap the pin.</p>`;
   }
   pinMenu.addEventListener('click', (e) => {
     const un = e.target.closest('[data-unpin]');

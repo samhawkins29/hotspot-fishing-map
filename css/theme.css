@@ -16,7 +16,7 @@
   --text-2: #4b5560;
   --text-3: #66707a;
   --border: #e3e6ea;
-  --border-strong: #c3c9d0;
+  --border-strong: #8a939c;
   --accent: #0a62c9;
   --accent-hover: #0954ad;
   --accent-fg: #ffffff;
@@ -48,6 +48,10 @@
   --dot-fair: #eab308;
   --dot-off: #9ca3af;
   --dot-ring: rgba(0, 0, 0, .25);
+  --seg-on: #ffffff;
+  --route-bg: #00e5ff;
+  --route-fg: #00222b;
+  --route-line: #00b8cc;
 }
 
 :root[data-theme="night"] {
@@ -61,10 +65,10 @@
   --text-3: #8c929a;
   --border: #33373c;
   --border-strong: #4b5057;
-  --accent: #5ea8ff;
-  --accent-hover: #7ab8ff;
+  --accent: #4a90e2;
+  --accent-hover: #5ea0ee;
   --accent-fg: #0b1a2c;
-  --accent-soft: rgba(94, 168, 255, .16);
+  --accent-soft: rgba(74, 144, 226, .18);
   --accent-soft-fg: #a9cffd;
   --link: #7ab8ff;
   --danger: #ff6b5f;
@@ -75,12 +79,12 @@
   --warn-fg: #f2d78d;
   --warn-line: #c99a1e;
   --info-bg: #182638;
-  --info-line: #5ea8ff;
+  --info-line: #4a90e2;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
   --shadow-2: 0 12px 32px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .35);
   --scrim: rgba(0, 0, 0, .60);
-  --focus: 0 0 0 3px rgba(94, 168, 255, .45);
-  --readout-bg: #17406e;
+  --focus: 0 0 0 3px rgba(74, 144, 226, .5);
+  --readout-bg: #1f3550;
   --readout-fg: #e4eefa;
   --toast-bg: #33373c;
   --toast-fg: #e4e6e9;
@@ -91,6 +95,10 @@
   --dot-fair: #facc15;
   --dot-off: #6b7280;
   --dot-ring: rgba(0, 0, 0, .5);
+  --seg-on: #3a3f45;
+  --route-bg: #0f6e7a;
+  --route-fg: #e6fbff;
+  --route-line: #14919f;
 }
 
 /* Sunlight: white panels, black text, heavy borders and bold type. A light screen beats a dark one in
@@ -102,8 +110,8 @@
   --surface-3: #e6e6e6;
   --surface-glass: #ffffff;
   --text: #000000;
-  --text-2: #111111;
-  --text-3: #262626;
+  --text-2: #2b2b2b;
+  --text-3: #3d3d3d;
   --border: #000000;
   --border-strong: #000000;
   --accent: #003c9e;
@@ -136,6 +144,10 @@
   --dot-fair: #f2c200;
   --dot-off: #8a8a8a;
   --dot-ring: #000;
+  --seg-on: #ffffff;
+  --route-bg: #00e5ff;
+  --route-fg: #000000;
+  --route-line: #000000;
 }
 
 /* Old names, so older rules keep working */
@@ -162,7 +174,7 @@
   background: transparent; color: var(--text-2); font: inherit; font-size: .95rem; font-weight: var(--weight-strong); cursor: pointer;
 }
 .theme-seg button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.theme-seg button[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+.theme-seg button[aria-checked="true"] { background: var(--seg-on); color: var(--text); box-shadow: var(--shadow-1); }
 :root[data-theme="sun"] .theme-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
 .theme-seg button:focus-visible { outline: none; box-shadow: var(--focus); }
 .theme-hint { font-size: .82rem; color: var(--text-3); padding: 0 4px; margin: 0; }

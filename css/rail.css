@@ -59,7 +59,7 @@ body {
 }
 .gear-btn {
   position: relative; flex: none; width: var(--touch); height: var(--touch); border-radius: var(--radius);
-  border: 2px solid var(--box-line); background: var(--box-bg); color: var(--box-fg);
+  border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text);
   font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .35));
 }
 .gear-btn[aria-expanded="true"] { background: var(--rail-active-bg); border-color: var(--rail-active-bg); color: var(--rail-active-fg); }

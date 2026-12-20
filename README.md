@@ -17,7 +17,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
 - 8,823 reefs, wrecks, obstructions and natural bottom sites for all of Florida (FWC artificial reefs, NOAA chart wrecks, sanctuary and park sites)
 - Optional layers: FWC-FWRI mapped hard bottom and coral, charted fish havens
-- Toggle and opacity slider for every layer, high-contrast "Sun" mode, keep-screen-on option
+- Toggle and opacity slider for every layer, Day, Night and Sunlight looks (Settings ⚙ > Look), keep-screen-on option
 - Fishing rules reminder linking to FWC and NOAA Fisheries
 
 ## Step 3: fishing layers and tools
@@ -41,7 +41,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 A narrow rail of icon buttons runs down the left side: **Search**, **Maps**, **Layers**, **Views**, **Tools**, any
 icons you pinned, **+** to pin more, and **Me** at the bottom (your waypoints, saved views, terms). Each opens its panel
-beside the rail. Top right: the ⚙ settings gear (GPS, Sun mode, keep screen on) and the blue position box (lat/long,
+beside the rail. Top right: the ⚙ settings gear (Day / Night / Sunlight look, GPS, keep screen on) and the blue position box (lat/long,
 speed, heading, depth; tap it to start GPS). On a phone held upright the rail becomes a bottom bar. Buttons and text
 are biggest on a tablet in landscape.
 

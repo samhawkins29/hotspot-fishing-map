@@ -91,7 +91,7 @@
 
 /* Sub-items (e.g. the trolling route under Wahoo) and always-visible hints */
 .sp-item.sp-sub { margin-left: 34px; border-left: 3px solid var(--border-strong); padding-left: 10px; }
-.sp-hint { display: block; font-size: .82rem; font-weight: 400; color: var(--muted); line-height: 1.25; }
+.sp-hint { display: block; font-size: .82rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
 
 /* one-of picker (base map) */
 .sp-pick-main { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 6px 0; font-size: 1.08rem; }
@@ -102,5 +102,5 @@
   font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer;
 }
 .sp-seg-btn:first-child { border-left: none; }
-.sp-seg-btn[aria-checked="true"] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: var(--shadow-1); }
+.sp-seg-btn[aria-checked="true"] { background: var(--seg-on); color: var(--text); font-weight: 700; box-shadow: var(--shadow-1); }
 :root[data-theme="sun"] .sp-seg-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }

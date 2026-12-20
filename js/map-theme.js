@@ -16,12 +16,12 @@ const T = (day, night, sun = day) => ({ day, night, sun });
 
 // Halo/text pairs for labels drawn over the base map
 const HALO = T('#ffffff', '#111417', '#ffffff');
-const INK = T('#1a1a1a', '#e3e6e9', '#000000');
+const INK = T('#1a1a1a', '#c4c9ce', '#000000');
 
 // Night: the chart is inverted (white water turns near-black, black soundings turn light gray) and the
 // hues are turned back round so land stays tan-ish and the blue shallows stay blue.
 const CHART = {
-  'raster-brightness-min': T(0, 0.86, 0),
+  'raster-brightness-min': T(0, 0.74, 0),
   'raster-brightness-max': T(1, 0.07, 1),
   'raster-hue-rotate': T(0, 180, 0),
   'raster-saturation': T(0, -0.65, 0.2),
@@ -29,6 +29,10 @@ const CHART = {
 };
 const PHOTO = { 'raster-brightness-max': T(1, 0.62, 1), 'raster-contrast': T(0, 0, 0.15) };
 // Color layers on a dark map: a touch dimmer so they don't glow
+// temperature break line widths as drawn in js/breaks.js (Day / Night keep them)
+const BRK_CASING = ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 6, 3], 10, ['case', ['get', 'key'], 8, 5]];
+const BRK_LINE = ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 3, 1.6], 10, ['case', ['get', 'key'], 4.5, 3]];
+const BRK_MINOR = ['interpolate', ['linear'], ['zoom'], 8, 1.8, 11, 3];
 const OVERLAY = { 'raster-brightness-max': T(1, 0.85, 1) };
 
 export const MAP_THEME = {
@@ -38,7 +42,8 @@ export const MAP_THEME = {
   'base-naip': PHOTO,
   'base-today': PHOTO,
   depthshade: OVERLAY,
-  'sat-sst': OVERLAY,
+  // water temp: calmer at night (it covers most of the screen), punchier in direct sun
+  'sat-sst': { 'raster-brightness-max': T(1, 0.62, 1), 'raster-saturation': T(0, -0.2, 0.25), 'raster-contrast': T(0, 0, 0.15) },
   'sat-chl': OVERLAY,
   'sat-sarg': OVERLAY,
   hotspots: OVERLAY,
@@ -51,9 +56,9 @@ export const MAP_THEME = {
 
   'structures-circle': {
     'circle-stroke-color': T('#ffffff', '#0d1418', '#000000'),
-    'circle-stroke-width': T(['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5], ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6], 2.5),
+    'circle-stroke-width': T(['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5], ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6], 2),
     'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
-      ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]),
+      ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 7, 14, 10]),
   },
   'structures-label': {
     'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16),
@@ -63,13 +68,17 @@ export const MAP_THEME = {
   'me-acc': { 'fill-color': T('#1e88e5', '#4da3ff', '#0047c2') },
 
   // waypoints from GPX
-  'gpx-label': { 'text-color': T('#0b1f2a', '#e3e6e9', '#000000'), 'text-halo-color': HALO, 'text-halo-width': T(2, 2, 3) },
+  'gpx-label': { 'text-color': T('#0b1f2a', '#c4c9ce', '#000000'), 'text-halo-color': HALO, 'text-halo-width': T(2, 2, 3) },
 
   // temperature breaks
-  'breaks-casing': { 'line-color': T('#000000', '#000000', '#000000') },
+  // Sunlight: wider lines and casing so they hold up on bright water-temp colors
+  'breaks-casing': { 'line-width': T(BRK_CASING, BRK_CASING, ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 9, 6], 10, ['case', ['get', 'key'], 11, 8]]) },
+  'breaks-line': { 'line-width': T(BRK_LINE, BRK_LINE, ['interpolate', ['linear'], ['zoom'], 6, ['case', ['get', 'key'], 4.5, 3], 10, ['case', ['get', 'key'], 6, 4.5]]) },
+  'breaks-line-minor': { 'line-width': T(BRK_MINOR, BRK_MINOR, ['interpolate', ['linear'], ['zoom'], 8, 3.2, 11, 4.5]) },
+  // Night: light text on a dark halo instead of black on bright chips
   'breaks-label': {
-    'text-color': T('#000000', '#000000', '#000000'),
-    'text-halo-color': T(['case', ['get', 'key'], '#ffffff', '#ffe9a8'], ['case', ['get', 'key'], '#e3e6e9', '#f5d98a'], ['case', ['get', 'key'], '#ffffff', '#ffe9a8']),
+    'text-color': T('#000000', ['case', ['get', 'key'], '#e3e6e9', '#f5d98a'], '#000000'),
+    'text-halo-color': T(['case', ['get', 'key'], '#ffffff', '#ffe9a8'], '#111417', ['case', ['get', 'key'], '#ffffff', '#ffe9a8']),
   },
 
   // Gulf Stream: a lighter blue on the dark map so it stays visible; dark casing does the work on light maps
@@ -79,6 +88,14 @@ export const MAP_THEME = {
 
   // trolling route: cyan with a dark casing reads on both
   'route-casing': { 'line-color': T('#00222b', '#00151b', '#000000') },
+  'route-runin': { 'line-color': T('#00222b', '#7fdcea', '#000000') },
+  'route-pts': {
+    'circle-color': T(['match', ['get', 'kind'], 'start', '#003c9e', 'end', '#003c9e', '#00e5ff'], '#00e5ff',
+      ['match', ['get', 'kind'], 'start', '#000000', 'end', '#000000', '#00e5ff']),
+    'circle-stroke-color': T('#00222b', '#00151b', '#000000'),
+  },
+  'route-pt-label': { 'text-color': T(['match', ['get', 'kind'], 'start', '#fff', 'end', '#fff', '#00222b'], '#00222b', ['match', ['get', 'kind'], 'start', '#fff', 'end', '#fff', '#000']) },
+  'route-leg-label': { 'text-color': T('#000000', '#bff7ff', '#000000'), 'text-halo-color': T('#bff7ff', '#00151b', '#ffffff') },
 
   // measure tool
   'measure-line-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff') },
@@ -93,7 +110,7 @@ export const MAP_THEME = {
 
   // "filled" outline on the cloud-filled water temp
   'sat-filled-line': { 'line-color': T('#111111', '#d0d4d8', '#000000') },
-  'sat-filled-label': { 'text-color': T('#111111', '#e3e6e9', '#000000'), 'text-halo-color': HALO },
+  'sat-filled-label': { 'text-color': T('#111111', '#c4c9ce', '#000000'), 'text-halo-color': HALO },
 };
 
 function same(a, b) { return JSON.stringify(a ?? null) === JSON.stringify(b ?? null); }
