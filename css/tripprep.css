@@ -50,6 +50,32 @@
 
 /* Print or save as PDF: only the rundown, black on white, compact so it fits a page or two */
 #trip-print { display: none; }
+/* Rig Book rigs: drawing on a dark panel beside the parts list (drawing code: js/rigbook-diagram.js) */
+.tp-book { display: grid; grid-template-columns: minmax(84px, 7.5em) minmax(0, 1fr); gap: 10px; align-items: start;
+  border-top: var(--border-w) solid var(--border); padding: 8px 0 6px; }
+.tp-book-art { background: var(--rig-bg); border-radius: var(--radius); padding: 6px 2px; }
+.tp-book-art .rig-svg { display: block; width: 100%; height: auto; max-height: 22em; overflow: visible; }
+.tp-book-name { margin: 0 0 2px; }
+.tp-book-who { font-size: .85rem; font-weight: var(--weight-strong); color: var(--text-2); }
+.tp-book-parts { margin: 4px 0; padding-left: 1.4em; }
+.tp-book-link { display: inline-flex; align-items: center; text-decoration: none; margin-top: 4px; }
+.rig-svg * { stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.rig-svg .thick { stroke-width: 4.5; }
+.rig-svg .solid { fill: currentColor; }
+.rig-svg .dim { fill: currentColor; fill-opacity: .25; }
+.rig-svg .nofill { fill: none; }
+.rig-svg .ghost { opacity: .22; }
+.rig-svg text { stroke: none; fill: currentColor; font-weight: 700; }
+.rig-svg .num-text { font-size: 22px; color: var(--rig-text); }
+.rig-svg .num-text.small { font-size: 18px; }
+.rig-svg .sym-q { font-size: 22px; color: var(--rig-metal); }
+.rig-svg .c-braid { color: var(--rig-braid); } .rig-svg .c-mono { color: var(--rig-mono); } .rig-svg .c-fluoro { color: var(--rig-fluoro); }
+.rig-svg .c-wire { color: var(--rig-wire); } .rig-svg .c-metal { color: var(--rig-metal); } .rig-svg .c-lead { color: var(--rig-lead); }
+.rig-svg .c-bead { color: var(--rig-bead); } .rig-svg .c-hook { color: var(--rig-hook); } .rig-svg .c-cord { color: var(--rig-cord); stroke-dasharray: 4 4; }
+.rig-svg .c-jig { color: var(--rig-jig); } .rig-svg .c-lure { color: var(--rig-lure); } .rig-svg .c-light { color: var(--rig-light); }
+.rig-svg .c-knot { color: var(--rig-knot); } .rig-svg .c-float { color: var(--rig-float); } .rig-svg .c-num { color: var(--rig-muted); }
+.rig-svg .c-black { color: #000; stroke: #000; }
+
 @media print {
   html.tp-printing body > *:not(#trip-print) { display: none !important; }
   html.tp-printing, html.tp-printing body { background: white !important; color: black !important; height: auto !important; overflow: visible !important; }
