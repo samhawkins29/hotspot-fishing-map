@@ -31,6 +31,18 @@
   padding: 6px 12px; border-radius: 18px; background: var(--surface-glass); color: var(--text); border: var(--border-w) solid var(--border);
   font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; box-shadow: var(--shadow-1);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+}
+.sat-badge[hidden] { display: none; }
+.sat-badge-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.sat-badge-more {
+  pointer-events: auto; flex: none; min-height: 40px; padding: 0 12px; border-radius: 16px;
+  border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--link);
+  font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+}
+.sat-badge-info {
+  pointer-events: auto; flex-basis: 100%; margin: 4px 2px 2px;
+  white-space: normal; font-weight: 500; font-size: .9rem; line-height: 1.35; text-align: left;
 }
 
 

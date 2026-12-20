@@ -7,9 +7,11 @@ allowed to fail and tools/pull_previous_sat.py restores the last good file from 
 site (unless it is older than the product's max_age_days).
 
 Source: NOAA AOML Atlantic OceanWatch ERDDAP (https://cwcgom.aoml.noaa.gov/erddap/),
-USF AFAI fields at 0.015 deg (~1 mile). The 7-day composite is preferred because clouds
-leave big gaps in single days; the 1-day field is the fallback, with cloud gaps filled
-from up to 2 earlier days.
+USF AFAI fields at 0.015 deg (~1 mile). The 1-day field is used, with cloud gaps filled
+from up to 2 earlier days. If the newest day is still too cloudy (under MIN_CLEAR_PCT of
+the box readable), it walks back day by day (up to MAX_AGE_DAYS) to the newest clear one
+and notes the cloudy newest day in the manifest ("newest"), so the app can say
+"old image, too cloudy". The 3- and 7-day composites are fallbacks if the 1-day fails.
 
 Detection (Wang & Hu 2016, Remote Sensing of Environment 183: 350-367, "Mapping and
 quantifying Sargassum distribution and coverage in the Central West Atlantic using MODIS
@@ -39,7 +41,6 @@ from fetch_satellite import (  # noqa: E402
     SOUTH, NORTH, WEST, EAST, SST_STEP, CHL_STEP, grid, http_get, log, regrid_nearest, load_depth, depth_on, write)
 
 AOML = "https://cwcgom.aoml.noaa.gov/erddap"
-# preferred first: 7-day composite (fewer cloud gaps), then the 1-day field
 # 1-day first: the 3- and 7-day products are cumulative (they keep the highest reading), which
 # piles up sensor noise into fake "weed" (Dec 19 2026: a third of clear water flagged).
 DATASETS = [("noaa_aoml_atlantic_oceanwatch_AFAI_1D", "1-day"),
@@ -57,6 +58,7 @@ NOISE_K = 4.0              # anomaly must also beat NOISE_K x the scene's robust
 MIN_BLOB = 4               # smallest weed patch kept, native pixels (drops speckle)
 MAX_AGE_DAYS = 10          # older than this and the app (and the restore step) ignore it
 FILL_DAYS = 2              # 1-day dataset: fill cloud gaps from up to this many earlier days
+MIN_CLEAR_PCT = 25         # a day with less of the box readable than this is "too cloudy" (same as js/satellite.js)
 
 
 # ---------------------------------------------------------------------------
@@ -227,39 +229,85 @@ def main():
             if age > MAX_AGE_DAYS:
                 raise RuntimeError(f"newest {times[-1][:10]} is older than {MAX_AGE_DAYS} days")
             desc = aoml_lat_desc(ds)
-            use = times[-(FILL_DAYS + 1):] if ds.endswith("_1D") else times[-1:]
-            dens = []
-            lat = lon = None
-            for t in reversed(use):  # newest first
-                try:
-                    afai, lat_, lon_ = aoml_grid(ds, t, a.work, desc)
-                except Exception as e:
-                    if not dens:
-                        raise
-                    log("  skip older", t, e)
+            if ds.endswith("_1D"):
+                # newest first; walk back to the newest day that is clear enough to see weed, so a
+                # cloudy day shows the last clear image (with its date) instead of nothing
+                cand = [t for t in times[-(MAX_AGE_DAYS + 1):]
+                        if (now - dt.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 86400 <= MAX_AGE_DAYS]
+                cand = cand[::-1]
+                pool = times[-(MAX_AGE_DAYS + FILL_DAYS + 1):]
+            else:
+                cand, pool = times[-1:], times[-1:]
+            cache = {}
+            shape = [None]
+
+            def dens_of(t):
+                """Density array for one time step (cached); None if it could not be read."""
+                if t not in cache:
+                    try:
+                        afai, lat_, lon_ = aoml_grid(ds, t, a.work, desc)
+                    except Exception as e:  # noqa: BLE001
+                        log("  skip", t, e)
+                        cache[t] = None
+                        return None
+                    if shape[0] is None:
+                        shape[0] = (afai.shape, lat_, lon_)
+                    elif afai.shape != shape[0][0]:
+                        cache[t] = None
+                        return None
+                    ok = np.isfinite(afai)
+                    if ok.any():
+                        log(f"  {t[:10]} AFAI p50 {np.nanpercentile(afai, 50):.2e} p99 {np.nanpercentile(afai, 99):.2e}, "
+                            f"{100 * ok.mean():.0f}% clear")
+                    cache[t] = density_index(afai, shallow_mask(dhdr, dgrid, lat_, lon_))
+                return cache[t]
+
+            first = None
+            newest_seen = None   # (date, clear_pct) of the newest day we could read
+            pick = None          # (time, enc)
+            for t in cand:
+                d0 = dens_of(t)
+                if d0 is None:
                     continue
-                if lat is None:
-                    lat, lon = lat_, lon_
-                elif afai.shape != dens[0].shape:
-                    continue
-                ok = np.isfinite(afai)
-                if ok.any():
-                    log(f"  {t[:10]} AFAI p50 {np.nanpercentile(afai, 50):.2e} p99 {np.nanpercentile(afai, 99):.2e}, "
-                        f"{100 * ok.mean():.0f}% clear")
-                dens.append(density_index(afai, shallow_mask(dhdr, dgrid, lat, lon)))
-            d = fill_older(dens[0], dens[1:])
-            g = to_app_grid(d, lat, lon)
-            enc = enc_sarg(g)
-            tag = use[-1][:10].replace("-", "")
+                i = pool.index(t)
+                older = [(tt, x) for tt, x in ((tt, dens_of(tt)) for tt in reversed(pool[max(0, i - FILL_DAYS):i])) if x is not None]
+                _, lat, lon = shape[0]
+                enc = enc_sarg(to_app_grid(fill_older(d0, [x for _, x in older]), lat, lon))
+                # oldest day that actually filled a cloud gap, so the app can say "Dec 16-18"
+                gap, oldest = np.isnan(d0), t
+                for tt, x in older:
+                    if (gap & np.isfinite(x)).any():
+                        oldest = tt
+                    gap &= ~np.isfinite(x)
+                clear = round(100 * float((enc != 255).mean()), 1)
+                if newest_seen is None:
+                    newest_seen = (t, clear)
+                    first = (t, enc, oldest)
+                if clear >= MIN_CLEAR_PCT or not ds.endswith("_1D"):
+                    pick = (t, enc, oldest)
+                    break
+                log(f"  {t[:10]} too cloudy ({clear}% clear), trying the day before")
+            if newest_seen is None:
+                raise RuntimeError("no time step could be read")
+            if pick is None:
+                pick = first  # every recent day too cloudy: keep the newest, the app says "too cloudy"
+            t_use, enc, t_oldest = pick
+            tag = t_use[:10].replace("-", "")
             fname = write(os.path.join(a.out, f"sargassum_{tag}.bin"), enc)
             seen = int(((enc > 0) & (enc != 255)).sum())
             manifest["products"]["sargassum"] = {
                 "label": "Weedlines (Sargassum)", "kind": "sargassum", "grid": "chl", "max_age_days": MAX_AGE_DAYS, "version": 2,
+                "min_clear_pct": MIN_CLEAR_PCT,
                 "source": f"USF Alternative Floating Algae Index, {label} (NOAA AOML ERDDAP {ds}); "
                           f"weed = AFAI anomaly > {AFAI_THRESHOLD:g} (Wang & Hu 2016)",
-                "items": [{"date": use[-1][:10], "time": use[-1], "file": fname, "cells": seen,
+                "items": [{"date": t_use[:10], "time": t_use, "file": fname, "cells": seen,
                            "clear_pct": round(100 * float((enc != 255).mean()), 1)}]}
-            log("sargassum", ds, use[-1][:10], seen, "weed cells")
+            if t_oldest != t_use:
+                manifest["products"]["sargassum"]["items"][0]["from_date"] = t_oldest[:10]  # cloud gaps filled from here on
+            if newest_seen[0] != t_use:
+                # newer day(s) NOAA had but too cloudy: the app says "old image, too cloudy"
+                manifest["products"]["sargassum"]["newest"] = {"date": newest_seen[0][:10], "clear_pct": newest_seen[1]}
+            log("sargassum", ds, t_use[:10], seen, "weed cells", f"(newest {newest_seen[0][:10]})")
             done = True
             break
         except Exception as e:
