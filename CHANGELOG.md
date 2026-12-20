@@ -23,6 +23,17 @@ Move each one into its date below, with the merge time, when it merges.
   (333) and "any portion of h" (297, now "hull"). SW v23-layer-backcheck-1.
   Why: Samuel's captain-style back-check of every map layer (findings in project files
   hotspots/layer-backcheck-2026-12-20/) found these as clear bugs that send people to the wrong place or hide good water.
+  Second part (Samuel picked "Top 5 as recommended" on 2026-12-20): (6) hot spots score zero inside federal closed
+  areas for the fish each closes, with red dashed outlines and a tap note: North Florida MPA, Oculina Bank closed area,
+  St. Lucie Hump, East Hump, Warsaw Hole (snapper-grouper fish), Madison-Swanson and Steamboat Lumps (all but tunas,
+  billfish and sharks, all year), The Edges (Jan-Apr), from 50 CFR 622 (`data/closed-areas.json`, `js/closed-areas.js`,
+  `dev/closed-areas-check.mjs`). Before, red snapper scored 81 inside the North Florida MPA 61 nm off Mayport.
+  (7) Wahoo line: auto length 12-30 nm instead of "fit the view" (it drew 120-200 nm lines), stops ordered one way,
+  wahoo stops on or near the ledge, no line when no picked fish has a good spot, out-of-season fish don't set the depth.
+  (8) Water temp and chlorophyll fade to about 25% while fish hot spots show, so the two color scales don't blend.
+  (9) Weedlines: marks in water under 68 F dropped (estimate; Sargassum is a warm-water weed) and images under 25% clear
+  are not shown or scored, with "too cloudy" on the label. (10) Structure dots from zoom 9; 1,423 wrecks and
+  obstructions that are always dry, awash, or on land/in rivers without chart depth are not drawn (`hide: 1`).
 - Keep the last good satellite image (PR pending): when a NOAA download fails, every satellite layer (water temperature, chlorophyll, Gulf Stream, weedlines) keeps showing the last good image, labeled "out of date" with its date and age, instead of disappearing or saying "no recent image". The 2-hour data job now keeps a copy of each build (GitHub Actions cache) and restores from it when the live site has lost a layer too. Weedlines: the 1-day satellite product is used first (the 3- and 7-day products pile up sensor noise), a pixel must beat the scene's own noise level, specks under 4 pixels are dropped, and a scene with more than 5% "weed" is thrown out as noisy; old weed images are shown but not used for scores. SW v20-lastgood-1. Why: Samuel saw "no recent image" for weedlines after CoastWatch went down, and the first weed image (Dec 18) flagged about a third of clear water as weed, which was noise.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
