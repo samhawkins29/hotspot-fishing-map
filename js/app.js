@@ -4,6 +4,7 @@ import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
 import { fishRulesReady, rulesSheetHTML, closedNow } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
@@ -18,6 +19,7 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
+import { initViews } from './views.js';
 
 showSafetyNote();
 
@@ -226,6 +228,7 @@ const map = new maplibregl.Map({
     ],
   },
 });
+initWaterMask(map); // clip color layers to water (data/water/)
 
 function contourColorExpr(colors) {
   return ['match', ['get', 'depth_ft'], 100, colors[100], 200, colors[200], 600, colors[600], 1000, colors[1000], 1500, colors[1500], '#333'];
@@ -239,7 +242,7 @@ let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, pan
 
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
-  basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); } });
+  basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); renderMapsMenu(); } });
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
   syncChart();
   applyAllLayers();
@@ -254,9 +257,15 @@ map.on('load', async () => {
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
+  const gb = $('#gpx-slot .gpx-import');
+  if (gb) { gb.className = 'tm-item gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
-  mb.classList.add('tb-btn');
+  mb.className = 'tm-item measure-btn';
+  mb.innerHTML = '<span class="tm-ico">📏</span>Measure distance';
+  mb.addEventListener('click', () => { if (measure.isActive()) closeMenus(); });
+  new MutationObserver(syncQuick).observe(mb, { attributes: true, attributeFilter: ['aria-pressed'] });
+  renderMapsMenu();
   initBreaksAndRoute();
   buildPanel();
   try {
@@ -424,20 +433,54 @@ function setBasemap(mode) {
   if (mode !== 'chart') settings.basemap.lastPhoto = mode;
   saveSettings();
   basemap?.set(mode);
-  buildPanel();
+  syncChart();
+  renderMapsMenu();
 }
-function basemapItem() {
+
+// ---------------------------------------------------------------------------
+// Maps menu (top bar): which picture sits under everything, plus land context layers.
+// ---------------------------------------------------------------------------
+const MAP_HELP = {
+  chart: 'Nautical chart, soundings in feet',
+  photo: 'Cloud-free photo; reefs and sand show in clear water',
+  today: 'Latest NASA pass, clouds and all; mud lines and weed',
+};
+const MAP_ICONS = { chart: '⚓', photo: '🛰', today: '☁' };
+// Layers that belong with the base map (land context) show in the Maps menu instead of Layers.
+const MAPS_MENU_LAYERS = ['land'];
+function renderMapsMenu() {
   const mode = basemap?.mode || settings.basemap.mode;
-  return {
-    id: 'basemap', label: 'Base map', choices: BASEMAP_CHOICES, value: mode,
-    hint: basemap ? basemap.hint() : '',
-    keywords: 'base map satellite photo aerial imagery picture chart nautical noaa today clouds sentinel naip nasa',
-    opacity: settings.basemap.overlay, opacityLabel: 'Chart on top', showOpacity: mode !== 'chart',
-    note: 'Chart: NOAA nautical chart. Satellite: cloud-free photo (newest yearly Sentinel-2 mosaic, 10 m) with sharp USGS aerial photos when you zoom in close; clear water shows reefs, sand and shoals. Today: the latest NASA satellite pass (afternoon, 250 m), clouds included; good for mud lines, weed and water color. Depth lines, reefs, water temp and hot spots stay on top of any base map. Photos are cached as you view them.',
-    onChoose: (id) => setBasemap(id),
-    onOpacity: (x) => { settings.basemap.overlay = x; saveSettings(); syncChart(); },
-  };
+  $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
+    `<button type="button" class="tm-item" role="menuitemradio" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}" aria-checked="${c.id === mode}">` +
+    `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.id === 'chart' ? 'NOAA chart' : c.label)}` +
+    `<small>${esc(c.id === 'today' && mode === 'today' && basemap ? basemap.hint() : MAP_HELP[c.id] || '')}</small></span></button>`).join('');
+  const extra = [];
+  if (mode !== 'chart') {
+    extra.push(`<label class="tm-slider">Chart on top <input type="range" id="maps-overlay" min="0" max="1" step="0.05" value="${settings.basemap.overlay}"></label>`);
+  }
+  for (const id of MAPS_MENU_LAYERS) {
+    const l = LAYERS.find((x) => x.id === id);
+    if (l) extra.push(`<button type="button" class="tm-item" data-layer="${esc(l.id)}" aria-pressed="${!!l.on}"><span class="tm-ico">🛣</span>${esc(l.label)}</button>`);
+  }
+  $('#maps-extra').innerHTML = extra.join('');
+  $('#maps-hint').textContent = mode !== 'chart' ? 'Depth lines, reefs, water temp and hot spots stay on top. Photos are cached as you view them.' : '';
 }
+$('#maps-menu').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.map) setBasemap(b.dataset.map);
+  else if (b.dataset.layer) {
+    const l = LAYERS.find((x) => x.id === b.dataset.layer);
+    if (!l) return;
+    l.on = !l.on;
+    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+    applyLayer(l); persistLayer(l); renderMapsMenu();
+  }
+});
+$('#maps-menu').addEventListener('input', (e) => {
+  if (e.target.id !== 'maps-overlay') return;
+  settings.basemap.overlay = Number(e.target.value); saveSettings(); syncChart();
+});
 
 function satItem(it, extra = {}) {
   return {
@@ -446,18 +489,16 @@ function satItem(it, extra = {}) {
   };
 }
 
-// Quick on-map buttons for the trolling breaks and the trolling route
+// Tools menu rows for the trolling breaks and the trolling route; a dot on Tools when something in it is on
 function syncQuick() {
-  $('#btn-basemap')?.setAttribute('aria-pressed', String((basemap?.mode || settings.basemap.mode) !== 'chart'));
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
+  $('#btn-savegpx').disabled = !route?.item.on;
+  const anyOn = ['#btn-breaks', '#btn-route', '#btn-follow', '#btn-contrast', '#btn-wake', '.measure-btn']
+    .some((sel) => $(sel)?.getAttribute('aria-pressed') === 'true');
+  $('#btn-tools').classList.toggle('has-on', anyOn);
 }
-// quick chart <-> photo flip, wired only if the page has a #btn-basemap control
-$('#btn-basemap')?.addEventListener('click', () => {
-  const mode = (basemap?.mode || settings.basemap.mode) === 'chart' ? (settings.basemap.lastPhoto || 'photo') : 'chart';
-  setBasemap(mode);
-  syncQuick();
-});
+$('#btn-savegpx').addEventListener('click', () => { route?.openSave(); closeMenus(); });
 $('#btn-breaks').addEventListener('click', () => {
   if (!breaks) return;
   breaks.item.setOn(!breaks.item.on);
@@ -504,7 +545,7 @@ map.on('moveend', () => {
 });
 
 function buildPanel() {
-  const mapItems = LAYERS.filter((l) => l.id !== 'chart').map((l) => ({
+  const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
@@ -514,7 +555,6 @@ function buildPanel() {
     },
     onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
   }));
-  mapItems.unshift(basemapItem());
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
@@ -583,10 +623,59 @@ function buildPanel() {
     });
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
-  sections.push({ id: 'map', title: 'Map', items: mapItems });
+  sections.push({ id: 'map', title: 'Depth, reefs and waypoints', items: mapItems });
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
 }
+
+// ---------------------------------------------------------------------------
+// Map views (Tools > Views): presets per kind of fishing plus views the user saves
+// ---------------------------------------------------------------------------
+function viewItems() {
+  return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
+}
+function viewState() {
+  const layers = {};
+  for (const l of LAYERS) if (l.id !== 'chart') layers[l.id] = { on: l.on, opacity: l.opacity };
+  for (const it of viewItems()) if (it.id !== 'filled') layers[it.id] = { on: !!it.on, opacity: it.opacity };
+  const c = map.getCenter();
+  return {
+    basemap: basemap?.mode || settings.basemap.mode, overlay: settings.basemap.overlay, layers,
+    species: hotspots ? (hotspots.item.on ? hotspots.selected : []) : null,
+    camera: { center: [+c.lng.toFixed(4), +c.lat.toFixed(4)], zoom: +map.getZoom().toFixed(2) },
+  };
+}
+async function applyViewState(v, { camera = false } = {}) {
+  if (!v) return;
+  if (camera && v.camera?.center) map.jumpTo({ center: v.camera.center, zoom: v.camera.zoom });
+  if (typeof v.overlay === 'number') settings.basemap.overlay = v.overlay;
+  if (v.basemap) setBasemap(v.basemap); else syncChart();
+  const L = v.layers || {};
+  for (const l of LAYERS) {
+    const s = L[l.id];
+    if (l.id === 'chart' || !s) continue;
+    l.on = !!s.on;
+    if (typeof s.opacity === 'number') l.opacity = s.opacity;
+    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+    applyLayer(l); persistLayer(l);
+  }
+  // fish first, so the trolling route plans for the right fish
+  if (hotspots && Array.isArray(v.species)) {
+    await hotspots.setSelected(v.species);
+    hotspots.item.setOn(v.species.length > 0);
+  }
+  for (const it of viewItems()) {
+    const s = L[it.id];
+    if (!s) continue;
+    if (typeof s.opacity === 'number' && s.opacity !== it.opacity) it.setOpacity(s.opacity);
+    if (!!s.on !== !!it.on) it.setOn(!!s.on);
+  }
+  buildPanel();
+  syncQuick();
+}
+const views = initViews({ capture: viewState, apply: applyViewState, hotspots: () => hotspots, map });
+function openViews() { togglePanel('layers-panel', false); views.open(); }
+$('#tm-views')?.addEventListener('click', () => { closeMenus(); openViews(); });
 
 // ---------------------------------------------------------------------------
 // Panels and buttons
@@ -594,10 +683,43 @@ function buildPanel() {
 function togglePanel(id, force) {
   const el = document.getElementById(id);
   const show = force ?? el.hidden;
+  if (show && id === 'layers-panel') closeMenus();
   el.hidden = !show;
   if (id === 'layers-panel') $('#btn-layers').setAttribute('aria-expanded', String(show));
 }
 $('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
+
+// Top bar dropdowns (Maps, Tools): one open at a time, each drops down under its own button.
+const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools' };
+function closeMenus(except) {
+  for (const [id, btn] of Object.entries(MENUS)) {
+    if (id === except) continue;
+    document.getElementById(id).hidden = true;
+    $(btn).setAttribute('aria-expanded', 'false');
+  }
+}
+function toggleMenu(id) {
+  const el = document.getElementById(id);
+  const show = el.hidden;
+  closeMenus(id);
+  if (show) {
+    togglePanel('layers-panel', false);
+    if (id === 'maps-menu') renderMapsMenu();
+    if (id === 'tools-menu') syncQuick();
+    const r = $(MENUS[id]).getBoundingClientRect();
+    el.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - Math.min(360, window.innerWidth - 16) - 8))}px`;
+  }
+  el.hidden = !show;
+  $(MENUS[id]).setAttribute('aria-expanded', String(show));
+}
+$('#btn-maps').addEventListener('click', () => toggleMenu('maps-menu'));
+$('#btn-tools').addEventListener('click', () => toggleMenu('tools-menu'));
+// tapping the map or the bar outside a menu closes it
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.tools-menu, #btn-maps, #btn-tools')) return;
+  closeMenus();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
@@ -622,6 +744,7 @@ $('#btn-rules').addEventListener('click', async () => {
     $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
   }
   togglePanel('layers-panel', false);
+  closeMenus();
   togglePanel('rules-sheet', true);
 });
 
@@ -632,6 +755,7 @@ function applyContrast() {
   const hc = settings.hc;
   document.body.classList.toggle('hc', hc);
   $('#btn-contrast').setAttribute('aria-pressed', String(hc));
+  syncQuick();
   if (!map.getLayer('contours-line')) return;
   map.setPaintProperty('contours-line', 'line-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
   map.setPaintProperty('contours-line', 'line-width', hc
@@ -653,10 +777,11 @@ function applyContrast() {
 
 // Keep screen on (Screen Wake Lock API)
 let wakeLock = null;
-const wakeBox = $('#opt-wakelock');
-wakeBox.checked = !!settings.wake;
+const wakeBtn = $('#btn-wake');
 async function applyWakeLock() {
-  if (!('wakeLock' in navigator)) { wakeBox.disabled = true; return; }
+  wakeBtn.setAttribute('aria-pressed', String(!!settings.wake));
+  syncQuick();
+  if (!('wakeLock' in navigator)) { wakeBtn.disabled = true; return; }
   try {
     if (settings.wake && !wakeLock && document.visibilityState === 'visible') {
       wakeLock = await navigator.wakeLock.request('screen');
@@ -666,7 +791,7 @@ async function applyWakeLock() {
     }
   } catch { /* denied, e.g. battery saver */ }
 }
-wakeBox.addEventListener('change', () => { settings.wake = wakeBox.checked; saveSettings(); applyWakeLock(); });
+wakeBtn.addEventListener('click', () => { settings.wake = !settings.wake; saveSettings(); applyWakeLock(); });
 document.addEventListener('visibilitychange', applyWakeLock);
 applyWakeLock();
 
@@ -683,10 +808,12 @@ $('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : s
 $('#btn-follow').addEventListener('click', () => {
   follow = !follow;
   $('#btn-follow').setAttribute('aria-pressed', String(follow));
+  syncQuick();
   if (follow && watchId === null) startGPS();
   if (follow && myPosition) map.easeTo({ center: [myPosition.lon, myPosition.lat], duration: 500 });
+  if (follow) closeMenus();
 });
-map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); } });
+map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); } });
 
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
@@ -892,4 +1019,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState };

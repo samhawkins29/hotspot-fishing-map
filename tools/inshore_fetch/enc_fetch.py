@@ -5,7 +5,7 @@ svc,layer,out,simp=sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4]=='1'
 off=sys.argv[5] if len(sys.argv)>5 else '0.00002'
 B=f"https://gis.charttools.noaa.gov/arcgis/rest/services/encdirect/{svc}/MapServer/{layer}/query"
 KEEP={'OBJL','DRVAL1','DRVAL2','QUASOU','VALDCO','OBJNAM','NOBJNM','CATSLC','CATBRG','CATMOR','CATPLE','CATPYL','CATCOA','CATFIF',
-      'VERCLR','VERCCL','VERCOP','HORCLR','WATLEV','CONDTN','NATCON','TRAFIC','ORIENT','HEIGHT','SORDAT','DSNM','SCAMIN','INFORM','BOYSHP','TECSOU'}
+      'VERCLR','VERCCL','VERCOP','HORCLR','WATLEV','CONDTN','NATCON','TRAFIC','ORIENT','HEIGHT','SORDAT','DSNM','SCAMIN','INFORM','BOYSHP','TECSOU','CATCOV'}
 def q(p,tries=6):
     for t in range(tries):
         try:
