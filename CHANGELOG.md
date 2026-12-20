@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
   darker and thicker and town names bigger. On by default as "Roads and towns" in Layers, with the usual on/off and
   fade. Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
-  already prints (Mayport, East Mayport) are hidden while the chart is the base map and shown on the satellite base.
+  already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
   rest of the app. New builder `tools/build_land.py`. SW v23-land-1. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town

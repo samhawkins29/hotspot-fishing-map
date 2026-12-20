@@ -21,7 +21,7 @@ Output (GeoJSON FeatureCollection, ~1-2 MB, gzipped by Pages):
   roads: {"k": "i" | "t" | "u" | "s", "r": "I-95"}   interstate, toll expressway, US highway, state road
   towns: {"n": "Jacksonville", "p": 970600, "z": 5}  z = zoom the label appears at (bigger towns sooner)
          GNIS places carry "c": 1 (census place, from zoom 9) or "c": 2 (community, from zoom 11) and p = 0
-         "w": 1 = shore community the NOAA chart usually names itself (hidden while the chart is the base map)
+         "w": 1 = shore community the NOAA chart usually names itself (hidden close in while the chart is the base map)
 Town points that fall in the water (city limits that run offshore, a centroid in a river) are moved to the nearest land
 using the TIGER water areas (FDOT copy: FL_Water_Boundaries_TIGER).
 """
@@ -359,7 +359,7 @@ def main():
             moved += 1
             f['geometry']['coordinates'] = [round(land[0], DIGITS), round(land[1], DIGITS)]
         # Communities on the shore are usually printed on the NOAA chart already; the app hides these ("w": 1)
-        # while the chart is the base map, so the same name doesn't show twice.
+        # at harbor-chart zoom while the chart is the base map, so the same name doesn't show twice.
         if p.get('c') == 2 and water.near_coast(land):
             p['w'] = 1
             coast += 1
