@@ -1,0 +1,81 @@
+// Checks the tackle knowledge base (data/tackle.json) and the trip prep engine.
+//   node dev/tackle-check.mjs
+// - every fish in data/hotspot-rules.json has a tackle entry, and no extras
+// - every rig, setup, profile and source a fish names exists; every source has a type
+// - no size/bag/season limits typed into tackle text (they come only from data/fish-rules.json)
+// - circle-hook wording for sharks and reef fish; descending device for reef fish
+// - a sample rundown for every fish in every region builds, with rods, rigs and release gear
+import { readFileSync } from 'node:fs';
+import { buildRundown, resolveFish, fishForKind, MAX_FISH } from '../js/tripprep-engine.js';
+
+const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
+const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
+let fails = 0;
+const fail = (m) => { fails++; console.log('FAIL', m); };
+
+const ruleIds = rules.species.map((s) => s.id);
+for (const id of ruleIds) if (!kb.species[id]) fail(`no tackle entry for ${id}`);
+for (const id of Object.keys(kb.species)) if (!ruleIds.includes(id)) fail(`tackle entry for unknown fish ${id}`);
+
+const src = new Set(kb.sources.map((s) => s.id));
+for (const s of kb.sources) if (!s.type || !s.title) fail(`source ${s.id} missing type/title`);
+const checkRefs = (where, o) => {
+  for (const r of o.rigs || []) if (!kb.rigs[r]) fail(`${where}: unknown rig ${r}`);
+  for (const s of o.setups || []) if (!kb.setups[s]) fail(`${where}: unknown setup ${s}`);
+  for (const s of o.sources || []) if (!src.has(s)) fail(`${where}: unknown source ${s}`);
+  if (o.basis && !['sourced', 'estimate'].includes(o.basis)) fail(`${where}: bad basis ${o.basis}`);
+};
+for (const [k, v] of Object.entries(kb.species)) { checkRefs(`fish ${k}`, v); if (v.profile && !kb.profiles[v.profile]) fail(`fish ${k}: unknown profile ${v.profile}`); }
+for (const [k, v] of Object.entries(kb.profiles)) checkRefs(`profile ${k}`, v);
+for (const [k, v] of Object.entries(kb.rigs)) { checkRefs(`rig ${k}`, v); if (!v.parts?.length || !v.steps?.length) fail(`rig ${k}: needs parts and steps`); if (!(v.sources || []).length) fail(`rig ${k}: no source`); }
+for (const [k, v] of Object.entries(kb.setups)) { checkRefs(`setup ${k}`, v); for (const f of ['rod', 'reel', 'line', 'leader']) if (!v[f]) fail(`setup ${k}: missing ${f}`); }
+
+// No legal limits typed into tackle text (inches, bag counts, season dates)
+const LIMIT = /\b\d+\s*(?:-|to)?\s*\d*\s*(?:inch|inches|in\.)\s*(?:fork|total|minimum)|\bbag limit\b|\bper person\b|\bper vessel\b|\bper boat\b/i;
+const walk = (o, path) => {
+  if (typeof o === 'string') { if (LIMIT.test(o)) fail(`limit-like text at ${path}: ${o.slice(0, 90)}`); return; }
+  if (Array.isArray(o)) o.forEach((x, i) => walk(x, `${path}[${i}]`));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
+};
+walk({ species: kb.species, profiles: kb.profiles, rigs: kb.rigs, setups: kb.setups, release: kb.release, gear_rules: kb.gear_rules, night_before: kb.night_before }, 'tackle');
+
+// Shark and reef safety wording
+if (!/non-offset, non-stainless circle/i.test(kb.gear_rules.shark)) fail('shark gear rule must say non-offset, non-stainless circle hooks');
+if (!/descending device/i.test(kb.gear_rules.reef.atlantic) || !/descending device/i.test(kb.gear_rules.reef.gulf)) fail('reef gear rules must mention the descending device');
+if (!kb.release.reef_bottom.some((x) => /descending device/i.test(x))) fail('reef release gear must include a descending device');
+
+// Every fish, every region: a rundown builds
+const regions = rules.regions.map((r) => r.id);
+let built = 0;
+for (const id of ruleIds) {
+  const t = resolveFish(kb, id);
+  if (id !== 'striped_mullet' && (!t.setups.length || !t.rigs.length)) fail(`${id}: no setups or rigs after profile merge`);
+  if (!t.focus.length) fail(`${id}: nothing to focus on`);
+  for (const region of regions) {
+    const r = buildRundown(kb, rules, { date: '2026-12-21', region, fish: [id] });
+    if (r.fish.length !== 1) { fail(`${id} ${region}: rundown did not build`); continue; }
+    const f = r.fish[0];
+    if (!f.release.length) fail(`${id}: no release gear`);
+    if (f.group === 'reef_bottom' && !f.gearRule) fail(`${id}: reef fish without the gear rule`);
+    built++;
+  }
+}
+
+// Picker: kinds sort by season; MAX_FISH respected
+const off = fishForKind(kb, rules, 'offshore', 'NE', 12);
+if (!off.length || off.some((s, i) => i && s.season > off[i - 1].season)) fail('offshore fish list not sorted by season');
+const big = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ruleIds.slice(0, 9) });
+if (big.fish.length !== MAX_FISH) fail(`rundown should cap at ${MAX_FISH} fish`);
+
+// Sample: NE December wahoo + blackfin + sheepshead
+const s = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ['wahoo', 'blackfin_tuna', 'sheepshead'] });
+const w = s.fish[0];
+if (!w.troll.length) fail('NE December wahoo should show the trolling plan');
+console.log(`Sample NE ${s.date}: ${s.fish.map((f) => `${f.name} (${f.seasonWord.key})`).join(', ')}`);
+console.log(`  wahoo rigs: ${w.rigs.map((r) => r.name).join(', ')}`);
+console.log(`  wahoo trolling: ${w.troll.map((t) => `${t.method}: ${t.line}`).join(' | ')}`);
+console.log(`  pack: ${s.pack.rods.length} rods, ${s.pack.rigs.length} rigs, ${s.pack.bait.length} baits; night before: ${s.nightBefore.length} items`);
+const est = Object.values(kb.species).filter((v) => (v.basis || kb.profiles[v.profile]?.basis) === 'estimate').length;
+console.log(`${ruleIds.length} fish (${est} typical-practice only), ${Object.keys(kb.rigs).length} rigs, ${Object.keys(kb.setups).length} setups, ${kb.sources.length} sources; ${built} rundowns built`);
+console.log(fails ? `${fails} problem(s)` : 'tackle checks passed');
+process.exit(fails ? 1 : 0);
