@@ -5,29 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Hotspot Fishing Map</title>
   <meta name="description" content="Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.">
-  <meta name="theme-color" content="#0b3d5c">
+  <meta name="theme-color" content="#ffffff">
+  <script src="js/theme-boot.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/panel.css">
   <link rel="stylesheet" href="css/satellite.css">
   <link rel="stylesheet" href="css/hotspots.css">
   <link rel="stylesheet" href="css/route.css">
   <link rel="stylesheet" href="css/topspots.css">
+  <link rel="stylesheet" href="css/catchlog.css">
+  <link rel="stylesheet" href="css/rail.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
 
-  <header id="topbar">
-    <div class="tb-menus">
-      <button id="btn-maps" class="tb-btn" aria-expanded="false" aria-controls="maps-menu" aria-haspopup="true"><span class="tb-ico">🗺</span><span class="tb-lbl">Maps</span></button>
-      <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel"><span class="tb-ico">☰</span><span class="tb-lbl">Layers</span></button>
-      <button id="btn-tools" class="tb-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true"><span class="tb-ico">🧰</span><span class="tb-lbl">Tools</span></button>
+  <!-- Left rail (a bottom bar on phones): one icon per panel, your pinned icons, "+" to pin more, you at the bottom -->
+  <nav id="rail" aria-label="Main menu">
+    <div class="rail-top">
+      <button id="btn-search" class="rail-btn" aria-expanded="false" aria-controls="search-panel"><span class="rail-ico">🔍</span><span class="rail-lbl">Search</span></button>
+      <button id="btn-maps" class="rail-btn" aria-expanded="false" aria-controls="maps-menu" aria-haspopup="true"><span class="rail-ico">🗺</span><span class="rail-lbl">Maps</span></button>
+      <button id="btn-layers" class="rail-btn" aria-expanded="false" aria-controls="layers-panel"><span class="rail-ico">☰</span><span class="rail-lbl">Layers</span></button>
+      <button id="btn-views" class="rail-btn" aria-expanded="false" aria-controls="views-sheet"><span class="rail-ico">▦</span><span class="rail-lbl">Views</span></button>
+      <button id="btn-tools" class="rail-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true"><span class="rail-ico">🧰</span><span class="rail-lbl">Tools</span></button>
+      <div id="rail-pins" class="rail-pins"></div>
+      <button id="btn-pin-add" class="rail-btn rail-add" aria-expanded="false" aria-controls="pin-menu" aria-haspopup="true" aria-label="Pin something to this bar"><span class="rail-ico">＋</span><span class="rail-lbl">Pin</span></button>
     </div>
-    <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
-  </header>
+    <button id="btn-me" class="rail-btn rail-me" aria-expanded="false" aria-controls="me-menu" aria-haspopup="true"><span class="rail-ico rail-avatar">👤</span><span class="rail-lbl">Me</span></button>
+  </nav>
+
+  <!-- Top right: settings gear and the position box. Tap the box to start GPS. -->
+  <div id="top-right">
+    <button id="btn-settings" class="gear-btn" aria-expanded="false" aria-controls="settings-menu" aria-haspopup="true" aria-label="Settings">⚙</button>
+    <div id="gps-readout" class="readout" aria-live="polite" role="status">GPS off · tap to start</div>
+  </div>
 
   <div id="maps-menu" class="tools-menu" role="menu" aria-label="Maps" hidden>
     <div id="maps-choices" class="tm-group"></div>
@@ -36,19 +51,42 @@
   </div>
 
   <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
-    <button id="tm-views" class="tm-item"><span class="tm-ico">▦</span>Map views (wahoo, reef, inshore…)</button>
+    <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
     <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
     <button id="btn-breaks" class="tm-item" aria-pressed="false"><span class="tm-ico">〰</span>Temperature breaks</button>
     <button id="btn-route" class="tm-item" aria-pressed="false"><span class="tm-ico">➜</span>Trolling route</button>
     <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
     <span id="measure-slot"></span>
-    <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
     <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
-    <button id="btn-contrast" class="tm-item" aria-pressed="false"><span class="tm-ico">☀</span>Sun mode</button>
-    <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
-    <div id="gpx-slot" class="tm-gpx"></div>
     <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
   </div>
+
+  <div id="settings-menu" class="tools-menu" role="menu" aria-label="Settings" hidden>
+    <!-- Day / Night theme switch goes here (theme redesign work); hidden while empty -->
+    <div id="theme-slot" class="tm-group"></div>
+    <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
+    <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
+  </div>
+
+  <div id="me-menu" class="tools-menu" role="menu" aria-label="Me" hidden>
+    <p class="tm-head">On this device</p>
+    <div id="gpx-slot" class="tm-gpx"></div>
+    <button id="me-views" class="tm-item"><span class="tm-ico">▦</span><span class="tm-txt">My map views<small>Save the map the way you like it</small></span></button>
+    <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<small>Your favorite views and tools, one tap away</small></span></button>
+    <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
+    <p id="me-info" class="tm-hint"></p>
+  </div>
+
+  <div id="pin-menu" class="tools-menu" role="menu" aria-label="Pin to the bar" hidden></div>
+
+  <aside id="search-panel" class="panel" hidden aria-label="Search everything">
+    <div class="panel-head">
+      <h2>Search</h2>
+      <button class="close-btn" data-close="search-panel" aria-label="Close search">✕</button>
+    </div>
+    <div class="srch-box"><input type="search" id="search-input" class="sp-input" placeholder="Fish, layer, tool, view, place, reef, waypoint" aria-label="Search everything" autocomplete="off" enterkeyhint="search"></div>
+    <div id="search-results" class="srch-results"></div>
+  </aside>
 
   <div id="sat-badge" class="sat-badge" hidden></div>
 
@@ -79,6 +117,7 @@
 
   <section id="route-card" class="route-card" hidden aria-label="Trolling route"></section>
 
+  <!-- Bottom bar: three equal menu buttons, the safety line under them. Menus open upward. -->
   <footer id="footer">Fishing aid only. Not for navigation. <a href="terms.html">Terms &amp; privacy</a></footer>
 
   <script type="module" src="js/app.js"></script>

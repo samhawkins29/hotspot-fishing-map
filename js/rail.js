@@ -1,0 +1,204 @@
+// Left rail extras: pinned icons ("+" to add your own) and the search-everything panel.
+// initRail(actions) -> { renderPins(), renderPinMenu(), onSearchOpen(), isPinned(kind, id), togglePin(pin) }
+//
+// actions (all supplied by js/app.js):
+//   items()            -> [{ id, label, keywords, on, group }]  fish and layer rows from the Layers panel
+//   toggleItem(id)     -> turn a fish / layer row on or off
+//   tools()            -> [{ id, label, icon, on }]  rows from the Tools and Settings menus
+//   runTool(id)        -> press that row
+//   presets()          -> [{ id, title, why }]
+//   saved()            -> [{ id, name }]
+//   useView(kind, id)  -> kind 'preset' | 'view'
+//   places()           -> [{ name, lon, lat, kind }]  inlets and towns
+//   reefs()            -> [{ name, lon, lat, n, category, depth }]  named reefs and wrecks (null until loaded)
+//   waypoints()        -> [{ name, lon, lat }]
+//   goTo(hit)          -> fly to a place / reef / waypoint and show what's there
+//   closeAll()         -> close the rail menus and panels
+import { queryWords, textMatches } from './panel.js';
+import { PRESET_ICONS as VIEW_ICONS, PRESET_SHORT } from './views.js';
+
+const PIN_KEY = 'hotspot.rail.pins.v1';
+const MAX_PINS = 8;
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// names (places, reefs, waypoints, labels): every query word starts a word in the name, no synonyms
+const nameMatch = (name, words) => { const nw = queryWords(name); return words.every((w) => nw.some((x) => x.startsWith(w))); };
+const short = (s, n = 22) => { const t = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+
+function loadPins() {
+  try { const p = JSON.parse(localStorage.getItem(PIN_KEY)); return Array.isArray(p) ? p.slice(0, MAX_PINS) : []; } catch { return []; }
+}
+
+export function initRail(actions) {
+  let pins = loadPins();
+  const $ = (s) => document.querySelector(s);
+  const pinsEl = $('#rail-pins');
+  const pinMenu = $('#pin-menu');
+  const input = $('#search-input');
+  const results = $('#search-results');
+
+  const keyOf = (kind, id) => `${kind}:${id}`;
+  const isPinned = (kind, id) => pins.some((p) => keyOf(p.kind, p.id) === keyOf(kind, id));
+  function store() { try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch { /* storage blocked: pins last this visit */ } }
+
+  function togglePin(pin) {
+    if (isPinned(pin.kind, pin.id)) pins = pins.filter((p) => keyOf(p.kind, p.id) !== keyOf(pin.kind, pin.id));
+    else {
+      if (pins.length >= MAX_PINS) pins.shift();
+      pins.push({ kind: pin.kind, id: pin.id, label: pin.label, icon: pin.icon });
+    }
+    store();
+    renderPins();
+    if (!pinMenu.hidden) renderPinMenu();
+    if (!$('#search-panel').hidden) renderResults();
+    document.dispatchEvent(new CustomEvent('railpins'));
+  }
+
+  // whether a pinned toggle is on right now (fish, layers and on/off tools light up on the rail)
+  function pinOn(p) {
+    if (p.kind === 'fish' || p.kind === 'layer') return !!actions.items().find((it) => it.id === p.id)?.on;
+    if (p.kind === 'tool') return actions.tools().find((t) => t.id === p.id)?.on;
+    return undefined;
+  }
+
+  function renderPins() {
+    pinsEl.innerHTML = pins.map((p, i) => {
+      const on = pinOn(p);
+      return `<button type="button" class="rail-btn rail-pin" data-pin="${i}" title="${esc(p.label)}"${on === undefined ? '' : ` aria-pressed="${!!on}"`}>` +
+        `<span class="rail-ico">${esc(p.icon || '★')}</span><span class="rail-lbl">${esc(short(p.label))}</span></button>`;
+    }).join('');
+  }
+  pinsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pin]');
+    const p = b && pins[Number(b.dataset.pin)];
+    if (!p) return;
+    actions.closeAll();
+    if (p.kind === 'fish' || p.kind === 'layer') actions.toggleItem(p.id);
+    else if (p.kind === 'tool') actions.runTool(p.id);
+    else actions.useView(p.kind, p.id);
+    renderPins();
+  });
+
+  // ---- "+" menu: pick views and tools to pin, unpin what's there ----
+  function pinRow(pin, sub) {
+    const on = isPinned(pin.kind, pin.id);
+    return `<button type="button" class="tm-item${on ? ' is-pinned' : ''}" data-k="${esc(pin.kind)}" data-id="${esc(pin.id)}" data-l="${esc(pin.label)}" data-i="${esc(pin.icon)}" aria-pressed="false">` +
+      `<span class="tm-ico">${esc(pin.icon)}</span><span class="tm-txt">${esc(pin.title || pin.label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
+  }
+  function renderPinMenu() {
+    const mine = pins.map((p) => `<div class="tm-pinrow">${pinRow(p, '')}<button type="button" class="tm-unpin" data-unpin="${esc(keyOf(p.kind, p.id))}" aria-label="Unpin ${esc(p.label)}">✕</button></div>`).join('');
+    const views = [
+      ...actions.saved().map((v) => ({ kind: 'view', id: v.id, label: v.name, icon: '★' })),
+      ...actions.presets().map((v) => ({ kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, title: v.title, icon: VIEW_ICONS[v.id] || '▦' })),
+    ];
+    const tools = actions.tools().map((t) => ({ kind: 'tool', id: t.id, label: t.label, icon: t.icon || '•' }));
+    pinMenu.innerHTML = `
+      <p class="tm-head">Pin to the bar</p>
+      ${pins.length ? `<p class="tm-hint">Tap ✕ to take one off. Up to ${MAX_PINS}.</p>${mine}` : '<p class="tm-hint">Your pins show as their own buttons on the bar, one tap away.</p>'}
+      <p class="tm-head">Map views</p>${views.filter((v) => !isPinned(v.kind, v.id)).map((v) => pinRow(v, '')).join('')}
+      <p class="tm-head">Tools</p>${tools.filter((t) => !isPinned(t.kind, t.id)).map((t) => pinRow(t, '')).join('')}
+      <p class="tm-hint">To pin a fish or a layer, find it in Search and tap the pin.</p>`;
+  }
+  pinMenu.addEventListener('click', (e) => {
+    const un = e.target.closest('[data-unpin]');
+    if (un) {
+      const p = pins.find((x) => keyOf(x.kind, x.id) === un.dataset.unpin);
+      if (p) togglePin(p);
+      return;
+    }
+    const b = e.target.closest('[data-k]');
+    if (b && !isPinned(b.dataset.k, b.dataset.id)) togglePin({ kind: b.dataset.k, id: b.dataset.id, label: b.dataset.l, icon: b.dataset.i });
+  });
+
+  // ---- Search everything ----
+  const GROUPS = [
+    { id: 'fish', title: 'Fish', icon: '🐟', limit: 6 },
+    { id: 'layer', title: 'Layers', icon: '◧', limit: 6 },
+    { id: 'tool', title: 'Tools', icon: '🧰', limit: 6 },
+    { id: 'view', title: 'Map views', icon: '▦', limit: 6 },
+    { id: 'place', title: 'Places', icon: '📍', limit: 6 },
+    { id: 'reef', title: 'Reefs and wrecks', icon: '🪸', limit: 8 },
+    { id: 'wpt', title: 'My waypoints', icon: '📌', limit: 8 },
+  ];
+  let hits = [];
+
+  function collect(words) {
+    const out = [];
+    const add = (g, arr) => { for (const h of arr) out.push({ g, ...h }); };
+    const items = actions.items();
+    add('fish', items.filter((it) => it.group === 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
+      .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'fish', id: it.id, label: it.label, icon: '🐟' } })));
+    add('layer', items.filter((it) => it.group !== 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
+      .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'layer', id: it.id, label: it.label, icon: '◧' } })));
+    add('tool', actions.tools().filter((t) => textMatches(`${t.label} tool`, words))
+      .map((t) => ({ id: t.id, label: t.label, icon: t.icon, on: t.on, pin: { kind: 'tool', id: t.id, label: t.label, icon: t.icon } })));
+    add('view', [
+      ...actions.saved().filter((v) => textMatches(`${v.name} view saved my`, words))
+        .map((v) => ({ id: v.id, kind: 'view', label: v.name, sub: 'My view', icon: '★', pin: { kind: 'view', id: v.id, label: v.name, icon: '★' } })),
+      ...actions.presets().filter((v) => textMatches(`${v.title} ${v.id} ${v.why} view`, words))
+        .map((v) => ({ id: v.id, kind: 'preset', label: v.title, sub: v.why, icon: VIEW_ICONS[v.id], pin: { kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, icon: VIEW_ICONS[v.id] || '▦' } })),
+    ]);
+    add('place', actions.places().filter((p) => nameMatch(p.name, words)).sort((a, b) => (b.rank || 0) - (a.rank || 0))
+      .map((p) => ({ label: p.name, sub: p.kind, lon: p.lon, lat: p.lat, zoom: p.zoom })));
+    const reefs = actions.reefs();
+    if (reefs) add('reef', reefs.filter((r) => nameMatch(r.name, words))
+      .map((r) => ({ label: r.name, sub: [r.n > 1 ? `${r.n} spots` : '', r.category, r.depth ? `~${r.depth} ft` : ''].filter(Boolean).join(' · '), lon: r.lon, lat: r.lat, zoom: 12, reef: r })));
+    add('wpt', actions.waypoints().filter((w) => nameMatch(w.name, words))
+      .map((w) => ({ label: w.name || 'Waypoint', sub: 'From your GPX file', lon: w.lon, lat: w.lat, zoom: 12, wpt: w })));
+    return out;
+  }
+
+  function rowHTML(h, i) {
+    const grp = GROUPS.find((g) => g.id === h.g);
+    const toggles = h.g === 'fish' || h.g === 'layer' || (h.g === 'tool' && h.on !== undefined);
+    const pin = h.pin ? `<button type="button" class="srch-pin" data-pinhit="${i}" aria-pressed="${isPinned(h.pin.kind, h.pin.id)}" aria-label="${isPinned(h.pin.kind, h.pin.id) ? 'Unpin' : 'Pin'} ${esc(h.label)} to the bar">📌</button>` : '';
+    return `<div class="srch-row"><button type="button" class="srch-go" data-hit="${i}"${toggles ? ` aria-pressed="${!!h.on}"` : ''}>` +
+      `<span class="srch-ico">${esc(h.icon || grp.icon)}</span><span class="srch-txt">${esc(h.label)}${h.sub ? `<small>${esc(h.sub)}</small>` : ''}</span></button>${pin}</div>`;
+  }
+
+  function renderResults() {
+    const words = queryWords(input.value);
+    if (!words.length) {
+      hits = [];
+      results.innerHTML = `<p class="srch-empty">Type a fish (mahi, sheepshead), a layer (water temp), a tool (measure), a view (wahoo), a town or inlet, a reef or wreck by name, or one of your waypoints.</p>` +
+        (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
+      return;
+    }
+    hits = collect(words);
+    // groups where a name itself matches come first (typing "reef" puts reefs before fish that live on reefs)
+    const share = (g) => { const l = hits.filter((h) => h.g === g.id); return l.length ? l.filter((h) => nameMatch(h.label, words)).length / l.length : 0; };
+    const order = GROUPS.map((g, i) => ({ g, i, s: share(g) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
+    let html = '';
+    for (const g of order) {
+      const list = hits.map((h, i) => [h, i]).filter(([h]) => h.g === g.id)
+        .sort(([a], [b]) => nameMatch(b.label, words) - nameMatch(a.label, words));
+      if (!list.length) continue;
+      const shown = list.slice(0, g.limit);
+      html += `<section class="srch-group"><h3>${esc(g.title)}</h3>${shown.map(([h, i]) => rowHTML(h, i)).join('')}` +
+        (list.length > shown.length ? `<p class="srch-empty small">${list.length - shown.length} more. Keep typing to narrow it down.</p>` : '') + '</section>';
+    }
+    results.innerHTML = html || `<p class="srch-empty">Nothing matches “${esc(input.value)}”.</p>`;
+  }
+  input.addEventListener('input', renderResults);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') results.querySelector('.srch-go')?.click(); });
+  results.addEventListener('click', (e) => {
+    const pb = e.target.closest('[data-pinhit]');
+    if (pb) { const h = hits[Number(pb.dataset.pinhit)]; if (h?.pin) togglePin(h.pin); return; }
+    const b = e.target.closest('[data-hit]');
+    const h = b && hits[Number(b.dataset.hit)];
+    if (!h) return;
+    if (h.g === 'fish' || h.g === 'layer') { actions.toggleItem(h.id); renderResults(); renderPins(); return; }
+    if (h.g === 'tool') { actions.closeAll(); actions.runTool(h.id); renderPins(); return; }
+    if (h.g === 'view') { actions.closeAll(); actions.useView(h.kind, h.id); return; }
+    actions.closeAll();
+    actions.goTo(h);
+  });
+
+  renderPins();
+  return {
+    renderPins,
+    renderPinMenu,
+    isPinned,
+    togglePin,
+    onSearchOpen() { renderResults(); setTimeout(() => input.focus(), 50); },
+  };
+}

@@ -1,4 +1,4 @@
-# Map views (Tools > Views)
+# Map views (Views button on the left rail)
 
 One tap sets the map up for a kind of fishing: base map, which layers are on, and which fish the hot spots show.
 Users can also save their own views. Code: `js/views.js` (presets, saved views, sheet) and `viewState()` /
@@ -8,7 +8,7 @@ Users can also save their own views. Code: `js/views.js` (presets, saved views, 
 
 - A preset sets every layer in its managed list on or off (depth lines, depth colors, reefs, hard bottom, reef zones,
   water temp, water color, weedlines, temp breaks, Gulf Stream, trolling route, cobia beach run) and picks the fish.
-  It leaves alone: opacity sliders, waypoints, the cloud-filled outline, GPS, Sun mode, screen-on, route line settings
+  It leaves alone: opacity sliders, waypoints, the cloud-filled outline, GPS, the Day/Night/Sunlight look, screen-on, route line settings
   and where the map is.
 - Fish for "Bottom fish the reefs" and "Inshore" are picked when tapped: the top 3 for where the map is centered this
   month (season weight 0.75+ "peak", else 0.5+ "fair"), from `data/hotspot-rules.json` seasons. So the same preset
@@ -31,6 +31,13 @@ Layer choices follow the hot spot rule weights (`weights` in `data/hotspot-rules
 | Inshore: sheepshead, flounder, trout | Satellite photo, chart 40% on top | Reefs (jetties, rubble) | Top 3 of sheepshead, southern/gulf flounder, seatrout, redfish in season here | Inshore: depth 0.40, sst 0.40, struct up to 0.35; chlorophyll is not used inside 66 ft. Photo shows oyster bars, channels and jetties. |
 | Cobia run | Chart | Depth lines, reefs, water temp, cobia beach run | Cobia | struct 0.45, sst 0.40; beach-run band for sight fishing. |
 | Just the chart | Chart | Depth lines, reefs | none (hot spots off) | Clean reset. |
+
+## Pinning views to the rail
+
+Each view card has a small **+** in its corner that pins it to the left rail as its own button (📌 when pinned; tap
+again to unpin). The rail's **+** button lists views and tools to pin and the pins you have. Pins live in
+`localStorage` key `hotspot.rail.pins.v1` (`js/rail.js`), up to 8. Short rail labels for presets: `PRESET_SHORT`,
+icons: `PRESET_ICONS` in `js/views.js`.
 
 ## Changing presets
 

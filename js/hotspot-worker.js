@@ -3,12 +3,14 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hots
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
+import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
 let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
 let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 = land nearby
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
+let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); Int8Array per cell, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
 const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '' };
@@ -50,6 +52,8 @@ function init(msg) {
   depthCell = new Float32Array(GRID.width * GRID.height);
   depthMinCell = new Float32Array(GRID.width * GRID.height);
   regionCell = new Int8Array(GRID.width * GRID.height);
+  CA = compileClosedAreas(msg.closedAreas, msg.rules);
+  areaCell = new Int8Array(GRID.width * GRID.height);
   const dsx = (dh.width - 1) / (dh.east - dh.west), dsy = (dh.height - 1) / (dh.north - dh.south);
   for (let y = 0; y < GRID.height; y++) {
     const r = Math.round((dh.north - latRow[y]) * dsy);
@@ -69,6 +73,7 @@ function init(msg) {
       }
       depthMinCell[i] = Number.isFinite(mn) ? mn : NaN;
       regionCell[i] = regionOf(C, lonCol[x], latRow[y]);
+      areaCell[i] = CA ? areaIndexAt(CA, lonCol[x], latRow[y]) : -1;
     }
   }
   ({ dSteep, dBreak } = slopeDistances(msg.rules.scoring?.slope || {}));
@@ -274,12 +279,16 @@ function score(msg) {
   const out = new Uint8Array(n), conf = new Uint8Array(n), best = new Uint8Array(n).fill(255);
   const env = {};
   const idxs = sps.map(structIdx);
+  // closedBy[s][k]: species s may not be fished in closed area k this month -> score stays 0
+  const closedBy = sps.map((sp) => (CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : []));
   for (let y = 0; y < GRID.height; y++) {
     for (let x = 0; x < GRID.width; x++) {
       const i = y * GRID.width + x;
       if (!(depthCell[i] > 0) || regionCell[i] < 0) continue;
       envAt(i, x, y, env);
+      const k = areaCell[i];
       for (let s = 0; s < sps.length; s++) {
+        if (k >= 0 && closedBy[s][k]) continue;
         const r = evalCell(C, sps[s], env, msg.month, idxs[s], S);
         if (r && r.score > out[i]) { out[i] = Math.min(100, r.score); conf[i] = r.conf; best[i] = s; }
       }
@@ -296,14 +305,17 @@ function explain(msg) {
   const i = y * GRID.width + x;
   const env = envAt(i, x, y, {});
   const results = [];
+  const k = areaCell[i];
+  const closed = k >= 0 ? { name: CA.areas[k].name, text: CA.areas[k].text, cite: CA.areas[k].cite, ids: [] } : null;
   for (const id of msg.ids) {
     const sp = C.byId[id];
     if (!sp) continue;
+    if (closed && areaCloses(CA, k, id, msg.month)) { closed.ids.push(id); continue; }
     const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
     if (r) results.push({ id, ...r, structName: r.structBest >= 0 ? S.names?.[r.structBest] || '' : '' });
   }
   results.sort((a, b) => b.score - a.score);
-  postMessage({ type: 'explained', reqId: msg.reqId, results, region: env.region >= 0 ? C.regions[env.region].id : null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
+  postMessage({ type: 'explained', reqId: msg.reqId, results, closed, region: env.region >= 0 ? C.regions[env.region].id : null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
 }
 
 onmessage = (e) => {

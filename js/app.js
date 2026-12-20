@@ -1,7 +1,8 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
-import { fishRulesReady, rulesSheetHTML } from './fishrules.js';
+import { fishRulesReady, rulesSheetHTML, closedNow } from './fishrules.js';
+import { closureFor, cardDate } from './closed-seasons.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
@@ -18,9 +19,17 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
-import { initViews } from './views.js';
+import { initCatchLog } from './catchlog.js';
+import { conditionsFor, distNM } from './conditions.js';
+import { initViews, PRESET_VIEWS } from './views.js';
+import { initRail } from './rail.js';
+import { INLETS } from './inlets.js';
+import { mountThemeSwitch, getTheme } from './theme.js';
+import { themeMap } from './map-theme.js';
+import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
 
+hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
 
 // ---------------------------------------------------------------------------
@@ -40,6 +49,7 @@ const CHART_WMS =
 // reads clearly but never competes with the colored fishing layers on the water.
 const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
+const ROAD_COLORS_NIGHT = { i: '#8a949c', t: '#7d8790', u: '#6f7a83', s: '#5a646c' }; // dim: land is context, not the point
 // Shore communities ("w") are usually printed on the NOAA chart already: on the chart base they hide close in,
 // so the same name never appears twice.
 // The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
@@ -64,6 +74,8 @@ const TOWN_SORT = ['+', ['*', ['coalesce', ['get', 'c'], 0], 10000000], ['-', 0,
 
 const CONTOUR_COLORS = { 100: '#1f9e89', 200: '#1565c0', 600: '#6a1b9a', 1000: '#c2185b', 1500: '#e65100' };
 const CONTOUR_COLORS_HC = { 100: '#00796b', 200: '#0d47a1', 600: '#4a148c', 1000: '#880e4f', 1500: '#bf360c' };
+// Night: the same hues, lighter, so they read on the darkened chart
+const CONTOUR_COLORS_NIGHT = { 100: '#45d1b4', 200: '#6eaaff', 600: '#c393ff', 1000: '#ff7db4', 1500: '#ffa65c' };
 const CATEGORY_COLORS = {
   artificial_reef: '#ff7a00',
   wreck: '#d62828',
@@ -108,15 +120,15 @@ const LAYERS = [
   {
     id: 'land', label: 'Roads and towns', on: true, opacity: 1,
     note: 'Interstates, US highways, state roads and city names on land, so you can see where you are. FDOT roads and cities, USGS place names. Smaller places show as you zoom in.',
-    swatches: [{ label: 'Interstate, toll road', color: ROAD_COLORS.i, line: true }, { label: 'US highway', color: ROAD_COLORS.u, line: true },
-      { label: 'State road', color: ROAD_COLORS.s, line: true }],
+    get swatches() { const c = { day: ROAD_COLORS, night: ROAD_COLORS_NIGHT, sun: ROAD_COLORS_HC }[getTheme()];
+      return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }]; },
     parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
       ['land-road-label', 'text-opacity', 1], ['land-town', 'text-opacity', 1]],
   },
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
     note: '100, 200, 600, 1000 and 1500 ft lines.',
-    swatches: Object.entries(CONTOUR_COLORS).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })),
+    get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
   },
   {
@@ -128,7 +140,7 @@ const LAYERS = [
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
-    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Tap a dot for details.',
+    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
@@ -257,7 +269,9 @@ const map = new maplibregl.Map({
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
-        id: 'structures-circle', type: 'circle', source: 'structures',
+        // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
+        // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
+        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['!=', ['get', 'hide'], 1],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
@@ -271,7 +285,7 @@ const map = new maplibregl.Map({
       },
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
-        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction']],
+        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'hide'], 1]],
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
           'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
@@ -303,6 +317,7 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-ri
 map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }), 'bottom-left');
 
 let basemap = null;
+let catchLog = null;
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
@@ -311,7 +326,7 @@ map.on('load', async () => {
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
   syncChart();
   applyAllLayers();
-  applyContrast();
+  themeMap(map, appMapTheme());
   loadData();
 
   sat = initSatellite(map, {
@@ -323,13 +338,15 @@ map.on('load', async () => {
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
-  if (gb) { gb.className = 'tm-item gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
+  mb.id = 'btn-measure';
   mb.innerHTML = '<span class="tm-ico">📏</span>Measure distance';
   mb.addEventListener('click', () => { if (measure.isActive()) closeMenus(); });
   new MutationObserver(syncQuick).observe(mb, { attributes: true, attributeFilter: ['aria-pressed'] });
+  catchLog = initCatchLogUI();
   renderMapsMenu();
   initBreaksAndRoute();
   buildPanel();
@@ -355,6 +372,9 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    // water temp fades while fish hot spots show, so the two color scales don't blend together
+    const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
+    hotspots.onChange(dimSat); dimSat();
     breaks?.onChange(() => hotspots?.refresh?.());
     try {
       cobiaRun = await initCobiaRun(map, {
@@ -381,6 +401,11 @@ map.on('load', async () => {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
       extraHint: () => inshore?.hint() || '',
+      closedNote: (ids, lon, lat) => {
+        const sa = hotspots.seasonAt(lon, lat);
+        const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
+        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
+      },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -388,6 +413,7 @@ map.on('load', async () => {
       },
     });
     buildPanel();
+    fishRulesReady.then(() => buildPanel()); // add the "Closed to keeping" lines once today's rules arrive
     route?.schedule();
   } catch (e) {
     console.error('hot spots unavailable', e);
@@ -419,12 +445,13 @@ function initBreaksAndRoute() {
   Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
+let structuresData = null, landData = null; // kept for the rail search
 async function loadData() {
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
-    fetchJSON('data/structures.json').then((d) => { map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
-    fetchJSON('data/land.json').then((d) => { map.getSource('land').setData(d); }),
+    fetchJSON('data/structures.json').then((d) => { structuresData = d; map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
   ];
@@ -552,9 +579,10 @@ function syncQuick() {
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
   $('#btn-savegpx').disabled = !route?.item.on;
-  const anyOn = ['#btn-breaks', '#btn-route', '#btn-follow', '#btn-contrast', '#btn-wake', '.measure-btn']
-    .some((sel) => $(sel)?.getAttribute('aria-pressed') === 'true');
-  $('#btn-tools').classList.toggle('has-on', anyOn);
+  const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
+  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
+  $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
+  rail?.renderPins();
 }
 $('#btn-savegpx').addEventListener('click', () => { route?.openSave(); closeMenus(); });
 $('#btn-breaks').addEventListener('click', () => {
@@ -579,6 +607,19 @@ $('#btn-route').addEventListener('click', () => {
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
+// Keeping this fish is closed in this region in this month? Today's FWC/NOAA rules for this month,
+// the closed-season calendar (data/closed-seasons.json) for months you are planning ahead.
+function closedToKeep(id, region, month) {
+  if (month === new Date().getMonth() + 1) {
+    const c = closedNow(id, region);
+    if (c != null) return c;
+  }
+  return !!closureFor(id, region, cardDate(month));
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function closedHint(region, month) {
+  return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
+}
 const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
 let panelRegion = null, panelMonth = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
@@ -589,6 +630,7 @@ map.on('moveend', () => {
   if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
 });
 
+let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
@@ -605,6 +647,7 @@ function buildPanel() {
   const water = sat ? sat.items.map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
@@ -612,7 +655,7 @@ function buildPanel() {
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
     note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
-    hint: "Today's position, edges and current arrows",
+    hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
@@ -623,8 +666,10 @@ function buildPanel() {
     const species = hotspots.speciesItems()
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
       .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
-      .map(({ it, status }) => ({
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : ''), on: it.on, filterKey: it.group,
+      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
+      .map(({ it, status, closed }) => ({
+        hint: closed ? closedHint(seas.region, seas.month) : undefined,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
@@ -666,12 +711,13 @@ function buildPanel() {
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
   sections.push({ id: 'map', title: 'Depth, reefs and waypoints', items: mapItems });
+  panelSections = sections;
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
 }
 
 // ---------------------------------------------------------------------------
-// Map views (Tools > Views): presets per kind of fishing plus views the user saves
+// Map views (Views button on the left rail): presets per kind of fishing plus views the user saves
 // ---------------------------------------------------------------------------
 function viewItems() {
   return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
@@ -715,9 +761,17 @@ async function applyViewState(v, { camera = false } = {}) {
   buildPanel();
   syncQuick();
 }
-const views = initViews({ capture: viewState, apply: applyViewState, hotspots: () => hotspots, map });
-function openViews() { togglePanel('layers-panel', false); views.open(); }
-$('#tm-views')?.addEventListener('click', () => { closeMenus(); openViews(); });
+let rail = null;
+const views = initViews({
+  capture: viewState, apply: applyViewState, hotspots: () => hotspots, map,
+  pins: { isPinned: (k, id) => !!rail?.isPinned(k, id), toggle: (p) => rail?.togglePin(p) },
+});
+function openViews() {
+  closeMenus();
+  ramps?.close();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.open();
+}
 
 // Best ramp (Tools > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
 const ramps = initRamps({
@@ -730,23 +784,64 @@ const ramps = initRamps({
     syncQuick();
   },
 });
-$('#tm-ramps')?.addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); views.close(); ramps.open(); });
-$('#tm-views')?.addEventListener('click', () => ramps.close());
+$('#tm-ramps')?.addEventListener('click', () => {
+  closeMenus();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.close();
+  ramps.open();
+});
 
 // ---------------------------------------------------------------------------
-// Panels and buttons
+// Left rail, its panels and menus
 // ---------------------------------------------------------------------------
+// Panels slide out beside the rail (one at a time); menus pop out next to their button.
+const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
+const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
+
 function togglePanel(id, force) {
   const el = document.getElementById(id);
   const show = force ?? el.hidden;
-  if (show && id === 'layers-panel') closeMenus();
+  if (show && PANELS[id]) {
+    closeMenus();
+    views.close();
+    for (const other of Object.keys(PANELS)) if (other !== id) togglePanel(other, false);
+  }
   el.hidden = !show;
-  if (id === 'layers-panel') $('#btn-layers').setAttribute('aria-expanded', String(show));
+  if (PANELS[id]) $(PANELS[id]).setAttribute('aria-expanded', String(show));
+  if (show && id === 'search-panel') rail?.onSearchOpen();
 }
 $('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
+$('#btn-search').addEventListener('click', () => togglePanel('search-panel'));
+$('#btn-views').addEventListener('click', () => ($('#views-sheet').hidden ? openViews() : views.close()));
+$('#me-views').addEventListener('click', () => openViews());
+$('#me-pins').addEventListener('click', () => { closeMenus(); toggleMenu('pin-menu'); });
+// keep the Views rail button lit while the views sheet is open
+new MutationObserver(() => $('#btn-views').setAttribute('aria-expanded', String(!$('#views-sheet').hidden)))
+  .observe($('#views-sheet'), { attributes: true, attributeFilter: ['hidden'] });
 
-// Top bar dropdowns (Maps, Tools): one open at a time, each drops down under its own button.
-const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools' };
+// The rail (a bottom bar on phones) and the position box change size with the screen and orientation.
+// Publish their sizes as CSS variables so panels, cards, toasts and map buttons sit clear of them.
+function syncChromeSize() {
+  const root = document.documentElement.style;
+  const W = window.innerWidth, H = window.innerHeight;
+  const r = $('#rail').getBoundingClientRect();
+  const atBottom = r.width >= W - 1 && r.top > 0;
+  root.setProperty('--rail-w', `${atBottom ? 0 : Math.round(r.right)}px`);
+  root.setProperty('--rail-h', `${atBottom ? Math.round(H - r.top) : 0}px`);
+  const f = $('#footer').getBoundingClientRect();
+  root.setProperty('--bottom-h', `${Math.round(H - f.top)}px`);
+  const tr = $('#top-right').getBoundingClientRect();
+  root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
+  root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
+}
+syncChromeSize();
+if ('ResizeObserver' in window) {
+  const ob = new ResizeObserver(syncChromeSize);
+  ['#rail', '#footer', '#top-right'].forEach((sel) => ob.observe($(sel)));
+}
+window.addEventListener('resize', syncChromeSize);
+window.addEventListener('orientationchange', () => setTimeout(syncChromeSize, 300));
+
 function closeMenus(except) {
   for (const [id, btn] of Object.entries(MENUS)) {
     if (id === except) continue;
@@ -759,23 +854,127 @@ function toggleMenu(id) {
   const show = el.hidden;
   closeMenus(id);
   if (show) {
-    togglePanel('layers-panel', false);
+    for (const p of Object.keys(PANELS)) togglePanel(p, false);
+    views.close();
     if (id === 'maps-menu') renderMapsMenu();
-    if (id === 'tools-menu') syncQuick();
-    const r = $(MENUS[id]).getBoundingClientRect();
-    el.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - Math.min(360, window.innerWidth - 16) - 8))}px`;
+    if (id === 'tools-menu' || id === 'settings-menu') syncQuick();
+    if (id === 'pin-menu') rail?.renderPinMenu();
+    el.hidden = false;
+    placeMenu(el, $(MENUS[id]));
   }
   el.hidden = !show;
   $(MENUS[id]).setAttribute('aria-expanded', String(show));
 }
-$('#btn-maps').addEventListener('click', () => toggleMenu('maps-menu'));
-$('#btn-tools').addEventListener('click', () => toggleMenu('tools-menu'));
-// tapping the map or the bar outside a menu closes it
+// Beside its rail button (top lined up, kept on screen); above it when the rail is a bottom bar;
+// under the gear for Settings.
+function placeMenu(el, btn) {
+  const W = window.innerWidth, H = window.innerHeight;
+  const b = btn.getBoundingClientRect();
+  const cs = getComputedStyle(document.documentElement);
+  const railW = parseFloat(cs.getPropertyValue('--rail-w')) || 0;
+  const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
+  el.style.left = el.style.top = el.style.right = el.style.bottom = '';
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let left, top;
+  if (btn.id === 'btn-settings') {
+    left = Math.max(railW + 8, W - w - 8);
+    top = b.bottom + 8;
+  } else if (railW > 0) {
+    left = railW + 8;
+    top = Math.max(8, Math.min(b.top, H - bottomH - h - 8));
+  } else {
+    left = Math.max(8, Math.min(b.left + (b.width - w) / 2, W - w - 8));
+    top = Math.max(8, H - bottomH - h - 8);
+  }
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
+for (const [id, btn] of Object.entries(MENUS)) $(btn).addEventListener('click', () => toggleMenu(id));
+// tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.tools-menu, #btn-maps, #btn-tools')) return;
+  if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
   closeMenus();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  closeMenus();
+  for (const p of Object.keys(PANELS)) togglePanel(p, false);
+  views.close();
+});
+// Rail pins and search-everything (js/rail.js)
+const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
+let reefIndex = null;
+function reefList() {
+  if (reefIndex || !structuresData) return reefIndex;
+  const by = new Map();
+  for (const f of structuresData.features) {
+    const p = f.properties;
+    if (!p.name || GENERIC_STRUCT.test(p.name)) continue;
+    const key = p.name.trim().replace(/\s+/g, ' ');
+    const g = by.get(key);
+    if (g) g.n++;
+    else by.set(key, { name: key, n: 1, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], category: (p.category || '').replace('_', ' '), depth: p.depth_ft, feature: f });
+  }
+  reefIndex = [...by.values()];
+  return reefIndex;
+}
+function railItems() {
+  const out = [];
+  for (const sec of panelSections) for (const it of sec.items) {
+    if (it.choices) continue;
+    const fish = sec.id === 'fish' && it.id !== 'hotspots' && it.id !== 'route' && !(cobiaRun && it.id === cobiaRun.item.id);
+    out.push({ id: it.id, label: it.label, keywords: Array.isArray(it.keywords) ? it.keywords.join(' ') : it.keywords || '', on: !!it.on, group: fish ? 'fish' : 'layer' });
+  }
+  return out;
+}
+function railToggleItem(id) {
+  for (const sec of panelSections) for (const it of sec.items) {
+    if (it.id !== id) continue;
+    it.on = !it.on;
+    try { it.onToggle?.(it.on); } catch (err) { console.error(err); }
+    panel?.updateItem(id, { on: it.on });
+    syncQuick();
+    return;
+  }
+}
+function railTools() {
+  return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
+    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins')
+    .map((b) => {
+      const icoEl = b.querySelector('.tm-ico');
+      const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
+      const txt = b.querySelector('.tm-txt');
+      const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
+      return { id: b.id, label, icon: ico, on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
+    });
+}
+rail = initRail({
+  items: railItems,
+  toggleItem: railToggleItem,
+  tools: railTools,
+  runTool: (id) => document.getElementById(id)?.click(),
+  presets: () => PRESET_VIEWS,
+  saved: () => views.saved,
+  useView: (kind, id) => (kind === 'preset' ? views.usePreset(id) : views.useSaved(id)),
+  places: () => [
+    ...INLETS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
+    ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
+      .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
+  ],
+  reefs: reefList,
+  waypoints: () => gpx?.getWaypoints() || [],
+  goTo: (h) => {
+    map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
+    map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
+    const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
+    showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
+  },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); },
+});
+// fish and layer switches in the Layers panel light up their pinned rail icons
+$('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
+document.addEventListener('railpins', () => views.render());
+
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
@@ -804,40 +1003,27 @@ $('#btn-rules').addEventListener('click', async () => {
   togglePanel('rules-sheet', true);
 });
 
-// High contrast
-settings.hc = !!settings.hc;
-$('#btn-contrast').addEventListener('click', () => { settings.hc = !settings.hc; saveSettings(); applyContrast(); });
-function applyContrast() {
-  const hc = settings.hc;
-  document.body.classList.toggle('hc', hc);
-  $('#btn-contrast').setAttribute('aria-pressed', String(hc));
-  syncQuick();
-  if (!map.getLayer('contours-line')) return;
-  map.setPaintProperty('contours-line', 'line-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
-  map.setPaintProperty('contours-line', 'line-width', hc
-    ? ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]
-    : ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6]);
-  map.setPaintProperty('contours-label', 'text-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
-  map.setLayoutProperty('contours-label', 'text-size', hc ? 17 : 14);
-  map.setPaintProperty('contours-label', 'text-halo-width', hc ? 3 : 2);
-  map.setPaintProperty('structures-circle', 'circle-stroke-color', hc ? '#000000' : '#ffffff');
-  map.setPaintProperty('structures-circle', 'circle-stroke-width', hc ? 2.5 : ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5]);
-  map.setPaintProperty('structures-circle', 'circle-radius', hc
-    ? ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]
-    : ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9]);
-  map.setLayoutProperty('structures-label', 'text-size', hc ? 16 : 13);
-  map.setPaintProperty('structures-label', 'text-halo-width', hc ? 3 : 1.8);
-  map.setPaintProperty('land-road', 'line-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
-  map.setPaintProperty('land-road', 'line-width', roadWidthExpr(hc ? 1.4 : 1));
-  map.setPaintProperty('land-road-casing', 'line-gap-width', roadWidthExpr(hc ? 1.4 : 1));
-  map.setPaintProperty('land-road-casing', 'line-width', hc ? 2.5 : 1.5);
-  map.setPaintProperty('land-road-label', 'text-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
-  map.setPaintProperty('land-road-label', 'text-halo-width', hc ? 3 : 2.2);
-  map.setLayoutProperty('land-town', 'text-size', townSizeExpr(hc ? 3 : 0));
-  map.setPaintProperty('land-town', 'text-color', hc ? '#000000' : TOWN_COLOR);
-  map.setPaintProperty('land-town', 'text-halo-width', hc ? 3 : 2.2);
-  map.setPaintProperty('chart', 'raster-contrast', hc ? 0.3 : 0);
-  map.setPaintProperty('chart', 'raster-saturation', hc ? 0.2 : 0);
+// Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
+// the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
+mountThemeSwitch();
+document.addEventListener('themechange', () => { if (panel) buildPanel(); }); // legends follow the theme
+function appMapTheme() {
+  const T = (day, night, sun = day) => ({ day, night, sun });
+  const contour = T(contourColorExpr(CONTOUR_COLORS), contourColorExpr(CONTOUR_COLORS_NIGHT), contourColorExpr(CONTOUR_COLORS_HC));
+  const road = T(roadColorExpr(ROAD_COLORS), roadColorExpr(ROAD_COLORS_NIGHT), roadColorExpr(ROAD_COLORS_HC));
+  const halo = T('#ffffff', '#111417', '#ffffff');
+  const thin = ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6];
+  return {
+    'contours-line': { 'line-color': contour, 'line-width': T(thin, thin, ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]) },
+    'contours-label': { 'text-color': contour, 'text-halo-color': halo, 'text-halo-width': T(2, 2, 3), 'layout:text-size': T(14, 14, 17) },
+    'land-road': { 'line-color': road, 'line-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)) },
+    'land-road-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff'), 'line-gap-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)), 'line-width': T(1.5, 1.5, 2.5) },
+    'land-road-label': { 'text-color': road, 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3) },
+    'land-town': {
+      'text-color': T(TOWN_COLOR, ['case', ['==', ['get', 'c'], 2], '#8a949c', '#b8bec4'], '#000000'),
+      'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3), 'layout:text-size': T(townSizeExpr(0), townSizeExpr(0), townSizeExpr(3)),
+    },
+  };
 }
 
 // Keep screen on (Screen Wake Lock API)
@@ -861,6 +1047,61 @@ document.addEventListener('visibilitychange', applyWakeLock);
 applyWakeLock();
 
 // ---------------------------------------------------------------------------
+// Catch log ("Fish on!"): Tools row, "Log a catch here" on the tap card, yellow dots on the map
+// ---------------------------------------------------------------------------
+function nearestStructure(lon, lat, maxNM = 1) {
+  let best = null, bd = Infinity;
+  for (const f of structuresData?.features || []) {
+    const [x, y] = f.geometry?.coordinates || [];
+    if (Math.abs(y - lat) > 0.02 || Math.abs(x - lon) > 0.025) continue; // ~1.2 nm box first
+    const d = distNM(lat, lon, y, x);
+    if (d < bd) { bd = d; best = f; }
+  }
+  if (!best || bd > maxNM) return null;
+  const p = best.properties || {};
+  return { name: p.name || structureTypes[p.structure_type]?.label || 'Unnamed structure', type: p.structure_type || p.category || null, dist_nm: Math.round(bd * 100) / 100 };
+}
+
+async function catchContext(lon, lat, speciesId) {
+  const c = {};
+  const grid = depthAt(lon, lat);
+  const chartFt = inshore?.chartDepthAt(lon, lat) ?? null;
+  if (grid && !(grid < 40 && chartFt != null)) { c.depth_ft = grid; c.depth_source = 'depth grid (~500 m)'; }
+  else if (chartFt != null) { c.depth_ft = Math.max(1, Math.round(chartFt)); c.depth_source = 'chart (low tide)'; }
+  const v = sat ? sat.valueAt(lon, lat) : {};
+  if (v?.sstF != null) { c.sst_f = v.sstF; c.sst_source = v.sstProduct || 'satellite'; c.sst_age_h = v.sstAgeH; }
+  if (v?.chl != null) c.chl_mg_m3 = Math.round(v.chl * 1000) / 1000;
+  let hotspot = null;
+  if (hotspots && !String(speciesId).startsWith('other:')) {
+    try {
+      const r = await hotspots.scoreAt(lon, lat, [speciesId]);
+      const sc = r.scores.find((x) => x.id === speciesId);
+      hotspot = { score: sc ? sc.score : null, region: r.region, month: r.month, fish_on_map: hotspots.item.on ? hotspots.selected : [],
+        struct_match: sc?.structName && sc.structDist < 1 ? { name: sc.structName, dist_nm: Math.round(sc.structDist * 100) / 100 } : null };
+      // water temp from the hot spot inputs when the SST layer is off
+      if (c.sst_f == null && Number.isFinite(r.env?.sstF)) { c.sst_f = Math.round(r.env.sstF * 10) / 10; c.sst_source = 'hot spot SST'; }
+      if (c.chl_mg_m3 == null && Number.isFinite(r.env?.chl)) c.chl_mg_m3 = Math.round(r.env.chl * 1000) / 1000;
+    } catch (e) { console.warn('catch log: hot spot score failed', e); }
+  }
+  try { Object.assign(c, await conditionsFor(lon, lat)); } catch { /* offline with no cached tide/wind files */ }
+  return { conditions: c, structure: nearestStructure(lon, lat), hotspot };
+}
+
+function initCatchLogUI() {
+  const log = initCatchLog(map, {
+    getMyPosition: () => myPosition,
+    getContext: catchContext,
+    getSpecies: () => (hotspots?.species || []).filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name })).sort((a, b) => a.name.localeCompare(b.name)),
+    getSuggested: (lon, lat) => [
+      ...(hotspots?.item.on ? hotspots.selected : []),
+      ...(hotspots?.suggestedSpecies(lon, lat) || []).map((s) => s.id),
+    ],
+  });
+  $('#btn-catch').addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); log.open(); });
+  return log;
+}
+
+// ---------------------------------------------------------------------------
 // Live GPS
 // ---------------------------------------------------------------------------
 let watchId = null;
@@ -870,6 +1111,8 @@ let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
 $('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : stopGPS()));
+// tapping the position box while GPS is off turns it on
+$('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
 $('#btn-follow').addEventListener('click', () => {
   follow = !follow;
   $('#btn-follow').setAttribute('aria-pressed', String(follow));
@@ -891,7 +1134,7 @@ function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
   $('#btn-gps').setAttribute('aria-pressed', 'false');
-  $('#gps-readout').textContent = 'GPS off';
+  $('#gps-readout').textContent = 'GPS off · tap to start';
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
@@ -917,7 +1160,7 @@ function onFix(pos) {
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
   lastFix = { lon, lat, t: now };
-  myPosition = { lon, lat };
+  myPosition = { lon, lat, acc: accuracy, t: now };
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -926,9 +1169,11 @@ function onFix(pos) {
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
   const d = depthAt(lon, lat);
+  // position box: latitude and longitude on their own lines, then speed, heading and depth
+  const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
-    `<span>${esc(formatLatLon(lat, lon))}</span> · <span>${sog} kn</span> · <span>${cog}°T</span>` +
-    (d ? ` · <span>~${d} ft</span>` : '');
+    `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
+    `<span class="ro-nav">${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
 }
 if (settings.gps) startGPS();
@@ -954,7 +1199,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = ['structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -973,12 +1218,13 @@ map.on('click', (e) => {
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
   const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs);
+  const caught = catchLog ? hits.find((f) => f.layer.id === catchLog.tapLayer) : null;
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs, caught);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
-async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
+async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
@@ -992,6 +1238,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
+  if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
+  if (caught && catchLog) html += catchLog.describe(caught.properties);
   if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
   if (myPosition) {
     const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
@@ -1011,6 +1259,10 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs) {
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
+  $('#btn-catch-here')?.addEventListener('click', () => {
+    const mark = structure?.properties?.name || wpt?.properties?.name || null;
+    catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
+  });
   togglePanel('info-sheet', true);
   if (hotspots) {
     try {

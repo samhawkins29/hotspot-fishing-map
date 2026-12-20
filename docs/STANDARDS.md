@@ -67,7 +67,16 @@ It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now c
 ## UI
 
 - **Very simple and seamless.** Few knobs, good defaults, advanced options folded under "⋯" or "Adjust".
-- **Large touch targets** (at least 48 px), readable in direct sun, with a high-contrast "Sun" mode.
+- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
+  screen: tablet landscape biggest (60 px buttons, 19 px text), tablet portrait next, phone smallest. All sizes are CSS
+  variables (`--touch`, `--touch-sm`, `--touch-lg`, `--check`, `--rail-btn`, `--fs`) set at the end of `css/rail.css`;
+  use them instead of fixed px for anything tappable.
+- **Layout (Samuel, 2026-12-20):** a left icon rail like the Claude app: Search, Maps, Layers, Views, Tools, your pinned
+  icons, "+" to pin more, and Me at the bottom. Each opens its panel beside the rail. Top right: settings gear and the
+  blue position box. On phones held upright the rail becomes a bottom bar. No top bar. New controls go into one of the
+  rail panels or the gear, never as loose buttons on the map.
+- Colors come from theme variables (`--surface`, `--text`, `--border`, `--accent`, `--readout-bg`...) so Day / Night
+  themes can restyle everything; no hard-coded colors in new CSS.
 - One searchable panel for every layer and fish, with filter chips (Offshore blue water, Reef/bottom, Nearshore,
   Inshore and flats) and season dots (green peak, yellow fair, gray slow).
 - Each layer has an on/off switch and a see-through slider. Sub-layers sit under their parent (trolling route under

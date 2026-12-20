@@ -1,0 +1,101 @@
+// One set of simple line icons for the whole app (drawn for this app, 24 x 24, stroke = text color),
+// so every button looks the same in Day, Night and Sunlight instead of a mix of colored emoji.
+//
+// The code keeps using the old emoji/symbol as the icon "name" (that's what pins saved on the device
+// store too). hydrateIcons() swaps a known symbol for its line icon wherever it is the icon of a button,
+// including buttons other modules build later.
+
+const P = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  views: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.6 17.2a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.5-.5-2.4 3-2.2z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  waves: '<path d="M2 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
+  download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+  upload: '<path d="M12 20V9M7 14l5-5 5 5"/><path d="M5 4h14"/>',
+  follow: '<path d="m3 11 18-8-8 18-2-8-8-2z"/>',
+  scale: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+  gps: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/>',
+  screen: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 6v5M9.5 8.5h5"/><path d="M11 18h2"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  ruler: '<path d="m3 17 14-14 4 4L7 21l-4-4z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',
+  road: '<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/>',
+  fish: '<path d="M2 12c3-5 9-7 14-3l5-3-1.5 6L21 18l-5-3c-5 4-11 2-14-3z"/><circle cx="7.5" cy="11" r=".8" fill="currentColor"/>',
+  crown: '<path d="m3 8 4 4 5-7 5 7 4-4-2 11H5L3 8z"/>',
+  reef: '<path d="M12 21V11M12 14l-4-3V7M12 12l4-3V5M8 21h8"/><path d="M6 21v-5l-2-2M18 21v-6l2-2"/>',
+  crab: '<ellipse cx="12" cy="14" rx="6" ry="4"/><path d="M6 13 3 9l1-4M18 13l3-4-1-4M7 17l-3 3M17 17l3 3M9 10V8M15 10V8"/>',
+  shark: '<path d="M2 14c4-1 7-1 10-5l2-5 1 6c3 1 5 2 7 4-6 2-14 2-20 0z"/>',
+  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8"/><path d="M4 14a8 8 0 0 0 16 0"/>',
+  satellite: '<path d="m13 7 4 4M9 3l4 4-6 6-4-4 6-6zM11 15l4 4 6-6-4-4"/><path d="M4 20a3 3 0 0 0 3-3"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9H7z"/>',
+  square: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  pin: '<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 14v7"/>',
+  place: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  wave: '<path d="M2 16c2.5 0 3.5-3 6-3s3.5 3 6 3 3.5-3 6-3M2 10c2.5 0 3.5-3 6-3s3.5 3 6 3 3.5-3 6-3"/>',
+  thermo: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+};
+
+// symbol in the code -> icon
+const BY_SYMBOL = {
+  '🔍': 'search', '🗺': 'map', '☰': 'layers', '▦': 'views', '🧰': 'tools', '＋': 'plus', '+': 'plus', '👤': 'user',
+  '⚙': 'settings', '〰': 'waves', '➜': 'route', '⬇': 'download', '⇪': 'upload', '⇱': 'follow', '⚖': 'scale',
+  '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
+  '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
+  '★': 'star', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish',
+};
+
+export function iconSVG(name, cls = 'ico') {
+  const p = P[name];
+  return p ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${p}</svg>` : '';
+}
+
+const clean = (s) => s.replace(/\uFE0F/g, '').trim();
+/** The icon name for a symbol (emoji) used in the code, or null. */
+export const iconFor = (sym) => BY_SYMBOL[clean(sym || '')] || null;
+
+// Where an icon sits: the whole first text of these elements is the icon...
+const WHOLE = '.rail-ico, .tm-ico, .srch-ico, .gear-btn, .close-btn, .tm-unpin, .srch-pin, .vw-pin, .vw-del, .rt-gear';
+// ...and these start with an icon followed by words
+const LEADING = '.rt-toggle, .rt-gpx, .rt-settings, .measure-btn, .sheet h3';
+
+function swap(el, leading) {
+  const tn = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+  if (!tn) return;
+  const txt = tn.textContent;
+  let sym = clean(txt), rest = '';
+  if (leading) { const m = txt.match(/^\s*(\S+)(\s+[\s\S]*)$/); if (!m) return; sym = clean(m[1]); rest = m[2]; }
+  const name = BY_SYMBOL[sym];
+  if (!name) return;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = iconSVG(name);
+  el.dataset.ico = sym;
+  tn.replaceWith(tpl.content.firstChild, ...(leading ? [document.createTextNode(rest)] : []));
+}
+
+function hydrate(root) {
+  if (root.nodeType !== 1) return;
+  if (root.matches(WHOLE)) swap(root, false);
+  if (root.matches(LEADING)) swap(root, true);
+  root.querySelectorAll(WHOLE).forEach((el) => swap(el, false));
+  root.querySelectorAll(LEADING).forEach((el) => swap(el, true));
+}
+
+/** Swap symbols for line icons now and in everything added to the page later. */
+export function hydrateIcons(root = document.body) {
+  hydrate(root);
+  new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === 'characterData') { const el = m.target.parentElement; if (el) hydrate(el); continue; }
+      m.addedNodes.forEach((n) => (n.nodeType === 1 ? hydrate(n) : n.parentElement && hydrate(n.parentElement)));
+    }
+  }).observe(root, { childList: true, subtree: true, characterData: true });
+}

@@ -27,7 +27,10 @@ score = 100 × season[region][month] × gates × weighted geometric mean of term
 ```
 
 - **Gates**: depth (`depth_ft.min`/`max`; `gate_max: false` makes deep water taper instead of cut off), cold-kill
-  (`sst_c.lethal_min`), prohibited species, closed areas. Offshore fish with min depth ≥ 60 ft need the shallowest depth
+  (`sst_c.lethal_min`), prohibited species, federal closed areas (`data/closed-areas.json` via `js/closed-areas.js`:
+  North Florida MPA, Oculina Bank closed area, St. Lucie Hump, East Hump, Warsaw Hole close snapper-grouper fish;
+  Madison-Swanson and Steamboat Lumps close every fish but HMS all year, The Edges Jan-Apr; checked by
+  `node dev/closed-areas-check.mjs`). Offshore fish with min depth ≥ 60 ft need the shallowest depth
   within ~0.5 nm to be at least min + 10 ft (wahoo never scores shallower than 110 ft).
 - **Terms** (weights in `species[].weights`, terms with weight 0 or missing data are dropped):
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).

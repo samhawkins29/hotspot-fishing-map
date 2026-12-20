@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v27-ramps-1';
+const VERSION = 'v32-ramps-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -37,6 +37,8 @@ const SHELL_FILES = [
   'css/panel.css',
   'css/topspots.css',
   'js/topspots.js',
+  'js/catchlog.js',
+  'css/catchlog.css',
   'js/safety.js',
   'js/hotspot-engine.js',
   'js/modifiers.js',
@@ -45,8 +47,16 @@ const SHELL_FILES = [
   'js/moon.js',
   'js/conditions.js',
   'js/closed-seasons.js',
+  'js/closed-areas.js',
   'js/fishrules.js',
   'js/views.js',
+  'js/rail.js',
+  'css/rail.css',
+  'css/theme.css',
+  'js/theme.js',
+  'js/theme-boot.js',
+  'js/map-theme.js',
+  'js/icons.js',
   'js/ramps.js',
   'js/ramps-engine.js',
   'js/watermask.js',
@@ -68,6 +78,7 @@ const CORE_DATA = [
   'data/depth.bin',
   'data/regulations.json',
   'data/closed-seasons.json',
+  'data/closed-areas.json',
   'data/fish-rules.json',
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
