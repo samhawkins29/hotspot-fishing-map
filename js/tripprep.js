@@ -1,0 +1,254 @@
+// Trip prep (Tools > Trip prep): pick the day, the area and up to 4 fish, and the app builds a
+// one-to-two page rundown: rods and reels, rigs to tie (hooks, leaders, weights), bait and lures,
+// what to focus on, common variations, release gear and the rules block. Print it or save it as PDF.
+//
+// Knowledge base: data/tackle.json (sources listed per rig, setup and fish). Fish seasons, water temps,
+// depths and technique notes come from data/hotspot-rules.json. Limits come only from the daily
+// FWC/NOAA copy (js/fishrules.js). Everything works offline once the files are cached.
+//
+// initTripPrep({ map, hotspots }) -> { open(), close(), toggle() }
+// The planned trip is saved in localStorage 'hotspot.tripprep.v1' and announced with a 'tripprep'
+// event on document, so the float plan can show where the trip is going.
+import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
+import { rulesBlock, fishRulesReady } from './fishrules.js';
+import { moonPhase } from './moon.js';
+
+export const TRIP_KEY = 'hotspot.tripprep.v1';
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
+const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
+
+let kbP = null, rulesP = null, tipsP = null;
+function loadData() {
+  if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
+  if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
+  // captain tips are optional: the rundown works without them
+  if (!tipsP) tipsP = fetch('data/expert-tips.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return Promise.all([kbP, rulesP, tipsP, fishRulesReady]);
+}
+
+function loadTrip() {
+  try {
+    const t = JSON.parse(localStorage.getItem(TRIP_KEY));
+    if (t && t.date && t.date >= iso(new Date())) return t;
+  } catch { /* storage blocked */ }
+  return null;
+}
+
+const list = (arr, cls = '') => (arr && arr.length ? `<ul class="tp-list ${cls}">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+const typical = (o) => (o.basis === 'estimate' ? ' <span class="tp-typ">typical</span>' : '');
+
+function sourcesHTML(srcs) {
+  if (!srcs.length) return '';
+  return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title))).join(' · ')}</p>`;
+}
+
+function tipsHTML(tips, printing) {
+  if (!tips?.length) return '';
+  const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
+  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${src(t)}</li>`).join('')}</ul>
+    <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
+}
+
+/** One fish's section of the rundown. */
+function fishHTML(f, region, printing) {
+  const facts = [];
+  if (f.best) facts.push(`Best here: ${esc(f.best)}`);
+  if (f.sst && f.sst.min != null) facts.push(`Water ${Math.round(f.sst.min)}–${Math.round(f.sst.max)} °F`);
+  if (f.depth && f.depth.min != null) facts.push(`Bottom ${f.depth.min}–${f.depth.max} ft`);
+  if (f.forage.length) facts.push(`Eating ${esc(f.forage.join(', '))}`);
+  // print is a compact 1-2 page sheet: inline lists, no tying steps, rod details only in the pack list
+  const inline = (label, arr) => (arr.length ? `<p class="tp-inline"><b>${label}:</b> ${arr.map(esc).join('; ')}</p>` : '');
+  const block = (label, arr) => (printing ? inline(label, arr) : arr.length ? `<h4>${label}</h4>${list(arr)}` : '');
+  const timing = f.troll.find((t) => t.timing)?.timing || '';
+  const troll = f.troll.map((t) => `<li><b>${esc(t.method)}:</b> ${esc(t.line)}${!printing && t.timing ? `. ${esc(t.timing)}` : ''}${t.spread && !printing ? ` <span class="tp-muted">${esc(t.spread)}</span>` : ''}</li>`).join('');
+  const rods = printing
+    ? inline('Rod and reel', f.setups.map((s) => s.name))
+    : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
+  const rigs = f.rigs.map((r) => `<div class="tp-rig"><b>${esc(r.name)}</b>${typical(r)}${printing
+      ? `: ${esc(r.parts.join('; '))}`
+      : `${list(r.parts, 'tp-parts')}<details class="tp-how"><summary>How to tie and fish it</summary>${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
+  return `<section class="tp-fish">
+    <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
+    ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
+    ${f.focus.length ? `<h4>Focus on</h4>${list(printing ? f.focus.slice(0, 3) : f.focus)}` : ''}
+    ${troll ? `<h4>Trolling plan for this area and month</h4><ul class="tp-list">${troll}</ul>${printing && timing ? `<p class="tp-inline"><b>When:</b> ${esc(timing)}</p>` : ''}` : ''}
+    ${rods}
+    ${rigs ? `<h4>Rigs to tie</h4>${rigs}` : ''}
+    ${block('Bait', f.baits)}
+    ${block('Lures', f.lures)}
+    ${block('What else people use', f.variations)}
+    ${tipsHTML(f.tips, printing)}
+    ${printing ? '' : '<h4>Release and gear rules</h4>'}
+    ${f.gearRule ? `<p class="tp-gear">${esc(f.gearRule)} <span class="tp-muted">Copied 2026-12-20; confirm with FWC.</span></p>` : ''}
+    ${printing ? '' : list(f.release)}
+    ${f.releaseTip ? `<p${printing ? ' class="tp-inline"' : ''}>${printing ? '<b>Release:</b> ' : ''}${esc(f.releaseTip)}</p>` : ''}
+    <div class="tp-rules">${rulesBlock(f.id, region)}</div>
+    ${f.basis === 'estimate' ? '<p class="tp-muted">Tackle for this fish is typical Florida practice; we have not checked it against a published source yet.</p>' : ''}
+    ${sourcesHTML(f.sources)}
+  </section>`;
+}
+
+const packList = (label, arr, printing) => (!arr.length ? '' : printing
+  ? `<p class="tp-inline"><b>${label}:</b> ${arr.map(esc).join('; ')}</p>` : `<h4>${label}</h4>${list(arr)}`);
+
+/** The whole rundown (screen and print). */
+export function rundownHTML(r, { printing = false } = {}) {
+  if (!r.fish.length) return '';
+  const day = r.dateObj.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  const moon = moonPhase(new Date(r.dateObj.getFullYear(), r.dateObj.getMonth(), r.dateObj.getDate(), 12));
+  const p = r.pack;
+  const packRods = p.rods.map((s) => `<li><b>${esc(s.name)}</b> (${esc(s.for.join(', '))}): ${printing ? `${esc(s.rod)}; ${esc(s.reel)}; ` : ''}${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
+  const packRigs = p.rigs.map((x) => `<li><b>${esc(x.name)}</b> (${esc(x.for.join(', '))})</li>`).join('');
+  const checklist = document.getElementById('tm-checklist') ? '<button type="button" class="tp-btn" data-tp-checklist>Open the boat checklist</button>' : '';
+  return `<div class="tp-doc">
+    <header class="tp-head">
+      <h2 class="tp-title">Trip prep: ${esc(day)}</h2>
+      <p class="tp-sub">${esc(r.regionName)} · ${esc(r.fish.map((f) => f.name.replace(/\s*\(.*\)$/, '')).join(', '))} · Moon: ${esc(moon.name)}, ${Math.round(moon.lit * 100)}% lit</p>
+      <p class="tp-muted">"Peak" and "slow" mean when the fish are around, not legal seasons. Check the rules block for each fish.</p>
+    </header>
+    ${r.fish.map((f) => fishHTML(f, r.region, printing)).join('')}
+    <section class="tp-pack">
+      <h3>Pack list</h3>
+      ${packRods ? `<h4>Rods and reels</h4><ul class="tp-list">${packRods}</ul>` : ''}
+      ${packRigs ? `<h4>Rigs to tie (two of each; parts are listed under each fish)</h4><ul class="tp-list">${packRigs}</ul>` : ''}
+      ${packList('Bait to get', p.bait, printing)}
+      ${packList('Lures', p.lures, printing)}
+      ${packList('Release gear', p.release, printing)}
+    </section>
+    <section class="tp-night">
+      <h3>The night before</h3>
+      ${list(r.nightBefore)}
+      ${checklist}
+    </section>
+    <p class="tp-foot">Tackle advice is a starting point from FWC, Florida Sportsman and other public sources, not a guarantee. Limits are copied daily from FWC and NOAA and can be wrong or out of date: confirm in the FWC Fish Rules app before you keep a fish. <b>Fishing aid only. Not for navigation.</b></p>
+  </div>`;
+}
+
+export function initTripPrep({ map, hotspots }) {
+  let kb = null, rules = null, tips = null, err = '';
+  const saved = loadTrip();
+  let trip = saved || { date: tomorrow(), region: null, fish: [], kind: null };
+
+  const sheet = document.createElement('section');
+  sheet.id = 'trip-sheet';
+  sheet.className = 'sheet views-sheet trip-sheet';
+  sheet.hidden = true;
+  sheet.setAttribute('aria-label', 'Trip prep');
+  document.body.appendChild(sheet);
+
+  function defaultRegion() {
+    const hs = hotspots?.();
+    const c = map?.getCenter?.();
+    const r = hs && c ? hs.seasonAt(c.lng, c.lat).region : null;
+    return r || 'NE';
+  }
+
+  function save() {
+    const names = trip.fish.map((id) => (rules?.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, ''));
+    const reg = rules?.regions.find((r) => r.id === trip.region);
+    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, fishNames: names, kind: trip.kind, saved: new Date().toISOString() };
+    try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); } catch { /* storage blocked */ }
+    document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
+  }
+
+  function month() { return Number(trip.date.split('-')[1]) || new Date().getMonth() + 1; }
+
+  function chip(s) {
+    const on = trip.fish.includes(s.id);
+    const key = s.season >= 0.75 ? 'peak' : s.season >= 0.4 ? 'fair' : 'off';
+    return `<button type="button" class="rp-fish tp-fish-chip${on ? ' on' : ''}" data-tp-fish="${esc(s.id)}" aria-pressed="${on}"><span class="tp-dot ${DOT[key]}" aria-hidden="true"></span>${esc(s.name)}</button>`;
+  }
+
+  function pickerHTML() {
+    const kinds = Object.entries(kb.kinds);
+    const fish = fishForKind(kb, rules, trip.kind, trip.region, month());
+    const now = fish.filter((s) => s.season >= 0.4 || trip.fish.includes(s.id));
+    const rest = fish.filter((s) => !now.includes(s));
+    const picked = trip.fish.filter((id) => !fish.some((s) => s.id === id));
+    const pickedChips = picked.map((id) => {
+      const sp = rules.species.find((s) => s.id === id);
+      return sp ? chip({ id, name: sp.common_name.replace(/\s*\(.*\)$/, ''), season: (sp.season?.[trip.region] || [])[month() - 1] || 0 }) : '';
+    }).join('');
+    return `
+      <div class="tp-row">
+        <label class="tp-field"><span>Day</span><input type="date" class="vw-name tp-date" value="${esc(trip.date)}" min="${esc(iso(new Date()))}"></label>
+        <label class="tp-field"><span>Area</span><select class="vw-name tp-region">${rules.regions.map((r) => `<option value="${esc(r.id)}"${r.id === trip.region ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
+      </div>
+      <div class="rp-scope tp-kinds" role="group" aria-label="Kind of trip">${kinds.map(([id, k]) => `<button type="button" data-tp-kind="${esc(id)}" aria-pressed="${trip.kind === id}">${esc(k.label)}</button>`).join('')}</div>
+      <p class="small muted tp-hint">Pick up to ${MAX_FISH} fish. <span class="tp-dot tp-dot-peak"></span> peak <span class="tp-dot tp-dot-fair"></span> fair <span class="tp-dot tp-dot-off"></span> slow this month here.</p>
+      ${pickedChips ? `<div class="rp-fishes">${pickedChips}</div>` : ''}
+      <div class="rp-fishes">${now.map(chip).join('') || '<span class="small muted">No fish of this kind are around here this month. Look under "More fish".</span>'}</div>
+      ${rest.length ? `<details class="rp-more"><summary>More fish (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}`;
+  }
+
+  function render() {
+    const scroll = sheet.scrollTop;
+    let body;
+    if (err) body = `<p class="warn">${esc(err)}</p>`;
+    else if (!kb) body = '<p class="rp-busy">Loading tackle notes…</p>';
+    else {
+      const r = buildRundown(kb, rules, trip, tips);
+      body = pickerHTML() + (r.fish.length
+        ? `<div class="tp-actions"><button type="button" class="tp-btn tp-print" data-tp-print>Print or save as PDF</button><button type="button" class="tp-btn" data-tp-clear>Start over</button></div><div class="tp-out" aria-live="polite">${rundownHTML(r)}</div>`
+        : '<p class="tp-empty">Pick a fish to see your rundown.</p>');
+    }
+    sheet.innerHTML = `<button type="button" class="close-btn" data-tp-close aria-label="Close">✕</button>
+      <h2>Trip prep</h2>
+      <p class="small muted vw-intro">Pick the day, the area and what you're after. You get a rundown of rods, rigs, hooks, leaders, bait and what to focus on, from FWC and published Florida fishing sources.</p>
+      ${body}`;
+    sheet.scrollTop = scroll;
+  }
+
+  async function ensure() {
+    if (kb) return;
+    try {
+      [kb, rules, tips] = await loadData();
+      err = '';
+      if (!trip.region || !rules.regions.some((r) => r.id === trip.region)) trip.region = defaultRegion();
+      if (!trip.kind || !kb.kinds[trip.kind]) trip.kind = 'offshore';
+    } catch (e) {
+      console.error(e);
+      err = 'Could not load the tackle notes. Open the app once with signal so it can save them for offline use.';
+    }
+    render();
+  }
+
+  function print() {
+    const r = buildRundown(kb, rules, trip, tips);
+    let box = document.getElementById('trip-print');
+    if (!box) { box = document.createElement('div'); box.id = 'trip-print'; document.body.appendChild(box); }
+    box.innerHTML = rundownHTML(r, { printing: true });
+    document.documentElement.classList.add('tp-printing');
+    const done = () => { document.documentElement.classList.remove('tp-printing'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+  }
+
+  sheet.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tp-close]')) { close(); return; }
+    const k = e.target.closest('[data-tp-kind]');
+    if (k) { trip.kind = k.dataset.tpKind; save(); render(); return; }
+    const f = e.target.closest('[data-tp-fish]');
+    if (f) {
+      const id = f.dataset.tpFish;
+      if (trip.fish.includes(id)) trip.fish = trip.fish.filter((x) => x !== id);
+      else { trip.fish = [...trip.fish, id].slice(-MAX_FISH); }
+      save(); render();
+      return;
+    }
+    if (e.target.closest('[data-tp-print]')) { print(); return; }
+    if (e.target.closest('[data-tp-clear]')) { trip = { date: tomorrow(), region: defaultRegion(), fish: [], kind: trip.kind }; save(); render(); return; }
+    if (e.target.closest('[data-tp-checklist]')) { close(); document.getElementById('tm-checklist')?.click(); }
+  });
+  sheet.addEventListener('change', (e) => {
+    if (e.target.classList.contains('tp-date')) { trip.date = e.target.value || tomorrow(); save(); render(); }
+    if (e.target.classList.contains('tp-region')) { trip.region = e.target.value; save(); render(); }
+  });
+
+  function open() { sheet.hidden = false; render(); ensure(); }
+  function close() { sheet.hidden = true; }
+  return { open, close, toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; } };
+}

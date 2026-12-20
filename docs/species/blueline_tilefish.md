@@ -64,6 +64,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.3 |
 | Spawning | all year |
 | Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Deep-drop dropper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 

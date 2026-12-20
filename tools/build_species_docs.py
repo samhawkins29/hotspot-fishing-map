@@ -256,6 +256,14 @@ def live_block(sp, ctx):
     if sw.get("months"):
         L.append(f"| Spawning | {months_str(sw.get('months'))} |")
     L.append(f"| Trolling route | {'yes: listed for the trolling route' if is_trolled(sp) else 'no (route hides for this fish)'} |")
+    tk = (ctx.get("tackle") or {}).get("species", {}).get(sid)
+    if tk:
+        prof = (ctx["tackle"].get("profiles") or {}).get(tk.get("profile"), {})
+        rigs = tk.get("rigs", prof.get("rigs", []))
+        names = [ctx["tackle"]["rigs"][r]["name"] for r in rigs if r in ctx["tackle"]["rigs"]]
+        basis = tk.get("basis") or prof.get("basis") or "estimate"
+        L.append(f"| Trip prep tackle | {', '.join(names) or '-'}; {'sourced' if basis == 'sourced' else 'typical practice (no source checked yet)'} "
+                 f"(`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |")
     L.append("")
     if sp.get("season"):
         L.append("### Season by region (0-1, biology not legal season; under 0.5 is hidden)")
@@ -428,7 +436,9 @@ def main():
 
     out_dir = os.path.join(repo, "docs/species")
     os.makedirs(out_dir, exist_ok=True)
-    ctx = {"rules_version": rules.get("version"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
+    tackle_path = os.path.join(repo, "data/tackle.json")
+    tackle = json.load(open(tackle_path, encoding="utf-8")) if os.path.exists(tackle_path) else None
+    ctx = {"tackle": tackle, "rules_version": rules.get("version"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
            "sources": {s["id"]: s for s in rules.get("sources", [])},
            "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
     index_rows = []

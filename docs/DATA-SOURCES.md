@@ -62,6 +62,13 @@ regulated areas. 20,096 hard bottom polygons. Survey station positions are round
 - `geodata.myfwc.com` and `www.arcgis.com`: blocked from the build environment; use `gis.myfwc.com` services.
 - CoastWatch drops datasets intermittently; the job tries alternates and keeps the last good copy.
 
+## Trip prep tackle notes
+
+`data/tackle.json` (Tools > Trip prep) cites its sources per rig, setup and fish: FWC gear rules, shark, fish
+handling and fishing basics pages; FWC-FWRI snook release and Boca Grande tarpon gear notes; UF/IFAS notes;
+Florida Sportsman and In The Spread how-to articles (read 2026-12-20); project research files. Facts only, in our own
+words. No FishTrack, Navionics or divespots content. Details: [TRIP-PREP.md](TRIP-PREP.md).
+
 ## Credits
 
 If a source is added or removed, update section 8 of `terms.html` and the Data table in `README.md`.

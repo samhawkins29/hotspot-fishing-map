@@ -1,0 +1,80 @@
+/* Trip prep sheet (Tools > Trip prep) and its printable rundown. Colors only from css/theme.css tokens. */
+#trip-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(48em, calc(100% - var(--rail-w) - 16px));
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #trip-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+.tp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.tp-field { flex: 1 1 12em; display: flex; flex-direction: column; gap: 4px; font-weight: var(--weight-strong); font-size: .9rem; }
+.tp-field .vw-name { width: 100%; box-sizing: border-box; font-size: 1rem; }
+.tp-kinds { flex-wrap: wrap; }
+.tp-kinds button { flex: 1 1 9em; }
+.tp-hint { margin: 4px 0 6px; }
+.tp-fish-chip { display: inline-flex; align-items: center; gap: 6px; }
+.tp-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; box-shadow: 0 0 0 1px var(--dot-ring); vertical-align: middle; flex: none; }
+.tp-dot-peak { background: var(--dot-peak); }
+.tp-dot-fair { background: var(--dot-fair); }
+.tp-dot-off { background: var(--dot-off); }
+.tp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.tp-btn {
+  min-height: var(--touch); padding: 0 16px; border: 2px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer;
+}
+.tp-print { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.tp-empty { font-weight: var(--weight-strong); padding: 8px 0; }
+
+.tp-doc { line-height: 1.4; }
+.tp-head { padding: 10px 12px; border-left: 5px solid var(--info-line); background: var(--info-bg); border-radius: var(--radius); margin-bottom: 8px; }
+.tp-title { margin: 0 0 4px !important; font-size: 1.15rem; }
+.tp-sub { margin: 0 0 4px; font-weight: var(--weight-strong); }
+.tp-fish, .tp-pack, .tp-night { border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 10px; background: var(--surface); }
+.tp-fish h3, .tp-pack h3, .tp-night h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; font-size: 1.12rem; }
+.tp-season { font-size: .82rem; font-weight: var(--weight-body); color: var(--text-2); }
+.tp-doc h4 { margin: 10px 0 2px; font-size: .95rem; }
+.tp-facts { margin: 2px 0; color: var(--text-2); font-size: .9rem; }
+.tp-list { margin: 2px 0 4px; padding-left: 1.2em; }
+.tp-list li { margin: 2px 0; }
+.tp-rig { border-top: var(--border-w) solid var(--border); padding: 6px 0 2px; }
+.tp-parts { font-size: .92rem; }
+.tp-how summary { min-height: var(--touch-sm); display: flex; align-items: center; cursor: pointer; color: var(--link); font-weight: var(--weight-strong); }
+.tp-typ { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
+.tp-muted { color: var(--text-2); font-size: .85rem; }
+.tp-gear { color: var(--warn-fg); background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: 4px 8px; margin: 4px 0; }
+.tp-rules { margin-top: 6px; }
+.tp-src { font-size: .78rem; color: var(--text-2); margin: 6px 0 0; }
+.tp-src a { color: var(--link); }
+.tp-inline { margin: 2px 0; }
+.tp-foot { font-size: .85rem; color: var(--text-2); }
+
+/* Print or save as PDF: only the rundown, black on white, compact so it fits a page or two */
+#trip-print { display: none; }
+@media print {
+  html.tp-printing body > *:not(#trip-print) { display: none !important; }
+  html.tp-printing, html.tp-printing body { background: white !important; color: black !important; height: auto !important; overflow: visible !important; }
+  html.tp-printing #trip-print { display: block; position: static; font-size: 9pt; line-height: 1.25; color: black; }
+  #trip-print *:not(h2):not(h3):not(h4):not(.tp-title) { font-size: inherit !important; }
+  #trip-print .tp-doc { column-count: 2; column-gap: 7mm; }
+  #trip-print .fr-row { display: block; margin: 0; }
+  #trip-print .fr-head, #trip-print .fr-place { margin: 2px 0 0; }
+  #trip-print .tp-rig { padding: 2px 0 0; }
+  #trip-print .tp-head { column-span: all; }
+  #trip-print .tp-title { font-size: 13pt; }
+  #trip-print .tp-fish h3, #trip-print .tp-pack h3, #trip-print .tp-night h3 { font-size: 11pt; break-after: avoid; }
+  #trip-print .tp-list { padding-left: 1em; }
+  #trip-print .tp-list li { margin: 0; }
+  #trip-print .fr-disc { color: black; margin-top: 2px; padding-top: 2px; }
+  #trip-print .tp-rules .hs-small, #trip-print .tp-rules details { display: none; }
+  #trip-print .tp-doc h4 { margin: 4px 0 0; font-size: 9.5pt; break-after: avoid; }
+  #trip-print .tp-fish, #trip-print .tp-pack, #trip-print .tp-night { border: 1px solid gray; background: white; break-inside: auto; padding: 4px 8px; margin-bottom: 6px; }
+  #trip-print .tp-rig { break-inside: avoid; }
+  #trip-print .tp-head { background: white; border-left: 4px solid black; }
+  #trip-print .tp-how summary { display: none; }
+  #trip-print .tp-muted, #trip-print .tp-season, #trip-print .tp-src, #trip-print .tp-facts { color: black; }
+  #trip-print .tp-gear { background: white; color: black; border-left: 3px solid black; }
+  #trip-print .tp-btn, #trip-print button { display: none; }
+  #trip-print a { color: black; text-decoration: none; }
+  #trip-print .tp-src a::after { content: ''; }
+  @page { margin: 10mm; }
+}
