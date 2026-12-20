@@ -1,0 +1,297 @@
+{
+ "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20). Not for navigation: check the chart and NOAA Fisheries before fishing near these lines. Florida Keys sanctuary no-take zones and the Tortugas Ecological Reserves are not included yet.",
+ "rules": {
+  "snapper_grouper": {
+   "label": "snapper-grouper species",
+   "groups": [
+    "reef_bottom"
+   ],
+   "except": [
+    "african_pompano",
+    "atlantic_spadefish",
+    "lionfish"
+   ],
+   "also": [
+    "banded_rudderfish"
+   ]
+  },
+  "all_but_hms": {
+   "label": "all fish except tunas, billfish and sharks (HMS)"
+  }
+ },
+ "hms": [
+  "sailfish",
+  "blue_marlin",
+  "white_marlin",
+  "swordfish",
+  "yellowfin_tuna",
+  "blackfin_tuna",
+  "skipjack_tuna",
+  "bluefin_tuna",
+  "bigeye_tuna",
+  "shortfin_mako",
+  "blacktip_shark",
+  "spinner_shark",
+  "bull_shark",
+  "atlantic_sharpnose_shark",
+  "tiger_shark",
+  "great_hammerhead",
+  "lemon_shark",
+  "bonnethead"
+ ],
+ "areas": [
+  {
+   "id": "north_florida_mpa",
+   "name": "North Florida MPA",
+   "rule": "snapper_grouper",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.233333,
+     30.483333
+    ],
+    [
+     -80.033333,
+     30.483333
+    ],
+    [
+     -80.033333,
+     30.316667
+    ],
+    [
+     -80.233333,
+     30.316667
+    ],
+    [
+     -80.233333,
+     30.483333
+    ]
+   ],
+   "text": "Federal marine protected area: no fishing for or keeping snapper, grouper, sea bass, porgy, triggerfish, amberjack or tilefish, all year. Trolling for wahoo, mahi, kings and tuna is allowed.",
+   "cite": "50 CFR 622.183(a)(1)"
+  },
+  {
+   "id": "oculina_eca",
+   "name": "Oculina Bank Experimental Closed Area",
+   "rule": "snapper_grouper",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.0,
+     27.883333
+    ],
+    [
+     -79.933333,
+     27.883333
+    ],
+    [
+     -79.933333,
+     27.5
+    ],
+    [
+     -80.0,
+     27.5
+    ],
+    [
+     -80.0,
+     27.883333
+    ]
+   ],
+   "text": "Federal closed area: no fishing for or keeping snapper, grouper, sea bass, porgy, triggerfish, amberjack or tilefish, all year. Release any you hook by cutting the line in the water. No anchoring or bottom gear in the wider Oculina Bank area.",
+   "cite": "50 CFR 622.224"
+  },
+  {
+   "id": "st_lucie_hump_mpa",
+   "name": "St. Lucie Hump MPA",
+   "rule": "snapper_grouper",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.0,
+     27.133333
+    ],
+    [
+     -79.966667,
+     27.133333
+    ],
+    [
+     -79.966667,
+     27.066667
+    ],
+    [
+     -80.0,
+     27.066667
+    ],
+    [
+     -80.0,
+     27.133333
+    ]
+   ],
+   "text": "Federal marine protected area: no fishing for or keeping snapper-grouper species (snapper, grouper, sea bass, porgy, triggerfish, amberjack, tilefish), all year. Trolling for pelagics is allowed.",
+   "cite": "50 CFR 622.183(a)(1)"
+  },
+  {
+   "id": "east_hump_mpa",
+   "name": "East Hump MPA",
+   "rule": "snapper_grouper",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.758333,
+     24.608333
+    ],
+    [
+     -80.6,
+     24.533333
+    ],
+    [
+     -80.641667,
+     24.458333
+    ],
+    [
+     -80.8,
+     24.541667
+    ],
+    [
+     -80.758333,
+     24.608333
+    ]
+   ],
+   "text": "Federal marine protected area: no fishing for or keeping snapper-grouper species (snapper, grouper, porgy, triggerfish, amberjack, tilefish), all year. Trolling for pelagics is allowed.",
+   "cite": "50 CFR 622.183(a)(1)"
+  },
+  {
+   "id": "warsaw_hole_smz",
+   "name": "Warsaw Hole / 50 Fathom Hole spawning SMZ",
+   "rule": "snapper_grouper",
+   "months": null,
+   "until": "2027-08-02",
+   "ring": [
+    [
+     -82.340283,
+     24.371283
+    ],
+    [
+     -82.303583,
+     24.371283
+    ],
+    [
+     -82.303583,
+     24.348867
+    ],
+    [
+     -82.340283,
+     24.348867
+    ],
+    [
+     -82.340283,
+     24.371283
+    ]
+   ],
+   "text": "Federal spawning special management zone: no fishing for snapper-grouper species and no anchoring, all year (through Aug 2, 2027).",
+   "cite": "50 CFR 622.183(a)(2)"
+  },
+  {
+   "id": "madison_swanson",
+   "name": "Madison-Swanson",
+   "rule": "all_but_hms",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -85.833333,
+     29.283333
+    ],
+    [
+     -85.633333,
+     29.283333
+    ],
+    [
+     -85.633333,
+     29.1
+    ],
+    [
+     -85.833333,
+     29.1
+    ],
+    [
+     -85.833333,
+     29.283333
+    ]
+   ],
+   "text": "Federal closed area: no fishing at all, all year, except for tunas, billfish and other highly migratory species (HMS rules).",
+   "cite": "50 CFR 622.34"
+  },
+  {
+   "id": "steamboat_lumps",
+   "name": "Steamboat Lumps",
+   "rule": "all_but_hms",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -84.8,
+     28.233333
+    ],
+    [
+     -84.616667,
+     28.233333
+    ],
+    [
+     -84.616667,
+     28.05
+    ],
+    [
+     -84.8,
+     28.05
+    ],
+    [
+     -84.8,
+     28.233333
+    ]
+   ],
+   "text": "Federal closed area: no fishing at all, all year, except for tunas, billfish and other highly migratory species (HMS rules).",
+   "cite": "50 CFR 622.34"
+  },
+  {
+   "id": "the_edges",
+   "name": "The Edges",
+   "rule": "all_but_hms",
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "until": null,
+   "ring": [
+    [
+     -85.266667,
+     28.85
+    ],
+    [
+     -85.066667,
+     28.85
+    ],
+    [
+     -84.7,
+     28.233333
+    ],
+    [
+     -84.9,
+     28.233333
+    ],
+    [
+     -85.266667,
+     28.85
+    ]
+   ],
+   "text": "Federal seasonal closed area: no fishing at all from January through April, except for tunas, billfish and other highly migratory species (HMS rules).",
+   "cite": "50 CFR 622.34"
+  }
+ ]
+}

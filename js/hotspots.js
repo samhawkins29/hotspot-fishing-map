@@ -34,14 +34,28 @@ export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], 
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Outlines of the federal closed areas, always shown (only 8 small areas): red dashed line + name.
+function drawClosedAreas(map, data) {
+  if (!data?.areas || map.getSource('closed-areas')) return;
+  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: a.name + (a.months ? ' (Jan-Apr)' : '') }, geometry: { type: 'Polygon', coordinates: [a.ring] } }));
+  map.addSource('closed-areas', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+  const before = map.getLayer('tap-point') ? 'tap-point' : undefined;
+  map.addLayer({ id: 'closed-areas-fill', type: 'fill', source: 'closed-areas', minzoom: 6, paint: { 'fill-color': '#c62828', 'fill-opacity': 0.06 } }, before);
+  map.addLayer({ id: 'closed-areas-line', type: 'line', source: 'closed-areas', minzoom: 6, paint: { 'line-color': '#c62828', 'line-width': 2, 'line-dasharray': [4, 2] } }, before);
+  map.addLayer({ id: 'closed-areas-label', type: 'symbol', source: 'closed-areas', minzoom: 8, layout: { 'text-field': ['concat', ['get', 'name'], '\nclosed area'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'symbol-placement': 'point' },
+    paint: { 'text-color': '#b71c1c', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } }, before);
+}
+
 export async function initHotspots(map, opts = {}) {
   const getInputs = opts.getInputs || (async () => ({}));
   const base = opts.base || 'data/';
-  const [rules, structFC, depthHdr, depthBuf] = await Promise.all([
+  const [rules, structFC, depthHdr, depthBuf, closedAreas] = await Promise.all([
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
     fetch(base + 'depth.json').then((r) => r.json()),
     fetch(base + 'depth.bin').then((r) => r.arrayBuffer()),
+    // federal closed areas (MPAs, Oculina, Madison-Swanson...): optional, the map still works without them
+    fetch(base + 'closed-areas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   const C = compileRules(rules);
   const S = packStructures(structFC);
@@ -65,7 +79,8 @@ export async function initHotspots(map, opts = {}) {
     pending.set(reqId, { resolve, reject });
     worker.postMessage({ ...msg, reqId }, transfer);
   });
-  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S });
+  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas });
+  drawClosedAreas(map, closedAreas);
 
   // ---- state ----
   const state = {
@@ -210,8 +225,11 @@ export async function initHotspots(map, opts = {}) {
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
     const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
-    if (!shown.length && !info.length) return null;
-    let h = '<div class="hs">';
+    const closedNote = res.closed?.ids.length
+      ? `<p class="hs-warn"><strong>Closed area: ${esc(res.closed.name)}.</strong> ${esc(res.closed.text)} Closed here for: ${esc(res.closed.ids.map((id) => C.byId[id]?.common || id).join(', '))}. <span class="hs-small">(${esc(res.closed.cite)}; check NOAA Fisheries before fishing near the line.)</span></p>`
+      : '';
+    if (!shown.length && !info.length && !closedNote) return null;
+    let h = '<div class="hs">' + closedNote;
     // once per card: nearest buoy wind and seas (offshore and coastal fish only)
     if (shown.some((r) => C.byId[r.id]?.group !== 'inshore')) h += await windHTML(lon, lat).catch(() => '');
     for (const r of shown) {
