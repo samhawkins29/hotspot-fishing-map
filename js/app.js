@@ -19,6 +19,7 @@ import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { initViews } from './views.js';
+import { initRamps } from './ramps.js';
 
 showSafetyNote();
 
@@ -718,6 +719,20 @@ const views = initViews({ capture: viewState, apply: applyViewState, hotspots: (
 function openViews() { togglePanel('layers-panel', false); views.open(); }
 $('#tm-views')?.addEventListener('click', () => { closeMenus(); openViews(); });
 
+// Best ramp (Tools > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
+const ramps = initRamps({
+  map, hotspots: () => hotspots, beforeLayerId: 'tap-point',
+  async showFish(id) {
+    if (!hotspots) return;
+    await hotspots.setSelected([id]);
+    hotspots.item.setOn(true);
+    buildPanel();
+    syncQuick();
+  },
+});
+$('#tm-ramps')?.addEventListener('click', () => { closeMenus(); togglePanel('layers-panel', false); views.close(); ramps.open(); });
+$('#tm-views')?.addEventListener('click', () => ramps.close());
+
 // ---------------------------------------------------------------------------
 // Panels and buttons
 // ---------------------------------------------------------------------------
@@ -1069,4 +1084,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps };

@@ -1,0 +1,51 @@
+{
+ "note": "Places the ramp finder must not route a boat through, and inlets that need a warning. Blocked segments are drawn as land on the routing grid by tools/build_ramps.py. Add an entry only with a source.",
+ "blocked": [
+  {
+   "name": "Matanzas Inlet",
+   "why": "Closed to navigation: unmarked, breaking bar, A1A fixed bridge with 10 ft clearance. The line also closes the Summer Haven breach just south, which the charts still draw as open water.",
+   "line": [
+    [
+     -81.2295,
+     29.7125
+    ],
+    [
+     -81.2245,
+     29.7005
+    ],
+    [
+     -81.2215,
+     29.6945
+    ],
+    [
+     -81.221,
+     29.6855
+    ],
+    [
+     -81.2195,
+     29.6805
+    ],
+    [
+     -81.217,
+     29.6755
+    ],
+    [
+     -81.2155,
+     29.668
+    ]
+   ],
+   "source": "https://www.offshoreblue.com/cruise/inlets-fl-east.php"
+  }
+ ],
+ "caution": [
+  {
+   "name": "Nassau Sound",
+   "lat": 30.505,
+   "lon": -81.405,
+   "radius_nm": 3,
+   "text": "Nassau Sound has a shifting, unmarked bar and 15 ft fixed bridges. FWC says get local knowledge before running it.",
+   "source": "https://gis.myfwc.com/boating_guides/Duval/pages/boat_ramps/big_talbot_island/index.html"
+  }
+ ],
+ "keys_bayside_text": "Bay side of US-1: the run to the ocean side passes under an Overseas Highway bridge. Many are low fixed bridges (Toms Harbor Channel is 9 ft). Check the clearance for your boat."
+}

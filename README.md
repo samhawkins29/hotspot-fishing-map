@@ -44,6 +44,13 @@ reef bottom fishing, inshore (sheepshead, flounder, trout), cobia run, or just t
 the layers and the fish (reef and inshore pick the fish in season where the map is). Save your own views by name; they
 stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
+## Best ramp for a fish
+
+Tools > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the
+ramp to launch from (closest to that water, plus the best trips weighing run by water, ramp quality and washdown). Shows
+the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
+rebuild: [docs/RAMPS.md](docs/RAMPS.md).
+
 ## Water outline
 
 Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are cut to the shoreline so their coarse

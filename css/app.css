@@ -226,3 +226,40 @@ body.hc .vw-card, body.hc .vw-del, body.hc .vw-name { background: #000; color: #
 body.hc .vw-what { color: #d0d0d0; }
 body.hc .vw-toast { background: #000; color: #ffff00; border: 3px solid #ffff00; }
 @media (max-width: 640px) { .vw-grid { grid-template-columns: 1fr; } }
+
+/* Best ramp sheet (Tools > Best ramp) — same look as Map views */
+.rp-scope { display: flex; gap: 8px; margin: 4px 0 10px; }
+.rp-scope button, .rp-fish, .rp-btn {
+  min-height: var(--touch); padding: 0 14px; border: 2px solid #c6d3db; border-radius: var(--radius);
+  background: #fff; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.rp-scope button { flex: 1; }
+.rp-scope button[aria-pressed="true"], .rp-fish.on, .rp-wash[aria-pressed="true"] { border-color: var(--accent); background: #fff4ea; }
+.rp-search { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.rp-fishes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rp-fish { padding: 0 12px; font-weight: 500; }
+.rp-more { margin-bottom: 8px; }
+.rp-more summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.rp-results h3 { margin: 14px 0 6px; }
+.rp-top { padding: 10px 48px 10px 12px; border-left: 5px solid var(--accent); background: #f3f7fa; border-radius: var(--radius); }
+.rp-card { border: 2px solid #c6d3db; border-radius: var(--radius); padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+.rp-head { display: flex; gap: 10px; align-items: flex-start; }
+.rp-head b { font-size: 1.05rem; display: block; }
+.rp-rank { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #10212b; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.rp-where { font-size: .85rem; color: var(--muted); }
+.rp-why { list-style: none; padding: 0; margin: 8px 0 4px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.rp-good { color: #1b6e20; font-weight: 600; }
+.rp-muted { color: var(--muted); }
+.rp-sum { font-size: .8rem; color: var(--muted); margin: 4px 0; }
+.rp-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.rp-show { border-color: var(--accent); }
+.rp-busy, .rp-none { padding: 8px 0; font-weight: 600; }
+.rp-foot { margin-top: 12px; }
+.rp-banner span { flex: 1; }
+body.hc .rp-scope button, body.hc .rp-fish, body.hc .rp-btn, body.hc .rp-card, body.hc .rp-top { background: #000; color: #fff; border-color: #ffff00; }
+body.hc .rp-scope button[aria-pressed="true"], body.hc .rp-fish.on { background: #ffff00; color: #000; }
+body.hc .rp-good { color: #7CFF7C; }
+body.hc .rp-muted, body.hc .rp-where, body.hc .rp-sum { color: #d0d0d0; }
+.rp-warn { color: #8a4b00; font-weight: 600; }
+body.hc .rp-warn { color: #ffb84d; }

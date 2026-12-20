@@ -1,0 +1,289 @@
+// Best ramp (Tools > Best ramp): pick a fish, the app finds the best water for it in Florida right
+// now and the boat ramp to launch from. Works offline (ramp file and water distances are cached).
+//
+// initRamps({ map, hotspots, showFish(id), beforeLayerId }) -> { open(), close(), toggle() }
+//   hotspots() -> hot spot controller (scoreOnly, species, seasonAt, speciesName, groupOf)
+//   showFish(id) -> turns the hot spot layer on for that fish (keeps the Layers panel in step)
+//
+// Scoring lives in js/ramps-engine.js; data in data/ramps.json + data/ramps-sea.bin built by
+// tools/build_ramps.py from the FWC Florida Boat Ramp Inventory. See docs/RAMPS.md.
+import { GRID } from './hotspot-engine.js';
+import { rankRamps, pickDistinct, decodeSea, distNM } from './ramps-engine.js';
+import { INLETS } from './inlets.js';
+import { bearingDeg, formatLatLon } from './geo.js';
+import { closedSeasonHTML } from './closed-seasons.js';
+
+const WASH_KEY = 'hotspot.rampWash.v1';
+const SCOPE_KEY = 'hotspot.rampScope.v1';
+const SRC = 'ramp-pick';
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+// one point per region to tell which fish are around this month somewhere in Florida
+const REGION_PTS = [[30.4, -81.2], [28.5, -80.4], [26.5, -80.0], [24.7, -81.0], [26.5, -82.2], [29.5, -83.5], [30.2, -86.5]];
+
+function loadMarks() { try { return new Set(JSON.parse(localStorage.getItem(WASH_KEY)) || []); } catch { return new Set(); } }
+function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringify([...s])); } catch { /* storage blocked */ } }
+
+/** "about 52 nm east of Mayport" for a point. */
+export function placeName(pt) {
+  let best = null, bd = Infinity;
+  for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  if (!best) return formatLatLon(pt.lat, pt.lon);
+  const name = best.name.replace(/\s*\(.*\)$/, '');
+  if (bd < 3) return `near ${name}`;
+  return `about ${Math.round(bd)} nm ${compass(bearingDeg({ lon: best.lon, lat: best.lat }, pt))} of ${name}`;
+}
+function inletAt(pt) {
+  if (!pt) return '';
+  let best = null, bd = 6;
+  for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  return best ? best.name.replace(/\s*\(.*\)$/, '') : '';
+}
+
+/** Plain list of what a ramp has, from FWC's inventory. */
+export function rampFacts(r) {
+  const f = [];
+  if (r.lanes) f.push(`${r.lanes} lane${r.lanes > 1 ? 's' : ''}`);
+  if (r.cond && !/unknown/i.test(r.cond)) f.push(r.cond.trim().toLowerCase());
+  if (r.trailers != null) f.push(r.trailers ? `${r.trailers} trailer spots` : 'no trailer parking listed');
+  if (r.dock && !/^(no|none|unknown)/i.test(r.dock)) f.push(r.dock.toLowerCase().replace(/docks?$/, 'dock'));
+  else if (r.dock && /^no/i.test(r.dock)) f.push('no dock');
+  if (r.restroom && /flush|portable|compost/i.test(r.restroom)) f.push(`${r.restroom.toLowerCase().replace(' toilet', '')} restrooms`);
+  else if (r.restroom && /no/i.test(r.restroom)) f.push('no restrooms');
+  if (r.lights) f.push('lights');
+  if (r.fee === 'No') f.push('free');
+  else if (r.fee === 'Yes') f.push(r.feeAmt ? `fee $${r.feeAmt}${r.rate ? ' ' + r.rate.toLowerCase() : ''}` : 'fee');
+  if (r.hours && !/unknown/i.test(r.hours)) f.push(/24/.test(r.hours) ? 'open 24 h' : r.hours);
+  if (r.marina) f.push('in a marina');
+  return f;
+}
+
+export function initRamps({ map, hotspots, showFish, beforeLayerId }) {
+  let data = null, sea = null, loading = null;
+  let marks = loadMarks();
+  let scope = (() => { try { return localStorage.getItem(SCOPE_KEY) || 'state'; } catch { return 'state'; } })();
+  let fish = null, query = '', result = null, busy = false, err = '';
+
+  const sheet = document.createElement('section');
+  sheet.id = 'ramps-sheet';
+  sheet.className = 'sheet views-sheet ramps-sheet';
+  sheet.hidden = true;
+  sheet.setAttribute('aria-label', 'Best ramp');
+  document.body.appendChild(sheet);
+
+  const banner = document.createElement('div');
+  banner.className = 'vw-toast rp-banner';
+  banner.hidden = true;
+  banner.setAttribute('role', 'status');
+  document.body.appendChild(banner);
+
+  function load() {
+    if (!loading) {
+      loading = Promise.all([
+        fetch('data/ramps.json').then((r) => { if (!r.ok) throw new Error('ramps ' + r.status); return r.json(); }),
+        fetch('data/ramps-sea.bin').then((r) => { if (!r.ok) throw new Error('ramps-sea ' + r.status); return r.arrayBuffer(); }),
+      ]).then(([d, buf]) => { data = d; sea = decodeSea(buf, d.blocks.width, d.blocks.height); })
+        .catch((e) => { loading = null; throw e; });
+    }
+    return loading;
+  }
+
+  function fishList() {
+    const hs = hotspots();
+    if (!hs) return { now: [], rest: [] };
+    const seas = REGION_PTS.map(([lat, lon]) => hs.seasonAt(lon, lat).values);
+    const all = hs.species.filter((s) => !s.infoOnly).map((s) => ({ id: s.id, name: s.common_name, group: s.group,
+      season: Math.max(...seas.map((v) => v[s.id] || 0)) }));
+    const q = query.trim().toLowerCase();
+    const hit = (s) => !q || s.name.toLowerCase().includes(q) || s.id.replace(/_/g, ' ').includes(q);
+    const list = all.filter(hit).sort((a, b) => b.season - a.season || a.name.localeCompare(b.name));
+    return { now: list.filter((s) => s.season >= 0.5), rest: list.filter((s) => s.season < 0.5) };
+  }
+
+  function chip(s) {
+    return `<button type="button" class="rp-fish${fish === s.id ? ' on' : ''}" data-fish="${esc(s.id)}" aria-pressed="${fish === s.id}">${esc(s.name.replace(/\s*\(.*\)$/, ''))}</button>`;
+  }
+
+  // inlet warnings (data/ramp-barriers.json "caution"): the ramp's way out passes one
+  function cautionAt(c) {
+    if (c.via !== 'exit' || !c.exitAt) return '';
+    const hit = (data?.caution || []).find((k) => distNM(k.lat, k.lon, c.exitAt.lat, c.exitAt.lon) <= (k.radius_nm || 3));
+    return hit ? hit.text : '';
+  }
+
+  function card(c, i, sp, hs, kind) {
+    const r = c.ramp;
+    const inlet = c.via === 'exit' ? inletAt(c.exitAt) : '';
+    const runTxt = c.run < 1 ? 'right by the ramp' : `about ${Math.round(c.run)} nm by water${inlet ? `, out ${inlet}` : ''}`;
+    const facts = rampFacts(r);
+    const reg = c.spot ? hs.seasonAt(c.spot.lon, c.spot.lat).region : null;
+    const closed = c.spot ? closedSeasonHTML(sp.id, reg, hs.month) : '';
+    const wash = r.washdown === true
+      ? `<li class="rp-good">💧 Washdown: yes. <a href="${esc(r.extraSrc)}" target="_blank" rel="noopener">source</a>${r.fishClean ? ' Fish cleaning station too.' : ''}</li>`
+      : c.washMine ? '<li class="rp-good">💧 Washdown: yes (you marked it on this device).</li>'
+        : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
+    const p = c.pts;
+    const sum = p ? `fish ${p.fish} − run ${Math.round(-p.run)}${p.ramp ? ` ${p.ramp >= 0 ? '+' : '−'} ramp ${Math.abs(Math.round(p.ramp))}` : ''}${p.wash ? ` + washdown ${p.wash}` : ''}${p.clean ? ` + fish cleaning ${Math.round(p.clean)}` : ''}` : '';
+    const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
+    const marked = marks.has(r.id);
+    return `<div class="rp-card">
+      <div class="rp-head"><span class="rp-rank">${kind === 'best' ? '★' : i + 1}</span><div><b>${esc(r.name)}</b>
+        <span class="rp-where">${esc([r.city, r.county ? r.county + ' County' : ''].filter(Boolean).join(', '))}${r.water ? ' · ' + esc(r.water) : ''}</span></div></div>
+      <ul class="rp-why">
+        <li>🎣 ${esc(sp.name)} water <b>${c.score}/100</b>, ${esc(runTxt)}.</li>
+        <li>🚤 ${esc(facts.join(' · ') || 'FWC lists few details for this ramp')}</li>
+        ${wash}
+        ${cautionAt(c) ? `<li class="rp-warn">⚠ ${esc(cautionAt(c))}</li>` : ''}
+        ${r.keysBay && sp.group !== 'inshore' && data?.keys_bayside_text ? `<li class="rp-warn">⚠ ${esc(data.keys_bayside_text)}</li>` : ''}
+        ${r.note2 ? `<li class="rp-warn">⚠ ${esc(r.note2)}</li>` : ''}
+        ${r.approx ? `<li class="rp-muted">The creek or canal from this ramp isn't on the charts; about ${r.approx} nm was added for it.</li>` : ''}
+        ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}</li>` : ''}
+      </ul>
+      ${closed}
+      ${sum && kind !== 'best' ? `<p class="rp-sum">Why it ranks here: ${esc(sum)} = ${Math.round(c.total)}</p>` : ''}
+      <div class="rp-btns">
+        <button type="button" class="rp-btn rp-show" data-show="${kind}:${i}">Show on map</button>
+        <a class="rp-btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
+        ${r.washdown === true ? '' : `<button type="button" class="rp-btn rp-wash" data-wash="${esc(r.id)}" aria-pressed="${marked}">${marked ? '✓ Has washdown' : 'It has a washdown'}</button>`}
+      </div>
+    </div>`;
+  }
+
+  function resultsHTML() {
+    if (busy) return '<p class="rp-busy">Finding the best water and ramps…</p>';
+    if (err) return `<p class="warn">${esc(err)}</p>`;
+    if (!result || !fish) return '';
+    const hs = hotspots();
+    const sp = { id: fish, name: hs.speciesName(fish).replace(/\s*\(.*\)$/, ''), group: hs.groupOf(fish) };
+    const { top, list, best, minSpot } = result;
+    if (!top || !list.length) {
+      return `<p class="rp-none">${esc(sp.name)} ${scope === 'near' ? 'are not scoring near the map' : 'are not scoring anywhere in Florida'} this month with today's water. Try ${scope === 'near' ? 'All of Florida or ' : ''}another fish.</p>`;
+    }
+    const picks = pickDistinct(list, 3);
+    const areas = (result.areas?.length ? result.areas : [top]).map((a) => `${a.score}/100 ${placeName(a)}`);
+    const where = areas.length > 1 ? `${areas.slice(0, -1).join('; ')} and ${areas.at(-1)}` : areas[0];
+    let h = `<div class="rp-top"><b>Best ${esc(sp.name)} water ${scope === 'near' ? 'near the map' : 'in Florida'} right now:</b> ${esc(where)}.`;
+    if (minSpot < 55) h += ` <span class="rp-muted">Nothing scores high today, so fair water (${minSpot}+) is shown.</span>`;
+    h += '</div>';
+    const b0 = best[0];
+    const sameAsFirst = b0 && picks[0] && b0.ramp.id === picks[0].ramp.id;
+    if (b0 && !sameAsFirst) {
+      h += `<h3>Closest ramp to that water</h3>${card(b0, 0, sp, hs, 'best')}`;
+      h += `<h3>Best trips <span class="rp-muted">(good water, shorter run, better ramp)</span></h3>`;
+    } else h += '<h3>Best ramps</h3>';
+    h += picks.map((c, i) => card(c, i, sp, hs, 'list')).join('');
+    return h;
+  }
+
+  function render() {
+    const { now, rest } = fishList();
+    const scroll = sheet.scrollTop;
+    sheet.innerHTML = `
+      <button type="button" class="close-btn" data-rp-close aria-label="Close">✕</button>
+      <h2>Best ramp for a fish</h2>
+      <p class="small muted vw-intro">Pick a fish. The app finds the best water for it right now (today's water temp, color, breaks, depth, reefs and the season), then the ramp to launch from.</p>
+      <div class="rp-scope" role="group" aria-label="Where to look">
+        <button type="button" data-scope="state" aria-pressed="${scope === 'state'}">All of Florida</button>
+        <button type="button" data-scope="near" aria-pressed="${scope === 'near'}">Near the map</button>
+      </div>
+      <input type="search" class="vw-name rp-search" placeholder="Search fish (cobia, grouper, tuna…)" value="${esc(query)}" aria-label="Search fish">
+      <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
+      ${rest.length ? `<details class="rp-more"${query ? ' open' : ''}><summary>${now.length ? 'Fish that are scarce this month' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
+      <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
+      <p class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water. Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
+    sheet.scrollTop = scroll;
+  }
+
+  async function run() {
+    const hs = hotspots();
+    if (!hs || !fish) return;
+    busy = true; err = ''; render();
+    try {
+      await load();
+      const s = await hs.scoreOnly([fish]);
+      if (!s) throw new Error('This fish has no hot spot rules.');
+      const c = map.getCenter();
+      result = rankRamps(data, sea, s.score, GRID, { group: hs.groupOf(fish), center: scope === 'near' ? { lat: c.lat, lon: c.lng } : null, washMarks: marks });
+    } catch (e) {
+      console.error(e);
+      err = 'Could not load the ramp data. Open the app once with signal so it can save it for offline use.';
+      result = null;
+    }
+    busy = false;
+    render();
+    sheet.querySelector('.rp-results')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function clearMap() {
+    map.getSource(SRC)?.setData({ type: 'FeatureCollection', features: [] });
+    banner.hidden = true;
+  }
+  function ensureLayers() {
+    if (map.getSource(SRC)) return;
+    map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const before = beforeLayerId && map.getLayer(beforeLayerId) ? beforeLayerId : undefined;
+    map.addLayer({ id: 'ramp-pick-line', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
+      paint: { 'line-color': '#000', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } }, before);
+    map.addLayer({ id: 'ramp-pick-pt', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'],
+      paint: { 'circle-radius': ['match', ['get', 'k'], 'spot', 16, 9], 'circle-color': ['match', ['get', 'k'], 'spot', 'rgba(0,0,0,0)', '#ff6a00'],
+        'circle-stroke-color': '#000', 'circle-stroke-width': 3 } }, before);
+    map.addLayer({ id: 'ramp-pick-label', type: 'symbol', source: SRC, filter: ['==', ['geometry-type'], 'Point'],
+      layout: { 'text-field': ['get', 'label'], 'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-offset': [0, 1.6], 'text-anchor': 'top', 'text-max-width': 12 },
+      paint: { 'text-color': '#000', 'text-halo-color': '#fff', 'text-halo-width': 2 } });
+  }
+  async function show(c) {
+    const hs = hotspots();
+    close();
+    await showFish(fish);
+    ensureLayers();
+    const r = c.ramp;
+    const feats = [{ type: 'Feature', properties: { k: 'ramp', label: `Launch: ${r.name}` }, geometry: { type: 'Point', coordinates: [r.lon, r.lat] } }];
+    if (c.spot) {
+      feats.push({ type: 'Feature', properties: { k: 'spot', label: `${hs.speciesName(fish).replace(/\s*\(.*\)$/, '')} ${c.score}/100` }, geometry: { type: 'Point', coordinates: [c.spot.lon, c.spot.lat] } });
+      // dashed line only across open water (from where the ramp reaches open water to the spot)
+      if (c.exitAt) feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[c.exitAt.lon, c.exitAt.lat], [c.spot.lon, c.spot.lat]] } });
+    }
+    map.getSource(SRC).setData({ type: 'FeatureCollection', features: feats });
+    const pts = [[r.lon, r.lat], ...(c.spot ? [[c.spot.lon, c.spot.lat]] : [])];
+    const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 90, maxZoom: 12, duration: 800 });
+    banner.innerHTML = `<span>Launch at ${esc(r.name)}${c.spot ? `, ${Math.round(c.run)} nm to ${c.score}/100 water. Tap the ring for why.` : ''}</span><button type="button" class="vw-undo rp-clear">Clear</button>`;
+    banner.hidden = false;
+  }
+  banner.addEventListener('click', (e) => { if (e.target.closest('.rp-clear')) clearMap(); });
+
+  sheet.addEventListener('click', (e) => {
+    if (e.target.closest('[data-rp-close]')) { close(); return; }
+    const sc = e.target.closest('[data-scope]');
+    if (sc) { scope = sc.dataset.scope; try { localStorage.setItem(SCOPE_KEY, scope); } catch { /* */ } if (fish) run(); else render(); return; }
+    const f = e.target.closest('[data-fish]');
+    if (f) { fish = f.dataset.fish; run(); return; }
+    const w = e.target.closest('[data-wash]');
+    if (w) {
+      const id = w.dataset.wash;
+      marks.has(id) ? marks.delete(id) : marks.add(id);
+      saveMarks(marks);
+      run();
+      return;
+    }
+    const s = e.target.closest('[data-show]');
+    if (s && result) {
+      const [kind, i] = s.dataset.show.split(':');
+      const c = kind === 'best' ? result.best[0] : pickDistinct(result.list, 3)[+i];
+      if (c) show(c);
+    }
+  });
+  sheet.addEventListener('input', (e) => {
+    if (!e.target.classList.contains('rp-search')) return;
+    query = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const inp = sheet.querySelector('.rp-search');
+    inp.focus(); try { inp.setSelectionRange(pos, pos); } catch { /* */ }
+  });
+
+  function open() { banner.hidden = true; render(); sheet.hidden = false; load().catch(() => {}); }
+  function close() { sheet.hidden = true; }
+  return { open, close, toggle() { sheet.hidden ? open() : close(); }, clearMap, get result() { return result; } };
+}
