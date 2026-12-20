@@ -67,6 +67,10 @@ export const MAP_THEME = {
   'me-dot': { 'circle-color': T('#1e88e5', '#4da3ff', '#0047c2'), 'circle-stroke-color': T('#ffffff', '#0d1418', '#ffffff') },
   'me-acc': { 'fill-color': T('#1e88e5', '#4da3ff', '#0047c2') },
 
+  // MPA / closed areas: brighter red and a dark halo at night
+  'closed-areas-line': { 'line-color': T('#c62828', '#ff6b5f', '#b00000') },
+  'closed-areas-label': { 'text-color': T('#b71c1c', '#ff8a80', '#b00000'), 'text-halo-color': HALO },
+
   // waypoints from GPX
   'gpx-label': { 'text-color': T('#0b1f2a', '#c4c9ce', '#000000'), 'text-halo-color': HALO, 'text-halo-width': T(2, 2, 3) },
 

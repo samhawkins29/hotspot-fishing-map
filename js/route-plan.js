@@ -329,6 +329,15 @@ export function planRoute(o) {
     }
   }
   if (stops.length > 1 && nearEnd(stops[stops.length - 1]) < nearEnd(stops[0])) stops.reverse();
+  // one direction: order the stops along the line from the first stop to the last, so the boat never
+  // doubles back past water it already trolled (kept only when it is not longer than the current order)
+  if (stops.length > 2) {
+    const a = stops[0], z = stops[stops.length - 1], ax = bearing(a, z) * Math.PI / 180;
+    const along = (p) => { const dd = distNm(a, p), b = bearing(a, p) * Math.PI / 180; return dd * Math.cos(b - ax); };
+    const mono = [a, ...stops.slice(1, -1).sort((p, q) => along(p) - along(q)), z];
+    const len = (arr) => arr.slice(1).reduce((sum, q, i) => sum + d(arr[i], q), 0);
+    if (len(mono) <= len(stops) * 1.15 && len(mono) + sLen * mono.length <= maxNm) stops.splice(0, stops.length, ...mono);
+  }
   troll = trollLen();
 
   // expand into the trolling line: stops become S-turn runs when asked

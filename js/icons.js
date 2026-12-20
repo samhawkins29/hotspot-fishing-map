@@ -50,7 +50,7 @@ const BY_SYMBOL = {
   '⚙': 'settings', '〰': 'waves', '➜': 'route', '⬇': 'download', '⇪': 'upload', '⇱': 'follow', '⚖': 'scale',
   '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
   '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
-  '★': 'star', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo',
+  '★': 'star', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish',
 };
 
 export function iconSVG(name, cls = 'ico') {

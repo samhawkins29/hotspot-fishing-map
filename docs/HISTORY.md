@@ -37,7 +37,8 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
   NOAA Coastal Relief Model, whose server times out from the build environment). Tap-to-read uses inshore chart depth there,
   and color layers are cut to water by the water outline (`data/water/`), so this no longer shows on the map.
 - Hard bottom polygons and the Jacksonville Ledge are not in structure scoring; no free list of NE Florida natural ledges exists.
-- Many season values are estimates; no validation against catch data yet (MRIP query tool is blocked).
+- Many season values are estimates; no validation against catch data yet (MRIP query tool is blocked). The catch log (2026-12-20) starts collecting Samuel's and Ben's catches for this; see [CATCH-LOG.md](CATCH-LOG.md).
+- **Before a public launch: collecting catches from other users** is not built. Open questions (consent, privacy, where data lives) are listed in [CATCH-LOG.md](CATCH-LOG.md#open-item-catches-from-other-users-before-a-public-launch).
 - Summer not tested with real summer satellite data.
 - Single-pass SST (ACSPO) dataset is gone since the S-NPP retirement; Latest (GOES) and the blend still work.
 - No federal closed-season badge yet (Gulf red snapper, gag, amberjack, triggerfish): open decision.

@@ -30,7 +30,7 @@ const dh = JSON.parse(readFileSync(new URL('data/depth.json', root)));
 const db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
-send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S });
+send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: JSON.parse(readFileSync(new URL('data/closed-areas.json', root))) });
 
 function readBin(dir, f, Type) {
   const b = readFileSync(`${dir}/${f}`);
