@@ -787,6 +787,7 @@ $('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
 $('#btn-search').addEventListener('click', () => togglePanel('search-panel'));
 $('#btn-views').addEventListener('click', () => ($('#views-sheet').hidden ? openViews() : views.close()));
 $('#me-views').addEventListener('click', () => openViews());
+$('#me-pins').addEventListener('click', () => { closeMenus(); toggleMenu('pin-menu'); });
 // keep the Views rail button lit while the views sheet is open
 new MutationObserver(() => $('#btn-views').setAttribute('aria-expanded', String(!$('#views-sheet').hidden)))
   .observe($('#views-sheet'), { attributes: true, attributeFilter: ['hidden'] });
@@ -911,7 +912,7 @@ function railToggleItem(id) {
 }
 function railTools() {
   return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
-    .filter((b) => b.id !== 'me-views')
+    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins')
     .map((b) => {
       const ico = b.querySelector('.tm-ico')?.textContent || '•';
       const txt = b.querySelector('.tm-txt');
