@@ -166,3 +166,19 @@
 :root[data-theme="sun"] .theme-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
 .theme-seg button:focus-visible { outline: none; box-shadow: var(--focus); }
 .theme-hint { font-size: .82rem; color: var(--text-3); padding: 0 4px; margin: 0; }
+
+/* MapLibre's own controls (zoom buttons, scale bar, credits) */
+.maplibregl-ctrl-group { background: var(--surface); box-shadow: var(--shadow-1); border: var(--border-w) solid var(--border); }
+.maplibregl-ctrl-group:not(:empty) { box-shadow: var(--shadow-1); }
+.maplibregl-ctrl-group button + button { border-top: var(--border-w) solid var(--border); }
+:root[data-theme="night"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(.9); }
+.maplibregl-ctrl-scale { background: var(--surface-glass); color: var(--text); border-color: var(--text-2); }
+.maplibregl-ctrl-attrib, .maplibregl-ctrl.maplibregl-ctrl-attrib { background: var(--surface-glass); color: var(--text-2); }
+.maplibregl-ctrl-attrib a { color: var(--text-2); }
+:root[data-theme="night"] .maplibregl-ctrl-attrib-button { filter: invert(.9); }
+
+/* Scrollbars and form controls follow the theme */
+:root { accent-color: var(--accent); }
+input, select, textarea { color: var(--text); }
+select { background: var(--surface); border: var(--border-w) solid var(--border-strong); }
+.sp-swatch i.line, .swatch i.line { box-shadow: 0 0 0 1px var(--border-strong); }

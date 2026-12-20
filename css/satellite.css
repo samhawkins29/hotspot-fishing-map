@@ -2,42 +2,35 @@
 .sat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
 .sat-chip {
   flex: none; min-height: var(--touch, 54px); min-width: 72px; padding: 0 14px;
-  border: 2px solid #0b3d5c; border-radius: 22px; background: #fff; color: #0b3d5c;
+  border: var(--border-w) solid var(--border-strong); border-radius: 22px; background: var(--surface); color: var(--text);
   font: inherit; font-weight: 700; cursor: pointer;
 }
-.sat-chip[aria-pressed="true"] { background: #0b3d5c; color: #fff; }
-.sat-seg { display: inline-flex; border: 2px solid #0b3d5c; border-radius: 10px; overflow: hidden; margin: 0 0 8px; }
+.sat-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.sat-seg { display: inline-flex; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); overflow: hidden; margin: 0 0 8px; }
 .sat-seg button {
-  min-height: var(--touch, 54px); padding: 0 16px; border: none; background: #fff; color: #0b3d5c;
+  min-height: var(--touch, 54px); padding: 0 16px; border: none; background: var(--surface); color: var(--text-2);
   font: inherit; font-weight: 700; cursor: pointer;
 }
-.sat-seg button + button { border-left: 2px solid #0b3d5c; }
-.sat-seg button[aria-pressed="true"] { background: #0b3d5c; color: #fff; }
+.sat-seg button + button { border-left: var(--border-w) solid var(--border-strong); }
+.sat-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
 .sat-seg button:disabled { opacity: .4; cursor: default; }
 .sat-legend { margin: 4px 0 6px; }
-.sat-bar { height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,.4); }
+.sat-bar { height: 16px; border-radius: 4px; border: 1px solid var(--border-strong); }
 .sat-ticks { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sat-adjust summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: #0a58a8; font-weight: 600; }
+.sat-adjust summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: var(--link); font-weight: 600; }
 .sat-range { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sat-range label { display: flex; align-items: center; gap: 6px; }
-.sat-range input { width: 5em; min-height: var(--touch-sm, 44px); font: inherit; font-size: 1.05rem; padding: 0 8px; border: 2px solid #9aa9b2; border-radius: 8px; }
-.sat-range button { min-height: var(--touch-sm, 44px); padding: 0 14px; border-radius: 8px; border: 2px solid #0b3d5c; background: #fff; color: #0b3d5c; font: inherit; font-weight: 700; }
-.sat-note { margin: 4px 0; font-size: .85rem; color: #5a6b75; }
+.sat-range input { width: 5em; min-height: var(--touch-sm, 44px); font: inherit; font-size: 1.05rem; padding: 0 8px; border: 2px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--text); }
+.sat-range button { min-height: var(--touch-sm, 44px); padding: 0 14px; border-radius: 8px; border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; }
+.sat-note { margin: 4px 0; font-size: .85rem; color: var(--text-2); }
 
 /* On-map age badge */
 .sat-badge {
   position: absolute; z-index: 4; left: calc(var(--rail-w) + (100% - var(--rail-w) - var(--ro-w)) / 2); transform: translateX(-50%);
   top: calc(8px + env(safe-area-inset-top)); max-width: calc(100% - var(--rail-w) - var(--ro-w) - 24px);
-  padding: 6px 12px; border-radius: 18px; background: rgba(11, 61, 92, .92); color: #fff;
+  padding: 6px 12px; border-radius: 18px; background: var(--surface-glass); color: var(--text); border: var(--border-w) solid var(--border);
   font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  pointer-events: none; box-shadow: var(--shadow-1);
 }
 
-body.hc .sat-chip, body.hc .sat-seg button, body.hc .sat-range button { background: #000; color: #ffff00; border-color: #ffff00; }
-body.hc .sat-chip[aria-pressed="true"], body.hc .sat-seg button[aria-pressed="true"] { background: #ffff00; color: #000; }
-body.hc .sat-seg, body.hc .sat-seg button + button { border-color: #ffff00; }
-body.hc .sat-note { color: #d0d0d0; }
-body.hc .sat-adjust summary { color: #7fd4ff; }
-body.hc .sat-range input { background: #000; color: #fff; border-color: #ffff00; }
-body.hc .sat-badge { background: #000; color: #ffff00; border: 2px solid #ffff00; }
 
