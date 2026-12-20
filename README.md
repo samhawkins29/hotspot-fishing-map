@@ -70,6 +70,13 @@ Coming next: draw-a-box offline download and install steps (step 4).
 
 `node dev/modifiers-check.mjs` checks each one through the real engine, worker and inshore map.
 
+## Catch log ("Fish on!")
+
+- **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
+- Saved on the device (IndexedDB), works with no signal. Catches show as yellow dots on the map; tap one to see or edit it.
+- **My catches**: send the catch file to the shared Google Drive folder (Android share sheet), or save a spreadsheet (CSV) or Garmin waypoints (GPX).
+- `python3 -I tools/merge_catches.py <folder> --out <folder>` merges everyone's files and writes a hot spot check (`report.md`). Details and the record format: [docs/CATCH-LOG.md](docs/CATCH-LOG.md). Checks: `node dev/catchlog-check.mjs`.
+
 ## Card notes: moon, wind and seas, tide
 
 Display only; none of these change a score.

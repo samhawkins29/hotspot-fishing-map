@@ -159,3 +159,14 @@ export async function tideHTML(lon, lat) {
   return `<p class="hs-small hs-wx">${esc(t)} Times are predictions; wind can change them.</p>`
     + '<p class="hs-small">Moving water around inlets, passes and creek mouths usually fishes best.</p>';
 }
+
+/** Wind, seas and tide at a spot right now, for the catch log: { wind, tide, tide_stage } (null when unknown). */
+export async function conditionsFor(lon, lat, now = Date.now()) {
+  const [w, t] = await Promise.all([load('wind_latest.json'), load('tides_latest.json')]);
+  let stage = null;
+  if (t?.stations?.length && Number.isFinite(t.base)) {
+    const n = nearest(t.stations, lat, lon, TIDE_MAX_NM, (s) => tideStage(t.base, s.e, now));
+    if (n) stage = tideStage(t.base, n.station.e, now).rising ? 'rising' : 'falling';
+  }
+  return { wind: windText(w, lat, lon, now) || null, tide: tideText(t, lat, lon, now) || null, tide_stage: stage };
+}

@@ -334,6 +334,18 @@ export async function initHotspots(map, opts = {}) {
     /** Rules depth band for a fish: { min, opt_min, opt_max, max } in feet, or null. */
     depthBand(id) { const d = C.byId[id]?.raw?.depth_ft; return d ? { ...d } : null; },
     speciesName(id) { return C.byId[id]?.common || id; },
+    /**
+     * Hot spot score for any fish at a spot this month, picked on the map or not (catch log).
+     * -> { region, month, env: { depth, sstF, chl }, scores: [{ id, score, structName, structDist }] }
+     */
+    async scoreAt(lon, lat, ids) {
+      const ok = (ids || []).filter((id) => C.byId[id]);
+      const res = await call({ type: 'explain', lon, lat, ids: ok, month: state.month });
+      return {
+        region: res.region, month: state.month, env: res.env || null,
+        scores: (res.results || []).map((r) => ({ id: r.id, score: Math.round(r.score), structName: r.structName || null, structDist: Number.isFinite(r.structDist) ? r.structDist : null })),
+      };
+    },
     // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
     scoreGrid() {
       const r = state.last;
