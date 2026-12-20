@@ -28,6 +28,10 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 8:05 PM — Water temp slider moves into the Layers menu ([#37](https://github.com/samhawkins29/hotspot-fishing-map/pull/37))
+- **What:** The floating "Temp" see-through slider over the map is gone. Under Layers > Water an Opacity slider now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The SST age label stays on the map. SW v21-temp-slider-1.
+- **Why:** Samuel saw the slider floating over the map on his tablet and wanted it in the Layers menu under the temperature layer.
+
 ### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
 - **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so
   they scored as docks), and St Marys Entrance counts as an inlet. Winter sheepshead and fall flounder crowd toward the jetties
