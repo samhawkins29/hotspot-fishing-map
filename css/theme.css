@@ -182,3 +182,13 @@
 input, select, textarea { color: var(--text); }
 select { background: var(--surface); border: var(--border-w) solid var(--border-strong); }
 .sp-swatch i.line, .swatch i.line { box-shadow: 0 0 0 1px var(--border-strong); }
+
+/* Line icons (js/icons.js): drawn with the text color so they follow every theme */
+.ico { width: 1.2em; height: 1.2em; flex: none; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="sun"] .ico { stroke-width: 2.4; }
+.rail-ico .ico { width: 1.05em; height: 1.05em; vertical-align: middle; }
+.rail-avatar .ico { width: .95em; height: .95em; }
+.tm-ico .ico, .srch-ico .ico { width: 1.05em; height: 1.05em; vertical-align: middle; color: var(--text-2); }
+.tm-item[aria-pressed="true"] .tm-ico .ico, .srch-go[aria-pressed="true"] .srch-ico .ico { color: inherit; }
+.gear-btn .ico { width: .95em; height: .95em; vertical-align: middle; }
+.close-btn .ico, .tm-unpin .ico, .srch-pin .ico, .vw-pin .ico, .vw-del .ico { width: 1em; height: 1em; vertical-align: middle; }

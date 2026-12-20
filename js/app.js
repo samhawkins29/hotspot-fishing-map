@@ -23,6 +23,7 @@ import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
 import { mountThemeSwitch } from './theme.js';
 import { themeMap } from './map-theme.js';
+import { hydrateIcons } from './icons.js';
 
 showSafetyNote();
 
@@ -886,7 +887,8 @@ function railTools() {
   return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
     .filter((b) => b.id !== 'me-views')
     .map((b) => {
-      const ico = b.querySelector('.tm-ico')?.textContent || '•';
+      const icoEl = b.querySelector('.tm-ico');
+      const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
       const txt = b.querySelector('.tm-txt');
       const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
       return { id: b.id, label, icon: ico, on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
@@ -950,6 +952,7 @@ $('#btn-rules').addEventListener('click', async () => {
 // Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
 // the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
 mountThemeSwitch();
+hydrateIcons();
 function appMapTheme() {
   const T = (day, night, sun = day) => ({ day, night, sun });
   const contour = T(contourColorExpr(CONTOUR_COLORS), contourColorExpr(CONTOUR_COLORS_NIGHT), contourColorExpr(CONTOUR_COLORS_HC));
