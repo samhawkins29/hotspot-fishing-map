@@ -1,0 +1,168 @@
+/* Themes: Day (clean light), Night (dark, easy on the eyes at night) and Sunlight (maximum contrast
+ * for direct sun). Set on <html data-theme="day|night|sun"> by js/theme.js.
+ *
+ * Every color in the app's CSS should come from these tokens. Sizes (--touch, --radius, ...) live
+ * in the layout CSS, not here. Old names (--bg, --fg, --panel, --panel-fg, --muted) are kept as
+ * aliases so older rules still work.
+ */
+:root,
+:root[data-theme="day"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --surface-3: #e5e7eb;
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --text: #1a1d21;
+  --text-2: #4b5560;
+  --text-3: #66707a;
+  --border: #e3e6ea;
+  --border-strong: #c3c9d0;
+  --accent: #0a62c9;
+  --accent-hover: #0954ad;
+  --accent-fg: #ffffff;
+  --accent-soft: #e7f0fb;
+  --accent-soft-fg: #0a4a96;
+  --link: #0a5bbd;
+  --danger: #c42b1c;
+  --danger-fg: #ffffff;
+  --success: #107c10;
+  --success-fg: #ffffff;
+  --warn-bg: #fff6d6;
+  --warn-fg: #5b3f00;
+  --warn-line: #d9a400;
+  --info-bg: #eaf2fc;
+  --info-line: #0a62c9;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .10);
+  --shadow-2: 0 10px 28px rgba(16, 24, 40, .16), 0 2px 6px rgba(16, 24, 40, .08);
+  --scrim: rgba(16, 24, 40, .40);
+  --focus: 0 0 0 3px rgba(10, 98, 201, .35);
+  --readout-bg: #0a62c9;
+  --readout-fg: #ffffff;
+  --toast-bg: #1f2328;
+  --toast-fg: #ffffff;
+  --border-w: 1px;
+  --weight-body: 400;
+  --weight-strong: 600;
+  /* season dots / ON pills */
+  --dot-peak: #16a34a;
+  --dot-fair: #eab308;
+  --dot-off: #9ca3af;
+  --dot-ring: rgba(0, 0, 0, .25);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --surface: #1d1f22;
+  --surface-2: #272a2e;
+  --surface-3: #33373c;
+  --surface-glass: rgba(29, 31, 34, 0.94);
+  --text: #e4e6e9;
+  --text-2: #a9afb6;
+  --text-3: #8c929a;
+  --border: #33373c;
+  --border-strong: #4b5057;
+  --accent: #5ea8ff;
+  --accent-hover: #7ab8ff;
+  --accent-fg: #0b1a2c;
+  --accent-soft: rgba(94, 168, 255, .16);
+  --accent-soft-fg: #a9cffd;
+  --link: #7ab8ff;
+  --danger: #ff6b5f;
+  --danger-fg: #2a0703;
+  --success: #5ccf6b;
+  --success-fg: #04220a;
+  --warn-bg: #352c12;
+  --warn-fg: #f2d78d;
+  --warn-line: #c99a1e;
+  --info-bg: #182638;
+  --info-line: #5ea8ff;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45);
+  --shadow-2: 0 12px 32px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .35);
+  --scrim: rgba(0, 0, 0, .60);
+  --focus: 0 0 0 3px rgba(94, 168, 255, .45);
+  --readout-bg: #17406e;
+  --readout-fg: #e4eefa;
+  --toast-bg: #33373c;
+  --toast-fg: #e4e6e9;
+  --border-w: 1px;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --dot-peak: #4ade80;
+  --dot-fair: #facc15;
+  --dot-off: #6b7280;
+  --dot-ring: rgba(0, 0, 0, .5);
+}
+
+/* Sunlight: white panels, black text, heavy borders and bold type. A light screen beats a dark one in
+   direct sun because a dark screen mirrors the sky. */
+:root[data-theme="sun"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #e6e6e6;
+  --surface-glass: #ffffff;
+  --text: #000000;
+  --text-2: #111111;
+  --text-3: #262626;
+  --border: #000000;
+  --border-strong: #000000;
+  --accent: #003c9e;
+  --accent-hover: #002f7d;
+  --accent-fg: #ffffff;
+  --accent-soft: #d6e4ff;
+  --accent-soft-fg: #001f55;
+  --link: #003c9e;
+  --danger: #b00000;
+  --danger-fg: #ffffff;
+  --success: #005c00;
+  --success-fg: #ffffff;
+  --warn-bg: #ffe680;
+  --warn-fg: #000000;
+  --warn-line: #000000;
+  --info-bg: #d6e4ff;
+  --info-line: #003c9e;
+  --shadow-1: 0 0 0 2px #000;
+  --shadow-2: 0 0 0 3px #000, 0 6px 18px rgba(0, 0, 0, .35);
+  --scrim: rgba(0, 0, 0, .55);
+  --focus: 0 0 0 4px #000;
+  --readout-bg: #003c9e;
+  --readout-fg: #ffffff;
+  --toast-bg: #000000;
+  --toast-fg: #ffffff;
+  --border-w: 2px;
+  --weight-body: 600;
+  --weight-strong: 800;
+  --dot-peak: #008a2e;
+  --dot-fair: #f2c200;
+  --dot-off: #8a8a8a;
+  --dot-ring: #000;
+}
+
+/* Old names, so older rules keep working */
+:root {
+  --bg: var(--surface);
+  --fg: var(--text);
+  --panel: var(--surface);
+  --panel-fg: var(--text);
+  --muted: var(--text-2);
+}
+
+:root[data-theme="sun"] body { font-weight: var(--weight-body); }
+
+/* Theme switch (filled into #theme-slot by js/theme.js) */
+.theme-switch { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 8px; }
+.theme-switch-label { font-size: .85rem; font-weight: var(--weight-strong); color: var(--text-2); padding: 0 4px; }
+.theme-seg {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;
+  background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: calc(var(--radius, 10px) + 2px);
+}
+.theme-seg button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: var(--touch, 52px); padding: 4px 6px; border: none; border-radius: var(--radius, 10px);
+  background: transparent; color: var(--text-2); font: inherit; font-size: .95rem; font-weight: var(--weight-strong); cursor: pointer;
+}
+.theme-seg button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-seg button[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+:root[data-theme="sun"] .theme-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
+.theme-seg button:focus-visible { outline: none; box-shadow: var(--focus); }
+.theme-hint { font-size: .82rem; color: var(--text-3); padding: 0 4px; margin: 0; }

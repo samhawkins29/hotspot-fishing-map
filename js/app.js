@@ -21,6 +21,8 @@ import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
+import { mountThemeSwitch } from './theme.js';
+import { themeMap } from './map-theme.js';
 
 showSafetyNote();
 
@@ -41,6 +43,7 @@ const CHART_WMS =
 // reads clearly but never competes with the colored fishing layers on the water.
 const ROAD_COLORS = { i: '#263238', t: '#37474f', u: '#455a64', s: '#78909c' };
 const ROAD_COLORS_HC = { i: '#000000', t: '#000000', u: '#212121', s: '#424242' };
+const ROAD_COLORS_NIGHT = { i: '#d5dbe0', t: '#c2cad1', u: '#a9b4bd', s: '#86929c' };
 // Shore communities ("w") are usually printed on the NOAA chart already: on the chart base they hide close in,
 // so the same name never appears twice.
 // The chart prints those names only at harbor scale (zoom 13+), so below that they still show.
@@ -65,6 +68,8 @@ const TOWN_SORT = ['+', ['*', ['coalesce', ['get', 'c'], 0], 10000000], ['-', 0,
 
 const CONTOUR_COLORS = { 100: '#1f9e89', 200: '#1565c0', 600: '#6a1b9a', 1000: '#c2185b', 1500: '#e65100' };
 const CONTOUR_COLORS_HC = { 100: '#00796b', 200: '#0d47a1', 600: '#4a148c', 1000: '#880e4f', 1500: '#bf360c' };
+// Night: the same hues, lighter, so they read on the darkened chart
+const CONTOUR_COLORS_NIGHT = { 100: '#45d1b4', 200: '#6eaaff', 600: '#c393ff', 1000: '#ff7db4', 1500: '#ffa65c' };
 const CATEGORY_COLORS = {
   artificial_reef: '#ff7a00',
   wreck: '#d62828',
@@ -312,7 +317,7 @@ map.on('load', async () => {
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
   syncChart();
   applyAllLayers();
-  applyContrast();
+  themeMap(map, appMapTheme());
   loadData();
 
   sat = initSatellite(map, {
@@ -557,7 +562,7 @@ function syncQuick() {
   $('#btn-savegpx').disabled = !route?.item.on;
   const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
   $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
-  $('#btn-settings').classList.toggle('has-on', ['#btn-contrast', '#btn-wake'].some(isOn));
+  $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
   rail?.renderPins();
 }
 $('#btn-savegpx').addEventListener('click', () => { route?.openSave(); closeMenus(); });
@@ -942,40 +947,26 @@ $('#btn-rules').addEventListener('click', async () => {
   togglePanel('rules-sheet', true);
 });
 
-// High contrast
-settings.hc = !!settings.hc;
-$('#btn-contrast').addEventListener('click', () => { settings.hc = !settings.hc; saveSettings(); applyContrast(); });
-function applyContrast() {
-  const hc = settings.hc;
-  document.body.classList.toggle('hc', hc);
-  $('#btn-contrast').setAttribute('aria-pressed', String(hc));
-  syncQuick();
-  if (!map.getLayer('contours-line')) return;
-  map.setPaintProperty('contours-line', 'line-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
-  map.setPaintProperty('contours-line', 'line-width', hc
-    ? ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]
-    : ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6]);
-  map.setPaintProperty('contours-label', 'text-color', contourColorExpr(hc ? CONTOUR_COLORS_HC : CONTOUR_COLORS));
-  map.setLayoutProperty('contours-label', 'text-size', hc ? 17 : 14);
-  map.setPaintProperty('contours-label', 'text-halo-width', hc ? 3 : 2);
-  map.setPaintProperty('structures-circle', 'circle-stroke-color', hc ? '#000000' : '#ffffff');
-  map.setPaintProperty('structures-circle', 'circle-stroke-width', hc ? 2.5 : ['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5]);
-  map.setPaintProperty('structures-circle', 'circle-radius', hc
-    ? ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]
-    : ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9]);
-  map.setLayoutProperty('structures-label', 'text-size', hc ? 16 : 13);
-  map.setPaintProperty('structures-label', 'text-halo-width', hc ? 3 : 1.8);
-  map.setPaintProperty('land-road', 'line-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
-  map.setPaintProperty('land-road', 'line-width', roadWidthExpr(hc ? 1.4 : 1));
-  map.setPaintProperty('land-road-casing', 'line-gap-width', roadWidthExpr(hc ? 1.4 : 1));
-  map.setPaintProperty('land-road-casing', 'line-width', hc ? 2.5 : 1.5);
-  map.setPaintProperty('land-road-label', 'text-color', roadColorExpr(hc ? ROAD_COLORS_HC : ROAD_COLORS));
-  map.setPaintProperty('land-road-label', 'text-halo-width', hc ? 3 : 2.2);
-  map.setLayoutProperty('land-town', 'text-size', townSizeExpr(hc ? 3 : 0));
-  map.setPaintProperty('land-town', 'text-color', hc ? '#000000' : TOWN_COLOR);
-  map.setPaintProperty('land-town', 'text-halo-width', hc ? 3 : 2.2);
-  map.setPaintProperty('chart', 'raster-contrast', hc ? 0.3 : 0);
-  map.setPaintProperty('chart', 'raster-saturation', hc ? 0.2 : 0);
+// Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
+// the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
+mountThemeSwitch();
+function appMapTheme() {
+  const T = (day, night, sun = day) => ({ day, night, sun });
+  const contour = T(contourColorExpr(CONTOUR_COLORS), contourColorExpr(CONTOUR_COLORS_NIGHT), contourColorExpr(CONTOUR_COLORS_HC));
+  const road = T(roadColorExpr(ROAD_COLORS), roadColorExpr(ROAD_COLORS_NIGHT), roadColorExpr(ROAD_COLORS_HC));
+  const halo = T('#ffffff', '#111417', '#ffffff');
+  const thin = ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6];
+  return {
+    'contours-line': { 'line-color': contour, 'line-width': T(thin, thin, ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]) },
+    'contours-label': { 'text-color': contour, 'text-halo-color': halo, 'text-halo-width': T(2, 2, 3), 'layout:text-size': T(14, 14, 17) },
+    'land-road': { 'line-color': road, 'line-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)) },
+    'land-road-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff'), 'line-gap-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)), 'line-width': T(1.5, 1.5, 2.5) },
+    'land-road-label': { 'text-color': road, 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3) },
+    'land-town': {
+      'text-color': T(TOWN_COLOR, ['case', ['==', ['get', 'c'], 2], '#a9b4bd', '#e3e6e9'], '#000000'),
+      'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3), 'layout:text-size': T(townSizeExpr(0), townSizeExpr(0), townSizeExpr(3)),
+    },
+  };
 }
 
 // Keep screen on (Screen Wake Lock API)

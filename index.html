@@ -6,10 +6,12 @@
   <title>Hotspot Fishing Map</title>
   <meta name="description" content="Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.">
   <meta name="theme-color" content="#0b3d5c">
+  <script src="js/theme-boot.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/panel.css">
   <link rel="stylesheet" href="css/satellite.css">
@@ -60,7 +62,6 @@
     <!-- Day / Night theme switch goes here (theme redesign work); hidden while empty -->
     <div id="theme-slot" class="tm-group"></div>
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
-    <button id="btn-contrast" class="tm-item" aria-pressed="false"><span class="tm-ico">☀</span><span class="tm-txt">Sun mode<small>High contrast for bright sunlight</small></span></button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
   </div>
 

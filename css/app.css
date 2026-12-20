@@ -1,10 +1,4 @@
 :root {
-  --bg: #0b3d5c;
-  --fg: #ffffff;
-  --panel: rgba(255, 255, 255, 0.97);
-  --panel-fg: #10212b;
-  --accent: #ff7a00;
-  --muted: #5a6b75;
   --radius: 10px;
   /* Sizes. The defaults suit a phone or a small window; the @media blocks at the end of this file
      make them bigger on the tablet (landscape and portrait). Everything else reads these. */

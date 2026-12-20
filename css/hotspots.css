@@ -1,38 +1,30 @@
-/* Hot spot explanation cards (inside the tap info sheet) */
+/* Hot spot explanation cards (inside the tap info sheet). Colors from css/theme.css. */
+/* The left bar uses the hot spot heat colors, which mean the same thing in every theme. */
 .hs-card { border-left: 6px solid #3ddc4a; padding: 4px 0 4px 10px; margin: 10px 0; }
 .hs-card.hs-good { border-color: #ff8a00; }
 .hs-card.hs-very-good { border-color: #ff1a00; }
-.hs-card.hs-info { border-color: #5c6770; }
+.hs-card.hs-info { border-color: var(--text-3); }
 .hs-card h3 { margin: 4px 0; font-size: 1.1rem; }
 .hs-card p { margin: 5px 0; }
-.hs-badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #ffe0b2; color: #5a2d00; font-size: .8rem; vertical-align: middle; }
-.hs-conf { font-size: .8rem; color: #5a6b75; font-weight: 400; }
-.hs-small { font-size: .85rem; color: #5a6b75; }
-.hs-warn { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 6px 10px; }
-.hs-reg { background: #fff3cd; border-left: 4px solid #e0a800; padding: 6px 10px; font-size: .9rem; }
-.hs-rules { font-size: .85rem; border-top: 1px solid #d5dde2; padding-top: 6px; }
-.hs-rules a { color: #0a58a8; }
+.hs-badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-fg); font-size: .8rem; font-weight: var(--weight-strong); vertical-align: middle; }
+.hs-conf { font-size: .8rem; color: var(--text-2); font-weight: var(--weight-body); }
+.hs-small { font-size: .85rem; color: var(--text-2); }
+.hs-warn { background: var(--info-bg); border-left: 4px solid var(--info-line); padding: 6px 10px; border-radius: 0 6px 6px 0; }
+.hs-reg { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); padding: 6px 10px; font-size: .9rem; border-radius: 0 6px 6px 0; }
+.hs-rules { font-size: .85rem; border-top: var(--border-w) solid var(--border); padding-top: 6px; }
+.hs-rules a { color: var(--link); }
 .hs-more summary { cursor: pointer; font-size: .9rem; min-height: 36px; }
-body.hc .hs-badge { background: #ffff00; color: #000; }
-body.hc .hs-conf, body.hc .hs-small { color: #d0d0d0; }
-body.hc .hs-warn, body.hc .hs-reg { background: #222; color: #fff; }
-body.hc .hs-rules a { color: #7fd4ff; }
 
 /* Size, bag and season rules from FWC/NOAA (js/fishrules.js) */
-.fr { background: #f4f7f9; border: 1px solid #d5dde2; border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
+.fr { background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
 .fr-head { font-weight: 700; margin-bottom: 4px; }
 .fr-row { display: flex; gap: 8px; font-size: .92rem; margin: 3px 0; }
-.fr-k { flex: 0 0 4.2em; color: #5a6b75; font-weight: 600; }
-.fr-place { font-size: .85rem; font-weight: 600; margin-top: 6px; color: #2f3d45; }
+.fr-k { flex: 0 0 4.2em; color: var(--text-2); font-weight: var(--weight-strong); }
+.fr-place { font-size: .85rem; font-weight: var(--weight-strong); margin-top: 6px; color: var(--text); }
 .fr-badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .85rem; font-weight: 700; vertical-align: middle; }
-.fr-closed { background: #c62828; color: #fff; }
-.fr-open { background: #2e7d32; color: #fff; }
-.fr-stale { font-size: .85rem; color: #8a4b00; }
+.fr-closed { background: var(--danger); color: var(--danger-fg); }
+.fr-open { background: var(--success); color: var(--success-fg); }
+.fr-stale { font-size: .85rem; color: var(--warn-fg); }
 .fr-notice { font-size: .85rem; }
-.fr-disc { font-size: .8rem; color: #4a5a63; border-top: 1px solid #d5dde2; padding-top: 5px; margin-top: 6px; }
-.fr a, .fr-disc a { color: #0a58a8; }
-body.hc .fr { background: #111; border-color: #fff; color: #fff; }
-body.hc .fr-k, body.hc .fr-place, body.hc .fr-disc, body.hc .fr-stale { color: #fff; }
-body.hc .fr-closed { background: #ff3b30; color: #000; }
-body.hc .fr-open { background: #34c759; color: #000; }
-body.hc .fr a, body.hc .fr-disc a { color: #7fd4ff; }
+.fr-disc { font-size: .8rem; color: var(--text-2); border-top: var(--border-w) solid var(--border); padding-top: 5px; margin-top: 6px; }
+.fr a, .fr-disc a { color: var(--link); }

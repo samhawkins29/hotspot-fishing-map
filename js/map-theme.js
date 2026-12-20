@@ -1,0 +1,130 @@
+// Map colors per theme (Day / Night / Sunlight). The UI colors are in css/theme.css; this is the map's half.
+//
+// Day keeps the map exactly as it has always looked. Night dims and darkens the chart and photos so the
+// screen doesn't light up the cockpit, and swaps white label halos for dark ones. Sunlight makes lines
+// thicker, labels bigger and the chart crisper.
+//
+// The fishing colors (water temp, hot spots, cyan route, magenta ledge, blue Gulf Stream, reef dots) keep
+// the same hue in every theme so they mean the same thing; only casings, halos and brightness change.
+//
+// Layers are added at different times by different modules, so the table is applied again whenever the
+// style changes. A value is only set when it differs, so that never loops.
+
+import { getTheme } from './theme.js';
+
+const T = (day, night, sun = day) => ({ day, night, sun });
+
+// Halo/text pairs for labels drawn over the base map
+const HALO = T('#ffffff', '#111417', '#ffffff');
+const INK = T('#1a1a1a', '#e3e6e9', '#000000');
+
+// Night: the chart is inverted (white water turns near-black, black soundings turn light gray) and the
+// hues are turned back round so land stays tan-ish and the blue shallows stay blue.
+const CHART = {
+  'raster-brightness-min': T(0, 0.86, 0),
+  'raster-brightness-max': T(1, 0.07, 1),
+  'raster-hue-rotate': T(0, 180, 0),
+  'raster-saturation': T(0, -0.65, 0.2),
+  'raster-contrast': T(0, 0.05, 0.3),
+};
+const PHOTO = { 'raster-brightness-max': T(1, 0.62, 1), 'raster-contrast': T(0, 0, 0.15) };
+// Color layers on a dark map: a touch dimmer so they don't glow
+const OVERLAY = { 'raster-brightness-max': T(1, 0.85, 1) };
+
+export const MAP_THEME = {
+  bg: { 'background-color': T('#cfe3ee', '#0d1418', '#cfe3ee') },
+  chart: CHART,
+  'base-s2': PHOTO,
+  'base-naip': PHOTO,
+  'base-today': PHOTO,
+  depthshade: OVERLAY,
+  'sat-sst': OVERLAY,
+  'sat-chl': OVERLAY,
+  'sat-sarg': OVERLAY,
+  hotspots: OVERLAY,
+  inshore: OVERLAY,
+  'cobia-run': OVERLAY,
+
+  'hardbottom-line': { 'line-color': T('#4e342e', '#c8a99a', '#3e2723') },
+  'reefzones-line': { 'line-color': T('#ad1457', '#ff6fa8', '#880e4f') },
+  'contours-casing': { 'line-color': T('#ffffff', '#0d1418', '#ffffff') },
+
+  'structures-circle': {
+    'circle-stroke-color': T('#ffffff', '#0d1418', '#000000'),
+    'circle-stroke-width': T(['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5], ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6], 2.5),
+    'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
+      ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 5, 11, 8, 14, 11]),
+  },
+  'structures-label': {
+    'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16),
+  },
+  'tap-point': { 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
+  'me-dot': { 'circle-color': T('#1e88e5', '#4da3ff', '#0047c2'), 'circle-stroke-color': T('#ffffff', '#0d1418', '#ffffff') },
+  'me-acc': { 'fill-color': T('#1e88e5', '#4da3ff', '#0047c2') },
+
+  // waypoints from GPX
+  'gpx-label': { 'text-color': T('#0b1f2a', '#e3e6e9', '#000000'), 'text-halo-color': HALO, 'text-halo-width': T(2, 2, 3) },
+
+  // temperature breaks
+  'breaks-casing': { 'line-color': T('#000000', '#000000', '#000000') },
+  'breaks-label': {
+    'text-color': T('#000000', '#000000', '#000000'),
+    'text-halo-color': T(['case', ['get', 'key'], '#ffffff', '#ffe9a8'], ['case', ['get', 'key'], '#e3e6e9', '#f5d98a'], ['case', ['get', 'key'], '#ffffff', '#ffe9a8']),
+  },
+
+  // Gulf Stream: a lighter blue on the dark map so it stays visible; dark casing does the work on light maps
+  'gs-edge': { 'line-color': T('#4d7cff', '#7a9dff', '#2f5fe6') },
+  'gs-fill': { 'fill-color': T('#4d7cff', '#7a9dff', '#4d7cff') },
+  'gs-edge-casing': { 'line-color': T('#0a1a40', '#050b1c', '#000000') },
+
+  // trolling route: cyan with a dark casing reads on both
+  'route-casing': { 'line-color': T('#00222b', '#00151b', '#000000') },
+
+  // measure tool
+  'measure-line-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff') },
+  'measure-line': { 'line-color': T('#e65100', '#ff9a4d', '#c43e00') },
+  'measure-pts': { 'circle-stroke-color': T('#ffffff', '#111417', '#000000') },
+  'measure-labels': { 'text-color': INK, 'text-halo-color': HALO },
+
+  // top spot numbers: white chips with black rings on light maps, dark chips with white rings at night
+  'topspots-outline': { 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
+  'topspots-pts': { 'circle-color': T('#ffffff', '#1d1f22', '#ffffff'), 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
+  'topspots-pts-num': { 'text-color': T('#000000', '#ffffff', '#000000') },
+
+  // "filled" outline on the cloud-filled water temp
+  'sat-filled-line': { 'line-color': T('#111111', '#d0d4d8', '#000000') },
+  'sat-filled-label': { 'text-color': T('#111111', '#e3e6e9', '#000000'), 'text-halo-color': HALO },
+};
+
+function same(a, b) { return JSON.stringify(a ?? null) === JSON.stringify(b ?? null); }
+
+function applyTable(map, table, theme) {
+  for (const [id, props] of Object.entries(table)) {
+    if (!map.getLayer(id)) continue;
+    for (const [key, vals] of Object.entries(props)) {
+      const v = vals[theme] ?? vals.day;
+      const isLayout = key.startsWith('layout:');
+      const prop = isLayout ? key.slice(7) : key;
+      try {
+        const cur = isLayout ? map.getLayoutProperty(id, prop) : map.getPaintProperty(id, prop);
+        if (same(cur, v)) continue;
+        if (isLayout) map.setLayoutProperty(id, prop, v); else map.setPaintProperty(id, prop, v);
+      } catch { /* property not valid for this layer type */ }
+    }
+  }
+}
+
+/**
+ * themeMap(map, extra): keep the map in step with the theme. extra = more entries in the same shape
+ * (app.js passes its contour and road colors, which are built with its own helpers).
+ */
+export function themeMap(map, extra = {}) {
+  const table = { ...MAP_THEME, ...extra };
+  let queued = false;
+  const run = () => { queued = false; applyTable(map, table, getTheme()); };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+  map.on('styledata', queue);
+  document.addEventListener('themechange', run);
+  if (map.isStyleLoaded()) run(); else map.once('load', run);
+  return { refresh: run };
+}
