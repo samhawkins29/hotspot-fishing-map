@@ -24,11 +24,10 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 - [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
-- [#24](https://github.com/samhawkins29/hotspot-fishing-map/pull/24) Simpler UI: top bar is Layers, GPS readout, Me and a Tools dropdown (breaks, route, measure, Sun mode, GPS); Me merges GPS+Follow; GPS on by default; one on-map water-temp chip with age and °F scale (tap to fade); smaller reef dots zoomed out, obstructions hidden until zoom 10; route starts off; top spots card folded; no master hot-spots checkbox, one-row category chips; portrait start view; SW v13-ui-menu-1. Why: Samuel wanted fewer top-bar buttons and a simpler, less cluttered map.
 
 ## 2026-12-19
 
-### 9:45 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
+### 10:05 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
   US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
   census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
@@ -39,7 +38,7 @@ Move each one into its date below, with the merge time, when it merges.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
   already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
-  rest of the app. New builder `tools/build_land.py`. SW v23-land-1. Terms section 8 credits FDOT and USGS.
+  rest of the app. New builder `tools/build_land.py`. SW v24-land-1. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
   names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
   USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
@@ -47,6 +46,10 @@ Move each one into its date below, with the merge time, when it merges.
   it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
   reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
   names repeated from the chart; Samuel chose to fix those before merging.
+
+### 9:25 PM — Top bar: just Maps, Layers and Tools menus plus your coordinates ([#38](https://github.com/samhawkins29/hotspot-fishing-map/pull/38))
+- **What:** the top bar is now just **Maps**, **Layers** and **Tools** dropdowns plus the coordinates readout. Maps holds the base map choice (NOAA chart, Satellite, Today's NASA pass) with the "Chart on top" slider, and will pick up Roads and towns when that layer merges. Layers is the same layer and fish panel, minus the base map picker. Tools holds Temperature breaks, Trolling route, Save route as GPX (opens the route card at its Save buttons, with the terms line), Measure, GPS, Follow me, Sun mode, Keep screen on, Load my waypoints (GPX) and the Fishing rules reminder; a dot on Tools shows something in it is on. On phones the three buttons show an icon over a short label so the coordinates keep room; in tablet portrait the coordinates wrap to two lines instead of cutting off. Replaces PR 24's partial Tools menu, which was closed unmerged (its water-temp chip and default changes were not carried over). SW v23-three-menus-1.
+- **Why:** Samuel's screenshot showed a crowded bar (Layers, coordinates, Breaks, Route, Measure, GPS, Follow, Sun) and he asked for exactly three menus with only the coordinates beside them.
 
 ### 9:20 PM — Wahoo line settings: one-tap ⚙, real Home port off, short lines that work ([#40](https://github.com/samhawkins29/hotspot-fishing-map/pull/40))
 - **What:** a ⚙ button now sits on the route card's top row, so Line settings open in one tap (before, you had to open the card and then find the menu). "Show run out from port" became **Home port On/Off**: Off now really plans without the port, picking the best water on screen with no run out and no "Start near" (before, it only hid the dashed line and still bent the line toward the inlet). A short line length now finds 2+ stops close together instead of showing "1 stop · 0.0 nm" (and runs straight, with a note, when it's too short for S-turns), the Stops slider starts at 2, and a single spot says plainly that there's no line (GPX is off for it). With Home port off the line no longer re-plans as the boat moves. "Start near: My position" with no GPS fix says it is using the nearest inlet. The card no longer redraws while a picker is open or a slider is held, which could close the Android picker before the choice landed. Defaults unchanged. SW v22-route-settings-1.

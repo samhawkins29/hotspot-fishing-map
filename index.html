@@ -21,17 +21,32 @@
   <div id="map" aria-label="Map"></div>
 
   <header id="topbar">
-    <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel">☰ Layers</button>
-    <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
-    <div class="tb-right">
-      <button id="btn-breaks" class="tb-btn" aria-pressed="false" title="Show temperature breaks">〰 Breaks</button>
-      <button id="btn-route" class="tb-btn" aria-pressed="false" title="Show the automatic trolling route">➜ Route</button>
-      <span id="measure-slot"></span>
-      <button id="btn-gps" class="tb-btn" aria-pressed="false" title="Show my position">◎ GPS</button>
-      <button id="btn-follow" class="tb-btn" aria-pressed="false" title="Keep map centered on me">⇱ Follow</button>
-      <button id="btn-contrast" class="tb-btn" aria-pressed="false" title="High contrast for sunlight">☀ Sun</button>
+    <div class="tb-menus">
+      <button id="btn-maps" class="tb-btn" aria-expanded="false" aria-controls="maps-menu" aria-haspopup="true"><span class="tb-ico">🗺</span><span class="tb-lbl">Maps</span></button>
+      <button id="btn-layers" class="tb-btn" aria-expanded="false" aria-controls="layers-panel"><span class="tb-ico">☰</span><span class="tb-lbl">Layers</span></button>
+      <button id="btn-tools" class="tb-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true"><span class="tb-ico">🧰</span><span class="tb-lbl">Tools</span></button>
     </div>
+    <div id="gps-readout" class="readout" aria-live="polite">GPS off</div>
   </header>
+
+  <div id="maps-menu" class="tools-menu" role="menu" aria-label="Maps" hidden>
+    <div id="maps-choices" class="tm-group"></div>
+    <div id="maps-extra"></div>
+    <p id="maps-hint" class="tm-hint"></p>
+  </div>
+
+  <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
+    <button id="btn-breaks" class="tm-item" aria-pressed="false"><span class="tm-ico">〰</span>Temperature breaks</button>
+    <button id="btn-route" class="tm-item" aria-pressed="false"><span class="tm-ico">➜</span>Trolling route</button>
+    <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
+    <span id="measure-slot"></span>
+    <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
+    <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
+    <button id="btn-contrast" class="tm-item" aria-pressed="false"><span class="tm-ico">☀</span>Sun mode</button>
+    <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
+    <div id="gpx-slot" class="tm-gpx"></div>
+    <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
+  </div>
 
   <div id="sat-badge" class="sat-badge" hidden></div>
 
@@ -42,13 +57,6 @@
     </div>
     <div id="layer-list"></div>
     <div class="panel-section" id="sat-controls"></div>
-    <div class="panel-section" id="gpx-slot"></div>
-    <div class="panel-section">
-      <label class="row-toggle"><input type="checkbox" id="opt-wakelock"> Keep screen on</label>
-    </div>
-    <div class="panel-section">
-      <button id="btn-rules" class="wide-btn">Fishing rules reminder</button>
-    </div>
     <p class="small muted" id="data-info"></p>
   </aside>
 

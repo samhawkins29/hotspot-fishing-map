@@ -546,5 +546,10 @@ ${pts}
     get plan() { return plan; },
     get info() { return lastInfo; },
     gpxText: () => (plan ? gpxText() : null),
+    // Tools menu "Save route as GPX": open the route card at its Save buttons (the terms line sits right above them)
+    openSave() {
+      s.open = true; save(); renderCard(null, true);
+      cardEl?.querySelector('.rt-btns')?.scrollIntoView({ block: 'nearest' });
+    },
   };
 }
