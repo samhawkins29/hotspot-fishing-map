@@ -6,7 +6,7 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, tipsFor, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, MAX_FISH } from '../js/tripprep-engine.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
@@ -82,11 +82,40 @@ const fakeTips = {
 };
 const tf = tipsFor(fakeTips, 'wahoo', 'NE', 12).map((t) => t.claim);
 if (tf.join('|') !== 'ok|ok general') fail(`captain tips filter wrong: ${tf.join('|')}`);
+// zero trust for captains: with grades loaded, only use=true tips show
+const tg = tipsFor(fakeTips, 'wahoo', 'NE', 12, 4, { tips: { t1: { use: false, score: 10, grade: 'F' }, t2: { use: true, score: 45, grade: 'C' } } }).map((t) => t.claim);
+if (tg.join('|') !== 'ok general') fail(`graded captain tips filter wrong: ${tg.join('|')}`);
 try {
   const real = JSON.parse(readFileSync(new URL('../data/expert-tips.json', import.meta.url)));
   const n = ruleIds.reduce((a, id) => a + tipsFor(real, id, 'NE', 12).length, 0);
-  console.log(`captain tips: ${n} shown across all fish for NE in December`);
+  console.log(`captain tips: ${n} ungraded across all fish for NE in December`);
+  try {
+    const g = JSON.parse(readFileSync(new URL('../data/tip-grades.json', import.meta.url)));
+    const ng = ruleIds.reduce((a, id) => a + tipsFor(real, id, 'NE', 12, 4, g).length, 0);
+    console.log(`captain tips: ${ng} shown with zero-trust grades for NE in December`);
+  } catch { /* no grades */ }
 } catch { console.log('captain tips: data/expert-tips.json not present (optional)'); }
+
+// Forum/club tips (zero trust): only graded use=true, right region/month, best first
+const fakeCom = {
+  posters: [{ id: 'f', handle: 'reelguy' }], communities: [{ id: 'c', name: 'Club' }],
+  sources: [{ id: 's', community_id: 'c', url: 'https://example.org' }],
+  tips: [
+    { id: 'u1', poster_id: 'f', source_ids: ['s'], species: ['wahoo'], regions: ['NE'], months: [12], claim: 'good' },
+    { id: 'u2', poster_id: 'f', source_ids: ['s'], species: ['wahoo'], regions: ['NE'], months: [12], claim: 'ungraded' },
+    { id: 'u3', poster_id: 'f', source_ids: ['s'], species: ['wahoo'], regions: ['KEYS'], months: [], claim: 'keys' },
+    { id: 'u4', poster_id: 'f', source_ids: ['s'], species: ['wahoo'], regions: [], months: [], claim: 'general' },
+  ],
+};
+const fakeGrades = { tips: { u1: { use: true, score: 50, grade: 'C' }, u2: { use: false, score: 10, grade: 'F' }, u3: { use: true, score: 90, grade: 'A' }, u4: { use: true, score: 70, grade: 'B' } } };
+const af = anglerTipsFor(fakeCom, fakeGrades, 'wahoo', 'NE', 12).map((t) => t.claim);
+if (af.join('|') !== 'good|general') fail(`angler tips filter wrong: ${af.join('|')}`);
+try {
+  const com = JSON.parse(readFileSync(new URL('../data/community-tips.json', import.meta.url)));
+  const gr = JSON.parse(readFileSync(new URL('../data/tip-grades.json', import.meta.url)));
+  const n = ruleIds.reduce((a, id) => a + anglerTipsFor(com, gr, id, 'NE', 12).length, 0);
+  console.log(`angler tips: ${n} graded tips shown across all fish for NE in December`);
+} catch { console.log('angler tips: data/community-tips.json not present (optional)'); }
 
 // Sample: NE December wahoo + blackfin + sheepshead
 const s = buildRundown(kb, rules, { date: '2026-12-21', region: 'NE', fish: ['wahoo', 'blackfin_tuna', 'sheepshead'] });

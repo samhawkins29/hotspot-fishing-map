@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v39-captaintips-3';
+const VERSION = 'v40-angler-tips-3';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -93,6 +93,8 @@ const CORE_DATA = [
   'data/ramps-sea.bin',
   'data/tackle.json',
   'data/expert-tips.json',
+  'data/community-tips.json',
+  'data/tip-grades.json',
   'data/cobia-run.json',
   'data/cobia-run.png',
   'data/sat/manifest.json',
