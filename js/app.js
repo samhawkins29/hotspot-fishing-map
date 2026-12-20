@@ -28,6 +28,8 @@ import { mountThemeSwitch, getTheme } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
+import { initFloatPlan } from './floatplan.js';
+import { initChecklist } from './checklist.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -318,6 +320,7 @@ map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }),
 
 let basemap = null;
 let catchLog = null;
+let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
@@ -769,6 +772,7 @@ const views = initViews({
 function openViews() {
   closeMenus();
   ramps?.close();
+  closeTrip();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.open();
 }
@@ -788,8 +792,29 @@ $('#tm-ramps')?.addEventListener('click', () => {
   closeMenus();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.close();
+  closeTrip();
   ramps.open();
 });
+
+// Before you go (Tools): boat checklist and float plan. Both are sheets beside the rail, saved on the device.
+const floatPlan = initFloatPlan({
+  map,
+  getMyPosition: () => myPosition,
+  getRoute: () => (route?.item?.on ? route.plan : null),
+});
+const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
+tripSheets = [floatPlan, checklist];
+function closeTrip() { for (const t of tripSheets) t.close(); }
+function openTrip(sheet) {
+  closeMenus();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.close();
+  ramps.close();
+  closeTrip();
+  sheet.open();
+}
+$('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
+$('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus
@@ -804,6 +829,7 @@ function togglePanel(id, force) {
   if (show && PANELS[id]) {
     closeMenus();
     views.close();
+    closeTrip();
     for (const other of Object.keys(PANELS)) if (other !== id) togglePanel(other, false);
   }
   el.hidden = !show;
@@ -969,7 +995,7 @@ rail = initRail({
     const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
     showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
   },
-  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
 });
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));

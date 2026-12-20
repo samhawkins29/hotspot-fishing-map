@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/topspots.css">
   <link rel="stylesheet" href="css/catchlog.css">
   <link rel="stylesheet" href="css/rail.css">
+  <link rel="stylesheet" href="css/trip.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -51,6 +52,12 @@
   </div>
 
   <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
+    <p class="tm-head">Before you go</p>
+    <div id="trip-tools" class="tm-group">
+      <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
+      <button id="tm-floatplan" class="tm-item"><span class="tm-ico">📨</span>Float plan: tell someone ashore</button>
+    </div>
+    <p class="tm-head">On the water</p>
     <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
     <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
     <button id="btn-breaks" class="tm-item" aria-pressed="false"><span class="tm-ico">〰</span>Temperature breaks</button>

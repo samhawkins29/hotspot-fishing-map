@@ -44,6 +44,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
+| [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
@@ -57,7 +58,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA manifest, service worker
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards)
+           cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
@@ -78,6 +79,7 @@ node dev/hotspot-checks.mjs                     # engine sanity numbers
 node dev/route-check.mjs                        # route planner rules (wahoo band, floors, length)
 node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it's in season
 node dev/catchlog-check.mjs                     # catch log exports and merge tool
+node dev/trip-check.mjs                         # float plan message and boat checklist
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.

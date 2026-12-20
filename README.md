@@ -112,6 +112,11 @@ Coming next: draw-a-box offline download and install steps (step 4).
 
 `node dev/modifiers-check.mjs` checks each one through the real engine, worker and inshore map.
 
+## Before you go: boat checklist and float plan
+
+- **Tools > Boat checklist**: a Quick list (15 main items) or a Step by step sequence (32 steps, home to ramp to running out and back). Tap to tick; edit either list (add, take off, reorder). Gear the USCG or FWC require is marked. Saved on the device.
+- **Tools > Float plan**: fill in your contact, boat and crew once; the trip fills from the trolling route or the map. Email it or Text it opens your own mail or messages app with the plan written out, including what to do if you're late. "We're back safe" sends the all-clear. Nothing is sent by the app itself. Details: [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md). Checks: `node dev/trip-check.mjs`.
+
 ## Catch log ("Fish on!")
 
 - **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
