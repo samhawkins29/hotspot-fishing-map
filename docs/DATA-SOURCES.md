@@ -10,7 +10,8 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 | Nautical charts | NOAA Chart Display Service (WMS) | `gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer` | OK | Live from the browser, cached as viewed. The old `tileservice.charts.noaa.gov` is shut down. |
 | Depth grid and contours | SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`) corrected to 21,765 NOAA ENC chart soundings | `coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus`; soundings from ENC Direct `gis.charttools.noaa.gov/arcgis/rest/services/encdirect/` (enc_general/50, enc_coastal/61) | n/a | Prebuilt into `data/depth.bin`, `depth.json`, `contours.json` by `tools/build_bathy.py --soundings` and `tools/fetch_chart_soundings.py`. |
 | SST, latest | GOES-19 ABI-L2-SSTF (hourly, ~1 h lag) | `noaa-goes19.s3.amazonaws.com` | n/a | CI job |
-| SST, blend (cloud-free) | NOAA CoastWatch `noaacwBLENDEDsstDNDaily` (~2 day lag) | `coastwatch.noaa.gov/erddap/griddap` | **No CORS** | CI job |
+| SST, blend (cloud-free) | NOAA CoastWatch `noaacwBLENDEDsstDNDaily` (~2 day lag); when that can't be reached, NASA JPL MUR SST `jplMURSST41` (1 km, ~1 day lag) | `coastwatch.noaa.gov/erddap/griddap`; MUR on `coastwatch.pfeg.noaa.gov/erddap/griddap` | **No CORS** | CI job. Every ERDDAP dataset is tried on `coastwatch.noaa.gov` first, then on `coastwatch.pfeg.noaa.gov`. |
+| SST, latest: last gap-fill layer | The previous build's filled latest SST (live site `data/sat/sst_latest.bin` + `_age.bin`), cells up to 7 days old | `samhawkins29.github.io/hotspot-fishing-map/data/sat/` | n/a | CI job (`--prev`). Keeps the newest older clear readings, with their real age, when no NOAA gap-fill product is reachable. |
 | SST, single pass | `noaacwLEOACSPOSSTL3SnrtCDaily` | same | No CORS | Dataset gone since S-NPP retired (2026-11); kept as a fallback in code |
 | Chlorophyll | NOAA-21 VIIRS 750 m `noaacwN21VIIRSchlaNSWUSDaily`, else NOAA-20 4 km `noaacwN20VIIRSchlaDaily`; gaps from Sentinel-3A/B OLCI (`noaacwS3AOLCIchlaDaily`, `noaacwS3BOLCIchlaDaily`) | same | No CORS | CI job picks the freshest that answers |
 | Gulf Stream / Loop Current | NOAA CoastWatch near-real-time geostrophic currents from altimetry `noaacwBLENDEDNRTcurrentsDaily` (0.25°, ~2 day lag), edge snapped to the latest SST | `coastwatch.noaa.gov/erddap/griddap` | No CORS | CI job (`tools/gulf_stream.py`). The Navy (NAVOCEANO) north wall text at `ocean.weather.gov/gulf_stream_latest.txt` was not used: it comes out only about 3 weekdays a week and was 12 days old when checked on 2026-12-19. |
@@ -26,7 +27,7 @@ because NOAA moves and drops services without notice. Region covered: Florida pl
 
 ## Satellite data job (why there is no proxy)
 
-CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` redirects there), so the browser can't
+CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` passes many datasets through to it), so the browser can't
 read it directly. Instead of a proxy server:
 
 1. `.github/workflows/pages.yml` runs every 2 hours (and on every push to `main`).

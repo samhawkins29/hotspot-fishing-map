@@ -40,7 +40,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sst_breaks import breaks_geojson  # noqa: E402
 from gulf_stream import gulfstream_geojson  # noqa: E402
 
-ERDDAP = "https://coastwatch.noaa.gov/erddap/griddap"
+# CoastWatch ERDDAP servers, tried in order for each dataset. The main NOAA CoastWatch server
+# sometimes drops its whole dataset list for a day or more (Dec 20 2026: every dataset 404);
+# the West Coast node mirrors some of the same dataset IDs.
+ERDDAP_SERVERS = ["https://coastwatch.noaa.gov/erddap", "https://coastwatch.pfeg.noaa.gov/erddap"]
 GOES_BUCKET = "https://noaa-goes19.s3.amazonaws.com"
 SOUTH, NORTH, WEST, EAST = 23.5, 31.5, -88.5, -78.5
 
@@ -82,13 +85,41 @@ def http_get(url, dest=None, tries=3, timeout=180):
 # ---------------------------------------------------------------------------
 # ERDDAP helpers
 # ---------------------------------------------------------------------------
+_server_of = {}
+_times_of = {}
+
+
+def erddap_server(ds):
+    """First ERDDAP server that lists ds with at least one time step (cached per run)."""
+    if ds in _server_of:
+        return _server_of[ds]
+    last = None
+    for srv in ERDDAP_SERVERS:
+        try:
+            txt = http_get(f"{srv}/griddap/{ds}.csv0?time", tries=2).decode()
+            times = [t.strip() for t in txt.split("\n") if t.strip()]
+            if times:
+                _server_of[ds], _times_of[ds] = srv, times
+                if srv != ERDDAP_SERVERS[0]:
+                    log("  using", srv, "for", ds)
+                return srv
+            last = RuntimeError(f"{ds}: no time steps on {srv}")
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last or RuntimeError(f"{ds}: no ERDDAP server has it")
+
+
+def erddap_url(ds):
+    return f"{erddap_server(ds)}/griddap/{ds}"
+
+
 def erddap_times(ds):
-    txt = http_get(f"{ERDDAP}/{ds}.csv0?time").decode()
-    return [t.strip() for t in txt.split("\n") if t.strip()]
+    erddap_server(ds)
+    return _times_of[ds]
 
 
 def erddap_lat_desc(ds):
-    info = http_get(f"https://coastwatch.noaa.gov/erddap/info/{ds}/index.csv").decode()
+    info = http_get(f"{erddap_server(ds)}/info/{ds}/index.csv").decode()
     for line in info.split("\n"):
         if line.startswith("dimension,latitude,"):
             return "averageSpacing=-" in line
@@ -102,7 +133,7 @@ def erddap_grid(ds, var, t, stride, workdir, has_alt=False, lat_desc=False, extr
     alt = "[(0.0)]" if has_alt else ""
     sel = f"[({t})]{alt}{la}{lo}"
     q = ",".join(v + sel for v in (var,) + tuple(extra_vars))
-    url = f"{ERDDAP}/{ds}.nc?{urllib.parse.quote(q, safe='[]():,')}"
+    url = f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}"
     path = os.path.join(workdir, f"{ds}_{t[:10]}.nc")
     http_get(url, path, timeout=300)
     d = netCDF4.Dataset(path)
@@ -351,6 +382,23 @@ def enc_chl(a):
     return np.where(ok, np.clip(np.rint(v), 1, 65535), 0).astype("<u2")
 
 
+def previous_latest(base, shape, max_age_h=168):
+    """Last build's filled "latest" SST from the live site -> (values F, epoch seconds per cell).
+
+    Used as the last gap-fill layer, so a run that can't reach ACSPO or the cloud-free products
+    still shows the newest older clear readings (with their real age) instead of holes.
+    Cells older than max_age_h are dropped."""
+    m = json.loads(http_get(base + "manifest.json", tries=2))
+    if m.get("grids", {}).get("sst", {}).get("width") != shape[1] or m["grids"]["sst"].get("height") != shape[0]:
+        raise RuntimeError("previous build has a different SST grid")
+    it = m["products"]["sst_latest"]["items"][0]
+    v = np.frombuffer(http_get(base + it["file"], tries=2), "<u2").reshape(shape).astype("f4")
+    age = np.frombuffer(http_get(base + it["age"], tries=2), "u1").reshape(shape).astype("f8")
+    ok = (v > 0) & (age < 255) & (age <= max_age_h)
+    t0 = time_key(it["time"]).timestamp()
+    return np.where(ok, v / 100.0, np.nan), np.where(ok, t0 - age * 3600, np.nan), it["time"]
+
+
 def write(path, arr):
     arr.tofile(path)
     return os.path.basename(path)
@@ -376,6 +424,8 @@ def main():
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--goes-hours", type=int, default=12)
     ap.add_argument("--work", default="/tmp/satwork")
+    ap.add_argument("--prev", default="https://samhawkins29.github.io/hotspot-fishing-map/data/sat/",
+                    help="live data/sat URL: last build's latest SST is the final gap-fill layer ('' = off)")
     ap.add_argument("--skip", default="", help="comma list: goes,pass,blend,chl,gulfstream")
     a = ap.parse_args()
     skip = set(filter(None, a.skip.split(",")))
@@ -422,20 +472,33 @@ def main():
         except Exception as e:
             err("sst_pass", e)
 
-    # ---- daily blended SST ----
+    # ---- daily cloud-free SST: Geo-polar Blended, or MUR when that can't be reached ----
+    # (dataset, variable, stride onto the 0.02 deg grid, source label)
+    blend_sources = [
+        ("noaacwBLENDEDsstDNDaily", "analysed_sst", 1,
+         "NOAA Geo-polar Blended SST, 5 km (CoastWatch ERDDAP noaacwBLENDEDsstDNDaily)"),
+        ("jplMURSST41", "analysed_sst", 2,
+         "NASA JPL MUR SST, 1 km cloud-free analysis (CoastWatch ERDDAP jplMURSST41), "
+         "used because the Geo-polar Blended SST could not be reached"),
+    ]
     blend_days = []
+    blend_label = blend_sources[0][3]
     if "blend" not in skip:
-        try:
-            ds = "noaacwBLENDEDsstDNDaily"
-            times = erddap_times(ds)[-a.days:]
-            desc = erddap_lat_desc(ds)
-            for t in times:
-                got, lat, lon = erddap_grid(ds, "analysed_sst", t, 1, a.work, lat_desc=desc)
-                sst, units = got["analysed_sst"]
-                blend_days.append((t, regrid_nearest(to_f(sst, units), lat, lon, slat, slon)))
-                log("Blended", t)
-        except Exception as e:
-            err("sst_blend", e)
+        for ds, var, stride, label in blend_sources:
+            try:
+                times = erddap_times(ds)[-a.days:]
+                desc = erddap_lat_desc(ds)
+                got_days = []
+                for t in times:
+                    got, lat, lon = erddap_grid(ds, var, t, stride, a.work, lat_desc=desc)
+                    sst, units = got[var]
+                    got_days.append((t, regrid_nearest(to_f(sst, units), lat, lon, slat, slon)))
+                    log("Cloud-free", ds, t, int(np.isfinite(got_days[-1][1]).sum()), "cells")
+                if got_days:
+                    blend_days, blend_label = got_days, label
+                    break
+            except Exception as e:
+                err(f"sst_blend {ds}", e)
 
     # Write sst_pass with gap fill from up to 2 earlier days
     if pass_days:
@@ -458,7 +521,7 @@ def main():
             tag = t[:10].replace("-", "")
             items.append({"date": t[:10], "time": t, "file": write(f"{a.out}/sst_blend_{tag}.bin", enc_sst(v))})
         manifest["products"]["sst_blend"] = {"label": "Cloud-free blend (daily)", "kind": "sst", "items": items,
-                                             "source": "NOAA Geo-polar Blended SST, 5 km (CoastWatch ERDDAP noaacwBLENDEDsstDNDaily)"}
+                                             "source": blend_label}
 
     # ---- GOES hourly latest ----
     latest = None
@@ -475,12 +538,27 @@ def main():
                         layers.append((pass_days[-2][1], time_key(pass_days[-2][0]).timestamp()))
                 if blend_days:
                     layers.append((blend_days[-1][1], time_key(blend_days[-1][0]).timestamp()))
+                prev_used = False
+                if a.prev:
+                    try:
+                        pv, pt, ptime = previous_latest(a.prev, g.shape)
+                        layers.append((pv, pt))
+                        prev_used = bool(np.isfinite(pv).any())
+                        log("previous latest", ptime, int(np.isfinite(pv).sum()), "cells")
+                    except Exception as e:  # noqa: BLE001
+                        log("previous latest not available", e)
                 vf, age = fill_from(g, gt, ref, layers)
+                fills = (["ACSPO"] if pass_days else []) + (
+                    [("MUR" if "MUR" in blend_label else "Blended SST")] if blend_days else [])
+                if prev_used and np.isnan(fill_from(g, gt, ref, layers[:-1])[0]).sum() > np.isnan(vf).sum():
+                    fills.append("earlier clear readings (up to 7 days)")
+                goes_label = "NOAA GOES-19 ABI hourly SST (NOAA Open Data on AWS), " + (
+                    "gaps filled from " + " and ".join(fills) if fills else "no gap fill this run")
                 latest = vf
                 latest_age = age
                 manifest["products"]["sst_latest"] = {
                     "label": "Latest (hourly)", "kind": "sst",
-                    "source": "NOAA GOES-19 ABI hourly SST (NOAA Open Data on AWS), gaps filled from ACSPO and Blended SST",
+                    "source": goes_label,
                     "items": [{"date": newest.strftime("%Y-%m-%d"), "time": newest.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                "file": write(f"{a.out}/sst_latest.bin", enc_sst(vf)),
                                "age": write(f"{a.out}/sst_latest_age.bin", age.astype("u1")),
@@ -550,7 +628,7 @@ def main():
                     lo = f"[({WEST - pad}):1:({EAST + pad})]"
                     q = ",".join(f"{v}[({t})]{la}{lo}" for v in ("u_current", "v_current"))
                     path = os.path.join(a.work, "currents.nc")
-                    http_get(f"{ERDDAP}/{ds}.nc?{urllib.parse.quote(q, safe='[]():,')}", path, timeout=300)
+                    http_get(f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}", path, timeout=300)
                     d = netCDF4.Dataset(path)
                     u = np.ma.filled(d["u_current"][:].astype("f8"), np.nan).reshape(d["u_current"].shape[-2:])
                     v = np.ma.filled(d["v_current"][:].astype("f8"), np.nan).reshape(d["v_current"].shape[-2:])
