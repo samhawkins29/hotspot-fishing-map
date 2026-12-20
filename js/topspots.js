@@ -71,6 +71,12 @@ export function initTopSpots(map, opts) {
   const { hotspots, cardEl, onPick } = opts;
   let shown = [];
   let open = true;
+  // X hides the card down to a small "Top spots" chip; tap the chip to bring it back.
+  // Remembered on this device so it stays out of the way until you want it.
+  const HIDE_KEY = 'hotspot.topspots.hidden.v1';
+  let hidden = false;
+  try { hidden = localStorage.getItem(HIDE_KEY) === '1'; } catch {}
+  const setHidden = (v) => { hidden = v; try { localStorage.setItem(HIDE_KEY, v ? '1' : '0'); } catch {} renderCard(); };
 
   function ensureLayers() {
     if (!map.getSource(PTS)) map.addSource(PTS, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -144,8 +150,14 @@ export function initTopSpots(map, opts) {
     if (!active) return;
     const fishNames = hotspots.selected.map((id) => hotspots.species.find((s) => s.id === id)?.common_name).filter(Boolean);
     const title = fishNames.length === 1 ? fishNames[0] : `${fishNames.length} fish`;
+    cardEl.classList.toggle('is-hidden', hidden);
+    if (hidden) {
+      cardEl.innerHTML = `<button type="button" class="ts-show" aria-label="Show top spots for ${esc(title)}">★ Top spots</button>`;
+      return;
+    }
     const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ');
-    let h = `<button type="button" class="ts-toggle" aria-expanded="${open}">★ Top spots: ${esc(title)}</button>
+    let h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}">★ Top spots: ${esc(title)}</button>
+      <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>
       <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
     if (open) {
@@ -172,6 +184,8 @@ export function initTopSpots(map, opts) {
   }
 
   cardEl?.addEventListener('click', (e) => {
+    if (e.target.closest('.ts-close')) { setHidden(true); return; }
+    if (e.target.closest('.ts-show')) { open = true; setHidden(false); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;
@@ -204,5 +218,5 @@ export function initTopSpots(map, opts) {
   map.on('moveend', () => { if (hotspots.selected.length) pickVisible(); });
   opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(); else renderCard(); });
 
-  return { update, get spots() { return shown; } };
+  return { update, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; } };
 }
