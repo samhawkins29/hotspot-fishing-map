@@ -27,6 +27,7 @@ import { INLETS } from './inlets.js';
 import { mountThemeSwitch, getTheme } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
+import { initRamps } from './ramps.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
 showSafetyNote();
@@ -767,9 +768,28 @@ const views = initViews({
 });
 function openViews() {
   closeMenus();
+  ramps?.close();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
   views.open();
 }
+
+// Best ramp (Tools > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
+const ramps = initRamps({
+  map, hotspots: () => hotspots, beforeLayerId: 'tap-point',
+  async showFish(id) {
+    if (!hotspots) return;
+    await hotspots.setSelected([id]);
+    hotspots.item.setOn(true);
+    buildPanel();
+    syncQuick();
+  },
+});
+$('#tm-ramps')?.addEventListener('click', () => {
+  closeMenus();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.close();
+  ramps.open();
+});
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus
@@ -949,7 +969,7 @@ rail = initRail({
     const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
     showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
   },
-  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); },
 });
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
@@ -1316,4 +1336,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps };

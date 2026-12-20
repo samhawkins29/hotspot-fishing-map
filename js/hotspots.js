@@ -371,6 +371,16 @@ export async function initHotspots(map, opts = {}) {
       if (!r || !state.selected.size || !state.on) return null;
       return { grid: GRID, score: r.score, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
     },
+    /** Score fish over all of Florida without changing the map (Tools > Best ramp). Returns { score, ids } or null. */
+    async scoreOnly(ids, month = state.month) {
+      const ok = ids.filter((id) => C.byId[id] && !C.byId[id].infoOnly);
+      if (!ok.length) return null;
+      if (!inputsLoaded) await pushInputs();
+      const res = await call({ type: 'score', ids: ok, month });
+      return { score: res.score, ids: res.ids };
+    },
+    /** Fish group id (offshore_pelagic, coastal_pelagic, reef_bottom, inshore). */
+    groupOf(id) { return C.byId[id]?.group || null; },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },
     toggleSpecies(id, v) {
       if (!C.byId[id]) return;

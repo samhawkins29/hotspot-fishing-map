@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v31-themes-1';
+const VERSION = 'v32-ramps-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -57,6 +57,8 @@ const SHELL_FILES = [
   'js/theme-boot.js',
   'js/map-theme.js',
   'js/icons.js',
+  'js/ramps.js',
+  'js/ramps-engine.js',
   'js/watermask.js',
   'css/hotspots.css',
   'manifest.webmanifest',
@@ -81,6 +83,8 @@ const CORE_DATA = [
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
   'data/inshore/index.json',
+  'data/ramps.json',
+  'data/ramps-sea.bin',
   'data/cobia-run.json',
   'data/cobia-run.png',
   'data/sat/manifest.json',

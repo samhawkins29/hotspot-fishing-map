@@ -180,3 +180,34 @@ button { font: inherit; }
 .vw-undo { min-height: var(--touch-sm); padding: 0 14px; border: 2px solid currentColor; border-radius: var(--radius); background: transparent; color: var(--toast-fg); font-weight: 700; cursor: pointer; }
 @media (max-width: 640px) { .vw-grid { grid-template-columns: 1fr; } }
 
+/* Best ramp sheet (Tools > Best ramp) — same look as Map views, theme tokens for Day/Night/Sunlight */
+.rp-scope { display: flex; gap: 8px; margin: 4px 0 10px; }
+.rp-scope button, .rp-fish, .rp-btn {
+  min-height: var(--touch); padding: 0 14px; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.rp-scope button { flex: 1; }
+.rp-scope button[aria-pressed="true"], .rp-fish.on, .rp-wash[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-fg); }
+.rp-search { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+.rp-fishes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rp-fish { padding: 0 12px; font-weight: var(--weight-body); }
+.rp-more { margin-bottom: 8px; }
+.rp-more summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: var(--weight-strong); }
+.rp-results h3 { margin: 14px 0 6px; }
+.rp-top { padding: 10px 48px 10px 12px; border-left: 5px solid var(--info-line); background: var(--info-bg); border-radius: var(--radius); }
+.rp-card { border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+.rp-head { display: flex; gap: 10px; align-items: flex-start; }
+.rp-head b { font-size: 1.05rem; display: block; }
+.rp-rank { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.rp-where, .rp-muted, .rp-sum { color: var(--text-2); }
+.rp-where { font-size: .85rem; }
+.rp-why { list-style: none; padding: 0; margin: 8px 0 4px; display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.rp-good { color: var(--success); font-weight: var(--weight-strong); }
+.rp-warn { color: var(--warn-fg); background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: 2px 6px; font-weight: var(--weight-strong); }
+.rp-sum { font-size: .8rem; margin: 4px 0; }
+.rp-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.rp-show { border-color: var(--accent); color: var(--accent); }
+.rp-busy, .rp-none { padding: 8px 0; font-weight: var(--weight-strong); }
+.rp-foot { margin-top: 12px; }
+.rp-banner span { flex: 1; }

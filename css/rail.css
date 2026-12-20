@@ -108,8 +108,8 @@ a.tm-item { text-decoration: none; }
 .srch-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .srch-empty { color: var(--row-hint); padding: 8px 2px; }
 
-/* Map views sheet opens beside the rail like the other panels */
-#views-sheet {
+/* Map views and Best ramp sheets open beside the rail like the other panels */
+#views-sheet, #ramps-sheet {
   left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
   max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
 }
@@ -156,7 +156,7 @@ a.tm-item { text-decoration: none; }
   .readout .ro-pos { font-size: .92rem; }
   .readout .ro-nav { font-size: .78rem; }
   .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
-  #views-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+  #views-sheet, #ramps-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
 /* Phone on its side: short screen, slim rail buttons */
 @media (max-height: 500px) and (orientation: landscape) {

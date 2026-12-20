@@ -1,0 +1,52 @@
+{
+ "note": "Washdown (boat rinse) and fish-cleaning stations are not in the FWC ramp inventory or in any county GIS layer we could find (checked Dec 2026: FWC inventory and boating guides, Jacksonville, St. Johns, Manatee, Pinellas, Hillsborough, Palm Beach, Collier). Only ramps whose official page says so are listed here. Everything else shows as 'not listed'. Add washdown only with a government or park page that says it. 'fix' corrects an FWC field, 'closed_until' and 'status_note' cover closures the FWC inventory hasn't caught yet; each needs a source.",
+ "checked": "2026-12-20",
+ "ramps": [
+  {
+   "fwc_id": "BV47590RA",
+   "name": "Freddie Patrick Park (Port Canaveral Recreational Boat Launching Facility)",
+   "washdown": true,
+   "fish_cleaning": true,
+   "source": "https://www.portcanaveral.com/recreation/boat-ramps",
+   "note": "Canaveral Port Authority: 'eight slips, two pavilions, fish-cleaning tables, restrooms, a boat rinse station'. Page says it is next to Jetty Park; FWC record at 300 Christopher Columbus Dr is the ramp next to Jetty Park."
+  },
+  {
+   "fwc_id": "BV00709HY",
+   "name": "Rodney S. Ketcham Park",
+   "washdown": null,
+   "fish_cleaning": true,
+   "source": "https://www.portcanaveral.com/recreation/boat-ramps",
+   "note": "Canaveral Port Authority lists fish cleaning stations; no rinse station mentioned."
+  },
+  {
+   "fwc_id": "IR00088RC",
+   "name": "Sebastian Inlet State Park - Coconut Point Boat Ramp",
+   "washdown": null,
+   "fish_cleaning": true,
+   "source": "https://www.floridastateparks.org/index.php/parks-and-trails/sebastian-inlet-state-park/experiences-amenities",
+   "note": "Florida State Parks lists a fish cleaning station in the park (exact spot not given)."
+  },
+  {
+   "fwc_id": "WK10048YC",
+   "name": "Mashes Sands Park Boat Ramp",
+   "fix": {
+    "RestroomType": "Portable Toilet"
+   },
+   "source": "https://mywakulla.com/departments/parks/mashes_sands.php",
+   "note": "Wakulla County lists a mobile restroom (FWC inventory says flush)."
+  },
+  {
+   "fwc_id": "SR00043NL",
+   "name": "Oriole Beach Public Boat Ramp",
+   "closed_until": "2027-02-20",
+   "source": "https://www.fox10tv.com/2026/08/23/nw-florida-boat-ramp-close-monday-several-months/",
+   "note": "Closed for work from Aug 24, 2026 to about Feb 20, 2027."
+  },
+  {
+   "fwc_id": "OL00008CW",
+   "name": "Joe's Bayou Boat Launch",
+   "status_note": "Joe's Bayou park construction runs Sept 2025 to about Feb 2027. Check the City of Destin before you go.",
+   "source": "https://www.getthecoast.com/joes-bayou-project-timeline-unveiled-construction-expected-to-start-september/"
+  }
+ ]
+}
