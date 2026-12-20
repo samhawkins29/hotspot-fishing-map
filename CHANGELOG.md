@@ -11,7 +11,6 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- Phone bottom bar tidy (PR pending): on a phone held upright the five main buttons and Me now share the bar's width evenly, the half-hidden "+ Pin" button is gone from the bar ("Pin buttons to the bar" is in the Me menu instead, on every screen), and the Me label lines up with the others. SW v30-phonebar-1. Why: the design thread spotted a clipped "+ Pin" sliver beside Me and a low Me label on iPhone.
 - Keep the last good satellite image (PR pending): when a NOAA download fails, every satellite layer (water temperature, chlorophyll, Gulf Stream, weedlines) keeps showing the last good image, labeled "out of date" with its date and age, instead of disappearing or saying "no recent image". The 2-hour data job now keeps a copy of each build (GitHub Actions cache) and restores from it when the live site has lost a layer too. Weedlines: the 1-day satellite product is used first (the 3- and 7-day products pile up sensor noise), a pixel must beat the scene's own noise level, specks under 4 pixels are dropped, and a scene with more than 5% "weed" is thrown out as noisy; old weed images are shown but not used for scores. SW v20-lastgood-1. Why: Samuel saw "no recent image" for weedlines after CoastWatch went down, and the first weed image (Dec 18) flagged about a third of clear water as weed, which was noise.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
@@ -27,6 +26,12 @@ Move each one into its date below, with the merge time, when it merges.
 - [#28](https://github.com/samhawkins29/hotspot-fishing-map/pull/28) Gulf Stream layer: today's Gulf Stream (Loop Current in the Gulf) as a light blue band with edges and flow arrows, on by default under Layers > Water, rebuilt every 2 hours. Band from NOAA altimetry currents (about 1 kt+); where the latest SST shows a warm wall the edge snaps to it and is drawn bold, otherwise dashed. Tap for speed and direction. Display only, no hot spot bonus. SW v15-gulfstream-1. Why: Samuel wanted the Gulf Stream marked on the map, following its daily position, drawn cleanly.
 
 ## 2026-12-19
+
+### 10:26 PM — Phone bottom bar tidy ([#46](https://github.com/samhawkins29/hotspot-fishing-map/pull/46))
+
+On a phone held upright the five main buttons and Me now share the bar's width evenly, the half-hidden "+ Pin" button is gone from the bar ("Pin buttons to the bar" is in the Me menu instead, on every screen), and the Me label lines up with the others. SW v30-phonebar-1.
+
+**Why:** the design thread spotted a clipped "+ Pin" sliver beside Me and a low Me label on iPhone.
 
 ### 10:15 PM — Catch log, "Fish on!" ([#43](https://github.com/samhawkins29/hotspot-fishing-map/pull/43))
 - **What:** **Tools > Fish on! Log a catch** (or **Log a catch here** on any tap card) logs a fish with one tap on big fish buttons. It saves the species, time and spot (GPS, or the reef, wreck or waypoint you tapped) and fills in the conditions by itself: depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish at that spot. Kept/released, count, length and notes are optional; a mis-tap has Undo. Stored on the device, works offline, yellow dots on the map. **My catches** sends a catch file to the shared Google Drive folder, or saves CSV or GPX (GPX carries the not-for-navigation line). `tools/merge_catches.py` merges Samuel's and Ben's files and writes a hot spot check report. New docs/CATCH-LOG.md (record format, Drive workflow, and the open pre-launch item on collecting catches from other users with its privacy and consent questions); terms privacy section updated. SW v29-catchlog-1.
