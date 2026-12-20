@@ -16,6 +16,7 @@ from independent posters or captains, and later the catch log. A poster's grade
 (from their OTHER tips) carries into each of their tips. Full method and the
 reasoning behind each number: docs/TIP-TRUST.md. Grades never change scoring.
 """
+import re
 import datetime
 import json
 import os
@@ -113,7 +114,19 @@ def independent(a, b, posters, sources):
         return False
     if set(a.get("source_ids", [])) & set(b.get("source_ids", [])):
         return False  # same article/thread quoting both: not independent
+    ua = {norm_url(sources[s].get("url")) for s in a.get("source_ids", []) if s in sources} - {""}
+    ub = {norm_url(sources[s].get("url")) for s in b.get("source_ids", []) if s in sources} - {""}
+    if ua & ub:
+        return False  # same page under two source ids (e.g. one article filed twice)
     return True
+
+
+def norm_url(u):
+    """Compare pages, not spellings: drop scheme, www., query, fragment and trailing slash."""
+    u = re.sub(r"^https?://", "", str(u or "").strip().lower())
+    u = re.sub(r"^www\.", "", u)
+    u = re.split(r"[?#]", u)[0]
+    return u.rstrip("/")
 
 
 def science(t, species):
