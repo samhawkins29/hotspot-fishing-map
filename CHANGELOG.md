@@ -33,8 +33,8 @@ Move each one into its date below, with the merge time, when it merges.
   census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
   appear as you zoom in. Roads are muted slate grays with a white edge so they read clearly but never compete with the
   colored fishing layers, and reef, hot spot and break labels always win over town labels. Sun mode makes roads
-  darker and thicker and town names bigger. On by default as "Roads and towns" in the Maps menu, with the usual on/off and
-  fade. Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
+  darker and thicker and town names bigger. On by default as "Roads and towns" in the Maps menu, with an on/off switch.
+  Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
   already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
