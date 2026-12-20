@@ -11,6 +11,18 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- Layer back-check fixes (PR pending, 2026-12-20): (1) inshore hot spots drew nothing anywhere on screen when the view
+  touched Georgia, Alabama or inland river cells outside every region (Fernandina, Ponce Inlet, Mosquito Lagoon, far west
+  Panhandle); those cells are now skipped instead of crashing the layer. (2) The trolling route no longer draws a stray
+  line (0 nm, or 80-200 nm to a random break) when no fish is picked, as Samuel's PR 7 rule says. (3) Fish list and Top
+  spots card say "Closed to keeping now: release only" for fish whose harvest is closed where you are looking (gag, red
+  porgy, tilefish, snook...), from the daily FWC/NOAA rules, or "Closed to keeping in <month>" when planning another month
+  from the closed-season calendar; the tap card also shows the month's closed-season note when you plan ahead. (4) The
+  Gulf Stream card no longer says "newer downloads failed" when the NOAA current map is its normal 2-3 days old; the
+  layer hint says "Latest position" instead of "Today's". (5) Wreck descriptions cleaned: "non-dangerous wreck (test)"
+  (333) and "any portion of h" (297, now "hull"). SW v22-layer-backcheck-1.
+  Why: Samuel's captain-style back-check of every map layer (findings in project files
+  hotspots/layer-backcheck-2026-12-20/) found these as clear bugs that send people to the wrong place or hide good water.
 - Keep the last good satellite image (PR pending): when a NOAA download fails, every satellite layer (water temperature, chlorophyll, Gulf Stream, weedlines) keeps showing the last good image, labeled "out of date" with its date and age, instead of disappearing or saying "no recent image". The 2-hour data job now keeps a copy of each build (GitHub Actions cache) and restores from it when the live site has lost a layer too. Weedlines: the 1-day satellite product is used first (the 3- and 7-day products pile up sensor noise), a pixel must beat the scene's own noise level, specks under 4 pixels are dropped, and a scene with more than 5% "weed" is thrown out as noisy; old weed images are shown but not used for scores. SW v20-lastgood-1. Why: Samuel saw "no recent image" for weedlines after CoastWatch went down, and the first weed image (Dec 18) flagged about a third of clear water as weed, which was noise.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an

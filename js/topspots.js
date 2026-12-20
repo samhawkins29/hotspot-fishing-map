@@ -151,6 +151,9 @@ export function initTopSpots(map, opts) {
     if (open) {
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
+      const c0 = map.getCenter();
+      const closed = opts.closedNote?.(hotspots.selected, c0.lng, c0.lat);
+      if (closed) h += `<p class="ts-note ts-closed">${esc(closed)}</p>`;
       if (!shown.length && hint) { /* the zoom-in hint says it all */ }
       else if (!shown.length) {
         const c = map.getCenter();

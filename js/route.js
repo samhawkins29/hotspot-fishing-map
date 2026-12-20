@@ -104,11 +104,14 @@ export function initRoute(map, opts) {
   const WAHOO_DEFAULT = { lo: 120, hi: 300, prefLo: 150, prefHi: 250, leg: 110, id: 'wahoo', who: 'wahoo' };
   legOf.set(120, 110);
 
-  /** The route is only for trolled fish: hidden when every picked fish is a bottom, reef or inshore fish. */
+  /** The route is only for trolled fish: hidden when no fish is picked or every picked fish is a bottom, reef or inshore fish. */
   function trolled() {
     const hs = getHotspots();
     const picked = hs?.scoreGrid?.() ? (hs.selected || []) : [];
-    if (!picked.length || !hs.isTrolled) return { ok: true, ids: picked };
+    // owner's rule (PR 7): no line until a trolled fish is picked; with nothing picked it used to draw a
+    // stray 0 nm or 100+ nm wahoo line to a random break
+    if (!picked.length) return { ok: false, ids: [] };
+    if (!hs.isTrolled) return { ok: true, ids: picked };
     const ids = picked.filter((id) => hs.isTrolled(id));
     return { ok: ids.length > 0, ids };
   }

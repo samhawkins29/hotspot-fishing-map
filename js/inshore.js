@@ -244,6 +244,9 @@ export async function initInshore(map, opts) {
     // federal restricted areas (e.g. Naval Station Mayport): never a hot spot
     if (pre ? pre.blocked : restrictedAt(lon, lat)) return null;
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
+    // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
+    // instead of throwing, which used to stop every inshore cell in view from drawing
+    if (reg == null || !sp.season?.[reg]) return null;
     // inshore-only season by region (e.g. most flounder leave the creeks for the ocean in winter
     // while the offshore layer still shows them), else the rules-file season
     const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg][month - 1]) || 0;

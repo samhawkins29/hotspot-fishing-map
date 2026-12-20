@@ -228,7 +228,8 @@ export async function initHotspots(map, opts = {}) {
       }
       h += modNotesHTML(p.notes);
       if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
-      if (!rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month); // FWC rules box already shows open/closed
+      // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
+      if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month);
       h += speciesNotesHTML(r.id, state.month);
       h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
       h += '</div>';
