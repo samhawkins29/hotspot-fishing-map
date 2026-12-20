@@ -1,9 +1,14 @@
 // Map views: one tap sets the map up for a kind of fishing (which base map, which layers, which fish),
 // plus views the user saves themselves (kept in localStorage, so they work offline).
 //
-// initViews({ capture, apply, hotspots, onOpen? }) -> { open(), close() }
+// initViews({ capture, apply, restore, hotspots, onOpen? }) -> { open(), close(), isActive(kind, id) }
 //   capture() -> state                 current map setup (see app.js viewState)
-//   apply(state, { camera })           set the map to a state; layers missing from state are left alone
+//   apply(state, { camera, restore })  set the map to a state; layers missing from state are left alone
+//   restore(before, after, now)        what to put back when a view is turned off (js/restore.js)
+//   onChange()                         a view turned on or off (app.js lights up pinned views on the bar)
+//
+// Views turn on and off like the other tools: tap a view that is on (its card, its pin on the bar, or Search) and the
+// map goes back to how it was before, except for anything you changed yourself since.
 //   hotspots() -> hotspots controller  (or null) for picking fish that are in season where the map is
 //
 // State: { basemap, overlay, layers: { id: { on, opacity? } }, species: [ids] | null, camera?: { center, zoom } }
@@ -12,6 +17,7 @@
 // trolling library: see docs/VIEWS.md for the reasoning behind every preset.
 
 const STORE_KEY = 'hotspot.views.v1';
+const ACTIVE_KEY = 'hotspot.views.active.v1'; // the view that is on: { kind, id, before, after }
 const MAX_SAVED = 30;
 
 // Every layer a preset controls. Layers not listed here (waypoints, cloud-filled outline) are never touched.
@@ -118,11 +124,18 @@ function summary(state, hs) {
   return { base: BASE_LABELS[state.basemap] || 'Chart', on, fish };
 }
 
-export function initViews({ capture, apply, hotspots, map, pins = null }) {
+export function initViews({ capture, apply, restore = null, hotspots, map, pins = null, onChange = null }) {
   // pins (optional, js/rail.js): { isPinned(kind, id), toggle({ kind, id, label, icon }) } -> a "+" on each card pins it to the rail
   const pinBtn = (kind, id, label, icon) => (pins ? `<button type="button" class="vw-pin" data-pin-kind="${esc(kind)}" data-pin-id="${esc(id)}" data-pin-label="${esc(label)}" data-pin-icon="${esc(icon)}" aria-pressed="${!!pins.isPinned(kind, id)}" aria-label="${pins.isPinned(kind, id) ? 'Unpin' : 'Pin'} ${esc(label)} to the side bar">${pins.isPinned(kind, id) ? '📌' : '+'}</button>` : '');
   let saved = loadSavedViews();
   let undoState = null;
+  let active = (() => { try { const a = JSON.parse(localStorage.getItem(ACTIVE_KEY)); return a && a.kind && a.id && a.before && a.after ? a : null; } catch { return null; } })();
+  function setActive(a) {
+    active = a;
+    onChange?.();
+    try { if (a) localStorage.setItem(ACTIVE_KEY, JSON.stringify(a)); else localStorage.removeItem(ACTIVE_KEY); } catch { /* storage blocked */ }
+  }
+  const isActive = (kind, id) => !!active && active.kind === kind && active.id === id;
   let armedDelete = null;
   let toastTimer = null;
 
@@ -145,8 +158,9 @@ export function initViews({ capture, apply, hotspots, map, pins = null }) {
     const fish = p.fish.none ? 'No fish hot spots'
       : p.fish.group || p.fish.inSeason ? 'Fish: the ones in season here'
         : `Fish: ${p.fish.pick.map((id) => hotspots()?.speciesName(id) || id).join(', ')}`;
-    return `<div class="vw-card-wrap"><button type="button" class="vw-card" data-preset="${esc(p.id)}">
-      <b>${esc(p.title)}</b>
+    const on = isActive('preset', p.id);
+    return `<div class="vw-card-wrap"><button type="button" class="vw-card${on ? ' is-on' : ''}" data-preset="${esc(p.id)}" aria-pressed="${on}">
+      <b>${esc(p.title)}</b>${on ? '<span class="vw-on">On · tap to turn off</span>' : ''}
       <span class="vw-why">${esc(p.why)}</span>
       <span class="vw-what">${esc(s.base)} · ${esc(s.on.join(', ') || 'no layers')} · ${esc(fish)}</span>
     </button>${pinBtn('preset', p.id, PRESET_SHORT[p.id] || p.title, PRESET_ICONS[p.id] || '▦')}</div>`;
@@ -158,8 +172,8 @@ export function initViews({ capture, apply, hotspots, map, pins = null }) {
     const fish = s.fish.length ? ` · ${s.fish.join(', ')}` : '';
     const armed = armedDelete === v.id;
     return `<div class="vw-mine-row">
-      <div class="vw-card-wrap" style="flex:1"><button type="button" class="vw-card vw-mine" data-mine="${esc(v.id)}">
-        <b>${esc(v.name)}</b>
+      <div class="vw-card-wrap" style="flex:1"><button type="button" class="vw-card vw-mine${isActive('view', v.id) ? ' is-on' : ''}" data-mine="${esc(v.id)}" aria-pressed="${isActive('view', v.id)}">
+        <b>${esc(v.name)}</b>${isActive('view', v.id) ? '<span class="vw-on">On · tap to turn off</span>' : ''}
         <span class="vw-what">${esc(parts.join(', '))}${esc(fish)}${v.state.camera ? ' · goes to the saved spot' : ''}</span>
       </button>${pinBtn('view', v.id, v.name, '★')}</div>
       <button type="button" class="vw-del${armed ? ' armed' : ''}" data-del="${esc(v.id)}" aria-label="Delete ${esc(v.name)}">${armed ? 'Delete' : '🗑'}</button>
@@ -193,13 +207,27 @@ export function initViews({ capture, apply, hotspots, map, pins = null }) {
     const st = undoState;
     undoState = null;
     toast.hidden = true;
-    await apply(st, { camera: false });
+    setActive(null);
+    await apply(st, { camera: false, restore: true });
   });
 
-  async function use(state, label, camera) {
-    undoState = capture();
+  // Tap a view: turn it on. Tap the view that is on: turn it off and put the map back.
+  async function use(kind, id, state, label, camera) {
     close();
+    if (isActive(kind, id)) {
+      const a = active;
+      setActive(null);
+      undoState = null;
+      if (restore) await apply(restore(a.before, a.after, capture()), { camera: false, restore: true });
+      showToast(`${label} view off`, false);
+      return;
+    }
+    const now = capture();
+    undoState = now;
+    // switching straight from one view to another: turning the new one off goes back to the map before either
+    const before = active ? active.before : now;
     await apply(state, { camera });
+    setActive({ kind, id, before, after: capture() });
     showToast(`${label} view on`, true);
   }
 
@@ -234,13 +262,13 @@ export function initViews({ capture, apply, hotspots, map, pins = null }) {
     const pre = e.target.closest('[data-preset]');
     if (pre) {
       const p = PRESET_VIEWS.find((x) => x.id === pre.dataset.preset);
-      if (p) use(presetState(p, hotspots(), map.getCenter()), p.title, false);
+      if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false);
       return;
     }
     const mine = e.target.closest('[data-mine]');
     if (mine) {
       const v = saved.find((x) => x.id === mine.dataset.mine);
-      if (v) use(v.state, v.name, true);
+      if (v) use('view', v.id, v.state, v.name, true);
     }
   });
   sheet.addEventListener('submit', (e) => {
@@ -261,8 +289,8 @@ export function initViews({ capture, apply, hotspots, map, pins = null }) {
   function close() { sheet.hidden = true; }
 
   // used by pinned rail icons and search
-  function usePreset(id) { const p = PRESET_VIEWS.find((x) => x.id === id); if (p) use(presetState(p, hotspots(), map.getCenter()), p.title, false); }
-  function useSaved(id) { const v = saved.find((x) => x.id === id); if (v) use(v.state, v.name, true); }
+  function usePreset(id) { const p = PRESET_VIEWS.find((x) => x.id === id); if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false); }
+  function useSaved(id) { const v = saved.find((x) => x.id === id); if (v) use('view', v.id, v.state, v.name, true); }
 
-  return { open, close, usePreset, useSaved, render: () => { if (!sheet.hidden) render(); }, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };
+  return { open, close, usePreset, useSaved, isActive, render: () => { if (!sheet.hidden) render(); }, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };
 }

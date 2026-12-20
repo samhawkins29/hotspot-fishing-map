@@ -62,7 +62,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA manifest, service worker
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, views.js (map views), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
+           cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rigbook-diagram.js (generated from the Rig Book), guides.js (Tools > Guides)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
@@ -87,6 +87,7 @@ node dev/catchlog-check.mjs                     # catch log exports and merge to
 node dev/trip-check.mjs                         # float plan message and boat checklist
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
 node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
+node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # re-grade all tips (if either tips file changed)
 ```
