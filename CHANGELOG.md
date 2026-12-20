@@ -27,7 +27,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
-### 10:05 PM — Layer back-check: closed areas, a real wahoo line, closed fish labeled, cleaner weedlines and dots ([#42](https://github.com/samhawkins29/hotspot-fishing-map/pull/42))
+### 10:10 PM — Layer back-check: closed areas, a real wahoo line, closed fish labeled, cleaner weedlines and dots ([#42](https://github.com/samhawkins29/hotspot-fishing-map/pull/42))
 - **What:** (1) inshore hot spots drew nothing anywhere on screen when the view
   touched Georgia, Alabama or inland river cells outside every region (Fernandina, Ponce Inlet, Mosquito Lagoon, far west
   Panhandle); those cells are now skipped instead of crashing the layer. (2) The trolling route no longer draws a stray
@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
   from the closed-season calendar; the tap card also shows the month's closed-season note when you plan ahead. (4) The
   Gulf Stream card no longer says "newer downloads failed" when the NOAA current map is its normal 2-3 days old; the
   layer hint says "Latest position" instead of "Today's". (5) Wreck descriptions cleaned: "non-dangerous wreck (test)"
-  (333) and "any portion of h" (297, now "hull"). SW v27-layer-backcheck-1.
+  (333) and "any portion of h" (297, now "hull"). SW v28-layer-backcheck-1.
   Second part (Samuel picked "Top 5 as recommended" on 2026-12-20): (6) hot spots score zero inside federal closed
   areas for the fish each closes, with red dashed outlines and a tap note: North Florida MPA, Oculina Bank closed area,
   St. Lucie Hump, East Hump, Warsaw Hole (snapper-grouper fish), Madison-Swanson and Steamboat Lumps (all but tunas,
@@ -51,6 +51,12 @@ Move each one into its date below, with the merge time, when it merges.
   obstructions that are always dry, awash, or on land/in rivers without chart depth are not drawn (`hide: 1`).
 - **Why:** Samuel's captain-style back-check of every map layer (findings in project files
   hotspots/layer-backcheck-2026-12-20/) found these as clear bugs that send people to the wrong place or hide good water.
+
+### 10:05 PM — Left rail like the Claude app, search everything, pins, bigger buttons on the tablet ([#44](https://github.com/samhawkins29/hotspot-fishing-map/pull/44))
+
+The top bar is gone. A narrow rail of icon buttons runs down the left side like the Claude app: Search, Maps, Layers, Views (out of Tools into its own button), Tools, your pinned icons, a "+" to pin more, and Me at the bottom (your GPX waypoints, saved views, terms). Each opens its panel beside the rail. The coordinates moved into a small blue box at the top right (lat and long on their own lines, then speed, heading and depth; tap it to start GPS), with a ⚙ settings gear next to it (GPS, Sun mode, keep screen on, and a slot for the coming Day/Night switch). New **Search** finds fish, layers, tools, views, inlets and towns, named reefs and wrecks, and your waypoints in one box. **Pins**: + on the rail, + on each view card, or 📌 beside a search result gives a view, tool, fish or layer its own rail button (up to 8, saved on the device). Sizes now step with the screen: tablet landscape gets 60 px buttons, 68 px menu rows and 19 px text; tablet portrait a little less; phones keep today's sizes, and on a phone held upright the rail becomes a bottom bar. All sizes and colors are CSS variables so the Day/Night theme work can restyle everything. SW v27-rail-1.
+
+**Why:** Samuel asked for bigger buttons and text on the Tab S11 in landscape, sizes that adapt to the screen, and a Claude-app-style left rail with search and pinning instead of the top bar.
 
 ### 10:40 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,

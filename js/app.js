@@ -19,7 +19,9 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
-import { initViews } from './views.js';
+import { initViews, PRESET_VIEWS } from './views.js';
+import { initRail } from './rail.js';
+import { INLETS } from './inlets.js';
 
 showSafetyNote();
 
@@ -325,10 +327,11 @@ map.on('load', async () => {
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
-  if (gb) { gb.className = 'tm-item gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
+  mb.id = 'btn-measure';
   mb.innerHTML = '<span class="tm-ico">📏</span>Measure distance';
   mb.addEventListener('click', () => { if (measure.isActive()) closeMenus(); });
   new MutationObserver(syncQuick).observe(mb, { attributes: true, attributeFilter: ['aria-pressed'] });
@@ -430,12 +433,13 @@ function initBreaksAndRoute() {
   Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
+let structuresData = null, landData = null; // kept for the rail search
 async function loadData() {
   const info = [];
   const jobs = [
     fetchJSON('data/contours.json').then((d) => { map.getSource('contours').setData(d); if (d.source) info.push(`Contours: ${d.source}`); }),
-    fetchJSON('data/structures.json').then((d) => { map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
-    fetchJSON('data/land.json').then((d) => { map.getSource('land').setData(d); }),
+    fetchJSON('data/structures.json').then((d) => { structuresData = d; map.getSource('structures').setData(d); info.push(`${d.features.length.toLocaleString()} structure points`); }),
+    fetchJSON('data/land.json').then((d) => { landData = d; map.getSource('land').setData(d); }),
     fetchJSON('data/structure_types.json').then((d) => { structureTypes = d; }),
     loadDepthGrid().then(() => { const di = depthInfo(); if (di) info.push(`Depth: ${di.source}`); }),
   ];
@@ -563,9 +567,10 @@ function syncQuick() {
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
   $('#btn-savegpx').disabled = !route?.item.on;
-  const anyOn = ['#btn-breaks', '#btn-route', '#btn-follow', '#btn-contrast', '#btn-wake', '.measure-btn']
-    .some((sel) => $(sel)?.getAttribute('aria-pressed') === 'true');
-  $('#btn-tools').classList.toggle('has-on', anyOn);
+  const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
+  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
+  $('#btn-settings').classList.toggle('has-on', ['#btn-contrast', '#btn-wake'].some(isOn));
+  rail?.renderPins();
 }
 $('#btn-savegpx').addEventListener('click', () => { route?.openSave(); closeMenus(); });
 $('#btn-breaks').addEventListener('click', () => {
@@ -613,6 +618,7 @@ map.on('moveend', () => {
   if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
 });
 
+let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
@@ -693,12 +699,13 @@ function buildPanel() {
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling' })] });
   sections.push({ id: 'map', title: 'Depth, reefs and waypoints', items: mapItems });
+  panelSections = sections;
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
 }
 
 // ---------------------------------------------------------------------------
-// Map views (Tools > Views): presets per kind of fishing plus views the user saves
+// Map views (Views button on the left rail): presets per kind of fishing plus views the user saves
 // ---------------------------------------------------------------------------
 function viewItems() {
   return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
@@ -742,24 +749,67 @@ async function applyViewState(v, { camera = false } = {}) {
   buildPanel();
   syncQuick();
 }
-const views = initViews({ capture: viewState, apply: applyViewState, hotspots: () => hotspots, map });
-function openViews() { togglePanel('layers-panel', false); views.open(); }
-$('#tm-views')?.addEventListener('click', () => { closeMenus(); openViews(); });
+let rail = null;
+const views = initViews({
+  capture: viewState, apply: applyViewState, hotspots: () => hotspots, map,
+  pins: { isPinned: (k, id) => !!rail?.isPinned(k, id), toggle: (p) => rail?.togglePin(p) },
+});
+function openViews() {
+  closeMenus();
+  for (const id of Object.keys(PANELS)) togglePanel(id, false);
+  views.open();
+}
 
 // ---------------------------------------------------------------------------
-// Panels and buttons
+// Left rail, its panels and menus
 // ---------------------------------------------------------------------------
+// Panels slide out beside the rail (one at a time); menus pop out next to their button.
+const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
+const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
+
 function togglePanel(id, force) {
   const el = document.getElementById(id);
   const show = force ?? el.hidden;
-  if (show && id === 'layers-panel') closeMenus();
+  if (show && PANELS[id]) {
+    closeMenus();
+    views.close();
+    for (const other of Object.keys(PANELS)) if (other !== id) togglePanel(other, false);
+  }
   el.hidden = !show;
-  if (id === 'layers-panel') $('#btn-layers').setAttribute('aria-expanded', String(show));
+  if (PANELS[id]) $(PANELS[id]).setAttribute('aria-expanded', String(show));
+  if (show && id === 'search-panel') rail?.onSearchOpen();
 }
 $('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
+$('#btn-search').addEventListener('click', () => togglePanel('search-panel'));
+$('#btn-views').addEventListener('click', () => ($('#views-sheet').hidden ? openViews() : views.close()));
+$('#me-views').addEventListener('click', () => openViews());
+// keep the Views rail button lit while the views sheet is open
+new MutationObserver(() => $('#btn-views').setAttribute('aria-expanded', String(!$('#views-sheet').hidden)))
+  .observe($('#views-sheet'), { attributes: true, attributeFilter: ['hidden'] });
 
-// Top bar dropdowns (Maps, Tools): one open at a time, each drops down under its own button.
-const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools' };
+// The rail (a bottom bar on phones) and the position box change size with the screen and orientation.
+// Publish their sizes as CSS variables so panels, cards, toasts and map buttons sit clear of them.
+function syncChromeSize() {
+  const root = document.documentElement.style;
+  const W = window.innerWidth, H = window.innerHeight;
+  const r = $('#rail').getBoundingClientRect();
+  const atBottom = r.width >= W - 1 && r.top > 0;
+  root.setProperty('--rail-w', `${atBottom ? 0 : Math.round(r.right)}px`);
+  root.setProperty('--rail-h', `${atBottom ? Math.round(H - r.top) : 0}px`);
+  const f = $('#footer').getBoundingClientRect();
+  root.setProperty('--bottom-h', `${Math.round(H - f.top)}px`);
+  const tr = $('#top-right').getBoundingClientRect();
+  root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
+  root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
+}
+syncChromeSize();
+if ('ResizeObserver' in window) {
+  const ob = new ResizeObserver(syncChromeSize);
+  ['#rail', '#footer', '#top-right'].forEach((sel) => ob.observe($(sel)));
+}
+window.addEventListener('resize', syncChromeSize);
+window.addEventListener('orientationchange', () => setTimeout(syncChromeSize, 300));
+
 function closeMenus(except) {
   for (const [id, btn] of Object.entries(MENUS)) {
     if (id === except) continue;
@@ -772,23 +822,126 @@ function toggleMenu(id) {
   const show = el.hidden;
   closeMenus(id);
   if (show) {
-    togglePanel('layers-panel', false);
+    for (const p of Object.keys(PANELS)) togglePanel(p, false);
+    views.close();
     if (id === 'maps-menu') renderMapsMenu();
-    if (id === 'tools-menu') syncQuick();
-    const r = $(MENUS[id]).getBoundingClientRect();
-    el.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - Math.min(360, window.innerWidth - 16) - 8))}px`;
+    if (id === 'tools-menu' || id === 'settings-menu') syncQuick();
+    if (id === 'pin-menu') rail?.renderPinMenu();
+    el.hidden = false;
+    placeMenu(el, $(MENUS[id]));
   }
   el.hidden = !show;
   $(MENUS[id]).setAttribute('aria-expanded', String(show));
 }
-$('#btn-maps').addEventListener('click', () => toggleMenu('maps-menu'));
-$('#btn-tools').addEventListener('click', () => toggleMenu('tools-menu'));
-// tapping the map or the bar outside a menu closes it
+// Beside its rail button (top lined up, kept on screen); above it when the rail is a bottom bar;
+// under the gear for Settings.
+function placeMenu(el, btn) {
+  const W = window.innerWidth, H = window.innerHeight;
+  const b = btn.getBoundingClientRect();
+  const cs = getComputedStyle(document.documentElement);
+  const railW = parseFloat(cs.getPropertyValue('--rail-w')) || 0;
+  const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
+  el.style.left = el.style.top = el.style.right = el.style.bottom = '';
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let left, top;
+  if (btn.id === 'btn-settings') {
+    left = Math.max(railW + 8, W - w - 8);
+    top = b.bottom + 8;
+  } else if (railW > 0) {
+    left = railW + 8;
+    top = Math.max(8, Math.min(b.top, H - bottomH - h - 8));
+  } else {
+    left = Math.max(8, Math.min(b.left + (b.width - w) / 2, W - w - 8));
+    top = Math.max(8, H - bottomH - h - 8);
+  }
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
+for (const [id, btn] of Object.entries(MENUS)) $(btn).addEventListener('click', () => toggleMenu(id));
+// tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('.tools-menu, #btn-maps, #btn-tools')) return;
+  if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
   closeMenus();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  closeMenus();
+  for (const p of Object.keys(PANELS)) togglePanel(p, false);
+  views.close();
+});
+// Rail pins and search-everything (js/rail.js)
+const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
+let reefIndex = null;
+function reefList() {
+  if (reefIndex || !structuresData) return reefIndex;
+  const by = new Map();
+  for (const f of structuresData.features) {
+    const p = f.properties;
+    if (!p.name || GENERIC_STRUCT.test(p.name)) continue;
+    const key = p.name.trim().replace(/\s+/g, ' ');
+    const g = by.get(key);
+    if (g) g.n++;
+    else by.set(key, { name: key, n: 1, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], category: (p.category || '').replace('_', ' '), depth: p.depth_ft, feature: f });
+  }
+  reefIndex = [...by.values()];
+  return reefIndex;
+}
+function railItems() {
+  const out = [];
+  for (const sec of panelSections) for (const it of sec.items) {
+    if (it.choices) continue;
+    const fish = sec.id === 'fish' && it.id !== 'hotspots' && it.id !== 'route' && !(cobiaRun && it.id === cobiaRun.item.id);
+    out.push({ id: it.id, label: it.label, keywords: Array.isArray(it.keywords) ? it.keywords.join(' ') : it.keywords || '', on: !!it.on, group: fish ? 'fish' : 'layer' });
+  }
+  return out;
+}
+function railToggleItem(id) {
+  for (const sec of panelSections) for (const it of sec.items) {
+    if (it.id !== id) continue;
+    it.on = !it.on;
+    try { it.onToggle?.(it.on); } catch (err) { console.error(err); }
+    panel?.updateItem(id, { on: it.on });
+    syncQuick();
+    return;
+  }
+}
+function railTools() {
+  return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
+    .filter((b) => b.id !== 'me-views')
+    .map((b) => {
+      const ico = b.querySelector('.tm-ico')?.textContent || '•';
+      const txt = b.querySelector('.tm-txt');
+      const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
+      return { id: b.id, label, icon: ico, on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
+    });
+}
+rail = initRail({
+  items: railItems,
+  toggleItem: railToggleItem,
+  tools: railTools,
+  runTool: (id) => document.getElementById(id)?.click(),
+  presets: () => PRESET_VIEWS,
+  saved: () => views.saved,
+  useView: (kind, id) => (kind === 'preset' ? views.usePreset(id) : views.useSaved(id)),
+  places: () => [
+    ...INLETS.map((i) => ({ name: i.name, lon: i.lon, lat: i.lat, kind: 'Inlet or pass', zoom: 11, rank: 1e9 })),
+    ...(landData?.features || []).filter((f) => f.geometry.type === 'Point' && f.properties.n)
+      .map((f) => ({ name: f.properties.n, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], kind: 'Town', zoom: 11, rank: f.properties.p || 0 })),
+  ],
+  reefs: reefList,
+  waypoints: () => gpx?.getWaypoints() || [],
+  goTo: (h) => {
+    map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
+    map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
+    const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
+    showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
+  },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); },
+});
+// fish and layer switches in the Layers panel light up their pinned rail icons
+$('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
+document.addEventListener('railpins', () => views.render());
+
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
@@ -883,6 +1036,8 @@ let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
 $('#btn-gps').addEventListener('click', () => (watchId === null ? startGPS() : stopGPS()));
+// tapping the position box while GPS is off turns it on
+$('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
 $('#btn-follow').addEventListener('click', () => {
   follow = !follow;
   $('#btn-follow').setAttribute('aria-pressed', String(follow));
@@ -904,7 +1059,7 @@ function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
   $('#btn-gps').setAttribute('aria-pressed', 'false');
-  $('#gps-readout').textContent = 'GPS off';
+  $('#gps-readout').textContent = 'GPS off · tap to start';
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
@@ -939,9 +1094,11 @@ function onFix(pos) {
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
   const d = depthAt(lon, lat);
+  // position box: latitude and longitude on their own lines, then speed, heading and depth
+  const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
-    `<span>${esc(formatLatLon(lat, lon))}</span> · <span>${sog} kn</span> · <span>${cog}°T</span>` +
-    (d ? ` · <span>~${d} ft</span>` : '');
+    `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
+    `<span class="ro-nav">${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
 }
 if (settings.gps) startGPS();

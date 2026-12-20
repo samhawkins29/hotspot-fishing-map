@@ -37,9 +37,22 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built every 2 hours by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
 - `node dev/route-check.mjs` checks the planner (line only, wahoo 120–300 ft waypoints, 110 ft legs and S-turns, length budget, mixed fish).
 
+## Layout
+
+A narrow rail of icon buttons runs down the left side: **Search**, **Maps**, **Layers**, **Views**, **Tools**, any
+icons you pinned, **+** to pin more, and **Me** at the bottom (your waypoints, saved views, terms). Each opens its panel
+beside the rail. Top right: the ⚙ settings gear (GPS, Sun mode, keep screen on) and the blue position box (lat/long,
+speed, heading, depth; tap it to start GPS). On a phone held upright the rail becomes a bottom bar. Buttons and text
+are biggest on a tablet in landscape.
+
+- **Search** finds anything: fish, layers, tools, map views, inlets and towns, reefs and wrecks by name, and your GPX
+  waypoints. Tap a fish or layer to switch it on, a place to fly there.
+- **Pin**: tap + on the rail (or + on a view card, or 📌 next to a search result) to give a view, tool, fish or layer
+  its own rail button. Up to 8, saved on the device.
+
 ## Map views
 
-Tools > **Views** sets the map up in one tap for a kind of fishing: wahoo trolling, mahi in blue water, kingfish,
+The **Views** rail button sets the map up in one tap for a kind of fishing: wahoo trolling, mahi in blue water, kingfish,
 reef bottom fishing, inshore (sheepshead, flounder, trout), cobia run, or just the chart. Each picks the base map,
 the layers and the fish (reef and inshore pick the fish in season where the map is). Save your own views by name; they
 stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).

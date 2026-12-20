@@ -1,14 +1,14 @@
 /* Satellite (SST / chlorophyll) controls */
 .sat-chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
 .sat-chip {
-  flex: none; min-height: 54px; min-width: 72px; padding: 0 14px;
+  flex: none; min-height: var(--touch, 54px); min-width: 72px; padding: 0 14px;
   border: 2px solid #0b3d5c; border-radius: 22px; background: #fff; color: #0b3d5c;
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .sat-chip[aria-pressed="true"] { background: #0b3d5c; color: #fff; }
 .sat-seg { display: inline-flex; border: 2px solid #0b3d5c; border-radius: 10px; overflow: hidden; margin: 0 0 8px; }
 .sat-seg button {
-  min-height: 54px; padding: 0 16px; border: none; background: #fff; color: #0b3d5c;
+  min-height: var(--touch, 54px); padding: 0 16px; border: none; background: #fff; color: #0b3d5c;
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .sat-seg button + button { border-left: 2px solid #0b3d5c; }
@@ -20,14 +20,14 @@
 .sat-adjust summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: #0a58a8; font-weight: 600; }
 .sat-range { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sat-range label { display: flex; align-items: center; gap: 6px; }
-.sat-range input { width: 5em; min-height: 44px; font: inherit; font-size: 1.05rem; padding: 0 8px; border: 2px solid #9aa9b2; border-radius: 8px; }
-.sat-range button { min-height: 44px; padding: 0 14px; border-radius: 8px; border: 2px solid #0b3d5c; background: #fff; color: #0b3d5c; font: inherit; font-weight: 700; }
+.sat-range input { width: 5em; min-height: var(--touch-sm, 44px); font: inherit; font-size: 1.05rem; padding: 0 8px; border: 2px solid #9aa9b2; border-radius: 8px; }
+.sat-range button { min-height: var(--touch-sm, 44px); padding: 0 14px; border-radius: 8px; border: 2px solid #0b3d5c; background: #fff; color: #0b3d5c; font: inherit; font-weight: 700; }
 .sat-note { margin: 4px 0; font-size: .85rem; color: #5a6b75; }
 
 /* On-map age badge */
 .sat-badge {
-  position: absolute; z-index: 4; left: 50%; transform: translateX(-50%);
-  top: calc(72px + env(safe-area-inset-top)); max-width: calc(100% - 140px);
+  position: absolute; z-index: 4; left: calc(var(--rail-w) + (100% - var(--rail-w) - var(--ro-w)) / 2); transform: translateX(-50%);
+  top: calc(8px + env(safe-area-inset-top)); max-width: calc(100% - var(--rail-w) - var(--ro-w) - 24px);
   padding: 6px 12px; border-radius: 18px; background: rgba(11, 61, 92, .92); color: #fff;
   font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,.3);

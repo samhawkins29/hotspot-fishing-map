@@ -1,6 +1,6 @@
 /* Top spots card (bottom left) */
 .top-card {
-  position: absolute; z-index: 5; left: 8px; bottom: calc(92px + env(safe-area-inset-bottom));
+  position: absolute; z-index: 5; left: calc(var(--rail-w) + 8px); bottom: calc(var(--bottom-h) + 64px);
   width: min(320px, calc(100% - 16px)); max-height: 50%; overflow-y: auto;
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: 0 4px 16px rgba(0,0,0,.35); padding: 6px 8px;
@@ -28,7 +28,7 @@
 .ts-note { margin: 4px 6px 6px; font-size: .85rem; color: var(--muted); }
 .ts-closed { color: inherit; font-weight: 700; border-left: 4px solid #c62828; padding-left: 8px; }
 .update-toast {
-  position: absolute; z-index: 20; left: 50%; transform: translateX(-50%); bottom: calc(70px + env(safe-area-inset-bottom));
+  position: absolute; z-index: 20; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 40px);
   min-height: var(--touch); padding: 0 20px; border: none; border-radius: 99px;
   background: var(--accent); color: #000; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,.4); cursor: pointer;
 }

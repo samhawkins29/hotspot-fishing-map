@@ -26,6 +26,10 @@ const BASE_LABELS = { chart: 'Chart', photo: 'Satellite photo', today: "Today's 
 
 const INSHORE_FISH = ['sheepshead', 'southern_flounder', 'gulf_flounder', 'spotted_seatrout', 'red_drum'];
 
+// rail / pin icons for the presets
+export const PRESET_SHORT = { wahoo: 'Wahoo view', mahi: 'Mahi view', kings: 'Kings view', reef: 'Reef view', inshore: 'Inshore view', cobia: 'Cobia view', clean: 'Just chart' };
+export const PRESET_ICONS = { wahoo: '🐟', mahi: '🐬', kings: '👑', reef: '🪸', inshore: '🦀', cobia: '🦈', clean: '⚓' };
+
 export const PRESET_VIEWS = [
   {
     id: 'wahoo', title: 'Troll for wahoo',
@@ -114,7 +118,9 @@ function summary(state, hs) {
   return { base: BASE_LABELS[state.basemap] || 'Chart', on, fish };
 }
 
-export function initViews({ capture, apply, hotspots, map }) {
+export function initViews({ capture, apply, hotspots, map, pins = null }) {
+  // pins (optional, js/rail.js): { isPinned(kind, id), toggle({ kind, id, label, icon }) } -> a "+" on each card pins it to the rail
+  const pinBtn = (kind, id, label, icon) => (pins ? `<button type="button" class="vw-pin" data-pin-kind="${esc(kind)}" data-pin-id="${esc(id)}" data-pin-label="${esc(label)}" data-pin-icon="${esc(icon)}" aria-pressed="${!!pins.isPinned(kind, id)}" aria-label="${pins.isPinned(kind, id) ? 'Unpin' : 'Pin'} ${esc(label)} to the side bar">${pins.isPinned(kind, id) ? '📌' : '+'}</button>` : '');
   let saved = loadSavedViews();
   let undoState = null;
   let armedDelete = null;
@@ -139,11 +145,11 @@ export function initViews({ capture, apply, hotspots, map }) {
     const fish = p.fish.none ? 'No fish hot spots'
       : p.fish.group || p.fish.inSeason ? 'Fish: the ones in season here'
         : `Fish: ${p.fish.pick.map((id) => hotspots()?.speciesName(id) || id).join(', ')}`;
-    return `<button type="button" class="vw-card" data-preset="${esc(p.id)}">
+    return `<div class="vw-card-wrap"><button type="button" class="vw-card" data-preset="${esc(p.id)}">
       <b>${esc(p.title)}</b>
       <span class="vw-why">${esc(p.why)}</span>
       <span class="vw-what">${esc(s.base)} · ${esc(s.on.join(', ') || 'no layers')} · ${esc(fish)}</span>
-    </button>`;
+    </button>${pinBtn('preset', p.id, PRESET_SHORT[p.id] || p.title, PRESET_ICONS[p.id] || '▦')}</div>`;
   }
 
   function mineRow(v) {
@@ -152,10 +158,10 @@ export function initViews({ capture, apply, hotspots, map }) {
     const fish = s.fish.length ? ` · ${s.fish.join(', ')}` : '';
     const armed = armedDelete === v.id;
     return `<div class="vw-mine-row">
-      <button type="button" class="vw-card vw-mine" data-mine="${esc(v.id)}">
+      <div class="vw-card-wrap" style="flex:1"><button type="button" class="vw-card vw-mine" data-mine="${esc(v.id)}">
         <b>${esc(v.name)}</b>
         <span class="vw-what">${esc(parts.join(', '))}${esc(fish)}${v.state.camera ? ' · goes to the saved spot' : ''}</span>
-      </button>
+      </button>${pinBtn('view', v.id, v.name, '★')}</div>
       <button type="button" class="vw-del${armed ? ' armed' : ''}" data-del="${esc(v.id)}" aria-label="Delete ${esc(v.name)}">${armed ? 'Delete' : '🗑'}</button>
     </div>`;
   }
@@ -207,6 +213,12 @@ export function initViews({ capture, apply, hotspots, map }) {
 
   sheet.addEventListener('click', (e) => {
     if (e.target.closest('[data-vw-close]')) { close(); return; }
+    const pb = e.target.closest('[data-pin-kind]');
+    if (pb && pins) {
+      pins.toggle({ kind: pb.dataset.pinKind, id: pb.dataset.pinId, label: pb.dataset.pinLabel, icon: pb.dataset.pinIcon });
+      render();
+      return;
+    }
     const del = e.target.closest('[data-del]');
     if (del) {
       const id = del.dataset.del;
@@ -248,5 +260,9 @@ export function initViews({ capture, apply, hotspots, map }) {
   function open() { armedDelete = null; toast.hidden = true; render(); sheet.hidden = false; }
   function close() { sheet.hidden = true; }
 
-  return { open, close, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };
+  // used by pinned rail icons and search
+  function usePreset(id) { const p = PRESET_VIEWS.find((x) => x.id === id); if (p) use(presetState(p, hotspots(), map.getCenter()), p.title, false); }
+  function useSaved(id) { const v = saved.find((x) => x.id === id); if (v) use(v.state, v.name, true); }
+
+  return { open, close, usePreset, useSaved, render: () => { if (!sheet.hidden) render(); }, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };
 }
