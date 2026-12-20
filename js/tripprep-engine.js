@@ -163,8 +163,29 @@ export function guidesFor(f) {
   return [...g].slice(0, 4).map((id) => ({ id, title: GUIDE_TITLES[id] }));
 }
 
+/**
+ * Size options for a rig (light / standard / heavy and so on). Each size has matched parts: hook, leader, line and
+ * weight together. Default: the size the person picked for this fish (sizes[`${fish}:${rig}`]), else the size whose
+ * `fish` list has this fish, else the rig's default_size, else the first size.
+ */
+export function pickSize(rig, fishId, chosen = {}) {
+  const sizes = rig?.sizes;
+  if (!sizes?.length) return null;
+  const want = chosen[`${fishId}:${rig.id}`];
+  return sizes.find((s) => s.id === want)
+    || sizes.find((s) => (s.fish || []).includes(fishId))
+    || sizes.find((s) => s.id === rig.default_size)
+    || sizes[0];
+}
+export function sizedRig(rig, fishId, chosen = {}) {
+  const size = pickSize(rig, fishId, chosen);
+  if (!size) return rig;
+  return { ...rig, parts: size.parts, size: size.id, sizeLabel: size.label, sizeFor: size.for || '', basis: size.basis || rig.basis,
+    sources: [...new Set([...(rig.sources || []), ...(size.sources || [])])] };
+}
+
 /** Rundown for one fish. */
-export function fishRundown(kb, rules, id, region, month, tips = null, book = null) {
+export function fishRundown(kb, rules, id, region, month, tips = null, book = null, chosen = {}) {
   const rs = (rules.species || []).find((s) => s.id === id);
   const t = resolveFish(kb, id);
   if (!rs || !t) return null;
@@ -201,7 +222,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     focus: uniq([...t.focus, ...techniques]).slice(0, 5),
     troll,
     setups: t.setups.map((s) => ({ id: s, ...kb.setups[s] })).filter((s) => s.name),
-    rigs: t.rigs.map((r) => ({ id: r, ...kb.rigs[r] })).filter((r) => r.name),
+    rigs: t.rigs.map((r) => ({ id: r, ...kb.rigs[r] })).filter((r) => r.name).map((r) => sizedRig(r, id, chosen)),
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
@@ -236,7 +257,7 @@ export function buildRundown(kb, rules, trip, tips = null, book = null) {
   const date = new Date(y, (m || 1) - 1, d || 1);
   const month = date.getMonth() + 1;
   const reg = (rules.regions || []).find((r) => r.id === trip.region) || { id: trip.region, name: trip.region };
-  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips, book)).filter(Boolean);
+  const fish = (trip.fish || []).slice(0, MAX_FISH).map((id) => fishRundown(kb, rules, id, reg.id, month, tips, book, trip.sizes || {})).filter(Boolean);
   for (const f of fish) f.guides = guidesFor(f);
   // Pack list: rods, rig parts (one line per rig, deduped), bait, release gear
   const rods = [];
@@ -244,7 +265,8 @@ export function buildRundown(kb, rules, trip, tips = null, book = null) {
   for (const f of fish) for (const s of f.setups) if (!seenSetup.has(s.id)) { seenSetup.add(s.id); rods.push({ ...s, for: fish.filter((x) => x.setups.some((y) => y.id === s.id)).map((x) => x.name) }); }
   const rigs = [];
   const seenRig = new Set();
-  for (const f of fish) for (const r of f.rigs) if (!seenRig.has(r.id)) { seenRig.add(r.id); rigs.push({ ...r, for: fish.filter((x) => x.rigs.some((y) => y.id === r.id)).map((x) => x.name) }); }
+  const rigKey = (r) => `${r.id}:${r.size || ''}`;
+  for (const f of fish) for (const r of f.rigs) if (!seenRig.has(rigKey(r))) { seenRig.add(rigKey(r)); rigs.push({ ...r, for: fish.filter((x) => x.rigs.some((y) => rigKey(y) === rigKey(r))).map((x) => x.name) }); }
   const bookRigs = [];
   const seenBook = new Set();
   for (const f of fish) for (const r of f.bookRigs) if (!seenBook.has(r.id)) { seenBook.add(r.id); bookRigs.push({ ...r, for: fish.filter((x) => x.bookRigs.some((y) => y.id === r.id)).map((x) => x.name) }); }

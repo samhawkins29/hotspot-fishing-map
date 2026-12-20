@@ -50,6 +50,18 @@ project's own NE Florida sheepshead, flounder and seatrout research and trolling
 facts (sizes, weights, methods) are used, in our own words; nothing is copied wholesale and no paid or no-reuse
 source (FishTrack, Navionics, divespots) is used.
 
+## Rig sizes
+
+A rig in `data/tackle.json` can carry `sizes`: a list of `{ id, label, for, fish: [ids], parts: [...], basis, sources }`
+plus `default_size`. Each size is a whole matched set (hook, leader, line, weight), not single knobs, so a choice
+always makes sense. Trip prep shows the sizes as buttons above the parts; the starting size is the one whose `fish`
+list has the fish, else `default_size` (`pickSize()` in `js/tripprep-engine.js`). A tap saves the pick for that
+fish and rig in `localStorage['hotspot.tripprep.sizes.v1']` (`{ "fish:rig": sizeId }`, kept across trips, also copied
+into the saved trip as `sizes`). Print and the pack list use the picked size. Rigs with sizes today: chicken,
+knocker_heavy, grouper_slider, deep_drop_tandem, fishfinder, surf_dropper, live_flatline (18 sizes). The check
+validates every size (fish, sources, default) and the picking order. Add sizes only from a source; never put limits
+in them.
+
 ## Rig Book rigs (optional)
 
 Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) (repo `samhawkins29/Rig-Book`, a rig diagram app for

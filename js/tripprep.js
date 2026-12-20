@@ -17,6 +17,9 @@ import { RigDiagram } from './rigbook-diagram.js';
 import { openGuide } from './guides.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
+// rig sizes the person picked ({ 'fish:rig': sizeId }); kept across trips
+const SIZES_KEY = 'hotspot.tripprep.sizes.v1';
+const loadSizes = () => { try { return JSON.parse(localStorage.getItem(SIZES_KEY)) || {}; } catch { return {}; } };
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
@@ -125,9 +128,10 @@ function fishHTML(f, region, printing) {
   const rods = printing
     ? inline('Rod and reel', f.setups.map((s) => s.name))
     : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
-  const rigs = f.rigs.map((r) => `<div class="tp-rig"><b>${esc(r.name)}</b>${typical(r)}${printing
+  const sizeChips = (r) => (r.sizes?.length > 1 ? `<div class="tp-sizes" role="group" aria-label="Rig size for ${esc(r.name)}">${r.sizes.map((s) => `<button type="button" class="tp-size" data-tp-size="${esc(f.id)}|${esc(r.id)}|${esc(s.id)}" aria-pressed="${s.id === r.size}">${esc(s.label)}</button>`).join('')}</div>${r.sizeFor ? `<p class="tp-muted tp-size-for">${esc(r.sizeFor)}</p>` : ''}` : '');
+  const rigs = f.rigs.map((r) => `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${printing
       ? `: ${esc(r.parts.join('; '))}`
-      : `${list(r.parts, 'tp-parts')}<details class="tp-how"><summary>How to tie and fish it</summary>${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
+      : `${sizeChips(r)}${list(r.parts, 'tp-parts')}<details class="tp-how"><summary>How to tie and fish it</summary>${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
@@ -162,7 +166,7 @@ export function rundownHTML(r, { printing = false } = {}) {
   const moon = moonPhase(new Date(r.dateObj.getFullYear(), r.dateObj.getMonth(), r.dateObj.getDate(), 12));
   const p = r.pack;
   const packRods = p.rods.map((s) => `<li><b>${esc(s.name)}</b> (${esc(s.for.join(', '))}): ${printing ? `${esc(s.rod)}; ${esc(s.reel)}; ` : ''}${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
-  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b> (${esc(x.for.join(', '))})</li>`).join('');
+  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel.toLowerCase())}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
   const checklist = document.getElementById('tm-checklist') ? '<button type="button" class="tp-btn" data-tp-checklist>Open the boat checklist</button>' : '';
   return `<div class="tp-doc">
     <header class="tp-head">
@@ -192,6 +196,7 @@ export function initTripPrep({ map, hotspots }) {
   let kb = null, rules = null, tips = null, book = null, err = '';
   const saved = loadTrip();
   let trip = saved || { date: tomorrow(), region: null, fish: [], kind: null };
+  trip.sizes = { ...loadSizes(), ...(trip.sizes || {}) };
 
   const sheet = document.createElement('section');
   sheet.id = 'trip-sheet';
@@ -210,8 +215,8 @@ export function initTripPrep({ map, hotspots }) {
   function save() {
     const names = trip.fish.map((id) => (rules?.species.find((s) => s.id === id)?.common_name || id).replace(/\s*\(.*\)$/, ''));
     const reg = rules?.regions.find((r) => r.id === trip.region);
-    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, fishNames: names, kind: trip.kind, saved: new Date().toISOString() };
-    try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); } catch { /* storage blocked */ }
+    const rec = { date: trip.date, region: trip.region, regionName: reg?.name || trip.region, fish: trip.fish, fishNames: names, kind: trip.kind, sizes: trip.sizes || {}, saved: new Date().toISOString() };
+    try { localStorage.setItem(TRIP_KEY, JSON.stringify(rec)); localStorage.setItem(SIZES_KEY, JSON.stringify(trip.sizes || {})); } catch { /* storage blocked */ }
     document.dispatchEvent(new CustomEvent('tripprep', { detail: rec }));
   }
 
@@ -301,9 +306,11 @@ export function initTripPrep({ map, hotspots }) {
       return;
     }
     if (e.target.closest('[data-tp-print]')) { print(); return; }
+    const sz = e.target.closest('[data-tp-size]');
+    if (sz) { const [fishId, rigId, sizeId] = sz.dataset.tpSize.split('|'); trip.sizes = { ...(trip.sizes || {}), [`${fishId}:${rigId}`]: sizeId }; save(); render(); return; }
     const gd = e.target.closest('[data-tp-guide]');
     if (gd) { openGuide(gd.dataset.tpGuide); return; }
-    if (e.target.closest('[data-tp-clear]')) { trip = { date: tomorrow(), region: defaultRegion(), fish: [], kind: trip.kind }; save(); render(); return; }
+    if (e.target.closest('[data-tp-clear]')) { trip = { date: tomorrow(), region: defaultRegion(), fish: [], kind: trip.kind, sizes: trip.sizes }; save(); render(); return; }
     if (e.target.closest('[data-tp-checklist]')) { close(); document.getElementById('tm-checklist')?.click(); }
   });
   sheet.addEventListener('change', (e) => {
