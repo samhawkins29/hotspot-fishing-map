@@ -27,18 +27,18 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
-### 10:05 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
+### 10:20 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
   US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
   census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
   appear as you zoom in. Roads are muted slate grays with a white edge so they read clearly but never compete with the
   colored fishing layers, and reef, hot spot and break labels always win over town labels. Sun mode makes roads
-  darker and thicker and town names bigger. On by default as "Roads and towns" in Layers, with the usual on/off and
+  darker and thicker and town names bigger. On by default as "Roads and towns" in the Maps menu, with the usual on/off and
   fade. Town names that fell in the water (city limits that run offshore, like Jacksonville Beach 0.6 nm out, or St.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
   already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
-  rest of the app. New builder `tools/build_land.py`. SW v24-land-1. Terms section 8 credits FDOT and USGS.
+  rest of the app. New builder `tools/build_land.py`. SW v25-land-1. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
   names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
   USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
@@ -46,6 +46,10 @@ Move each one into its date below, with the merge time, when it merges.
   it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
   reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
   names repeated from the chart; Samuel chose to fix those before merging.
+
+### 9:30 PM — Map views: one tap sets up the map for how you're fishing ([#39](https://github.com/samhawkins29/hotspot-fishing-map/pull/39))
+- **What:** New **Map views** row at the top of Tools. Presets: Troll for wahoo, Troll blue water for mahi, Kingfish nearshore, Bottom fish the reefs, Inshore (sheepshead, flounder, trout), Cobia run, and Just the chart. Each sets the base map, which layers are on and which fish the hot spots show; the reef and inshore views pick the fish in season where the map is. Save your own view (base map, layers, fish and map spot) by name; saved on the device, works offline. Every view has an Undo. Layer choices follow the hot spot rule weights (docs/VIEWS.md). SW v24-views-1.
+- **Why:** Samuel asked for a Views item in Tools that shows people how to set up the map for each kind of fishing, plus saved custom views.
 
 ### 9:25 PM — Top bar: just Maps, Layers and Tools menus plus your coordinates ([#38](https://github.com/samhawkins29/hotspot-fishing-map/pull/38))
 - **What:** the top bar is now just **Maps**, **Layers** and **Tools** dropdowns plus the coordinates readout. Maps holds the base map choice (NOAA chart, Satellite, Today's NASA pass) with the "Chart on top" slider, and will pick up Roads and towns when that layer merges. Layers is the same layer and fish panel, minus the base map picker. Tools holds Temperature breaks, Trolling route, Save route as GPX (opens the route card at its Save buttons, with the terms line), Measure, GPS, Follow me, Sun mode, Keep screen on, Load my waypoints (GPX) and the Fishing rules reminder; a dot on Tools shows something in it is on. On phones the three buttons show an icon over a short label so the coordinates keep room; in tablet portrait the coordinates wrap to two lines instead of cutting off. Replaces PR 24's partial Tools menu, which was closed unmerged (its water-temp chip and default changes were not carried over). SW v23-three-menus-1.
