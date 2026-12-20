@@ -13,12 +13,15 @@
 //   route.item          panel row (toggle + opacity)
 //   route.renderCard(el)
 //   route.schedule()    replan soon (call when inputs change)
-import { planRoute, makeWaterGraph, distNm, bearing } from './route-plan.js';
+import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
 
 const SRC = 'route';
 const STORE = 'hotspot.route.v2';
-const LENGTHS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]; // trolling-line length, 0 = fit the view
+const LENGTHS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]; // trolling-line length, 0 = auto
+// Auto line length: about a fifth of the view, 12-30 nm, a day's troll. "Fit the view" used to allow any
+// length and drew 120-200 nm lines that doubled back (captain back-check, Dec 2026).
+const autoLen = (diagNm) => clamp(Math.round(diagNm / 5), 12, 30);
 // Max distance from the nearest inlet. 0 = auto: 60 nm, stretching to 100 nm only when nothing good is closer.
 const REACH = [0, 20, 30, 40, 50, 60, 80, 100, 150];
 const AUTO_REACH = 60, AUTO_REACH_MAX = 100;
@@ -111,11 +114,14 @@ export function initRoute(map, opts) {
   const WAHOO_DEFAULT = { lo: 120, hi: 300, prefLo: 150, prefHi: 250, leg: 110, id: 'wahoo', who: 'wahoo' };
   legOf.set(120, 110);
 
-  /** The route is only for trolled fish: hidden when every picked fish is a bottom, reef or inshore fish. */
+  /** The route is only for trolled fish: hidden when no fish is picked or every picked fish is a bottom, reef or inshore fish. */
   function trolled() {
     const hs = getHotspots();
     const picked = hs?.scoreGrid?.() ? (hs.selected || []) : [];
-    if (!picked.length || !hs.isTrolled) return { ok: true, ids: picked };
+    // owner's rule (PR 7): no line until a trolled fish is picked; with nothing picked it used to draw a
+    // stray 0 nm or 100+ nm wahoo line to a random break
+    if (!picked.length) return { ok: false, ids: [] };
+    if (!hs.isTrolled) return { ok: true, ids: picked };
     const ids = picked.filter((id) => hs.isTrolled(id));
     return { ok: ids.length > 0, ids };
   }
@@ -131,7 +137,15 @@ export function initRoute(map, opts) {
       const b = { lo, hi, prefLo: lo, prefHi: hi, leg, id: 'custom', who: 'your setting' };
       return { line: b, bands: [b], byId: {} };
     }
-    const bands = trolled().ids.map(bandFor).filter(Boolean);
+    // a fish that is out of season here does not set the line depth (an out-of-season kingfish
+    // used to drag every wahoo stop up to 50-107 ft)
+    let ids = trolled().ids;
+    const hs = getHotspots(), c = map.getCenter();
+    if (hs?.fishSeasonAt && ids.length > 1) {
+      const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.5);
+      if (inSeason.length) ids = inSeason;
+    }
+    const bands = ids.map(bandFor).filter(Boolean);
     if (!bands.length) return { line: WAHOO_DEFAULT, bands: [WAHOO_DEFAULT], byId: { wahoo: WAHOO_DEFAULT } };
     const line = bands.reduce((a, b) => (b.lo < a.lo ? b : a));
     return { line, bands, byId: Object.fromEntries(bands.map((b) => [b.id, b])) };
@@ -289,7 +303,7 @@ export function initRoute(map, opts) {
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
     const bx = viewBox();
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
-    const budget = LENGTHS[s.len] || Infinity;
+    const budget = LENGTHS[s.len] || autoLen(diag);
     const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
     // spacing between stops; a short line length pulls stops closer so the line still has 2+ stops
     const sepNm = clamp(Math.min(diag / 14, budget / 3), 1, 20);
@@ -307,6 +321,14 @@ export function initRoute(map, opts) {
       const pref = d >= b.prefLo && d <= b.prefHi ? 1 : 0.7;
       all.push({ ...c, floor: b.lo, band: b, value: c.value * pref });
     }
+    // wahoo stops stay on or within ~2 nm of the ledge (the 100-300 ft shelf-edge drop) when the ledge is in
+    // view: the 120-300 ft band alone also matches mid-shelf humps 15-27 nm inside the ledge off Jax
+    if (breaks?.ledgeAt) {
+      const nearLedge = (c) => breaks.ledgeAt(c.lon, c.lat) || [1, 2].some((nm) => [0, 45, 90, 135, 180, 225, 270, 315].some((b) => { const q = offset(c, b, nm); return breaks.ledgeAt(q.lon, q.lat); }));
+      const isWahoo = (c) => c.band?.id === 'wahoo';
+      const ok = all.filter((c) => !isWahoo(c) || nearLedge(c));
+      if (ok.some(isWahoo)) all.splice(0, all.length, ...ok);
+    }
     for (const c of all) c.port = inletNm(c);
     // stay close to port: prefer the nearest good water, stretch only if nothing is closer
     let reach = REACH[s.reach] || AUTO_REACH;
@@ -317,6 +339,14 @@ export function initRoute(map, opts) {
     const start = pickStart(bx);
     const hsOn = !!getHotspots()?.scoreGrid?.();
     lastInfo = { floor, reach, candidates: cands.length };
+    // the picked fish have no hot spot good enough in view: no line (breaks alone used to draw a long line
+    // for mahi and sailfish in December, when nothing scored 40+)
+    if (hsOn && cands.length && !cands.some((c) => c.kind === 'hotspot')) {
+      plan = null; draw();
+      note = 'None of the fish you picked has a good spot in view right now, so there is no line. Zoom out, move the map or pick another fish.';
+      renderCard();
+      return;
+    }
     if (!cands.length) {
       plan = null; draw();
       note = all.length ? `No good water within ${reach} nm of an inlet in view. Raise "Max from port" or move the map.`
@@ -413,7 +443,7 @@ ${pts}
 
   // ---------- card ----------
   const reachText = (i) => (REACH[i] ? `${REACH[i]} nm` : `Auto (${AUTO_REACH} nm, up to ${AUTO_REACH_MAX})`);
-  const lenText = (i) => (LENGTHS[i] ? `${LENGTHS[i]} nm max` : 'Fit to map');
+  const lenText = (i) => (LENGTHS[i] ? `${LENGTHS[i]} nm max` : 'Auto (12-30 nm)');
   const stopsText = (i) => (STOPS[i] ? String(STOPS[i]) : 'Auto');
   const seg = (act, cur, opts) => `<div class="rt-seg" role="group">${opts.map(([v, l]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
   function settingsHtml() {

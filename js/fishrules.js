@@ -79,6 +79,18 @@ function badge(status, where) {
   return '';
 }
 
+// Is keeping this fish closed today where the region is? true / false, or null when unknown
+// (no data, rules not re-checked for a few days, or a fish the rules file doesn't list).
+// Used for the short "Closed to keeping now" labels on the fish list and the Top spots card.
+export function closedNow(id, region) {
+  if (!data || ageDays() > STALE_DAYS) return null;
+  const rec = data.species?.[id];
+  if (!rec) return null;
+  const p = placesFor(rec, region).main[0];
+  if (!p) return null;
+  return p.status_state === 'closed' || p.status_federal === 'closed';
+}
+
 // HTML block for a species card. region = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) or null.
 export function rulesBlock(id, region) {
   if (!data) return '';

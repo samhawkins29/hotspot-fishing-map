@@ -122,7 +122,8 @@ export function initGulfStream(map, opts = {}) {
     if (state.info?.time) src.push(`currents ${esc(fmtTime(state.info.time, false))}`);
     h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}. The stream shifts a few miles a day. Display only: it does not change hot spot scores.</p>`;
     const ageD = state.info?.time ? (Date.now() - Date.parse(state.info.time)) / 864e5 : 0;
-    if (ageD > 3) h += `<p class="small"><strong>Out of date:</strong> newer downloads failed, so this is the last good map (${Math.round(ageD)} days old). The stream may have moved several miles since.</p>`;
+    // NOAA's blended currents normally run 2-3 days behind, so only call it out of date past 4 days
+    if (ageD > 4) h += `<p class="small"><strong>Older than usual:</strong> the newest NOAA current map is ${Math.round(ageD)} days old (it normally runs 2-3 days behind). The stream may have moved several miles since.</p>`;
     return h;
   }
 
