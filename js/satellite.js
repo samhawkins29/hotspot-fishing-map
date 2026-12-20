@@ -354,6 +354,25 @@ export function initSatellite(map, opts = {}) {
     }, 350);
   });
 
+  // Share of the latest SST filled from older readings (cloud gaps) and how old the oldest
+  // fill is, so the badge doesn't read "2 h old" when much of the map is a day or two old.
+  let fillCache = null;
+  function fillInfo() {
+    const age = state.sst?.age;
+    if (!age) return null;
+    if (fillCache?.age === age) return fillCache.info;
+    let n = 0, filled = 0, oldest = 0;
+    for (let i = 0; i < age.length; i++) {
+      const a = age[i];
+      if (a === 255) continue;
+      n++;
+      if (a > 3) { filled++; if (a > oldest) oldest = a; }
+    }
+    const info = n && filled / n > 0.05 ? { share: filled / n, oldest } : null;
+    fillCache = { age, info };
+    return info;
+  }
+
   // ---------- UI ----------
   function badgeText() {
     if (!state.manifest) return '';
@@ -361,8 +380,9 @@ export function initSatellite(map, opts = {}) {
     if (layerState.sst.on && state.sstPick) {
       const { productId, item } = state.sstPick;
       const ageH = (Date.now() - Date.parse(item.time)) / 3600000;
+      const fi = productId === 'sst_latest' ? fillInfo() : null;
       parts.push(productId === 'sst_latest'
-        ? `SST: Latest hourly · ${fmtAge(ageH)}`
+        ? `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`
         : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
     if (layerState.chl.on && state.chlPick) {
