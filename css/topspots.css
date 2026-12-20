@@ -5,9 +5,18 @@
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 6px 8px;
 }
+.ts-head { display: flex; align-items: center; gap: 4px; }
 .ts-toggle {
-  width: 100%; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
+  flex: 1; min-width: 0; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
   font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; padding: 0 6px;
+}
+.ts-close { flex: none; color: var(--muted); border-radius: var(--radius); }
+.ts-close:hover, .ts-close:focus-visible { color: var(--panel-fg); background: var(--surface-2); }
+/* closed: only a small chip stays, tap it to bring the card back */
+.top-card.is-hidden { width: auto; padding: 0; overflow: visible; }
+.ts-show {
+  min-height: var(--touch); padding: 0 18px; border: none; background: transparent; color: inherit;
+  font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; white-space: nowrap;
 }
 .ts-toggle::after { content: ' ▴'; color: var(--muted); }
 .ts-toggle[aria-expanded="false"]::after { content: ' ▾'; }
