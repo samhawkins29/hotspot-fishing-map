@@ -5,6 +5,7 @@
 //   items()            -> [{ id, label, keywords, on, group }]  fish and layer rows from the Layers panel
 //   toggleItem(id)     -> turn a fish / layer row on or off
 //   tools()            -> [{ id, label, icon, on }]  rows from the Tools and Settings menus
+//   viewOn(kind, id)   -> whether a map view is on (its pin lights up; tapping it again turns it off)
 //   runTool(id)        -> press that row
 //   presets()          -> [{ id, title, why }]
 //   saved()            -> [{ id, name }]
@@ -57,6 +58,7 @@ export function initRail(actions) {
   function pinOn(p) {
     if (p.kind === 'fish' || p.kind === 'layer') return !!actions.items().find((it) => it.id === p.id)?.on;
     if (p.kind === 'tool') return actions.tools().find((t) => t.id === p.id)?.on;
+    if ((p.kind === 'preset' || p.kind === 'view') && actions.viewOn) return actions.viewOn(p.kind, p.id);
     return undefined;
   }
 
@@ -133,9 +135,9 @@ export function initRail(actions) {
       .map((t) => ({ id: t.id, label: t.label, icon: t.icon, on: t.on, pin: { kind: 'tool', id: t.id, label: t.label, icon: t.icon } })));
     add('view', [
       ...actions.saved().filter((v) => textMatches(`${v.name} view saved my`, words))
-        .map((v) => ({ id: v.id, kind: 'view', label: v.name, sub: 'My view', icon: '★', pin: { kind: 'view', id: v.id, label: v.name, icon: '★' } })),
+        .map((v) => ({ id: v.id, kind: 'view', label: v.name, sub: 'My view', icon: '★', on: actions.viewOn?.('view', v.id), pin: { kind: 'view', id: v.id, label: v.name, icon: '★' } })),
       ...actions.presets().filter((v) => textMatches(`${v.title} ${v.id} ${v.why} view`, words))
-        .map((v) => ({ id: v.id, kind: 'preset', label: v.title, sub: v.why, icon: VIEW_ICONS[v.id], pin: { kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, icon: VIEW_ICONS[v.id] || '▦' } })),
+        .map((v) => ({ id: v.id, kind: 'preset', label: v.title, sub: v.why, icon: VIEW_ICONS[v.id], on: actions.viewOn?.('preset', v.id), pin: { kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, icon: VIEW_ICONS[v.id] || '▦' } })),
     ]);
     add('place', actions.places().filter((p) => nameMatch(p.name, words)).sort((a, b) => (b.rank || 0) - (a.rank || 0))
       .map((p) => ({ label: p.name, sub: p.kind, lon: p.lon, lat: p.lat, zoom: p.zoom })));
@@ -149,7 +151,7 @@ export function initRail(actions) {
 
   function rowHTML(h, i) {
     const grp = GROUPS.find((g) => g.id === h.g);
-    const toggles = h.g === 'fish' || h.g === 'layer' || (h.g === 'tool' && h.on !== undefined);
+    const toggles = h.g === 'fish' || h.g === 'layer' || ((h.g === 'tool' || h.g === 'view') && h.on !== undefined);
     const pin = h.pin ? `<button type="button" class="srch-pin" data-pinhit="${i}" aria-pressed="${isPinned(h.pin.kind, h.pin.id)}" aria-label="${isPinned(h.pin.kind, h.pin.id) ? 'Unpin' : 'Pin'} ${esc(h.label)} to the bar">📌</button>` : '';
     return `<div class="srch-row"><button type="button" class="srch-go" data-hit="${i}"${toggles ? ` aria-pressed="${!!h.on}"` : ''}>` +
       `<span class="srch-ico">${esc(h.icon || grp.icon)}</span><span class="srch-txt">${esc(h.label)}${h.sub ? `<small>${esc(h.sub)}</small>` : ''}</span></button>${pin}</div>`;
