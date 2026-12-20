@@ -37,8 +37,8 @@
    "type": "magazine"
   },
   "proj_trolling": {
-   "title": "Project trolling library (speeds, depths and water temps by area and month; Trip prep shows it per fish)",
-   "url": "",
+   "title": "Project trolling library (speeds, depths, water temps by area and month), kept in data/tackle.json",
+   "url": "https://github.com/samhawkins29/hotspot-fishing-map/blob/main/data/tackle.json",
    "type": "project"
   },
   "rigbook": {

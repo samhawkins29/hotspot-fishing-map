@@ -1,0 +1,77 @@
+# Guides (Tools > Guides)
+
+Plain-language how-to guides kept as data, one file per guide. They open in a sheet beside the rail (Tools >
+Before you go > Guides), work offline once cached, and have no settings: just folded sections, "jump to" chips and a
+couple of pickers (your area, your fish) that remember the last choice.
+
+Code: `js/guides.js` (sheet, rendering; `openGuide(id)` opens a guide from anywhere, trip prep uses it),
+`css/guides.css`. Data: `data/guides/index.json` (the list, in order) and `data/guides/<id>.json` (one guide each).
+Check: `node dev/guides-check.mjs`.
+
+| Guide | File | Thread |
+|---|---|---|
+| Live bait: catch it, keep it, use it | `data/guides/live-bait.json` | live bait guide (PR adding Guides) |
+| Ways to fish (overview table of every style) | `data/guides/fishing-styles.json` | Rig Book thread (PR 62) |
+| Slow pitch jigging | `data/guides/slow-pitch.json` | Rig Book thread (PR 62) |
+| Jigging styles compared (speed, flutter, slow pitch, casting, bucktails) | `data/guides/jigging-styles.json` | Rig Book thread (PR 62) |
+| Bottom fishing: anchoring, drifting and rigs | `data/guides/bottom-fishing.json` | Rig Book thread (PR 62) |
+| Deep dropping | `data/guides/deep-dropping.json` | Rig Book thread (PR 62) |
+| Trolling and slow trolling | `data/guides/trolling.json` | Rig Book thread (PR 62) |
+| Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
+
+Trip prep links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
+
+## Format
+
+```
+{ "id", "title", "icon", "summary", "updated", "basis",
+  "sources": { "<id>": { "title", "url", "type": agency|academic|magazine|guide|project|forum|video } },
+  "sections": [ { "id", "title", "short" (chip label), "blocks": [ ... ] } ] }
+```
+
+Block types (any mix of keys in one block, rendered in this order):
+
+| Key | What it shows |
+|---|---|
+| `h` | Sub-heading |
+| `p` | Paragraph. `**bold**` is the only markup |
+| `list`, `steps` | Bullet list, numbered list |
+| `table` | `{ head: [...], rows: [[...]] }`; first column is the row header |
+| `tip`, `warn` | Blue tip box, amber warning box |
+| `verdict` | `{ title, text }` boxed bottom line |
+| `fwc` | `true` or a lead-in sentence; shows the daily-rules disclaimer ("confirm in the FWC Fish Rules app or at MyFWC.com") |
+| `rules` | Fish ids from `data/fish-rules.json`; shows today's size/bag/season block for the area picked (or the trip prep area) |
+| `rigs` | Rig ids from `data/tackle.json` or Samuel's Rig Book (`data/rigbook.json`, drawn with `js/rigbook-diagram.js`) |
+| `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area |
+| `guide` | `{ id, label }` button to another guide (hidden if that guide isn't in the index) |
+| `src` | Source ids cited by this block, shown as small links |
+
+**Rules for guide text:** never type size, bag or season limits (the check fails on limit-like text); use a `rules`
+block instead, with an `fwc` block in the same guide. Gear rules (net sizes, hook types) are fine as a dated copy with
+"confirm with FWC". Every fact needs a source in the block's `src`, or the words "typical" / "Typical, not tied to a
+source yet" (common Florida practice). Facts only, in our own words; no paid or no-reuse sources (FishTrack,
+Navionics, divespots).
+
+## Live bait guide (`live-bait.json`)
+
+Built 2026-12-20 for Samuel. Sections: does it work (science verdict), when to use it and when not, finding bait
+(birds, flickers, sounder, structure, times), where bait is by area and season (pick your area: what's there each
+season and how far out to start), sabiki how-to, cast net how-to (net size by bait), traps and other ways, keeping
+bait alive, which bait for which fish (pick a fish: baits, how to fish it, rigs; plus a bait table), hooking, and
+rules for bait (license, cast net rules, unregulated-species limit, regulated baits keep their rules, circle hooks,
+shrimp and mullet local rules, Keys sanctuary, live FWC rules for mullet, blue runner, croaker and spot).
+
+**The science verdict (Samuel asked whether live bait is the most effective method):** partly true. Evidence found:
+1987 Florida sailfish tournaments, live bait 0.082 vs dead bait 0.054 sailfish per hour (reversed in 1986) (NOAA
+NMFS-SEFC-209); Texas inshore creel, live shrimp about 25% of landings, soft plastics 23%, live baitfish 22% (TPWD);
+controlled Baltic cod study, same catch per hour on bait and lures (0.49) but lures caught bigger fish and four times
+the keepers per hour, bait caught more undersized fish and bycatch (Weltersbach et al. 2019); Gulf billfish trolling
+1993, lures 3.3 vs natural baits 1.1 per 100 h when trolled together (NOAA NMFS-SEFSC-374); release mortality higher
+with natural bait in 19 paired comparisons vs 0 for lures (Bartholomew & Bohnsack 2005); FWRI snook deaths mostly
+on live bait; gut-hooked Tampa Bay seatrout >25% vs <2% mortality (Murphy et al. 1995); non-offset circle hooks cut
+red drum gut-hooking from 35-40% to 5-10% (SC DNR). Few true head-to-head tests exist for Florida saltwater fish;
+update the verdict if better studies turn up.
+
+**Gaps:** Big Bend bait notes are typical practice only (no source found yet); ECF and Keys seasons partly typical;
+no bait-catching spots on the map (the guide points to the Structures layer); Bonita Bullets (Samuel and Ben's bait
+tube product) is not mentioned yet at Samuel's request; Keys sanctuary baitfish permits end in 2027, re-check then.

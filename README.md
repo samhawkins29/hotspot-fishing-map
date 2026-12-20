@@ -64,6 +64,13 @@ ramp to launch from (closest to that water, plus the best trips weighing run by 
 the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
+## Guides
+
+Tools > Before you go > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really
+works best (what the studies say), when to use it, where bait is in your area each season and how far out to start,
+sabiki and cast net how-to, keeping bait alive, which bait for your fish (with rigs), and FWC bait rules. More guides
+(fishing styles, jigging, bottom fishing) use the same format. See [docs/GUIDES.md](docs/GUIDES.md).
+
 ## Trip prep
 
 Tools > Before you go > **Trip prep**: pick the day (tomorrow by default), the area and up to 4 fish, and get a rundown
@@ -153,6 +160,7 @@ Display only; none of these change a score.
 | `data/contours.json`, `data/depth.bin` | Built by `tools/build_bathy.py` from SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`). Will be rebuilt from the NCEI Coastal Relief Model when NCEI's server is back up. |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
+| `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |
 | `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
 | `data/rigbook.json`, `js/rigbook-diagram.js` | Florida rigs and the rig drawing code copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
