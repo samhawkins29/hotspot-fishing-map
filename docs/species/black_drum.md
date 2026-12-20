@@ -68,6 +68,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Jan, Feb, Mar, Apr, Nov, Dec |
 | Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Cut bait on the bottom (drum), Jig head and soft plastic; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 

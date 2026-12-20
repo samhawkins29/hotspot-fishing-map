@@ -1,0 +1,4234 @@
+{
+ "version": "1.0",
+ "generated": "2026-12-20",
+ "status": "Seeded by tools/tackle_2026_12/build_tackle.py; edit this file directly from now on and run node dev/tackle-check.mjs.",
+ "disclaimer": "Fishing aid only. Not for navigation. Tackle advice is a starting point drawn from FWC, Florida Sportsman and other public sources; \"typical\" items are common practice we have not tied to a source. Size, bag and season limits come from the daily FWC/NOAA rules copy: always confirm in the FWC Fish Rules app.",
+ "basis_labels": {
+  "sourced": "From the sources listed",
+  "estimate": "Typical practice (no source checked yet)"
+ },
+ "kinds": {
+  "offshore": {
+   "label": "Offshore trolling",
+   "groups": [
+    "offshore_pelagic"
+   ],
+   "also": [
+    "king_mackerel",
+    "cobia",
+    "great_barracuda",
+    "little_tunny"
+   ]
+  },
+  "reef": {
+   "label": "Reef and bottom",
+   "groups": [
+    "reef_bottom"
+   ],
+   "also": [
+    "cobia"
+   ]
+  },
+  "nearshore": {
+   "label": "Nearshore and beach",
+   "groups": [
+    "coastal_pelagic"
+   ],
+   "also": [
+    "florida_pompano",
+    "red_drum",
+    "sheepshead",
+    "gray_snapper",
+    "southern_kingfish",
+    "gulf_kingfish"
+   ]
+  },
+  "inshore": {
+   "label": "Inshore and flats",
+   "groups": [
+    "inshore"
+   ],
+   "also": [
+    "gray_snapper",
+    "tripletail",
+    "crevalle_jack",
+    "bonnethead"
+   ]
+  }
+ },
+ "setups": {
+  "light_spin": {
+   "name": "Light spinning",
+   "rod": "6.5-7 ft light or medium-light spinning rod",
+   "reel": "2500-3000 size spinning reel",
+   "line": "8-12 lb mono or 10 lb braid",
+   "leader": "15-20 lb fluorocarbon, 2-3 ft",
+   "use": "Pompano, whiting, yellowtail, hogfish, small snapper, panfish around piers and reefs.",
+   "basis": "sourced",
+   "sources": [
+    "fs_pompano_jigs",
+    "fs_yellowtail",
+    "fs_hogfish"
+   ]
+  },
+  "inshore_spin": {
+   "name": "Inshore spinning",
+   "rod": "7 ft medium or medium-light spinning rod, fast tip",
+   "reel": "3000 size spinning reel",
+   "line": "10-20 lb braid",
+   "leader": "20-25 lb fluorocarbon, 2-3 ft (loop knot on jigs)",
+   "use": "Redfish, trout, flounder, sheepshead, black drum, snook on the flats and docks.",
+   "basis": "sourced",
+   "sources": [
+    "fs_redfish",
+    "proj_sheepshead_ne",
+    "fs_flounder_rigs",
+    "fs_top10rigs"
+   ]
+  },
+  "medium_spin": {
+   "name": "Medium-heavy spinning",
+   "rod": "7 ft medium-heavy spinning rod",
+   "reel": "4000-5000 size spinning reel",
+   "line": "30-50 lb braid",
+   "leader": "30-40 lb fluorocarbon (wire for toothy fish)",
+   "use": "Big snook at night, nearshore snapper, Spanish and kings on light tackle, school dolphin, tripletail.",
+   "basis": "sourced",
+   "sources": [
+    "fs_mangrove",
+    "ist_mahi"
+   ]
+  },
+  "heavy_spin": {
+   "name": "Heavy spinning",
+   "rod": "7 ft heavy spinning rod rated 30-65 lb",
+   "reel": "6000-8000 size spinning reel",
+   "line": "40-65 lb braid",
+   "leader": "50-80 lb fluorocarbon",
+   "use": "Cobia, tarpon, amberjack on jigs and plugs, big dolphin, pitching baits.",
+   "basis": "estimate",
+   "sources": [
+    "ist_mahi",
+    "fs_amberjack"
+   ]
+  },
+  "surf": {
+   "name": "Surf rod",
+   "rod": "10-13 ft surf rod (a stiff 12-13 ft rod needs 3 oz or more to load)",
+   "reel": "5000-6000 size spinning reel",
+   "line": "15-20 lb mono or 20-30 lb braid",
+   "leader": "20 lb mono for bait leaders",
+   "use": "Pompano, whiting, redfish, bluefish and black drum from the beach.",
+   "basis": "sourced",
+   "sources": [
+    "fs_surf_rigs"
+   ]
+  },
+  "conv_live": {
+   "name": "20 lb live bait conventional",
+   "rod": "7 ft fast-tip conventional rod",
+   "reel": "20 lb class high-speed conventional reel",
+   "line": "20 lb high-vis mono",
+   "leader": "40 lb, 15 ft (sailfish) or wire for kings",
+   "use": "Kite fishing and slow trolling live baits for sailfish and kingfish.",
+   "basis": "sourced",
+   "sources": [
+    "fs_kite"
+   ]
+  },
+  "conv_troll": {
+   "name": "30-50 lb trolling",
+   "rod": "6.5-7 ft conventional trolling rod, 16-50 lb class",
+   "reel": "High-speed lever-drag reel (about 4:1)",
+   "line": "50-80 lb braid with a 40-60 lb mono top shot (100-200 yd)",
+   "leader": "60-100 lb mono, about 6 ft for ballyhoo rigs",
+   "use": "Trolling ballyhoo and small lures for dolphin, tuna, wahoo and billfish. Strike drag about 15-25 lb.",
+   "basis": "sourced",
+   "sources": [
+    "ist_mahi"
+   ]
+  },
+  "wahoo_hst": {
+   "name": "High-speed wahoo outfit",
+   "rod": "Stand-up or bent-butt rod for 80 lb class",
+   "reel": "80 lb class conventional reel",
+   "line": "130 lb hollow-core braid",
+   "leader": "24 ft of 300 lb mono to the weight, then 6 ft of 275 lb cable to the lure",
+   "use": "High-speed trolling 14-18 kt with 32-64 oz in-line weights. Drag about 20 lb.",
+   "basis": "sourced",
+   "sources": [
+    "fs_hs_wahoo",
+    "proj_trolling"
+   ]
+  },
+  "big_game": {
+   "name": "Big game trolling (50-130 lb)",
+   "rod": "Bent-butt or straight-butt big game rod, 50-130 lb class",
+   "reel": "50-130 lb class two-speed lever-drag reel",
+   "line": "50-130 lb mono, or braid with a mono top shot",
+   "leader": "200-400 lb mono, wind-on style",
+   "use": "Blue marlin and big yellowfin on big lures and rigged baits.",
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "bottom_med": {
+   "name": "Medium bottom conventional",
+   "rod": "6.5-7 ft medium-heavy conventional rod",
+   "reel": "Mid-size conventional reel (Penn 4/0 size or similar)",
+   "line": "30-50 lb braid",
+   "leader": "30-60 lb mono or fluorocarbon",
+   "use": "Snapper, sea bass, porgies, triggerfish, vermilion on reefs and ledges.",
+   "basis": "sourced",
+   "sources": [
+    "fs_trigger",
+    "fs_top10rigs"
+   ]
+  },
+  "bottom_heavy": {
+   "name": "Heavy bottom conventional",
+   "rod": "6-8 ft stout bottom rod",
+   "reel": "Heavy conventional reel (4/0-6/0 class) with a strong drag",
+   "line": "80-130 lb braid or 100 lb mono",
+   "leader": "60-120 lb mono, 4-6 ft (20-40 ft on a long leader rig)",
+   "use": "Grouper, big red snapper, amberjack, cubera: lock the drag and turn the fish off the rocks.",
+   "basis": "sourced",
+   "sources": [
+    "fs_grouper_pros"
+   ]
+  },
+  "deep_drop": {
+   "name": "Deep drop (electric)",
+   "rod": "Short stout deep-drop rod",
+   "reel": "Electric reel (or a big hand-crank reel)",
+   "line": "80-120 lb braid (some use 20 lb braid in light current for less drag)",
+   "leader": "80 lb mono dropper loops",
+   "use": "Tilefish, snowy and yellowedge grouper, deep snappers in 400-1,200 ft. Sinkers 2-15 lb by current.",
+   "basis": "sourced",
+   "sources": [
+    "fs_tilefish"
+   ]
+  },
+  "sword": {
+   "name": "Daytime swordfish",
+   "rod": "80 lb class bent-butt roller rod",
+   "reel": "80 lb class reel (electric assist common)",
+   "line": "About 300 yd of 80 lb mono backing with 1,500 yd of 150 lb braid",
+   "leader": "15 ft of 250 lb mono, crimped",
+   "use": "Baits on the bottom in about 1,500 ft. One rod per drift.",
+   "basis": "sourced",
+   "sources": [
+    "fs_sword_day"
+   ]
+  },
+  "shark": {
+   "name": "Shark outfit",
+   "rod": "Heavy conventional or spinning rod rated 50-80 lb",
+   "reel": "Matching heavy reel with a smooth drag",
+   "line": "50-80 lb mono or braid",
+   "leader": "Cable or wire leader long enough to stop tail and skin chafe",
+   "use": "Blacktips, spinners and bulls on cut bait. A cutting tool is required by FWC.",
+   "basis": "estimate",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "fly": {
+   "name": "Fly rod (optional)",
+   "rod": "8-10 wt for flats and nearshore; 12-13 wt for cobia and tarpon",
+   "reel": "Matching saltwater fly reel",
+   "line": "Weight-forward floating or intermediate line",
+   "leader": "9 ft leader, 20 lb class tippet (IGFA max class tippet 20 lb)",
+   "use": "Bonefish, redfish, tripletail and Spanish on 7-9 wt; cobia and tarpon on 12-13 wt.",
+   "basis": "sourced",
+   "sources": [
+    "fs_cobia_jig",
+    "fs_spanish",
+    "fs_tripletail"
+   ]
+  }
+ },
+ "rigs": {
+  "sabiki": {
+   "name": "Sabiki (catch your own bait)",
+   "kind": "bait",
+   "parts": [
+    "Sabiki bait rig sized to the bait (small for pilchards and threadfins, bigger for goggle-eyes and blue runners)",
+    "1-3 oz bank or bell sinker on the bottom loop"
+   ],
+   "steps": [
+    "Clip the sabiki to your main line and a sinker to the bottom.",
+    "Drop to the bait on the sounder and jig gently.",
+    "Keep baits lively in a well with fresh water flow."
+   ],
+   "when": "Before first light at the sea buoy, markers and channel buoys.",
+   "basis": "sourced",
+   "sources": [
+    "fs_grouper_pros"
+   ]
+  },
+  "fishfinder": {
+   "name": "Fish-finder (Carolina) rig",
+   "kind": "bottom",
+   "parts": [
+    "Egg sinker (lightest that holds bottom)",
+    "Barrel swivel",
+    "Leader: 18 in of 20 lb for flounder up to 30 ft of 40 lb fluorocarbon for deep muttons",
+    "Hook sized to the bait"
+   ],
+   "steps": [
+    "Slide the egg sinker on the main line.",
+    "Tie the main line to a barrel swivel.",
+    "Tie the leader to the other eye and the hook at the end."
+   ],
+   "when": "Bottom fish that pick up a bait and swim off: flounder, snapper, grouper, redfish.",
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "fs_flounder_rigs"
+   ]
+  },
+  "knocker_heavy": {
+   "name": "Knocker rig (heavy)",
+   "kind": "bottom",
+   "parts": [
+    "20-30 ft of 60-80 lb mono leader",
+    "Swivel",
+    "4-8 oz egg sinker sliding on the leader",
+    "6/0-9/0 circle hook"
+   ],
+   "steps": [
+    "Tie the leader to the swivel.",
+    "Slide the egg sinker on the leader.",
+    "Tie on the circle hook; the sinker rests on the hook eye."
+   ],
+   "when": "Big snapper and grouper on reefs in hard current; the bait sits right at the weight.",
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs"
+   ]
+  },
+  "knocker_light": {
+   "name": "Knocker rig (light)",
+   "kind": "bottom",
+   "parts": [
+    "10-18 in of 20-30 lb fluorocarbon",
+    "Small egg sinker, 1/2-2 oz",
+    "1/0-2/0 short strong hook (circle for reef fish)"
+   ],
+   "steps": [
+    "Slide the egg sinker on the leader so it rests on the hook eye.",
+    "Keep the leader short so you feel light bites."
+   ],
+   "when": "Sheepshead and triggerfish tight to pilings, jetty rocks and reef.",
+   "basis": "sourced",
+   "sources": [
+    "fs_trigger",
+    "proj_sheepshead_ne"
+   ]
+  },
+  "chicken": {
+   "name": "Chicken (two-hook dropper) rig",
+   "kind": "bottom",
+   "parts": [
+    "60-80 lb mono",
+    "Two three-way swivels (100 lb+) about 36 in apart",
+    "Two 18 in droppers with 4/0-8/0 circle hooks (go smaller for sea bass, porgy and grunts)",
+    "4-12 oz bank or teardrop sinker on a loop"
+   ],
+   "steps": [
+    "Tie the three-way swivels into the main leader 3 ft apart.",
+    "Add an 18 in dropper and hook to each.",
+    "Tie the sinker on a surgeon's loop at the bottom."
+   ],
+   "when": "Sea bass, vermilion, porgies, grunts and mixed bottom fish; jiggle it and wait for a second bite.",
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "fs_trigger"
+   ]
+  },
+  "grouper_slider": {
+   "name": "Sliding-sinker grouper rig",
+   "kind": "bottom",
+   "parts": [
+    "8-12 oz egg sinker on the main line",
+    "400 lb swivel (so the lead doesn't hammer the knot)",
+    "5-6 ft of 100 lb mono",
+    "5/0 circle for pilchards and herring; 9/0 circle for pinfish, goggle-eyes and blue runners (bridled)"
+   ],
+   "steps": [
+    "Slide the sinker on 100 lb main line.",
+    "Tie a heavy swivel, then 5-6 ft of 100 lb leader and the hook.",
+    "Bridle big baits with Dacron or a tie-wrap so the hook stays free."
+   ],
+   "when": "Gag, red and black grouper on ledges and wrecks. Lock the drag and pull the fish up off the rocks.",
+   "basis": "sourced",
+   "sources": [
+    "fs_grouper_pros"
+   ]
+  },
+  "long_leader_3way": {
+   "name": "Long-leader three-way rig",
+   "kind": "bottom",
+   "parts": [
+    "Three-way swivel or big snap swivel",
+    "Bank or teardrop sinker on a short arm",
+    "10-30 ft of 40 lb fluorocarbon leader",
+    "Short-shank 6/0 J or a circle hook (circle where required)"
+   ],
+   "steps": [
+    "Tie the main line to the three-way.",
+    "Hang the sinker on the short arm.",
+    "Run the long leader off the third eye; longer when the water is clear and the current fast."
+   ],
+   "when": "Line-shy mangrove and mutton snapper over ledges in clear water.",
+   "basis": "sourced",
+   "sources": [
+    "fs_mangrove",
+    "fs_top10rigs"
+   ]
+  },
+  "chum_freeline": {
+   "name": "Free-line in the chum slick",
+   "kind": "chum",
+   "parts": [
+    "No. 1-2 live-bait hook or 1/16-1/4 oz jig head (chartreuse or pink)",
+    "15-20 lb fluorocarbon, up to 10 ft (or no leader for finicky fish)",
+    "Frozen chum blocks and a chum bag; oats in the mix"
+   ],
+   "steps": [
+    "Anchor up-current of the reef so the slick runs over it.",
+    "Wait 15-20 min after the chum goes in.",
+    "Free-spool a small bait back with the chum; close the bail when line speeds up."
+   ],
+   "when": "Yellowtail and other reef snapper in 70-120 ft along the reef line.",
+   "basis": "sourced",
+   "sources": [
+    "fs_yellowtail"
+   ]
+  },
+  "popping_cork": {
+   "name": "Popping cork rig",
+   "kind": "float",
+   "parts": [
+    "Popping cork",
+    "2-4 ft of 20 lb leader",
+    "1/16-1/4 oz split shot about 8 in above the hook",
+    "3/0 live-bait hook (or a 1/4 oz jig head with a soft plastic)"
+   ],
+   "steps": [
+    "Clip or thread the cork on the main line.",
+    "Tie the leader under it, pinch on the split shot, then the hook.",
+    "Pop it every few seconds; the sound draws fish."
+   ],
+   "when": "Trout, redfish, snook and flounder in 3-6 ft near grass, oyster bars and docks.",
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "proj_seatrout_ne"
+   ]
+  },
+  "jig_soft": {
+   "name": "Jig head and soft plastic",
+   "kind": "lure",
+   "parts": [
+    "1/8-3/8 oz jig head (up to 1 oz in current)",
+    "3-5 in paddle tail, shrimp or curly tail",
+    "20-25 lb fluorocarbon leader, loop knot"
+   ],
+   "steps": [
+    "Tie the jig with a loop knot so it swims free.",
+    "Match the head to depth and current: lightest that touches bottom.",
+    "Hop and drag it slowly with the current."
+   ],
+   "when": "Trout, redfish, flounder, snook around channel edges, docks and holes.",
+   "basis": "sourced",
+   "sources": [
+    "fs_redfish",
+    "fs_flounder_rigs",
+    "proj_seatrout_ne",
+    "proj_flounder_ne"
+   ]
+  },
+  "weedless_spoon": {
+   "name": "Weedless gold spoon",
+   "kind": "lure",
+   "parts": [
+    "1/8-1/4 oz weedless spoon (gold, or black Johnson Silver Minnow)",
+    "Quality snap swivel",
+    "20 lb fluorocarbon"
+   ],
+   "steps": [
+    "Use a snap swivel to stop line twist.",
+    "Cast past the fish and wobble it back slowly over the grass."
+   ],
+   "when": "Redfish on shallow grass flats.",
+   "basis": "sourced",
+   "sources": [
+    "fs_redfish"
+   ]
+  },
+  "jupiter": {
+   "name": "Jupiter (current) rig",
+   "kind": "bottom",
+   "parts": [
+    "Egg sinker held between two swivels",
+    "18 in leader",
+    "Circle hook; nose-hook the bait"
+   ],
+   "steps": [
+    "Tie a swivel, slide the sinker on a short piece of line, tie the second swivel.",
+    "Add 18 in of leader and the circle hook.",
+    "Drift it down-current; hook baits through the nose only."
+   ],
+   "when": "Snook and other fish in inlets and passes in hard current.",
+   "basis": "sourced",
+   "sources": [
+    "fs_snook_rigs"
+   ]
+  },
+  "float_live": {
+   "name": "Live bait under a small float",
+   "kind": "float",
+   "parts": [
+    "Small streamlined float",
+    "Leader about 3 ft",
+    "Circle hook"
+   ],
+   "steps": [
+    "Set the float 3 ft above the hook.",
+    "Let the bait swim along the wall or dock."
+   ],
+   "when": "Snook and tripletail; the float shows the strike without spooking fish.",
+   "basis": "sourced",
+   "sources": [
+    "fs_snook_rigs",
+    "fs_tripletail"
+   ]
+  },
+  "surf_dropper": {
+   "name": "Two-hook surf (pompano) rig",
+   "kind": "surf",
+   "parts": [
+    "34-40 in of 20 lb mono with two 4-6 in snoods 18-20 in apart",
+    "1/0-2/0 circle hooks for fleas, clams and shrimp (3/0-5/0 for baitfish)",
+    "3 oz pyramid in calm surf, up to 5-6 oz sputnik in big surf"
+   ],
+   "steps": [
+    "Tie two dropper loops in the leader and add a hook to each.",
+    "Tie the sinker to the bottom loop.",
+    "Cast to the trough and set the rod in a sand spike."
+   ],
+   "when": "Pompano, whiting, croaker, black drum in the first trough.",
+   "basis": "sourced",
+   "sources": [
+    "fs_surf_rigs",
+    "fs_top10rigs"
+   ]
+  },
+  "pompano_jig": {
+   "name": "Pompano jig",
+   "kind": "lure",
+   "parts": [
+    "1/4 oz banana-style pompano jig (yellow or yellow/white; pink in dirty water)",
+    "Leader no heavier than 20 lb",
+    "8-10 lb line"
+   ],
+   "steps": [
+    "Bump the jig on the bottom in short hops to kick up sand.",
+    "In the surf, cast along the waves and let the backwash carry it."
+   ],
+   "when": "Pompano in passes, along beaches and on sand flats.",
+   "basis": "sourced",
+   "sources": [
+    "fs_pompano_jigs"
+   ]
+  },
+  "kingfish_stinger": {
+   "name": "Kingfish stinger rig",
+   "kind": "live",
+   "parts": [
+    "About 3 ft of No. 3-4 coffee or brown single-strand wire (or 36 in of 40 lb Surfstrand cable)",
+    "2/0 live-bait nose hook or 3/0 single",
+    "No. 4 4X treble stinger on 4-5 in of wire, sitting just behind the dorsal fin",
+    "Small black barrel swivel"
+   ],
+   "steps": [
+    "Haywire twist the nose hook to the wire.",
+    "Add the stinger trace so the treble rides at the back of the bait.",
+    "Pin the nose hook through the bait's nose and the treble in its back."
+   ],
+   "when": "Slow-trolling or drifting live pogies, blue runners and threadfins for kings.",
+   "basis": "sourced",
+   "sources": [
+    "fs_stinger",
+    "fs_top10rigs"
+   ]
+  },
+  "drift_wire": {
+   "name": "Short wire drift rig",
+   "kind": "live",
+   "parts": [
+    "A short trace of light single-strand or titanium wire (about 40 lb), or 6 in of No. 4 wire",
+    "2/0-5/0 live-bait hook",
+    "1/4-1/2 oz egg sinker if you need depth (none for kings)"
+   ],
+   "steps": [
+    "Figure-eight or haywire the hook to the wire.",
+    "Join the wire to the main leader with a small 80 lb swivel."
+   ],
+   "when": "Live baits where mackerel, kings, wahoo or barracuda would cut mono.",
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "fs_rig_baitfish"
+   ]
+  },
+  "ballyhoo_troll": {
+   "name": "Rigged ballyhoo (trolling)",
+   "kind": "troll",
+   "parts": [
+    "Medium ballyhoo",
+    "6 ft of 60-100 lb mono",
+    "6/0-8/0 J-hook with a copper-wire pin and 1/2 oz egg sinker; or a 6/0-8/0 circle hook on 60 lb for sailfish",
+    "Optional sea witch or skirt (blue/white, pink/chartreuse)"
+   ],
+   "steps": [
+    "Thaw and brine baits the night before.",
+    "Pin the beak, set the hook under the gill plate, wrap the bill.",
+    "Troll 5-8 kt so it swims, not spins."
+   ],
+   "when": "Dolphin, sailfish, tuna and wahoo along weedlines and breaks.",
+   "basis": "sourced",
+   "sources": [
+    "ist_mahi",
+    "fs_top10rigs"
+   ]
+  },
+  "troll_lures": {
+   "name": "Small trolling lures and feathers",
+   "kind": "troll",
+   "parts": [
+    "Feathers (pink, green), small chuggers and skirts",
+    "Bird teaser ahead of the lure",
+    "60-100 lb mono leader"
+   ],
+   "steps": [
+    "Run the small lures long behind the boat, teasers ahead.",
+    "Stagger distances so lures do not cross."
+   ],
+   "when": "Blackfin, skipjack and school dolphin around birds.",
+   "basis": "sourced",
+   "sources": [
+    "fs_blackfin",
+    "ist_mahi"
+   ]
+  },
+  "hst_wahoo": {
+   "name": "High-speed wahoo rig",
+   "kind": "troll",
+   "parts": [
+    "300 lb ball-bearing snap swivel",
+    "24 ft of 300 lb mono to a 32-64 oz in-line weight",
+    "6 ft of 275 lb cable to the lure",
+    "Chrome-head skirted lure (black/green, blue/white, pink/white, purple/black)",
+    "Two 10/0 hooks on 900 lb cable taped in line"
+   ],
+   "steps": [
+    "Five-lure spread at 50, 100, 150, 200 and 250 ft.",
+    "Heavy 64 oz weights on the two short lines, 32 oz on the long lines.",
+    "Troll 15-18 kt straight or in long S-turns; slow to 4-5 kt on a strike."
+   ],
+   "when": "Wahoo over the ledge and live bottom in winter (NE Florida) and on humps and the wall in the Keys.",
+   "basis": "sourced",
+   "sources": [
+    "fs_hs_wahoo",
+    "proj_trolling"
+   ]
+  },
+  "kite_bait": {
+   "name": "Kite live-bait rig",
+   "kind": "live",
+   "parts": [
+    "15 ft of 40 lb leader (IGFA max for 20 lb line)",
+    "6/0 circle hook, bridled with a small rubber band",
+    "Release clips on the kite line; 1/2-1 oz weight above the leader by bait position",
+    "Kite, kite rod and reel, helium balloon for no-wind days"
+   ],
+   "steps": [
+    "Bridle the bait through the nostrils or over the forehead so the hook stays free.",
+    "Run three baits per kite at short, middle and long clips.",
+    "Keep the bait splashing on the surface."
+   ],
+   "when": "Sailfish (and kings, tuna, dolphin) off Southeast Florida and the Keys, best after a cold front.",
+   "basis": "sourced",
+   "sources": [
+    "fs_kite",
+    "fs_rig_baitfish"
+   ]
+  },
+  "live_flatline": {
+   "name": "Live bait flat line",
+   "kind": "live",
+   "parts": [
+    "3-6 ft of 30-50 lb fluorocarbon (30 lb for blackfin)",
+    "2/0-4/0 short-shank J or small circle for pilchards; 5/0 for bigger baits"
+   ],
+   "steps": [
+    "Nose-hook or bridle the bait.",
+    "Let it swim back in the chum or along the edge; feed line on the bite."
+   ],
+   "when": "Blackfin and dolphin around humps, weedlines and live chum.",
+   "basis": "sourced",
+   "sources": [
+    "fs_blackfin",
+    "ist_mahi"
+   ]
+  },
+  "chunk": {
+   "name": "Chunk bait",
+   "kind": "chum",
+   "parts": [
+    "4/0-6/0 hook (long shank for toothy fish)",
+    "3-4 ft of 80-130 lb mono (or lighter fluorocarbon for blackfin)",
+    "2-3 in chunks of bonito, sardine or ballyhoo"
+   ],
+   "steps": [
+    "Throw chunks steadily so a trail drifts back.",
+    "Free-line a hooked chunk in the trail at the same speed."
+   ],
+   "when": "Tuna and dolphin on humps and around the boat; expect sharks.",
+   "basis": "sourced",
+   "sources": [
+    "ist_mahi",
+    "fs_blackfin"
+   ]
+  },
+  "vertical_jig": {
+   "name": "Vertical (metal) jig",
+   "kind": "lure",
+   "parts": [
+    "2-6 oz elongated metal jig (bigger butterfly or slow-pitch jigs for amberjack)",
+    "Assist hooks on the top",
+    "40-80 lb fluorocarbon leader"
+   ],
+   "steps": [
+    "Drop to the bottom or the marks on the sounder.",
+    "Rip up with fast cranks and rod lifts, let it flutter back."
+   ],
+   "when": "Blackfin, amberjack, almaco and grouper holding deep.",
+   "basis": "sourced",
+   "sources": [
+    "fs_blackfin",
+    "fs_amberjack"
+   ]
+  },
+  "bucktail": {
+   "name": "Bucktail jig",
+   "kind": "lure",
+   "parts": [
+    "2-4 oz bucktail jig (a soft tail adds action)",
+    "50-80 lb fluorocarbon leader"
+   ],
+   "steps": [
+    "Cast ahead of the fish and let it sink into view.",
+    "Hop it back; switch to a live bait if a fish follows and won't eat."
+   ],
+   "when": "Cobia cruising the beach and on rays; amberjack and grouper too.",
+   "basis": "sourced",
+   "sources": [
+    "fs_cobia_jig",
+    "fs_amberjack"
+   ]
+  },
+  "live_eel": {
+   "name": "Live eel on a circle hook",
+   "kind": "live",
+   "parts": [
+    "Live freshwater eel",
+    "Circle hook",
+    "50-80 lb fluorocarbon"
+   ],
+   "steps": [
+    "Hook the eel through the lips or chin.",
+    "Cast or pitch to a sighted fish and let it swim."
+   ],
+   "when": "Panhandle spring cobia run: the top bait out of Destin.",
+   "basis": "sourced",
+   "sources": [
+    "fs_cobia_jig"
+   ]
+  },
+  "spoon_spanish": {
+   "name": "Spoon on light wire (Spanish)",
+   "kind": "lure",
+   "parts": [
+    "5/8 oz Kastmaster or Krocodile spoon, or a size 0-1 Clarkspoon",
+    "Short piece of the lightest single-strand wire, haywire loop",
+    "14-20 in of 30-40 lb mono",
+    "10 lb main line; no swivels"
+   ],
+   "steps": [
+    "Let the spoon sink, then reel steady (no jigging).",
+    "In dirty water use a bright spoon and slow down.",
+    "Gotcha plugs work from tall piers."
+   ],
+   "when": "Spanish (and bluefish) busting bait off beaches, piers and inlets.",
+   "basis": "sourced",
+   "sources": [
+    "fs_spanish"
+   ]
+  },
+  "deep_drop_tandem": {
+   "name": "Deep-drop dropper rig",
+   "kind": "bottom",
+   "parts": [
+    "80 lb mono with two dropper loops",
+    "Two 9/0 hooks (use circle hooks where the reef fish rules require them)",
+    "Glow bead or small light on each dropper",
+    "2-15 lb ball weight by depth and current"
+   ],
+   "steps": [
+    "Tie two dropper loops and add the hooks.",
+    "Bait with squid or 6-8 in fish strips.",
+    "Feel the weight stick in mud for tilefish; hard bottom holds grouper and snapper."
+   ],
+   "when": "Golden tilefish in 500-600 ft mud, blueline tile, snowy and yellowedge grouper on the upper slope.",
+   "basis": "sourced",
+   "sources": [
+    "fs_tilefish"
+   ]
+  },
+  "sword_rig": {
+   "name": "Daytime swordfish rig",
+   "kind": "bottom",
+   "parts": [
+    "15 ft of 250 lb mono, crimped loop and hook",
+    "18/0 circle hook",
+    "Strobe light 5 ft above the hook",
+    "Breakaway sinker (sled or lead tied on with 12 lb mono)",
+    "Big rigged squid (belly strips also used)"
+   ],
+   "steps": [
+    "Tie the sinker on with light mono so it breaks off once on bottom.",
+    "Drift about a mile per drop with one rod.",
+    "Watch the rod tip for the small pecks of a sword."
+   ],
+   "when": "Swordfish on the bottom in about 1,500 ft off Southeast Florida and the Keys.",
+   "basis": "sourced",
+   "sources": [
+    "fs_sword_day"
+   ]
+  },
+  "shark_circle": {
+   "name": "Shark cut-bait rig",
+   "kind": "bottom",
+   "parts": [
+    "Non-offset, non-stainless circle hook (required by FWC with natural bait)",
+    "Cable or wire leader",
+    "Fresh cut bait (mullet, ladyfish, bonito)",
+    "Bolt cutters or a long dehooker: FWC requires a tool that can cut the leader or hook"
+   ],
+   "steps": [
+    "Crimp the circle hook to the cable.",
+    "Soak a fresh chunk on the bottom; reel tight to set a circle hook, don't jerk.",
+    "Release sharks in the water; cut the leader near the hook if unhooking would take long."
+   ],
+   "when": "Blacktips, spinners and bulls along the beach, inlets and passes.",
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "tarpon_live": {
+   "name": "Tarpon live-bait rig",
+   "kind": "live",
+   "parts": [
+    "About 11 ft of 100-130 lb mono leader (average in the Boca Grande study)",
+    "Strong forged hook; circle hooks hurt fish less",
+    "Braided or Dacron main line to a swivel"
+   ],
+   "steps": [
+    "Free-line or drift a crab, mullet or pinfish through the school.",
+    "Keep big fish in the water for release."
+   ],
+   "when": "Tarpon in passes, bridges and beaches.",
+   "basis": "sourced",
+   "sources": [
+    "fwc_tarpon_gear",
+    "fwc_snook_release"
+   ]
+  },
+  "crab_freeline": {
+   "name": "Free-lined crab",
+   "kind": "live",
+   "parts": [
+    "Small live crab (silver-dollar size for permit; fiddler for sheepshead and reds)",
+    "Strong short-shank hook, 1/0-3/0, or a circle hook",
+    "Split shot only if needed to get down"
+   ],
+   "steps": [
+    "Hook the crab through the corner of the shell.",
+    "Cast ahead of the fish and let it sink naturally."
+   ],
+   "when": "Permit on wrecks and flats; reds, sheepshead and black drum near structure.",
+   "basis": "estimate",
+   "sources": [
+    "fs_redfish",
+    "rules_techniques"
+   ]
+  },
+  "jighead_shrimp": {
+   "name": "Jig head and shrimp (reef)",
+   "kind": "bottom",
+   "parts": [
+    "1/2 oz jig head",
+    "18 in of 20 lb fluorocarbon",
+    "Fresh shrimp tail or live shrimp",
+    "12 lb line on spinning gear",
+    "Shrimp/shellfish chum"
+   ],
+   "steps": [
+    "Chum the spot and wait about 15 minutes.",
+    "Drop the shrimp-tipped jig into the chum and keep it near bottom."
+   ],
+   "when": "Hogfish on sea fans and sand in 25-35 ft (Keys, winter to March); also porgies and small snapper.",
+   "basis": "sourced",
+   "sources": [
+    "fs_hogfish"
+   ]
+  },
+  "shrimp_float": {
+   "name": "Shrimp under a float (tripletail)",
+   "kind": "float",
+   "parts": [
+    "Live shrimp",
+    "At least 3 ft of leader",
+    "2/0 circle hook, slightly bent out",
+    "12 lb mono or 20 lb braid"
+   ],
+   "steps": [
+    "Cast past a floating fish and drift the shrimp to it.",
+    "If no fish show, drift a jig or shrimp near the bottom by markers."
+   ],
+   "when": "Tripletail beside crab-trap buoys, markers, pilings and floating debris.",
+   "basis": "sourced",
+   "sources": [
+    "fs_tripletail"
+   ]
+  },
+  "topwater": {
+   "name": "Topwater plug",
+   "kind": "lure",
+   "parts": [
+    "Walk-the-dog plug or popper",
+    "Single hooks or crushed barbs make release easier",
+    "30-40 lb leader (heavier for jacks and big fish)"
+   ],
+   "steps": [
+    "Work it at first light, sunset or under low light.",
+    "Wait until you feel weight before setting."
+   ],
+   "when": "Trout, snook, reds and jacks at dawn; amberjack and dolphin offshore on poppers.",
+   "basis": "sourced",
+   "sources": [
+    "fs_redfish",
+    "fs_amberjack"
+   ]
+  },
+  "tube_lure": {
+   "name": "Tube lure or spoon on wire",
+   "kind": "lure",
+   "parts": [
+    "Surgical tube lure (green, red, chartreuse) or a big spoon",
+    "Single-strand wire leader"
+   ],
+   "steps": [
+    "Cast and reel fast; a barracuda chases speed."
+   ],
+   "when": "Barracuda on flats, reef edge and wrecks.",
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "cut_bait_bottom": {
+   "name": "Cut bait on the bottom (drum)",
+   "kind": "bottom",
+   "parts": [
+    "Egg sinker knocker or Carolina rig",
+    "Circle hook",
+    "Halved or quartered blue crab, clipped shrimp, clams"
+   ],
+   "steps": [
+    "Soak the bait on the bottom; drum feed low.",
+    "Reel down tight before lifting (circle hook)."
+   ],
+   "when": "Black drum in channels, docks, oyster bars and jetties.",
+   "basis": "sourced",
+   "sources": [
+    "fs_black_drum"
+   ]
+  },
+  "big_game_troll": {
+   "name": "Big lures and rigged baits (billfish)",
+   "kind": "troll",
+   "parts": [
+    "Large skirted lures for blue marlin; small lures and rigged ballyhoo for white marlin and sailfish",
+    "Wind-on leaders, 200-400 lb for marlin",
+    "Circle hooks on natural baits (required in billfish tournaments)"
+   ],
+   "steps": [
+    "Troll the 100-fathom curve, canyon edges and color changes.",
+    "Run teasers; drop a bait back to a fish that rises."
+   ],
+   "when": "Blue and white marlin and sailfish offshore.",
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  }
+ },
+ "profiles": {
+  "reef_light": {
+   "setups": [
+    "bottom_med",
+    "light_spin"
+   ],
+   "rigs": [
+    "chicken",
+    "knocker_light"
+   ],
+   "baits": [
+    "Cut squid strips",
+    "Cut sardine or cigar minnow",
+    "Shrimp"
+   ],
+   "lures": [],
+   "focus": [
+    "Anchor tight on the spot: being 20 ft off can mean no bites.",
+    "Small strong hooks and small baits for small mouths.",
+    "Use the lightest sinker that holds bottom so you feel the bite."
+   ],
+   "variations": [
+    "A sabiki cut down to two hooks as a light chicken rig.",
+    "A small jig tipped with squid."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_trigger",
+    "fs_top10rigs"
+   ]
+  },
+  "reef_heavy": {
+   "setups": [
+    "bottom_heavy"
+   ],
+   "rigs": [
+    "grouper_slider",
+    "knocker_heavy",
+    "sabiki"
+   ],
+   "baits": [
+    "Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners",
+    "Live sardines (pilchards) and threadfins",
+    "Cut bonito or ladyfish when live bait is scarce"
+   ],
+   "lures": [
+    "Vertical jigs",
+    "Bucktails"
+   ],
+   "focus": [
+    "Catch live bait first: grouper eat live bait best.",
+    "Lock the drag and pull the fish off the bottom in the first few seconds or it reaches the rocks.",
+    "Hook the bait so the circle hook point stays free."
+   ],
+   "variations": [
+    "Long leader (20-40 ft) with a 1-3 lb sinker in hard current (South Florida).",
+    "Trolled deep-diving plugs along ledges in the Big Bend and along the reef edge."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_grouper_pros",
+    "fs_top10rigs"
+   ]
+  },
+  "deep": {
+   "setups": [
+    "deep_drop"
+   ],
+   "rigs": [
+    "deep_drop_tandem"
+   ],
+   "baits": [
+    "Squid",
+    "Fresh barracuda, bonito or bluefish strips, 6-8 in"
+   ],
+   "lures": [],
+   "focus": [
+    "Know the bottom: mud for tilefish, ledges and rough bottom for deep grouper and snapper.",
+    "Bring enough lead for the current (2 lb in light current, up to 15 lb in 5 kt).",
+    "Every deep fish comes up with barotrauma: have the descending device rigged before the first drop."
+   ],
+   "variations": [
+    "Some anglers deep drop with big hand-crank reels instead of electrics.",
+    "A small strobe or glow beads on the droppers."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_tilefish"
+   ]
+  },
+  "inshore": {
+   "setups": [
+    "inshore_spin"
+   ],
+   "rigs": [
+    "jig_soft",
+    "popping_cork"
+   ],
+   "baits": [
+    "Live shrimp",
+    "Mud minnows and finger mullet",
+    "Pinfish"
+   ],
+   "lures": [
+    "Soft plastic paddle tails and shrimp",
+    "Topwater plugs at first light"
+   ],
+   "focus": [
+    "Fish the moving tide at structure: points, oyster bars, docks and creek mouths.",
+    "Lightest jig that touches bottom."
+   ],
+   "variations": [
+    "Free-line live shrimp with no weight in shallow water."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "fs_redfish"
+   ]
+  },
+  "surf": {
+   "setups": [
+    "surf",
+    "light_spin"
+   ],
+   "rigs": [
+    "surf_dropper"
+   ],
+   "baits": [
+    "Sand fleas (mole crabs) dug at the waterline",
+    "Fresh shrimp pieces",
+    "Clams",
+    "Fishbites strips"
+   ],
+   "lures": [],
+   "focus": [
+    "Fish the first trough and any cut in the bar.",
+    "Small hooks (1/0-2/0) and small baits for small mouths.",
+    "Moving water and the two hours around high tide are usually best."
+   ],
+   "variations": [
+    "Use a heavier sputnik sinker (5-6 oz) when the surf is rough."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_surf_rigs"
+   ]
+  },
+  "shark": {
+   "setups": [
+    "shark"
+   ],
+   "rigs": [
+    "shark_circle"
+   ],
+   "baits": [
+    "Fresh cut mullet, ladyfish, bonito or jack"
+   ],
+   "lures": [],
+   "focus": [
+    "FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook.",
+    "From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course.",
+    "Keep prohibited sharks in the water; release fast."
+   ],
+   "variations": [
+    "Lighter spinning tackle and lures for blacktips schooling off the beach in winter."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "pelagic_troll": {
+   "setups": [
+    "conv_troll"
+   ],
+   "rigs": [
+    "ballyhoo_troll",
+    "troll_lures"
+   ],
+   "baits": [
+    "Medium ballyhoo",
+    "Live pilchards, threadfins or goggle-eyes"
+   ],
+   "lures": [
+    "Skirted lures and feathers",
+    "Small chuggers"
+   ],
+   "focus": [
+    "Find the water first: weedlines, temperature breaks, birds and color edges.",
+    "Troll 6-8 kt for ballyhoo; keep lines staggered."
+   ],
+   "variations": [
+    "Live bait slow trolled at idle once you find fish."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "ist_mahi"
+   ]
+  }
+ },
+ "species": {
+  "dolphinfish": {
+   "profile": "pelagic_troll",
+   "setups": [
+    "conv_troll",
+    "medium_spin"
+   ],
+   "rigs": [
+    "ballyhoo_troll",
+    "troll_lures",
+    "live_flatline",
+    "chunk"
+   ],
+   "baits": [
+    "Medium ballyhoo (horse ballyhoo for bigger fish)",
+    "Whole squid for school fish",
+    "Live pilchards to pitch",
+    "Bonito or sardine chunks"
+   ],
+   "lures": [
+    "Feathers (hot pink, bright green)",
+    "Small chuggers",
+    "Sea witch skirts (blue/white, green/pink/chartreuse)"
+   ],
+   "focus": [
+    "Weedlines, floating debris and birds: most catches come near Sargassum.",
+    "Leave a hooked fish in the water: the school stays with it, then pitch baits.",
+    "20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish."
+   ],
+   "variations": [
+    "Run and gun for birds and weed, then cast or pitch to the fish under it.",
+    "Chunking 2-3 in pieces with 4/0-6/0 long-shank hooks."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "ist_mahi",
+    "rules_techniques"
+   ]
+  },
+  "wahoo": {
+   "setups": [
+    "wahoo_hst",
+    "conv_troll",
+    "conv_live"
+   ],
+   "rigs": [
+    "hst_wahoo",
+    "ballyhoo_troll",
+    "drift_wire"
+   ],
+   "baits": [
+    "Rigged ballyhoo on a planer or downrigger",
+    "Live blue runners or bonito slow trolled"
+   ],
+   "lures": [
+    "Chrome-head skirted wahoo lures (black/green, blue/white, pink/white, purple/black)",
+    "Deep-diving plugs (Keys)"
+   ],
+   "focus": [
+    "Steep bottom: the ledge, humps, wrecks and live bottom; a 0.5-3 °F break over structure.",
+    "First light to about 9 am and the evening; calm days just before a cold front.",
+    "Wire or cable everywhere: wahoo cut mono."
+   ],
+   "variations": [
+    "Planer-rigged ballyhoo at 8-12 kt instead of high speed.",
+    "Slow-troll live baits along the ledge."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_hs_wahoo",
+    "proj_trolling",
+    "fs_rig_baitfish"
+   ]
+  },
+  "sailfish": {
+   "setups": [
+    "conv_live",
+    "conv_troll"
+   ],
+   "rigs": [
+    "kite_bait",
+    "ballyhoo_troll",
+    "sabiki"
+   ],
+   "baits": [
+    "Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners"
+   ],
+   "lures": [
+    "Dredges and teasers when trolling"
+   ],
+   "focus": [
+    "Best on the reef edge after a winter cold front, with a north wind against the current.",
+    "Circle hooks only with bait; reel tight, don't jerk.",
+    "Bridle baits so the hook point stays free.",
+    "Billfish tournaments require non-offset circle hooks with natural bait."
+   ],
+   "variations": [
+    "Slow-troll live baits while king fishing.",
+    "Troll circle-hook ballyhoo (6/0-8/0 on 60 lb)."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_kite",
+    "fs_rig_baitfish",
+    "fs_top10rigs"
+   ]
+  },
+  "blue_marlin": {
+   "setups": [
+    "big_game"
+   ],
+   "rigs": [
+    "big_game_troll"
+   ],
+   "baits": [
+    "Rigged mackerel or bonito",
+    "Large ballyhoo"
+   ],
+   "lures": [
+    "Large skirted marlin lures"
+   ],
+   "focus": [
+    "Troll the 100-fathom curve, canyon edges and color changes.",
+    "Release in the water; circle hooks on natural bait.",
+    "Federal HMS permit needed for billfish in federal waters.",
+    "Billfish tournaments require non-offset circle hooks with natural bait."
+   ],
+   "variations": [
+    "Switch-baiting: tease the fish up, then drop back a bait."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "white_marlin": {
+   "setups": [
+    "conv_troll"
+   ],
+   "rigs": [
+    "big_game_troll",
+    "ballyhoo_troll"
+   ],
+   "baits": [
+    "Rigged ballyhoo"
+   ],
+   "lures": [
+    "Small skirted lures"
+   ],
+   "focus": [
+    "Troll current edges and color changes.",
+    "Circle hooks on natural bait; quick release in the water.",
+    "Billfish tournaments require non-offset circle hooks with natural bait."
+   ],
+   "variations": [
+    "Lighter 20-30 lb tackle and teasers."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "swordfish": {
+   "setups": [
+    "sword"
+   ],
+   "rigs": [
+    "sword_rig"
+   ],
+   "baits": [
+    "Large rigged squid",
+    "Swordfish or bonito belly strips"
+   ],
+   "lures": [],
+   "focus": [
+    "Daytime: baits on the bottom in about 1,500 ft. Night: drift baits at mid-depth with lights.",
+    "One rod, roughly mile-long drifts.",
+    "Swordfish come shallower on dark nights."
+   ],
+   "variations": [
+    "Night drifting with lights and balloons.",
+    "Electric reels make the deep drop easier."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_sword_day",
+    "rules_techniques"
+   ]
+  },
+  "yellowfin_tuna": {
+   "profile": "pelagic_troll",
+   "setups": [
+    "conv_troll",
+    "big_game",
+    "heavy_spin"
+   ],
+   "rigs": [
+    "troll_lures",
+    "chunk",
+    "live_flatline",
+    "vertical_jig"
+   ],
+   "baits": [
+    "Chunks of bonito or sardine",
+    "Live bait"
+   ],
+   "lures": [
+    "Feathers, cedar plugs and small skirts",
+    "Poppers and metal jigs"
+   ],
+   "focus": [
+    "Far offshore: eddy edges and deep rigs (Gulf).",
+    "Fluorocarbon leaders; tuna are leader-shy."
+   ],
+   "variations": [
+    "Chunking at night around rigs and eddy edges."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "ist_mahi"
+   ]
+  },
+  "blackfin_tuna": {
+   "setups": [
+    "conv_troll",
+    "medium_spin"
+   ],
+   "rigs": [
+    "live_flatline",
+    "chunk",
+    "troll_lures",
+    "vertical_jig"
+   ],
+   "baits": [
+    "Live pilchards (scaled sardines)",
+    "Chunks of cut fish"
+   ],
+   "lures": [
+    "Small feathers and lures run far back",
+    "Bird teasers",
+    "2-6 oz metal jigs",
+    "Small diamond jigs or Kastmasters for small fish"
+   ],
+   "focus": [
+    "Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft.",
+    "30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits.",
+    "Bring heavier tackle when chunking: sharks show up."
+   ],
+   "variations": [
+    "Jig when the fish hold deep.",
+    "Troll small feathers on the reef edge in winter (Space Coast kings trolling)."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_blackfin",
+    "proj_trolling"
+   ]
+  },
+  "skipjack_tuna": {
+   "profile": "pelagic_troll",
+   "rigs": [
+    "troll_lures",
+    "vertical_jig"
+   ],
+   "baits": [],
+   "lures": [
+    "Small feathers",
+    "Spoons",
+    "Small metal jigs"
+   ],
+   "focus": [
+    "Birds and breaking fish.",
+    "Great bait for bigger fish: keep a few."
+   ],
+   "variations": [
+    "Cast small jigs into the school."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_blackfin",
+    "rules_techniques"
+   ]
+  },
+  "bluefin_tuna": {
+   "setups": [
+    "big_game"
+   ],
+   "rigs": [
+    "troll_lures",
+    "chunk"
+   ],
+   "baits": [
+    "Chunks"
+   ],
+   "lures": [
+    "Large skirts and spreader bars"
+   ],
+   "focus": [
+    "Rare in Florida recreational catches; mostly incidental.",
+    "HMS permit and federal rules apply."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "bigeye_tuna": {
+   "setups": [
+    "big_game"
+   ],
+   "rigs": [
+    "troll_lures",
+    "chunk"
+   ],
+   "baits": [
+    "Chunks"
+   ],
+   "lures": [
+    "Skirted lures"
+   ],
+   "focus": [
+    "Usually caught by accident while trolling or chunking for yellowfin far offshore."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "rainbow_runner": {
+   "setups": [
+    "medium_spin",
+    "conv_troll"
+   ],
+   "rigs": [
+    "troll_lures",
+    "live_flatline"
+   ],
+   "baits": [
+    "Small live baits"
+   ],
+   "lures": [
+    "Small lures and jigs"
+   ],
+   "focus": [
+    "Weedlines and floating debris with dolphin."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "shortfin_mako": {
+   "profile": "shark",
+   "setups": [
+    "big_game",
+    "shark"
+   ],
+   "baits": [
+    "Whole or large chunks of bonito"
+   ],
+   "focus": [
+    "Offshore; HMS permit and federal shark rules apply.",
+    "Circle hooks with natural bait; cable leader."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "king_mackerel": {
+   "setups": [
+    "conv_live",
+    "medium_spin"
+   ],
+   "rigs": [
+    "kingfish_stinger",
+    "drift_wire",
+    "sabiki"
+   ],
+   "baits": [
+    "Live pogies (menhaden), blue runners, threadfins, goggle-eyes, pilchards"
+   ],
+   "lures": [
+    "Trolled spoons",
+    "Rigged cigar minnows on planers"
+   ],
+   "focus": [
+    "Catch bait first, then slow-troll at idle (bump the motor in and out of gear).",
+    "Brown or coffee wire: kings bite through mono.",
+    "Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers."
+   ],
+   "variations": [
+    "Spoons and cigar minnows trolled on planers (spring, East-central).",
+    "Double 7/0 hooks on 80 lb fluorocarbon for sardines (fewer bites cut off than you'd think)."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_stinger",
+    "fs_top10rigs",
+    "fs_rig_baitfish",
+    "proj_trolling"
+   ]
+  },
+  "spanish_mackerel": {
+   "setups": [
+    "light_spin",
+    "medium_spin"
+   ],
+   "rigs": [
+    "spoon_spanish",
+    "drift_wire"
+   ],
+   "baits": [
+    "Live threadfins or glass minnows",
+    "Shrimp"
+   ],
+   "lures": [
+    "5/8 oz Kastmaster or Krocodile spoon",
+    "Clarkspoons (size 0-1) under a popping cork",
+    "Gotcha plugs from piers"
+   ],
+   "focus": [
+    "Jumping bait and diving birds off beaches, piers and inlets.",
+    "A short bit of light wire (or 30-40 lb mono) and no swivels.",
+    "Steady fast retrieve."
+   ],
+   "variations": [
+    "Chum with glass minnows and fish a stationary popper or small baits."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_spanish"
+   ]
+  },
+  "cero": {
+   "setups": [
+    "light_spin",
+    "medium_spin"
+   ],
+   "rigs": [
+    "chum_freeline",
+    "drift_wire",
+    "spoon_spanish"
+   ],
+   "baits": [
+    "Small live baits",
+    "Ballyhoo strips in the chum"
+   ],
+   "lures": [
+    "Small spoons"
+   ],
+   "focus": [
+    "Keys reef edge in the chum slick; a short light wire trace."
+   ],
+   "variations": [
+    "Troll small spoons."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fs_yellowtail"
+   ]
+  },
+  "cobia": {
+   "setups": [
+    "heavy_spin",
+    "bottom_heavy",
+    "fly"
+   ],
+   "rigs": [
+    "bucktail",
+    "live_eel",
+    "fishfinder"
+   ],
+   "baits": [
+    "Live eels (Panhandle)",
+    "Live pinfish, menhaden, crabs",
+    "Dead bait in the chum when anchored"
+   ],
+   "lures": [
+    "2-4 oz bucktail jigs",
+    "Plastic eels"
+   ],
+   "focus": [
+    "Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting.",
+    "Summer: anchor up-current of a wreck, chum and free-line live bait.",
+    "Have a big net or gaff ready; cobia go crazy at the boat."
+   ],
+   "variations": [
+    "Tease with a jig, switch to a fly or live bait.",
+    "Heavy fish-finder rig on wrecks."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_cobia_jig",
+    "rules_techniques"
+   ]
+  },
+  "bluefish": {
+   "setups": [
+    "surf",
+    "medium_spin"
+   ],
+   "rigs": [
+    "spoon_spanish",
+    "surf_dropper"
+   ],
+   "baits": [
+    "Cut mullet or menhaden"
+   ],
+   "lures": [
+    "Spoons",
+    "Topwater plugs"
+   ],
+   "focus": [
+    "Surf and inlets when mullet or menhaden run.",
+    "Wire or heavy mono: teeth."
+   ],
+   "variations": [],
+   "basis": "sourced",
+   "sources": [
+    "fs_spanish",
+    "fs_surf_rigs"
+   ]
+  },
+  "crevalle_jack": {
+   "setups": [
+    "medium_spin",
+    "heavy_spin"
+   ],
+   "rigs": [
+    "topwater",
+    "jig_soft"
+   ],
+   "baits": [
+    "Live mullet"
+   ],
+   "lures": [
+    "Topwater plugs",
+    "Swimbaits"
+   ],
+   "focus": [
+    "Follow the fall mullet run and busting schools; heavy leader."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "tripletail": {
+   "setups": [
+    "inshore_spin",
+    "fly"
+   ],
+   "rigs": [
+    "shrimp_float",
+    "float_live"
+   ],
+   "baits": [
+    "Live shrimp"
+   ],
+   "lures": [
+    "Jig tipped with a bit of white rag or shrimp",
+    "Shrimp fly (7-8 wt)"
+   ],
+   "focus": [
+    "Sight-fish: crab-trap buoys, markers, pilings and floating weed.",
+    "Ease up quietly; cast past the fish and drift the bait to it."
+   ],
+   "variations": [
+    "Drift a jig or shrimp near the bottom by markers when none are floating."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_tripletail",
+    "ifas_tripletail"
+   ]
+  },
+  "great_barracuda": {
+   "setups": [
+    "medium_spin"
+   ],
+   "rigs": [
+    "tube_lure",
+    "drift_wire"
+   ],
+   "baits": [
+    "Live pinfish or ballyhoo"
+   ],
+   "lures": [
+    "Tube lures",
+    "Spoons"
+   ],
+   "focus": [
+    "Reel fast; wire leader."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "little_tunny": {
+   "setups": [
+    "light_spin",
+    "medium_spin"
+   ],
+   "rigs": [
+    "vertical_jig",
+    "live_flatline"
+   ],
+   "baits": [
+    "Live sardines"
+   ],
+   "lures": [
+    "Small metal jigs"
+   ],
+   "focus": [
+    "Cast to surface-feeding schools; great kingfish and tuna bait."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "blacktip_shark": {
+   "profile": "shark",
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks",
+    "rules_techniques"
+   ]
+  },
+  "spinner_shark": {
+   "profile": "shark",
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks",
+    "rules_techniques"
+   ]
+  },
+  "bull_shark": {
+   "profile": "shark",
+   "baits": [
+    "Big chunk of fresh cut bait or a whole fish"
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks",
+    "rules_techniques"
+   ]
+  },
+  "tiger_shark": {
+   "profile": "shark",
+   "baits": [
+    "Large whole fish"
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "great_hammerhead": {
+   "profile": "shark",
+   "focus": [
+    "Great hammerhead are prohibited in Florida state waters: release in the water right away.",
+    "FWC: circle hooks with natural bait and a cutting tool."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "lemon_shark": {
+   "profile": "shark",
+   "focus": [
+    "Lemon sharks are prohibited in Florida state waters: release in the water right away.",
+    "FWC: circle hooks with natural bait and a cutting tool."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks"
+   ]
+  },
+  "atlantic_sharpnose_shark": {
+   "profile": "shark",
+   "setups": [
+    "medium_spin",
+    "surf"
+   ],
+   "baits": [
+    "Small pieces of cut bait"
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks",
+    "rules_techniques"
+   ]
+  },
+  "bonnethead": {
+   "profile": "shark",
+   "setups": [
+    "inshore_spin"
+   ],
+   "baits": [
+    "Crab or shrimp pieces"
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_sharks",
+    "rules_techniques"
+   ]
+  },
+  "blue_runner": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "sabiki"
+   ],
+   "baits": [],
+   "lures": [
+    "Small jigs"
+   ],
+   "focus": [
+    "Mostly caught as bait for kings, grouper and wahoo: sabiki around markers and buoys."
+   ],
+   "variations": [],
+   "basis": "sourced",
+   "sources": [
+    "fs_grouper_pros",
+    "rules_techniques"
+   ]
+  },
+  "banded_rudderfish": {
+   "setups": [
+    "medium_spin"
+   ],
+   "rigs": [
+    "vertical_jig"
+   ],
+   "baits": [
+    "Small live baits"
+   ],
+   "lures": [
+    "Small jigs"
+   ],
+   "focus": [
+    "Often mixed with amberjack on wrecks."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "red_snapper": {
+   "profile": "reef_heavy",
+   "setups": [
+    "bottom_heavy",
+    "bottom_med"
+   ],
+   "rigs": [
+    "knocker_heavy",
+    "fishfinder",
+    "sabiki"
+   ],
+   "baits": [
+    "Live grunts, pinfish or sardines",
+    "Cut bait (squid, sardine, bonito)"
+   ],
+   "focus": [
+    "Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs.",
+    "Lightest sinker that keeps you near bottom; big fish often suspend.",
+    "Season is short and set by FWC/NOAA: check the rules block below."
+   ],
+   "variations": [
+    "Fish-finder rig with a longer leader when fish are line-shy."
+   ],
+   "sources": [
+    "fs_top10rigs",
+    "fs_grouper_pros"
+   ],
+   "basis": "sourced"
+  },
+  "vermilion_snapper": {
+   "profile": "reef_light",
+   "focus": [
+    "Multi-hook chicken rig with small hooks and cut squid over hard bottom.",
+    "Fish come up off bottom: try a few cranks up."
+   ],
+   "sources": [
+    "fs_top10rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "gray_snapper": {
+   "setups": [
+    "medium_spin",
+    "inshore_spin"
+   ],
+   "rigs": [
+    "long_leader_3way",
+    "knocker_light",
+    "chum_freeline"
+   ],
+   "baits": [
+    "Cut fresh ballyhoo or pilchard halves",
+    "Live shrimp inshore",
+    "Small live pilchards"
+   ],
+   "lures": [
+    "Small jigs"
+   ],
+   "focus": [
+    "Chunk chum for about 10 minutes up-current before dropping.",
+    "Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water.",
+    "Circle hook: wind and lift, don't jerk."
+   ],
+   "variations": [
+    "Inshore: live shrimp on a small knocker around docks and bridges."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_mangrove",
+    "fs_yellowtail"
+   ]
+  },
+  "mutton_snapper": {
+   "setups": [
+    "bottom_med",
+    "medium_spin"
+   ],
+   "rigs": [
+    "fishfinder",
+    "long_leader_3way",
+    "chum_freeline"
+   ],
+   "baits": [
+    "Live or cut ballyhoo, pilchards",
+    "Squid"
+   ],
+   "lures": [],
+   "focus": [
+    "Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish.",
+    "Spawning aggregations are protected (info only)."
+   ],
+   "variations": [
+    "Shallow flats muttons on live shrimp or crabs."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_top10rigs",
+    "rules_techniques"
+   ]
+  },
+  "yellowtail_snapper": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "chum_freeline"
+   ],
+   "baits": [
+    "Ballyhoo strips 3/4 in wide",
+    "Shelled shrimp",
+    "Bonito or sardine strips",
+    "Glass minnows"
+   ],
+   "lures": [
+    "1/16-1/4 oz chartreuse or pink jig heads tipped with bait"
+   ],
+   "focus": [
+    "Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more.",
+    "No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky).",
+    "Drop baits far back: the bigger fish trail the small ones."
+   ],
+   "variations": [
+    "Hide the hook in an oats ball in clear water."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_yellowtail"
+   ]
+  },
+  "lane_snapper": {
+   "profile": "reef_light",
+   "baits": [
+    "Cut bait",
+    "Live shrimp"
+   ],
+   "focus": [
+    "Small hooks over patch reefs and hard bottom, often in the chum."
+   ],
+   "sources": [
+    "rules_techniques",
+    "fs_top10rigs"
+   ],
+   "basis": "sourced"
+  },
+  "cubera_snapper": {
+   "profile": "reef_heavy",
+   "rigs": [
+    "grouper_slider",
+    "knocker_heavy"
+   ],
+   "baits": [
+    "Large live baits (lobster where legal, mullet, jacks)"
+   ],
+   "focus": [
+    "Heavy tackle near wrecks, ledges and bridges, mostly at night.",
+    "Spawning sites are info only."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fs_grouper_pros"
+   ]
+  },
+  "gag": {
+   "profile": "reef_heavy",
+   "focus": [
+    "Ledges, wrecks and rocky bottom; anchor so the bait sits on the structure.",
+    "Live pinfish or sardines on a 5/0-9/0 circle with 80-100 lb leader.",
+    "Lock the drag and turn the fish in the first seconds."
+   ],
+   "variations": [
+    "Trolled deep plugs over Big Bend rocks (May-Nov).",
+    "Long leader in hard current (South Florida)."
+   ],
+   "sources": [
+    "fs_grouper_pros",
+    "proj_trolling"
+   ],
+   "basis": "sourced"
+  },
+  "red_grouper": {
+   "profile": "reef_heavy",
+   "baits": [
+    "Cut ladyfish chunks (3 in)",
+    "Squid",
+    "Live pinfish"
+   ],
+   "focus": [
+    "Low ledges, holes and rocky bottom.",
+    "Cut bait works better for reds than for gag."
+   ],
+   "sources": [
+    "fs_grouper_pros",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "black_grouper": {
+   "profile": "reef_heavy",
+   "focus": [
+    "Live bait along the reef drop-off; very strong first run."
+   ],
+   "variations": [
+    "Troll deep plugs along the reef edge."
+   ],
+   "sources": [
+    "fs_grouper_pros",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "scamp": {
+   "profile": "reef_heavy",
+   "focus": [
+    "Shelf-edge ledges and deep wrecks; vertical jigs work."
+   ],
+   "sources": [
+    "rules_techniques",
+    "fs_grouper_pros"
+   ],
+   "basis": "sourced"
+  },
+  "goliath_grouper": {
+   "profile": "reef_heavy",
+   "focus": [
+    "Catch and release only unless you hold FWC's goliath harvest permit: keep big fish in the water."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fwc_handling"
+   ]
+  },
+  "red_hind": {
+   "profile": "reef_light",
+   "setups": [
+    "bottom_med"
+   ],
+   "baits": [
+    "Live or cut bait"
+   ],
+   "focus": [
+    "Patch reefs and reef edges."
+   ],
+   "sources": [
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "rock_hind": {
+   "profile": "reef_light",
+   "setups": [
+    "bottom_med"
+   ],
+   "baits": [
+    "Cut bait",
+    "Small live baits"
+   ],
+   "focus": [
+    "Rock piles and ledges."
+   ],
+   "sources": [
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "yellowfin_grouper": {
+   "profile": "reef_heavy",
+   "focus": [
+    "Live bait near the bottom on deeper reef edges."
+   ],
+   "sources": [
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "greater_amberjack": {
+   "setups": [
+    "bottom_heavy",
+    "heavy_spin"
+   ],
+   "rigs": [
+    "vertical_jig",
+    "grouper_slider",
+    "topwater"
+   ],
+   "baits": [
+    "Jumbo pinfish, blue runners, grunts, mullet"
+   ],
+   "lures": [
+    "Butterfly and slow-pitch jigs",
+    "4 oz jigs with big paddletails",
+    "Big poppers"
+   ],
+   "focus": [
+    "Tall wrecks in about 120 ft: drop live bait or jig.",
+    "Heavy tackle and a fighting belt; AJ dive for the wreck.",
+    "Season and size are strict: check the rules block below."
+   ],
+   "variations": [
+    "Slip-sinker live bait, retrieved 10-20 cranks if it doesn't get eaten on the bottom."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_amberjack"
+   ]
+  },
+  "almaco_jack": {
+   "profile": "reef_heavy",
+   "rigs": [
+    "vertical_jig",
+    "grouper_slider"
+   ],
+   "focus": [
+    "Mixed with amberjack on deep wrecks; jigs work well."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "fs_amberjack",
+    "rules_techniques"
+   ]
+  },
+  "gray_triggerfish": {
+   "profile": "reef_light",
+   "rigs": [
+    "knocker_light",
+    "chicken"
+   ],
+   "baits": [
+    "Squid strips (tough, stay on the hook)",
+    "Barnacles and fiddler crabs",
+    "Chunks of grunt or pigfish"
+   ],
+   "focus": [
+    "1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker.",
+    "Peck-peck-peck: wait for the weight, then crank fast. Don't jerk.",
+    "Anchor exactly on the spot."
+   ],
+   "sources": [
+    "fs_trigger"
+   ],
+   "basis": "sourced"
+  },
+  "queen_triggerfish": {
+   "profile": "reef_light",
+   "rigs": [
+    "knocker_light"
+   ],
+   "baits": [
+    "Squid",
+    "Shrimp"
+   ],
+   "sources": [
+    "fs_trigger",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "hogfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "jighead_shrimp"
+   ],
+   "baits": [
+    "Fresh shrimp tails",
+    "Live shrimp",
+    "Small crabs"
+   ],
+   "lures": [],
+   "focus": [
+    "Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March.",
+    "Chum with shrimp/shellfish chum, wait 15 minutes, then drop.",
+    "Hogfish rarely eat cut bait."
+   ],
+   "variations": [
+    "Most hogfish are speared by divers."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_hogfish"
+   ]
+  },
+  "black_sea_bass": {
+   "profile": "reef_light",
+   "focus": [
+    "Two-hook rig with cut squid over rock piles, reefs and hard bottom.",
+    "Small fish crowd the bait: move if you only catch shorts."
+   ],
+   "sources": [
+    "fs_top10rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "red_porgy": {
+   "profile": "reef_light",
+   "sources": [
+    "fs_top10rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "white_grunt": {
+   "profile": "reef_light",
+   "baits": [
+    "Small pieces of squid or shrimp"
+   ],
+   "focus": [
+    "Anchor tight on low ledges and live bottom; also great grouper bait."
+   ],
+   "sources": [
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "golden_tilefish": {
+   "profile": "deep",
+   "focus": [
+    "Soft mud bottom at about 500-600 ft (400-700 ft).",
+    "Squid or fish strips on two 9/0 hooks; feel the lead stick in mud.",
+    "Deep fish come up with barotrauma: descending device ready."
+   ],
+   "sources": [
+    "fs_tilefish"
+   ],
+   "basis": "sourced"
+  },
+  "blueline_tilefish": {
+   "profile": "deep",
+   "focus": [
+    "Ledges and rubble in about 250-700 ft."
+   ],
+   "sources": [
+    "fs_tilefish",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "snowy_grouper": {
+   "profile": "deep",
+   "focus": [
+    "Ledges and rough bottom on the upper slope; electric reels."
+   ],
+   "sources": [
+    "fs_tilefish",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "yellowedge_grouper": {
+   "profile": "deep",
+   "focus": [
+    "Ledges and rough bottom on the upper slope; electric reels."
+   ],
+   "sources": [
+    "fs_tilefish",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "silk_snapper": {
+   "profile": "deep",
+   "focus": [
+    "Shelf-edge drop-off, multi-hook rigs with squid."
+   ],
+   "sources": [
+    "rules_techniques",
+    "fs_tilefish"
+   ],
+   "basis": "sourced"
+  },
+  "queen_snapper": {
+   "profile": "deep",
+   "focus": [
+    "High-relief slope bottom; electric reels."
+   ],
+   "sources": [
+    "rules_techniques",
+    "fs_tilefish"
+   ],
+   "basis": "sourced"
+  },
+  "blackfin_snapper": {
+   "profile": "deep",
+   "focus": [
+    "Shelf-edge drop-off and deep reef."
+   ],
+   "sources": [
+    "rules_techniques",
+    "fs_tilefish"
+   ],
+   "basis": "sourced"
+  },
+  "atlantic_spadefish": {
+   "profile": "reef_light",
+   "setups": [
+    "light_spin"
+   ],
+   "baits": [
+    "Clam",
+    "Cannonball jellyfish pieces"
+   ],
+   "focus": [
+    "Chum around wrecks and reefs; small hooks."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "african_pompano": {
+   "profile": "reef_heavy",
+   "rigs": [
+    "vertical_jig",
+    "live_flatline"
+   ],
+   "focus": [
+    "Live baits near deep wrecks and ledges, sometimes at night."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "lionfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "jighead_shrimp"
+   ],
+   "baits": [
+    "Small cut bait"
+   ],
+   "lures": [],
+   "focus": [
+    "Most are removed by divers with pole spears; occasional hook catch.",
+    "Venomous spines: handle with gloves and cut the spines off."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "common_snook": {
+   "setups": [
+    "inshore_spin",
+    "medium_spin"
+   ],
+   "rigs": [
+    "float_live",
+    "knocker_light",
+    "jupiter",
+    "jig_soft"
+   ],
+   "baits": [
+    "Live mullet, pilchards, pinfish, croakers, shrimp"
+   ],
+   "lures": [
+    "Jigs and swimbaits",
+    "Topwater at dawn"
+   ],
+   "focus": [
+    "Passes, inlets, docks and beach troughs on moving tides and at night.",
+    "Nose-hook baits in current so they don't drown.",
+    "In cold snaps leave them alone: they are stressed in deep canals and creeks."
+   ],
+   "variations": [
+    "Jupiter rig in hard current.",
+    "Knocker rig with shrimp at docks."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_snook_rigs",
+    "fwc_snook_release",
+    "rules_techniques"
+   ]
+  },
+  "red_drum": {
+   "profile": "inshore",
+   "rigs": [
+    "jig_soft",
+    "weedless_spoon",
+    "popping_cork",
+    "cut_bait_bottom"
+   ],
+   "baits": [
+    "Live or fresh shrimp",
+    "Blue crab (whole 4-5 in crab for bull reds)",
+    "Fiddler crabs",
+    "Cut mullet or ladyfish"
+   ],
+   "lures": [
+    "1/8 oz gold weedless spoon",
+    "1/4 oz D.O.A. shrimp",
+    "1/4-3/8 oz jig with soft plastic",
+    "3-5 in jerkbait (rigged weedless)"
+   ],
+   "focus": [
+    "Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides.",
+    "Loop knot on jigs, snap swivel on spoons.",
+    "Bull reds: heavier tackle and a big circle hook in the surf and inlets."
+   ],
+   "variations": [
+    "Fly: crab or shrimp patterns, No. 2 to 2/0."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_redfish",
+    "rules_techniques"
+   ]
+  },
+  "spotted_seatrout": {
+   "profile": "inshore",
+   "rigs": [
+    "popping_cork",
+    "jig_soft",
+    "topwater"
+   ],
+   "lures": [
+    "1/4 oz jig with paddle tail",
+    "Suspending twitch baits (\"twitch, twitch, pause\")",
+    "Topwater at sunrise"
+   ],
+   "focus": [
+    "Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down.",
+    "Spring: big trout on spartina edges and oyster bars at a sunrise high tide.",
+    "Summer: lighted docks at night, shrimp under a float."
+   ],
+   "variations": [
+    "Live shrimp free-lined or under a cork."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "proj_seatrout_ne",
+    "fs_top10rigs"
+   ]
+  },
+  "tarpon": {
+   "setups": [
+    "heavy_spin",
+    "fly"
+   ],
+   "rigs": [
+    "tarpon_live",
+    "bucktail"
+   ],
+   "baits": [
+    "Live crabs, mullet, pinfish, threadfins"
+   ],
+   "lures": [
+    "Jigs",
+    "Swimbaits"
+   ],
+   "focus": [
+    "Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande.",
+    "Keep tarpon in the water: FWC rules limit taking them out (check the rules block).",
+    "Circle hooks and short fights help them survive."
+   ],
+   "variations": [
+    "Lighted docks and bridges at night (Miami, Keys) in winter."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fwc_tarpon_gear",
+    "fwc_snook_release",
+    "rules_techniques"
+   ]
+  },
+  "bonefish": {
+   "setups": [
+    "light_spin",
+    "fly"
+   ],
+   "rigs": [
+    "crab_freeline"
+   ],
+   "baits": [
+    "Live shrimp"
+   ],
+   "lures": [
+    "Small skimmer jigs",
+    "Small shrimp and crab flies"
+   ],
+   "focus": [
+    "Pole shallow flats on a rising tide and cast to tailing fish.",
+    "Catch and release only: keep them in the water."
+   ],
+   "variations": [
+    "Fly: 7-9 wt."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fwc_snook_release"
+   ]
+  },
+  "permit": {
+   "setups": [
+    "medium_spin",
+    "fly"
+   ],
+   "rigs": [
+    "crab_freeline"
+   ],
+   "baits": [
+    "Live silver-dollar-size crabs",
+    "Shrimp"
+   ],
+   "lures": [
+    "Permit jigs",
+    "Crab flies"
+   ],
+   "focus": [
+    "Wrecks in spring and summer when they school; flats on the tide.",
+    "Drift the crab to the fish naturally."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "florida_pompano": {
+   "setups": [
+    "light_spin",
+    "surf"
+   ],
+   "rigs": [
+    "pompano_jig",
+    "surf_dropper"
+   ],
+   "baits": [
+    "Sand fleas",
+    "Clams",
+    "Shrimp"
+   ],
+   "lures": [
+    "1/4 oz banana jig (yellow; pink in dirty water)",
+    "Two small crappie jigs in tandem"
+   ],
+   "focus": [
+    "Troughs in the surf and passes; often in slightly turbid water.",
+    "8-10 lb line, leader no heavier than 20 lb.",
+    "Bump the jig to kick up sand."
+   ],
+   "variations": [
+    "Slow drift with a drift sock in passes and on sand flats."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_pompano_jigs",
+    "fs_surf_rigs"
+   ]
+  },
+  "sheepshead": {
+   "setups": [
+    "inshore_spin"
+   ],
+   "rigs": [
+    "knocker_light",
+    "fishfinder"
+   ],
+   "baits": [
+    "Fiddler crabs",
+    "Live or fresh shrimp (clip the tail)",
+    "Barnacles, oysters"
+   ],
+   "lures": [
+    "Small jig tipped with a fiddler crab"
+   ],
+   "focus": [
+    "Drop straight down tight to barnacle-covered pilings, jetty rocks and reefs.",
+    "Short leader (10-18 in) and a small strong 1/0 hook; 20 lb fluorocarbon.",
+    "Bites are light: keep the line tight and set at any tap."
+   ],
+   "variations": [
+    "Nearshore reefs inside about 60 ft on calm days (25 lb fluorocarbon)."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "proj_sheepshead_ne"
+   ]
+  },
+  "black_drum": {
+   "profile": "inshore",
+   "rigs": [
+    "cut_bait_bottom",
+    "jig_soft"
+   ],
+   "baits": [
+    "Halved or quartered blue crab",
+    "Shrimp with the tail clipped",
+    "Clams, oysters"
+   ],
+   "lures": [
+    "Gulp shrimp on a 1/8-1/4 oz jig"
+   ],
+   "focus": [
+    "Soak bait on the bottom in channels, docks, jetties and oyster bars.",
+    "Circle hooks; reel down before lifting.",
+    "Skip the popping cork: drum feed low."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_black_drum"
+   ]
+  },
+  "southern_flounder": {
+   "profile": "inshore",
+   "rigs": [
+    "jig_soft",
+    "fishfinder"
+   ],
+   "baits": [
+    "Mud minnows",
+    "Finger mullet",
+    "Live shrimp"
+   ],
+   "lures": [
+    "1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white)"
+   ],
+   "focus": [
+    "Jetties, creek mouths and drop-offs; drag baits slowly on the bottom.",
+    "Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows).",
+    "Wait a few seconds after the thump before setting."
+   ],
+   "variations": [
+    "Chartreuse in clear water, red or orange in tannin water."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_flounder_rigs",
+    "proj_flounder_ne"
+   ]
+  },
+  "gulf_flounder": {
+   "profile": "inshore",
+   "rigs": [
+    "jig_soft",
+    "fishfinder"
+   ],
+   "baits": [
+    "Mud minnows",
+    "Finger mullet"
+   ],
+   "lures": [
+    "Soft plastics on 1/4-3/8 oz jigs"
+   ],
+   "focus": [
+    "Saltier, clearer water than southern flounder: jetties, nearshore reefs and inlets."
+   ],
+   "basis": "sourced",
+   "sources": [
+    "fs_flounder_rigs",
+    "proj_flounder_ne"
+   ]
+  },
+  "weakfish": {
+   "profile": "inshore",
+   "focus": [
+    "Deep holes and channel edges in lower rivers and inlets."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "sand_seatrout": {
+   "profile": "inshore",
+   "rigs": [
+    "jig_soft",
+    "fishfinder"
+   ],
+   "focus": [
+    "Deeper channels and holes, especially in cool months."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "southern_kingfish": {
+   "profile": "surf",
+   "sources": [
+    "fs_surf_rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "gulf_kingfish": {
+   "profile": "surf",
+   "sources": [
+    "fs_surf_rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "northern_kingfish": {
+   "profile": "surf",
+   "sources": [
+    "fs_surf_rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "atlantic_croaker": {
+   "profile": "surf",
+   "baits": [
+    "Shrimp",
+    "Worms"
+   ],
+   "focus": [
+    "Piers, channels and muddy bottom; small hooks."
+   ],
+   "sources": [
+    "fs_surf_rigs",
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "spot": {
+   "profile": "surf",
+   "baits": [
+    "Bloodworms",
+    "Shrimp bits"
+   ],
+   "focus": [
+    "Small hooks around piers and channels; good bait for big fish."
+   ],
+   "sources": [
+    "rules_techniques"
+   ],
+   "basis": "sourced"
+  },
+  "ladyfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "jig_soft"
+   ],
+   "baits": [
+    "Shrimp"
+   ],
+   "lures": [
+    "Small jigs and spoons"
+   ],
+   "focus": [
+    "Passes, bridges and grass flats; great cut bait."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "striped_mullet": {
+   "setups": [],
+   "rigs": [],
+   "baits": [],
+   "lures": [],
+   "focus": [
+    "Caught with a cast net in creeks, canals and beaches; check FWC cast-net and bait rules."
+   ],
+   "variations": [],
+   "basis": "sourced",
+   "sources": [
+    "rules_techniques"
+   ]
+  }
+ },
+ "release": {
+  "reef_bottom": [
+   "Descending device rigged and ready (FWC requires a descending device or venting tool when fishing for reef fish)",
+   "Dehooking tool",
+   "Circle hooks for natural bait"
+  ],
+  "offshore_pelagic": [
+   "Long-handled dehooker",
+   "Circle hooks with natural bait",
+   "Wet towel or gloves for handling"
+  ],
+  "coastal_pelagic": [
+   "Dehooker and pliers",
+   "Circle hooks with natural bait"
+  ],
+  "inshore": [
+   "Dehooker or long-nose pliers",
+   "Landing net with rubber mesh",
+   "Wet hands; keep fish in the water when you can"
+  ],
+  "shark": [
+   "Bolt cutters or a tool that can cut the leader or hook (FWC requires it)",
+   "Non-offset, non-stainless circle hooks"
+  ]
+ },
+ "gear_rules": {
+  "checked": "2026-12-20",
+  "note": "Gear rules copied by hand from the FWC gear rules and shark pages on 2026-12-20. They change: confirm with FWC (state waters) and NOAA Fisheries (federal waters) before you go.",
+  "reef": {
+   "atlantic": "Atlantic reef fish (snapper, grouper, sea bass, porgy, triggerfish, amberjack, hogfish, tilefish): with natural bait, non-stainless, non-offset circle hooks north of 28° N (about Melbourne) and non-stainless hooks south of it. Carry a dehooking tool. Have a descending device or venting tool rigged and ready in state waters; a descending device on board in federal waters.",
+   "gulf": "Gulf reef fish (snapper, grouper, amberjack, triggerfish and more): non-stainless circle hooks with natural bait (non-offset in state waters), a dehooking tool, and a descending device or venting tool rigged and ready."
+  },
+  "shark": "Sharks: hook and line only, no treble hooks with natural bait; non-offset, non-stainless circle hooks with natural bait; carry a tool that can quickly cut the leader or hook. Shore fishing for sharks needs FWC's free shore-based shark permit and course (16 and older).",
+  "sources": [
+   "fwc_gear",
+   "fwc_sharks",
+   "ifas_descend"
+  ]
+ },
+ "night_before": {
+  "all": [
+   "Check the forecast and the rules block for each fish.",
+   "Re-tie or check knots; replace any frayed leader.",
+   "Sharpen or replace dull hooks.",
+   "Pack pliers, a knife, a dehooker and leader material."
+  ],
+  "troll": [
+   "Brine and rig ballyhoo the night before; keep them on ice.",
+   "Check drags (strike about 15-25 lb on 30-50 lb gear; about 20 lb on the wahoo outfits).",
+   "Pre-rig spare leaders and lures for a fast re-set after a cutoff."
+  ],
+  "live": [
+   "Plan bait catching: sabikis, a cast net and a working live well.",
+   "Bring rubber bands or rigging floss and a bait needle for bridling."
+  ],
+  "bottom": [
+   "Bring a range of sinkers so you can stay on bottom as the current changes.",
+   "Rig the descending device and keep it where you can grab it.",
+   "Thaw squid and cut bait; bring chum if you plan to chum."
+  ],
+  "deep": [
+   "Charge or check the electric reel power cable and battery.",
+   "Bring heavy ball weights (2-15 lb) and glow beads or lights."
+  ],
+  "inshore": [
+   "Check tide times for your spot.",
+   "Buy live shrimp or bait in the morning; keep it aerated."
+  ],
+  "surf": [
+   "Bring a sand spike, a sand-flea rake and a bucket.",
+   "Pack 3-6 oz pyramid and sputnik sinkers for the surf you expect."
+  ]
+ },
+ "trolling": [
+  {
+   "id": "ne_wahoo_hst",
+   "region": "NE",
+   "species": "wahoo",
+   "method": "high_speed_troll",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": {
+    "min": 12,
+    "max": 18,
+    "note": "Most reports 15 to 18 kn. Salt Water Sportsman lists 8 to 12 kn for NE FL, a conflict."
+   },
+   "bottom_depth_ft": {
+    "min": 110,
+    "max": 200,
+    "core_min": 120,
+    "core_max": 140,
+    "note": "Inshore ledges, wrecks and live bottom at about 100 to 140 ft are now worked as much as the Ledge itself (170 to 200 ft, about 50 to 65 mi out)."
+   },
+   "sst_f": {
+    "min": 68,
+    "best_min": 72,
+    "best_max": 77,
+    "note": "Look for a 0.5 to 3 F break over structure. One skipper keeps to water no warmer than 75 F; one magazine calls 78 F ideal. See jax_captain_check."
+   },
+   "spread_note": "Steve Grant's 5-lure spread (source fs_hst_grant). Run 3 to 4 lines in seas over 4 ft (tht_slow_wahoo, CJFL). Mark lines so a lure goes back at the same distance.",
+   "pattern": [
+    "s_turns",
+    "straight_track",
+    "grid_on_sign"
+   ],
+   "timing": "First light to about 9 am and again near sunset; tide changes. Calm days just before a cold front; once wind swings to NW the chance is gone.",
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "Florida Sportsman: High speed wahoo tactics (Steve Grant, C&H Lures, off Jacksonville)",
+     "url": "https://floridasportsman.com/editorial/high-speed-wahoo-tactics/397950"
+    },
+    {
+     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
+     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
+    },
+    {
+     "title": "Resident Community News (Jacksonville): Winter wahoo",
+     "url": "https://residentnews.net/?p=28448"
+    },
+    {
+     "title": "The Hull Truth: Saint Augustine / Jacksonville fishing report thread (page 1)",
+     "url": "https://www.thehulltruth.com/florida-georgia/1049721-saint-augustine-jacksonville-fishing-report.html"
+    }
+   ]
+  },
+  {
+   "id": "ne_wahoo_planer_bait",
+   "region": "NE",
+   "species": "wahoo",
+   "method": "planer_rigged_bait",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": {
+    "min": 6.5,
+    "max": 8,
+    "note": "Speed from SE FL and NC planer crews; no NE number found."
+   },
+   "bottom_depth_ft": {
+    "min": 120,
+    "max": 200
+   },
+   "sst_f": {
+    "min": 68,
+    "best_min": 72,
+    "best_max": 77
+   },
+   "spread_note": "Capt. Robert Johnson (St. Augustine). Capt. Jacob Hardy's January wahoo came 55 mi east of St. Augustine in about 190 ft on a horse ballyhoo on a planer.",
+   "pattern": [
+    "s_turns"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Wahoo fishing, seven tips (Capt. Robert Johnson St. Augustine, Capt. Ron Schatman Miami, Capt. George LaBonte Jupiter)",
+     "url": "https://www.floridasportsman.com/editorial/wahoo-fishing-seven-tips/396241"
+    },
+    {
+     "title": "Florida Sportsman member reports: Northeast offshore action (2012-2021)",
+     "url": "https://floridasportsman.com/editorial/northeast-offshore-action/399969"
+    },
+    {
+     "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
+     "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
+    },
+    {
+     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
+     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
+    }
+   ]
+  },
+  {
+   "id": "ne_wahoo_live_bait",
+   "region": "NE",
+   "species": "wahoo",
+   "method": "live_bait_slow_troll",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": {
+    "min": null,
+    "max": null,
+    "note": "No NE speed given; Carolina live-bait crews use 2 to 4 kn."
+   },
+   "bottom_depth_ft": {
+    "min": 100,
+    "max": 200
+   },
+   "sst_f": null,
+   "spread_note": "Live mini bonito or blue runners. Four of five 100 lb+ fish in the 2023 NE Florida Wahoo Shootout came on live bait. Capt. Daniel Owsley (Fernandina): live mini bonitas have replaced traditional dead-bait trolling. A 93 lb wahoo took a double-pogy rig slow-trolled over live bottom.",
+   "pattern": [
+    "s_turns"
+   ],
+   "timing": null,
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
+     "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
+    },
+    {
+     "title": "Florida Sportsman: Florida wahoo update (Capt. Jon Reynolds Islamorada, Capt. Daniel Owsley Fernandina)",
+     "url": "https://www.floridasportsman.com/editorial/florida-fishing-wahoo-update/519494"
+    },
+    {
+     "title": "Florida Sportsman: Bunker busters (Capt. Terry Lacoss, NE FL)",
+     "url": "https://www.floridasportsman.com/editorial/bunker-busters/398221"
+    },
+    {
+     "title": "Sport Fishing: The hardest-fishing city in Florida (Jacksonville)",
+     "url": "https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/"
+    }
+   ]
+  },
+  {
+   "id": "ne_mahi_spring",
+   "region": "NE",
+   "species": "dolphinfish",
+   "method": "rigged_bait_troll",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "speed_kn": {
+    "min": null,
+    "max": 8,
+    "note": "About 8 kn in one source."
+   },
+   "bottom_depth_ft": {
+    "min": 120,
+    "max": 250,
+    "note": "The Ledge and blue water beyond."
+   },
+   "sst_f": {
+    "min": 76,
+    "note": "Breaks of 76 F or warmer."
+   },
+   "spread_note": "Chin-weighted split-bill ballyhoo, skirted or naked; live sardines. Free-spool 15 to 25 s on the bite. Run starts about April 12-15 and lasts about 6 weeks.",
+   "pattern": [
+    "parallel_edge",
+    "ahead_of_birds"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Sport Fishing: The hardest-fishing city in Florida (Jacksonville)",
+     "url": "https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/"
+    },
+    {
+     "title": "Florida Sportsman: Northeast Florida wahoo fishing (boat run by Mark Lacovara)",
+     "url": "https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319"
+    }
+   ]
+  },
+  {
+   "id": "ne_king_pogy",
+   "region": "NE",
+   "species": "king_mackerel",
+   "method": "live_bait_slow_troll",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "speed_kn": {
+    "min": null,
+    "max": null,
+    "note": "'Slow-troll'; no number given."
+   },
+   "bottom_depth_ft": {
+    "note": "Live bottom and nearshore reefs; no depth given."
+   },
+   "sst_f": {
+    "min": 65,
+    "note": "Kings arrive in north Florida at 65 F+; leave as water dips into low 60s. Spring migration trigger about 68 F."
+   },
+   "spread_note": "Live pogies (menhaden) as flatlines 30 to 80 ft back on stinger rigs, 20 lb class, 15-20 ft fluorocarbon shock leader. Double-pogy rig with the larger bait ahead.",
+   "pattern": [],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Bunker busters (Capt. Terry Lacoss, NE FL)",
+     "url": "https://www.floridasportsman.com/editorial/bunker-busters/398221"
+    },
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    },
+    {
+     "title": "Florida Sportsman: Walk the planks for kings",
+     "url": "https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939"
+    }
+   ]
+  },
+  {
+   "id": "ecf_mahi",
+   "region": "ECF",
+   "species": "dolphinfish",
+   "method": "rigged_bait_troll",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "speed_kn": {
+    "min": 3.5,
+    "max": 6,
+    "note": "6.5 to 10 mph (Matarazzo)."
+   },
+   "bottom_depth_ft": {
+    "min": 90,
+    "max": 850,
+    "core_min": 90,
+    "core_max": 350
+   },
+   "sst_f": {
+    "best_min": 73,
+    "best_max": 78,
+    "note": "Member reports: ~77 F weed patches; 3 F break 73-76 F. Lines in where there is a 4-5 F change, 15-25 mi out."
+   },
+   "spread_note": "Spring spread of 4 to 7 lines; in early spring use 16-24 oz leads or a downrigger because mahi and wahoo sit deeper.",
+   "pattern": [
+    "out_and_back_legs",
+    "parallel_edge"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "West Marine West Advisor: Offshore trolling, Florida's east coast (Space Coast, Dan Matarazzo)",
+     "url": "https://www.westmarine.com/west-advisor/Regional-Angling-Advice-Offshore-Trolling-Florida%27s-East-Coast.html"
+    },
+    {
+     "title": "Florida Sportsman member reports: East-central offshore action (2012-2019)",
+     "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166"
+    },
+    {
+     "title": "Sport Fishing: Six patterns for successful offshore trolling (Capt. Scott Goodwin, Port Canaveral)",
+     "url": "https://www.sportfishingmag.com/boats/boating-skills/six-patterns-successful-offshore-trolling/"
+    }
+   ]
+  },
+  {
+   "id": "ecf_wahoo",
+   "region": "ECF",
+   "species": "wahoo",
+   "method": "mixed_troll",
+   "months": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 7,
+    "max": 16,
+    "note": "One Ponce report at 8 mph; HST also used."
+   },
+   "bottom_depth_ft": {
+    "min": 120,
+    "max": 250
+   },
+   "sst_f": null,
+   "spread_note": "Sebastian report: 2 trolling weights, 2 outriggers, 1 short line, 1 shotgun. Capt. Scott Goodwin (Port Canaveral) keeps a flat 'meat rod' set for wahoo.",
+   "pattern": [
+    "out_and_back_legs"
+   ],
+   "timing": null,
+   "confidence": "low",
+   "sources": [
+    {
+     "title": "Florida Sportsman member reports: East-central offshore action (2012-2019)",
+     "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166"
+    },
+    {
+     "title": "Sport Fishing: Six patterns for successful offshore trolling (Capt. Scott Goodwin, Port Canaveral)",
+     "url": "https://www.sportfishingmag.com/boats/boating-skills/six-patterns-successful-offshore-trolling/"
+    },
+    {
+     "title": "West Marine West Advisor: Offshore trolling, Florida's east coast (Space Coast, Dan Matarazzo)",
+     "url": "https://www.westmarine.com/west-advisor/Regional-Angling-Advice-Offshore-Trolling-Florida%27s-East-Coast.html"
+    }
+   ]
+  },
+  {
+   "id": "ecf_king_spring",
+   "region": "ECF",
+   "species": "king_mackerel",
+   "method": "lure_and_planer_troll",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "speed_kn": {
+    "min": 6,
+    "max": 8,
+    "note": "Spoons, skirted plugs and bullet lures."
+   },
+   "bottom_depth_ft": {
+    "min": 60,
+    "max": 150
+   },
+   "sst_f": {
+    "min": 68,
+    "note": "Run follows the 68 F line north; 8A Reef by mid-March some years."
+   },
+   "spread_note": "No. 2 planer with a large Drone spoon 40 ft back on 80 lb mono. Winter blackfin come incidentally on small lures (Capt. Roddy Corr).",
+   "pattern": [],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    },
+    {
+     "title": "Florida Sportsman: Blackfin tuna fishing strategies",
+     "url": "https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693"
+    }
+   ]
+  },
+  {
+   "id": "se_wahoo_hst",
+   "region": "SE",
+   "species": "wahoo",
+   "method": "high_speed_troll",
+   "months": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 14,
+    "max": 20
+   },
+   "bottom_depth_ft": {
+    "min": 80,
+    "max": 400,
+    "note": "Gulf Stream west edge, 2 to 15 mi off Miami. Bottom depth is not lure depth."
+   },
+   "sst_f": {
+    "note": "No SE source gives a temperature. Summer full-moon fish bite in midsummer water, which is warmer than 77 F (inference)."
+   },
+   "spread_note": "3 rods on a 35 ft or smaller centre console, each line marked. Schatman: wire-line outfits with 36 oz, mono with 24 oz, up to 18 kn.",
+   "pattern": [
+    "s_turns",
+    "grid_on_sign"
+   ],
+   "timing": "Palm Beach and Broward: July-September full moons (new moons nearly as good). Last hour of outgoing to slack on a full-moon afternoon (Schatman). Low light (LaBonte, Jupiter).",
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
+     "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
+    },
+    {
+     "title": "Florida Sportsman: Wahoo fishing, seven tips (Capt. Robert Johnson St. Augustine, Capt. Ron Schatman Miami, Capt. George LaBonte Jupiter)",
+     "url": "https://www.floridasportsman.com/editorial/wahoo-fishing-seven-tips/396241"
+    },
+    {
+     "title": "The Hull Truth: Driving when wahoo fishing, what do you do?",
+     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1383253-driving-when-wahoo-fishing-what-do-you-do.html"
+    }
+   ]
+  },
+  {
+   "id": "se_wahoo_planer",
+   "region": "SE",
+   "species": "wahoo",
+   "method": "planer_rigged_bait",
+   "months": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    1
+   ],
+   "speed_kn": {
+    "min": 6,
+    "max": 8
+   },
+   "bottom_depth_ft": {
+    "min": 100,
+    "max": 400
+   },
+   "sst_f": null,
+   "spread_note": "Planers and dead bait at 6 to 8 kn are 'the main method in SEFL' (partyb, Lantana). Planer fish run smaller on average than HST fish (NikM820, Daytona).",
+   "pattern": [
+    "s_turns"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
+     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
+    },
+    {
+     "title": "In The Spread: Targeting wahoo by depth, temperature and season",
+     "url": "https://inthespread.com/blog/the-best-depth-for-wahoo-fishing-366"
+    }
+   ]
+  },
+  {
+   "id": "se_sailfish",
+   "region": "SE",
+   "species": "sailfish",
+   "method": "kite_and_dredge_troll",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": {
+    "min": 4.3,
+    "max": 6.1,
+    "note": "Dredges 5 to 7 mph."
+   },
+   "bottom_depth_ft": {
+    "min": 90,
+    "max": 300,
+    "core_min": 100,
+    "core_max": 200
+   },
+   "sst_f": null,
+   "spread_note": "Two kites, three lines each (Capt. Skip Dana, Deerfield): goggle-eyes far, herring middle, sardines short. Trolling: dredges off each corner, flatlines about 10 ft behind dredges, riggers 100-300 ft, centre rigger 400-500 ft. On NW-wind cold-front days slow-troll live baits (Capt. Mark Lamb, West Palm Beach).",
+   "pattern": [
+    "parallel_edge"
+   ],
+   "timing": null,
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "Sport Fishing: Winter sailfish tips from top captains (Lamb, Dana, Dudas, Hunt, Doll)",
+     "url": "https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/"
+    },
+    {
+     "title": "Salt Water Sportsman: Expert tactics for Florida sailfish (George Poveromo)",
+     "url": "https://www.saltwatersportsman.com/?p=49412"
+    }
+   ]
+  },
+  {
+   "id": "se_mahi",
+   "region": "SE",
+   "species": "dolphinfish",
+   "method": "rigged_bait_troll",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "speed_kn": {
+    "min": null,
+    "max": null,
+    "note": "No number given."
+   },
+   "bottom_depth_ft": {
+    "note": "Weedlines 10-14 mi offshore."
+   },
+   "sst_f": null,
+   "spread_note": "Ballyhoo staggered long and short on outriggers; hookless squid dredge close behind; start about 30 ft off the weed edge. After a hookup, stop and pitch chunks.",
+   "pattern": [
+    "parallel_edge",
+    "ahead_of_birds"
+   ],
+   "timing": null,
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Springtime dolphin tactics (Capts. Carl Miller, Mike McCormack, Scott Hamilton)",
+     "url": "https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074"
+    },
+    {
+     "title": "Salt Water Sportsman: Summer strategies for dolphin fishing in Florida (Islamorada captains)",
+     "url": "https://www.saltwatersportsman.com/summer-dolphin-fishing-florida-tips/"
+    }
+   ]
+  },
+  {
+   "id": "se_king_winter",
+   "region": "SE",
+   "species": "king_mackerel",
+   "method": "live_bait_slow_troll",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "min": 25,
+    "max": 150,
+    "note": "Patch reefs 25-35 ft off Pompano in winter; reef edges and wrecks 60-150 ft in March."
+   },
+   "sst_f": null,
+   "spread_note": "Slow-troll a live Spanish mackerel (Capt. Skip Dana, Pompano Beach): 20 lb mono, 20 ft 30 lb fluoro wind-on, 3-hook wire stinger rig.",
+   "pattern": [],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Salt Water Sportsman: Florida east coast kingfish (Capt. Skip Dana, Pompano Beach)",
+     "url": "https://www.saltwatersportsman.com/?p=55507"
+    },
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    }
+   ]
+  },
+  {
+   "id": "keys_wahoo",
+   "region": "KEYS",
+   "species": "wahoo",
+   "method": "plug_and_planer_troll",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "speed_kn": {
+    "min": 7,
+    "max": 16,
+    "note": "8 to 18 mph for plugs; Salt Water Sportsman says 8 to 12 kn."
+   },
+   "bottom_depth_ft": {
+    "min": 90,
+    "max": 300,
+    "note": "Reef edge 90-150 ft with live speedos; trolled 300 ft; deep humps."
+   },
+   "sst_f": null,
+   "spread_note": "Keys crews also run just 2 deep-diving plugs plus a surface skirt; more than 3 lines tangles on small boats (Key West). Plugs in a V formation at staggered depths. Planer with a bonito strip behind a sea witch (Ledbetter, 8 mph).",
+   "pattern": [
+    "grid_on_sign"
+   ],
+   "timing": "Best within about 4 days of full and new moons. 'Slick calm, heavy current' (Capt. Jon Reynolds, Islamorada). Low light.",
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Key West wahoo (Capts. Patrick Cline, Chris and RT Trosset)",
+     "url": "https://www.floridasportsman.com/editorial/key-west-wahoo/397051"
+    },
+    {
+     "title": "Salt Water Sportsman: How to catch wahoo anywhere",
+     "url": "https://www.saltwatersportsman.com/?p=54164"
+    },
+    {
+     "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
+     "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
+    },
+    {
+     "title": "Florida Sportsman: Florida wahoo update (Capt. Jon Reynolds Islamorada, Capt. Daniel Owsley Fernandina)",
+     "url": "https://www.floridasportsman.com/editorial/florida-fishing-wahoo-update/519494"
+    }
+   ]
+  },
+  {
+   "id": "keys_mahi",
+   "region": "KEYS",
+   "species": "dolphinfish",
+   "method": "rigged_bait_troll",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "min": 300,
+    "max": 1100,
+    "note": "Shelf edge about 600 ft."
+   },
+   "sst_f": null,
+   "spread_note": "Four ballyhoo (2 riggers, 2 flats); skirted ballyhoo green-yellow or blue-white; one line well back, one close. Run-and-gun mornings, then troll weedlines. Birds working into the current suggest bigger fish.",
+   "pattern": [
+    "parallel_edge",
+    "ahead_of_birds"
+   ],
+   "timing": null,
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "Salt Water Sportsman: Summer strategies for dolphin fishing in Florida (Islamorada captains)",
+     "url": "https://www.saltwatersportsman.com/summer-dolphin-fishing-florida-tips/"
+    },
+    {
+     "title": "Florida Sportsman: Mahi madness in the Florida Keys",
+     "url": "https://www.floridasportsman.com/editorial/mahi-madness-florida-keys/521760"
+    }
+   ]
+  },
+  {
+   "id": "keys_blackfin",
+   "region": "KEYS",
+   "species": "blackfin_tuna",
+   "method": "feather_troll_and_live_chum",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "min": 90,
+    "max": 400
+   },
+   "sst_f": null,
+   "spread_note": "Small feathers and lures trolled far back with bird teasers ahead; drop to 2 lines when trolling long. Live-chum pilchards over humps.",
+   "pattern": [
+    "ahead_of_birds",
+    "grid_on_sign"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Blackfin tuna fishing strategies",
+     "url": "https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693"
+    },
+    {
+     "title": "Keys Weekly fish report: big blackfins biting on the humps (Kit Mobley, DirtyBoat Charters)",
+     "url": "https://keysweekly.com/?p=98948"
+    }
+   ]
+  },
+  {
+   "id": "keys_sailfish",
+   "region": "KEYS",
+   "species": "sailfish",
+   "method": "live_bait_slow_troll",
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "min": 60,
+    "max": 250
+   },
+   "sst_f": null,
+   "spread_note": "Slow-troll one live ballyhoo from each outrigger; one flatline near bottom and one mid-depth (cigar minnow). Shallow bite down to about 15 ft on slow days (Capt. Casey Hunt, Key West).",
+   "pattern": [
+    "parallel_edge"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Keys regional forecast, February (Al Herum)",
+     "url": "https://www.floridasportsman.com/editorial/regions_ke_0502159_ke/396987"
+    },
+    {
+     "title": "Sport Fishing: Winter sailfish tips from top captains (Lamb, Dana, Dudas, Hunt, Doll)",
+     "url": "https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/"
+    }
+   ]
+  },
+  {
+   "id": "sw_offshore_pelagics",
+   "region": "SW",
+   "species": "dolphinfish|wahoo|blackfin_tuna",
+   "method": "mixed_troll",
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "note": "At least 35 mi off Fort Myers Beach; billfish over 100 mi out."
+   },
+   "sst_f": null,
+   "spread_note": "Booking-site guide only. A Tampa crew's wahoo came in 150 ft on a temperature break about 45 mi out on trolled ballyhoo.",
+   "pattern": [],
+   "timing": null,
+   "confidence": "low",
+   "sources": [
+    {
+     "title": "FishingBooker: Deep sea fishing in Fort Myers guide",
+     "url": "https://fishingbooker.com/blog/deep-sea-fishing-in-fort-myers"
+    },
+    {
+     "title": "Florida Sportsman: Florida wahoo update (Capt. Jon Reynolds Islamorada, Capt. Daniel Owsley Fernandina)",
+     "url": "https://www.floridasportsman.com/editorial/florida-fishing-wahoo-update/519494"
+    }
+   ]
+  },
+  {
+   "id": "sw_kings",
+   "region": "SW",
+   "species": "king_mackerel",
+   "method": "live_bait_slow_troll",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 0.9,
+    "max": 1.7,
+    "note": "Pass fishing: 1-2 mph with the tide."
+   },
+   "bottom_depth_ft": null,
+   "sst_f": {
+    "min": 68
+   },
+   "spread_note": "Fort Myers holds kings year-round. Blue runners, small Spanish, large menhaden in passes. 15-20 ft fluorocarbon with a wire stinger.",
+   "pattern": [],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    },
+    {
+     "title": "Florida Sportsman: Walk the planks for kings",
+     "url": "https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939"
+    },
+    {
+     "title": "FishingBooker: Deep sea fishing in Fort Myers guide",
+     "url": "https://fishingbooker.com/blog/deep-sea-fishing-in-fort-myers"
+    }
+   ]
+  },
+  {
+   "id": "bb_grouper_troll",
+   "region": "BIGBEND",
+   "species": "red_grouper|gag",
+   "method": "bottom_plug_troll",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 2.1,
+    "max": 3,
+    "note": "About 4 kn in winter; 5.5 kn to get a Stretch 30 on a planer down."
+   },
+   "bottom_depth_ft": {
+    "min": 65,
+    "max": 85
+   },
+   "sst_f": null,
+   "spread_note": "24 oz trolling lead + Bomber Long A; 20 oz lead + 3.5 in Drone spoon; No. 6 planer + Mann's Stretch 30. Doubled braid straight to the plug, 180-520 ft out to tick bottom. Red grouper in summer, gags in fall; add wire for kings spring and fall.",
+   "pattern": [
+    "steady_bottom_troll"
+   ],
+   "timing": null,
+   "confidence": "low",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Grouper trolling keeps it cool (Capt. Brian Smith, Steinhatchee)",
+     "url": "https://www.floridasportsman.com/editorial/grouper-trolling-keeps-it-cool/401765"
+    }
+   ]
+  },
+  {
+   "id": "bb_mackerel",
+   "region": "BIGBEND",
+   "species": "spanish_mackerel|king_mackerel",
+   "method": "slow_troll_jig",
+   "months": [
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 4,
+    "max": 5
+   },
+   "bottom_depth_ft": {
+    "note": "Deep grass flats; kings on wrecks and ledges in May."
+   },
+   "sst_f": null,
+   "spread_note": "Slow-troll the edge of the feeding fish with a 1/2 oz jig tipped with a mullet strip (Capt. Tommy Thompson).",
+   "pattern": [],
+   "timing": null,
+   "confidence": "low",
+   "sources": [
+    {
+     "title": "Natural North Florida: It's mackerel season on Florida's Big Bend (Capt. Tommy Thompson)",
+     "url": "https://www.naturalnorthflorida.com/blog/its-mackerel-season-on-floridas-big-bend/"
+    },
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    }
+   ]
+  },
+  {
+   "id": "pan_wahoo_hst",
+   "region": "PAN",
+   "species": "wahoo",
+   "method": "high_speed_troll",
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": {
+    "min": 14,
+    "max": 18
+   },
+   "bottom_depth_ft": {
+    "min": 120,
+    "max": 400,
+    "note": "Destin: start around 120 ft and fish out to where it drops past 300 ft. 200-400 ft shelf is the starting zone. Rigs and wrecks 250-300 ft."
+   },
+   "sst_f": {
+    "min": 70,
+    "note": "About 70 F at the surface as a starting point, not a hard limit."
+   },
+   "spread_note": "Two rods, 32 oz back, 48 oz middle, 60 oz close; 20-30 ft of 250 lb+ shock leader (SordTools, Destin).",
+   "pattern": [
+    "grid_on_sign"
+   ],
+   "timing": null,
+   "confidence": "high",
+   "sources": [
+    {
+     "title": "The Hull Truth (Gulf Coast): How to high speed troll for wahoo",
+     "url": "https://www.thehulltruth.com/gulf-coast/1186867-how-high-speed-troll-hst-wahoo.html"
+    },
+    {
+     "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
+     "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
+    },
+    {
+     "title": "Salt Water Sportsman: How to catch wahoo anywhere",
+     "url": "https://www.saltwatersportsman.com/?p=54164"
+    }
+   ]
+  },
+  {
+   "id": "pan_billfish",
+   "region": "PAN",
+   "species": "blue_marlin|white_marlin|sailfish",
+   "method": "lure_and_bait_troll",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": {
+    "min": 240,
+    "note": "40 fathoms and beyond; the Nipple, the Elbow, the Spur, 100-fathom line, DeSoto Canyon."
+   },
+   "sst_f": {
+    "best_min": 80,
+    "note": "80 F called 'the magic number' (Destin)."
+   },
+   "spread_note": "Corky Decker's 6-rig spread. Stay about 100 yd off rig legs (barracuda). Whites Aug 15-Sep 15, sails Sep 15-Oct 15, October peak numbers; big blues Memorial Day to Labor Day.",
+   "pattern": [
+    "grid_on_sign",
+    "quartering_seas"
+   ],
+   "timing": null,
+   "confidence": "medium",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Destin billfish slam (Corky Decker)",
+     "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941"
+    },
+    {
+     "title": "Florida Sportsman: Panhandle offshore (Pensacola/Destin bluewater)",
+     "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121"
+    }
+   ]
+  },
+  {
+   "id": "pan_kings",
+   "region": "PAN",
+   "species": "king_mackerel",
+   "method": "live_bait_slow_troll",
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "speed_kn": null,
+   "bottom_depth_ft": null,
+   "sst_f": {
+    "min": 65
+   },
+   "spread_note": "Kings reach Panhandle artificial reefs in May.",
+   "pattern": [],
+   "timing": null,
+   "confidence": "low",
+   "sources": [
+    {
+     "title": "Florida Sportsman: Tracking the spring king mackerel run (Frank Sargeant)",
+     "url": "https://www.floridasportsman.com/editorial/tracking-the-spring-king-mackerel-run/545891"
+    },
+    {
+     "title": "Florida Sportsman: Walk the planks for kings",
+     "url": "https://www.floridasportsman.com/editorial/walk-the-planks-for-kings/401939"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "fwc_gear",
+   "type": "agency",
+   "title": "FWC: Recreational gear rules (reef fish hooks, dehooking and descending devices)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/"
+  },
+  {
+   "id": "fwc_sharks",
+   "type": "agency",
+   "title": "FWC: Sharks (circle hooks, cutting device, shore-based permit)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/"
+  },
+  {
+   "id": "fwc_handling",
+   "type": "agency",
+   "title": "FWC: Fish handling and release",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/"
+  },
+  {
+   "id": "fwc_basics",
+   "type": "agency",
+   "title": "FWC: Fishing basics (knots, hooks, rigs, bait)",
+   "url": "https://myfwc.com/fishing/basics/"
+  },
+  {
+   "id": "fwc_snook_release",
+   "type": "agency",
+   "title": "FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)",
+   "url": "https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/"
+  },
+  {
+   "id": "fwc_tarpon_gear",
+   "type": "agency",
+   "title": "FWRI: Gear used in Boca Grande Pass (tarpon study 2002-2004)",
+   "url": "https://myfwc.com/research/saltwater/tarpon/catch-release/gear/"
+  },
+  {
+   "id": "ifas_descend",
+   "type": "academic",
+   "title": "UF/IFAS Monroe County: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/"
+  },
+  {
+   "id": "ifas_tripletail",
+   "type": "academic",
+   "title": "UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail",
+   "url": "https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/"
+  },
+  {
+   "id": "fs_top10rigs",
+   "type": "magazine",
+   "title": "Florida Sportsman: Top 10 best rigs for Florida fishing",
+   "url": "https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753"
+  },
+  {
+   "id": "fs_grouper_pros",
+   "type": "magazine",
+   "title": "Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)",
+   "url": "https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790"
+  },
+  {
+   "id": "fs_hs_wahoo",
+   "type": "magazine",
+   "title": "Florida Sportsman: High-speed wahoo tactics (NE Florida)",
+   "url": "https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950"
+  },
+  {
+   "id": "fs_snook_rigs",
+   "type": "magazine",
+   "title": "Florida Sportsman: Best live bait rigs for snook",
+   "url": "https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138"
+  },
+  {
+   "id": "fs_surf_rigs",
+   "type": "magazine",
+   "title": "Florida Sportsman: Best baits and rigs for surf fishing in Florida",
+   "url": "https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080"
+  },
+  {
+   "id": "fs_kite",
+   "type": "magazine",
+   "title": "Florida Sportsman: Beginner's guide to kite fishing",
+   "url": "https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546"
+  },
+  {
+   "id": "fs_blackfin",
+   "type": "magazine",
+   "title": "Florida Sportsman: Blackfin tuna fishing strategies",
+   "url": "https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693"
+  },
+  {
+   "id": "fs_yellowtail",
+   "type": "magazine",
+   "title": "Florida Sportsman: Florida Keys yellowtail snapper fishing",
+   "url": "https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653"
+  },
+  {
+   "id": "fs_cobia_jig",
+   "type": "magazine",
+   "title": "Florida Sportsman: The jig and switch for cobia",
+   "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296"
+  },
+  {
+   "id": "fs_tilefish",
+   "type": "magazine",
+   "title": "Florida Sportsman: Targeting golden tilefish",
+   "url": "https://floridasportsman.com/editorial/targeting-golden-tilefish/401888"
+  },
+  {
+   "id": "fs_sword_day",
+   "type": "magazine",
+   "title": "Florida Sportsman: Florida daytime swordfish",
+   "url": "https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335"
+  },
+  {
+   "id": "fs_stinger",
+   "type": "magazine",
+   "title": "Florida Sportsman: Easy stinger rigs (kingfish)",
+   "url": "https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197"
+  },
+  {
+   "id": "fs_flounder_rigs",
+   "type": "magazine",
+   "title": "Florida Sportsman: Flounder rigs",
+   "url": "https://www.floridasportsman.com/editorial/flounder-rigs/401684"
+  },
+  {
+   "id": "fs_rig_baitfish",
+   "type": "magazine",
+   "title": "Florida Sportsman: How to rig live baitfish",
+   "url": "https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095"
+  },
+  {
+   "id": "fs_spanish",
+   "type": "magazine",
+   "title": "Florida Sportsman: Best Spanish mackerel rigs",
+   "url": "https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265"
+  },
+  {
+   "id": "fs_trigger",
+   "type": "magazine",
+   "title": "Florida Sportsman: Tips for targeting triggerfish",
+   "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790"
+  },
+  {
+   "id": "fs_amberjack",
+   "type": "magazine",
+   "title": "Florida Sportsman: Amberjack fishing how-to",
+   "url": "https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067"
+  },
+  {
+   "id": "fs_redfish",
+   "type": "magazine",
+   "title": "Florida Sportsman: 10 best redfish baits and lures",
+   "url": "https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747"
+  },
+  {
+   "id": "fs_pompano_jigs",
+   "type": "magazine",
+   "title": "Florida Sportsman: Pompano fishing with jigs",
+   "url": "https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821"
+  },
+  {
+   "id": "fs_mangrove",
+   "type": "magazine",
+   "title": "Florida Sportsman: Catch the biggest mangrove snappers",
+   "url": "https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066"
+  },
+  {
+   "id": "fs_tripletail",
+   "type": "magazine",
+   "title": "Florida Sportsman: Tripletail fishing",
+   "url": "https://www.floridasportsman.com/editorial/tripletail-fishing/399369"
+  },
+  {
+   "id": "fs_hogfish",
+   "type": "magazine",
+   "title": "Florida Sportsman: Hogfish on the hook",
+   "url": "https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597"
+  },
+  {
+   "id": "fs_black_drum",
+   "type": "magazine",
+   "title": "Florida Sportsman: How to fish for black drum (baits, lures, rigs)",
+   "url": "https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589"
+  },
+  {
+   "id": "ist_mahi",
+   "type": "magazine",
+   "title": "In The Spread: Complete mahi-mahi fishing tackle guide",
+   "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168"
+  },
+  {
+   "id": "proj_sheepshead_ne",
+   "type": "project",
+   "title": "Project research: NE Florida sheepshead (2026-12-19), project files hotspots/jax-inshore-2026-12-19/sheepshead_ne.md",
+   "url": ""
+  },
+  {
+   "id": "proj_flounder_ne",
+   "type": "project",
+   "title": "Project research: NE Florida flounder (2026-12-19), project files hotspots/jax-inshore-2026-12-19/flounder_ne.md",
+   "url": ""
+  },
+  {
+   "id": "proj_seatrout_ne",
+   "type": "project",
+   "title": "Project research: NE Florida seatrout (2026-12-19), project files hotspots/jax-inshore-2026-12-19/seatrout_ne.md",
+   "url": ""
+  },
+  {
+   "id": "proj_trolling",
+   "type": "project",
+   "title": "Project research: Florida trolling library (2026-12-18), project files trolling/trolling-library.json",
+   "url": ""
+  },
+  {
+   "id": "rules_techniques",
+   "type": "project",
+   "title": "Hot spot rules: per-fish technique notes (data/hotspot-rules.json), each fish lists its own sources",
+   "url": ""
+  }
+ ]
+}
