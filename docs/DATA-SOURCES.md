@@ -55,6 +55,15 @@ regulated areas. 20,096 hard bottom polygons. Survey station positions are round
 and captions are blocked from the build environment (captcha). Rules for credit, permission and back-checks:
 [EXPERT-TIPS.md](EXPERT-TIPS.md).
 
+## Forum, club and store tips
+
+`data/community-tips.json` holds paraphrased tips from fishing clubs (JOSFC newsletters, West Palm Beach Fishing Club),
+tackle-store how-to pages (Strike-Zone Fishing, Kingfish Zone) and public forums whose robots.txt and terms allow it
+(TigerDroppings). Every site checked is listed with what its robots.txt and terms say; The Hull Truth, CyberAngler,
+CharlestonFishing, StripersOnline, TollBit-gated forums and Facebook groups are blocked and never read. Tips start at
+zero trust and are graded by `tools/grade_tips.py` into `data/tip-grades.json`. Not used for scoring. Method:
+[TIP-TRUST.md](TIP-TRUST.md).
+
 ## Off limits
 
 - FishTrack, Garmin/ActiveCaptain servers, Navionics, any paid service or paid spot list: never scraped or copied.

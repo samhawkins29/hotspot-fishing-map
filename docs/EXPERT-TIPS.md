@@ -48,6 +48,13 @@ Next step (2026-12-20): pull auto-captions with yt-dlp on Samuel's own computer,
 them into tips with timestamps. Until then, to add a video, copy its transcript from the YouTube app ("Show transcript") into a chat with Claude and ask
 for tips from it; the source then gets `type: youtube` with the video URL and timestamps.
 
+## Trust grades and forum/club tips
+
+Every tip here, and every captain, also gets a zero-trust grade in `data/tip-grades.json`, built by
+`python3 -I tools/grade_tips.py` together with the forum, club and store tips in `data/community-tips.json`.
+Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Zero trust applies here too: Trip prep shows a captain tip only when its grade is C or better (Samuel, Dec 20),
+so set `review.status` after back-checking and re-run the grader.
+
 ## The file
 
 Top level: `policy`, `enums`, `experts[]`, `sources[]`, `tips[]`.

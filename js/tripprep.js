@@ -26,9 +26,12 @@ function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
   // captain tips are optional: the rundown works without them
-  if (!tipsP) tipsP = fetch('data/expert-tips.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  // forum/club tips and their zero-trust grades ride along on the same object (docs/TIP-TRUST.md)
+  const opt = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!tipsP) tipsP = Promise.all([opt('data/expert-tips.json'), opt('data/community-tips.json'), opt('data/tip-grades.json')])
+    .then(([e, community, grades]) => (e || community ? { ...(e || {}), community, grades } : null));
   // Rig Book rigs (Samuel's rig diagrams) are optional too
-  if (!bookP) bookP = fetch('data/rigbook.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!bookP) bookP = opt('data/rigbook.json');
   return Promise.all([kbP, rulesP, tipsP, bookP, fishRulesReady]);
 }
 
@@ -52,7 +55,7 @@ function tipsHTML(tips, printing) {
   if (!tips?.length) return '';
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
   if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
-  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${src(t)}</li>`).join('')}</ul>
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
     <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
 }
 
@@ -99,6 +102,13 @@ function bookRigsHTML(rigs, printing) {
   return `<h4>From the Rig Book</h4>${cards}<p class="tp-muted">Rig drawings from Samuel's Rig Book. "Not set" means the size isn't pinned down yet.${capt}</p>`;
 }
 
+function anglersHTML(tips, printing) {
+  if (!tips?.length || printing) return '';
+  const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
+  return `<h4>What local anglers report</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${t.where ? ` (${esc(t.where)})` : ''}: ${esc(t.claim || t.summary)} <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>${src(t)}</li>`).join('')}</ul>
+    <p class="tp-muted">Forum, club and shop posts in our own words. Shown only after checking against the app's science and other anglers.</p>`;
+}
+
 /** One fish's section of the rundown. */
 function fishHTML(f, region, printing) {
   const facts = [];
@@ -129,6 +139,7 @@ function fishHTML(f, region, printing) {
     ${block('Lures', f.lures)}
     ${block('What else people use', f.variations)}
     ${tipsHTML(f.tips, printing)}
+    ${anglersHTML(f.anglers, printing)}
     ${printing ? '' : '<h4>Release and gear rules</h4>'}
     ${f.gearRule ? `<p class="tp-gear">${esc(f.gearRule)} <span class="tp-muted">Copied 2026-12-20; confirm with FWC.</span></p>` : ''}
     ${printing ? '' : list(f.release)}

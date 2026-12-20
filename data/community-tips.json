@@ -1,0 +1,6548 @@
+{
+ "version": "1.0",
+ "generated": "2026-12-20",
+ "status": "zero-trust research draft: paraphrased tips from public forum posts, club reports and tackle-store pages. Every tip starts ungraded; tools/grade_tips.py grades them into data/tip-grades.json.",
+ "disclaimer": "Fishing aid only. Not for navigation. Tips are what anglers, clubs and stores have posted in public, paraphrased. They start at zero trust and are opinions, not rules; size, bag and season limits come only from data/fish-rules.json.",
+ "policy": {
+  "zero_trust": "Every poster and tip starts at a score of 0 (grade F, do not use). Trust is earned only by checks against data: the app's science (data/hotspot-rules.json), agency and peer-reviewed sources, agreement from independent posters or captains, and later the catch log. See docs/TIP-TRUST.md.",
+  "access": "Read a site only if its robots.txt allows it and its terms do not forbid reuse. Blocked sites are listed in communities[] with the reason and never read. No logins, no members-only areas, no Facebook groups.",
+  "paraphrase": "Tips are written in our own words. Quotes are optional, 20 words or fewer, the poster's own words.",
+  "privacy": "Public screen names only. Never dig up who an anonymous poster is. Never store private spot coordinates.",
+  "credit": "Link the source. Do not imply any poster, club or store endorses the app.",
+  "no_limits": "Never store size, bag or season limits here."
+ },
+ "enums": {
+  "community_kind": [
+   "forum",
+   "club",
+   "store",
+   "tournament",
+   "magazine",
+   "magazine_forum",
+   "social"
+  ],
+  "access": [
+   "ok",
+   "partial",
+   "blocked"
+  ],
+  "poster_kind": [
+   "forum_member",
+   "club",
+   "club_member",
+   "store",
+   "charter_captain",
+   "writer"
+  ],
+  "source_type": [
+   "forum_thread",
+   "forum_post",
+   "club_report",
+   "club_newsletter",
+   "store_report",
+   "tournament_results",
+   "article",
+   "website"
+  ],
+  "support_kind": [
+   "agency",
+   "peer_reviewed",
+   "survey_data",
+   "catch_log"
+  ]
+ },
+ "communities": [
+  {
+   "id": "strike_zone",
+   "name": "Strike-Zone Fishing (Jacksonville tackle store)",
+   "kind": "store",
+   "url": "https://strike-zonefishing.com/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt (https://strike-zonefishing.com/robots.txt) blocks only cart/account/checkout/login/search/admin paths for * and for named AI bots (Crawl-delay 10 for AI bots). No terms-of-use page linked in footer or sitemap.php.",
+   "note": "Store is at 11702 Beach Blvd, Jacksonville (not Atlantic Blvd as the owner recalled); second store in Melbourne. Founded 2003 by Dave Workman Jr. (SKA Hall of Fame kingfish angler). The website posts NO fishing reports: only 3 How-To rigging pages (video plus written summary). Store reports appear to live on Facebook/Instagram (login walls, not read). CONFLICT OF INTEREST: sells tackle; how-to pages name brands it stocks (Shimano, Diamond, Owner, C&H). Do not confuse with strikezonefishing.com (no hyphen), which is an unrelated Lake Ontario NY charter."
+  },
+  {
+   "id": "wahoo_zone",
+   "name": "Wahoo-Zone (wahoo-zone.com)",
+   "kind": "store",
+   "url": "https://wahoo-zone.com/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt (https://wahoo-zone.com/robots.txt) blocks only account/cart/checkout/login/search/admin-type paths; no terms page linked.",
+   "note": "This is almost certainly the owner's 'Wahoo Zone' (high confidence): Strike-Zone Fishing's wahoo-specialty online tackle store, same address (11702 Beach Blvd) and phone, links to Strike-Zone Facebook/Instagram. InTheBite (Mar 2026) names Dave Workman as owner of Strike-Zone Fishing and Wahoo-Zone.com. It is a shop only: no reports, blog or how-to pages (sitemap.php checked); product listings have no usage notes. CONFLICT OF INTEREST: sells tackle. Tips from the same owner are under strike_zone / kingfish_zone."
+  },
+  {
+   "id": "kingfish_zone",
+   "name": "Kingfish Zone (kingfishzone.com)",
+   "kind": "store",
+   "url": "https://kingfishzone.com/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt (https://kingfishzone.com/robots.txt) does not block /tips-techniques/; blocks only cart/account/admin paths.",
+   "note": "Third Strike-Zone online shop (kingfish tackle). One content page: 'Ten Commandments of King Fishing' by Dave Workman Jr. (undated, refers to 1999 so it is old and general). CONFLICT OF INTEREST: sells tackle."
+  },
+  {
+   "id": "inthebite",
+   "name": "InTheBite magazine",
+   "kind": "magazine_forum",
+   "url": "https://inthebite.com/",
+   "city": "statewide",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt (https://inthebite.com/robots.txt) disallows only /wp-login.php and /wp-admin/.",
+   "note": "Used ONLY for statements attributed to the Strike-Zone / Wahoo-Zone store owner (the store speaking). Captain quotes in the same article (Rob Rowe, Frank Vining) were left out for the captains library."
+  },
+  {
+   "id": "thefloridabite",
+   "name": "The Florida Bite - Northeast Florida Fishing Report",
+   "kind": "store",
+   "url": "https://thefloridabite.com/northeast-florida-fishing-report/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "robots.txt NOT checked (fetch budget ran out); footer shows privacy policy and affiliate disclosure, no terms of use.",
+   "note": "Unsigned report page with a shop section and affiliate links, dated 2026-11-18; generic seasonal advice with no author, likely templated. Page was read before robots.txt was checked, so NO tips taken. Re-check robots before any use."
+  },
+  {
+   "id": "beachgazette",
+   "name": "Beach Gazette - Beaches Fishing Report",
+   "kind": "magazine_forum",
+   "url": "https://www.beachgazette.org/beaches-fishing-report/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "robots.txt not checked.",
+   "note": "Skipped on purpose: a named-captain column (Capt. Wayne Senteno) in a Jax Beach nonprofit paper, not a store. Leave for the captains library."
+  },
+  {
+   "id": "proangler",
+   "name": "Pro Angler weekly reports (Atlantic Beach)",
+   "kind": "store",
+   "url": "https://proangler.us/fishingreport/jacksonville-fishing-report/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "robots.txt not checked.",
+   "note": "Skipped: a fishing-app company's page that put together reports credited to Jax shops (B&M Bait & Tackle, Avid Angler, Arlington Bait & Tackle and others), but the newest is April 2017, so it is stale. No tips taken."
+  },
+  {
+   "id": "josfc",
+   "name": "Jacksonville Offshore Sport Fishing Club (JOSFC)",
+   "kind": "club",
+   "url": "https://jaxfish.com/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "https://jaxfish.com/robots.txt (Yoast) allows all agents, empty Disallow. No terms-of-use page found. The old domain josfc.com is a parked lander (robots allows all, adds a non-standard Disallow-Training line); not used.",
+   "note": "Club since 1959, meets 1st and 3rd Thursdays in Mayport. Monthly newsletters are public PDFs under jaxfish.com/wp-content/uploads/. Member login exists (renewal); nothing behind it was read. Fishing boards (leaderboards) and all-time records (Google Sheet) are statistics only. Reef Histories page lists ~31 club reef drops (names only, one detailed: 'the Spike' tug, 2009). Lats/Longs page deliberately not read (coordinates)."
+  },
+  {
+   "id": "coastal_angler",
+   "name": "Coastal Angler & The Angler Magazine (club columns, NE Florida edition)",
+   "kind": "magazine_forum",
+   "url": "https://coastalanglermag.com/",
+   "city": "statewide",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt blocks only /wp-admin/. Terms https://coastalanglermag.com/terms-of-service/ say content is property of Coastal Angler Magazine Franchising Inc.; no specific reuse/scraping clause. Paraphrased tips with links only.",
+   "note": "Hosts monthly columns written by JOSFC and NEFMA officers. Many are just meeting/tournament announcements."
+  },
+  {
+   "id": "nefma",
+   "name": "Northeast Florida Marlin Association (NEFMA)",
+   "kind": "club",
+   "url": "https://coastalanglermag.com/?p=138677",
+   "city": "st_augustine",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "Club's own website not found in search; read only its officers' public columns in Coastal Angler and a Florida Sportsman newswire write-up.",
+   "note": "Clubhouse at Camachee Cove Marina, St. Augustine. Runs the Bluewater Tournament (April/May), Don Combs Winter Wahoo Roundup (Dec-Jan), swordfish and sailfish events."
+  },
+  {
+   "id": "florida_sportsman",
+   "name": "Florida Sportsman (newswire tournament write-ups)",
+   "kind": "magazine_forum",
+   "url": "https://www.floridasportsman.com/",
+   "city": "statewide",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt: crawl-delay 5, blocks technical folders and /magazine/nl/ only; /editorial/ allowed. Terms page not read (fetch budget). Used one article, paraphrased.",
+   "note": "Used only for one NEFMA tournament write-up."
+  },
+  {
+   "id": "acgfa",
+   "name": "Ancient City Game Fish Association",
+   "kind": "club",
+   "url": "https://www.floridashistoriccoast.com/events/ancient-city-game-fish-association-kingfish-challenge/",
+   "city": "st_augustine",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "No club website with reports found; only tourism-board event listings (Kingfish Challenge, Red Fish Bash, junior events).",
+   "note": "No public reports, newsletters or results with where/how found. No tips taken."
+  },
+  {
+   "id": "jax_bluewater_club",
+   "name": "Jacksonville Bluewater Club",
+   "kind": "club",
+   "url": "https://coastalanglermag.com/?p=141865",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "No club website found; known only from a NEFMA column (December wahoo tournament, 82 lb leader).",
+   "note": "No tips taken."
+  },
+  {
+   "id": "wpbfc",
+   "name": "West Palm Beach Fishing Club",
+   "kind": "club",
+   "url": "https://westpalmbeachfishingclub.org/",
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "access": "ok",
+   "terms_note": "http://westpalmbeachfishingclub.org/robots.txt: blocks WooCommerce/upload temp folders and most of /wp-admin/, crawl-delay 10, Yoast block allows all. No terms page found.",
+   "note": "Oldest club in the scope (Silver Sailfish Derby since 1930s). Public 'Tight Lines' club magazines (2012, 2013) have member how-to and catch stories. Speaker page lists no write-ups. Derby results PDF is a leaderboard only."
+  },
+  {
+   "id": "fcff",
+   "name": "First Coast Fly Fishers",
+   "kind": "club",
+   "url": "https://fcff.org/",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "partial",
+   "terms_note": "robots.txt not checked: session web-fetch budget ran out before it could be read, so no pages were read.",
+   "note": "Public monthly newsletters appear to exist as PDFs (e.g. fcff.org/wp-content/uploads/2020/04/2019May.pdf). Worth a follow-up pass."
+  },
+  {
+   "id": "wahoo_junkies",
+   "name": "Wahoo Junkies (as heard; not identified)",
+   "kind": "forum",
+   "url": "https://www.facebook.com/",
+   "city": "unknown",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "blocked",
+   "terms_note": "No website, forum or tournament by this name found in web search (2026-12-20). Most likely a Facebook group; Facebook groups need login and Facebook terms forbid automated collection.",
+   "note": "Owner named it by voice. If the owner can give a link, recheck. Nothing read."
+  },
+  {
+   "id": "facebook_groups",
+   "name": "Facebook fishing groups (Florida Fishing Forum, Florida Keys Fishing Forum, etc.)",
+   "kind": "forum",
+   "url": "https://www.facebook.com/floridafishingforum/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "Login required; Facebook terms forbid automated collection (spec rule 5: no logins).",
+   "note": "Listed by a Jackery blog roundup of Florida forums. Not read."
+  },
+  {
+   "id": "tht",
+   "name": "The Hull Truth",
+   "kind": "forum",
+   "url": "https://www.thehulltruth.com/florida-georgia-32/",
+   "city": "statewide",
+   "region_ids": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS",
+    "SW",
+    "BIGBEND",
+    "PAN"
+   ],
+   "access": "blocked",
+   "terms_note": "robots.txt allows * on threads (blocks GPTBot/GoogleOther entirely), but site terms are Internet Brands terms (https://www.internetbrands.com/ibterms/) section 4: forbids any copying, aggregation or derivative use by robots/scrapers except general search engines; all contents copyrighted.",
+   "note": "Terms forbid reuse; no threads read. Florida & Georgia, Gulf Coast and SportFishing sections exist."
+  },
+  {
+   "id": "fs_forum",
+   "name": "Florida Sportsman Forum",
+   "kind": "magazine_forum",
+   "url": "https://forums.floridasportsman.com/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "forums.floridasportsman.com now 302-redirects to www.floridasportsman.com home page (checked 2026-12-20); forum appears closed/removed. www.floridasportsman.com robots.txt has no forum paths.",
+   "note": "Forum not available. Florida Sportsman editorial fishing reports (magazine, not forum) are outside this worker's scope."
+  },
+  {
+   "id": "pff",
+   "name": "Pensacola Fishing Forum",
+   "kind": "forum",
+   "url": "https://www.pensacolafishingforum.com/",
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "access": "blocked",
+   "terms_note": "robots.txt request redirects to tollbit.pensacolafishingforum.com (TollBit pay-per-crawl gate for AI agents). Treated as not permitted without a license.",
+   "note": "Not read."
+  },
+  {
+   "id": "pierandsurf",
+   "name": "Pier and Surf (Florida section)",
+   "kind": "forum",
+   "url": "https://www.pierandsurf.com/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "robots.txt redirects to tollbit.pierandsurf.com (TollBit AI paywall).",
+   "note": "Not read."
+  },
+  {
+   "id": "tidalfish",
+   "name": "Tidal Fish Forum",
+   "kind": "forum",
+   "url": "https://www.tidalfish.com/",
+   "city": "outside_fl",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "robots.txt redirects to tollbit.tidalfish.com (TollBit AI paywall).",
+   "note": "Mostly Mid-Atlantic anyway. Not read."
+  },
+  {
+   "id": "stripersonline",
+   "name": "StripersOnline SurfTalk (Florida Fishing forum)",
+   "kind": "forum",
+   "url": "https://www.stripersonline.com/surftalk/forum/33-florida-fishing/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "https://www.stripersonline.com/robots.txt: Disallow: / for ClaudeBot, Claude-Web, anthropic-ai and many other AI bots.",
+   "note": "Not read."
+  },
+  {
+   "id": "charlestonfishing",
+   "name": "CharlestonFishing.com forum",
+   "kind": "forum",
+   "url": "https://forum.charlestonfishing.com/",
+   "city": "outside_fl",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "blocked",
+   "terms_note": "robots.txt allows topic pages, but ToS (https://forum.charlestonfishing.com/tos) forbids automated access by any program that is not a web browser, except public search-engine indexing.",
+   "note": "Has many Jacksonville Ledge wahoo threads (seen only as search titles). Not read."
+  },
+  {
+   "id": "cyberangler",
+   "name": "CyberAngler (fishing reports and forum)",
+   "kind": "forum",
+   "url": "https://www.cyberangler.com/fishing-reports/florida/jacksonville",
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "access": "blocked",
+   "terms_note": "robots.txt allows all, but terms (https://www.cyberangler.com/terms-of-use) sec. 3(d) and 5 forbid scraping/automated means and creating derivative works.",
+   "note": "One Jacksonville report page was opened before the terms were found; its content was discarded and is not used."
+  },
+  {
+   "id": "boatless",
+   "name": "Boatless Fishing Forum (BF Forums)",
+   "kind": "forum",
+   "url": "https://www.boatlessfishing.com/forum/",
+   "city": "statewide",
+   "region_ids": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS",
+    "SW",
+    "PAN"
+   ],
+   "access": "partial",
+   "terms_note": "robots.txt lists only sitemaps, no disallow rules; phpBB terms page (ucp.php?mode=terms) says nothing about reuse or bots.",
+   "note": "Forum index readable; every viewtopic (thread) page returned a client error to the fetcher, so no thread text was read and no tips taken. NE section (Flagler-St Johns-Duval-Nassau) last active 2017. Worth a manual look."
+  },
+  {
+   "id": "iboats",
+   "name": "iboats Forums",
+   "kind": "forum",
+   "url": "https://forums.iboats.com/",
+   "city": "outside_fl",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "robots.txt could not be fetched (site error), so not read per rule 1.",
+   "note": "Not read."
+  },
+  {
+   "id": "floridaoutdoorforums",
+   "name": "Florida Outdoor Forums",
+   "kind": "forum",
+   "url": "https://floridaoutdoorforums.com/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "robots.txt unreachable; fetcher refused to read pages.",
+   "note": "Not read."
+  },
+  {
+   "id": "bdoutdoors",
+   "name": "BD Outdoors (Florida sport fishing forum)",
+   "kind": "forum",
+   "url": "https://www.bdoutdoors.com/",
+   "city": "statewide",
+   "region_ids": [],
+   "access": "blocked",
+   "terms_note": "robots.txt fetch failed (client error); no terms link found on home page.",
+   "note": "Not read."
+  },
+  {
+   "id": "td",
+   "name": "TigerDroppings Outdoor Board",
+   "kind": "forum",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/",
+   "city": "outside_fl",
+   "region_ids": [
+    "PAN",
+    "SE",
+    "KEYS",
+    "SW"
+   ],
+   "access": "ok",
+   "terms_note": "robots.txt (https://www.tigerdroppings.com/robots.txt): Allow: / for *, only search/message/edit paths blocked; no AI-bot rules. ToS (https://www.tigerdroppings.com/site-matters/tigerdroppingscom-terms-of-service/13705482/) bars copying whole articles, silent on summarizing/bots.",
+   "note": "Louisiana-based board (mostly LSU fans); Florida content is visiting anglers, mainly Panhandle. Tips paraphrased; no Jacksonville offshore threads found there."
+  }
+ ],
+ "posters": [
+  {
+   "id": "strike_zone_store",
+   "handle": "The shop",
+   "name": null,
+   "kind": "store",
+   "community_ids": [
+    "strike_zone",
+    "wahoo_zone",
+    "kingfish_zone"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://strike-zonefishing.com/",
+    "https://wahoo-zone.com/",
+    "https://kingfishzone.com/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Store's own website.",
+   "conflict_of_interest": "sells tackle",
+   "expert_id": null
+  },
+  {
+   "id": "strike_zone_archie_gandionco",
+   "handle": "Archie Gandionco",
+   "name": "Archie Gandionco (Strike-Zone Fishing Guide, per byline)",
+   "kind": "store",
+   "community_ids": [
+    "strike_zone"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://strike-zonefishing.com/strike-zone-how-to-wahoo-rigging/"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Byline on store How-To pages reads 'Strike-Zone Fishing Guide' (store staff writing for the store).",
+   "conflict_of_interest": "store staff; sells tackle",
+   "expert_id": null
+  },
+  {
+   "id": "strike_zone_dave_workman",
+   "handle": "Dave Workman Jr.",
+   "name": "Dave Workman Jr. (founder, Strike-Zone Fishing / Wahoo-Zone.com)",
+   "kind": "store",
+   "community_ids": [
+    "strike_zone",
+    "wahoo_zone",
+    "kingfish_zone",
+    "inthebite"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://strike-zonefishing.com/about-us/",
+    "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+    "https://coastalanglermag.com/in-the-zone/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as founder on the store About page; InTheBite names him owner of Strike-Zone and Wahoo-Zone.com; Coastal Angler (2019) profile: 3x SKA Angler of the Year, SKA Hall of Fame 2007, C&H Lures partner since 1986.",
+   "conflict_of_interest": "owns tackle stores; partner in C&H Lures (per Coastal Angler 2019)",
+   "expert_id": null
+  },
+  {
+   "id": "josfc_club",
+   "handle": "Club newsletter",
+   "name": null,
+   "kind": "club",
+   "community_ids": [
+    "josfc",
+    "coastal_angler"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://jaxfish.com/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Unsigned club newsletter items and club columns.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "josfc_robert_vermillion",
+   "handle": "Capt. Robert Vermillion",
+   "name": "Capt. Robert (Rob) Vermillion",
+   "kind": "club_member",
+   "community_ids": [
+    "josfc"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Signs the President's column of the JOSFC newsletter (2021-2022) as Capt. Rob Vermillion. Whether he runs charters was not checked.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "josfc_jeff_rodda",
+   "handle": "Jeff Rodda",
+   "name": "Jeff Rodda",
+   "kind": "club_member",
+   "community_ids": [
+    "josfc"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "JOSFC Fishing Committee Director, 'Fish Tales' column, Dec 2006.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "josfc_john_moscarillo",
+   "handle": "John Moscarillo",
+   "name": "John Moscarillo",
+   "kind": "club_member",
+   "community_ids": [
+    "josfc"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "JOSFC Fishing Committee Director, early 2008 outlook columns.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "josfc_ron_carr",
+   "handle": "Ron Carr",
+   "name": "Ron Carr",
+   "kind": "club_member",
+   "community_ids": [
+    "josfc"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Member trip report in JOSFC newsletter, March 2008.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "josfc_guy_sanders",
+   "handle": "Guy Sanders",
+   "name": "Guy Sanders",
+   "kind": "club_member",
+   "community_ids": [
+    "josfc",
+    "coastal_angler"
+   ],
+   "city": "jacksonville",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://coastalanglermag.com/?p=151492"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Byline on the JOSFC column in Coastal Angler, June 2019.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "nefma_club",
+   "handle": "Club column",
+   "name": null,
+   "kind": "club",
+   "community_ids": [
+    "nefma",
+    "coastal_angler"
+   ],
+   "city": "st_augustine",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://coastalanglermag.com/?p=120073"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Unsigned or officer-signed NEFMA columns in Coastal Angler.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "nefma_scott_stanley",
+   "handle": "Scott Stanley",
+   "name": "Scott Stanley",
+   "kind": "club_member",
+   "community_ids": [
+    "nefma",
+    "coastal_angler"
+   ],
+   "city": "st_augustine",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://coastalanglermag.com/?p=138677"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Signs NEFMA columns as Vice President / Tournament Director (2017-2019); chairs the Don Combs Wahoo Roundup.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "nefma_bucky_odom",
+   "handle": "Capt. Bucky Odom",
+   "name": "Capt. Bucky Odom",
+   "kind": "club_member",
+   "community_ids": [
+    "nefma",
+    "florida_sportsman"
+   ],
+   "city": "st_augustine",
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    "https://www.floridasportsman.com/editorial/nefma-billfish-tourney/396673"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Captain of the Bertram 'Tree House', winner of the 2012 NEFMA Blue Water Tournament (also 2005). Words come via Florida Sportsman newswire, not his own post. Charter status not checked.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_club",
+   "handle": "Club magazine (Tight Lines)",
+   "name": null,
+   "kind": "club",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "https://westpalmbeachfishingclub.org/"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Club magazine pieces 'as told to' the magazine.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_tom_twyford",
+   "handle": "Tom Twyford",
+   "name": "Tom Twyford",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "WPBFC President in 2013; wrote 'A Seasonal Playbook for Saltwater Angling'.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_jay_pottlitzer",
+   "handle": "Jay Pottlitzer",
+   "name": "Jay Pottlitzer",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Member catch story, as told to Tight Lines 2013.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_steve_hofgren",
+   "handle": "Steve Hofgren",
+   "name": "Steve Hofgren",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Member News item, Tight Lines 2012.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_george_labonte",
+   "handle": "Capt. George LaBonte",
+   "name": "Capt. George LaBonte",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Co-credited with Capt. Joe Dobbins on a flasher-rig article in Tight Lines 2012. Charter status not checked.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_bouncer_smith",
+   "handle": "Capt. Bouncer Smith",
+   "name": "Capt. Bouncer Smith",
+   "kind": "charter_captain",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "fort_lauderdale_miami",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf"
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Well-known Miami charter captain; dolphin tips credited to him in the WPBFC Tight Lines 2012 magazine.",
+   "conflict_of_interest": "books charters",
+   "expert_id": "bouncer_smith"
+  },
+  {
+   "id": "wpbfc_glen_gross",
+   "handle": "Glen Gross",
+   "name": "Glen Gross",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "palm_beach",
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Old-time Earman River angler; techniques as told by Tom Twyford, Tight Lines 2012.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_kim_ryan",
+   "handle": "Kim Ryan",
+   "name": "Kim Ryan",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "space_coast",
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Catch story in Tight Lines 2012 (fished Titusville).",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "wpbfc_bob_gallo",
+   "handle": "Bob Gallo / Phil Zammit",
+   "name": "Bob Gallo and Phil Zammit",
+   "kind": "club_member",
+   "community_ids": [
+    "wpbfc"
+   ],
+   "city": "naples_fort_myers",
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    "http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf"
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Club outing report to Boca Grande, Tight Lines 2013.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_sea_hoss",
+   "handle": "Sea Hoss",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous; says he has chartered as a client for 25+ years. Not a captain.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_hog_zealot",
+   "handle": "Hog Zealot",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_alxtgr",
+   "handle": "AlxTgr",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_koolazzkat",
+   "handle": "Koolazzkat",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_nahtanojc",
+   "handle": "nahtanojc",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_awgustadawg",
+   "handle": "AwgustaDawg",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_pandy_fackler",
+   "handle": "Pandy Fackler",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_wavefan",
+   "handle": "Wavefan",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_basura_blanco",
+   "handle": "Basura Blanco",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_beerthirty",
+   "handle": "BeerThirty",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_lanierspots",
+   "handle": "LanierSpots",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "tampa_bay",
+   "region_ids": [
+    "SW"
+   ],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Profile lists Sarasota FL; anonymous.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_downsouthdave",
+   "handle": "DownSouthDave",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_tiger_prawn",
+   "handle": "Tiger Prawn",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_dat_yat",
+   "handle": "dat yat",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_capt_st",
+   "handle": "Capt ST",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Handle includes 'Capt' but no evidence of a real captain on the page; treat as anonymous.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_ham_and_glass",
+   "handle": "Ham And Glass",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_lsuson",
+   "handle": "lsuson",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_baldona",
+   "handle": "baldona",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_boodreaux",
+   "handle": "BooDreaux",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Says he hosts a radio fishing show (self-promoted in another thread). Also posts as Orlandeaux.",
+   "conflict_of_interest": "promotes own radio show",
+   "expert_id": null
+  },
+  {
+   "id": "td_rounder1",
+   "handle": "Rounder1",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_riseupfromtherubble",
+   "handle": "Riseupfromtherubble",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "panhandle",
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Says he lives in the Panama City area (2021 thread).",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_flotiger",
+   "handle": "FLOtiger",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_easternshoretider",
+   "handle": "EasternShoreTider",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  },
+  {
+   "id": "td_cgrand",
+   "handle": "cgrand",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Profile marked 'TD Sponsor' (a site sponsor badge); business unknown.",
+   "conflict_of_interest": "TigerDroppings sponsor badge; business not stated",
+   "expert_id": null
+  },
+  {
+   "id": "td_lsucouyon",
+   "handle": "LSUCouyon",
+   "name": null,
+   "kind": "forum_member",
+   "community_ids": [
+    "td"
+   ],
+   "city": "unknown",
+   "region_ids": [],
+   "links": [],
+   "identity_confidence": "low",
+   "identity_note": "Anonymous screen name on TigerDroppings.",
+   "conflict_of_interest": null,
+   "expert_id": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "src_strike_zone_wahoo_rigging",
+   "poster_ids": [
+    "strike_zone_archie_gandionco"
+   ],
+   "community_id": "strike_zone",
+   "type": "store_report",
+   "title": "Strike-Zone How-To: Wahoo Rigging",
+   "url": "https://strike-zonefishing.com/strike-zone-how-to-wahoo-rigging/",
+   "publisher": "Strike-Zone Fishing",
+   "date": "2026",
+   "read": "summary",
+   "note": "Undated (footer 2026). Written summary plus YouTube video; video not watched, written summary read."
+  },
+  {
+   "id": "src_strike_zone_ballyhoo_rigging",
+   "poster_ids": [
+    "strike_zone_archie_gandionco"
+   ],
+   "community_id": "strike_zone",
+   "type": "store_report",
+   "title": "Strike-Zone How-To: Ballyhoo Rigging",
+   "url": "https://strike-zonefishing.com/strike-zone-how-to-ballyhoo-rigging/",
+   "publisher": "Strike-Zone Fishing",
+   "date": "2026",
+   "read": "summary",
+   "note": "Undated; image timestamps suggest early 2026. Video plus written steps."
+  },
+  {
+   "id": "src_strike_zone_mr_big_skirting",
+   "poster_ids": [
+    "strike_zone_dave_workman"
+   ],
+   "community_id": "strike_zone",
+   "type": "store_report",
+   "title": "Strike-Zone How-To: Mr. Big Skirting",
+   "url": "https://strike-zonefishing.com/strike-zone-how-to-mr-big-skirting/",
+   "publisher": "Strike-Zone Fishing",
+   "date": null,
+   "read": "title_only",
+   "note": "Video only (re-skirting a C&H Mr. Big lure); no written tips. No tips taken."
+  },
+  {
+   "id": "src_kingfish_zone_ten_commandments",
+   "poster_ids": [
+    "strike_zone_dave_workman"
+   ],
+   "community_id": "kingfish_zone",
+   "type": "website",
+   "title": "Tips & Techniques: The Ten Commandments of King Fishing",
+   "url": "https://kingfishzone.com/tips-techniques/",
+   "publisher": "Kingfish Zone (Strike-Zone Fishing)",
+   "date": null,
+   "read": "full",
+   "note": "Undated; mentions 1999 Pro Angler of the Year race, so probably written around 1999-2000. General advice, no numbers."
+  },
+  {
+   "id": "src_inthebite_ne_fl_wahoo_2026",
+   "poster_ids": [
+    "strike_zone_dave_workman"
+   ],
+   "community_id": "inthebite",
+   "type": "article",
+   "title": "Epic Northeast Florida Wahoo Fishing: Move Over San Salvador",
+   "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+   "publisher": "InTheBite (by Paul Dozier)",
+   "date": "2026-03-12",
+   "read": "full",
+   "note": "Only statements attributed to Dave Workman (store owner) were used."
+  },
+  {
+   "id": "src_josfc_nl_2006_12",
+   "poster_ids": [
+    "josfc_jeff_rodda",
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, December 2006 (Fish Tales)",
+   "url": "https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2006-12",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_josfc_nl_2008_03",
+   "poster_ids": [
+    "josfc_john_moscarillo",
+    "josfc_ron_carr"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, March 2008",
+   "url": "https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2008-03",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_josfc_nl_2008_04",
+   "poster_ids": [
+    "josfc_john_moscarillo",
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, April 2008 (incl. unsigned wahoo article)",
+   "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2008-04",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_josfc_nl_2021_01",
+   "poster_ids": [
+    "josfc_robert_vermillion"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, January 2021 (Presidents Cast Net)",
+   "url": "https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2021-01",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_josfc_nl_2021_04",
+   "poster_ids": [
+    "josfc_robert_vermillion"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, April 2021",
+   "url": "https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2021-04",
+   "read": "summary",
+   "note": "Also notes Capt. Chris Rooney dolphin seminar (content not described) and El Cheapo sheepshead results (12.77 lb from a kayak)."
+  },
+  {
+   "id": "src_josfc_nl_2021_06",
+   "poster_ids": [
+    "josfc_robert_vermillion",
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, June 2021",
+   "url": "https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2021-06",
+   "read": "summary",
+   "note": "Mentions Joe VanThron bottom-rig seminar (no content given)."
+  },
+  {
+   "id": "src_josfc_nl_2022_08",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "club_newsletter",
+   "title": "JOSFC newsletter, August 2022 (Fishing in August)",
+   "url": "https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2022-08",
+   "read": "summary",
+   "note": "Unsigned 'Fishing in August' article; may be a general piece rather than a trip report."
+  },
+  {
+   "id": "src_josfc_what_you_missed_2021_11",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "club_report",
+   "title": "What You Missed (Nov 4, 2021 meeting)",
+   "url": "https://jaxfish.com/what-you-missed",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2021-11-04",
+   "read": "summary",
+   "note": "Dustin Girard wahoo trolling seminar; content not summarized on page."
+  },
+  {
+   "id": "src_josfc_el_cheapo_2023",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "tournament_results",
+   "title": "The 2023 El Cheapo Sheepshead Tournament was GREAT!",
+   "url": "https://jaxfish.com/the-2023-el-cheapo-sheepshead-tournament-was-great/",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2023-03-28",
+   "read": "full",
+   "note": "Statistics only, no where/how: 410 entries, 192 boats weighed fish averaging 5.6 lb, winner 10.2 lb caught inshore; kayak 7.42, junior 8.7, lady 8.99 lb."
+  },
+  {
+   "id": "src_josfc_boards",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "tournament_results",
+   "title": "JOSFC fishing boards and all-time records",
+   "url": "https://jaxfish.com/fishing-boards/all-boards/",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": null,
+   "read": "title_only",
+   "note": "Leaderboard index by division (Bluewater, Offshore Light Tackle, Inshore etc.); records live in a linked Google Sheet. Statistics source only, not read in detail."
+  },
+  {
+   "id": "src_josfc_reef_histories",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "josfc",
+   "type": "website",
+   "title": "JOSFC Reef Histories",
+   "url": "https://jaxfish.com/reef-histories/",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2026-06-17",
+   "read": "summary",
+   "note": "31 club reef names; shelf off Jax >40 mi wide, mostly sand 40-100 ft; club made 270+ drops in ~50 years. Only 'the Spike' tug (summer 2009) has a history. Expected species only, no catches."
+  },
+  {
+   "id": "src_ca_josfc_2017_07",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "JOSFC Report (July 2017)",
+   "url": "https://coastalanglermag.com/?p=99072",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2017-07-07",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_ca_josfc_2018_02",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "JOSFC Report (Feb 2018)",
+   "url": "https://coastalanglermag.com/?p=117790",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2018-02-07",
+   "read": "full",
+   "note": "Announcement only (tournaments open to public, El Cheapo date). No tips."
+  },
+  {
+   "id": "src_ca_josfc_2019_04",
+   "poster_ids": [
+    "josfc_club"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "JOSFC: April (2019)",
+   "url": "https://coastalanglermag.com/?p=147129",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2019-04-07",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_ca_josfc_2019_06",
+   "poster_ids": [
+    "josfc_guy_sanders"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "Jacksonville Offshore Sport Fishing Club (June 2019)",
+   "url": "https://coastalanglermag.com/?p=151492",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2019-06-29",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_ca_nefma_2017_06",
+   "poster_ids": [
+    "nefma_club",
+    "nefma_scott_stanley"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "NE Florida Marlin Association (45th Bluewater results)",
+   "url": "https://coastalanglermag.com/?p=95529",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2017-06-02",
+   "read": "summary",
+   "note": "Results only: blue marlin early Friday (Double Play III), two sails (Miss Laddy), gamefish winner used a 'secret' tuna patch. 21 boats, 100+ fish. No where/how; statistics only."
+  },
+  {
+   "id": "src_ca_nefma_2018_03",
+   "poster_ids": [
+    "nefma_club"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "NEFMA March (2018)",
+   "url": "https://coastalanglermag.com/?p=120073",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2018-03-06",
+   "read": "summary",
+   "note": "Don Combs Wahoo Challenge: 42 boats, top fish 73.3 lb on day one, 68.48 and 63.7 lb next. Steve Grant (Diamond Fishing Products) gave a wahoo trolling seminar (content not given)."
+  },
+  {
+   "id": "src_ca_nefma_2018_11",
+   "poster_ids": [
+    "nefma_scott_stanley"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "NE Florida Marlin Association (Nov 2018)",
+   "url": "https://coastalanglermag.com/?p=138677",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2018-11-05",
+   "read": "summary",
+   "note": ""
+  },
+  {
+   "id": "src_ca_nefma_2018_12",
+   "poster_ids": [
+    "nefma_scott_stanley"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "December NEFMA (2018)",
+   "url": "https://coastalanglermag.com/?p=140427",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2018-12-05",
+   "read": "summary",
+   "note": "Statistics: 2001/2002 season had 220 billfish releases incl. 23 blue marlin and 34 swordfish; fewer than 30 logged in 2018. No tips."
+  },
+  {
+   "id": "src_ca_nefma_2019_01",
+   "poster_ids": [
+    "nefma_scott_stanley"
+   ],
+   "community_id": "coastal_angler",
+   "type": "club_report",
+   "title": "NE FL Marlin Association (Jan 2019)",
+   "url": "https://coastalanglermag.com/?p=141865",
+   "publisher": "Coastal Angler Magazine, NE Florida edition",
+   "date": "2019-01-02",
+   "read": "summary",
+   "note": "Also: Jacksonville Bluewater Club December wahoo tournament leader 82 lb."
+  },
+  {
+   "id": "src_ca_nefma_wahoo_2024",
+   "poster_ids": [
+    "nefma_club"
+   ],
+   "community_id": "coastal_angler",
+   "type": "tournament_results",
+   "title": "Big Wahoo Are Biting! (Don Combs Wahoo Roundup 2024)",
+   "url": "https://coastalanglermag.com/?p=231066",
+   "publisher": "Coastal Angler Magazine (editorial staff)",
+   "date": "2024-01-30",
+   "read": "summary",
+   "note": "Statistics: 112.3 lb wahoo by boat Privilege on Jan 27, 2024 won; 97.7 lb second. Off northern Florida Atlantic coast, no method. Source only."
+  },
+  {
+   "id": "src_fs_nefma_2012",
+   "poster_ids": [
+    "nefma_bucky_odom"
+   ],
+   "community_id": "florida_sportsman",
+   "type": "tournament_results",
+   "title": "NEFMA Billfish Tourney Results (40th Blue Water)",
+   "url": "https://www.floridasportsman.com/editorial/nefma-billfish-tourney/396673",
+   "publisher": "Florida Sportsman Newswire",
+   "date": "2012-05-30",
+   "read": "summary",
+   "note": "Also wahoo winner 43.30 lb, dolphin winner 33.20 lb (no where/how)."
+  },
+  {
+   "id": "src_wpbfc_derby_2023",
+   "poster_ids": [
+    "wpbfc_club"
+   ],
+   "community_id": "wpbfc",
+   "type": "tournament_results",
+   "title": "86th Silver Sailfish Derby final results",
+   "url": "https://files.constantcontact.com/550acff2101/162a3c17-fb6b-4eb9-b036-07f4c92527c4.pdf",
+   "publisher": "West Palm Beach Fishing Club",
+   "date": "2023-01-06",
+   "read": "summary",
+   "note": "Leaderboard only (releases per angler, 50 boats, heaviest kingfish 44.80 lb, wahoo 33.48 lb). Statistics source, no tips."
+  },
+  {
+   "id": "src_wpbfc_tightlines_2012",
+   "poster_ids": [
+    "wpbfc_bouncer_smith",
+    "wpbfc_george_labonte",
+    "wpbfc_glen_gross",
+    "wpbfc_steve_hofgren",
+    "wpbfc_kim_ryan"
+   ],
+   "community_id": "wpbfc",
+   "type": "club_newsletter",
+   "title": "Tight Lines 2012 (WPBFC club magazine)",
+   "url": "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf",
+   "publisher": "West Palm Beach Fishing Club",
+   "date": "2012",
+   "read": "summary",
+   "note": "Only the first ~100k of 120k characters were read. Served over http only."
+  },
+  {
+   "id": "src_wpbfc_tightlines_2013",
+   "poster_ids": [
+    "wpbfc_tom_twyford",
+    "wpbfc_jay_pottlitzer",
+    "wpbfc_bob_gallo"
+   ],
+   "community_id": "wpbfc",
+   "type": "club_newsletter",
+   "title": "Tight Lines 2013 (WPBFC club magazine, Vol 79 No 1)",
+   "url": "http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf",
+   "publisher": "West Palm Beach Fishing Club",
+   "date": "2013",
+   "read": "summary",
+   "note": "Only the first ~100k of 120k characters were read. Served over http only. Contains reef coordinates, not stored."
+  },
+  {
+   "id": "src_td_destin_72hr",
+   "poster_ids": [
+    "td_sea_hoss"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Crushed Em on a 72 Hr Trip Out of Destin",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/",
+   "publisher": "TigerDroppings.com",
+   "date": "2022-09-19",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_snapper_rod",
+   "poster_ids": [
+    "td_hog_zealot",
+    "td_sea_hoss"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Snapper rod",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/snapper-rod/75754590/",
+   "publisher": "TigerDroppings.com",
+   "date": "2018-03-08",
+   "read": "full",
+   "note": "Thread is about Venice, Louisiana; gear only."
+  },
+  {
+   "id": "src_td_navarre_report",
+   "poster_ids": [
+    "td_alxtgr",
+    "td_hog_zealot"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Navarre/Pensacola fishing report",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/",
+   "publisher": "TigerDroppings.com",
+   "date": "2016-08-01",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_pensacola_gulf_pier",
+   "poster_ids": [
+    "td_koolazzkat",
+    "td_nahtanojc",
+    "td_awgustadawg",
+    "td_pandy_fackler",
+    "td_wavefan",
+    "td_basura_blanco"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Anyone here fish the Pensacola Beach Gulf Pier?",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/anyone-here-fish-the-pensacola-beach-gulf-pier/113823595/",
+   "publisher": "TigerDroppings.com",
+   "date": "2024-06-20",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_hogfish_myth",
+   "poster_ids": [
+    "td_beerthirty",
+    "td_lanierspots",
+    "td_downsouthdave",
+    "td_awgustadawg"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "I am starting to think Hogfish are just a myth",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/",
+   "publisher": "TigerDroppings.com",
+   "date": "2023-05-12",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_kayak_30a",
+   "poster_ids": [
+    "td_tiger_prawn",
+    "td_dat_yat",
+    "td_capt_st",
+    "td_ham_and_glass",
+    "td_lsuson",
+    "td_baldona"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Kayak fishing off the beach 30A",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/",
+   "publisher": "TigerDroppings.com",
+   "date": "2021-07-08",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_stuart_snook",
+   "poster_ids": [
+    "td_boodreaux",
+    "td_rounder1"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Day of Snook Fishing........Stuart Florida",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/",
+   "publisher": "TigerDroppings.com",
+   "date": "2016-08-04",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_south_florida_guide",
+   "poster_ids": [
+    "td_riseupfromtherubble",
+    "td_hog_zealot"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "south florida fishing guide",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/",
+   "publisher": "TigerDroppings.com",
+   "date": "2017-04-26",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_panama_city_guide",
+   "poster_ids": [
+    "td_flotiger",
+    "td_easternshoretider"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Panama City Fishing Guide",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/panama-city-fishing-guide/95334104/",
+   "publisher": "TigerDroppings.com",
+   "date": "2021-03-03",
+   "read": "full",
+   "note": "Page 1 read via fetch-and-summarize tool; tips paraphrased from that."
+  },
+  {
+   "id": "src_td_florida_keys_help",
+   "poster_ids": [
+    "td_cgrand",
+    "td_lsucouyon"
+   ],
+   "community_id": "td",
+   "type": "forum_thread",
+   "title": "Florida Keys help",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/",
+   "publisher": "TigerDroppings.com",
+   "date": "2015-07-26",
+   "read": "full",
+   "note": "Page 1 of 2 read."
+  }
+ ],
+ "tips": [
+  {
+   "id": "strike_zone_archie_gandionco_hs_wahoo_setback_225ft",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_wahoo_rigging"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "High-speed wahoo: mark the braid at 225 ft back and run a 48 oz lead",
+   "claim": "The store's high-speed wahoo setup: fill a 50-class 2-speed reel (Shimano Talica 50 II shown) with about 800 yd of 130 lb braid, put a floss marker on the line so the lead sits 225 ft behind the boat, and pull a 48 oz trolling lead. Their example is for the port-rear spread position.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": "Shimano Talica 50 II (50-class 2-speed)",
+    "main_line": "130 lb braid, ~800 yd",
+    "leader": null,
+    "hook": null,
+    "weight": "48 oz trolling lead",
+    "lure_or_bait": null,
+    "other": "line marked at 225 ft setback; port-rear position"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle). Troll speed, depth and lure not stated on the page (may be in the video).",
+   "review": {
+    "status": "agrees",
+    "note": "225 ft setback and 48 oz lead sit inside the app's high-speed spread (50-250 ft, 32-64 oz weights)",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_spread"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_braid_marker_floss",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_wahoo_rigging"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Mark high-speed braid with rigging floss half hitches",
+   "claim": "Make a setback marker on the braid with 70 lb rigging floss: about 4 inches of half hitches, then a 6-wrap locking hitch and two overhand knots so it won't slide. A white topshot section makes a second visual marker.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "70 lb rigging floss marker, ~4 in of half hitches"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle).",
+   "review": {
+    "status": "agrees",
+    "note": "Marking setbacks on the line matches the app's spread note; floss method itself is new detail",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_spread"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_hollow_core_wire_splice",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_wahoo_rigging"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Splice a hollow-core loop with #4 wire as the threader",
+   "claim": "End the high-speed braid with a hollow-core loop splice, using a length of #4 single-strand wire fed about 3 ft into the braid to pull the tag through (about a 2 ft tag). A Bimini twist of about 30 turns is the other loop option shown.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "130 lb hollow-core braid",
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "#4 single-strand wire as splicing needle; Bimini ~30 twists"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle).",
+   "review": {
+    "status": "new_info",
+    "note": "Rigging method not covered in the app; hollow-core braid itself matches the app's outfit",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_300lb_snap_swivel",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_wahoo_rigging"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Use a 300 lb dual-rotating snap swivel at the braid loop",
+   "claim": "Attach a 300 lb stainless dual-rotating snap swivel to the braid loop with a cat's paw (offshore loop) for clipping the lead and shock leader on high-speed wahoo rigs.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "300 lb stainless dual-rotating snap swivel (Diamond brand named), cat's paw connection"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle). Brand named is sold by the store.",
+   "review": {
+    "status": "agrees",
+    "note": "Matches app rig (300 lb snap swivel on hollow-core braid)",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_terminal"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_drag_and_labels",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_wahoo_rigging"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "High-speed reels need 60+ lb of drag; label each reel by spread spot",
+   "claim": "The store says its high-speed wahoo reels are set up for over 60 lb of drag, the braid is packed on tight with a line winder (about 400 PSI), and each reel is labeled with its spread position and setback so the crew rigs fast.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "drag >60 lb capacity; line packed ~400 PSI with a line winder"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle).",
+   "review": {
+    "status": "differs",
+    "note": "App and captains fish about 20 lb strike drag; '60+ lb' likely means reel capacity, not the setting",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_ballyhoo_rig_basics",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_ballyhoo_rigging"
+   ],
+   "species": [
+    "dolphinfish",
+    "wahoo",
+    "blackfin_tuna",
+    "sailfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Ballyhoo trolling rig: 11/0 long-shank hook, wire pin, 60 lb fluoro",
+   "claim": "Rig trolling ballyhoo on an Owner 11/0 long-shank hook with a #12 wire pin through the jaw, lash it with about 12 in of copper rigging wire, and use a 60 lb fluorocarbon leader crimped at both ends.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "60 lb fluorocarbon (Diamond)",
+    "hook": "Owner 11/0 long shank",
+    "weight": null,
+    "lure_or_bait": "rigged ballyhoo",
+    "other": "#12 wire pin; ~12 in copper rigging wire; double-sleeve crimps"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle). 'Tuna' is generic on the page; blackfin used as the NE Florida tuna. Billfish listed generally; sailfish chosen.",
+   "review": {
+    "status": "differs",
+    "note": "App's ballyhoo rig uses 6/0-8/0 J hooks (8/0 long-shank per Poveromo); 11/0 fits horse ballyhoo; pin, copper wire and 60 lb leader agree",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_ballyhoo_chin_weights",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_ballyhoo_rigging"
+   ],
+   "species": [
+    "dolphinfish",
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Chin-weight ballyhoo with 1/8 to 3/8 oz egg sinkers, lighter on small baits",
+   "claim": "Put an egg-sinker chin weight under the ballyhoo's chin to keep it swimming: 1/8, 1/4 or 3/8 oz, going smaller on smaller ballyhoo and matching bait size to the hook.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/8-3/8 oz egg sinker chin weight",
+    "lure_or_bait": "rigged ballyhoo",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle).",
+   "review": {
+    "status": "differs",
+    "note": "Chin weight is standard (Poveromo), but app lists 1/2 oz; 1/8-3/8 oz is lighter",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "gp_slow_troll_dolphin"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_archie_gandionco_skirt_head_by_species",
+   "poster_id": "strike_zone_archie_gandionco",
+   "source_ids": [
+    "src_strike_zone_ballyhoo_rigging"
+   ],
+   "species": [
+    "dolphinfish",
+    "blackfin_tuna",
+    "wahoo",
+    "sailfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Pick the skirt head over the ballyhoo by target fish",
+   "claim": "Skirts in front of a ballyhoo are optional, but the store matches head shape to the fish: a splashy head for mahi, a bullet head pushed back for tuna, a bigger bullet head for wahoo, and a cup-face head for billfish.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "skirted ballyhoo",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store how-to page; names products the store sells (sales angle).",
+   "review": {
+    "status": "new_info",
+    "note": "Skirt head choice by species not in the app; nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_hs_plus_live_bait",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_inthebite_ne_fl_wahoo_2026"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Northeast Florida offshore, inshore of the ledge (article context)",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "technique",
+   "summary": "NE Florida wahoo crews are mixing high-speed trolling with live bait",
+   "claim": "The store owner says most of their customers now combine high-speed trolling and live baiting for winter wahoo off Northeast Florida and catch fish both ways, on everything from 20-class to 80-class gear; the poster thinks both methods have a place.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store owner speaking about customer results (magazine quote). Season Nov-Mar is from the article context, not from them.",
+   "review": {
+    "status": "agrees",
+    "note": "App trolling library lists both NE high-speed and live-bait wahoo methods; live bait took most 100 lb+ fish in a 2023 NE event",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_live_bait_wahoo_outfit",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_inthebite_ne_fl_wahoo_2026"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Live-bait wahoo outfit: a bit heavier than a kingfish rig",
+   "claim": "For live-baiting wahoo, the store owner says anglers favor a Shimano BFC-style reel on a heavier live-bait rod, a setup a step up from a typical kingfish outfit.",
+   "quote": null,
+   "gear": {
+    "rod": "heavier live-bait rod",
+    "reel": "Shimano BFC (as named)",
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Store owner; names a brand the poster sells.",
+   "review": {
+    "status": "new_info",
+    "note": "Outfit detail not in the app; brand-led store advice",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_kings_lively_bait",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_kingfish_zone_ten_commandments"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Kingfish: keep bait lively and change it often",
+   "claim": "Fish only frisky live bait and swap it often; keep it in a livewell with rounded corners so baits don't beat themselves up.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Old (about 1999) general tournament advice from the store owner on their shop site.",
+   "review": {
+    "status": "new_info",
+    "note": "General bait-care advice; nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_kings_clear_water_light",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_kingfish_zone_ten_commandments"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Clear water: go smaller on line, hooks and leader and lighten drag",
+   "claim": "When the water is clear, downsize line, hooks and leader and fish a light drag to get more kingfish bites.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Old general advice; no sizes given.",
+   "review": {
+    "status": "new_info",
+    "note": "General light-tackle advice for clear water; no numbers, nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_kings_finding_fish",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_kingfish_zone_ten_commandments"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Find kings by birds, color and temperature edges and bait marks",
+   "claim": "Kingfish tend to come back to the same areas year after year; look for birds, changes in water color or temperature, and bait on the sounder, and ask tackle shops and fish houses where they've been biting.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Old general advice; 'ask tackle shops' is self-serving for a store.",
+   "review": {
+    "status": "agrees",
+    "note": "Fits the app's king logic (temperature first, then bait on structure)",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "strike_zone_dave_workman_kings_plan_and_adjust",
+   "poster_id": "strike_zone_dave_workman",
+   "source_ids": [
+    "src_kingfish_zone_ten_commandments"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Pre-fish a few days early and adjust to tide, temperature and clarity",
+   "claim": "For tournaments, get to a new area a few days early to pre-fish, start each day with a plan but change it for tide, water temperature, clarity and where the bait is, and leave a safety margin rather than pushing weather or weigh-in time.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Old general tournament advice.",
+   "review": {
+    "status": "new_info",
+    "note": "Tournament planning advice; not covered, nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_winter_130ft_bottom",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_01"
+   ],
+   "species": [
+    "gray_snapper",
+    "gray_triggerfish",
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore Jacksonville bottom around the 130 ft mark",
+   "months": [
+    12,
+    1
+   ],
+   "category": "depth",
+   "summary": "Winter: big mangroves, triggers and beeliners around 130 ft",
+   "claim": "Club president reported big mangrove snapper, big triggerfish and beeliners biting on offshore structure around 130 ft going into January.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 120,
+    "max": 140,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "'Around 130 ft' given as a single figure; min/max is a +/-10 ft band added by worker.",
+   "review": {
+    "status": "differs",
+    "note": "Triggers and beeliners at ~130 ft fit the app (core 70-220 / 90-250 ft, all-year season); but the app rates gray snapper 0.3 in NE Dec-Jan (hidden) with core depth to 120 ft, while this says big mangroves bite at 130 ft in winter.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_bottom_120ft"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_winter_wahoo_hot",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_01"
+   ],
+   "species": [
+    "wahoo",
+    "dolphinfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore Jacksonville",
+   "months": [
+    12,
+    1
+   ],
+   "category": "timing",
+   "summary": "Wahoo bite hot in early winter, some dolphin mixed in",
+   "claim": "Club president's January 2021 column: the wahoo bite had been hot with some dolphin in the mix. No depth or lure given.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE wahoo peak is Nov-Mar with January highest",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "nefma_scott_stanley_wahoo_slow_vs_fast"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_winter_creek_tides",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_01"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville backwater creeks",
+   "months": [
+    12,
+    1
+   ],
+   "category": "boat_handling",
+   "summary": "Winter reds are in the creeks: watch the falling tide",
+   "claim": "Redfish were up in the creeks in winter; plan around the tide so you are not stranded in a creek on the outgoing tide.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Stranding-on-falling-tide safety advice; the app has no tide input. FWC says reds use deeper channels in the coldest weeks, but NE winter creek fish are a known angler pattern.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_spring_wahoo_highspeed",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_04"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore Jacksonville",
+   "months": [
+    3,
+    4
+   ],
+   "category": "technique",
+   "summary": "March-April: wahoo thick on the high-speed troll",
+   "claim": "April 2021 column: wahoo were thick on the high-speed troll offshore. No speed or depth given.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE wahoo Mar 0.8 / Apr 0.6 with high-speed technique listed through April",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_spring_dolphin_400ft",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_04"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Deep water off Jacksonville, 400 ft and beyond",
+   "months": [
+    3,
+    4
+   ],
+   "category": "depth",
+   "summary": "First spring dolphin show in 400 ft and deeper",
+   "claim": "A few dolphin had already been caught in 400 ft of water and beyond by late March, with the main push expected by the end of April.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 400,
+    "max": null,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE dolphin peaks Apr-May; deep blue water start fits; no bottom-depth science either way",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "nefma_club_spring_breaks_weedlines"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_spring_seabass_under_snapper",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_04"
+   ],
+   "species": [
+    "black_sea_bass",
+    "red_snapper",
+    "vermilion_snapper",
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville offshore bottom spots",
+   "months": [
+    3,
+    4
+   ],
+   "category": "location",
+   "summary": "Spring bottom: beeliners and triggers; sea bass under the red snapper",
+   "claim": "Bottom fishing produced beeliners and triggerfish; good sea bass were there but you had to get through the red snapper to reach them.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Sea bass, red snapper, beeliners and triggers are all year-round on NE hard bottom in the app.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_john_moscarillo_mar_inshore_calendar"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_spring_inshore_shrimp",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_04"
+   ],
+   "species": [
+    "sheepshead",
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville inshore",
+   "months": [
+    3,
+    4
+   ],
+   "category": "bait",
+   "summary": "Spring inshore: shrimp is the bait",
+   "claim": "Water was warming but the bite was slow; everything inshore was eating shrimp, sheepshead were active inshore and offshore, and yellowmouth trout were expected to turn on.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "'Yellow Mouth' in the source most likely means yellowmouth (spotted) seatrout, not grouper as the page summarizer guessed.",
+   "review": {
+    "status": "agrees",
+    "note": "Live shrimp for reds, trout and sheepshead matches the app's NE techniques and tackle notes.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "sipler_float_rig_shrimp"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_may_drum_rocks_crab",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_06"
+   ],
+   "species": [
+    "black_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "'The rocks' (Jacksonville jetties area), deep water",
+   "months": [
+    5,
+    6
+   ],
+   "category": "bait",
+   "summary": "Big drum on the rocks: quarter crab on the bottom",
+   "claim": "Big drum were in the deep water at the rocks; fish a quarter of a crab on the bottom.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "1/4 blue crab on bottom",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Big black drum in deep water on crab on the bottom fits the app (NE season 0.7 in May-Jun; deep inshore water, crab in forage list).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_black_drum_rig"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_may_rocks_jighead_shrimp",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_06"
+   ],
+   "species": [
+    "red_drum",
+    "spotted_seatrout",
+    "sheepshead"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "'The rocks' (Jacksonville jetties area)",
+   "months": [
+    5,
+    6
+   ],
+   "category": "technique",
+   "summary": "Reds, trout and sheepshead on the rocks: shrimp on a jig head",
+   "claim": "Reds and trout were working the rocks with sheepshead; work a shrimp on a jig head.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live shrimp on jig head",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Shrimp on a jig head around jetty rocks fits the app's NE seatrout and red drum methods (live shrimp, jig and soft plastic).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_robert_vermillion_may_offshore_mix",
+   "poster_id": "josfc_robert_vermillion",
+   "source_ids": [
+    "src_josfc_nl_2021_06"
+   ],
+   "species": [
+    "wahoo",
+    "sailfish",
+    "cobia",
+    "black_sea_bass",
+    "vermilion_snapper",
+    "red_snapper"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville reefs and blue water",
+   "months": [
+    5,
+    6
+   ],
+   "category": "location",
+   "summary": "Late spring: wahoo still around, sails closer in",
+   "claim": "May-June 2021: reefs held sea bass, beeliners, some cobia and red snapper; blue water dolphin were slow, wahoo were still around and sailfish had moved closer in. Wind was the main problem.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE wahoo 0.5 and sailfish 0.6 in May; vague report",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_fish_knocker_rig",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2021_06"
+   ],
+   "species": [
+    "black_sea_bass"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Fish-knocker rig for sea bass: leader lighter than main line",
+   "claim": "Knot/rig of the month: a sliding sinker above leader and hook; make the leader lighter than the main line so it breaks first and you keep the rest of the rig. Wet line before snugging a snell.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "lighter than main line",
+    "hook": null,
+    "weight": "sliding sinker",
+    "lure_or_bait": null,
+    "other": "snelled hook"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Weak-leader tip is not in data/tackle.json; note the app's 'knocker' rig puts the sinker on the hook eye, while this describes a sliding sinker above the leader (fish-finder style).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_aug_tarpon_shrimp_boats",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2022_08"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Behind shrimp boats off Jacksonville beaches",
+   "months": [
+    7,
+    8
+   ],
+   "category": "technique",
+   "summary": "Late summer tarpon: drift behind culling shrimp boats",
+   "claim": "Late July into August, drift behind a shrimp boat while it culls its catch and put a pogy out in the chum line for tarpon.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live pogy (menhaden)",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "App has NE tarpon Jun-Sep but not the shrimp-boat chum technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://repository.library.noaa.gov/view/noaa/53934",
+      "note": "Tarpon tags (292 fish): fish spread north up the east coast May-Dec and gather in the Keys in spring-summer (Luo et al. 2019)"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_aug_kings_beach_to_ledge",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2022_08"
+   ],
+   "species": [
+    "king_mackerel",
+    "cobia",
+    "blackfin_tuna",
+    "dolphinfish",
+    "greater_amberjack",
+    "sailfish",
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "From the beach out to the party grounds, middle grounds and the Ledge",
+   "months": [
+    8
+   ],
+   "category": "location",
+   "summary": "August: troll for kings from the beach out to the Ledge",
+   "claim": "August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE kings 0.9 in Aug; wahoo 'occasional' matches app NE Aug 0.3",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf",
+      "note": "King mackerel forage is mainly menhaden, sardines, threadfin herring and cigar minnows; common inside 262 ft out to the shelf edge"
+     }
+    ],
+    "supported_by": [
+     "eggers_kings_beach_pogy",
+     "starling_kings_slow_troll"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_aug_bait_pogies_sabiki",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2022_08"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Nearshore and on wrecks/reefs",
+   "months": [
+    8
+   ],
+   "category": "bait",
+   "summary": "Summer bait: cast-net pogies, sabiki the wrecks",
+   "claim": "Cast-net pogies near shore; on wrecks and reefs use a sabiki for cigar minnows, Spanish sardines, pinfish and blue runners.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "cast net; sabiki rig"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Same baits the app and Jacksonville captains use for kings",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf",
+      "note": "King mackerel forage is mainly menhaden, sardines, threadfin herring and cigar minnows; common inside 262 ft out to the shelf edge"
+     }
+    ],
+    "supported_by": [
+     "starling_kings_slow_troll",
+     "eggers_kings_beach_pogy"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_spadefish_light_tackle",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2022_08"
+   ],
+   "species": [
+    "atlantic_spadefish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    8
+   ],
+   "category": "tackle",
+   "summary": "Spadefish: small hook, shrimp or squid, light spinning",
+   "claim": "Calendar note: catch spadefish with a small hook baited with shrimp or squid on a medium-to-light spinning rod.",
+   "quote": null,
+   "gear": {
+    "rod": "medium-light spinning",
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "small",
+    "weight": null,
+    "lure_or_bait": "shrimp or squid",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Small hooks and light spinning tackle match tackle.json (an estimate); shrimp and squid as baits are not listed there (clam, jellyfish are). August is peak season in the app (NE 1.0).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_jeff_rodda_dec_party_grounds",
+   "poster_id": "josfc_jeff_rodda",
+   "source_ids": [
+    "src_josfc_nl_2006_12"
+   ],
+   "species": [
+    "red_snapper",
+    "gag",
+    "greater_amberjack"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Party grounds; fish havens 10-30 miles out; barges at the Amberjack Hole",
+   "months": [
+    12
+   ],
+   "category": "location",
+   "summary": "December: snapper and grouper move onto the party grounds",
+   "claim": "As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App keeps red snapper (1.0), gag (0.6) and amberjack (0.8) year-round on NE reefs; the 'bait moves offshore as water cools' cue is not modeled.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_jeff_rodda_dec_ledge_wahoo",
+   "poster_id": "josfc_jeff_rodda",
+   "source_ids": [
+    "src_josfc_nl_2006_12"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville Ledge",
+   "months": [
+    12
+   ],
+   "category": "timing",
+   "summary": "December: wahoo on the Ledge on good days",
+   "claim": "Fishing committee column: on a good-weather December day, wahoo can be found at the Ledge.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE wahoo Dec 0.9 at the Ledge",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge",
+     "lacovara_wahoo_spread"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_jeff_rodda_dec_sheepshead_baits",
+   "poster_id": "josfc_jeff_rodda",
+   "source_ids": [
+    "src_josfc_nl_2006_12"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Big jetties, Nassau Sound, Heckscher Drive bridges, ICW",
+   "months": [
+    12
+   ],
+   "category": "bait",
+   "summary": "Winter sheepshead: fiddlers, shrimp or blue crab chunks",
+   "claim": "Sheepshead move into local waters in December: live shrimp or fiddler crabs, and a chunk of blue crab is called hard to beat. Spots named: big jetties, Nassau Sound, Heckscher Drive bridges, ICW.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live shrimp, fiddler crab, blue crab chunk",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Matches the app's NE Nov-Apr technique (fiddlers or shrimp at Mayport/Fernandina jetties, bridge pilings).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+      "note": "FWC: sheepshead eat mostly crustaceans (barnacles, crabs, shrimp); gather on nearshore structure in late winter."
+     }
+    ],
+    "supported_by": [
+     "sipler_inshore_winter_shrimp",
+     "bump_fiddler_flip"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_jeff_rodda_dec_black_drum_baits",
+   "poster_id": "josfc_jeff_rodda",
+   "source_ids": [
+    "src_josfc_nl_2006_12"
+   ],
+   "species": [
+    "black_drum",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville inshore (jetties, Nassau Sound, ICW)",
+   "months": [
+    12
+   ],
+   "category": "bait",
+   "summary": "Winter black drum: shrimp, clams or crab on bottom",
+   "claim": "Black drum: fresh shrimp, cut clams or blue crab chunks fished on the bottom. Trout: popping corks, topwater or artificials.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Shrimp/clam/crab on bottom fits the app's black drum forage list; NE Dec season 0.9.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "sipler_inshore_winter_shrimp"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_john_moscarillo_mar_ledge_blackfin",
+   "poster_id": "josfc_john_moscarillo",
+   "source_ids": [
+    "src_josfc_nl_2008_03"
+   ],
+   "species": [
+    "blackfin_tuna",
+    "dolphinfish",
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville Ledge",
+   "months": [
+    3
+   ],
+   "category": "location",
+   "summary": "March: the Ledge gives blackfin, small dolphin, some wahoo",
+   "claim": "March 2008 outlook: the Ledge was producing blackfin tuna, a few small dolphin and occasional wahoo; bottom spots farther out kept giving grouper, snapper and amberjack.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE blackfin 0.5, dolphin 0.3 and wahoo 0.8 in March fit 'blackfin, few dolphin, some wahoo'",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_john_moscarillo_mar_inshore_calendar",
+   "poster_id": "josfc_john_moscarillo",
+   "source_ids": [
+    "src_josfc_nl_2008_03"
+   ],
+   "species": [
+    "sheepshead",
+    "southern_kingfish",
+    "florida_pompano",
+    "southern_flounder",
+    "black_sea_bass"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Eastern end of the party grounds; surf; inshore",
+   "months": [
+    3
+   ],
+   "category": "timing",
+   "summary": "March: sheepshead fire up, whiting in surf, pompano and flounder follow",
+   "claim": "Sheepshead can fire up in March, whiting are in the surf, pompano may show late in the month and flounder start their spring run. Closer in, the eastern end of the party grounds was best for snapper and sea bass.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE March: sheepshead 1.0, whiting 0.9, pompano 1.0, flounder rising to 0.8 in Apr; sea bass and snapper year-round.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_ron_carr_feb_nine_mile_seabass",
+     "josfc_robert_vermillion_spring_seabass_under_snapper",
+     "sipler_best_months"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_ron_carr_feb_nine_mile_seabass",
+   "poster_id": "josfc_ron_carr",
+   "source_ids": [
+    "src_josfc_nl_2008_03"
+   ],
+   "species": [
+    "black_sea_bass",
+    "gag",
+    "red_snapper",
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Nearshore wrecks/reefs about 10 miles out, incl. Nine Mile Reef",
+   "months": [
+    2
+   ],
+   "category": "location",
+   "summary": "Calm February day: ~80 sea bass on nearshore reefs 10 mi out",
+   "claim": "Jetty sheepshead were slow, so the crew ran about 10 miles to nearshore wrecks and reefs; first sea bass came at Nine Mile and they released about 80 sea bass plus small grouper, red snapper and a shark, keeping a grouper and a trigger.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2008-02",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Sea bass on nearshore reefs ~10 mi out fits the app (NE season 1.0, core 45-160 ft).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_john_moscarillo_mar_inshore_calendar"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_john_moscarillo_apr_cobia_wrecks",
+   "poster_id": "josfc_john_moscarillo",
+   "source_ids": [
+    "src_josfc_nl_2008_04"
+   ],
+   "species": [
+    "cobia",
+    "dolphinfish",
+    "red_snapper",
+    "gag"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Nearshore wrecks; party grounds, small ledges, live bottom",
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "April: cobia on nearshore wrecks, dolphin run starts",
+   "claim": "April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Same column says the March 2008 wahoo bite failed to show.",
+   "review": {
+    "status": "agrees",
+    "note": "App NE cobia 0.6 and dolphin 1.0 in April",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_wahoo_ledge_depth_temp",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2008_04"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Shelf-edge rocky ledge off NE Florida; color changes and weedlines",
+   "months": [],
+   "category": "depth",
+   "summary": "Wahoo: shelf-edge ledge, 200-500 ft, water 68-80 F",
+   "claim": "Unsigned newsletter article: NE Florida wahoo stick to the rocky shelf-edge ledge; around color changes and weedlines they come from 200-500 ft of water. Preferred water 68-80 F; they avoid below 65 F and above 88 F.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 200,
+    "max": 500,
+    "of": "bottom"
+   },
+   "water_temp_f": {
+    "min": 68,
+    "max": 80
+   },
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Unsigned; the temperature bands read like they come from a general reference, not a local trip.",
+   "review": {
+    "status": "agrees",
+    "note": "68-80 F and 200-500 ft fit app (best 72-82 F, core 130-600 ft) and ICCAT 68-86 F",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf",
+      "note": "ICCAT wahoo manual: preferred water 68-86 F (20-30 C), found around banks and drop-offs"
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://link.springer.com/article/10.1007/s00227-012-2010-x",
+      "note": "Florida/Bahamas-tagged wahoo spent over 90% of time at 63.5-81.5 F (Theisen & Baldwin 2012)"
+     }
+    ],
+    "supported_by": [
+     "lacovara_wahoo_temp_break"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_wahoo_18kt_timing",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2008_04"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Shelf-edge ledge off NE Florida",
+   "months": [],
+   "category": "technique",
+   "summary": "Wahoo: speed matters more than depth, about 18 knots",
+   "claim": "Same article: trolling speed matters more than lure depth, about 18 knots with weights to keep lures in; best at first light to about 9 am, late afternoon near sunset, and an afternoon tide change.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "trolling weights",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": {
+    "min": 17,
+    "max": 19
+   },
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Single figure '18 knots' in source; band added by worker.",
+   "review": {
+    "status": "agrees",
+    "note": "App high-speed band 14-18 kn; dawn/dusk timing already in the trolling library",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_spread",
+     "lacovara_wahoo_spread",
+     "nefma_scott_stanley_wahoo_big_lures_16kt"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_wahoo_packs_circle_back",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_nl_2008_04"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Color changes and weedlines off NE Florida",
+   "months": [],
+   "category": "technique",
+   "summary": "Wahoo run in packs: circle back after a hit",
+   "claim": "After a wahoo on a color change or weedline, circle back since they travel in packs; or shut down, drift and chum with live baits set 100-200 ft down on weights or downriggers.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 100,
+    "max": 200,
+    "of": "bait"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Circle-back and drift-and-chum after a hit are not in the app; nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_offshore_sheepshead_45_60ft",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_ca_josfc_2019_04"
+   ],
+   "species": [
+    "sheepshead"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore Jacksonville reefs",
+   "months": [
+    2,
+    3
+   ],
+   "category": "depth",
+   "summary": "Big sheepshead offshore in 45-60 ft; stay on the school",
+   "claim": "At a club meeting, the El Cheapo record holder (14.3 lb, 2017) and a partner said they target big sheepshead offshore in 45-60 ft, and stay put once biting because big and small fish school together.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 45,
+    "max": 60,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Speakers named only as 'Chris and Tony'; relayed by the club column.",
+   "review": {
+    "status": "agrees",
+    "note": "Matches the app's Feb-Mar NE seasonal depth (core 15-55 ft) and the technique for nearshore reefs inside ~60 ft.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey_data",
+      "url": "https://repository.library.noaa.gov/view/noaa/52521",
+      "note": "NOAA reef video survey (Bacheler 2019): sheepshead on 18% of reef videos off Florida, offshore reefs out to ~120 ft."
+     },
+     {
+      "kind": "agency",
+      "url": "https://dnr.sc.gov/marine/species/sheepshead.html",
+      "note": "SC DNR: part of the population moves offshore to water under ~90 ft for spawning season."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_guy_sanders_flounder_high_tide",
+   "poster_id": "josfc_guy_sanders",
+   "source_ids": [
+    "src_ca_josfc_2019_06"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville inshore",
+   "months": [
+    6
+   ],
+   "category": "timing",
+   "summary": "June: flounder stacking up and feeding at high tide",
+   "claim": "Members reported flounder stacking up at high tide and feeding aggressively (June 2019).",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "differs",
+    "note": "App's NE flounder notes (3+ sources) favor the end of the falling tide into the start of the incoming; this says high tide. One report, June.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_guy_sanders_kings_bycatch",
+   "poster_id": "josfc_guy_sanders",
+   "source_ids": [
+    "src_ca_josfc_2019_06"
+   ],
+   "species": [
+    "wahoo",
+    "red_snapper",
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Jacksonville nearshore king grounds",
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "King trolling can turn up wahoo and big snapper",
+   "claim": "June 2019: a member landed a 79 lb wahoo on a king rig, and a captain released a 26 lb red snapper caught trolling a Rapala for kings.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "king rig; Rapala trolling plug",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Anecdote of wahoo and red snapper on king trolls; no pattern to score",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_july_kings_pogies_wahoo",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_ca_josfc_2017_07"
+   ],
+   "species": [
+    "king_mackerel",
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Nearshore Jacksonville; wahoo about 15 mi off St. Augustine",
+   "months": [
+    7
+   ],
+   "category": "bait",
+   "summary": "July: kings in full swing, net pogies; 87 lb wahoo 15 mi off St. Augustine",
+   "claim": "July 2017 club column: kingfish in full swing, throw the net for pogies for nearshore; mahi still coming in; an 87 lb wahoo was caught about 15 miles off St. Augustine.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Wahoo only ~15 mi out in summer is unusual; single report.",
+   "review": {
+    "status": "new_info",
+    "note": "July kings on pogies fit app; a wahoo 15 mi out (likely under 120 ft) in summer is a one-off, shallower than the app band",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://doi.org/10.1071/MF08211",
+      "note": "Ripe wahoo collected off Florida's Atlantic coast Jun-Aug, so wahoo are present in summer (Jenkins & McBride 2009)"
+     }
+    ],
+    "supported_by": [
+     "eggers_kings_beach_pogy"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "josfc_club_wahoo_season_nov_jan",
+   "poster_id": "josfc_club",
+   "source_ids": [
+    "src_josfc_what_you_missed_2021_11"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore Jacksonville",
+   "months": [
+    11,
+    12,
+    1
+   ],
+   "category": "timing",
+   "summary": "Wahoo are the main offshore target November through January",
+   "claim": "At the Nov 4, 2021 meeting (wahoo trolling seminar by member Dustin Girard) the club said the wahoo bite would be the main offshore target for the next 2-3 months.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App NE wahoo peak Nov-Mar",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge",
+     "nefma_scott_stanley_wahoo_slow_vs_fast"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "nefma_scott_stanley_wahoo_big_lures_16kt",
+   "poster_id": "nefma_scott_stanley",
+   "source_ids": [
+    "src_ca_nefma_2018_11"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore NE Florida",
+   "months": [
+    12,
+    1
+   ],
+   "category": "tackle",
+   "summary": "Winter wahoo: big lures, heavy weights, tight drags at ~16 knots",
+   "claim": "NEFMA's tournament chair: use big lures, heavy weights and tightened drags; boat speed about 16 knots (the fish swim about 25).",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "heavy trolling weights",
+    "lure_or_bait": "big high-speed lures",
+    "other": "tight drag"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": {
+    "min": 15,
+    "max": 17
+   },
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "16 kn, heavy weights and big lures match app and Jax captains",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_spread",
+     "josfc_club_wahoo_18kt_timing"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "nefma_scott_stanley_wahoo_slow_vs_fast",
+   "poster_id": "nefma_scott_stanley",
+   "source_ids": [
+    "src_ca_nefma_2019_01"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Offshore NE Florida",
+   "months": [
+    1
+   ],
+   "category": "technique",
+   "summary": "Wahoo two ways: 7 kt ballyhoo or 15-18 kt big lures",
+   "claim": "On good winter days boats 20-60 ft troll off NE Florida: some pull ballyhoo around 7 knots, others go 15-18 knots with big weights and lures. High-speed caught on locally around 2010; January called 'wide open'.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "large trolling weights",
+    "lure_or_bait": "ballyhoo (slow) or big high-speed lures",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": {
+    "min": 15,
+    "max": 18
+   },
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App library lists NE planer ballyhoo 6.5-8 kn and high speed 12-18 kn; January peak",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "maire_wahoo_spread",
+     "josfc_club_wahoo_18kt_timing"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "nefma_scott_stanley_fall_sails_flyingfish",
+   "poster_id": "nefma_scott_stanley",
+   "source_ids": [
+    "src_ca_nefma_2018_11"
+   ],
+   "species": [
+    "sailfish",
+    "dolphinfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "The '21 bottom' area off St. Augustine (local name)",
+   "months": [
+    10
+   ],
+   "category": "location",
+   "summary": "Fall: hot weedy water, flying fish but few sails",
+   "claim": "Fall 2018 sailfish tournament: water was very warm with lots of weed and acres of flying fish over the '21 bottom', but only one sail was caught; mahi were with the grass and flyers, mostly small.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Negative result report; useful as a 'conditions looked right but fish were not there' data point.",
+   "review": {
+    "status": "new_info",
+    "note": "Negative fall report; app NE sailfish 0.6 in Sep-Oct; one tournament, nothing to change",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "nefma_club_spring_breaks_weedlines",
+   "poster_id": "nefma_club",
+   "source_ids": [
+    "src_ca_nefma_2018_03"
+   ],
+   "species": [
+    "dolphinfish",
+    "blue_marlin"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Farther offshore from St. Augustine",
+   "months": [
+    3,
+    4
+   ],
+   "category": "location",
+   "summary": "Spring: run farther out to temperature breaks and weed lines",
+   "claim": "As the water warms in spring, the club heads farther offshore looking for temperature breaks and weed lines for dolphin and marlin.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Weedlines and temperature breaks are the app's dolphin cues",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://scholars.duke.edu/individual/pub1020334",
+      "note": "73% of recreational dolphin caught with Sargassum; SST and chlorophyll fronts were the key ocean variables (Farrell 2014)"
+     }
+    ],
+    "supported_by": [
+     "josfc_robert_vermillion_spring_dolphin_400ft"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "nefma_bucky_odom_bluewater_400ft_marlin",
+   "poster_id": "nefma_bucky_odom",
+   "source_ids": [
+    "src_fs_nefma_2012"
+   ],
+   "species": [
+    "blue_marlin"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "East out of St. Augustine inlet to about 400 ft, then trolled north",
+   "months": [
+    5
+   ],
+   "category": "location",
+   "summary": "Late May blue marlin: 400 ft line, cobalt water, weedlines",
+   "claim": "Winning boat ran east to about 400 ft and trolled north in cobalt water with small dolphin, flying fish and weedlines; raised two blue marlin (~125 and ~225 lb) mid-morning, both released, on a C&H 'American Express' lure; the second came on the shotgun 150 yards back.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "C&H Lures American Express",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 400,
+    "max": null,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": "2012-05",
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Words via Florida Sportsman newswire. Article says that one lure caught all 5 marlin in the tournament. Possible link to steve_grant (C&H Lures) expert record.",
+   "review": {
+    "status": "differs",
+    "note": "Blue marlin raised late May at ~400 ft off St. Augustine; app NE May is 0.2 (hidden) and technique says 600 ft or more; single tournament",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_tom_twyford_jan_sail_kites",
+   "poster_id": "wpbfc_tom_twyford",
+   "source_ids": [
+    "src_wpbfc_tightlines_2013"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Jupiter Ledge; east of the Breakers and Bath & Tennis Club; off the Boynton 'Martini Glass' water tower",
+   "months": [
+    1
+   ],
+   "category": "technique",
+   "summary": "January sails: kite live baits on the narrow shelf depths, drift anchor",
+   "claim": "Club president's playbook: in January kite fish the narrow strip of depth over the shelf, using a drift anchor to stay in the strike zone; live goggle-eyes, small blue runners or sardines; look for bait pods, a clean-water edge or temperature break; listen on VHF 19.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live goggle-eye, small blue runner, sardine",
+    "other": "kites; drift anchor"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App SE sailfish peak Nov-Apr with kite technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+      "note": "68% of conventional-tag recaptures off Florida's east coast; abundance peaks late fall to early spring (Rooker/Kraus 2016, citing Orbesen 2008)"
+     }
+    ],
+    "supported_by": [
+     "jimbo_kite_season_bait",
+     "jimbo_kite_tackle",
+     "td_rounder1_stuart_winter_sails"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_jay_pottlitzer_may_dolphin_pitch",
+   "poster_id": "wpbfc_jay_pottlitzer",
+   "source_ids": [
+    "src_wpbfc_tightlines_2013"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "20+ miles off Jupiter Inlet",
+   "months": [
+    5
+   ],
+   "category": "technique",
+   "summary": "Mid-May big dolphin: troll, then pitch a fresh squid",
+   "claim": "Mid-May, 20+ miles off Jupiter: after trolling, a big dolphin ate a pitched fresh squid on spinning gear with braid and 60 lb fluoro leader. Carry a backup gaff (first one broke).",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": "Penn Torque spinning",
+    "main_line": "braid",
+    "leader": "60 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "fresh squid (pitch bait)",
+    "other": "spare gaff"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App SE dolphin peak May; pitching baits is an app technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_bouncer_smith_dolphin_conditions",
+   "poster_id": "wpbfc_bouncer_smith",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off southeast Florida",
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Late winter dolphin: strong north current, royal blue water, hard east wind",
+   "claim": "Best dolphin off SE Florida late winter to early spring with a strong northward current, royal blue water and a hard east wind; fish live bait from two kites on a sea anchor and drag teasers 20-25 ft back.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live bait",
+    "other": "2 kites; sea anchor; teasers 20-25 ft back"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "differs",
+    "note": "Calls late winter-early spring best off SE FL; app SE is 0.3 Jan-Feb, 0.7 Mar, peak Apr-Aug; Jorgensen (expert) also calls April usually poor off S Florida, which leans the same way",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_bouncer_smith_dolphin_birds_leader",
+   "poster_id": "wpbfc_bouncer_smith",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off southeast Florida",
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "category": "technique",
+   "summary": "Lose the school? Run back to the birds; drop to 20 lb fluoro",
+   "claim": "Watch frigate birds; if the school is lost, pull lines and motor back to the birds instead of trolling. Sabiki bait off the weedline or flotsam; for finicky fish go to 20 lb fluorocarbon and circle hooks.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "20 lb fluorocarbon",
+    "hook": "circle",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "sabiki for bait"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Birds, weedlines and light fluoro fit the app's run-and-gun technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://scholars.duke.edu/individual/pub1020334",
+      "note": "73% of recreational dolphin caught with Sargassum; SST and chlorophyll fronts were the key ocean variables (Farrell 2014)"
+     }
+    ],
+    "supported_by": [
+     "josh_jorgensen_dolphinfish_birds_mahi"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_george_labonte_flasher_rig",
+   "poster_id": "wpbfc_george_labonte",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "wahoo",
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Palm Beach",
+   "months": [],
+   "category": "rig",
+   "summary": "Vertical mylar flasher hung under a live-bait spread",
+   "claim": "A ~20 ft vertical flasher of mylar panels on 400 lb cable with #12 wire and snap swivels, sunk by a ~4 lb dolphin teaser, hung under the boat; set the kite and flat-line live baits before the flasher so baits do not swim into it.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "400 lb cable, mylar panels, #12 wire, ~4 lb teaser as sinker"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Article titled 'Flash Your Wahoo' but the spread described is a kite/live-bait sailfish style spread; species unclear.",
+   "review": {
+    "status": "new_info",
+    "note": "Flasher rig not in the app; species unclear",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_glen_gross_earman_snook_spook",
+   "poster_id": "wpbfc_glen_gross",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Earman River (C-17 canal), North Palm Beach",
+   "months": [],
+   "category": "rig",
+   "summary": "Big snook on a Super Spook with stout trebles and short wire",
+   "claim": "Old-time 'Earman River snook rig': Zara Super Spook with extra-strong trebles, a short piece of #10 wire and a large barrel swivel; worked on big snook just under the surface.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "short #10 wire",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Zara Super Spook, upgraded trebles",
+    "other": "large barrel swivel"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Old techniques as told by Tom Twyford; date of use not given.",
+   "review": {
+    "status": "new_info",
+    "note": "Big-topwater snook rig details are not in the app's tackle library; nothing against it.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "td_boodreaux_stuart_fall_topwater"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_glen_gross_rake_sand",
+   "poster_id": "wpbfc_glen_gross",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "mutton_snapper",
+    "cobia"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Sand bottom off Palm Beach",
+   "months": [],
+   "category": "technique",
+   "summary": "Old trick: drag a rake over sand to stir crabs for muttons and cobia",
+   "claim": "A metal bar with bolts and chains dragged over sand stirred up crabs that drew mutton snapper and cobia; rubbing homemade fish paste on jigs also raised snapper catch rate.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "Historical technique; may be restricted or impractical now. Not verified.",
+   "review": {
+    "status": "unchecked",
+    "note": "Historical trick; could not check effect or whether dragging gear over bottom is allowed today",
+    "last_checked": null
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_steve_hofgren_white_marlin_550ft",
+   "poster_id": "wpbfc_steve_hofgren",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "white_marlin"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Jupiter",
+   "months": [],
+   "category": "depth",
+   "summary": "White marlin on trolled ballyhoo in ~550 ft off Jupiter",
+   "claim": "Member trolled ballyhoo solo in about 550 ft of water off Jupiter and released a white marlin after a ~40 minute fight.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "ballyhoo",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 500,
+    "max": 600,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": "'About 550 ft'; band added by worker.",
+   "review": {
+    "status": "agrees",
+    "note": "550 ft is inside the app's white marlin core depth (330-4000 ft); month not given",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_kim_ryan_seawall_redfish_net",
+   "poster_id": "wpbfc_kim_ryan",
+   "source_ids": [
+    "src_wpbfc_tightlines_2012"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": "Indian River seawall, Titusville",
+   "months": [],
+   "category": "fight",
+   "summary": "Night seawall reds on half a mullet: bring a big net",
+   "claim": "Cast half a frozen mullet from a 6 ft seawall into the Indian River after dark; the big red broke off at the wall, so bring a large landing net.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "half frozen mullet",
+    "other": "long-handled landing net"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Single-catch anecdote; cut mullet for reds is common, landing-net advice is not in the app.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "wpbfc_bob_gallo_boca_grande_doa",
+   "poster_id": "wpbfc_bob_gallo",
+   "source_ids": [
+    "src_wpbfc_tightlines_2013"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "red_drum",
+    "common_snook"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": "Turtle Bay and Bull Bay, Boca Grande",
+   "months": [],
+   "category": "bait",
+   "summary": "Boca Grande: DOA shrimp for trout and reds, Super Spook for snook",
+   "claim": "Club outing: trout and reds on a DOA Shrimp in Turtle Bay, snook on a Zara Super Spook; Turtle Bay and Bull Bay stayed clear while a red tide bloom sat mostly offshore.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "DOA Shrimp; Zara Super Spook",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": null,
+   "replies_disagree": null,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Single outing report; clear-water bays during an offshore red tide is useful context, lures not covered by the app.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_sea_hoss_destin_deep_drop",
+   "poster_id": "td_sea_hoss",
+   "source_ids": [
+    "src_td_destin_72hr"
+   ],
+   "species": [
+    "snowy_grouper",
+    "golden_tilefish",
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Gulf out of Destin, multi-day trip (distance not given)",
+   "months": [
+    9
+   ],
+   "category": "depth",
+   "summary": "Deep-drop 800-1,100 ft off Destin for snowy grouper and tilefish",
+   "claim": "On a 72-hour September trip out of Destin they deep-dropped in about 800-1,100 ft and had a strong snowy grouper bite (best near 40 lb) plus golden and blueline tilefish.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 800,
+    "max": 1100,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2022-09",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Paid multi-day party trip, far beyond a day-boat range. One poster pushed back on how many fish were kept (not on the method).",
+   "review": {
+    "status": "agrees",
+    "note": "800-1,100 ft is inside the app's snowy (max 1,000) and golden tilefish (core 490-950, max 1,500) bands; blueline beyond 774 ft would exceed NOAA's stated range and the app max, but the trip does not say which depth each fish came from.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/golden-tilefish",
+      "note": "NOAA: golden tilefish range-wide at 250-1,500 ft in burrows on mud."
+     },
+     {
+      "kind": "agency",
+      "url": "https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf",
+      "note": "SAFMC: spawning snowy grouper at 574-732 ft on the upper slope (Atlantic)."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_sea_hoss_destin_280_550",
+   "poster_id": "td_sea_hoss",
+   "source_ids": [
+    "src_td_destin_72hr"
+   ],
+   "species": [
+    "gag",
+    "scamp",
+    "greater_amberjack",
+    "almaco_jack",
+    "vermilion_snapper",
+    "gray_triggerfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Gulf out of Destin, multi-day trip",
+   "months": [
+    9
+   ],
+   "category": "depth",
+   "summary": "Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin",
+   "claim": "Before deep-dropping, the trip bottom fished from about 280 ft out to about 550 ft and caught gag and scamp, amberjack, almaco jacks around 30 lb, beeliners and triggerfish.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 280,
+    "max": 550,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2022-09",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Scamp, AJ and almaco fit the app bands; gag, triggers and beeliners near 550 ft would be past the app max (400-450 ft), but catches likely came from the shallow end.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_sea_hoss_destin_wahoo_mono",
+   "poster_id": "td_sea_hoss",
+   "source_ids": [
+    "src_td_destin_72hr"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Gulf out of Destin, offshore",
+   "months": [
+    9
+   ],
+   "category": "rig",
+   "summary": "67 lb wahoo landed on a mono leader off Destin",
+   "claim": "A 67 lb wahoo came on a 4/0 reel with a mono leader during the September Destin trip (the poster did not see it hooked themselves).",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": "Penn 4/0",
+    "main_line": null,
+    "leader": "mono",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2022-09",
+   "replies_agree": 0,
+   "replies_disagree": 1,
+   "note": "One reply questioned using mono instead of wire for wahoo.",
+   "review": {
+    "status": "differs",
+    "note": "Landed on mono by luck; app and captains say wire or cable because wahoo cut mono",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_sea_hoss_destin_night_sword",
+   "poster_id": "td_sea_hoss",
+   "source_ids": [
+    "src_td_destin_72hr"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Gulf out of Destin, overnight on a multi-day trip",
+   "months": [
+    9
+   ],
+   "category": "timing",
+   "summary": "Night swordfishing on overnight Destin trips",
+   "claim": "On the overnight part of the Destin trip they fished for swordfish at night and released one.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2022-09",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App lists PAN swordfish year-round with night drifting",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://doi.org/10.1080/00028487.2012.720629",
+      "note": "Swordfish tagged off SE Florida: 71% of night time within 328 ft of the surface, so night drifting works (Lerner 2013)"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_hog_zealot_snapper_6000_braid",
+   "poster_id": "td_hog_zealot",
+   "source_ids": [
+    "src_td_snapper_rod"
+   ],
+   "species": [
+    "gray_snapper",
+    "lane_snapper",
+    "vermilion_snapper"
+   ],
+   "regions": [],
+   "where_note": "Northern Gulf, location not stated (thread is about Venice, Louisiana)",
+   "months": [],
+   "category": "tackle",
+   "summary": "A 6000-size spinner is enough for snapper in 100+ ft",
+   "claim": "Fishes a 6000 Baitrunner on a Shimano Bluewater rod with 60 lb braid and 40 lb fluoro leader and gets doubles of 18-22 inch mangroves, lanes and beeliners in 100+ ft.",
+   "quote": null,
+   "gear": {
+    "rod": "Shimano Bluewater",
+    "reel": "Shimano Baitrunner 6000",
+    "main_line": "60 lb braid",
+    "leader": "40 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 100,
+    "max": null,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 1,
+   "note": "Not Florida-specific. Sea Hoss agreed on the 6000; the thread starter preferred an 8000.",
+   "review": {
+    "status": "new_info",
+    "note": "Tackle size note; thread is about Venice, Louisiana, not Florida.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_sea_hoss_snapper_light_jig_rod",
+   "poster_id": "td_sea_hoss",
+   "source_ids": [
+    "src_td_snapper_rod"
+   ],
+   "species": [
+    "red_snapper"
+   ],
+   "regions": [],
+   "where_note": "Northern Gulf, location not stated (thread is about Venice, Louisiana)",
+   "months": [],
+   "category": "tackle",
+   "summary": "Medium jigging rod, 30 lb braid, 3-4 ft of 30-40 lb fluoro for snapper",
+   "claim": "Uses a 6000 spinner on a Daiwa Saltist medium jigging rod with 30 lb braid and 3-4 ft of 30-40 lb fluorocarbon for snapper up to about 30 lb.",
+   "quote": null,
+   "gear": {
+    "rod": "Daiwa Saltist medium jigging",
+    "reel": "6000 spinner",
+    "main_line": "30 lb braid",
+    "leader": "3-4 ft 30-40 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 1,
+   "note": "Not Florida-specific. Four posters in the thread wanted heavier rods than the starter's pick.",
+   "review": {
+    "status": "new_info",
+    "note": "Tackle note from a Louisiana thread; much lighter than the app's knocker_heavy (60-80 lb leader) but reasonable.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_alxtgr_navarre_surf_kastmaster",
+   "poster_id": "td_alxtgr",
+   "source_ids": [
+    "src_td_navarre_report"
+   ],
+   "species": [
+    "spanish_mackerel",
+    "blue_runner",
+    "ladyfish",
+    "bluefish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre Beach surf",
+   "months": [
+    8
+   ],
+   "category": "tackle",
+   "summary": "Kastmaster spoon in the Navarre surf for Spanish and hardtails in August",
+   "claim": "In early August the poster caught Spanish mackerel and hardtails in the Navarre surf on a 1 1/8 oz Kastmaster thrown on a light worm rod; ladyfish and bluefish were also in the surf.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "1 1/8 oz Kastmaster spoon",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2016-08",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App PAN Spanish 0.9 in Aug; casting small spoons off beaches is the app technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_alxtgr_navarre_aj_butterfly",
+   "poster_id": "td_alxtgr",
+   "source_ids": [
+    "src_td_navarre_report"
+   ],
+   "species": [
+    "greater_amberjack",
+    "gray_snapper",
+    "king_mackerel",
+    "little_tunny"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Off Navarre/Pensacola on a charter (depth not given)",
+   "months": [
+    8
+   ],
+   "category": "technique",
+   "summary": "Butterfly jig took an amberjack off Navarre; bonito everywhere",
+   "claim": "On an August charter out of the Navarre/Pensacola area their wife caught an amberjack on a butterfly jig; they also kept a big mangrove snapper and a king, and bonito were plentiful.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "butterfly jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2016-08",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Charter named in post (Hot Spots Charters). AJ was released (closed then).",
+   "review": {
+    "status": "agrees",
+    "note": "App amberjack technique is vertical jigs over wrecks",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_hog_zealot_fg_knot",
+   "poster_id": "td_hog_zealot",
+   "source_ids": [
+    "src_td_navarre_report"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "General advice in a Navarre thread",
+   "months": [],
+   "category": "rig",
+   "summary": "Use an FG knot, not uni-to-uni, for braid to fluoro",
+   "claim": "After the thread starter lost a big mangrove when a uni-to-uni knot joining braid to fluorocarbon broke, the poster recommended the FG knot as a tested, strong, castable connection.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "FG knot braid-to-fluorocarbon"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 0,
+   "note": "Starter said their guide gave the same advice.",
+   "review": {
+    "status": "new_info",
+    "note": "Knot advice; the app's tackle library does not cover braid-to-leader knots.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_koolazzkat_pier_kings_cigar",
+   "poster_id": "td_koolazzkat",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre Beach and Pensacola Beach piers",
+   "months": [
+    6
+   ],
+   "category": "bait",
+   "summary": "Pier kings after stormy weather on circle hook and frozen cigar minnow",
+   "claim": "Stormy weather brings kings to the Pensacola-area piers; the poster fishes a circle hook with a frozen cigar minnow and finds Navarre pier has been better than Pensacola Beach pier.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "circle hook",
+    "weight": null,
+    "lure_or_bait": "frozen cigar minnow",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 0,
+   "note": "nahtanojc also prefers Navarre pier.",
+   "review": {
+    "status": "new_info",
+    "note": "Storm-driven pier kings not in the app; single angler",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_nahtanojc_pier_spanish_gotcha",
+   "poster_id": "td_nahtanojc",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "spanish_mackerel",
+    "king_mackerel",
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre and Pensacola Beach piers",
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "Gotchas and straw rigs for Spanish; sabiki bait by the pilings; kings at the pier end at dawn",
+   "claim": "Bring Gotcha plugs and straw rigs for Spanish mackerel, jig a sabiki next to a piling for bait, and fish the end of the pier early in the morning for kings, with a chance at cobia. Expect crowds.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Gotcha plug, straw rig, sabiki",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Says it has been years since the poster fished it; may be old info.",
+   "review": {
+    "status": "agrees",
+    "note": "Fits app Spanish/king techniques; may be old",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_awgustadawg_pier_hardtails_kings",
+   "poster_id": "td_awgustadawg",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "king_mackerel",
+    "blue_runner"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Pensacola Beach Gulf Pier",
+   "months": [
+    6
+   ],
+   "category": "bait",
+   "summary": "Pensacola pier: lots of kings, crowds sabiki hardtails for bait",
+   "claim": "From several visits: many kings get caught off the Pensacola Beach pier, but it is very crowded and people sabiki huge numbers of hardtails (blue runners).",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Pier crowd note; blue runners as king bait matches app",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_pandy_fackler_johnson_beach_mangroves",
+   "poster_id": "td_pandy_fackler",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "gray_snapper",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Big Lagoon side of Johnson Beach (Perdido Key)",
+   "months": [
+    6
+   ],
+   "category": "bait",
+   "summary": "Johnson Beach lagoon side: mangroves on live shrimp and bull minnows",
+   "claim": "In late June 2024 the poster caught mangrove snapper and a trout on the lagoon side of Johnson Beach with live shrimp and bull minnows; the mangroves chew up bull minnows.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live shrimp, bull minnows (cocahoes)",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2024-06-26",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Small live bait for gray snapper inshore in summer fits the app's technique; PAN is range edge but summer is in season.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_wavefan_old_river_spring_trout",
+   "poster_id": "td_wavefan",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Old River, Perdido Key area",
+   "months": [
+    3,
+    4
+   ],
+   "category": "timing",
+   "summary": "Old River trout are best in March-April; summer is boat-crowded",
+   "claim": "Old River gets crowded with boats in summer, but March and April bring good trout fishing.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "App's PAN seatrout season is flat (0.9 all year); this points to a Mar-Apr peak in Old River.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_basura_blanco_johnson_beach_wade",
+   "poster_id": "td_basura_blanco",
+   "source_ids": [
+    "src_td_pensacola_gulf_pier"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "red_drum"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Johnson Beach, Perdido Key, lagoon shoreline",
+   "months": [
+    6
+   ],
+   "category": "technique",
+   "summary": "Wade the points of Johnson Beach; drift them at daybreak in a light south wind",
+   "claim": "Walk about 10 minutes from the beach to the lagoon side and wade the 3-4 points between the entrance and the end of the paved road; by boat the poster drifts the same areas at daybreak in a light south wind. A west or southwest wind is the main problem in June.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 0,
+   "note": "Species not named by poster; thread context is trout/reds. Funky Tide 8 agreed Johnson Beach is a favorite.",
+   "review": {
+    "status": "new_info",
+    "note": "Local wading and wind tip not covered by the app.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_beerthirty_keys_hogfish_spear",
+   "poster_id": "td_beerthirty",
+   "source_ids": [
+    "src_td_hogfish_myth"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": "Florida Keys reefs",
+   "months": [],
+   "category": "technique",
+   "summary": "Keys hogfish are mostly speared on 40-50 ft reefs, rarely hooked",
+   "claim": "Has never caught a hogfish on hook and line in the Keys; shoots them diving, usually off reefs in 40-50 ft.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 40,
+    "max": 50,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 2,
+   "replies_disagree": 0,
+   "note": "DownSouthDave and riverdiver also say they are mostly speared.",
+   "review": {
+    "status": "agrees",
+    "note": "App technique says 'mostly speared'; 40-50 ft is in the app's core 15-120 ft. (tackle.json does give a Hawk Channel hook-and-line pattern in 25-35 ft.)",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html",
+      "note": "FWC Keys guide: hogfish common over open bottom and reefs at 10-100 ft."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_lanierspots_sarasota_hog_ball",
+   "poster_id": "td_lanierspots",
+   "source_ids": [
+    "src_td_hogfish_myth"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": "Off Sarasota, Gulf",
+   "months": [
+    5
+   ],
+   "category": "rig",
+   "summary": "Sarasota guides catch hogfish on a knocker or hog-ball rig with shrimp",
+   "claim": "Says Sarasota guides catch hogfish daily with a dropshot or hog-ball (weighted hook on a free swing) rig with shrimp on bottom; a knocker rig with 8 mm beads is preferred; circle hooks required for reef fish.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "circle hook",
+    "weight": null,
+    "lure_or_bait": "live shrimp",
+    "other": "knocker rig with 8 mm beads / hog ball"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": "2023-05",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Secondhand from guides; the poster themselves had caught none after four trips.",
+   "review": {
+    "status": "agrees",
+    "note": "Shrimp on the bottom for hogfish matches tackle.json (shrimp, jig head); the hog-ball/knocker variation is new detail.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+      "note": "FWC gear rules (as copied in tackle.json): Gulf reef fish with natural bait need non-stainless circle hooks."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_downsouthdave_hogfish_sand_edge",
+   "poster_id": "td_downsouthdave",
+   "source_ids": [
+    "src_td_hogfish_myth"
+   ],
+   "species": [
+    "hogfish"
+   ],
+   "regions": [],
+   "where_note": "Reef edges, location not stated",
+   "months": [],
+   "category": "location",
+   "summary": "Hogfish sit on sand next to reefs, digging for crustaceans",
+   "claim": "The poster mostly speared hogfish on sand bottom next to reefs; they root in sand for small crustaceans, so typical baits may not suit them.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 0,
+   "note": "AwgustaDawg also says they sit off the structure.",
+   "review": {
+    "status": "agrees",
+    "note": "Matches the app's hogfish notes (sand next to reef, crustacean diet).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/",
+      "note": "FWC: hogfish root bottom mollusks and crustaceans from the sand."
+     },
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5031447",
+      "note": "Bacheler 2016 video survey: hogfish tied to continuous hard bottom with adjacent sand."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_awgustadawg_mutton_drift_hogfish",
+   "poster_id": "td_awgustadawg",
+   "source_ids": [
+    "src_td_hogfish_myth"
+   ],
+   "species": [
+    "mutton_snapper",
+    "hogfish"
+   ],
+   "regions": [],
+   "where_note": "Reefs, location not stated",
+   "months": [],
+   "category": "rig",
+   "summary": "Drift past the reef with bait 30 ft behind the lightest sinker",
+   "claim": "Their mutton method: drift alongside (not over) the reef with the bait about 30 ft behind the sinker, using the lightest sinker that still touches bottom; the poster catches many hogfish this way while targeting muttons.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "about 30 ft between sinker and bait",
+    "hook": null,
+    "weight": "lightest that holds bottom",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Location not stated; muttons suggest South Florida/Keys but unconfirmed.",
+   "review": {
+    "status": "new_info",
+    "note": "Drift-beside-the-reef method differs from the app's anchored chum-on-the-reef-edge technique; nothing against it.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_tiger_prawn_navarre_kayak_reefs",
+   "poster_id": "td_tiger_prawn",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [
+    "red_snapper",
+    "gray_snapper",
+    "king_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre Beach artificial reefs 1-1.5 mi off the beach",
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft",
+   "claim": "From Navarre the poster kayaks to reefs about 1-1.5 mi out in around 60 ft, found with FWC artificial reef maps and a fish finder; catches live bait on sabikis in 15-20 ft first, keeps dead bait as backup, snapper on bottom and kings trolling.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 60,
+    "max": 60,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Post scored 17 up / 0 down (votes, not distinct agreeing posters).",
+   "review": {
+    "status": "new_info",
+    "note": "Kayak-reachable nearshore reefs and bait plan; not specifically covered, nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_dat_yat_kayak_safety",
+   "poster_id": "td_dat_yat",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre Beach, kayak about 1 mi out",
+   "months": [
+    7
+   ],
+   "category": "safety",
+   "summary": "Kayak a mile out only on calm days: PFD, bilge pump, buddy, stable boat",
+   "claim": "Kayaking to the reefs about a mile off Navarre, the poster flipped several times on a rough day, took on water and needed help from strangers; wear a PFD, carry a bilge pump, go with a buddy, use a stable kayak and pick a calm day.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 2,
+   "replies_disagree": 0,
+   "note": "Ham And Glass and lynxcat also stress never going alone.",
+   "review": {
+    "status": "new_info",
+    "note": "Kayak safety advice; fits app safety notes",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_dat_yat_navarre_cigar_reef",
+   "poster_id": "td_dat_yat",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [
+    "gray_triggerfish",
+    "red_snapper"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Navarre reefs about 1 mi out",
+   "months": [
+    7
+   ],
+   "category": "bait",
+   "summary": "Frozen cigar minnows on the near reefs: triggers and small snapper",
+   "claim": "Frozen cigar minnows from the tackle shop got hits on reefs about a mile off Navarre, mostly triggerfish and small snapper; wind drift makes it hard, pedal kayaks help hold position and troll.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "frozen cigar minnow",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "Cut bait on nearshore reefs for triggers and small red snapper fits the app's techniques.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_capt_st_live_hardtail_kings",
+   "poster_id": "td_capt_st",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [
+    "king_mackerel",
+    "dolphinfish",
+    "little_tunny"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Off 30A beaches",
+   "months": [
+    7
+   ],
+   "category": "bait",
+   "summary": "Slow-troll a live hardtail with clipped tail on a king rig",
+   "claim": "Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live hardtail (blue runner) with clipped tail; Chug Bug",
+    "other": "pre-made king rig"
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Experience implied but not stated.",
+   "review": {
+    "status": "agrees",
+    "note": "Slow-trolling live blue runners is an app king technique",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "starling_kings_slow_troll"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_ham_and_glass_30a_second_bar",
+   "poster_id": "td_ham_and_glass",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [
+    "king_mackerel",
+    "southern_flounder",
+    "spanish_mackerel",
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "30A beaches, just past the second sandbar",
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "30A kayak: troll for kings just past the second sandbar",
+   "claim": "After 15 years kayak fishing off 30A, the poster trolls for kings just past the second sandbar and has also caught flounder, Spanish and some tarpon; never go alone.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Another reply claimed the back of the second bar is about 60 ft deep, which looks wrong; not used.",
+   "review": {
+    "status": "agrees",
+    "note": "App PAN kings May-Oct include nearshore trolling; never alone fits safety",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_baldona_30a_kings_within_mile",
+   "poster_id": "td_baldona",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [
+    "king_mackerel",
+    "spanish_mackerel"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Within a mile of 30A beaches",
+   "months": [
+    7
+   ],
+   "category": "technique",
+   "summary": "Kings and Spanish can be trolled within a mile of the 30A beach",
+   "claim": "Kings and Spanish mackerel can be trolled within a mile of the beach off 30A; snapper need a depth finder to find bottom spots.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App PAN kings and Spanish nearshore in summer",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_lsuson_no_stringer_kayak",
+   "poster_id": "td_lsuson",
+   "source_ids": [
+    "src_td_kayak_30a"
+   ],
+   "species": [],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Gulf, kayak",
+   "months": [],
+   "category": "safety",
+   "summary": "No stringer from a kayak: use a long fish bag",
+   "claim": "Don't hang fish on a stringer off a kayak; sharks take them and it slows you; use a long fish bag.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Kayak shark-safety tip; nothing against it",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_boodreaux_stuart_inlet_sardines",
+   "poster_id": "td_boodreaux",
+   "source_ids": [
+    "src_td_stuart_snook"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Stuart (St. Lucie) Inlet",
+   "months": [
+    8
+   ],
+   "category": "bait",
+   "summary": "Stuart Inlet snook on live sardines in strong tides",
+   "claim": "On an August day with a guide at Stuart Inlet they caught 35-40 snook on live sardines, fishing strong incoming and outgoing tides from about 8 am to 3 pm; best fish around 28 and 31.5 lb.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live sardines",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2016-08-04",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Guide named in post is Capt. Mike Holliday (in data/expert-tips.json as mike_holliday). Poster promotes their own radio show.",
+   "review": {
+    "status": "agrees",
+    "note": "Summer inlet snook fit the app (SE peak May-Sep, passes and inlets in summer).",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_boodreaux_stuart_fall_topwater",
+   "poster_id": "td_boodreaux",
+   "source_ids": [
+    "src_td_stuart_snook"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Stuart Inlet area",
+   "months": [
+    9,
+    10
+   ],
+   "category": "tackle",
+   "summary": "Late Sept-Oct big snook on big topwater plugs at Stuart",
+   "claim": "Snook of similar size are caught late September into October on big topwater plugs such as the Sebile Bonga Minnow and Splasher.",
+   "quote": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "large topwater plug (Sebile Bonga Minnow, Splasher)",
+    "other": null
+   },
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "new_info",
+    "note": "Lure pattern not covered in the app; season (SE 1.0 Sep, 0.7 Oct) fits.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "wpbfc_glen_gross_earman_snook_spook"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_rounder1_stuart_winter_sails",
+   "poster_id": "td_rounder1",
+   "source_ids": [
+    "src_td_stuart_snook"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Stuart",
+   "months": [
+    1,
+    2
+   ],
+   "category": "timing",
+   "summary": "Stuart sailfishing is best January-February; seas can be rough",
+   "claim": "Relays a report that sailfishing off Stuart is excellent in January and February, though seas are often rough.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 1,
+   "replies_disagree": 0,
+   "note": "Secondhand from another board. Major Dutch Schaefer added sails can be close to the beach.",
+   "review": {
+    "status": "agrees",
+    "note": "App SE/ECF sailfish peak Nov-Apr; secondhand",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+      "note": "68% of conventional-tag recaptures off Florida's east coast; abundance peaks late fall to early spring (Rooker/Kraus 2016, citing Orbesen 2008)"
+     }
+    ],
+    "supported_by": [
+     "wpbfc_tom_twyford_jan_sail_kites",
+     "jimbo_kite_season_bait"
+    ],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_riseupfromtherubble_sfl_yellowtail_50_70",
+   "poster_id": "td_riseupfromtherubble",
+   "source_ids": [
+    "src_td_south_florida_guide"
+   ],
+   "species": [
+    "yellowtail_snapper",
+    "mutton_snapper",
+    "gray_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "South Florida reefs (Fort Lauderdale question)",
+   "months": [
+    4
+   ],
+   "category": "depth",
+   "summary": "South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in",
+   "claim": "Yellowtail are the main target on South Florida reefs in about 50-70 ft, with mutton and mangrove snapper mixed in.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 50,
+    "max": 70,
+    "of": "bottom"
+   },
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Based on a linked captain's article, not their own trips.",
+   "review": {
+    "status": "agrees",
+    "note": "50-70 ft is inside the app's core 40-150 ft for SE.",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.fisheries.noaa.gov/species/yellowtail-snapper",
+      "note": "NOAA: adult yellowtail at 33-230 ft, sandy areas near offshore reefs."
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_hog_zealot_boca_grande_april",
+   "poster_id": "td_hog_zealot",
+   "source_ids": [
+    "src_td_south_florida_guide"
+   ],
+   "species": [
+    "tarpon",
+    "common_snook",
+    "red_drum",
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": "Boca Grande, Naples to St. Pete",
+   "months": [
+    4
+   ],
+   "category": "timing",
+   "summary": "Late April: Boca Grande tarpon, snook, reds and big trout biting",
+   "claim": "In late April 2017 tarpon, snook, redfish and big trout were biting well on the Gulf side, especially around Boca Grande.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": "2017-04",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "App SW tarpon 0.8 in Apr rising to 1.0 May-Jun at Boca Grande",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf",
+      "note": "FWRI Boca Grande Pass study sampled huge tarpon schools Apr-Jul"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_flotiger_pc_offshore_mix",
+   "poster_id": "td_flotiger",
+   "source_ids": [
+    "src_td_panama_city_guide"
+   ],
+   "species": [
+    "greater_amberjack",
+    "red_grouper",
+    "scamp",
+    "vermilion_snapper",
+    "gray_snapper",
+    "king_mackerel",
+    "cobia"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Offshore Panama City, 10-12 hr trip",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "location",
+   "summary": "Panama City full-day bottom trip: AJ, red and scamp grouper, beeliners, mangroves",
+   "claim": "A 10-12 hour Panama City offshore trip is mostly drop-and-reel bottom fishing for amberjack, red and scamp grouper, beeliners, mangrove snapper and porgies, with kings or cobia possible.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "General advice, not a specific trip. Seasons mentioned in post omitted.",
+   "review": {
+    "status": "agrees",
+    "note": "General PAN bottom-trip mix; fits app species there",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_flotiger_pc_inshore_mix",
+   "poster_id": "td_flotiger",
+   "source_ids": [
+    "src_td_panama_city_guide"
+   ],
+   "species": [
+    "spotted_seatrout",
+    "sheepshead",
+    "red_drum",
+    "southern_flounder",
+    "florida_pompano",
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Panama City bays and beaches",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "technique",
+   "summary": "Panama City inshore: trout, sheepshead, reds, flounder, pompano; summer beach tarpon sight-casting",
+   "claim": "Inshore trips target trout, sheepshead, redfish, flounder and pompano with lures, shrimp and jigs, plus nearshore trolling and sight-casting to tarpon along the beach.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": null,
+   "review": {
+    "status": "agrees",
+    "note": "PAN summer beach tarpon fits app (0.6 Jun-Sep)",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_easternshoretider_west_bay_reds",
+   "poster_id": "td_easternshoretider",
+   "source_ids": [
+    "src_td_panama_city_guide"
+   ],
+   "species": [
+    "red_drum",
+    "tarpon"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "West Bay, Panama City",
+   "months": [],
+   "category": "location",
+   "summary": "West Bay (Panama City) holds redfish year-round; tarpon in summer",
+   "claim": "A local guide knows summer tarpon and year-round West Bay redfish well.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "reported",
+   "report_date": null,
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Recommending guide Kyle Pitts; no first-hand catch details.",
+   "review": {
+    "status": "agrees",
+    "note": "Year-round reds and summer tarpon fit app; secondhand guide referral",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_cgrand_keys_inside_reef_yt",
+   "poster_id": "td_cgrand",
+   "source_ids": [
+    "src_td_florida_keys_help"
+   ],
+   "species": [
+    "yellowtail_snapper",
+    "tarpon"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": "Islamorada area: inside the reef; Robbie's marina for tarpon",
+   "months": [
+    7
+   ],
+   "category": "location",
+   "summary": "Islamorada: yellowtail inside the reef, tarpon at Robbie's",
+   "claim": "Fish inside the reef for yellowtail from a rental boat; tarpon feed around Robbie's in Islamorada.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": null,
+   "replies_agree": 2,
+   "replies_disagree": 0,
+   "note": "Robbie's tarpon also recommended by DeboseKnows and Grassy1. Poster has a site-sponsor badge.",
+   "review": {
+    "status": "agrees",
+    "note": "KEYS tarpon year-round (0.6-1.0) and yellowtail year-round in app",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  },
+  {
+   "id": "td_lsucouyon_keys_june_tarpon",
+   "poster_id": "td_lsucouyon",
+   "source_ids": [
+    "src_td_florida_keys_help"
+   ],
+   "species": [
+    "tarpon"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": "Key West area charter",
+   "months": [
+    6
+   ],
+   "category": "fight",
+   "summary": "Key West June tarpon: hooked 5, landed 1 in six hours",
+   "claim": "On a June six-hour tarpon charter out of Key West they hooked five and landed one; also a jack crevalle and a barracuda.",
+   "quote": null,
+   "gear": null,
+   "depth_ft": null,
+   "water_temp_f": null,
+   "troll_knots": null,
+   "evidence": "first_hand",
+   "report_date": "2015-06",
+   "replies_agree": 0,
+   "replies_disagree": 0,
+   "note": "Charter named (Dreamcatcher); price talk omitted.",
+   "review": {
+    "status": "agrees",
+    "note": "App KEYS tarpon 1.0 in June; hook-to-land ratio is anecdotal",
+    "last_checked": "2026-12-20"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://repository.library.noaa.gov/view/noaa/53934",
+      "note": "Tarpon tags (292 fish): fish spread north up the east coast May-Dec and gather in the Keys in spring-summer (Luo et al. 2019)"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": [],
+    "catch_log": null
+   }
+  }
+ ]
+}

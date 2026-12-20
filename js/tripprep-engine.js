@@ -79,24 +79,28 @@ const cleanNote = (t) => String(t || '').replace(/\s*\((?:source\s+)?[a-z0-9]+_[
 const inMonths = (months, m) => !Array.isArray(months) || !months.length || months.includes(m);
 
 // Captain tips (data/expert-tips.json, optional): rules in docs/EXPERT-TIPS.md. Hide tips under review as
-// conflicts or retired and experts whose owner review is pending. Tips never change limits or scores.
+// conflicts or retired and experts whose owner review is pending. Zero trust (Samuel, Dec 20): when grades
+// (data/tip-grades.json) are loaded, only tips graded use (C or better) are shown. Tips never change limits or scores.
 const TIP_ORDER = { rig: 0, tackle: 1, bait: 2, technique: 3, depth: 4, timing: 5, location: 6, fight: 7, release: 8, boat_handling: 9, safety: 10 };
-export function tipsFor(tips, id, region, month, max = 4) {
+export function tipsFor(tips, id, region, month, max = 4, grades = tips?.grades) {
   if (!tips?.tips?.length) return [];
+  const graded = grades?.tips || null;
   const experts = new Map((tips.experts || []).map((e) => [e.id, e]));
   const sources = new Map((tips.sources || []).map((x) => [x.id, x]));
   return tips.tips
     .filter((t) => (t.species || []).includes(id))
+    .filter((t) => !graded || graded[t.id]?.use)
     .filter((t) => !['conflicts', 'retired'].includes(t.review?.status))
     .filter((t) => { const e = experts.get(t.expert_id); return e && e.owner_review_status !== 'pending'; })
     .filter((t) => !t.regions?.length || t.regions.includes(region))
     .filter((t) => !t.months?.length || t.months.includes(month))
-    .map((t) => ({ t, rank: (t.regions?.includes(region) ? 0 : 10) + (TIP_ORDER[t.category] ?? 11) + (t.review?.status === 'agrees' ? -0.5 : 0) }))
+    .map((t) => ({ t, rank: (t.regions?.includes(region) ? 0 : 10) + (TIP_ORDER[t.category] ?? 11) + (t.review?.status === 'agrees' ? -0.5 : 0) - (graded ? graded[t.id].score / 1000 : 0) }))
     .sort((a, b) => a.rank - b.rank)
     .slice(0, max)
     .map(({ t }) => ({
       who: experts.get(t.expert_id).name, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
       category: t.category, source: (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null,
+      grade: graded ? graded[t.id].grade : null, label: graded ? graded[t.id].label : null,
     }));
 }
 
@@ -111,6 +115,31 @@ export function rigBookFor(book, id, region, max = 3) {
     .sort((a, b) => a.rank - b.rank || a.r.name.localeCompare(b.r.name))
     .slice(0, max)
     .map(({ r }) => r);
+}
+
+// Forum, club and store tips (data/community-tips.json + data/tip-grades.json, optional). Zero trust: only tips
+// whose grade says use (score 40+, not disputed) are shown, best score first. Rules in docs/TIP-TRUST.md.
+export function anglerTipsFor(com, grades, id, region, month, max = 2) {
+  if (!com?.tips?.length || !grades?.tips) return [];
+  const posters = new Map((com.posters || []).map((p) => [p.id, p]));
+  const comms = new Map((com.communities || []).map((c) => [c.id, c]));
+  const sources = new Map((com.sources || []).map((x) => [x.id, x]));
+  return com.tips
+    .map((t) => ({ t, g: grades.tips[t.id] }))
+    .filter(({ t, g }) => g?.use && (t.species || []).includes(id))
+    .filter(({ t }) => !t.regions?.length || t.regions.includes(region))
+    .filter(({ t }) => !t.months?.length || t.months.includes(month))
+    .sort((a, b) => (b.t.regions?.includes(region) ? 1 : 0) - (a.t.regions?.includes(region) ? 1 : 0) || b.g.score - a.g.score)
+    .slice(0, max)
+    .map(({ t, g }) => {
+      const p = posters.get(t.poster_id) || {};
+      const src = (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null;
+      return {
+        who: p.name || p.handle || 'An angler', where: comms.get(src?.community_id)?.name || '',
+        grade: g.grade, label: g.label, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
+        category: t.category, source: src,
+      };
+    });
 }
 
 /** Rundown for one fish. */
@@ -156,6 +185,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
     bookRigs: rigBookFor(book, id, region),
+    anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
     sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),
   };

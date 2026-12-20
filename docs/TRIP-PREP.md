@@ -85,8 +85,14 @@ python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mj
 If `data/expert-tips.json` (captain and expert tips library, PR 53, see `docs/EXPERT-TIPS.md`) is present, each fish
 gets up to 4 "What the captains say" lines (2 in print): tips for that fish in that area and month, rig, tackle and
 bait first, credited by name with a source link and a no-endorsement note. Tips marked `conflicts` or `retired` and
-experts whose owner review is pending are left out. Without the file the rundown works as before. Tips never change
+experts whose owner review is pending are left out, and when `data/tip-grades.json` is loaded only captain tips graded
+C or better are shown, with their grade (zero trust, see [TIP-TRUST.md](TIP-TRUST.md)). Without the file the rundown works as before. Tips never change
 tackle advice, limits or scores (`tipsFor()` in `js/tripprep-engine.js`, tested in `dev/tackle-check.mjs`).
+
+Below that, up to 2 "What local anglers report" lines (not in print) come from `data/community-tips.json` (forum,
+club and store posts). Only tips whose grade in `data/tip-grades.json` says use (40+ points, not disputed) are shown,
+this area's tips first then best grade, with the grade letter and a source link (`anglerTipsFor()`). Method and
+grades: [TIP-TRUST.md](TIP-TRUST.md).
 
 ## The saved trip
 
