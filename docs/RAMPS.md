@@ -37,7 +37,7 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
 4. **The card shows** the best water in Florida (up to three separate areas), the ramp closest to that water, and the
    three best trips (best ramp plus two that are at least 4 nm away), each with: fish score and run by water (and
    which inlet), what the ramp has, washdown, warnings, the closed-season note when the fish is closed there, and the
-   points behind its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot.
+   points behind its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot. **Clear** on the banner takes the marks off and puts back the fish that were showing before (unless you changed the fish since).
 
 ## Washdown and ratings
 
