@@ -4,6 +4,7 @@
 // A "grid" is { north, south, west, east, width, height, data } where data is a
 // typed array in row-major order, row 0 = north, and cell centers run from
 // west..east and north..south inclusive (as written by tools/*.py).
+import { showClipped } from './watermask.js';
 
 export async function fetchArray(url, Type) {
   const res = await fetch(url);
@@ -84,8 +85,13 @@ export function makeLUT(stops, alpha = 255) {
   return lut;
 }
 
-/** Add or update a MapLibre image source + raster layer from a canvas. */
-export function showCanvas(map, id, rendered, beforeId, paint = {}) {
+/**
+ * Add or update a raster layer from a rendered canvas, clipped to water (js/watermask.js) so
+ * coarse grid squares don't spill over land. Pass { clip: false } as the last argument to
+ * show it as a plain image instead.
+ */
+export function showCanvas(map, id, rendered, beforeId, paint = {}, opts = {}) {
+  if (opts.clip !== false) { showClipped(map, id, rendered, beforeId, paint); return; }
   const url = rendered.canvas.toDataURL('image/png');
   const src = map.getSource(id);
   if (src) {

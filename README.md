@@ -11,6 +11,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 ## What's in it (step 2: core map)
 
 - NOAA nautical charts (NOAA Chart Display Service, WMS) as the base map
+- Roads and towns on land (FDOT interstates, US highways, state roads and cities; USGS place names), so you can see where you are; smaller places appear as you zoom in
 - Depth contours at 100, 200, 600, 1000 and 1500 ft, labeled
 - Live GPS position with heading (course over ground) and speed in knots
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
@@ -36,6 +37,25 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built every 2 hours by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
 - `node dev/route-check.mjs` checks the planner (line only, wahoo 120–300 ft waypoints, 110 ft legs and S-turns, length budget, mixed fish).
 
+## Map views
+
+Tools > **Views** sets the map up in one tap for a kind of fishing: wahoo trolling, mahi in blue water, kingfish,
+reef bottom fishing, inshore (sheepshead, flounder, trout), cobia run, or just the chart. Each picks the base map,
+the layers and the fish (reef and inshore pick the fish in season where the map is). Save your own views by name; they
+stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
+
+## Water outline
+
+Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are cut to the shoreline so their coarse
+grid squares don't spill over land in rivers, the ICW and lagoons (`js/watermask.js`). The outline (`data/water/`, ~0.6 MB,
+saved for offline use) comes from NOAA chart land, depth, river, lake and canal areas. Rebuild:
+
+```
+pip install numpy pillow
+tools/water_fetch.sh /tmp/water_raw
+python3 -I tools/build_water_mask.py /tmp/water_raw .
+```
+
 ## Inshore hot spots
 
 Pick an inshore fish (spotted seatrout, redfish, sheepshead, snook, flounder, black drum, tarpon, pompano and others: 16 species) and zoom in on a bay, river or the ICW (zoom 9 and closer). Every ~200 m cell of inshore water statewide is scored hot to cold on:
@@ -46,7 +66,7 @@ Pick an inshore fish (spotted seatrout, redfish, sheepshead, snook, flounder, bl
 
 The top spots card lists the best inshore spots in view with a short reason ("oyster bar, drop-off, ~5 ft"). Tap any spot for the full why. Habitat rules: `data/inshore-rules.json` (sources and confidence per species). Scores are relative habitat suitability, not catch predictions.
 
-Rebuild the grid (`data/inshore/`, about 750k cells in 1° tiles):
+Rebuild the grid (`data/inshore/`, about 805k cells in 1° tiles):
 
 ```
 pip install numpy scipy pillow
@@ -54,7 +74,9 @@ tools/inshore_fetch/fetch_all.sh /tmp/inshore_raw
 python3 -I tools/build_inshore.py /tmp/inshore_raw .
 ```
 
-Gaps: small tidal creeks the chart doesn't give a depth for are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
+Narrow charted channels (like the ICW land cut at Palm Valley) and charted river and canal areas near other inshore water are included.
+
+Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
 
 Coming next: draw-a-box offline download and install steps (step 4).
 
@@ -97,6 +119,7 @@ Display only; none of these change a score.
 | `data/contours.json`, `data/depth.bin` | Built by `tools/build_bathy.py` from SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`). Will be rebuilt from the NCEI Coastal Relief Model when NCEI's server is back up. |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
+| `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
 

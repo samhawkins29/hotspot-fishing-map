@@ -3,7 +3,7 @@
 
 Inputs (downloaded once, see README "Inshore habitat data"):
   RAW/fwc/  seagrass.geojson oyster.geojson mangroves.geojson salt_marsh.geojson inlets.geojson
-  RAW/enc/  {harbour,approach,coastal}_{depare,drgare,lndare,slcons_line,slcons_point,slcons_area,
+  RAW/enc/  {harbour,approach,coastal}_{depare,drgare,lndare,river,canal,slcons_line,slcons_point,slcons_area,
             bridge_line,bridge_area,pilpnt,morfac_point}.geojson, harbour_pylons_point.geojson
   data/structures.json (this repo) for nearshore artificial reefs
 
@@ -11,8 +11,8 @@ Output: data/inshore/index.json and data/inshore/t_<tx>_<ty>.bin (1 degree tiles
 
 Grid: 0.002 degree cells (about 200 m), north 31.5, west -88.5 (5000 x 4000).
 Only "inshore" water is kept: charted water no deeper than 30 ft within 20 km of land,
-or no deeper than 45 ft within 1.5 km of land, plus mapped seagrass and oyster beds
-(depth unknown where the chart has no depth area there).
+or no deeper than 45 ft within 1.5 km of land, plus mapped seagrass and oyster beds and
+charted river and canal areas near that water (depth unknown where the chart has no depth area).
 
 Each tile file (little endian):
   uint32 R (number of runs), uint32 N (number of cells)
@@ -206,6 +206,55 @@ log('land distance done')
 domain = water & (((depth <= 30) & (dist_land <= 20_000)) | ((depth <= 45) & (dist_land <= 1_500)))
 log('inshore cells', int(domain.sum()))
 
+# Waterways the depth fill above misses, kept where they are within 8 km of other inshore
+# water so far-inland fresh water doesn't light up for saltwater fish:
+# 1. charted river and canal areas with no depth area (depth unknown);
+# 2. channels narrower than a 200 m cell (e.g. the ICW land cut from Pablo Creek to Palm
+#    Valley, about 100 m wide): a polygon fill only marks cells whose center is inside, so these
+#    left no cells at all. Cells their outline touches count, with the chart depth, where no
+#    other water cell is within 300 m (so shorelines of bigger water don't grow).
+UNKNOWN = 1_000_000
+thin_img = Image.new('I', (W, H), 0)
+td = ImageDraw.Draw(thin_img)
+rv = new_mask()
+for band in ('coastal', 'approach', 'harbour'):
+    rivers = load(f'enc/{band}_river.geojson') + load(f'enc/{band}_canal.geojson')
+    draw_polys(rv, rivers, holes=False)
+    if band == 'coastal':
+        continue
+    for f in rivers:
+        for p in polys(f.get('geometry')):
+            if len(p[0]) >= 3:
+                td.polygon(px(p[0]), fill=UNKNOWN, outline=UNKNOWN)
+    for f in load(f'enc/{band}_depare.geojson'):
+        v = depth_ft(f.get('properties') or {})
+        if v is None:
+            continue
+        for p in polys(f.get('geometry')):
+            if len(p[0]) >= 3:
+                c = int(round(v * 10)) + 1
+                td.polygon(px(p[0]), fill=c, outline=c)
+    for f in load(f'enc/{band}_drgare.geojson'):
+        d1 = (f.get('properties') or {}).get('DRVAL1')
+        if d1 is None or d1 <= 0:
+            continue
+        c = int(round(max(0.5, min(60.0, d1 * 3.28084)) * 10)) + 1
+        for p in polys(f.get('geometry')):
+            if len(p[0]) >= 3:
+                td.polygon(px(p[0]), fill=c, outline=c)
+T = np.asarray(thin_img).astype(np.int64)
+del thin_img, td
+near_domain = ndimage.distance_transform_edt(~domain, sampling=samp) <= 8_000
+far_from_water = ndimage.distance_transform_edt(~water, sampling=samp) > 300
+river_add = arr(rv) & ~water & near_domain
+thin_add = (T > 0) & ~water & ~river_add & far_from_water & near_domain
+del rv, near_domain, far_from_water
+depth = np.where(thin_add & (T < UNKNOWN), (T - 1) / 10.0, depth).astype(np.float32)
+domain = domain | river_add | thin_add
+log('river and canal cells added without chart depth', int(river_add.sum()))
+log('narrow channel cells added', int(thin_add.sum()))
+del T
+
 # ---------------------------------------------------------------------------
 # Habitat masks
 # ---------------------------------------------------------------------------
@@ -361,7 +410,7 @@ index = {
         'FWC-FWRI Oyster Beds in Florida (Feb 2026)',
         'FWC Mangrove and Salt Marsh compilations (water management district land cover)',
         'FWC-FWRI Inlets and Passes in Florida',
-        'NOAA ENC Direct (harbour, approach, coastal): depth areas, dredged areas, land, shoreline construction, bridges, pilings',
+        'NOAA ENC Direct (harbour, approach, coastal): depth areas, dredged areas, land, river and canal areas, shoreline construction, bridges, pilings',
     ],
     'note': 'Fishing aid only. Not for navigation. Habitat data courtesy of FWC-FWRI and NOAA.',
 }
