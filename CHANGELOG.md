@@ -28,6 +28,10 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
+### 9:20 PM — Wahoo line settings: one-tap ⚙, real Home port off, short lines that work ([#40](https://github.com/samhawkins29/hotspot-fishing-map/pull/40))
+- **What:** a ⚙ button now sits on the route card's top row, so Line settings open in one tap (before, you had to open the card and then find the menu). "Show run out from port" became **Home port On/Off**: Off now really plans without the port, picking the best water on screen with no run out and no "Start near" (before, it only hid the dashed line and still bent the line toward the inlet). A short line length now finds 2+ stops close together instead of showing "1 stop · 0.0 nm" (and runs straight, with a note, when it's too short for S-turns), the Stops slider starts at 2, and a single spot says plainly that there's no line (GPX is off for it). With Home port off the line no longer re-plans as the boat moves. "Start near: My position" with no GPS fix says it is using the nearest inlet. The card no longer redraws while a picker is open or a slider is held, which could close the Android picker before the choice landed. Defaults unchanged. SW v22-route-settings-1.
+- **Why:** Samuel said the wahoo line still didn't let him use all the toggles discussed; turning off the home port and just taking the line was his original ask for PR 19.
+
 ### 8:05 PM — Water temp slider moves into the Layers menu ([#37](https://github.com/samhawkins29/hotspot-fishing-map/pull/37))
 - **What:** The floating "Temp" see-through slider over the map is gone. Under Layers > Water an Opacity slider now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The SST age label stays on the map. SW v21-temp-slider-1.
 - **Why:** Samuel saw the slider floating over the map on his tablet and wanted it in the Layers menu under the temperature layer.
