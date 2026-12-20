@@ -58,6 +58,11 @@ bait first, credited by name with a source link and a no-endorsement note. Tips 
 experts whose owner review is pending are left out. Without the file the rundown works as before. Tips never change
 tackle advice, limits or scores (`tipsFor()` in `js/tripprep-engine.js`, tested in `dev/tackle-check.mjs`).
 
+Below that, up to 2 "What local anglers report" lines (not in print) come from `data/community-tips.json` (forum,
+club and store posts). Only tips whose grade in `data/tip-grades.json` says use (40+ points, not disputed) are shown,
+this area's tips first then best grade, with the grade letter and a source link (`anglerTipsFor()`). Method and
+grades: [TIP-TRUST.md](TIP-TRUST.md).
+
 ## The saved trip
 
 The planned trip is kept on the device in `localStorage['hotspot.tripprep.v1']`:

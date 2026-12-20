@@ -37,6 +37,12 @@ descriptions reposted elsewhere. Each source says how it was read (`full`, `summ
 To add a video properly, copy its transcript from the YouTube app ("Show transcript") into a chat with Claude and ask
 for tips from it; the source then gets `type: youtube` with the video URL and timestamps.
 
+## Trust grades and forum/club tips
+
+Every tip here, and every captain, also gets a zero-trust grade in `data/tip-grades.json`, built by
+`python3 -I tools/grade_tips.py` together with the forum, club and store tips in `data/community-tips.json`.
+Method, numbers and sources: [TIP-TRUST.md](TIP-TRUST.md). Grades don't yet change which captain tips Trip prep shows.
+
 ## The file
 
 Top level: `policy`, `enums`, `experts[]`, `sources[]`, `tips[]`.

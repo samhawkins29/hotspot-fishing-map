@@ -100,6 +100,31 @@ export function tipsFor(tips, id, region, month, max = 4) {
     }));
 }
 
+// Forum, club and store tips (data/community-tips.json + data/tip-grades.json, optional). Zero trust: only tips
+// whose grade says use (score 40+, not disputed) are shown, best score first. Rules in docs/TIP-TRUST.md.
+export function anglerTipsFor(com, grades, id, region, month, max = 2) {
+  if (!com?.tips?.length || !grades?.tips) return [];
+  const posters = new Map((com.posters || []).map((p) => [p.id, p]));
+  const comms = new Map((com.communities || []).map((c) => [c.id, c]));
+  const sources = new Map((com.sources || []).map((x) => [x.id, x]));
+  return com.tips
+    .map((t) => ({ t, g: grades.tips[t.id] }))
+    .filter(({ t, g }) => g?.use && (t.species || []).includes(id))
+    .filter(({ t }) => !t.regions?.length || t.regions.includes(region))
+    .filter(({ t }) => !t.months?.length || t.months.includes(month))
+    .sort((a, b) => (b.t.regions?.includes(region) ? 1 : 0) - (a.t.regions?.includes(region) ? 1 : 0) || b.g.score - a.g.score)
+    .slice(0, max)
+    .map(({ t, g }) => {
+      const p = posters.get(t.poster_id) || {};
+      const src = (t.source_ids || []).map((x) => sources.get(x)).find((x) => x?.url) || null;
+      return {
+        who: p.name || p.handle || 'An angler', where: comms.get(src?.community_id)?.name || '',
+        grade: g.grade, label: g.label, summary: t.summary || '', claim: t.claim || '', quote: t.quote || '',
+        category: t.category, source: src,
+      };
+    });
+}
+
 /** Rundown for one fish. */
 export function fishRundown(kb, rules, id, region, month, tips = null) {
   const rs = (rules.species || []).find((s) => s.id === id);
@@ -142,6 +167,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null) {
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
+    anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
     sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),
   };
