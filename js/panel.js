@@ -7,6 +7,7 @@
 //   item.parent: id of the item this one sits under (indented, kept together); item.hint: short always-visible line
 //   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
 //   item.opacityLabel / item.showOpacity: rename or hide the ⋯ slider
+//   item.inlineOpacity: show the slider right under the row while the layer is on (not behind ⋯)
 //   item.status: optional 'peak' | 'fair' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 const SYNONYMS = {
@@ -100,14 +101,17 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const sw = (it.swatches || []).map((s) =>
       `<span class="sp-swatch"><i class="${s.line ? 'line' : ''}" style="background:${esc(s.color)}"></i>${esc(s.label)}</span>`).join('');
     const hasOpacity = typeof it.opacity === 'number' && it.onOpacity && it.showOpacity !== false;
+    const inlineOp = hasOpacity && it.inlineOpacity;
     const more = openMore.has(it.id);
     const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
+    const opRow = (cls) => `<div class="sp-opacity${cls}"><span>${esc(it.opacityLabel || 'Opacity')}</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.opacityLabel || `${it.label} opacity`)}"><output>${pct}%</output></div>`;
+    const inline = inlineOp ? opRow(' sp-inline-op') : '';
     const extra = more ? `<div class="sp-extra">
-        ${hasOpacity ? `<div class="sp-opacity"><span>${esc(it.opacityLabel || 'Opacity')}</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.opacityLabel || `${it.label} opacity`)}"><output>${pct}%</output></div>` : ''}
+        ${hasOpacity && !inlineOp ? opRow('') : ''}
         ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
         ${it.note ? `<div class="sp-note">${esc(it.note)}</div>` : ''}
       </div>` : '';
-    const moreBtn = hasOpacity || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : '';
+    const moreBtn = (hasOpacity && !inlineOp) || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : '';
     if (it.choices) {
       // one-of-several picker (base map): label + segmented buttons, no checkbox
       return `<div class="sp-item sp-pick" data-id="${esc(it.id)}">
@@ -126,6 +130,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span></label>
         ${moreBtn}
       </div>
+      ${inline}
       ${extra}
     </div>`;
   }

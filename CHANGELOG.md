@@ -11,6 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+- Water temperature see-through slider moved into the Layers menu: it now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The floating "Temp" slider over the map is gone; the SST age label stays on the map. SW v20-temp-slider-1. Why: Samuel saw the slider floating over the map on his tablet and wanted it in the Layers menu under the temperature layer.
 - [#30](https://github.com/samhawkins29/hotspot-fishing-map/pull/30) Fishing rules from FWC and NOAA, checked daily: every fish card shows size limit, bag limit and season for
   the side of Florida you tapped (Atlantic or Gulf, and the management region for redfish, snook and trout), an
   "Open now"/"Closed now" badge when the season is clear, federal (NOAA) closures and HMS limits, and recent FWC
