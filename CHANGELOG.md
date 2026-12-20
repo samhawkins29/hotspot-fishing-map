@@ -28,7 +28,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
-### 8:05 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
+### 9:45 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
   US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
   census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
@@ -39,14 +39,22 @@ Move each one into its date below, with the merge time, when it merges.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
   already prints (Mayport, East Mayport) are hidden while the chart is the base map and shown on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
-  rest of the app. New builder `tools/build_land.py`. SW v21-land-2. Terms section 8 credits FDOT and USGS.
+  rest of the app. New builder `tools/build_land.py`. SW v23-land-1. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
   names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
   USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
   OpenStreetMap tiles were skipped to stay with government data. A second review checked the style and the data:
   it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
   reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
-    names repeated from the chart; Samuel chose to fix those before merging.
+  names repeated from the chart; Samuel chose to fix those before merging.
+
+### 9:20 PM — Wahoo line settings: one-tap ⚙, real Home port off, short lines that work ([#40](https://github.com/samhawkins29/hotspot-fishing-map/pull/40))
+- **What:** a ⚙ button now sits on the route card's top row, so Line settings open in one tap (before, you had to open the card and then find the menu). "Show run out from port" became **Home port On/Off**: Off now really plans without the port, picking the best water on screen with no run out and no "Start near" (before, it only hid the dashed line and still bent the line toward the inlet). A short line length now finds 2+ stops close together instead of showing "1 stop · 0.0 nm" (and runs straight, with a note, when it's too short for S-turns), the Stops slider starts at 2, and a single spot says plainly that there's no line (GPX is off for it). With Home port off the line no longer re-plans as the boat moves. "Start near: My position" with no GPS fix says it is using the nearest inlet. The card no longer redraws while a picker is open or a slider is held, which could close the Android picker before the choice landed. Defaults unchanged. SW v22-route-settings-1.
+- **Why:** Samuel said the wahoo line still didn't let him use all the toggles discussed; turning off the home port and just taking the line was his original ask for PR 19.
+
+### 8:05 PM — Water temp slider moves into the Layers menu ([#37](https://github.com/samhawkins29/hotspot-fishing-map/pull/37))
+- **What:** The floating "Temp" see-through slider over the map is gone. Under Layers > Water an Opacity slider now sits right under "Sea surface temperature" (and under Chlorophyll when that is on) and hides when the layer is off. The SST age label stays on the map. SW v21-temp-slider-1.
+- **Why:** Samuel saw the slider floating over the map on his tablet and wanted it in the Layers menu under the temperature layer.
 
 ### 5:45 PM — Jacksonville winter sheepshead, flounder and trout ([#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32))
 - **What:** Mayport and Fernandina rock jetties now count as rock in the inshore map (NOAA charts code them as "pier", so

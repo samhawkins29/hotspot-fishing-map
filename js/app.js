@@ -314,7 +314,6 @@ map.on('load', async () => {
   });
   sat.renderControls($('#sat-controls'));
   sat.renderAgeBadge($('#sat-badge'));
-  sat.renderFadeSlider($('#sat-fade'));
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
   measure = initMeasure(map, { getMyPosition: () => myPosition });
@@ -561,7 +560,8 @@ function buildPanel() {
   if (gpx) mapItems.push(gpx.item);
 
   const water = sat ? sat.items.map((it) => satItem(it, {
-    keywords: it.id === 'sst' ? 'water temperature sst temp breaks' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
+    keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
