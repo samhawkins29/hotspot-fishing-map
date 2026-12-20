@@ -1,7 +1,8 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
-import { fishRulesReady, rulesSheetHTML } from './fishrules.js';
+import { fishRulesReady, rulesSheetHTML, closedNow } from './fishrules.js';
+import { closureFor, cardDate } from './closed-seasons.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
@@ -131,7 +132,7 @@ const LAYERS = [
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
-    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Tap a dot for details.',
+    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
@@ -260,7 +261,9 @@ const map = new maplibregl.Map({
       },
       { id: 'tap-point', type: 'circle', source: 'tap', paint: { 'circle-radius': 7, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#000', 'circle-stroke-width': 3 } },
       {
-        id: 'structures-circle', type: 'circle', source: 'structures',
+        // from zoom 9 (about 1,000 dots buried the breaks and the Gulf Stream at zoom 8); wrecks that are always
+        // dry or awash, and wrecks/obstructions on land or in rivers without chart depth, are not drawn (hide: 1)
+        id: 'structures-circle', type: 'circle', source: 'structures', minzoom: 9, filter: ['!=', ['get', 'hide'], 1],
         paint: {
           'circle-color': ['match', ['get', 'category'],
             'artificial_reef', CATEGORY_COLORS.artificial_reef,
@@ -274,7 +277,7 @@ const map = new maplibregl.Map({
       },
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
-        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction']],
+        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'hide'], 1]],
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
           'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
@@ -361,6 +364,9 @@ map.on('load', async () => {
       },
     });
     hotspots.onChange(() => route?.schedule());
+    // water temp fades while fish hot spots show, so the two color scales don't blend together
+    const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
+    hotspots.onChange(dimSat); dimSat();
     breaks?.onChange(() => hotspots?.refresh?.());
     try {
       cobiaRun = await initCobiaRun(map, {
@@ -387,6 +393,11 @@ map.on('load', async () => {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
       extraHint: () => inshore?.hint() || '',
+      closedNote: (ids, lon, lat) => {
+        const sa = hotspots.seasonAt(lon, lat);
+        const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
+        return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
+      },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -394,6 +405,7 @@ map.on('load', async () => {
       },
     });
     buildPanel();
+    fishRulesReady.then(() => buildPanel()); // add the "Closed to keeping" lines once today's rules arrive
     route?.schedule();
   } catch (e) {
     console.error('hot spots unavailable', e);
@@ -587,6 +599,19 @@ $('#btn-route').addEventListener('click', () => {
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
+// Keeping this fish is closed in this region in this month? Today's FWC/NOAA rules for this month,
+// the closed-season calendar (data/closed-seasons.json) for months you are planning ahead.
+function closedToKeep(id, region, month) {
+  if (month === new Date().getMonth() + 1) {
+    const c = closedNow(id, region);
+    if (c != null) return c;
+  }
+  return !!closureFor(id, region, cardDate(month));
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function closedHint(region, month) {
+  return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
+}
 const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
 let panelRegion = null, panelMonth = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
@@ -614,6 +639,7 @@ function buildPanel() {
   const water = sat ? sat.items.map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
@@ -621,7 +647,7 @@ function buildPanel() {
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
     note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
-    hint: "Today's position, edges and current arrows",
+    hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
@@ -632,8 +658,10 @@ function buildPanel() {
     const species = hotspots.speciesItems()
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
       .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
-      .map(({ it, status }) => ({
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : ''), on: it.on, filterKey: it.group,
+      .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
+      .map(({ it, status, closed }) => ({
+        hint: closed ? closedHint(seas.region, seas.month) : undefined,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);

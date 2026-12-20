@@ -26,6 +26,7 @@
 .ts-legend i { flex: 1; height: 12px; border-radius: 6px; border: 1px solid rgba(0,0,0,.4); }
 .ts-legend-cap { display: flex; justify-content: space-between; margin: 2px 30px 6px; font-size: .75rem; color: var(--muted); }
 .ts-note { margin: 4px 6px 6px; font-size: .85rem; color: var(--muted); }
+.ts-closed { color: inherit; font-weight: 700; border-left: 4px solid #c62828; padding-left: 8px; }
 .update-toast {
   position: absolute; z-index: 20; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 40px);
   min-height: var(--touch); padding: 0 20px; border: none; border-radius: 99px;

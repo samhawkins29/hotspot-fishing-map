@@ -11,6 +11,7 @@ const SST_STOPS = [[0, '#2b0a6b'], [0.15, '#1f3fbf'], [0.32, '#1aa3d9'], [0.48, 
 // Chlorophyll ramp: deep blue (clear) -> teal -> green -> olive/brown (turbid)
 const CHL_STOPS = [[0, '#081d58'], [0.25, '#225ea8'], [0.45, '#1d91c0'], [0.6, '#41b6c4'], [0.72, '#7fcdbb'], [0.84, '#9ccc3c'], [0.93, '#a8a032'], [1, '#7a4f1e']];
 const CHL_MIN_LOG = -2, CHL_MAX_LOG = 1; // 0.01 .. 10 mg/m3
+const SARG_MIN_CLEAR_PCT = 25; // weed image with less clear water than this is not shown or scored (estimate)
 
 const SST_LUT = makeLUT(SST_STOPS);
 const CHL_LUT = makeLUT(CHL_STOPS);
@@ -101,11 +102,38 @@ export function initSatellite(map, opts = {}) {
     if (!it?.date) return null;
     const ageDays = (Date.now() - Date.parse(it.date + 'T12:00:00Z')) / 864e5;
     const stale = ageDays > (p.max_age_days || 10);
-    if (forScoring && stale) return null;
-    return { ...it, ageDays, stale };
+    // mostly cloud: the few clear patches give square blobs and cloud-edge false weed, so show nothing
+    const cloudy = Number.isFinite(it.clear_pct) && it.clear_pct < SARG_MIN_CLEAR_PCT;
+    if (forScoring && (stale || cloudy)) return null;
+    return { ...it, ageDays, stale, cloudy };
   }
+  // Weed marks in water colder than this are dropped: Sargassum is a warm-water weed and winter
+  // "weed" on the cold shelf is sensor noise (captain back-check, Dec 2026: blobs in 63-66 F water).
+  // Estimate: Sargassum growth stops near 18-20 C (64-68 F); 68 F keeps the Gulf Stream edge.
+  const SARG_MIN_F = 68;
   async function loadSarg(item) {
-    const data = await get(item.file, Uint8Array);
+    if (item.cloudy) return { grid: { ...gridDef('chl'), data: new Uint8Array(0) }, item, empty: true };
+    const data = (await get(item.file, Uint8Array)).slice();
+    // newest daily blended water temp (no cloud gaps) to mask cold-water marks
+    const blend = products().sst_blend?.items?.at(-1);
+    const sst = blend ? await get(blend.file, Uint16Array).catch(() => null) : null;
+    if (sst) {
+      const cg = gridDef('chl'), sg = gridDef('sst');
+      const cdx = (cg.east - cg.west) / (cg.width - 1), cdy = (cg.north - cg.south) / (cg.height - 1);
+      const sdx = (sg.east - sg.west) / (sg.width - 1), sdy = (sg.north - sg.south) / (sg.height - 1);
+      for (let y = 0; y < cg.height; y++) {
+        const sy = Math.round((sg.north - (cg.north - y * cdy)) / sdy);
+        if (sy < 0 || sy >= sg.height) continue;
+        for (let x = 0; x < cg.width; x++) {
+          const i = y * cg.width + x, v = data[i];
+          if (!v || v === 255) continue;
+          const sx = Math.round((cg.west + x * cdx - sg.west) / sdx);
+          if (sx < 0 || sx >= sg.width) continue;
+          const t = sst[sy * sg.width + sx];
+          if (t && t / 100 < SARG_MIN_F) data[i] = 0;
+        }
+      }
+    }
     return { grid: { ...gridDef('chl'), data }, item };
   }
 
@@ -177,7 +205,7 @@ export function initSatellite(map, opts = {}) {
       const t = Math.max(0, Math.min(255, Math.round((v - min) / span * 255)));
       return SST_LUT[t];
     });
-    showCanvas(map, 'sat-sst', r, beforeId, { 'raster-opacity': layerState.sst.opacity, 'raster-resampling': 'linear' });
+    showCanvas(map, 'sat-sst', r, beforeId, { 'raster-opacity': layerState.sst.opacity * dim, 'raster-resampling': 'linear' });
     applyVisibility();
   }
   function renderCHL() {
@@ -189,11 +217,11 @@ export function initSatellite(map, opts = {}) {
       const t = Math.max(0, Math.min(255, Math.round((Math.log10(v) - CHL_MIN_LOG) / (CHL_MAX_LOG - CHL_MIN_LOG) * 255)));
       return CHL_LUT[t];
     });
-    showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity, 'raster-resampling': 'linear' });
+    showCanvas(map, 'sat-chl', r, map.getLayer('sat-sst') ? 'sat-sst' : beforeId, { 'raster-opacity': layerState.chl.opacity * dim, 'raster-resampling': 'linear' });
     applyVisibility();
   }
   function renderSarg() {
-    if (!state.sarg || !layerState.sarg.on) { removeLayer('sat-sarg'); return; }
+    if (!state.sarg || state.sarg.empty || !layerState.sarg.on) { removeLayer('sat-sarg'); return; }
     const d = state.sarg.grid.data;
     // yellow-green pixels, stronger where the mat is denser
     const r = renderMercator(state.sarg.grid, (i) => { const v = d[i]; return v && v !== 255 ? rgba(198, 255, 0, Math.round(150 + v)) : 0; });
@@ -235,6 +263,9 @@ export function initSatellite(map, opts = {}) {
     applyVisibility();
   }
 
+  // Fade water temp and chlorophyll while fish hot spots are showing: both use rainbow-like colors,
+  // and at full strength you can't tell warm water from a high hot spot score (captain back-check).
+  let dim = 1;
   function applyVisibility() {
     const vis = (id, on) => { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); };
     vis('sat-sst', layerState.sst.on);
@@ -243,8 +274,8 @@ export function initSatellite(map, opts = {}) {
     if (map.getLayer('sat-sarg')) map.setPaintProperty('sat-sarg', 'raster-opacity', layerState.sarg.opacity);
     vis('sat-filled-line', layerState.filled.on);
     vis('sat-filled-label', layerState.filled.on);
-    if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity);
-    if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity);
+    if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity * dim);
+    if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity * dim);
     if (map.getLayer('sat-filled-line')) map.setPaintProperty('sat-filled-line', 'line-opacity', layerState.filled.opacity);
     if (map.getLayer('sat-filled-label')) map.setPaintProperty('sat-filled-label', 'text-opacity', layerState.filled.opacity);
   }
@@ -330,7 +361,7 @@ export function initSatellite(map, opts = {}) {
       const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
       parts.push(`Chlorophyll: ${fmtDay(state.chlPick.date)} · ${fmtAge(ageH)}${ageH > 96 ? ' · out of date' : ''}`);
     }
-    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}${state.sargPick.ageDays > 3 ? ` · out of date (${Math.round(state.sargPick.ageDays)} days old)` : ''}` : 'Weedlines: no image yet');
+    if (layerState.sarg.on) parts.push(state.sargPick ? `Weedlines: ${fmtDay(state.sargPick.date)}${state.sargPick.cloudy ? ' · too cloudy' : ''}${state.sargPick.ageDays > 3 ? ` · out of date (${Math.round(state.sargPick.ageDays)} days old)` : ''}` : 'Weedlines: no image yet');
     return parts.join('   |   ');
   }
 
@@ -376,9 +407,11 @@ export function initSatellite(map, opts = {}) {
     const sp = state.sargPick;
     const sargNote = layerState.sarg.on ? `<p class="sat-note">${!sp
       ? 'No weedline image yet.'
+      : sp.cloudy
+        ? `Too cloudy to see weed on ${esc(fmtDay(sp.date))}: only ${esc(sp.clear_pct)}% of the water was clear, so nothing is shown.`
       : sp.ageDays > 3
         ? `<strong>Out of date:</strong> the newest weed image is from ${esc(fmtDay(sp.date))} (${Math.round(sp.ageDays)} days old), because newer downloads failed or were too cloudy. Weed drifts, so treat it as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`
-        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(sp.date))}. Only big mats show and clouds leave gaps. Mostly April to October.`}</p>` : '';
+        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDay(sp.date))}. Only big mats in 68°F+ water show (${esc(sp.clear_pct ?? '?')}% of the water was clear). Mostly April to October.`}</p>` : '';
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${dailyToggle}
@@ -440,6 +473,8 @@ export function initSatellite(map, opts = {}) {
   }
 
   const controller = {
+    /** 1 = normal; below 1 fades water temp and chlorophyll (used while fish hot spots show). */
+    setDim(f) { const v = Math.max(0.1, Math.min(1, f)); if (v !== dim) { dim = v; applyVisibility(); } },
     items: [
       item('sst', 'Sea surface temperature'),
       item('chl', 'Chlorophyll (water color)'),

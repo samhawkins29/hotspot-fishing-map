@@ -12,7 +12,7 @@ The 77 °F line is dashed white. Breaks show in shallow water too; only the rout
 ## Trolling route ("wahoo line")
 
 An automatic trolling line through the best hot spots and breaks on screen. It is listed under Wahoo in the panel and
-follows whichever trolled fish are picked. Turning Route on with no fish picked picks wahoo.
+follows whichever trolled fish are picked. With no fish picked there is no line (owner's PR 7 rule; restored 2026-12-20).
 
 ### Rules
 
@@ -22,6 +22,10 @@ follows whichever trolled fish are picked. Turning Route on with no fish picked 
 | **Wahoo waypoints** | **120–300 ft**, spots in **150–250 ft** along the ledge rank higher | Jacksonville captain advice, checked against forums and magazines (high confidence for NE Florida). The old line sat at 80–107 ft and was too shallow. |
 | **Wahoo legs and S-turns** | **Never under 110 ft**, no shallow graze allowance | Safety floor; the 10 ft margin matches the depth grid's error vs the chart (p90 ~12 ft). |
 | Other trolled fish | Waypoints in the fish's core band (`depth_ft.opt_min`–`opt_max` from the rules); legs at least halfway between `min` and `opt_min` (kingfish: waypoints 30–150 ft, legs 20 ft+) | Each fish keeps its own band, also when fish are mixed. |
+| Wahoo near the ledge | When the ledge (100–300 ft shelf-edge drop, `js/ledge.js`) is in view, wahoo stops must be on it or within ~2 nm | The band alone also matched mid-shelf humps 15–27 nm inside the ledge (captain back-check 2026-12-20). |
+| Out-of-season fish | A picked fish whose season here is under 0.5 does not set the line depth | An out-of-season kingfish pulled every wahoo stop to 50–107 ft. |
+| No good spot, no line | If none of the picked fish has a hot spot (55+) in view, no line is drawn, even when breaks are on screen | Breaks alone drew a 67 nm mahi/sailfish line in December when nothing scored 40+. |
+| One direction | Stops are ordered along the line from first to last when that is no more than 15% longer | The old order could double back past water already trolled. |
 | Solid deep water | A stop counts only if most samples 0.5 and 1 nm around it (10 of 16) are at the leg floor or deeper | No lone deep pixels inside shallow water. |
 | What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. | The owner runs out, then trolls the line. |
 | Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Closer water ranks higher. | Fuel and time. |
@@ -45,7 +49,7 @@ Settings are saved on the device.
 | Start near | Auto, My position, any inlet | Auto |
 | Waypoint depth | Auto (each fish's own band, wahoo 120–300 ft) or one fixed band for the whole line (60–120 up to 600–1500 ft); legs keep a safety margin like wahoo's 120 → 110 ft | Auto |
 | Max from port | Auto (60 nm, stretch to 100) or 20–150 nm | Auto |
-| Line length | fit the view, or 5–100 nm (short lengths pull stops closer so there are still 2+) | fit the view |
+| Line length | auto (about a fifth of the view, 12–30 nm), or 5–100 nm (short lengths pull stops closer so there are still 2+) | auto |
 | Stops | Auto or 2–10 (one stop is not a line) | Auto |
 
 A fixed waypoint depth overrides the wahoo band for that line only; Auto always goes back to the rules above.
