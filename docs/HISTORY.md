@@ -33,14 +33,16 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 
 ## Known gaps
 
-- Inshore water in the St Johns River, ICW, Mosquito and Indian River lagoons is missing from the depth grid (needs the
-  NOAA Coastal Relief Model, whose server times out from the build environment).
+- Inshore water in the St Johns River, ICW, Mosquito and Indian River lagoons is missing from the coarse depth grid (needs the
+  NOAA Coastal Relief Model, whose server times out from the build environment). Tap-to-read uses inshore chart depth there,
+  and color layers are cut to water by the water outline (`data/water/`), so this no longer shows on the map.
 - Hard bottom polygons and the Jacksonville Ledge are not in structure scoring; no free list of NE Florida natural ledges exists.
 - Many season values are estimates; no validation against catch data yet (MRIP query tool is blocked).
 - Summer not tested with real summer satellite data.
 - Single-pass SST (ACSPO) dataset is gone since the S-NPP retirement; Latest (GOES) and the blend still work.
 - No federal closed-season badge yet (Gulf red snapper, gag, amberjack, triggerfish): open decision.
 - AWOIS wreck names and history not obtained.
-- Inshore: no tide input; small creeks without chart depth left out; Big Bend depths coarse.
+- Inshore: no tide input; Big Bend depths coarse. Narrow channels and charted rivers were added in the water outline PR;
+  creeks the NOAA charts don't draw are still missing.
 - Roads and towns layer: only numbered state, US and interstate roads (no county or city streets); GNIS communities have no
   population, so all show from zoom 11 and collisions decide which appear. Rebuild `data/land.json` once or twice a year.

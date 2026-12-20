@@ -246,7 +246,7 @@ export async function initInshore(map, opts) {
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
     // inshore-only season by region (e.g. most flounder leave the creeks for the ocean in winter
     // while the offshore layer still shows them), else the rules-file season
-    const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg][month - 1]) || 0;
+    const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg]?.[month - 1]) || 0;
     if (season <= 0) return null;
     const sstF = pre ? pre.sstF : sstNear(lon, lat);
     const sstC = Number.isFinite(sstF) ? (sstF - 32) * 5 / 9 : NaN;

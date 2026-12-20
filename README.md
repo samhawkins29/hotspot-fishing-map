@@ -44,6 +44,18 @@ reef bottom fishing, inshore (sheepshead, flounder, trout), cobia run, or just t
 the layers and the fish (reef and inshore pick the fish in season where the map is). Save your own views by name; they
 stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
+## Water outline
+
+Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are cut to the shoreline so their coarse
+grid squares don't spill over land in rivers, the ICW and lagoons (`js/watermask.js`). The outline (`data/water/`, ~0.6 MB,
+saved for offline use) comes from NOAA chart land, depth, river, lake and canal areas. Rebuild:
+
+```
+pip install numpy pillow
+tools/water_fetch.sh /tmp/water_raw
+python3 -I tools/build_water_mask.py /tmp/water_raw .
+```
+
 ## Inshore hot spots
 
 Pick an inshore fish (spotted seatrout, redfish, sheepshead, snook, flounder, black drum, tarpon, pompano and others: 16 species) and zoom in on a bay, river or the ICW (zoom 9 and closer). Every ~200 m cell of inshore water statewide is scored hot to cold on:
@@ -54,7 +66,7 @@ Pick an inshore fish (spotted seatrout, redfish, sheepshead, snook, flounder, bl
 
 The top spots card lists the best inshore spots in view with a short reason ("oyster bar, drop-off, ~5 ft"). Tap any spot for the full why. Habitat rules: `data/inshore-rules.json` (sources and confidence per species). Scores are relative habitat suitability, not catch predictions.
 
-Rebuild the grid (`data/inshore/`, about 750k cells in 1° tiles):
+Rebuild the grid (`data/inshore/`, about 805k cells in 1° tiles):
 
 ```
 pip install numpy scipy pillow
@@ -62,7 +74,9 @@ tools/inshore_fetch/fetch_all.sh /tmp/inshore_raw
 python3 -I tools/build_inshore.py /tmp/inshore_raw .
 ```
 
-Gaps: small tidal creeks the chart doesn't give a depth for are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
+Narrow charted channels (like the ICW land cut at Palm Valley) and charted river and canal areas near other inshore water are included.
+
+Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
 
 Coming next: draw-a-box offline download and install steps (step 4).
 

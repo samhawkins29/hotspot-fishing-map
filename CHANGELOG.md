@@ -27,7 +27,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-19
 
-### 10:20 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
+### 10:40 PM — Roads and towns on land ([#36](https://github.com/samhawkins29/hotspot-fishing-map/pull/36))
 - **What:** The empty land on the chart now shows interstates, toll roads, US highways and state roads (labeled I-95,
   US 1, A1A, SR 16, Turnpike) and town names. Big cities show when zoomed out to the whole state; smaller towns, then
   census places like Key Largo and Ponte Vedra Beach (zoom 9), then communities like Mayport and Tavernier (zoom 11)
@@ -38,7 +38,7 @@ Move each one into its date below, with the merge time, when it merges.
   Augustine in the Matanzas River) are moved to the nearest land using TIGER water areas. Shore communities the NOAA chart
   already prints (Mayport, East Mayport) hide at zoom 13 and closer on the chart base, where the chart's harbor view names them; they always show on the satellite base.
   The beach road where US 90 Alt shares 3rd Street in Jax Beach is labeled A1A. The data is one prebuilt file (`data/land.json`, about 180 KB over the wire) saved for offline use with the
-  rest of the app. New builder `tools/build_land.py`. SW v25-land-1. Terms section 8 credits FDOT and USGS.
+  rest of the app. New builder `tools/build_land.py`. SW v26-land-1. Terms section 8 credits FDOT and USGS.
 - **Why:** Samuel said the land areas on the nautical chart look empty and wanted highways, major roads and town
   names there so people feel oriented to exactly where they are. Sources are the state's own FDOT road records and
   USGS GNIS (public domain); Census TIGER and other road services were blocked from the build machine, and
@@ -46,6 +46,10 @@ Move each one into its date below, with the merge time, when it merges.
   it found duplicate "Saint/St." town labels, campground and trailer-park names, and land labels that could hide
   reef labels near shore, all fixed before the PR. A captain-view map check then found town names in the water and
   names repeated from the chart; Samuel chose to fix those before merging.
+
+### 9:35 PM — Clean shorelines on rivers, ICW and lagoons; inshore spots in narrow channels ([#41](https://github.com/samhawkins29/hotspot-fishing-map/pull/41))
+- **What:** Water temperature, chlorophyll, sargassum, hot spot, cobia band and depth colors are now cut to the real shoreline, so their coarse 2 km squares no longer spill over land along the St Johns, the ICW, Mosquito Lagoon, the Indian River and every other shore. The cut uses a new water outline built from NOAA chart land, depth, river, lake and canal areas (`data/water/`, ~0.6 MB, `tools/build_water_mask.py`, saved for offline use on install). Inshore hot spots now also cover charted waterways the old grid skipped: channels narrower than a cell (the ICW land cut from Pablo Creek to Palm Valley, marsh creeks around Sisters Creek and Fort George) and charted river and canal areas, about 57,000 more cells statewide (inshore grid rebuilt with today's FWC and NOAA data). Fixed a page error when the inshore layer was scored in a view that reached into Georgia. SW v25-water-outline-1.
+- **Why:** Samuel said the inland waterway mapping looked bad; the satellite and hot spot squares smeared over land in the rivers and lagoons, and the ICW south of Pablo Creek had no inshore spots at all.
 
 ### 9:30 PM — Map views: one tap sets up the map for how you're fishing ([#39](https://github.com/samhawkins29/hotspot-fishing-map/pull/39))
 - **What:** New **Map views** row at the top of Tools. Presets: Troll for wahoo, Troll blue water for mahi, Kingfish nearshore, Bottom fish the reefs, Inshore (sheepshead, flounder, trout), Cobia run, and Just the chart. Each sets the base map, which layers are on and which fish the hot spots show; the reef and inshore views pick the fish in season where the map is. Save your own view (base map, layers, fish and map spot) by name; saved on the device, works offline. Every view has an Undo. Layer choices follow the hot spot rule weights (docs/VIEWS.md). SW v24-views-1.
