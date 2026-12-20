@@ -3,6 +3,7 @@ import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from '.
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
 import { fishRulesReady, rulesSheetHTML } from './fishrules.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
@@ -224,6 +225,7 @@ const map = new maplibregl.Map({
     ],
   },
 });
+initWaterMask(map); // clip color layers to water (data/water/)
 
 function contourColorExpr(colors) {
   return ['match', ['get', 'depth_ft'], 100, colors[100], 200, colors[200], 600, colors[600], 1000, colors[1000], 1500, colors[1500], '#333'];
