@@ -71,6 +71,8 @@
     <div id="theme-slot" class="tm-group"></div>
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
+    <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
+    <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
   </div>
 
   <div id="me-menu" class="tools-menu" role="menu" aria-label="Me" hidden>
@@ -122,8 +124,8 @@
 
   <section id="route-card" class="route-card" hidden aria-label="Trolling route"></section>
 
-  <!-- Bottom bar: three equal menu buttons, the safety line under them. Menus open upward. -->
-  <footer id="footer">Fishing aid only. Not for navigation. <a href="terms.html">Terms &amp; privacy</a></footer>
+  <!-- No always-on footer: "Fishing aid only. Not for navigation." is on the start screen (js/safety.js),
+       in Settings > Safety note and terms, on the terms page, route card and every GPX export. -->
 
   <script type="module" src="js/app.js"></script>
 </body>

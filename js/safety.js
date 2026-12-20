@@ -16,6 +16,7 @@ export function showSafetyNote({ force = false } = {}) {
     const t = JSON.parse(localStorage.getItem(TERMS_KEY) || 'null');
     if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return;
   } catch { /* private mode: show it */ }
+  if (document.querySelector('.safety-wrap')) return;
   const wrap = document.createElement('div');
   wrap.className = 'safety-wrap';
   wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title">
