@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v58-offline-10';
+const VERSION = 'v61-offline-12';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -66,6 +66,7 @@ const SHELL_FILES = [
   'css/rail.css',
   'css/theme.css',
   'js/theme.js',
+  'js/sun.js',
   'js/theme-boot.js',
   'js/map-theme.js',
   'js/icons.js',
@@ -76,6 +77,7 @@ const SHELL_FILES = [
   'js/rig-art.js',
   'css/tripprep.css',
   'js/guides.js',
+  'js/cards.js',
   'css/guides.css',
   'css/rig-art.css',
   'js/watermask.js',
@@ -83,6 +85,15 @@ const SHELL_FILES = [
   'js/install.js',
   'css/offline.css',
   'css/hotspots.css',
+  'js/onwater.js',
+  'js/forecast.js',
+  'js/today.js',
+  'js/goto.js',
+  'js/mob.js',
+  'js/share.js',
+  'js/tour.js',
+  'js/beep.js',
+  'css/onwater.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -130,6 +141,7 @@ const CORE_DATA = [
   'data/sat/manifest.json',
   'data/sat/wind_latest.json',
   'data/sat/tides_latest.json',
+  'data/sat/forecast_latest.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -201,10 +213,11 @@ self.addEventListener('fetch', (event) => {
 let slowUntil = 0;
 async function networkFirst(req, cacheName, event) {
   const cache = await caches.open(cacheName);
-  const saved = () => cache.match(req, { ignoreSearch: true });
+  // data/sat files precached at install sit in DATA, not SAT: look in every cache
+  const saved = async () => (await cache.match(req, { ignoreSearch: true })) || caches.match(req, { ignoreSearch: true });
   const started = Date.now();
   const net = fetch(req, { cache: 'no-cache' }).then((res) => {
-    if (res.ok) cache.put(req, res.clone()).catch(() => {});
+    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
     if (Date.now() - started < NET_WAIT_MS) slowUntil = 0; // signal is back
     return res;
   });
@@ -241,7 +254,7 @@ async function networkFirst(req, cacheName, event) {
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
   if (hit) return hit;
   const res = await net;
   if (res) return res;
@@ -267,8 +280,8 @@ async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
     const res = await fetch(req, { signal: AbortSignal.timeout?.(TILE_WAIT_MS) });
     if (Date.now() - started < TILE_WAIT_MS / 2) tilesSlowUntil = 0; // signal is back
     if (res.ok) {
-      await cache.put(req, res.clone());
-      trimCache(cache, max);
+      // storage full: still show the tile, just don't save it
+      try { await cache.put(req, res.clone()); trimCache(cache, max); } catch { /* quota */ }
     }
     return res;
   };

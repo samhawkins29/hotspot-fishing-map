@@ -39,6 +39,16 @@ route's line settings (gear on the route card) are kept. What to put back is sav
 | Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings). With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
 | Export | GPX `<rte>` for Garmin chartplotters; Terms link next to Save/Share | |
 
+### Three wahoo depth numbers, and why they differ
+
+People comparing files see three ranges for wahoo off NE Florida. They answer different questions:
+
+- **Route waypoints: 120-300 ft, prefer 150-250 ft** (`js/route.js`). Where to put the trolling line: the Jacksonville captain band on the ledge.
+- **Trip prep trolling plan: bottom about 110-200 ft, core 120-140 ft** (`data/tackle.json`, NE wahoo entries). The bottom depth captains report when they hook up, from their own trip write-ups.
+- **Hot spot rules: best 150-600 ft, hard max 6,000 ft** (`data/hotspot-rules.json`). Where the habitat model says wahoo can be anywhere in the region, including past the ledge on the Gulf Stream edge.
+
+High-speed troll speed for NE Florida is written as **about 12-18 knots** (hot spot text and the trolling library); other regions keep the numbers their own captains report (Southeast 14-20, Panhandle 14-18). Slow trolling with planers or rigged baits is about 6.5-9 knots.
+
 ### Line settings menu (PR #19, fixed 2026-12-20)
 
 A **⚙** button on the route card's top row (next to GPX) opens the Line settings in one tap; the card body also has a

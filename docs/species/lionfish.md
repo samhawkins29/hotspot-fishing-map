@@ -83,6 +83,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Jig head and shrimp (reef); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | common | common | common | occasional | common |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -115,7 +123,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; S
 
 **Release tip:** Invasive: removal is encouraged, so do not release it. The spines are venomous: use puncture-resistant gloves or a containment tube, and if stung soak the wound in hot (not scalding) water and seek medical care if symptoms are severe.
 
-**Caveats:** The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly from memory. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.
+**Caveats:** The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly an estimate not yet tied to a source. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.
 
 **Rules note:** Invasive species: FWC encourages removal, including by spearfishing. Check current FWC rules on gear and on areas where spearfishing is limited.
 

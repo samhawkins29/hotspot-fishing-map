@@ -442,6 +442,23 @@ export function initSatellite(map, opts = {}) {
     return parts.join('   |   ');
   }
 
+  // Short form for narrow screens (phones): "SST 8 h · Chl 2 d" so it never cuts off to "SST: Latest..."
+  const ageShort = (h) => (h == null || !isFinite(h) ? '' : h < 1 ? '<1 h' : h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d`);
+  function badgeShort() {
+    if (!state.manifest) return '';
+    const parts = [];
+    if (layerState.sst.on && state.sstPick) {
+      const ageH = (Date.now() - Date.parse(state.sstPick.item.time)) / 3600000;
+      parts.push(`SST ${ageShort(ageH)}${ageH > 72 ? ' (old)' : ''}`);
+    }
+    if (layerState.chl.on && state.chlPick) parts.push(`Chl ${ageShort((Date.now() - Date.parse(state.chlPick.time)) / 3600000)}`);
+    if (layerState.sarg.on) {
+      const sp = state.sargPick;
+      parts.push(!sp ? 'Weed: none yet' : sp.cloudy ? 'Weed: cloudy' : `Weed ${ageShort((sp.ageDays || 0) * 24) || fmtDay(sp.date)}`);
+    }
+    return parts.join(' · ');
+  }
+
   // Short weedline label for the top of the map (Samuel's wording: "old image, too cloudy,
   // no new image from NOAA"); the why sits behind "More info" (sargInfo).
   function sargBadge(sp) {
@@ -469,7 +486,7 @@ export function initSatellite(map, opts = {}) {
     if (!info) badgeInfoOpen = false;
     for (const el of badges) {
       el.hidden = !t;
-      el.innerHTML = `<span class="sat-badge-text">${esc(t)}</span>${info
+      el.innerHTML = `<span class="sat-badge-text sat-long">${esc(t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>${info
         ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
         ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
       el.querySelector('.sat-badge-more')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
@@ -601,7 +618,7 @@ export function initSatellite(map, opts = {}) {
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
     valueAt(lon, lat) {
-      const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
+      const out = { sstF: null, sstAgeH: null, sstFilled: false, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {
         const i = cellIndex(state.sst.grid, lon, lat);
         if (i >= 0) {
@@ -611,6 +628,7 @@ export function initSatellite(map, opts = {}) {
             const itemAgeH = (Date.now() - Date.parse(state.sst.item.time)) / 3600000;
             const a = state.sst.age ? state.sst.age[i] : 0;
             out.sstAgeH = a === 255 ? null : Math.round(itemAgeH + a);
+            out.sstFilled = a > 0 && a !== 255; // cloudy here: this spot's reading is older than the image
             out.sstProduct = SST_NAMES[state.sst.productId];
             out.sstDate = state.sst.item.date;
           }

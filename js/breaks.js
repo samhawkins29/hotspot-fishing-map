@@ -111,7 +111,7 @@ export function initBreaks(map, opts = {}) {
   const ledgeAt = (lon, lat) => !!ledgeSync?.at(lon, lat);
 
   const item = {
-    id: 'breaks', label: 'Trolling breaks',
+    id: 'breaks', label: 'Temperature breaks',
     get on() { return state.on; },
     get opacity() { return state.opacity; },
     setOn(v) { state.on = !!v; save(); ensureLayers(); apply(); },

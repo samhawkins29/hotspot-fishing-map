@@ -13,12 +13,12 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { GRID, compileRules, regionOf, trap } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localTier, trap } from './hotspot-engine.js';
 import { modMult, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
-import { rulesBlock } from './fishrules.js';
+import { rulesFold } from './fishrules.js';
 
 const LAYER_ID = 'inshore';
 export const INSHORE_MIN_ZOOM = 9;
@@ -247,6 +247,8 @@ export async function initInshore(map, opts) {
     // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
     // instead of throwing, which used to stop every inshore cell in view from drawing
     if (reg == null || !sp.season?.[reg]) return null;
+    // fish nobody catches around here (rules regional_species "rare") get no inshore hot spots
+    if (!localTier(C, sp, reg, lon, lat)) return null;
     // inshore-only season by region (e.g. most flounder leave the creeks for the ocean in winter
     // while the offshore layer still shows them), else the rules-file season
     const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg]?.[month - 1]) || 0;
@@ -307,7 +309,7 @@ export async function initInshore(map, opts) {
     const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0 };
     for (let i = 0; i < tile.N; i++) {
       pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i];
-      const s = evalCell(sp, spRule, month, 0, 0, cellOf(tile, i), false, pre);
+      const s = evalCell(sp, spRule, month, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]), cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
     }
     tile.scored.set(key, out);
@@ -484,10 +486,14 @@ export async function initInshore(map, opts) {
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
-      if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
-      h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      h += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
-      h += rulesBlock(id, r.region);
+      // same layout as the offshore card: lead in view, the rest folded (docs/CARDS.md)
+      let more = '';
+      if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
+      more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
+      more += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
+      h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
+      if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+      h += rulesFold(id, r.region);
       h += '</div>';
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
@@ -504,7 +510,6 @@ export async function initInshore(map, opts) {
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
     return h;
   }
 

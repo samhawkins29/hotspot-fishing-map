@@ -84,6 +84,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Shark cut-bait rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | occasional | occasional | common | common | occasional | occasional |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -113,7 +121,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are from memory, and high post-release mortality is reported but not verified here. Shown for information only, never scored.
+**Caveats:** Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are estimates not yet tied to a source, and high post-release mortality is reported but not verified here. Shown for information only, never scored.
 
 **Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
 

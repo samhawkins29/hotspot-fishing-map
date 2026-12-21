@@ -1,0 +1,140 @@
+# Hardhead catfish (*Ariopsis felis*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/hardhead_catfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** The common "sea cat" of every Florida pier, bay and river bank. They bite any natural bait on muddy, murky bottom from spring to fall, then move deeper in winter. Their dorsal and pectoral spines are venomous: handle with care.
+
+### Habitat and depth
+- Marine fish that enters turbid rivers, creeks and lakes; all Florida coasts [flmnh_hardhead].
+- Nearshore waters and saline and brackish estuaries, sometimes fresh water [lasg_seacatfish].
+- Move from shallow to deeper water in winter [lasg_seacatfish]. No depth numbers; app depths are an estimate.
+
+### Water temperature
+- No numbers found. App range is an estimate.
+
+### Structure and bottom type
+- Muddy bays [tpwd_hardhead]; no structure preference documented.
+
+### Fronts, water color, current
+- No evidence found; they favor murky water [flmnh_hardhead].
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in NE, ECF, SW, BIGBEND and PAN; occasional in SE; rare in KEYS (regional research tiers).
+- Spring to fall in the shallows, deeper in winter (estimate from [lasg_seacatfish]).
+
+### Spawning
+- May-September in shallow marine bays; females make only 14-64 eggs; males brood eggs and young in their mouths [lasg_seacatfish].
+
+### Forage
+- Omnivore: algae, worms, shrimp, crabs, small fish, even scales from live fish [lasg_seacatfish]. Takes any natural bait [tpwd_hardhead].
+
+### Fishing implications
+- Hard to avoid with bait on the bottom in warm months; lures and baits off the bottom cut the catch (inference).
+- Venom: dorsal and pectoral spines are sharp and venomous [lasg_seacatfish]; a stab causes severe pain and swelling, and the barbs make removal worse [tpwd_hardhead].
+- Edible (usually 1 lb or less) and called good table fare, but seldom eaten [lasg_seacatfish].
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: inshore, nearshore.
+- SST °F: min 55 / opt 68-88 / max 95 (low confidence).
+- Depth ft: min 1 / opt 3-30 / max 120 (low; estimate).
+- Structure: concrete, rock (weight 0.05).
+- Spawning months 5-9.
+- Season weights (Jan-Dec; mixed):
+  - NE 0.3,0.3,0.5,0.8,1,1,1,1,1,0.9,0.6,0.4
+  - ECF 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.5
+  - SE 0.3,0.3,0.4,0.5,0.6,0.7,0.7,0.7,0.6,0.5,0.4,0.3
+  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - SW 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.6
+  - BIGBEND 0.3,0.3,0.5,0.8,1,1,1,1,1,0.8,0.5,0.3
+  - PAN 0.3,0.3,0.5,0.8,1,1,1,1,1,0.8,0.5,0.3
+- Release tip includes spine handling and first aid (hot water soak).
+- Regulatory: not a prohibited species (status only).
+
+### Sources
+- [flmnh_hardhead] Florida Museum of Natural History. Florida Fishes Gallery: Hardhead catfish (Ariopsis felis). https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish (academic_other; verified this round: yes)
+- [lasg_seacatfish] Louisiana Sea Grant. Biological Info: Sea Catfish (hardhead catfish). https://www.laseagrant.org/fisheries/sea-catfish/ (academic_other; verified this round: yes)
+- [tpwd_hardhead] Texas Parks and Wildlife Department. Species profile: Hardhead catfish (Ariopsis felis). https://tpwd.texas.gov/huntwild/wild/species/hardhead (agency; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 1 / 3-30 / 120; confidence low |
+| Water temp °F (min / best / max) | 55 / 68-88 / 95; cold kill -; confidence low |
+| Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
+| Structure | prefers concrete, rock; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | May, Jun, Jul, Aug, Sep |
+| Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Fish-finder (Carolina) rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | occasional | hidden (rare) | common | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.6 | 0.4 |
+| ECF | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
+| SE | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+| BIGBEND | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
+| PAN | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
+
+### What the card says (why)
+
+- **sst:** Most active in about 68-88°F water; they move deeper when it gets cold.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often in about 3-30 ft in bays, rivers and along the beach, deeper in winter.
+- **structure:** Mostly over open mud and sand; piers and docks are not in this map.
+- **season:** Very common in bays and on piers from spring to fall nearly statewide, less so in SE Florida and rare in the Keys; they move to deeper water in winter.
+
+**Forage:**
+- all year: crabs, shrimp, worms, small fish, algae, scraps and dead bait
+
+### Techniques in the app
+
+- Apr, May, Jun, Jul, Aug, Sep, Oct, all regions (medium): Bites almost any natural bait on the bottom in murky water. To avoid them, fish artificial lures or live bait off the bottom.
+
+**Release tip:** Venomous spines: the top (dorsal) fin and both side (pectoral) fins have sharp, serrated spines coated in toxic slime, and a stab causes severe pain and swelling. Do not grab the fish bare-handed. Use pliers or a dehooker and hold it with a towel or glove by sliding your hand down from the head behind the spines, or shake it off over the water without touching it. If the hook is deep, cut the line close to the hook. Do not toss dead catfish on piers or beaches; the spines stay dangerous. If stabbed, soak the wound in hot water you can stand and see a doctor if pain or swelling is severe or it gets red later.
+
+**Caveats:** Mostly an unwanted catch. Temperature and depth numbers are estimates; sources read were Gulf (Louisiana, Texas) agency pages plus the FLMNH range page.
+
+**Rules-file sources:** [flmnh_hardhead](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish); [lasg_seacatfish](https://www.laseagrant.org/fisheries/sea-catfish/); [tpwd_hardhead](https://tpwd.texas.gov/huntwild/wild/species/hardhead); [fwc_handling](https://myfwc.com/fishing/saltwater/recreational/fish-handling/)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "hardhead_catfish"` (source of truth)
+- Science summary (project files): `hotspots/science/species/hardhead_catfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->

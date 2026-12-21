@@ -10,11 +10,12 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
-import { rulesBlock } from './fishrules.js';
+import { rulesBlock, rulesFold } from './fishrules.js';
+import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -30,7 +31,8 @@ const GROUP_LABELS = {
 const TROLLED = new Set(['king_mackerel', 'spanish_mackerel', 'cero', 'bluefish', 'little_tunny', 'great_barracuda']);
 const NOT_TROLLED = new Set(['swordfish']);
 
-export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
+// heat colors live with the other map colors (js/map-theme.js); re-exported for topspots.js and inshore.js
+export { HEAT_STOPS };
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -94,7 +96,7 @@ export async function initHotspots(map, opts = {}) {
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
 
   // ---- drawing ----
-  // heat map: cool blue (just made the cut) through green and yellow to red (best water)
+  // heat map: pale yellow (just made the cut) through orange to deep red (best water)
   const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
   // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
@@ -196,7 +198,8 @@ export async function initHotspots(map, opts = {}) {
   // research bookkeeping like "(not verified)" or "(general knowledge, not sourced)" is for us, not the card
   const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
-  function speciesCardExtras(sp, region, month, cold = false) {
+  // The fish card's folded parts: what they eat, how to catch them, release, caveats (info) and the FWC/NOAA rules.
+  function speciesCardInfo(sp, region, month, cold = false) {
     const raw = sp.raw;
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
@@ -205,11 +208,22 @@ export async function initHotspots(map, opts = {}) {
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
-    h += rulesBlock(sp.id, region);
-    if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
+    if (raw.caveats) h += `<p class="hs-small">${esc(raw.caveats)}</p>`;
     return h;
   }
+  function speciesCardRules(sp, region) {
+    const raw = sp.raw;
+    return (raw.regulatory_note ? `<p class="hs-reg">${esc(raw.regulatory_note)}</p>` : '') + rulesBlock(sp.id, region);
+  }
+  function speciesCardExtras(sp, region, month, cold = false) {
+    return speciesCardInfo(sp, region, month, cold) + speciesCardRules(sp, region);
+  }
+  // What "low / medium confidence" means, in one line
+  const CONF_TEXT = {
+    low: 'Low confidence: research on this fish is thin, or today\'s satellite data here is old or patchy, so treat the score as a rough guide.',
+    medium: 'Medium confidence: studies and agency data cover this fish fairly well, but some values are estimates or today\'s data here is a bit old.',
+    high: 'High confidence: well studied; the rule values come from strong sources.',
+  };
   // written modifier notes (cold stress, red tide, upwelling, tarpon arrival, mullet run)
   function modNotesHTML(notes) {
     return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
@@ -236,20 +250,28 @@ export async function initHotspots(map, opts = {}) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
       h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
+      // Lead: score, the reason and what holds it back stay in view; the rest folds (Samuel: short tap card)
       h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
       if (p.cold) {
         h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
       } else {
         if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
-        if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       }
       h += modNotesHTML(p.notes);
-      if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
       if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month);
-      h += speciesNotesHTML(r.id, state.month);
-      h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
+      let more = '';
+      if (!p.cold && r.structName && r.structDist < 1) more += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
+      if (p.season) more += `<p class="hs-small">${esc(p.season)}</p>`;
+      more += speciesNotesHTML(r.id, state.month);
+      more += speciesCardInfo(sp, res.region, state.month, p.cold || p.coldStress);
+      const confKey = String(p.confidence || '').toLowerCase();
+      if (CONF_TEXT[confKey]) more += `<p class="hs-small">${esc(CONF_TEXT[confKey])}</p>`;
+      if (more) h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
+      // permit notes (e.g. HMS permit for wahoo) stay in view; the size/bag/season block folds
+      if (sp.raw.regulatory_note) h += `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>`;
+      h += rulesFold(sp.id, res.region);
       h += '</div>';
     }
     for (const sp of info) {
@@ -294,7 +316,7 @@ export async function initHotspots(map, opts = {}) {
     if (reg < 0) return [];
     return C.species
       .filter((sp) => !sp.infoOnly)
-      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: sp.season[reg][month - 1] || 0 }))
+      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: localSeason(C, sp, reg, lon, lat, month) }))
       .filter((s) => s.season >= 0.5)
       .sort((a, b) => b.season - a.season || a.common_name.localeCompare(b.common_name))
       .slice(0, 8)
@@ -308,12 +330,12 @@ export async function initHotspots(map, opts = {}) {
     const sp = C.byId[id];
     const reg = regionOf(C, lon, lat);
     if (!sp || reg < 0) return null;
-    const arr = sp.season[reg];
+    const arr = localTier(C, sp, reg, lon, lat) ? sp.season[reg] : new Array(12).fill(0);
     const top = Math.max(...arr);
     const runs = [];
     if (top >= 0.5) {
       for (let m = 0; m < 12; m++) {
-        if (arr[m] < top * 0.8) continue;
+        if (arr[m] < top * 0.8 || arr[m] < 0.5) continue; // only months that count as in season
         const last = runs.at(-1);
         if (last && last[1] === m - 1) last[1] = m; else runs.push([m, m]);
       }
@@ -327,9 +349,16 @@ export async function initHotspots(map, opts = {}) {
   /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
   function seasonAt(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
-    const values = {};
-    for (const sp of C.species) values[sp.id] = reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
-    return reg >= 0 ? { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values } : { region: null, regionName: '', month, values };
+    // local: caught-here tier (0 = not caught around here, hidden from the fish list); names: local fish names
+    const values = {}, local = {}, names = {};
+    for (const sp of C.species) {
+      local[sp.id] = reg >= 0 ? localTier(C, sp, reg, lon, lat) : 1;
+      values[sp.id] = reg >= 0 ? localSeason(C, sp, reg, lon, lat, month) : 0;
+    }
+    if (reg < 0) return { region: null, regionName: '', areaName: '', month, values, local, names };
+    Object.assign(names, C.localNames[C.regions[reg].id] || {});
+    const sub = subareaOf(C, reg, lon, lat);
+    return { region: C.regions[reg].id, regionName: C.regions[reg].name, areaName: sub ? sub.name : C.regions[reg].name, month, values, local, names };
   }
 
   let debounce = null;

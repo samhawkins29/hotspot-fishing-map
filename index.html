@@ -10,6 +10,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <!-- iPhone / iPad: open full screen from the Home Screen icon, with a short label -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hotspot">
   <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/app.css">
@@ -25,6 +29,7 @@
   <link rel="stylesheet" href="css/guides.css">
   <link rel="stylesheet" href="css/rig-art.css">
   <link rel="stylesheet" href="css/offline.css">
+  <link rel="stylesheet" href="css/onwater.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -55,24 +60,31 @@
     <p id="maps-hint" class="tm-hint"></p>
   </div>
 
+  <!-- Tools: two labeled groups. To add a tool, put a <button id="..." class="tm-item"> in the right group;
+       Search and "+ Pin" find every row with an id (js/rail.js), so nothing else needs changing. -->
   <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
-    <p class="tm-head">Before you go</p>
-    <div id="trip-tools" class="tm-group">
+    <p class="tm-head" id="tools-plan-head">Plan</p>
+    <div id="tools-plan" class="tm-group" role="group" aria-labelledby="tools-plan-head">
+      <button id="tm-today" class="tm-item"><span class="tm-ico">☀</span><span class="tm-txt">Today<small>Marine forecast, buoy, tide and a go / no-go guide</small></span></button>
       <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<small>Rods, rigs, bait and what to focus on</small></span></button>
       <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<small>Live bait, rigs and how-to</small></span></button>
       <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
       <button id="tm-floatplan" class="tm-item"><span class="tm-ico">📨</span>Float plan: tell someone ashore</button>
+      <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
+      <button id="tm-offline" class="tm-item"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<small>Save charts and satellite for no signal</small></span></button>
     </div>
-    <p class="tm-head">On the water</p>
-    <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
-    <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
-    <button id="tm-offline" class="tm-item"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<small>Save charts and satellite for no signal</small></span></button>
-    <button id="btn-breaks" class="tm-item" aria-pressed="false"><span class="tm-ico">〰</span>Temperature breaks</button>
-    <button id="btn-route" class="tm-item" aria-pressed="false"><span class="tm-ico">➜</span>Trolling route</button>
-    <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
-    <span id="measure-slot"></span>
-    <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
-    <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
+    <p class="tm-head" id="tools-water-head">On the water</p>
+    <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
+      <button id="tm-mob" class="tm-item tm-mob"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
+      <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
+      <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
+      <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
+      <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
+      <span id="measure-slot"></span>
+      <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
+      <button id="tm-anchor" class="tm-item" aria-pressed="false"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<small>Beeps if the anchor drags</small></span></button>
+      <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
+    </div>
   </div>
 
   <div id="settings-menu" class="tools-menu" role="menu" aria-label="Settings" hidden>
@@ -81,6 +93,7 @@
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
     <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
+    <button id="btn-tips" class="tm-item"><span class="tm-ico">💬</span>Show tips again</button>
     <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
   </div>
 
@@ -113,7 +126,6 @@
       <button class="close-btn" data-close="layers-panel" aria-label="Close layers">✕</button>
     </div>
     <div id="layer-list"></div>
-    <div class="panel-section" id="sat-controls"></div>
     <p class="small muted" id="data-info"></p>
   </aside>
 

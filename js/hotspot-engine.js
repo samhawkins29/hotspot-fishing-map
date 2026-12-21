@@ -61,6 +61,8 @@ export function compileRules(rules) {
     const st = sp.structure || {};
     const seasonByRegion = regions.map((r) => (sp.season && sp.season[r.id]) || new Array(12).fill(0));
     const infoOnly = !!sp.info_only_note;
+    // caught-here tier per region (2 common, 1 occasional, 0 rare = hidden and not scored); 1 if no list
+    const tier = regions.map((r) => localTierOf(rules.regional_species?.regions?.[r.id], sp.id));
     return {
       id: sp.id, raw: sp, common: sp.common_name, group: sp.group, zones: sp.zones || [],
       inshore: (sp.zones || []).includes('inshore'),
@@ -89,6 +91,7 @@ export function compileRules(rules) {
         typeMult: st.type_multiplier || null,  // e.g. natural hard bottom over modules for red grouper
       },
       season: seasonByRegion,
+      tier,
       conf: CONF_LEVEL[sp.overall_confidence] ?? 1,
       seasonEstimate: sp.season_basis === 'estimate',
       infoOnly,
@@ -96,8 +99,13 @@ export function compileRules(rules) {
   });
   const ra = rules.region_assignment || {};
   const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
+  // sub-areas override their parent region's tiers inside their bbox (e.g. Treasure Coast, Biscayne)
+  const subareas = (rules.regional_species?.subareas || []).map((a) => ({
+    id: a.id, name: a.name, parent: regions.findIndex((r) => r.id === a.parent), bbox: a.bbox,
+    over: Object.fromEntries(['common', 'occasional', 'rare'].flatMap((k, i) => (a[k] || []).map((id) => [id, 2 - i]))),
+  }));
   return {
-    mods,
+    mods, subareas, localNames: rules.regional_species?.local_names || {},
     exclude: (ra.exclude_boxes || []).map((b) => b.bbox), fallbackDeg: ra.fallback_max_deg ?? Infinity,
     regions, order, species, byId: Object.fromEntries(species.map((s) => [s.id, s])),
     typeQuality: structCfg.type_quality, confFactor: structCfg.point_confidence_factor,
@@ -130,6 +138,46 @@ export function regionOf(C, lon, lat) {
   });
   const lim = C.fallbackDeg ?? Infinity;
   return bd <= lim * lim ? best : -1;
+}
+
+// ---------------------------------------------------------------------------
+// Region fish lists (rules.regional_species): which fish people actually catch in each area
+// ---------------------------------------------------------------------------
+function localTierOf(lists, id) {
+  if (!lists) return 1;
+  if (lists.common?.includes(id)) return 2;
+  if (lists.occasional?.includes(id)) return 1;
+  if (lists.rare?.includes(id)) return 0;
+  return 1; // not listed: don't hide
+}
+
+/** Sub-area (or null) containing a point in region reg. */
+export function subareaOf(C, reg, lon, lat) {
+  for (const a of C.subareas || []) {
+    if (a.parent !== reg) continue;
+    const [w, s, e, n] = a.bbox;
+    if (lon >= w && lon <= e && lat >= s && lat <= n) return a;
+  }
+  return null;
+}
+
+/** Caught-here tier for a fish at a point in region reg: 2 common, 1 occasional, 0 rare (hidden, not scored). */
+export function localTier(C, sp, reg, lon, lat) {
+  if (!(reg >= 0)) return 0;
+  if (lon != null && lat != null) {
+    for (const a of C.subareas || []) {
+      if (a.parent !== reg || !(sp.id in a.over)) continue;
+      const [w, s, e, n] = a.bbox;
+      if (lon >= w && lon <= e && lat >= s && lat <= n) return a.over[sp.id];
+    }
+  }
+  return sp.tier ? sp.tier[reg] : 1;
+}
+
+/** Season weight (0..1) for a fish at a point; 0 where it isn't caught (rare tier). */
+export function localSeason(C, sp, reg, lon, lat, month) {
+  if (!(reg >= 0) || !localTier(C, sp, reg, lon, lat)) return 0;
+  return sp.season[reg][month - 1] || 0;
 }
 
 export function classOf(C, score) {
@@ -267,7 +315,7 @@ export function structK(idx, S, lon, lat, out) {
  */
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.infoOnly || !(env.region >= 0)) return null;
-  const season = sp.season[env.region][month - 1] || 0;
+  const season = localSeason(C, sp, env.region, env.lon, env.lat, month);
   if (season <= 0) return null;
   const depth = env.depth;
   if (!(depth > 0)) return null;

@@ -14,6 +14,12 @@ import { getTheme } from './theme.js';
 
 const T = (day, night, sun = day) => ({ day, night, sun });
 
+// Hot spot heat (the heat map, Top spots legend and the rings on reefs and wrecks): one warm ramp, pale
+// yellow (just made the cut) through orange to deep red (best water). The blue-to-red rainbow belongs to
+// water temperature only, so the two never read as the same scale (Samuel's back-check, Dec 21). It stays
+// clear of the magenta ledge-break glow, the pink cobia band and the cyan route. Same hues in every look.
+export const HEAT_STOPS = [[0, '#ffdf6b'], [0.3, '#ffbf2e'], [0.55, '#ff8a1c'], [0.75, '#ef4a14'], [0.9, '#c4122f'], [1, '#7d0a1f']];
+
 // Halo/text pairs for labels drawn over the base map
 const HALO = T('#ffffff', '#111417', '#ffffff');
 const INK = T('#1a1a1a', '#c4c9ce', '#000000');

@@ -1,0 +1,31 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1"
+  }
+ ],
+ "type": "Feature",
+ "geometry": null,
+ "properties": {
+  "zone": "https://api.weather.gov/zones/forecast/AMZ454",
+  "updated": "2026-12-21T09:41:00+00:00",
+  "periods": [
+   {
+    "number": 1,
+    "name": "This Afternoon",
+    "detailedForecast": "SMALL CRAFT SHOULD EXERCISE CAUTION. N winds 15 to 20 kt. Seas 3 to 5 ft. Wave Detail: NE 4 ft at 7 seconds."
+   },
+   {
+    "number": 2,
+    "name": "Tonight",
+    "detailedForecast": "N winds 10 to 15 kt. Seas 3 to 4 ft."
+   },
+   {
+    "number": 3,
+    "name": "Mon",
+    "detailedForecast": "NE winds 10 kt. Seas 2 to 3 ft."
+   }
+  ]
+ }
+}

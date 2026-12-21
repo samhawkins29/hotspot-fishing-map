@@ -79,6 +79,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | High-speed wahoo rig, Rigged ballyhoo (trolling), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | common | common | occasional | hidden (rare) | occasional |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -108,7 +116,7 @@ NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, No
 
 ### Techniques in the app
 
-- Jan, Feb, Mar, Apr, Oct, Nov, Dec, NE, ECF (medium): High-speed trolling (about 14-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.
+- Jan, Feb, Mar, Apr, Oct, Nov, Dec, NE, ECF (medium): High-speed trolling (about 12-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.
 - Jan, Feb, Mar, Nov, Dec, NE (low): Slow-troll live blue runners or bonito along the Ledge.
 - Jan, Feb, Mar, Apr, May, Oct, Nov, Dec, SE, KEYS (low): High-speed trolling lures on wire, or slow-trolling live baits, along the reef edge and drop-offs in about 150-300 ft, especially after fall and winter cold fronts.
 - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, PAN (low): Troll high-speed lures or rigged baits along the 100-fathom curve and around deep rigs and ledges.

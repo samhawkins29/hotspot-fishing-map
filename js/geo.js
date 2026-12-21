@@ -46,3 +46,23 @@ export function circlePolygon(lon, lat, meters, steps = 48) {
 }
 
 export const MS_TO_KN = 1.943844;
+
+// iPhone / iPad (iPadOS reports itself as a Mac with touch).
+export const IS_IOS = typeof navigator !== 'undefined' &&
+  (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+/** The map's view as a plain box { w, e, s, n } (degrees). */
+export function viewBoxOf(map) {
+  const b = map.getBounds();
+  return { w: b.getWest(), e: b.getEast(), s: b.getSouth(), n: b.getNorth() };
+}
+
+/** True when the view moved meaningfully from box a to box b: less than 60% of the larger box still
+ *  overlaps (a pan of about half a screen, or zooming in or out by about one step). Top spots and the
+ *  trolling route use it to offer "Refresh / Re-plan for this view" instead of changing on every pan. */
+export function viewMoved(a, b) {
+  if (!a || !b) return false;
+  const ow = Math.max(0, Math.min(a.e, b.e) - Math.max(a.w, b.w)), oh = Math.max(0, Math.min(a.n, b.n) - Math.max(a.s, b.s));
+  const big = Math.max((a.e - a.w) * (a.n - a.s), (b.e - b.w) * (b.n - b.s));
+  return big > 0 && (ow * oh) / big < 0.6;
+}

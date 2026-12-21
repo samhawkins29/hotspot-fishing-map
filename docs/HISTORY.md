@@ -24,11 +24,17 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - **2026-12-18:** species audit (#14), realism fixes (#15), chart-true depths (#16), inshore hot spots (#13),
   science round with 26 new fish (#18), wahoo line 120–300 ft (#17), route Line settings (#19), project docs and changelog.
 
-## In progress or paused (as of 2026-12-18)
+## In progress (as of 2026-12-21)
 
+- **Dec 21 back-check and fix round.** Five reviews (UI, algorithms, data layers, content, offline) found the gaps listed in
+  the project's "gaps, to-dos and ideas" doc; separate PRs fix the satellite data job and NOAA fallbacks, the hot spot
+  algorithms (plus slow/hot month badges), fish and structure data (West Florida Shelf hard bottom), cards that pile up and
+  the water temp legend, and offline (area download, saving everything on install). A combined PR brings in the region fish
+  lists (old PR #29), small UI fixes, on-the-water tools (Today forecast card, Go To, man overboard, anchor alarm, share by
+  link, first-run tips) and content clean-up.
 - **Step 4, offline area download**: built 2026-12-21 (Tools > Download this area, offline pack, weak-signal
   timeout; see [OFFLINE.md](OFFLINE.md)), and Me > Install the app with steps for Android, iPhone and Windows.
-- Open PRs: wahoo ledge breaks (#21), Jax scamp/red snapper realism (#22), UI review fixes (#24). Route Line settings (#19) merged 2026-12-18.
+- Open PRs still waiting on the owner: Jax scamp/red snapper depths (#22), modern chart test page (#26).
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 
 ## Known gaps

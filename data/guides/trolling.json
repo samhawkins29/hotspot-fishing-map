@@ -4,7 +4,7 @@
  "icon": "🚤",
  "kind": "style",
  "summary": "Pulling lures and baits behind the boat: standard trolling for mahi, tuna and sailfish, high-speed trolling for wahoo, and slow-trolling live bait for kings and wahoo",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sources": {
   "fs_blackfin": {
    "title": "Florida Sportsman: Blackfin tuna fishing strategies",
@@ -45,6 +45,11 @@
    "title": "Samuel's Rig Book (rig drawings, step-by-step)",
    "url": "https://samhawkins29.github.io/Rig-Book/",
    "type": "project"
+  },
+  "noaa_hms_permit": {
+   "title": "NOAA Fisheries: Atlantic HMS Angling permit",
+   "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit",
+   "type": "agency"
   }
  },
  "sections": [
@@ -149,6 +154,12 @@
    "title": "Rules",
    "short": "Rules",
    "blocks": [
+    {
+     "p": "Trolling for tunas, sailfish, marlin, swordfish or sharks in federal water needs a federal HMS Angling permit on a private boat (charter boats carry their own). Billfish and swordfish you keep must be reported to NOAA. Wahoo, mahi and kings don't need it. Confirm with NOAA Fisheries.",
+     "src": [
+      "noaa_hms_permit"
+     ]
+    },
     {
      "fwc": true
     }
