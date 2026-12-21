@@ -47,6 +47,33 @@
    "name": "Joe's Bayou Boat Launch",
    "status_note": "Joe's Bayou park construction runs Sept 2025 to about Feb 2027. Check the City of Destin before you go.",
    "source": "https://www.getthecoast.com/joes-bayou-project-timeline-unveiled-construction-expected-to-start-september/"
+  },
+  {
+   "fwc_id": "SJ30003RG",
+   "name": "GTM Guana River Dam Recreation Area - Lake Access Ramp (10 HP Max)",
+   "status_note": "Lake ramp: it launches into Guana Lake above the Guana River dam. There is no boat route from here to the river, the ICW or the ocean. 10 HP limit. Use the River Access Ramp next to it to reach the Tolomato.",
+   "no_sea_route": true,
+   "near_box": [
+    -81.37,
+    30.024,
+    -81.32,
+    30.16
+   ],
+   "small_boats": true,
+   "source": "https://floridadep.gov/rcp/nerr-gtm/content/visit-us",
+   "note": "FWC inventory names it 'Lake Access Ramp (10 HP Max)' on Guana Lake; the routing grid can't see the dam, so it was sending boats from the lake to the ocean. Kept on purpose for lake (inshore) fishing (Samuel, Dec 21)."
+  },
+  {
+   "fwc_id": "SJ00627RQ",
+   "name": "GTM Guana River Dam Recreation Area - River Access Ramp",
+   "near_box": [
+    -81.4,
+    29.8,
+    -81.2,
+    30.022
+   ],
+   "source": "https://floridadep.gov/rcp/nerr-gtm/content/visit-us",
+   "note": "River side of the Guana River dam: Guana Lake (north of the dam) can't be reached by boat from here, so lake spots are left out of this ramp's nearby water."
   }
  ]
 }

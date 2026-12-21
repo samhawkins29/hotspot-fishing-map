@@ -13,8 +13,9 @@ Products
   sst_pass     NOAA ACSPO super-collated daily SST (single pass), last 7 days,
                cloud gaps filled from up to 2 earlier days.
   sst_blend    NOAA Geo-polar Blended SST (cloud-free analysis), last 7 days.
-  chl          NOAA-21 VIIRS chlorophyll (750 m US sector), last 7 days, gaps
-               filled from up to 3 earlier days, then from Sentinel-3A OLCI.
+  chl          NOAA-21 VIIRS chlorophyll (750 m US sector), else NOAA-20 4 km (ERDDAP, or
+               NOAA STAR THREDDS when ERDDAP is empty), last 7 days, gaps filled
+               from up to 3 earlier days, then from Sentinel-3A OLCI.
   front        Temperature-front strength and side from sst_latest, for hot spots.
   chledge      Chlorophyll edge score from chl, for hot spots.
   breaks       Trolling breaks: isotherm lines where SST changes 3 F or more within
@@ -44,6 +45,17 @@ from gulf_stream import gulfstream_geojson  # noqa: E402
 # sometimes drops its whole dataset list for a day or more (Dec 20 2026: every dataset 404);
 # the West Coast node mirrors some of the same dataset IDs.
 ERDDAP_SERVERS = ["https://coastwatch.noaa.gov/erddap", "https://coastwatch.pfeg.noaa.gov/erddap"]
+# NOAA AOML's CoastWatch Caribbean/Gulf node: home of the "miamicurrents" altimetry currents
+# (coastwatch.pfeg only redirects there). Also the weedline source (tools/fetch_sargassum.py).
+AOML_ERDDAP = "https://cwcgom.aoml.noaa.gov/erddap"
+# dataset -> servers to try, for datasets that don't live on the CoastWatch pair
+DATASET_SERVERS = {"miamicurrents": [AOML_ERDDAP]}
+# A server that hangs (time-outs, 5xx) instead of answering 404 is marked down for the rest of
+# the run, so one sick server can't eat the whole job (Dec 20 2026: about 6 minutes of retries per dataset check
+# on coastwatch.noaa.gov ran the job into its 40-minute limit and nothing was deployed).
+PROBE_TIMEOUT = 25      # seconds for "does this server have the dataset?" checks
+PROBE_TRIES = 2
+_down = set()
 GOES_BUCKET = "https://noaa-goes19.s3.amazonaws.com"
 SOUTH, NORTH, WEST, EAST = 23.5, 31.5, -88.5, -78.5
 
@@ -66,20 +78,74 @@ def grid(step):
 def http_get(url, dest=None, tries=3, timeout=180):
     last = None
     for i in range(tries):
+        if _deadline_passed():
+            raise TimeoutError("job time budget used up")
+        left = _budget_left()
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            # never wait past the time budget (the workflow's hard stop is a few minutes later)
+            with urllib.request.urlopen(req, timeout=max(5, min(timeout, left)) if left is not None else timeout) as r:
                 data = r.read()
-            if dest:
-                with open(dest, "wb") as f:
-                    f.write(data)
-                return dest
-            return data
-        except Exception as e:  # network or HTTP error
+        except urllib.error.HTTPError as e:
+            last = e
+            if 400 <= e.code < 500:  # 404 etc.: asking again won't help
+                break
+            log("  retry", i + 1, url[:120], e)
+            time.sleep(4 * (i + 1))
+            continue
+        except Exception as e:  # network error or time-out
             last = e
             log("  retry", i + 1, url[:120], e)
             time.sleep(4 * (i + 1))
+            continue
+        if dest:  # outside the try: a local disk error is not a server problem
+            with open(dest, "wb") as f:
+                f.write(data)
+            return dest
+        return data
     raise last
+
+
+_t0 = time.time()
+_budget_s = None
+
+
+def _deadline_passed():
+    return _budget_s is not None and time.time() - _t0 > _budget_s
+
+
+def _budget_left():
+    return None if _budget_s is None else _budget_s - (time.time() - _t0)
+
+
+def _server_of_url(url):
+    for srv in ERDDAP_SERVERS + [AOML_ERDDAP]:
+        if url.startswith(srv):
+            return srv
+    return None
+
+
+def _is_outage(e):
+    """Time-out, connection failure or 5xx: the server is sick, not just missing a dataset."""
+    import socket
+    if isinstance(e, urllib.error.HTTPError):
+        # 502/503/504 = the server or its gateway is down; a plain 500 is often one dataset's own error
+        return e.code in (502, 503, 504)
+    return isinstance(e, (urllib.error.URLError, TimeoutError, socket.timeout, ConnectionError))
+
+
+def erddap_get(url, **kw):
+    """http_get for an ERDDAP URL; marks the server down after an outage-type failure."""
+    srv = _server_of_url(url)
+    if srv in _down:
+        raise RuntimeError(f"{srv} is down this run")
+    try:
+        return http_get(url, **kw)
+    except Exception as e:
+        if srv and _is_outage(e) and not _deadline_passed():
+            log("  marking", srv, "down for this run:", e)
+            _down.add(srv)
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -94,9 +160,12 @@ def erddap_server(ds):
     if ds in _server_of:
         return _server_of[ds]
     last = None
-    for srv in ERDDAP_SERVERS:
+    for srv in DATASET_SERVERS.get(ds, ERDDAP_SERVERS):
+        if srv in _down:
+            last = RuntimeError(f"{srv} is down this run")
+            continue
         try:
-            txt = http_get(f"{srv}/griddap/{ds}.csv0?time", tries=2).decode()
+            txt = erddap_get(f"{srv}/griddap/{ds}.csv0?time", tries=PROBE_TRIES, timeout=PROBE_TIMEOUT).decode()
             times = [t.strip() for t in txt.split("\n") if t.strip()]
             if times:
                 _server_of[ds], _times_of[ds] = srv, times
@@ -119,7 +188,7 @@ def erddap_times(ds):
 
 
 def erddap_lat_desc(ds):
-    info = http_get(f"{erddap_server(ds)}/info/{ds}/index.csv").decode()
+    info = erddap_get(f"{erddap_server(ds)}/info/{ds}/index.csv", tries=2, timeout=60).decode()
     for line in info.split("\n"):
         if line.startswith("dimension,latitude,"):
             return "averageSpacing=-" in line
@@ -135,7 +204,7 @@ def erddap_grid(ds, var, t, stride, workdir, has_alt=False, lat_desc=False, extr
     q = ",".join(v + sel for v in (var,) + tuple(extra_vars))
     url = f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}"
     path = os.path.join(workdir, f"{ds}_{t[:10]}.nc")
-    http_get(url, path, timeout=300)
+    erddap_get(url, dest=path, tries=2, timeout=240)
     d = netCDF4.Dataset(path)
     out = {}
     for v in (var,) + tuple(extra_vars):
@@ -149,6 +218,74 @@ def erddap_grid(ds, var, t, stride, workdir, has_alt=False, lat_desc=False, extr
     d.close()
     os.remove(path)
     return out, lat, lon
+
+
+# NOAA STAR THREDDS (same NOAA-20 VIIRS chlorophyll as CoastWatch ERDDAP, read over OPeNDAP)
+THREDDS_CHL = "https://coastwatch.noaa.gov/thredds/dodsC/CoastWatch/VIIRS/n20/chloci/DailyGlobal/WW00"
+THREDDS_CHL_VAR = "chl_oci"
+THREDDS_CHL_LABEL = "NOAA-20 VIIRS chlorophyll 4 km (NOAA STAR THREDDS, CoastWatch ERDDAP unavailable)"
+
+
+THREDDS_HOST = "https://coastwatch.noaa.gov/erddap"  # same machine as the main ERDDAP: share its "down" flag
+
+
+def _with_timeout(fn, secs, *args):
+    """Run fn in a daemon thread; give up after secs (OPeNDAP reads in netCDF4 have no timeout of their own)."""
+    import threading
+    left = _budget_left()
+    if left is not None:
+        secs = max(5, min(secs, left))
+    box = {}
+
+    def run():
+        try:
+            box["v"] = fn(*args)
+        except Exception as e:  # noqa: BLE001
+            box["e"] = e
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(secs)
+    if th.is_alive():
+        _down.add(THREDDS_HOST)
+        raise TimeoutError(f"THREDDS did not answer in {secs:.0f} s")
+    if "e" in box:
+        raise box["e"]
+    return box["v"]
+
+
+def thredds_chl_open():
+    """Open the aggregated daily N20 chlorophyll over OPeNDAP -> dict with times (ISO) and the Florida window."""
+    if _deadline_passed():
+        raise TimeoutError("job time budget used up")
+    if THREDDS_HOST in _down:
+        raise RuntimeError("coastwatch.noaa.gov is down this run")
+    return _with_timeout(_thredds_chl_open, 90)
+
+
+def _thredds_chl_open():
+    d = netCDF4.Dataset(THREDDS_CHL)
+    t = np.asarray(d["time_baseline"][:], "f8")  # seconds since 1970
+    lat = np.asarray(d["rows"][:], "f8")
+    lon = np.asarray(d["cols"][:], "f8")
+    pad = 0.06
+    iy = np.flatnonzero((lat <= NORTH + pad) & (lat >= SOUTH - pad))
+    ix = np.flatnonzero((lon >= WEST - pad) & (lon <= EAST + pad))
+    if not iy.size or not ix.size or not t.size:
+        raise RuntimeError("THREDDS chlorophyll has no Florida window")
+    times = [dt.datetime.fromtimestamp(x, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") for x in t[-12:]]
+    return {"ds": d, "t": t[-12:], "n": len(t), "times": times,
+            "iy": (int(iy[0]), int(iy[-1]) + 1), "ix": (int(ix[0]), int(ix[-1]) + 1),
+            "lat": lat[iy[0]:iy[-1] + 1], "lon": lon[ix[0]:ix[-1] + 1]}
+
+
+def thredds_chl_day(th, t_iso):
+    """One day of THREDDS chlorophyll over the Florida box -> (array, lat, lon)."""
+    if _deadline_passed():
+        raise TimeoutError("job time budget used up")
+    k = th["n"] - len(th["t"]) + th["times"].index(t_iso)
+    (y0, y1), (x0, x1) = th["iy"], th["ix"]
+    a = _with_timeout(lambda: th["ds"][THREDDS_CHL_VAR][k, 0, y0:y1, x0:x1], 120)
+    return np.ma.filled(np.ma.asarray(a, "f4"), np.nan), th["lat"], th["lon"]
 
 
 def regrid_nearest(a, lat, lon, tlat, tlon):
@@ -215,9 +352,18 @@ def goes_list(hours, now):
                 continue
             ts = dt.datetime(int(m.group(1)), 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(
                 days=int(m.group(2)) - 1, hours=int(m.group(3)), minutes=int(m.group(4)))
-            keys.append((ts, k))
-    keys.sort(reverse=True)
-    return keys[:hours]
+            m2 = re.search(r"_e(\d{4})(\d{3})(\d{2})(\d{2})", k)
+            span = (int(m2.group(3)) * 60 + int(m2.group(4))) - (int(m.group(3)) * 60 + int(m.group(4))) if m2 else 0
+            keys.append((ts, span % 1440, k))
+    # one file per start hour: some hours also carry a 10-minute file (Dec 21 2026); keep the
+    # full-hour one, so 12 files really cover 12 hours
+    best = {}
+    for ts, span, k in keys:
+        hr = ts.replace(minute=0)
+        if hr not in best or span > best[hr][1]:
+            best[hr] = (ts, span, k)
+    out = sorted(((ts, k) for ts, span, k in best.values()), reverse=True)
+    return out[:hours]
 
 
 def goes_composite(hours, workdir, now):
@@ -276,17 +422,40 @@ def goes_composite(hours, workdir, now):
 # Gap fill, outlines, fronts
 # ---------------------------------------------------------------------------
 def fill_from(values, times, ref_time, layers):
-    """Fill NaNs in values from (array, epoch_seconds) layers in order; return values, age_hours."""
+    """Fill NaNs in values from (array, epoch_seconds) layers; return values, age_hours.
+
+    Each gap gets the NEWEST reading any layer has for that spot (ties go to the earlier layer).
+    Before Dec 21 2026 layers were applied in list order, so a cloud-free analysis from two days
+    ago (which covers every cell) hid fresher clear readings kept from the last build."""
     v = values.copy()
     t = times.copy()
+    base_ok = np.isfinite(v)  # this pass's own readings are never replaced
     for arr, ts in layers:
         if arr is None:
             continue
-        m = np.isnan(v) & np.isfinite(arr)
-        v[m] = arr[m]
-        t[m] = ts if np.isscalar(ts) else ts[m]
+        lt = np.full(v.shape, ts, "f8") if np.isscalar(ts) else ts
+        # a reading stamped after ref_time (e.g. next day's OLCI for a chlorophyll day) only fills
+        # cells nothing else has; it never wins over a real same-day or older reading
+        later = lt > ref_time
+        newer = np.isfinite(arr) & np.isfinite(lt) & ~base_ok & (
+            np.isnan(v) | (~later & (lt > np.nan_to_num(t, nan=-np.inf))))
+        v[newer] = arr[newer]
+        t[newer] = lt[newer]
     age = np.where(np.isfinite(v), np.clip((ref_time - t) / 3600.0, 0, 254), 255)
     return v, age
+
+
+def fill_stats(age, fresh_hours=3):
+    """Share of the map that is older gap fill, and its median age (hours), for honest labels."""
+    ok = age != 255
+    n = int(ok.sum())
+    if not n:
+        return {}
+    old = ok & (age > fresh_hours)
+    st = {"fresh_pct": round(100.0 * (n - int(old.sum())) / n, 1)}
+    if old.any():
+        st["fill_median_age_h"] = int(np.median(age[old]))
+    return st
 
 
 def outline_geojson(age, lats, lons, fresh_hours):
@@ -427,7 +596,11 @@ def main():
     ap.add_argument("--prev", default="https://samhawkins29.github.io/hotspot-fishing-map/data/sat/",
                     help="live data/sat URL: last build's latest SST is the final gap-fill layer ('' = off)")
     ap.add_argument("--skip", default="", help="comma list: goes,pass,blend,chl,gulfstream")
+    ap.add_argument("--budget-min", type=float, default=0,
+                    help="stop starting new downloads after this many minutes and write what we have (0 = no limit)")
     a = ap.parse_args()
+    global _budget_s
+    _budget_s = a.budget_min * 60 if a.budget_min > 0 else None
     skip = set(filter(None, a.skip.split(",")))
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(a.work, exist_ok=True)
@@ -550,8 +723,10 @@ def main():
                 vf, age = fill_from(g, gt, ref, layers)
                 fills = (["ACSPO"] if pass_days else []) + (
                     [("MUR" if "MUR" in blend_label else "Blended SST")] if blend_days else [])
-                if prev_used and np.isnan(fill_from(g, gt, ref, layers[:-1])[0]).sum() > np.isnan(vf).sum():
-                    fills.append("earlier clear readings (up to 7 days)")
+                if prev_used:
+                    v0, age0 = fill_from(g, gt, ref, layers[:-1])
+                    if (np.isnan(v0) & np.isfinite(vf)).any() or ((age < age0) & (age0 != 255)).any():
+                        fills.append("earlier clear readings (up to 7 days)")
                 goes_label = "NOAA GOES-19 ABI hourly SST (NOAA Open Data on AWS), " + (
                     "gaps filled from " + " and ".join(fills) if fills else "no gap fill this run")
                 latest = vf
@@ -562,7 +737,8 @@ def main():
                     "items": [{"date": newest.strftime("%Y-%m-%d"), "time": newest.strftime("%Y-%m-%dT%H:%M:%SZ"),
                                "file": write(f"{a.out}/sst_latest.bin", enc_sst(vf)),
                                "age": write(f"{a.out}/sst_latest_age.bin", age.astype("u1")),
-                               "outline": "sst_latest_fill.json"}]}
+                               "outline": "sst_latest_fill.json",
+                               **fill_stats(age)}]}
                 json.dump(outline_geojson(age, slat, slon, 3), open(f"{a.out}/sst_latest_fill.json", "w"), separators=(",", ":"))
         except Exception as e:
             err("sst_latest", e)
@@ -618,8 +794,24 @@ def main():
     # ---- Gulf Stream: altimetry currents, edge snapped to the latest SST ----
     if "gulfstream" not in skip:
         try:
-            ds = "noaacwBLENDEDNRTcurrentsDaily"
-            ct = erddap_times(ds)
+            # Main CoastWatch first; when it's empty or down, the same NOAA AOML altimetry currents
+            # from AOML's own ERDDAP (Dec 21 2026: coastwatch.noaa.gov listed no datasets at all).
+            CUR_SOURCES = [("noaacwBLENDEDNRTcurrentsDaily",
+                            "NOAA CoastWatch altimetry currents (noaacwBLENDEDNRTcurrentsDaily, 0.25 deg)"),
+                           ("miamicurrents",
+                            "NOAA AOML near-real-time altimetry currents (miamicurrents, 0.2 deg), used because "
+                            "CoastWatch's copy could not be reached")]
+            ds = ct = cur_label = None
+            for cand, clabel in CUR_SOURCES:
+                try:
+                    ct = erddap_times(cand)
+                    if ct:
+                        ds, cur_label = cand, clabel
+                        break
+                except Exception as e:  # noqa: BLE001
+                    err(f"gulfstream {cand}", e)
+            if ds is None:
+                raise RuntimeError("no currents dataset reachable")
             got = None
             for t in reversed(ct[-3:]):  # newest day that downloads cleanly
                 try:
@@ -628,7 +820,7 @@ def main():
                     lo = f"[({WEST - pad}):1:({EAST + pad})]"
                     q = ",".join(f"{v}[({t})]{la}{lo}" for v in ("u_current", "v_current"))
                     path = os.path.join(a.work, "currents.nc")
-                    http_get(f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}", path, timeout=300)
+                    erddap_get(f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}", dest=path, tries=2, timeout=120)
                     d = netCDF4.Dataset(path)
                     u = np.ma.filled(d["u_current"][:].astype("f8"), np.nan).reshape(d["u_current"].shape[-2:])
                     v = np.ma.filled(d["v_current"][:].astype("f8"), np.nan).reshape(d["v_current"].shape[-2:])
@@ -649,7 +841,7 @@ def main():
             json.dump(fc, open(f"{a.out}/gulfstream_latest.json", "w"), separators=(",", ":"))
             manifest["products"]["gulfstream"] = {
                 "label": "Gulf Stream", "kind": "gulfstream",
-                "source": "NOAA CoastWatch altimetry currents (noaacwBLENDEDNRTcurrentsDaily, 0.25 deg) with the edge snapped to the latest satellite SST",
+                "source": f"{cur_label} with the edge snapped to the latest satellite SST",
                 "items": [{"file": "gulfstream_latest.json", "date": t[:10], "time": t, "sst_time": sit.get("time"), **st}]}
             log("gulfstream", t, st)
         except Exception as e:
@@ -674,9 +866,22 @@ def main():
                         ds, stride, label, times = cand, cstride, clabel, ct
                 except Exception as e:
                     err(f"chl_{cand}", e)
+            # The same NOAA-20 chlorophyll from NOAA STAR's THREDDS server, which kept running while
+            # the CoastWatch ERDDAP listed no datasets (Dec 18-21 2026). Used when ERDDAP has nothing
+            # or is more than a day behind it. (NASA Aqua MODIS on coastwatch.pfeg was tried and
+            # had almost no Florida coverage in Dec 2026, so it is not used.)
+            th = None
+            erddap_behind = times is None or (now - time_key(times[-1])).total_seconds() > 36 * 3600
+            if erddap_behind:  # only touch THREDDS when ERDDAP has nothing recent
+                try:
+                    th = thredds_chl_open()
+                    if times is None or time_key(th["times"][-1]).timestamp() > time_key(times[-1]).timestamp() + 86400:
+                        ds, label, times = "thredds", THREDDS_CHL_LABEL, th["times"]
+                except Exception as e:  # noqa: BLE001
+                    err("chl_thredds", e)
             if ds is None:
                 raise RuntimeError("no chlorophyll dataset reachable")
-            desc = erddap_lat_desc(ds)
+            desc = erddap_lat_desc(ds) if ds != "thredds" else None
             log("chl source", ds, "newest", times[-1])
             # one entry per calendar day (newest pass of the day)
             byday = {}
@@ -686,11 +891,19 @@ def main():
             chl_days = []
             for day in days:
                 t = byday[day]
-                got, lat, lon = erddap_grid(ds, "chlor_a", t, stride, a.work, has_alt=True, lat_desc=desc)
-                c, _ = got["chlor_a"]
+                if ds == "thredds":
+                    c, lat, lon = thredds_chl_day(th, t)
+                else:
+                    got, lat, lon = erddap_grid(ds, "chlor_a", t, stride, a.work, has_alt=True, lat_desc=desc)
+                    c, _ = got["chlor_a"]
                 c = np.where((c > 0.001) & (c < 100), c, np.nan)
                 chl_days.append((t, regrid_nearest(c, lat, lon, clat, clon)))
                 log("Chl", ds, t, int(np.isfinite(chl_days[-1][1]).sum()))
+            if th:
+                try:
+                    th["ds"].close()
+                except Exception:  # noqa: BLE001
+                    pass
             olci = None
             for ds2 in ("noaacwS3AOLCIchlaDaily", "noaacwS3BOLCIchlaDaily"):
                 try:
@@ -717,7 +930,8 @@ def main():
                 json.dump(outline_geojson(age, clat, clon, 12), open(f"{a.out}/chl_{tag}_fill.json", "w"), separators=(",", ":"))
                 last_chl = vf
             manifest["products"]["chl"] = {"label": "Chlorophyll", "kind": "chl", "items": items,
-                                           "source": f"{label} ({ds}), gaps from earlier passes and Sentinel-3 OLCI"}
+                                           "source": f"{label}{'' if ds == 'thredds' else f' ({ds})'}, gaps from earlier passes"
+                                                     + (" and Sentinel-3 OLCI" if olci else "")}
             # chlorophyll edges for hot spots
             km = CHL_STEP * 111.32
             g50c, gsatc = thresholds(fd["thresholds_chl_decades_per_km"], km)
