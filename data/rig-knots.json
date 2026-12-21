@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "7ab5730",
+  "commit": "450a79b",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book (data/knots.json) by tools/import_rigbook.py. Drawings: 200 x 200 box, rod end at top; colors a = main line, b = tag end or leader, w = wire.",
