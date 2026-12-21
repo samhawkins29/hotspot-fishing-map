@@ -18,7 +18,7 @@ import { modMult, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS } from './hotspots.js';
-import { rulesBlock } from './fishrules.js';
+import { rulesFold } from './fishrules.js';
 
 const LAYER_ID = 'inshore';
 export const INSHORE_MIN_ZOOM = 9;
@@ -486,10 +486,14 @@ export async function initInshore(map, opts) {
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
-      if (r.params.why.length) h += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
-      h += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      h += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
-      h += rulesBlock(id, r.region);
+      // same layout as the offshore card: lead in view, the rest folded (docs/CARDS.md)
+      let more = '';
+      if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
+      more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
+      more += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
+      h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
+      if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
+      h += rulesFold(id, r.region);
       h += '</div>';
     }
     const links = (rules.regulations_reminder?.links || []).slice(0, 2);
@@ -506,7 +510,6 @@ export async function initInshore(map, opts) {
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
     return h;
   }
 

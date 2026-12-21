@@ -570,7 +570,7 @@ export function initSatellite(map, opts = {}) {
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
     valueAt(lon, lat) {
-      const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
+      const out = { sstF: null, sstAgeH: null, sstFilled: false, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {
         const i = cellIndex(state.sst.grid, lon, lat);
         if (i >= 0) {
@@ -580,6 +580,7 @@ export function initSatellite(map, opts = {}) {
             const itemAgeH = (Date.now() - Date.parse(state.sst.item.time)) / 3600000;
             const a = state.sst.age ? state.sst.age[i] : 0;
             out.sstAgeH = a === 255 ? null : Math.round(itemAgeH + a);
+            out.sstFilled = a > 0 && a !== 255; // cloudy here: this spot's reading is older than the image
             out.sstProduct = SST_NAMES[state.sst.productId];
             out.sstDate = state.sst.item.date;
           }

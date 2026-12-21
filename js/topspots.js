@@ -168,6 +168,7 @@ export function initTopSpots(map, opts) {
       <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
     if (open) {
+      h += '<p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>';
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       const c0 = map.getCenter();
@@ -192,10 +193,13 @@ export function initTopSpots(map, opts) {
     cardEl.innerHTML = h;
   }
 
+  // You opened the list: tell the card rules (js/cards.js) so cards that would cover it fold away
+  const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'top-card' } }));
+
   cardEl?.addEventListener('click', (e) => {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
-    if (e.target.closest('.ts-show')) { open = true; setHidden(false); return; }
-    if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); return; }
+    if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
+    if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
     if (e.target.closest('.ts-refresh')) { pickVisible(true); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;
@@ -236,5 +240,10 @@ export function initTopSpots(map, opts) {
   // inshore spots arrive when zoomed into a bay: they belong to the view on screen
   opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(!shown.length || !moved()); else renderCard(); });
 
-  return { update, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; } };
+  return {
+    update, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; },
+    // fold to the title line or open the list again, without closing the card (used by js/cards.js)
+    get isOpen() { return !!cardEl && !cardEl.hidden && open && !hidden; },
+    setOpen(v) { if (open !== !!v) { open = !!v; renderCard(); } },
+  };
 }

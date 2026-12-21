@@ -65,6 +65,15 @@ button { font: inherit; }
   padding: 8px 16px 14px; box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
 }
 .sheet .close-btn { position: sticky; float: right; top: 0; }
+/* Tap card: never taller than about 60% of the screen, so the spot you tapped stays in sight (js/cards.js pans
+   the map up if the card would cover it). Beside an open Layers or Search panel when there is room. */
+#info-sheet { max-height: min(calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)), 60vh); }
+#top-card.under-tap, #route-card.under-tap { visibility: hidden; }
+/* Open data credits (tap ⓘ) sit above the bottom cards so the ⓘ stays tappable to fold them again */
+.maplibregl-ctrl-bottom-right:has(.maplibregl-compact-show), .maplibregl-ctrl-bottom-left:has(.maplibregl-compact-show) { z-index: 6; }
+body.tap-beside #info-sheet {
+  left: calc(var(--side-w) + (100% - var(--side-w)) / 2); width: min(40em, calc(100% - var(--side-w) - 16px));
+}
 .sheet h3 { margin: 10px 0 4px; font-size: 1.1rem; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0; }
 .kv dt { color: var(--muted); }
@@ -169,6 +178,8 @@ button { font: inherit; }
 .vw-on { font-size: .8rem; font-weight: 800; color: var(--accent); }
 .vw-why { font-size: .88rem; }
 .vw-what { font-size: .8rem; color: var(--muted); }
+/* preset cards: the list of layers a view turns on shows only on the view that is on (keeps the cards short) */
+.vw-card[data-preset]:not(.is-on) .vw-what { display: none; }
 .vw-mine-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .vw-mine-row { display: flex; gap: 8px; align-items: stretch; }
 .vw-mine-row .vw-card { flex: 1; }
@@ -182,6 +193,7 @@ button { font: inherit; }
 .vw-toast {
   position: absolute; z-index: 8; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 12px);
   display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; max-width: calc(100% - var(--rail-w) - 16px);
+  width: max-content; max-width: min(44em, calc(100% - var(--rail-w) - 16px)); /* centered with translateX: without width it shrinks to half the screen and wraps word by word */
   background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); font-weight: 600;
 }
 .vw-toast[hidden] { display: none; }
@@ -219,3 +231,4 @@ button { font: inherit; }
 .rp-busy, .rp-none { padding: 8px 0; font-weight: var(--weight-strong); }
 .rp-foot { margin-top: 12px; }
 .rp-banner span { flex: 1; }
+body.sheet-open .rp-banner { display: none; }

@@ -47,6 +47,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
 | [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md) | Today card (NWS marine forecast, go / no-go guide), Go To, man overboard, anchor alarm, share by link, first-run tips |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
+| [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
@@ -65,7 +66,7 @@ index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, t
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
+           cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night)
 css/       app.css, panel.css, route.css, satellite.css

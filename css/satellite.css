@@ -24,6 +24,17 @@
 .sat-range button { min-height: var(--touch-sm, 44px); padding: 0 14px; border-radius: 8px; border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; }
 .sat-note { margin: 4px 0; font-size: .85rem; color: var(--text-2); }
 
+/* Fold under "Sea surface temperature" in Layers: legend, dates, color range. Tap the header to hide or show. */
+.sat-fold { margin: 2px 0 8px var(--sp-indent, 48px); border-left: 3px solid var(--border); padding-left: 10px; }
+.sat-fold > summary {
+  list-style: none; min-height: var(--sp-touch, 48px); display: flex; align-items: center; gap: 8px; cursor: pointer;
+  font-weight: 700; color: var(--text); user-select: none;
+}
+.sat-fold > summary::-webkit-details-marker { display: none; }
+.sat-fold > summary::after { content: '▾'; margin-left: auto; padding: 0 8px; color: var(--muted); }
+.sat-fold:not([open]) > summary::after { content: '▸'; }
+.sat-fold-body { padding-bottom: 4px; }
+
 /* On-map age badge */
 .sat-badge {
   position: absolute; z-index: 4; left: calc(var(--rail-w) + (100% - var(--rail-w) - var(--ro-w)) / 2); transform: translateX(-50%);
