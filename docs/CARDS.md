@@ -51,12 +51,12 @@ The tap card is never taller than 60% of the screen; the rest scrolls inside it.
 
 ## Tap card contents
 
-The fish part of the tap card leads with the score, "Why here" and "Holding it back". Warnings (cold stress, red tide,
-closed area, closed season when planning another month) stay in view. Everything else folds:
+The fish part of the tap card (offshore and inshore fish alike) leads with the score, "Why here" and "Holding it back". Warnings (cold stress, red tide,
+closed area, closed season when planning another month, permit notes such as the HMS permit for wahoo) stay in view. Everything else folds:
 **Season, food and how to fish** (nearest structure, season story, notes, forage, method, release, caveats, and what the
-confidence level means) and **Rules: size, bag, season**, whose title still shows *Open now* or *Closed now: release only*.
-The FWC/NOAA confirm line stays at the bottom of the card. Under clouds the water temp line says "cloudy here, reading from
-29 h ago" so it doesn't look like it disagrees with the top label.
+confidence level means) and **Rules: size, bag, season**, whose title still shows *Open now*, *Closed now: release only* or *State and federal waters differ* (same checks as the block inside, `rulesStatus` in js/fishrules.js).
+The FWC/NOAA confirm line stays at the bottom of the card. Under clouds the water temp line says "cloudy here, last clear
+reading 29 h ago" so it doesn't look like it disagrees with the top label.
 
 ## Water temp legend
 

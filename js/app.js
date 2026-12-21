@@ -1351,7 +1351,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
-  const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, reading from ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
+  const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, last clear reading ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>`
     : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)

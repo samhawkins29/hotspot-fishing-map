@@ -69,6 +69,8 @@ button { font: inherit; }
    the map up if the card would cover it). Beside an open Layers or Search panel when there is room. */
 #info-sheet { max-height: min(calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)), 60vh); }
 #top-card.under-tap, #route-card.under-tap { visibility: hidden; }
+/* Open data credits (tap ⓘ) sit above the bottom cards so the ⓘ stays tappable to fold them again */
+.maplibregl-ctrl-bottom-right:has(.maplibregl-compact-show), .maplibregl-ctrl-bottom-left:has(.maplibregl-compact-show) { z-index: 6; }
 body.tap-beside #info-sheet {
   left: calc(var(--side-w) + (100% - var(--side-w)) / 2); width: min(40em, calc(100% - var(--side-w) - 16px));
 }
@@ -179,7 +181,7 @@ body.tap-beside #info-sheet {
 .vw-toast {
   position: absolute; z-index: 8; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 12px);
   display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; max-width: calc(100% - var(--rail-w) - 16px);
-  width: max-content; /* centered with translateX: without this it shrinks to half the screen and wraps word by word */
+  width: max-content; max-width: min(44em, calc(100% - var(--rail-w) - 16px)); /* centered with translateX: without width it shrinks to half the screen and wraps word by word */
   background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); font-weight: 600;
 }
 .vw-toast[hidden] { display: none; }

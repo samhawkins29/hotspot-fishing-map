@@ -14,7 +14,7 @@ import { GRID, compileRules, regionOf, packStructures, explainParts, confName } 
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
-import { rulesBlock, closedNow } from './fishrules.js';
+import { rulesBlock, rulesFold } from './fishrules.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -213,14 +213,6 @@ export async function initHotspots(map, opts = {}) {
     const raw = sp.raw;
     return (raw.regulatory_note ? `<p class="hs-reg">${esc(raw.regulatory_note)}</p>` : '') + rulesBlock(sp.id, region);
   }
-  // Rules folded under one line that still says open or closed today
-  function rulesFold(sp, region) {
-    const body = speciesCardRules(sp, region);
-    if (!body) return '';
-    const c = closedNow(sp.id, region);
-    const st = c === true ? '<span class="hs-closed">Closed now: release only</span>' : c === false ? '<span class="hs-open">Open now</span>' : '';
-    return `<details class="hs-more hs-rules-fold"><summary>Rules: size, bag, season ${st}</summary>${body}</details>`;
-  }
   function speciesCardExtras(sp, region, month, cold = false) {
     return speciesCardInfo(sp, region, month, cold) + speciesCardRules(sp, region);
   }
@@ -275,7 +267,9 @@ export async function initHotspots(map, opts = {}) {
       const confKey = String(p.confidence || '').toLowerCase();
       if (CONF_TEXT[confKey]) more += `<p class="hs-small">${esc(CONF_TEXT[confKey])}</p>`;
       if (more) h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
-      h += rulesFold(sp, res.region);
+      // permit notes (e.g. HMS permit for wahoo) stay in view; the size/bag/season block folds
+      if (sp.raw.regulatory_note) h += `<p class="hs-reg">${esc(sp.raw.regulatory_note)}</p>`;
+      h += rulesFold(sp.id, res.region);
       h += '</div>';
     }
     for (const sp of info) {
