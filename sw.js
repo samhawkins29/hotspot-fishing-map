@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v50-rigart-1';
+const VERSION = 'v52-knots-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -98,6 +98,7 @@ const CORE_DATA = [
   'data/ramps-sea.bin',
   'data/tackle.json',
   'data/rig-parts.json',
+  'data/rig-knots.json',
   'data/guides/index.json',
   'data/guides/live-bait.json',
   'data/guides/fishing-styles.json',

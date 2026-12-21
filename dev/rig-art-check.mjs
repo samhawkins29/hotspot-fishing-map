@@ -12,8 +12,11 @@
 //   sliding sinkers have something below them; a main line is at the top
 // - size ladders (light -> heavy) never step down in hook size or leader strength
 // - no size, bag or season limits in the part text
+// - knot guides (data/rig-knots.json): each has steps with drawings and sources, every piece kind is drawable,
+//   every step draws; named knots/crimps in the rigs open the right guide; clips never get one; a suggested guide for
+//   an unnamed knot is never a line-to-line knot at a hook or a knot on cable
 import { readFileSync } from 'node:fs';
-import { rigArtHTML, setRigParts, explainPart, explainJoint, hookScale } from '../js/rig-art.js';
+import { rigArtHTML, setRigParts, setRigKnots, knotFor, knotStepSVG, explainPart, explainJoint, hookScale } from '../js/rig-art.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const tackle = read('data/tackle.json');
@@ -21,6 +24,8 @@ const book = read('data/rigbook.json');
 const parts = read('data/rig-parts.json');
 const sizing = read('data/rig-sizing.json');
 setRigParts(parts);
+const knotsData = read('data/rig-knots.json');
+setRigKnots(knotsData);
 let fails = 0, warns = 0;
 const fail = (m) => { fails++; console.log('FAIL', m); };
 // Rig Book rigs are Samuel's curated copy: a mismatch there is reported (fix it in the Rig Book), not a failure here
@@ -161,6 +166,49 @@ for (const id of LADDERS) {
     prevHook = hook; prevLeader = leader || prevLeader;
   }
 }
+
+// ---- knot guides ----
+const PIECES = new Set(['line', 'coil', 'spiral', 'twist', 'knot', 'eye', 'hook', 'sleeve', 'press', 'blob', 'bobbin', 'sinker', 'arrow', 'text']);
+walk(knotsData, 'rig-knots');
+for (const k of knotsData.knots) {
+  if (!k.id || !k.name || !k.steps?.length) fail(`knot ${k.id}: needs id, name, steps`);
+  if (!k.sources?.length || k.sources.some((s) => !/^https:\/\//.test(s.url || ''))) fail(`knot ${k.id}: needs https sources`);
+  k.steps.forEach((st, i) => {
+    if (!st.text) fail(`knot ${k.id} step ${i + 1}: no text`);
+    if (!st.art?.length) fail(`knot ${k.id} step ${i + 1}: no drawing`);
+    for (const a of st.art || []) if (!PIECES.has(a.k)) fail(`knot ${k.id} step ${i + 1}: unknown piece ${a.k}`);
+    const svg = knotStepSVG(k, i);
+    if (/NaN|undefined/.test(svg)) fail(`knot ${k.id} step ${i + 1}: bad numbers in drawing`);
+  });
+}
+// every joint in every drawing: what guide opens, and is it sensible?
+const kcount = {}; let tieNamed = 0, tieSuggested = 0, joints = 0;
+const NAMED_EXPECT = [[/bimini/i, 'bimini-twist'], [/haywire/i, 'haywire-twist'], [/\bfg knot/i, 'fg-knot'], [/palomar/i, 'palomar'], [/snell/i, 'snell'], [/dropper loop/i, 'dropper-loop']];
+const knotWalk = (ps, cs, at, isBranch = false) => {
+  cs.forEach((c, i) => {
+    joints++;
+    const f = knotFor(c, ps[i], ps[i + 1]);
+    if (c?.type === 'clip' && f) fail(`${at} joint ${i}: a clip got a knot guide`);
+    if (!f) return;
+    kcount[f.knot.id] = (kcount[f.knot.id] || 0) + 1;
+    if (f.suggested) {
+      tieSuggested++;
+      const lines = [ps[i], ps[i + 1]].filter((p) => LINES.has(p?.type) || p?.type === 'bimini-loop').length;
+      if (f.knot.id === 'uni-to-uni' && lines < 2) fail(`${at} joint ${i}: line-to-line knot suggested where one side is not a line`);
+      if ([ps[i], ps[i + 1]].some((p) => p?.type === 'dropper-loop')) fail(`${at} joint ${i}: guide suggested at a dropper loop`);
+      if (f.knot.id === 'uni-knot' && lines === 2) fail(`${at} joint ${i}: hook knot suggested between two lines`);
+      if (f.knot.id !== 'crimp' && f.knot.id !== 'haywire-twist' && [ps[i], ps[i + 1]].some((p) => p?.type === 'wire')) fail(`${at} joint ${i}: knot suggested on wire`);
+    } else {
+      tieNamed++;
+      for (const [re, id] of NAMED_EXPECT) if (re.test(c?.name || '') && !/\(or /i.test(c.name) && f.knot.id !== id && c.name.search(re) === 0) fail(`${at} joint ${i}: "${c.name}" opened ${f.knot.id}`);
+    }
+  });
+  // a branch's first connection joins the part it hangs from to the branch's first part
+  if (!isBranch) ps.forEach((p, i) => { if (p.branch) knotWalk([p, ...p.branch.parts], p.branch.connections || [], `${at} branch ${i}`, true); });
+};
+for (const [id, r] of Object.entries(tackle.rigs)) for (const a of (r.sizes?.length ? r.sizes.map((s) => s.art) : [r.art])) knotWalk(a.parts, a.connections, `tackle ${id}`);
+for (const r of book.rigs) knotWalk(r.parts, r.connections, `rigbook ${r.id}`);
+console.log(`knots: ${knotsData.knots.length} guides; ${joints} joints, ${tieNamed} open the named guide, ${tieSuggested} get a suggested one (${Object.entries(kcount).map(([k, v]) => `${k} ${v}`).join(', ')})`);
 
 const types = new Set([...Object.values(tackle.rigs).flatMap((r) => (r.sizes?.length ? r.sizes.map((s) => s.art) : [r.art])), ...book.rigs].flatMap((a) => allParts(a).map((p) => p.type)));
 console.log(`rig art: ${drawn} drawings checked (${Object.keys(tackle.rigs).length} trip prep rigs incl. size sets, ${book.rigs.length} Rig Book rigs), ${types.size} part types, ${Object.keys(parts.types).length} explained`);

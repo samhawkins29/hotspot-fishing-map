@@ -93,6 +93,8 @@ Sportsman, Sport Fishing, Salt Strong and captain articles), shown with each rig
 copied. Its swivel and crimp-sleeve charts (each row cites a maker or Saltwater Sportsman page) are copied to
 `data/rig-sizing.json` and used to match hardware to the line in trip prep rig sizes. The tap-a-part explanations in
 `data/rig-parts.json` cite FWC's fishing basics, gear rules and shark pages, FWRI, Florida Sportsman and In The Spread.
+The Rig Book's knot guides (`data/knots.json`: steps drawn as simple vector pieces, each knot with its own source links
+to public knot guides) are copied to `data/rig-knots.json` for the "How to tie" fold-out.
 
 ## Credits
 

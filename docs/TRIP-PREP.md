@@ -126,6 +126,17 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   down in hook or leader, or limit text. Rig Book rigs are Samuel's curated copy, so a mismatch there is printed as
   "RIG BOOK ..." to fix in the Rig Book, not a failure. Dev page: `dev/rig-art.html` shows every drawing with a theme
   switch.
+- **How to tie:** the card for a knot or crimp has a fold-out with the Rig Book's step-by-step knot drawings
+  (`data/rig-knots.json`, 18 knots, copied from the Rig Book's `data/knots.json` by `tools/import_rigbook.py`; each
+  knot lists its sources: Animated Knots, NetKnots, Take Me Fishing, AFTCO, Salt Water Sportsman...). The guide is
+  picked the way the Rig Book picks it (`knotFor` in `js/rig-art.js`): a named knot (or its earliest match word, so
+  "FG knot (or PR knot)" opens the FG knot), "tied in line" next to a dropper loop, and an unnamed crimp opens the
+  crimp guide. Clips, snaps and split rings never get one. Where the rig doesn't name the knot, the card offers one
+  that works there and says so: a haywire twist for single-strand wire to a hook, swivel, lure or jig eye, a
+  uni-to-uni between two lines, and a uni knot to anything with an eye. Nothing is suggested at a dropper loop (the
+  loop is the knot), on cable (crimped), or for mono or braid to wire (an Albright; no drawing yet). Drawing colors
+  use the `--ra-*` theme tokens (main line = mono color, tag end or leader = braid color). The check makes sure every
+  step draws, every knot has https sources, clips never get a guide and no suggestion lands somewhere it doesn't fit.
 
 ## How-to guides
 

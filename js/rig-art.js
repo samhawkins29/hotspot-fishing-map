@@ -13,6 +13,10 @@
 // Colors come from the --ra-* theme tokens in css/theme.css (Day, Night and Sunlight), so the drawing follows the theme.
 //
 // bindRigArt(root, { onSize(key, sizeId) }) wires taps once per container. Works offline once the files are cached.
+//
+// Knots: a knot or crimp card also has "How to tie" with the Rig Book's step drawings (data/rig-knots.json, copied by
+// tools/import_rigbook.py). knotFor() picks the guide the way the Rig Book does (named knot, earliest match word,
+// "tied in line" dropper loop, clips never); a knot the rig doesn't name gets one knot that works there, labeled so.
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -28,6 +32,19 @@ export function loadRigParts() {
 }
 /** For Node checks: use already-loaded part text. */
 export function setRigParts(j) { PARTS = j; partsP = Promise.resolve(j); }
+
+let knotsP = null, KNOTS = null;
+/** Load the knot guides (data/rig-knots.json) once. Optional: without them the card just has no "How to tie". */
+export function loadRigKnots() {
+  if (!knotsP) {
+    knotsP = fetch('data/rig-knots.json').then((r) => { if (!r.ok) throw new Error('rig-knots ' + r.status); return r.json(); })
+      .then((j) => { KNOTS = j.knots || []; return KNOTS; })
+      .catch((e) => { knotsP = null; throw e; });
+  }
+  return knotsP;
+}
+/** For Node checks: use already-loaded knot guides. */
+export function setRigKnots(j) { KNOTS = j.knots || []; knotsP = Promise.resolve(KNOTS); }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Layout (SVG units; the drawing scales to the width it is given)
@@ -282,6 +299,107 @@ export function explainJoint(c) {
   return { name: c?.name && !/^(knot|crimp|loop)$/i.test(c.name) ? c.name : e.name, what: e.what, why: e.why, tip: (!named && base.tip) || '', src: e.src || [] };
 }
 
+// ---- Knot guides ("How to tie") ----
+const LINE_LIKE = new Set([...LINE_TYPES, 'bimini-loop']);
+const EYED = new Set(['hook', 'swivel', 'snap-swivel', 'three-way-swivel', 'lure', 'jig']);
+const isWire = (p) => p?.type === 'wire' && !/cable|multi[- ]?strand|stranded|7x7|49[- ]strand/i.test(`${p.label || ''} ${p.size || ''}`);
+// A knot the rig doesn't name ("Knot", "Hook knot (not specified)", no name at all)
+const GENERIC = /^(knot|hook knot|swivel knot|leader knot|leader-to-swivel knot|leader knot to swivel|line-to-leader knot)\b|not specified|not named/i;
+
+/**
+ * Which knot guide fits this connection? above/below are the parts it joins.
+ * Returns { knot, suggested } or null. suggested = the rig doesn't name the knot; this is one that works there.
+ */
+export function knotFor(c, above, below) {
+  if (!KNOTS || !c || c.type === 'clip') return null;
+  const get = (id) => KNOTS.find((k) => k.id === id) || null;
+  if (c.knot) { const k = get(c.knot); return k && { knot: k, suggested: false }; }
+  const name = String(c.name || '').toLowerCase();
+  let best = null, at = Infinity;
+  if (name) for (const k of KNOTS) for (const m of k.match || []) { const i = name.indexOf(m); if (i >= 0 && i < at) { best = k; at = i; } }
+  if (best) return { knot: best, suggested: false };
+  if (name === 'tied in line') {
+    const loop = [above, below].find((p) => p?.type === 'dropper-loop');
+    if (loop && !/floss/i.test(`${loop.label || ''} ${loop.notes || ''}`)) return { knot: get('dropper-loop'), suggested: false };
+  }
+  if (c.type === 'crimp') { const k = get('crimp'); return k && { knot: k, suggested: !name }; }
+  if (c.type !== 'knot' || (name && !GENERIC.test(name))) return null;
+  // Unnamed knot: single-strand wire gets a haywire twist; two lines get a uni-to-uni; anything else (hook, swivel,
+  // lure, sinker eye) a uni knot, the one knot FWC names as good for braid and that works in mono and fluorocarbon.
+  // Mono or braid to wire has no drawn guide (that is an Albright), so nothing is suggested there. Wire gets a haywire
+  // only to a hook, swivel, lure or jig eye.
+  // A dropper loop is itself the knot (its row above opens the dropper loop guide); how the hook goes on varies.
+  if ([above, below].some((p) => p?.type === 'dropper-loop')) return null;
+  const wa = isWire(above), wb = isWire(below);
+  if (wa || wb) {
+    if (!EYED.has((wa ? below : above)?.type)) return null;
+    const k = get('haywire-twist'); return k && { knot: k, suggested: true };
+  }
+  if ([above, below].some((p) => p?.type === 'wire')) return null;   // cable: crimped, not knotted
+  const k = get(LINE_LIKE.has(above?.type) && LINE_LIKE.has(below?.type) ? 'uni-to-uni' : 'uni-knot');
+  return k && { knot: k, suggested: true };
+}
+
+const KC = { a: 'rk-a', b: 'rk-b', w: 'rk-w' };
+const kc = (c) => KC[c] || 'rk-a';
+const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const strand = (c, d) => `<path class="rk-under" d="${esc(d)}"/><path class="${kc(c)}" d="${esc(d)}"/>`;
+function knotPiece(p, mk) {
+  const x = num(p.x), y = num(p.y);
+  switch (p.k) {
+    case 'line': return strand(p.c, p.d);
+    case 'coil': case 'spiral': {
+      const n = Math.max(1, num(p.n)), y1 = num(p.y1), step = (num(p.y2) - y1) / n, w = num(p.w) || 14;
+      let d = p.k === 'coil' ? '' : `M${x} ${y1}`;
+      for (let i = 0; i < n; i++) {
+        const yy = y1 + i * step;
+        d += p.k === 'coil' ? `M${x - w} ${yy + step * 0.1} L${x + w} ${yy + step * 0.9} `
+          : ` Q${x + w * 1.4} ${yy + step * 0.25} ${x} ${yy + step * 0.5} Q${x - w * 1.4} ${yy + step * 0.75} ${x} ${yy + step}`;
+      }
+      return strand(p.c, d);
+    }
+    case 'twist': {
+      const n = Math.max(1, num(p.n)), y1 = num(p.y1), len = num(p.y2) - y1, w = num(p.w) || 8, pts = 6 * n;
+      let d1 = '', d2 = '';
+      for (let i = 0; i <= pts; i++) {
+        const yy = (y1 + (len * i) / pts).toFixed(1), sn = Math.sin((Math.PI * n * i) / pts) * w;
+        d1 += `${i ? ' L' : 'M'}${(x + sn).toFixed(1)} ${yy}`;
+        d2 += `${i ? ' L' : 'M'}${(x - sn).toFixed(1)} ${yy}`;
+      }
+      return strand(p.c1, d1) + strand(p.c2, d2);
+    }
+    case 'knot': return `<circle class="rk-under" cx="${x}" cy="${y}" r="${num(p.r)}"/><circle class="${kc(p.c)}" cx="${x}" cy="${y}" r="${num(p.r)}"/>`;
+    case 'eye': return `<circle class="rk-metal" cx="${x}" cy="${y}" r="${num(p.r) || 9}"/>`;
+    case 'hook': return `<path class="rk-hook" d="M${x} ${y + 8} V${y + 70} C${x} ${y + 100} ${x + 40} ${y + 100} ${x + 40} ${y + 70} V${y + 56} L${x + 32} ${y + 64}"/>`;
+    case 'sleeve': { const w = num(p.w) || 22, h = num(p.h) || 40; return `<rect class="rk-metal rk-fill" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="4"/>`; }
+    case 'press': return `<path class="rk-arrow-solid" d="M${x - 32} ${y} l10 -6 v12 z M${x + 32} ${y} l-10 -6 v12 z"/><path class="rk-arrow" d="M${x - 40} ${y} H${x - 20} M${x + 40} ${y} H${x + 20}"/>`;
+    case 'blob': return `<circle class="rk-a rk-solid" cx="${x}" cy="${y}" r="5"/>`;
+    case 'bobbin': return `<rect class="rk-metal" x="${x - 12}" y="${y - 20}" width="24" height="40" rx="6"/><path class="rk-b" d="M${x - 12} ${y - 8} H${x + 12} M${x - 12} ${y} H${x + 12} M${x - 12} ${y + 8} H${x + 12}"/>`;
+    case 'sinker': return `<path class="rk-metal rk-fill" d="M${x} ${y - 18} C${x + 16} ${y - 4} ${x + 16} ${y + 22} ${x} ${y + 22} C${x - 16} ${y + 22} ${x - 16} ${y - 4} ${x} ${y - 18} Z"/>`;
+    case 'arrow': return `<path class="rk-arrow" marker-end="url(#${mk})" d="${esc(p.d)}"/>`;
+    case 'text': return `<text class="rk-text" x="${x}" y="${y}" text-anchor="middle">${esc(p.t)}</text>`;
+    default: return '';
+  }
+}
+let kseq = 0;
+/** SVG for one knot step (i is 0-based). Colors follow the --ra-* theme tokens. */
+export function knotStepSVG(knot, i) {
+  const st = knot.steps[i], mk = `rk-head-${++kseq}`;
+  return `<svg class="rk-svg" viewBox="0 0 200 200" role="img" aria-label="${esc(knot.name)}, step ${i + 1}"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="rk-arrow-solid"/></marker></defs>${(st.art || []).map((p) => knotPiece(p, mk)).join('')}</svg>`;
+}
+/** The "How to tie" fold-out for a knot guide. */
+function tieHTML(f) {
+  const k = f.knot;
+  const steps = k.steps.map((st, i) => `<li><div class="rk-pic">${knotStepSVG(k, i)}</div><p><b>${i + 1}.</b> ${esc(st.text)}</p></li>`).join('');
+  const src = (k.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ');
+  return `<details class="ra-tie"><summary>How to tie${f.suggested ? ' (one that works here)' : ''}: ${esc(k.name)} <span class="ra-tie-n">(${k.steps.length} steps)</span></summary>
+    ${f.suggested ? `<p class="ra-note">The rig doesn't name this knot. The ${esc(k.name.toLowerCase())} is a common, reliable choice for this joint; use the one you trust.</p>` : ''}
+    <p class="rk-key"><span class="rk-key-a">Main line</span><span class="rk-key-b">Tag end or leader</span></p>
+    <ol class="ra-steps">${steps}</ol>
+    ${k.note ? `<p class="ra-tip">${esc(k.note)}</p>` : ''}
+    <p class="ra-src">Drawings from the Rig Book. Sources: ${src}</p></details>`;
+}
+
 function srcLinks(ids, extraUrl) {
   const all = PARTS?.sources || {};
   const items = (ids || []).map((id) => all[id]).filter(Boolean);
@@ -409,7 +527,8 @@ function cardHTML(entry, idx) {
       ${e.why ? `<p><b>Why:</b> ${esc(e.why)}</p>` : ''}
       ${r.c?.notes ? `<p class="ra-note">${esc(r.c.notes)}</p>` : ''}
       ${e.tip ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
-      ${srcLinks(e.src)}`;
+      ${srcLinks(e.src)}
+      ${(() => { const f = knotFor(r.c, r.above, r.below); return f ? tieHTML(f) : ''; })()}`;
   } else {
     const p = r.p, e = explainPart(p);
     const bits = [p.size, p.length].filter(Boolean);
@@ -442,8 +561,9 @@ function select(fig, idx) {
   fig.classList.add('ra-picked');
   fig.querySelectorAll(`[data-ra-row="${idx}"], [data-ra-sel="${idx}"]`).forEach((n) => n.classList.add('on'));
   const show = () => { card.innerHTML = cardHTML(entry, idx); card.hidden = false; };
-  if (PARTS) show();
-  else { card.innerHTML = '<p class="ra-note">Loading…</p>'; card.hidden = false; loadRigParts().then(show).catch(() => { card.innerHTML = '<p class="ra-note">Part notes could not load. Open the app once with signal so it can save them for offline use.</p>'; }); }
+  const ready = PARTS && (KNOTS || entry.rows[idx]?.kind !== 'joint');
+  if (ready) show();
+  else { card.innerHTML = '<p class="ra-note">Loading…</p>'; card.hidden = false; Promise.all([loadRigParts(), loadRigKnots().catch(() => null)]).then(show).catch(() => { card.innerHTML = '<p class="ra-note">Part notes could not load. Open the app once with signal so it can save them for offline use.</p>'; }); }
   // keep the card in view on narrow screens without jumping the page around
   if (card.getBoundingClientRect().top > window.innerHeight - 80 || card.getBoundingClientRect().bottom < 0) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -453,6 +573,7 @@ export function bindRigArt(root, { onSize } = {}) {
   if (!root || root.dataset.raBound) return;
   root.dataset.raBound = '1';
   loadRigParts().catch(() => {});
+  loadRigKnots().catch(() => {});
   root.addEventListener('click', (e) => {
     const fig = e.target.closest('.ra');
     if (!fig || !root.contains(fig)) return;

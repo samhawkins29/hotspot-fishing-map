@@ -98,6 +98,33 @@ path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
   background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
 .ra-btn:focus-visible, .ra-x:focus-visible, .ra-link:focus-visible { outline: none; box-shadow: var(--focus); }
 
+/* "How to tie" knot steps (drawings from the Rig Book, data/rig-knots.json) */
+.ra-tie { margin-top: 8px; border-top: 1px solid var(--border); }
+.ra-tie > summary { min-height: var(--touch-sm, 44px); display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--link); font-weight: var(--weight-strong); }
+.ra-tie > summary:focus-visible { outline: none; box-shadow: var(--focus); }
+.ra-tie-n { color: var(--text-2); font-weight: 400; font-size: .85rem; }
+.ra-steps { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ra-steps li { margin: 0; }
+.ra-steps p { margin: 4px 0 0; font-size: .9rem; line-height: 1.35; }
+.rk-pic { background: var(--ra-bg); border: 1px solid var(--border); border-radius: 8px; aspect-ratio: 1; }
+.rk-svg { display: block; width: 100%; height: 100%; }
+.rk-svg * { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+.rk-svg .rk-a { stroke: var(--ra-mono); }
+.rk-svg .rk-b { stroke: var(--ra-braid); }
+.rk-svg .rk-w { stroke: var(--ra-wire); }
+.rk-svg .rk-under { stroke: var(--ra-bg); stroke-width: 11; }    /* gap where strands cross */
+.rk-svg .rk-metal { stroke: var(--ra-metal); stroke-width: 4; }
+.rk-svg .rk-hook { stroke: var(--ra-hook); stroke-width: 4; }
+.rk-svg .rk-fill { fill: var(--ra-metal-fill); }
+.rk-svg .rk-solid { fill: var(--ra-mono); }
+.rk-svg .rk-arrow { stroke: var(--ra-fluoro); stroke-width: 3; stroke-dasharray: 6 5; }
+.rk-svg .rk-arrow-solid { fill: var(--ra-fluoro); stroke: none; }
+.rk-svg .rk-text { fill: var(--ra-label); stroke: var(--ra-bg); stroke-width: 5; paint-order: stroke; font-size: 20px; font-weight: 700; font-family: inherit; }
+.rk-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; margin: 4px 0; }
+.rk-key span::before { content: ""; display: inline-block; width: 1.4em; height: .3em; margin-right: .35em; vertical-align: middle; border-radius: 1em; }
+.rk-key-a::before { background: var(--ra-mono); }
+.rk-key-b::before { background: var(--ra-braid); }
+
 @media print {
   .ra-hint, .ra-card, .ra-size select { display: none !important; }
   .ra-svg { max-width: 60mm; border: none; background: none; }
