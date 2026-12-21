@@ -90,7 +90,9 @@ words. No FishTrack, Navionics or divespots content. Details: [TRIP-PREP.md](TRI
 Rig drawings and rig specs in trip prep come from Samuel's own Rig Book app (github.com/samhawkins29/Rig-Book), copied
 into `data/rigbook.json` by `tools/import_rigbook.py`. Its researched rigs carry their own source links (Florida
 Sportsman, Sport Fishing, Salt Strong and captain articles), shown with each rig. The Rig Book's fish photos are not
-copied.
+copied. Its swivel and crimp-sleeve charts (each row cites a maker or Saltwater Sportsman page) are copied to
+`data/rig-sizing.json` and used to match hardware to the line in trip prep rig sizes. The tap-a-part explanations in
+`data/rig-parts.json` cite FWC's fishing basics, gear rules and shark pages, FWRI, Florida Sportsman and In The Spread.
 
 ## Credits
 

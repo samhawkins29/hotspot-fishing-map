@@ -159,12 +159,32 @@
   --muted: var(--text-2);
 }
 
-/* Rig Book drawings (trip prep): the Rig Book's own part colors, the same in every theme, drawn on a dark panel */
-:root {
-  --rig-bg: #05080c; --rig-text: #ffffff; --rig-muted: #b8c4cc;
-  --rig-braid: #ffd400; --rig-mono: #4dfcff; --rig-fluoro: #66ff99; --rig-wire: #e6e6e6; --rig-metal: #ffffff;
-  --rig-lead: #c9d3dc; --rig-bead: #ff5c8a; --rig-hook: #ff9e3d; --rig-cord: #ffd9a0; --rig-jig: #ff5cf0;
-  --rig-lure: #ff7b5c; --rig-light: #fff36b; --rig-knot: #ffffff; --rig-float: #ff6b6b;
+/* Rig drawings (js/rig-art.js, css/rig-art.css): one color per kind of part, tuned per theme.
+   Day: dark, saturated strokes on a light panel. Night: softer, brighter strokes on a dark panel.
+   Sunlight: black outlines and strong fills on white. */
+:root, :root[data-theme="day"] {
+  --ra-bg: #f6f8fa; --ra-line: #59636e; --ra-label: #1a1d21; --ra-sub: #4b5560; --ra-sel: #dbe9fb; --ra-sel-line: #0a62c9;
+  --ra-braid: #b7791f; --ra-mono: #2b6cb0; --ra-fluoro: #2f855a; --ra-fluoro-halo: rgba(47, 133, 90, .18); --ra-wire: #4a5568;
+  --ra-metal: #4a5568; --ra-metal-fill: #cbd2d9; --ra-metal-dark: #2d3339; --ra-lead: #6b7680; --ra-lead-line: #e2e6ea;
+  --ra-hook: #c05621; --ra-bead: #d53f8c; --ra-glow: #38a169; --ra-cord: #975a16; --ra-jig: #9f3cc9; --ra-lure: #dd6b20;
+  --ra-skirt: #3182ce; --ra-bait: #8a9aa8; --ra-bait-line: #4a5568; --ra-wood: #c69c6d; --ra-float: #e53e3e; --ra-light: #d69e2e;
+  --ra-knot: #1a1d21; --ra-stroke: rgba(0, 0, 0, .55);
+}
+:root[data-theme="night"] {
+  --ra-bg: #15171a; --ra-line: #8c929a; --ra-label: #e4e6e9; --ra-sub: #a9afb6; --ra-sel: #1f3550; --ra-sel-line: #4a90e2;
+  --ra-braid: #f6c453; --ra-mono: #7ab8ff; --ra-fluoro: #6ee7a8; --ra-fluoro-halo: rgba(110, 231, 168, .16); --ra-wire: #c9d1d9;
+  --ra-metal: #c9d1d9; --ra-metal-fill: #59626c; --ra-metal-dark: #0b0d10; --ra-lead: #a3adb7; --ra-lead-line: #3b4148;
+  --ra-hook: #ff9e5e; --ra-bead: #ff7eb6; --ra-glow: #7cf0a4; --ra-cord: #f2c98a; --ra-jig: #d49bff; --ra-lure: #ffa463;
+  --ra-skirt: #7ab8ff; --ra-bait: #9aa7b3; --ra-bait-line: #d0d6dc; --ra-wood: #c9a27a; --ra-float: #ff7b72; --ra-light: #ffe066;
+  --ra-knot: #e4e6e9; --ra-stroke: rgba(0, 0, 0, .6);
+}
+:root[data-theme="sun"] {
+  --ra-bg: #ffffff; --ra-line: #000000; --ra-label: #000000; --ra-sub: #1f1f1f; --ra-sel: #ffe680; --ra-sel-line: #000000;
+  --ra-braid: #a35c00; --ra-mono: #003c9e; --ra-fluoro: #006b2e; --ra-fluoro-halo: rgba(0, 107, 46, .2); --ra-wire: #000000;
+  --ra-metal: #000000; --ra-metal-fill: #b3b3b3; --ra-metal-dark: #000000; --ra-lead: #4d4d4d; --ra-lead-line: #ffffff;
+  --ra-hook: #b33a00; --ra-bead: #b0005a; --ra-glow: #007a2f; --ra-cord: #6b3d00; --ra-jig: #7a00b3; --ra-lure: #c24a00;
+  --ra-skirt: #003c9e; --ra-bait: #7a8794; --ra-bait-line: #000000; --ra-wood: #a6784a; --ra-float: #c40000; --ra-light: #a87b00;
+  --ra-knot: #000000; --ra-stroke: #000000;
 }
 
 :root[data-theme="sun"] body { font-weight: var(--weight-body); }
