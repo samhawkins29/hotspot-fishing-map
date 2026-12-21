@@ -75,6 +75,8 @@ function checkChain(list, cons, at, ctx) {
     if (p.type === 'hook' && next && !['bait', 'wire', 'hook', 'swivel'].includes(next.type)) flag(`${pa}: only bait or a stinger (wire, swivel, hook) can sit below a hook (found ${next.type})`);
     // assist hooks hang from the head of a jig, or (an optional pair) from its tail ring
     if (p.type === 'assist-hook' && next?.type !== 'jig' && list[i - 1]?.type !== 'jig') flag(`${pa}: assist hooks hang from the head or tail of a jig`);
+    if (p.type === 'assist-hook' && list[i - 1]?.type === 'jig' && !last) flag(`${pa}: tail assist hooks end the line`);
+    if (p.type === 'assist-hook' && /tail/i.test(p.label) && list[i - 1]?.type !== 'jig') flag(`${pa}: tail hooks must hang below the jig`);
     if (p.type === 'assist-hook' && list[i - 1]?.type === 'jig' && !/tail/i.test(p.label)) flag(`${pa}: assist hooks below the jig should be labeled as tail hooks (the main pair goes at the head)`);
     if (p.type === 'jig' && next && !['lure', 'bait', 'assist-hook'].includes(next.type)) flag(`${pa}: only a soft tail, bait or tail assist hooks go below a jig`);
     if (p.type === 'sinker' && /bank|teardrop|pyramid|sputnik|ball|drop weight/i.test(p.label) && !last) flag(`${pa}: a bank, ball or pyramid sinker ends the line`);

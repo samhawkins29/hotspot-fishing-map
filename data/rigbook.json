@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "c9bfcb4",
+  "commit": "9dbc371",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book by tools/import_rigbook.py. Edit rigs in the Rig Book, then re-run the import.",
@@ -4820,7 +4820,6 @@
      "size": "Rated at least 80 lb",
      "why": "Joins main line, sinker and leader at one point so the hook can't sit more than 4 in from the weight.",
      "notes": "Woodward lists a 70 lb three-way swivel. Matched up to the 80 lb leader by the swivel rule (rating above the leader test); no three-way size chart found, so match the rating to the heaviest line on it. SC DNR uses 50-80 lb mono for this short leader, so a 70 lb three-way also fits a 50-70 lb leader.",
-     "sizeFrom": "chart",
      "branch": {
       "parts": [
        {
