@@ -46,6 +46,8 @@
 }
 .sat-badge[hidden] { display: none; }
 .sat-badge-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.sat-badge-short { display: none; }
+@media (max-width: 600px) { .sat-badge-long { display: none; } .sat-badge-short { display: inline; } }
 .sat-badge-more {
   pointer-events: auto; flex: none; min-height: 40px; padding: 0 12px; border-radius: 16px;
   border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--link);

@@ -328,6 +328,13 @@ let tripSheets = []; // Before you go sheets (float plan, checklist): closed whe
 let topSpots = null; // Top spots card API (js/topspots.js)
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
+// Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
+map.once('idle', () => {
+  if (window.innerWidth > 600) return;
+  const a = document.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
+  a?.classList.remove('maplibregl-compact-show');
+  a?.removeAttribute('open');
+});
 map.on('load', async () => {
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
   basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); renderMapsMenu(); } });
@@ -1343,7 +1350,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
-  const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
+  // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
+  const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, reading from ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
+  const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>`
     : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';

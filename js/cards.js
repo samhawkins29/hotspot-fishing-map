@@ -54,18 +54,24 @@ export function initCards(opts) {
     if (keep === 'route-card') topSpots().setOpen(false); else route().fold();
   }
 
-  // Same column (phone, upright tablet): Top spots sits right above the route card, never under it,
-  // so both title lines stay in reach.
+  // Nothing sits on top of Top spots or the route card: the ramp banner and the Views undo bar (bottom middle)
+  // lift them up when they share a column, and in one column (phone, upright tablet) Top spots sits right above
+  // the route card, never under it, so every title line stays in reach.
+  function liftAbove(card, below) {
+    const r = card.getBoundingClientRect();
+    let floor = Infinity;
+    for (const o of below) if (r.left < o.right && o.left < r.right && r.bottom > o.top - 8) floor = Math.min(floor, o.top);
+    if (floor === Infinity) return;
+    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    card.style.bottom = `${Math.round(window.innerHeight - floor + 8)}px`;
+    card.style.maxHeight = `${Math.max(60, Math.round(floor - 8 - topH - 8))}px`;
+  }
   function stack() {
     const a = el('top-card'), b = el('route-card');
-    if (!a) return;
-    a.style.bottom = ''; a.style.maxHeight = '';
-    if (!b || b.hidden || a.hidden) return;
-    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
-    if (!(r1.left < r2.right && r2.left < r1.right) || r1.bottom <= r2.top - 8) return;
-    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
-    a.style.bottom = `${Math.round(window.innerHeight - r2.top + 8)}px`;
-    a.style.maxHeight = `${Math.max(60, Math.round(r2.top - 8 - topH - 8))}px`;
+    for (const c of [a, b]) if (c) { c.style.bottom = ''; c.style.maxHeight = ''; }
+    const bars = [...document.querySelectorAll('.vw-toast')].filter((t) => !t.hidden && t.isConnected).map((t) => t.getBoundingClientRect());
+    if (b && !b.hidden) liftAbove(b, bars);
+    if (a && !a.hidden) liftAbove(a, b && !b.hidden ? [...bars, b.getBoundingClientRect()] : bars);
   }
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(() => requestAnimationFrame(stack));

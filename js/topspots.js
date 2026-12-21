@@ -161,6 +161,7 @@ export function initTopSpots(map, opts) {
       <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
     if (open) {
+      h += '<p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>';
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       const c0 = map.getCenter();

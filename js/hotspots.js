@@ -14,7 +14,7 @@ import { GRID, compileRules, regionOf, packStructures, explainParts, confName } 
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
-import { rulesBlock } from './fishrules.js';
+import { rulesBlock, closedNow } from './fishrules.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -196,7 +196,8 @@ export async function initHotspots(map, opts = {}) {
   // research bookkeeping like "(not verified)" or "(general knowledge, not sourced)" is for us, not the card
   const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
-  function speciesCardExtras(sp, region, month, cold = false) {
+  // The fish card's folded parts: what they eat, how to catch them, release, caveats (info) and the FWC/NOAA rules.
+  function speciesCardInfo(sp, region, month, cold = false) {
     const raw = sp.raw;
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
@@ -205,11 +206,30 @@ export async function initHotspots(map, opts = {}) {
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
-    if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
-    h += rulesBlock(sp.id, region);
-    if (raw.caveats) h += `<details class="hs-more"><summary>More info</summary><p>${esc(raw.caveats)}</p></details>`;
+    if (raw.caveats) h += `<p class="hs-small">${esc(raw.caveats)}</p>`;
     return h;
   }
+  function speciesCardRules(sp, region) {
+    const raw = sp.raw;
+    return (raw.regulatory_note ? `<p class="hs-reg">${esc(raw.regulatory_note)}</p>` : '') + rulesBlock(sp.id, region);
+  }
+  // Rules folded under one line that still says open or closed today
+  function rulesFold(sp, region) {
+    const body = speciesCardRules(sp, region);
+    if (!body) return '';
+    const c = closedNow(sp.id, region);
+    const st = c === true ? '<span class="hs-closed">Closed now: release only</span>' : c === false ? '<span class="hs-open">Open now</span>' : '';
+    return `<details class="hs-more hs-rules-fold"><summary>Rules: size, bag, season ${st}</summary>${body}</details>`;
+  }
+  function speciesCardExtras(sp, region, month, cold = false) {
+    return speciesCardInfo(sp, region, month, cold) + speciesCardRules(sp, region);
+  }
+  // What "low / medium confidence" means, in one line
+  const CONF_TEXT = {
+    low: 'Low confidence: research on this fish is thin, or today\'s satellite data here is old or patchy, so treat the score as a rough guide.',
+    medium: 'Medium confidence: studies and agency data cover this fish fairly well, but some values are estimates or today\'s data here is a bit old.',
+    high: 'High confidence: well studied; the rule values come from strong sources.',
+  };
   // written modifier notes (cold stress, red tide, upwelling, tarpon arrival, mullet run)
   function modNotesHTML(notes) {
     return (notes || []).map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
@@ -236,20 +256,26 @@ export async function initHotspots(map, opts = {}) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
       h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
+      // Lead: score, the reason and what holds it back stay in view; the rest folds (Samuel: short tap card)
       h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
       if (p.cold) {
         h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
       } else {
         if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
-        if (r.structName && r.structDist < 1) h += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       }
       h += modNotesHTML(p.notes);
-      if (p.season) h += `<p class="hs-small">${esc(p.season)}</p>`;
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar
       if (state.month !== new Date().getMonth() + 1 || !rulesBlock(r.id, res.region)) h += closedSeasonHTML(r.id, res.region, state.month);
-      h += speciesNotesHTML(r.id, state.month);
-      h += speciesCardExtras(sp, res.region, state.month, p.cold || p.coldStress);
+      let more = '';
+      if (!p.cold && r.structName && r.structDist < 1) more += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
+      if (p.season) more += `<p class="hs-small">${esc(p.season)}</p>`;
+      more += speciesNotesHTML(r.id, state.month);
+      more += speciesCardInfo(sp, res.region, state.month, p.cold || p.coldStress);
+      const confKey = String(p.confidence || '').toLowerCase();
+      if (CONF_TEXT[confKey]) more += `<p class="hs-small">${esc(CONF_TEXT[confKey])}</p>`;
+      if (more) h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
+      h += rulesFold(sp, res.region);
       h += '</div>';
     }
     for (const sp of info) {

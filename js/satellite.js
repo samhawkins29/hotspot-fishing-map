@@ -414,13 +414,18 @@ export function initSatellite(map, opts = {}) {
     return '';
   }
   let badgeInfoOpen = false;
+  // Phone-width label: "SST 8 h · gaps 3d" instead of a cut-off "SST: Latest ..."
+  function shortBadge(t) {
+    return t.replace('SST: Latest hourly · ', 'SST ').replace(/ old/g, '').replace(/ days?/g, 'd')
+      .replace('Chlorophyll: ', 'Chl ').replace('Weedlines: ', 'Weed: ').replace(/ {3}\| {3}/g, ' | ');
+  }
   function renderBadges() {
     const t = badgeText();
     const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
     if (!info) badgeInfoOpen = false;
     for (const el of badges) {
       el.hidden = !t;
-      el.innerHTML = `<span class="sat-badge-text">${esc(t)}</span>${info
+      el.innerHTML = `<span class="sat-badge-text sat-badge-long">${esc(t)}</span><span class="sat-badge-text sat-badge-short" aria-hidden="true">${esc(shortBadge(t))}</span>${info
         ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
         ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
       el.querySelector('.sat-badge-more')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
@@ -543,7 +548,7 @@ export function initSatellite(map, opts = {}) {
     renderControls(el) { controlEls.add(el); refreshUI(); },
     renderAgeBadge(el) { badges.add(el); refreshUI(); },
     valueAt(lon, lat) {
-      const out = { sstF: null, sstAgeH: null, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
+      const out = { sstF: null, sstAgeH: null, sstFilled: false, sstProduct: null, sstDate: null, chl: null, chlAgeH: null };
       if (state.sst) {
         const i = cellIndex(state.sst.grid, lon, lat);
         if (i >= 0) {
@@ -553,6 +558,7 @@ export function initSatellite(map, opts = {}) {
             const itemAgeH = (Date.now() - Date.parse(state.sst.item.time)) / 3600000;
             const a = state.sst.age ? state.sst.age[i] : 0;
             out.sstAgeH = a === 255 ? null : Math.round(itemAgeH + a);
+            out.sstFilled = a > 0 && a !== 255; // cloudy here: this spot's reading is older than the image
             out.sstProduct = SST_NAMES[state.sst.productId];
             out.sstDate = state.sst.item.date;
           }

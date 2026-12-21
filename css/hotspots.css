@@ -13,7 +13,18 @@
 .hs-reg { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); padding: 6px 10px; font-size: .9rem; border-radius: 0 6px 6px 0; }
 .hs-rules { font-size: .85rem; border-top: var(--border-w) solid var(--border); padding-top: 6px; }
 .hs-rules a { color: var(--link); }
-.hs-more summary { cursor: pointer; font-size: .9rem; min-height: 36px; }
+/* Tap card folds: big enough to hit on a moving boat */
+.hs-more { margin: 6px 0; }
+.hs-more > summary {
+  cursor: pointer; font-size: .95rem; font-weight: 700; min-height: var(--touch-sm, 44px); display: flex; align-items: center; gap: 8px;
+  color: var(--link); list-style: none;
+}
+.hs-more > summary::-webkit-details-marker { display: none; }
+.hs-more > summary::before { content: '▸'; color: var(--muted); }
+.hs-more[open] > summary::before { content: '▾'; }
+.hs-open, .hs-closed { padding: 1px 8px; border-radius: 99px; font-size: .8rem; font-weight: var(--weight-strong); }
+.hs-open { background: var(--success); color: var(--success-fg); }
+.hs-closed { background: var(--danger); color: var(--danger-fg); }
 
 /* Size, bag and season rules from FWC/NOAA (js/fishrules.js) */
 .fr { background: var(--surface-2); border: var(--border-w) solid var(--border); border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
