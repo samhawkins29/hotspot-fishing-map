@@ -270,6 +270,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
   }
 
+  const sameArea = (b, z) => loadAreas().find((a) => a.zmax >= z && a.bbox[0] <= b[0] + 1e-3 && a.bbox[1] <= b[1] + 1e-3 && a.bbox[2] >= b[2] - 1e-3 && a.bbox[3] >= b[3] - 1e-3);
   function areasHTML() {
     const areas = loadAreas();
     if (!areas.length) return '';
@@ -289,7 +290,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     if (job) {
       const pct = job.total ? Math.round(job.done / job.total * 100) : 0;
       action = `<div class="off-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
-        <p class="small">${esc(job.stage)} ${job.done.toLocaleString()} of ${job.total.toLocaleString()} · ${esc(mb(job.bytes))}${job.failed ? ` · ${job.failed} didn't load` : ''}</p>
+        <p class="small off-prog-text">${esc(progressText())}</p>
         <button type="button" class="off-btn" data-off-stop>Stop</button>`;
     } else if (off) {
       action = '<p class="warn">You\'re offline. Downloading needs signal: do it at the dock or at home.</p>';
@@ -315,6 +316,8 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
         <button type="button" class="off-seg" data-off-detail="normal" aria-pressed="${detail === 'normal'}" ${job ? 'disabled' : ''}>Normal detail</button>
         <button type="button" class="off-seg" data-off-detail="high" aria-pressed="${detail === 'high'}" ${job ? 'disabled' : ''}>Close-in detail (bigger)</button>
       </div>
+      ${lastResult && !job ? `<p class="${/^Saved: /.test(lastResult) ? 'off-done' : 'warn'}" role="status">${esc(lastResult)}</p>` : ''}
+      ${!job && box && sameArea(box, DETAIL[detail]) ? `<p class="small muted">This box is already downloaded (${esc(sameArea(box, DETAIL[detail]).name)}). Download again to refresh it.</p>` : ''}
       ${action}
       ${areasHTML()}
       <details class="off-more"><summary>What needs internet</summary>
@@ -332,7 +335,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     if (b.matches('[data-off-screen]')) { boxFromScreen = true; box = screenBox(); drawBox(box); render(); return; }
     if (b.dataset.offDetail) { detail = b.dataset.offDetail; render(); return; }
     if (b.matches('[data-off-go-dl]')) { download(); return; }
-    if (b.matches('[data-off-stop]')) { if (job) job.stop = true; return; }
+    if (b.matches('[data-off-stop]')) { if (job) { job.stop = true; job.ctrl.abort(); renderProgress(); } return; }
     if (b.dataset.offDel) { await deleteArea(b.dataset.offDel); return; }
     if (b.dataset.offGo) {
       const a = loadAreas().find((x) => x.id === b.dataset.offGo);
@@ -410,18 +413,44 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   }
 
   // ---------- download ----------
+  const FETCH_WAIT_MS = 10000;   // one tile or file that doesn't answer in this long counts as failed
+  const GIVE_UP_AFTER = 12;      // this many failures in a row: the signal is too weak, stop and say so
+  let lastResult = '';           // shown once after a download ends
+  function toast(text) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'update-toast off-toast'; b.textContent = text;
+    b.addEventListener('click', () => { b.remove(); open(); });
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 8000);
+  }
   async function download() {
     if (job || !box || !online()) return;
     const est = estimate();
     if (!est || est.tooBig) return;
     const template = map.getSource('chart')?.tiles?.[0];
     if (!template || !hasCaches()) return;
+    // room on the device?
+    try {
+      const q = await navigator.storage?.estimate?.();
+      if (q?.quota && q.quota - (q.usage || 0) < est.bytes * 1.2) {
+        lastResult = `Not enough room on this device: this area needs about ${mb(est.bytes)} and about ${mb(Math.max(0, q.quota - (q.usage || 0)))} is free. Delete an area or pick a smaller box.`;
+        render(); return;
+      }
+    } catch { /* no estimate: go ahead */ }
+    const jobBox = [...box], jobDetail = detail; // the sheet can move on while this runs
     const id = String(Date.now());
     const cacheName = `area-${id}`;
-    const tiles = tilesFor(box, AREA_ZMIN, tileZ(detail));
+    const tiles = tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
     const m = getManifest();
     const sat = m ? satFiles(m) : [];
-    job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, stop: false };
+    const ctrl = new AbortController();
+    job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
+    lastResult = '';
+    const signal = () => (AbortSignal.any && AbortSignal.timeout ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(FETCH_WAIT_MS)]) : ctrl.signal);
+    // too many failures in a row, or nothing downloaded at all after 30 s: the signal is too weak
+    const giveUp = () => { job.weak = true; job.stop = true; ctrl.abort(); renderProgress(); };
+    const failed = () => { job.failed++; if (++job.inARow >= GIVE_UP_AFTER) giveUp(); };
+    const watchdog = setTimeout(() => { if (job && job.id === id && !job.netOK) giveUp(); }, 30000);
     const wake = await navigator.wakeLock?.request?.('screen').catch(() => null);
     render();
     const cache = await caches.open(cacheName);
@@ -430,44 +459,69 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       try {
         // a tile another area already saved: copy it, no download
         let res = await caches.match(url);
+        const isImage = (r) => r.ok && (r.headers.get('Content-Type') || '').startsWith('image/');
+        const fromNet = !res;
         if (!res) {
-          res = await fetch(url, { cache: 'no-store', mode: 'cors' });
-          if (!res.ok) res = await fetch(url, { cache: 'no-store', mode: 'cors' }); // one retry
+          res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() });
+          if (!isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() }); // one retry
         }
-        if (res.ok) {
+        // the chart server sometimes answers 200 with an error page: only keep real pictures
+        if (isImage(res)) {
           const blob = await res.blob();
-          await cache.put(url, new Response(blob, { headers: { 'Content-Type': res.headers.get('Content-Type') || 'image/png' } }));
+          await cache.put(url, new Response(blob, { headers: { 'Content-Type': res.headers.get('Content-Type') } }));
           job.bytes += blob.size;
-        } else job.failed++;
-      } catch { job.failed++; }
+          if (fromNet) { job.netOK = true; job.inARow = 0; }
+        } else failed();
+      } catch (e) {
+        if (e?.name === 'QuotaExceededError') { job.full = true; job.stop = true; ctrl.abort(); }
+        else if (!job.stop) failed();
+      }
       job.done++;
-      if (job.done % 8 === 0 || job.done === job.total) render();
+      if (job.done % 4 === 0 || job.done === job.total) renderProgress();
     }, { stop: () => job.stop });
-    const tileBytes = job.bytes, missing = job.failed + (job.total - job.done);
+    const tileBytes = job.bytes, missing = job.total - job.done + job.failed;
     // all days of water temp and water color (go through sw.js, which keeps them)
     if (!job.stop && sat.length) {
-      Object.assign(job, { stage: 'Satellite:', done: 0, total: sat.length, failed: 0 });
+      Object.assign(job, { stage: 'Satellite:', done: 0, total: sat.length, failed: 0, inARow: 0 });
       render();
       await poolRun(sat, async (f) => {
-        try { const r = await fetch(SAT_BASE + f); if (r.ok) job.bytes += (await r.arrayBuffer()).byteLength; else job.failed++; } catch { job.failed++; }
-        job.done++; render();
+        try { const r = await fetch(SAT_BASE + f, { signal: signal() }); if (r.ok) { job.bytes += (await r.arrayBuffer()).byteLength; job.netOK = true; job.inARow = 0; } else failed(); } catch { if (!job.stop) failed(); }
+        job.done++; renderProgress();
       }, { stop: () => job.stop, parallel: 3 });
     }
-    const stopped = job.stop;
-    if (stopped && job.stage === 'Chart:' && job.done < 20) {
+    clearTimeout(watchdog);
+    const savedTiles = tiles.length - missing;
+    const name = placeName({ lat: (jobBox[1] + jobBox[3]) / 2, lon: (jobBox[0] + jobBox[2]) / 2 });
+    const Name = name.charAt(0).toUpperCase() + name.slice(1);
+    if (savedTiles < 20) {
       await caches.delete(cacheName);
     } else {
-      const name = placeName({ lat: (box[1] + box[3]) / 2, lon: (box[0] + box[2]) / 2 });
       const areas = loadAreas();
-      areas.unshift({ id, name: name.charAt(0).toUpperCase() + name.slice(1), bbox: box, zmax: DETAIL[detail], tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
+      areas.unshift({ id, name: Name, bbox: jobBox, zmax: DETAIL[jobDetail], tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
       saveAreas(areas);
     }
+    lastResult = job.full ? 'The device ran out of room. Delete an area or free up space, then try again.'
+      : job.weak ? `The signal is too weak to download right now${savedTiles >= 20 ? ' (what loaded is kept)' : ''}. Try again at the dock or at home.`
+        : job.stop ? (savedTiles >= 20 ? 'Stopped. What loaded is kept.' : 'Stopped.')
+          : job.failed || missing ? `Saved, but ${missing.toLocaleString()} chart pieces didn't load. Download again with better signal to fill them in.`
+            : `Saved: ${Name}.`;
     job = null;
     wake?.release?.().catch(() => {});
     warm(); // and make sure the rest of the offline pack is there too
     refreshStorage();
-    render();
+    if (isOpen()) render(); else toast(`Download: ${lastResult}`);
   }
+  // progress without redrawing the sheet (keeps "What needs internet" open and the scroll where it is)
+  function renderProgress() {
+    if (!isOpen() || !job) return;
+    const bar = sheet.querySelector('.off-progress'), txt = sheet.querySelector('.off-prog-text');
+    if (!bar || !txt) { render(); return; }
+    const pct = job.total ? Math.round(job.done / job.total * 100) : 0;
+    bar.setAttribute('aria-valuenow', String(pct));
+    bar.firstElementChild.style.width = `${pct}%`;
+    txt.textContent = progressText();
+  }
+  const progressText = () => `${job.stage} ${job.done.toLocaleString()} of ${job.total.toLocaleString()} · ${mb(job.bytes)}${job.failed ? ` · ${job.failed} didn't load` : ''}${job.stop ? ' · stopping…' : ''}`;
 
   async function deleteArea(id) {
     try { await caches.delete(`area-${id}`); } catch { /* gone */ }
@@ -481,7 +535,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   function open() {
     beforeOpen();
     sheet.hidden = false;
-    if (boxFromScreen || !box) { boxFromScreen = true; box = screenBox(); }
+    if (!job && (boxFromScreen || !box)) { boxFromScreen = true; box = screenBox(); }
     drawBox(box);
     map.on('moveend', moved);
     refreshStorage();
@@ -489,6 +543,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   }
   function close() {
     if (drawing) endDraw(false);
+    if (!job) lastResult = '';
     sheet.hidden = true;
     map.off('moveend', moved);
     // the box is only on the map while the sheet is open

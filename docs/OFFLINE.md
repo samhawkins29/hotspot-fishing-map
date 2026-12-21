@@ -40,7 +40,24 @@ screen that needs 20 files doesn't wait 3.5 s for each. A fast answer ends that.
 Measured (Dec 21, headless Chrome, server that accepts connections but never answers): reefs, contours and depth
 show in about 5 s and water temp in about 6.5 s. Before: nothing but the chart after 90 s.
 
+Chart and photo tiles that aren't saved give up after `TILE_WAIT_MS` (5 s). After one tile times out, tiles that
+aren't saved answer "not here" at once for 30 s, with one tile per wave still trying the network: MapLibre asks for
+tiles 16 at a time and waits for its first view before the app draws its layers, so waiting 5 s per wave kept the
+whole map empty for 15 s or more. A data file with no saved copy gives up after `NET_GIVE_UP_MS` (20 s) so the app can
+say it isn't saved. The background refresh after serving a saved copy is kept alive with `event.waitUntil`.
+
+Measured again after the back-check (Dec 21, no start-view tiles saved, nothing answering): map up in 5.7 s, reefs,
+contours and depth at 6.5 s, water temp at 7.2 s.
+
 The base map server check (`basemap.js` `firstThatLoads`) gives up after 5 s.
+
+### Download on weak signal
+
+Each tile or file gets 10 s; Stop aborts everything at once. The download stops by itself and says "the signal is
+too weak" after 12 failures in a row, or if nothing at all came down in 30 s. It checks free space first, keeps only
+real pictures (the chart server can answer 200 with an error page), and if the sheet is closed when it ends, a
+short note pops up with the result. The box and detail are fixed when you press Download, so closing the sheet and
+panning away doesn't change what is saved.
 
 ## What needs internet
 

@@ -50,3 +50,4 @@
 
 .sat-chip.sat-chip-off { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
 .fp-offline { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); padding: 6px 10px; }
+.off-done { background: var(--accent-soft); color: var(--accent-soft-fg); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 6px 10px; margin: 8px 0; font-weight: var(--weight-strong); }

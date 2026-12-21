@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v50-offline-3';
+const VERSION = 'v50-offline-5';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -12,7 +12,9 @@ const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
 const MAX_IMAGERY_TILES = 3000;
-const NET_WAIT_MS = 3500; // weak signal: use the saved copy after this long
+const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
+const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
+const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: give up after this (the map waits for its first tiles)
 const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
 
 const SHELL_FILES = [
@@ -176,11 +178,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes('/data/sat/')) {
-    event.respondWith(networkFirst(req, SAT));
+    event.respondWith(networkFirst(req, SAT, event));
     return;
   }
   if (url.pathname.includes('/data/')) {
-    event.respondWith(networkFirst(req, DATA));
+    event.respondWith(networkFirst(req, DATA, event));
     return;
   }
   // app shell: cache first, refresh in the background
@@ -190,7 +192,7 @@ self.addEventListener('fetch', (event) => {
 // After one slow answer, the next requests use saved copies right away for a while (each one would
 // otherwise wait NET_WAIT_MS again), still refreshing them in the background.
 let slowUntil = 0;
-async function networkFirst(req, cacheName) {
+async function networkFirst(req, cacheName, event) {
   const cache = await caches.open(cacheName);
   const saved = () => cache.match(req, { ignoreSearch: true });
   const started = Date.now();
@@ -199,9 +201,11 @@ async function networkFirst(req, cacheName) {
     if (Date.now() - started < NET_WAIT_MS) slowUntil = 0; // signal is back
     return res;
   });
+  // keep the service worker alive until the background refresh lands
+  const refreshLater = () => { const p = net.catch(() => {}); try { event?.waitUntil(p); } catch { /* event already done */ } };
   if (Date.now() < slowUntil) {
     const hit = await saved();
-    if (hit) { net.catch(() => {}); return hit; }
+    if (hit) { refreshLater(); return hit; }
   }
   // Weak signal: if the network is slow and there is a saved copy, use it. The download keeps going
   // in the background and refreshes the saved copy for next time.
@@ -215,8 +219,9 @@ async function networkFirst(req, cacheName) {
       return (await saved()) || first; // server error: the saved copy beats an error page
     }
     const hit = await saved();
-    if (hit) { net.catch(() => {}); return hit; }
-    return await net; // nothing saved: wait for the network after all
+    if (hit) { refreshLater(); return hit; }
+    // nothing saved: wait for the network after all, but not forever
+    return await Promise.race([net, new Promise((_, reject) => setTimeout(() => reject(new Error('no answer')), NET_GIVE_UP_MS - NET_WAIT_MS))]);
   } catch (e) {
     const hit = await saved();
     if (hit) return hit;
@@ -240,22 +245,38 @@ async function staleWhileRevalidate(req, cacheName) {
   return new Response('Offline', { status: 503 });
 }
 
+// After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for
+// tiles 16 at a time and waits for its first view, so waiting 5 s per wave kept the map (and every layer
+// drawn after it loads) empty for 15 s or more on weak signal. One tile per wave still tries the network.
+let tilesSlowUntil = 0;
 async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
   // area downloads (step 4) live in caches named area-*
   const hit = await caches.match(req);
   if (hit) return hit;
   const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(req);
+  const tryNet = async () => {
+    const started = Date.now();
+    // weak signal: a tile that never answers would hold up the whole map (it waits for its first tiles)
+    const res = await fetch(req, { signal: AbortSignal.timeout?.(TILE_WAIT_MS) });
+    if (Date.now() - started < TILE_WAIT_MS / 2) tilesSlowUntil = 0; // signal is back
     if (res.ok) {
       await cache.put(req, res.clone());
       trimCache(cache, max);
     }
     return res;
+  };
+  if (Date.now() < tilesSlowUntil) {
+    if (!probing) { probing = true; tryNet().catch(() => {}).finally(() => { probing = false; }); }
+    return new Response('', { status: 504 });
+  }
+  try {
+    return await tryNet();
   } catch {
+    tilesSlowUntil = Date.now() + 30000;
     return new Response('', { status: 504 });
   }
 }
+let probing = false;
 
 let trimming = false;
 async function trimCache(cache, max) {
