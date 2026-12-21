@@ -351,13 +351,13 @@ export function knotFor(c, above, below, up = [above], down = [below]) {
   // Unnamed knot. A dropper loop is itself the knot (its own row opens that guide), and how the hook goes on varies.
   if ([above, below].some((p) => p?.type === 'dropper-loop')) return null;
   const lu = lineAt(up), ld = lineAt(down);
-  // Wire: single-strand gets a haywire twist, cable a crimp, at a hook, swivel, lure or jig eye. Mono or braid to
-  // single-strand wire gets an Albright; to cable, nothing.
+  // Wire: single-strand gets a haywire twist, cable a crimp, at a hook, swivel, lure or jig eye. Mono or fluoro to
+  // single-strand wire gets an Albright; braid to wire or anything to cable, nothing.
   const wire = [above, below].find((p) => p?.type === 'wire');
   if (wire) {
     const other = wire === above ? below : above;
-    // mono or braid to single-strand wire: an Albright
-    if (LINE_LIKE.has(other?.type) && other.type !== 'wire' && isWire(wire)) return pick('albright', true);
+    // mono or fluoro to single-strand wire: an Albright (braid can slip in it, so nothing is suggested for braid)
+    if ((other?.type === 'mono' || other?.type === 'fluoro') && isWire(wire)) return pick('albright', true);
     if (!EYED.has(other?.type)) return null;
     return pick(isWire(wire) ? 'haywire-twist' : 'crimp', true);
   }

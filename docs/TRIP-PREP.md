@@ -136,8 +136,8 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   (seven-strand, 49-strand, coated) gets a crimp. Line to an eye gets a uni knot, or a crimp on mono or fluorocarbon
   from 100 lb and any line from 150 lb (an unsized line takes the test of the same kind of line above it). Braid to a
   mono or fluoro leader gets an FG knot. Two lines get a uni-to-uni only up to 60 lb and no more than 2.5 times apart.
-  Mono or braid to single-strand wire gets an Albright. Nothing is suggested at a dropper loop (the loop is the knot),
-  for mono or braid to cable, or across a big size jump (swivel, wind-on or Bimini territory). On cable the crimp card
+  Mono or fluoro to single-strand wire gets an Albright. Nothing is suggested at a dropper loop (the loop is the knot),
+  for braid to wire, anything to cable, or across a big size jump (swivel, wind-on or Bimini territory). On cable the crimp card
   adds "brass or copper sleeves, never aluminum". Drawing colors
   use the `--ra-*` theme tokens (main line = mono color, tag end or leader = braid color). The check makes sure every
   step draws, every knot has https sources, clips never get a guide and no suggestion lands somewhere it doesn't fit.
