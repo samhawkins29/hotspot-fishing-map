@@ -15,7 +15,8 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { GRID, compileRules, regionOf, localTier, trap, seasonWeight, SEASON_GATE } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX } from './hotspot-engine.js';
+import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
@@ -208,6 +209,9 @@ export async function initInshore(map, opts) {
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
   ]);
   const C = compileRules(rules);
+  // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
+  // no inshore hot spots for a fish the area closes, same as offshore
+  const CA = compileClosedAreas(await fetch(base + 'closed-areas.json').then((r) => r.json()).catch(() => null), rules);
   const G = index.grid;
   const CH = Object.fromEntries(index.channels.map((c, i) => [c, i]));
   const unit = index.dist_unit_m;
@@ -344,6 +348,8 @@ export async function initInshore(map, opts) {
   function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
     // federal restricted areas (e.g. Naval Station Mayport): never a hot spot
     if (pre ? pre.blocked : restrictedAt(lon, lat)) return null;
+    const ak = pre ? pre.area : areaIndexAt(CA, lon, lat);
+    if (ak >= 0 && areaCloses(CA, ak, sp.id, month)) return null;
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
     // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
     // instead of throwing, which used to stop every inshore cell in view from drawing
@@ -380,7 +386,9 @@ export async function initInshore(map, opts) {
     // season: from 0.4 up the shared gentle weight (habitat ranks spots, slow months still show);
     // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
     const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
-    const score = Math.round(100 * seasonK * h.hab * temp * modK);
+    let score = Math.round(100 * seasonK * h.hab * temp * modK);
+    // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
+    if (season >= SEASON_GATE && season < 0.6) score = Math.min(score, SLOW_MONTH_MAX);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;
@@ -405,7 +413,12 @@ export async function initInshore(map, opts) {
     }
     if (!tile.blocked) {
       tile.blocked = new Uint8Array(tile.N);
-      for (let i = 0; i < tile.N; i++) tile.blocked[i] = restrictedAt(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i])) ? 1 : 0;
+      tile.area = new Int8Array(tile.N);
+      for (let i = 0; i < tile.N; i++) {
+        const lon = lonOf(tile.ox + tile.lx[i]), lat = latOf(tile.oy + tile.ly[i]);
+        tile.blocked[i] = restrictedAt(lon, lat) ? 1 : 0;
+        tile.area[i] = areaIndexAt(CA, lon, lat);
+      }
     }
     if (tile.modFor !== prevGrid || tile.rtFor !== rtMask) {
       tile.sstPrev = new Float32Array(tile.N).fill(NaN);
@@ -422,9 +435,9 @@ export async function initInshore(map, opts) {
       for (let i = 0; i < tile.N; i++) tile.ts[i] = nearestStation(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
       tile.tideFor = tideData;
     }
-    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0, ts: -1 };
+    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0, area: -1, ts: -1 };
     for (let i = 0; i < tile.N; i++) {
-      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i];
+      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i]; pre.area = tile.area[i];
       pre.ts = tideNow ? tile.ts[i] : -1;
       const s = evalCell(sp, spRule, month, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]), cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
@@ -617,6 +630,11 @@ export async function initInshore(map, opts) {
     if (blockedBy) {
       return { html: `<div class="hs"><div class="hs-card"><h3>Restricted area</h3><p class="hs-warn">${esc(blockedBy.name || 'Restricted area')} (${esc(blockedBy.rule || 'federal rule')}): no entering, anchoring or fishing. No hot spots are shown here.</p></div></div>`, ids };
     }
+    const ak = areaIndexAt(CA, c.lon, c.lat);
+    if (ak >= 0 && ids.every((id) => areaCloses(CA, ak, id, hotspots.month))) {
+      const a = CA.areas[ak];
+      return { html: `<div class="hs"><div class="hs-card"><h3>Closed area</h3><p class="hs-warn">${esc(a.name)} is closed to ${esc(a.label || 'fishing')}${a.months?.length && a.months.length < 12 ? ` in ${esc(areaLabel(a).slice(a.name.length + 2, -1))}` : ''}. No hot spots are shown here for the fish you picked.</p></div></div>`, ids };
+    }
     refreshTideNow();
     const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))
       .filter((x) => x.r).sort((a, b) => b.r.score - a.r.score);
@@ -698,6 +716,13 @@ export async function initInshore(map, opts) {
   hotspots.onChange(schedule);
   await refreshSST();
   schedule();
+  // tide shading follows the clock while the map sits still (tablet left on the console):
+  // every 10 minutes, redraw only when a station's stage has moved on
+  if (typeof document !== 'undefined' && !opts.now) setInterval(() => {
+    if (!tideData || document.hidden) return;
+    const was = tideSig; refreshTideNow();
+    if (tideSig !== was) schedule();
+  }, 600000);
 
   return {
     get spots() { return spots; },

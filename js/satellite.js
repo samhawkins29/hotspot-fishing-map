@@ -128,7 +128,8 @@ export function initSatellite(map, opts = {}) {
         let raw, age = null;
         try {
           raw = await fetchArray(BASE + it.file, Uint16Array);
-          if (it.age) age = await fetchArray(BASE + it.age, Uint8Array); // without it the reading's age is unknown: skip the day
+          if (!it.age) continue; // without it the reading's age is unknown: skip the day
+          age = await fetchArray(BASE + it.age, Uint8Array);
         } catch { continue; }
         chlBackAdd(acc, L, raw, age, lagOf(it));
       }

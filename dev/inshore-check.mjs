@@ -5,6 +5,7 @@
 //     a view over the cap says "Zoom in a little"
 //   - Top spots tie-break: NE red drum (Dec, 63 F) top cells rank distinctly, no reason text more than twice
 //   - a 2-day cold snap zeroes unknown-depth cells on mapped grass/oyster; charted rivers keep a score
+//   - closed areas: no inshore hot spots inside the Dry Tortugas RNA (tap says so); open water nearby still scores
 //   - tide stage: falling tide raises channel-edge cells and lowers marsh-edge flats, rising does the
 //     opposite, within +-15% and the extras cap; no effect without tide data, far stations or another month
 //
@@ -295,6 +296,29 @@ async function main() {
     ok('card has the tide line', /Falling tide \(Mayport, low [^)]+\): fish pull to channel edges/.test(card?.html || ''), (/hs-tide">([^<]+)/.exec(card?.html || '') || [])[1]);
     // pure function: missing stage -> 1
     ok('tideMult without a stage is 1', tideMult(R, 'red_drum', null, chan[0].cell) === 1);
+  }
+
+  {
+    // closed areas (data/closed-areas.json) apply inshore too: Dry Tortugas Research Natural Area (all fish)
+    // and Keys no-take zones get no inshore hot spots; the open Garden Key circle can still score
+    const { compileClosedAreas, areaIndexAt } = await import('../js/closed-areas.js');
+    const CA = compileClosedAreas(JSON.parse(readFileSync(new URL('data/closed-areas.json', root))), JSON.parse(readFileSync(new URL('data/hotspot-rules.json', root))));
+    const ids = ['gray_snapper', 'tarpon', 'permit', 'bonefish', 'crevalle_jack'];
+    const h = await inshoreHarness({ sstF: 75, selected: ids, month: 12 });
+    const cells = await h.cellsIn([-83.15, 24.55, -82.75, 24.75]);
+    let inside = 0, insideScored = 0, open = 0, openScored = 0, probe = null;
+    for (const c of cells) {
+      const closed = areaIndexAt(CA, c.lon, c.lat) >= 0;
+      if (closed && !probe && CA.areas[areaIndexAt(CA, c.lon, c.lat)].name.includes('Research')) probe = c;
+      const any = ids.some((id) => (h.dbg.evalCell(h.dbg.C.byId[id], h.dbg.rules.species[id], 12, c.lon, c.lat, c.cell) || 0) > 0);
+      if (closed) { inside++; if (any) insideScored++; } else { open++; if (any) openScored++; }
+    }
+    ok('Dry Tortugas: inshore cells inside the closed area score 0', inside > 100 && insideScored === 0, `${insideScored}/${inside}`);
+    ok('Dry Tortugas: open water outside the closed areas still scores', openScored > 0, `${openScored}/${open}`);
+    h.view.zoom = 12; h.view.lon = probe.lon; h.view.lat = probe.lat;
+    const card = await h.ins.explainAt(probe.lon, probe.lat);
+    h.view.zoom = 0;
+    ok('tap inside the RNA says it is closed', /Closed area/.test(card?.html || '') && /Research Natural Area/.test(card?.html || ''), (card?.html || '').slice(0, 160));
   }
 
   console.log(fails ? `${fails} FAILED` : 'all inshore checks passed');

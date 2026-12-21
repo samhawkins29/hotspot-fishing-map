@@ -1,5 +1,5 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
-import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
@@ -313,7 +313,9 @@ function envAt(i, x, y, env) {
   }
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
   env.chlBack = NaN; env.chlBackAgeDays = NaN; env.chlBackDate = '';
-  if (inputs.chlBack && !(env.chl > 0) && (j = inputs.chlBack.map[i]) >= 0 && inputs.chlBack.lag[j] !== 255) {
+  // the 10-day limit counts from now, not from today's image (a stalled feed must not score 2-week-old water)
+  if (inputs.chlBack && !(env.chl > 0) && (j = inputs.chlBack.map[i]) >= 0 && inputs.chlBack.lag[j] !== 255
+    && inputs.chlAgeDays * 24 + inputs.chlBack.lag[j] <= CHL_BACK_MAX_READ_H) {
     env.chlBack = inputs.chlBack.g.data[j];
     env.chlBackAgeDays = inputs.chlAgeDays + inputs.chlBack.lag[j] / 24;
   }

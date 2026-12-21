@@ -161,7 +161,7 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
   like a local staple. Deep-water fish with a flat 0.5 all year (snowy grouper, scamp off NE/ECF, tilefish) fall in this
   group too; that matches Samuel's note that scamp are rare nearshore off Jax, but raise a region's values to 0.6+ if
   the fish is a regular catch there. Fish-list dots stay Hot / Fair / Slow / Not around. Inshore cells (`js/inshore.js`)
-  use their own `season_by_region` and are left out of the Uncommon badge and the caps on purpose. Capped spots keep
+  use their own `season_by_region` and are left out of the Uncommon badge and cap on purpose, but slow months (0.4 to under 0.6) top out at 74 there too. Inshore cells also score 0 inside closed areas (`data/closed-areas.json`) for the fish an area closes. Top spots shows no season pill on inshore spots, because the pill uses the offshore season. Capped spots keep
   their order: the Top spots ranking value is squeezed under the cap, not clamped.
 - **Inlet exit points** (`js/inlets.js` `exit`): Key Largo (the grid paints the reef line as a 1 ft wall), Crystal
   River and Cedar Key (long channels across 2-8 ft flats) start the run out at a point past the reef or at the channel's
@@ -173,7 +173,7 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
   spinner shark SW. Raise them only with a cited source.
 - **Chlorophyll cloud gaps** (Dec 21): chlorophyll uses the newest older daily image (`data/sat/chl_YYYYMMDD.bin`) that saw
   the cell: dailies up to 7 days before today's image are read, and a reading is used if it is no more than 10 days older
-  than today's image (each daily is already gap-filled from earlier passes, so a 2-day-old daily can hold an 8-day-old
+  than today's image and no more than 10 days old counted from now, so a stalled feed can't reach further back (each daily is already gap-filled from earlier passes, so a 2-day-old daily can hold an 8-day-old
   reading; 10 days is an estimate: blue Gulf Stream/Loop Current water and green shelf water hold their color for a week
   or more). The filled value scores like a measured one (same band and edge terms); when it is over 3 days old the cell
   loses one confidence level (per cell from `_age.bin`). The tap card says "Water color from Dec 8 (clouds since)." Only
