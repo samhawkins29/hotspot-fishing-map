@@ -77,6 +77,28 @@ function init(msg) {
       areaCell[i] = CA ? areaIndexAt(CA, lonCol[x], latRow[y]) : -1;
     }
   }
+  // small zones (most Keys SPAs and nurseries) can miss every cell centre: also close a cell
+  // when a zone covers one of its corners or has a corner inside it
+  if (CA) {
+    const h = GRID.step / 2;
+    CA.areas.forEach((a, k) => {
+      const [w, so, e, n] = a.bbox;
+      const x0 = Math.max(0, Math.floor((w - GRID.west) / GRID.step)), x1 = Math.min(GRID.width - 1, Math.ceil((e - GRID.west) / GRID.step));
+      const y0 = Math.max(0, Math.floor((GRID.north - n) / GRID.step)), y1 = Math.min(GRID.height - 1, Math.ceil((GRID.north - so) / GRID.step));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const i = y * GRID.width + x;
+        if (areaCell[i] >= 0) continue;
+        for (const [dx, dy] of [[-h, -h], [h, -h], [-h, h], [h, h]]) {
+          const q = areaIndexAt(CA, lonCol[x] + dx, latRow[y] + dy);
+          if (q >= 0) { areaCell[i] = q; break; }
+        }
+      }
+      for (const [lon, lat] of a.ring) {
+        const x = Math.round((lon - GRID.west) / GRID.step), y = Math.round((GRID.north - lat) / GRID.step);
+        if (x >= 0 && y >= 0 && x < GRID.width && y < GRID.height && areaCell[y * GRID.width + x] < 0) areaCell[y * GRID.width + x] = k;
+      }
+    });
+  }
   areaStruct = new Int8Array(S.n).fill(-1);
   if (CA) for (let k = 0; k < S.n; k++) areaStruct[k] = areaIndexAt(CA, S.lon[k], S.lat[k]);
   structCache.clear();
@@ -355,13 +377,19 @@ function snap(msg) {
     const i = y * GRID.width + x;
     const env = envAt(i, x, y, {});
     let bestR = null;
-    for (const id of msg.ids) {
+    // only the fish that won this spot (when Top spots says which), so the pin never moves onto another fish's reef
+    const ids = p.fishId && msg.ids.includes(p.fishId) ? [p.fishId] : msg.ids;
+    for (const id of ids) {
       const sp = C.byId[id];
       if (!sp || sp.infoOnly || !(sp.w.struct > 0)) continue;
       const k = areaCell[i];
       if (k >= 0 && areaCloses(CA, k, id, msg.month)) continue;
       const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
-      if (r && r.structBest >= 0 && r.structDist <= SNAP_NM && (!bestR || r.score > bestR.score)) bestR = r;
+      if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM) continue;
+      // the reef itself must be open to this fish this month (seasonal closures included)
+      const kr = areaStruct[r.structBest];
+      if (kr >= 0 && areaCloses(CA, kr, id, msg.month)) continue;
+      if (!bestR || r.score > bestR.score) bestR = r;
     }
     if (!bestR) return null;
     const b = bestR.structBest;
@@ -376,7 +404,9 @@ function explain(msg) {
   const i = y * GRID.width + x;
   const env = envAt(i, x, y, {});
   const results = [];
-  const k = areaCell[i];
+  // the exact tap point first (a small no-take zone inside the cell), then the cell
+  const kTap = CA ? areaIndexAt(CA, msg.lon, msg.lat) : -1;
+  const k = kTap >= 0 ? kTap : areaCell[i];
   const closed = k >= 0 ? { name: CA.areas[k].name, text: CA.areas[k].text, cite: CA.areas[k].cite, ids: [] } : null;
   for (const id of msg.ids) {
     const sp = C.byId[id];

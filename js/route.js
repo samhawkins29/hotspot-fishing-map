@@ -171,7 +171,7 @@ export function initRoute(map, opts) {
     let ids = trolled().ids;
     const hs = getHotspots(), c = map.getCenter();
     if (hs?.fishSeasonAt && ids.length > 1) {
-      const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.5);
+      const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.4);
       if (inSeason.length) ids = inSeason;
     }
     const bands = ids.map(bandFor).filter(Boolean);
@@ -509,12 +509,12 @@ export function initRoute(map, opts) {
   // ---------- GPX ----------
   // Positions stay in decimal degrees (what GPX holds). The route and its points carry the day and time
   // (local), so a second route saved the same day doesn't overwrite or merge with the first on the plotter
-  // (Garmin units merge waypoints that share a name): route "HOTSPOT 12-21 0930", points "HS1-210930".
+  // (Garmin units merge waypoints that share a name): route "HOTSPOT 12-21 0930", points "HS10930" (10 characters at most: older Garmin units cut names at 10).
   const stampOf = (t) => ({ day: `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`, hm: `${pad2(t.getHours())}${pad2(t.getMinutes())}`, dd: pad2(t.getDate()) });
   function gpxText(now = new Date()) {
     const st = stampOf(now), day = st.day;
     const x = (v) => esc(v);
-    const pts = plan.points.map((p) => `  <rtept lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><name>${x(`${p.name}-${st.dd}${st.hm}`)}</name>${p.desc ? `<desc>${x(p.desc)}</desc>` : ''}<sym>${p.kind === 'hotspot' || p.kind === 'break' || (p.kind === 's' && p.name.endsWith('A')) ? 'Fishing Area' : 'Waypoint'}</sym></rtept>`).join('\n');
+    const pts = plan.points.map((p) => `  <rtept lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><name>${x(`${p.name.slice(0, 6)}${st.hm}`)}</name>${p.desc ? `<desc>${x(p.desc)}</desc>` : ''}<sym>${p.kind === 'hotspot' || p.kind === 'break' || (p.kind === 's' && p.name.endsWith('A')) ? 'Fishing Area' : 'Waypoint'}</sym></rtept>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Hotspot Fishing Map" xmlns="http://www.topografix.com/GPX/1/1">
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
@@ -621,7 +621,7 @@ ${pts}
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops > 1 ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
         </div>
         ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
-        <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
+        <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths. Stops stay out of closed areas for your fish, but the runs between them can cross one, and it does not know about shoals, buoys or traffic. Check it on the chart before using autopilot.</p>
       </div>`;
     cardEl.scrollTop = top;
   }

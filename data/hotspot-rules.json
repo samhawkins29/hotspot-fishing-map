@@ -163,12 +163,12 @@
     "Monroe"
    ],
    "bbox": [
-    -83.6,
+    -84.0,
     23.8,
     -79.45,
     25.85
    ],
-   "notes": "Monroe County incl. Florida Bay, Everglades National Park backcountry (mainland Monroe) and the Dry Tortugas. Winter king mackerel mixing zone (NOAA). Many no-take sanctuary zones (98 structure points carry a regulation_note), Tortugas South Ecological Reserve (Riley's Hump) and Western Dry Rocks seasonal closure. Gulf Council manages the mixing zone."
+   "notes": "Monroe County incl. Florida Bay, Everglades National Park backcountry (mainland Monroe) and the Dry Tortugas. Winter king mackerel mixing zone (NOAA). Many no-take sanctuary zones (98 structure points carry a regulation_note), Tortugas South Ecological Reserve (Riley's Hump) and Western Dry Rocks seasonal closure. Bbox reaches 84.0W so Pulley Ridge (deep mesophotic reef, HAPC: no anchoring) scores with Keys seasons. Gulf Council manages the mixing zone."
   },
   {
    "id": "SW",
@@ -184,11 +184,11 @@
    ],
    "bbox": [
     -85.0,
-    24.5,
+    25.8,
     -80.8,
     28.18
    ],
-   "notes": "Gulf. Wide, shallow West Florida Shelf (bbox reaches 24.5N so Pulley Ridge, west of the Keys box, gets a region); federal waters start 9 nm out. Red tide/hypoxia risk on the shelf. Boca Grande Pass tarpon, Tampa Bay-Charlotte Harbor red drum spawning aggregations. Collier/Lee line is the Gulf king mackerel zone split (NOAA)."
+   "notes": "Gulf. Wide, shallow West Florida Shelf; federal waters start 9 nm out. Red tide/hypoxia risk on the shelf. Boca Grande Pass tarpon, Tampa Bay-Charlotte Harbor red drum spawning aggregations. Collier/Lee line is the Gulf king mackerel zone split (NOAA)."
   },
   {
    "id": "BIGBEND",

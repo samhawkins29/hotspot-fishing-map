@@ -74,8 +74,10 @@ if (py) {
     'pieces carry age_h and soft from their break line');
   const scored = ledgeBreaksForScoring(pieces);
   ok(LEDGE_BOOST_MAX_AGE_H === 36, 'boost age limit is 36 h');
-  ok(scored.length === 2 && !scored.some((f) => f.properties.age_h > 36), '43 h piece left out of ledgeBreaks; 30 h and no-age pieces kept');
-  ok(ledgeBreaksForScoring(pieces, undefined, 10).length === 1, '30 h piece in a file built 10 h ago (40 h now) is left out too');
+  ok(scored.length === 1 && !('age_h' in scored[0].properties), '43 h piece and the soft piece left out of ledgeBreaks; no-age piece kept');
+  const hard30 = splitLedgeBreaks([line(30)], fakeL);
+  ok(ledgeBreaksForScoring(hard30).length === 1, 'a sharp (not soft) 30 h piece still boosts');
+  ok(ledgeBreaksForScoring(hard30, undefined, 10).length === 0, '30 h piece in a file built 10 h ago (40 h now) is left out');
 }
 
 // ---- 3. ledge mask on the real depth grid ----

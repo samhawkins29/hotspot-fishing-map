@@ -27,12 +27,14 @@ export const SEASON_GATE = 0.4;
 /** Badges: "Hot month" at 0.75+, "Slow month" from the gate up to 0.6. */
 export const SEASON_HOT = 0.75, SEASON_SLOW_BELOW = 0.6;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
-/** Season weight (0.85..1) for season >= SEASON_GATE, else 0. A slow month still shows the
- *  best habitat; a hot month only adds up to 15% on top. */
+/** Season weight (0.7..1) for season >= SEASON_GATE, else 0. A slow month still shows the
+ *  best habitat, a step down from a hot month. */
 export function seasonWeight(season) {
   if (!(season >= SEASON_GATE)) return 0;
-  return 0.85 + 0.15 * clamp01((season - SEASON_GATE) / (1 - SEASON_GATE));
+  return 0.7 + 0.3 * clamp01((season - SEASON_GATE) / (1 - SEASON_GATE));
 }
+/** A slow-month fish tops out just under "very good" (75): it shows, but never as a top pick color. */
+export const SLOW_MONTH_MAX = 74;
 /** 'hot' | 'slow' | null for a season value (0..1). */
 export function seasonBadge(season) {
   if (season >= SEASON_HOT) return 'hot';
@@ -334,7 +336,9 @@ export function structK(idx, S, lon, lat, out) {
  * unrounded value plus a small tie-break, used only to order spots that tie on score.
  */
 // a cloud gap in an image we do have: neutral, so it never beats measured, merely-fair water
-const GAP_NEUTRAL = 0.6;
+const GAP_NEUTRAL = 0.6;     // SST cloud gap with no older blend reading: neutral-poor
+const CHL_GAP_NEUTRAL = 0.7; // chlorophyll gaps cover over half the water on most days: a gap only
+                             // beats measured water that is a poor color match, and costs good water little
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.infoOnly || !(env.region >= 0)) return null;
   const season = sp.season[env.region][month - 1] || 0;
@@ -406,7 +410,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
       S_.chl = Number.isFinite(env.edge) ? (1 - e) * lvl + e * env.edge : lvl;
       if (sp.w.chl >= 0.1 && env.chlAgeDays > 3) conf--;
     } else {
-      if (env.hasChl) S_.chl = GAP_NEUTRAL; // cloud gap in a chlorophyll image we have
+      if (env.hasChl) S_.chl = CHL_GAP_NEUTRAL; // cloud gap in a chlorophyll image we have
       dropped = true;
     }
   }
@@ -457,7 +461,9 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   // extras (written modifiers x ledge-break bonus) move the score at most 30% either way
   const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
   const base = 100 * seasonW * gateLethal * extras;
-  const score = Math.min(100, Math.round(base * hsi));
+  let score = Math.min(100, Math.round(base * hsi));
+  const slowCap = season < SEASON_SLOW_BELOW;
+  if (slowCap) score = Math.min(score, SLOW_MONTH_MAX);
   // tie-break (under 1 point, never shown): taller relief past full credit (log scale), depth
   // near the middle of the core band, close to steep bottom, more distinct reefs within 0.25 nm
   let tb = 0;
@@ -470,7 +476,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (Number.isFinite(env.dSteep)) tb += 0.2 * Math.exp(-env.dSteep);
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
-  const fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
+  let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
+  if (slowCap) fine = Math.min(fine, SLOW_MONTH_MAX + 0.99);
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));

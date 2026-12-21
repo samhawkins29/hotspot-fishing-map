@@ -383,7 +383,7 @@ export async function initHotspots(map, opts = {}) {
      *  best fish there scores on structure and the reef is within about one cell. */
     async snapSpots(points) {
       if (!points?.length || !state.selected.size) return points ? points.map(() => null) : [];
-      const res = await call({ type: 'snap', points: points.map((p) => ({ lon: p.lon, lat: p.lat })), ids: [...state.selected], month: state.month });
+      const res = await call({ type: 'snap', points: points.map((p) => ({ lon: p.lon, lat: p.lat, fishId: p.fishId || null })), ids: [...state.selected], month: state.month });
       return res.points || [];
     },
     /** Season value (0..1) for a fish at a spot this month, for badges. */

@@ -24,7 +24,8 @@ Display: `js/hotspots.js` (heat map), `js/topspots.js` (Top spots card).
 
 ```
 score = 100 × seasonWeight × gates × weighted geometric mean of terms × extras (capped to ×0.7–×1.3)
-seasonWeight = 0.85 + 0.15 × (season − 0.4) / 0.6     for season ≥ 0.4; season < 0.4 is a gate (not shown)
+seasonWeight = 0.7 + 0.3 × (season − 0.4) / 0.6       for season ≥ 0.4; season < 0.4 is a gate (not shown)
+slow month (season < 0.6): score capped at 74, just under "very good"
 ```
 
 - **Gates**: season under 0.4 (the fish is not around), depth (`depth_ft.min`/`max`; `gate_max: false` makes deep
@@ -43,7 +44,7 @@ seasonWeight = 0.85 + 0.15 × (season − 0.4) / 0.6     for season ≥ 0.4; sea
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).
   - Cloud gaps: when an SST or chlorophyll image is loaded but this cell has no reading, the term is not dropped
     (that let a full gap beat measured, merely-fair water). SST uses the newest older daily blend that saw the cell
-    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.6. Confidence still drops one level. With no image
+    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. With no image
     at all (offline, first run), the term is dropped as before.
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
@@ -55,9 +56,11 @@ seasonWeight = 0.85 + 0.15 × (season − 0.4) / 0.6     for season ≥ 0.4; sea
     once. `type_quality` and `position_error_nm` are looked up by the original type first (e.g. `charted_hard_bottom`),
     then by its alias. A wreck whose depth is a NOAA chart sounding uses `depth_est_ft` (the bottom), not the sounding
     (the top of the wreck), for the depth filter.
-- **Season** (biology, not law): under 0.4 the fish is gated out. From 0.4 up it is a gentle weight (0.85 at 0.4, 1.0 at
-  1.0), so habitat ranks the spots and a slow month still shows its best water. Badges on the tap card, on Top spots
-  (one fish picked) and on the inshore card: **Hot month** at 0.75+, **Slow month** from 0.4 to under 0.6. Fish list
+- **Season** (biology, not law): under 0.4 the fish is gated out. From 0.4 up it is a weight (0.7 at 0.4, 1.0 at
+  1.0), so habitat ranks the spots and a slow month still shows its best water, but a slow-month fish (season under 0.6)
+  tops out at 74, never the "very good" color: before this (Dec 21 back-check) slow fish such as December sailfish off NE
+  Florida lit up 30,000+ cells at 78. Some 0.4–0.6 season values may still mean "rare here" and need a back-check. Badges on the tap card, on Top spots
+  (each spot's fish) and on the inshore card: **Hot month** at 0.75+, **Slow month** from 0.4 to under 0.6. Fish list
   dots: Hot 0.75+, Fair 0.6+, Slow 0.4+, Not around under 0.4. `hotspots.suggestedSpecies` (catch log suggestions)
   lists fish at 0.4+ (every fish that can show on the map there).
 - **Extras cap**: written modifiers (red tide ×0.2, tarpon arrival ×0.3, upwelling ×0.6, mullet run ×1.15) times the
@@ -129,3 +132,15 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
 - Hard bottom polygons and the Jacksonville Ledge in structure scoring.
 - Validation against real catch data.
+
+### Dec 21 follow-up (independent back-check of PR 75)
+
+- Small closed zones (most Keys SPAs and nurseries) were smaller than one ~0.6 nm grid cell and missed every cell centre.
+  A cell is now closed when a zone covers one of its corners or has a corner inside it, and a tap checks the exact point
+  first. `dev/closed-areas-check.mjs` taps Molasses Reef and every Keys zone's own cell.
+- Soft breaks (2 °F over ~10 nm on day-old blended data) are drawn but never feed the wahoo ledge boost.
+- Pulley Ridge: the KEYS box reaches 84.0W (deep mesophotic reef, Keys seasons) instead of stretching SW down to 24.5N,
+  which had switched on ~18k cells of open deep Gulf.
+- Top spots pins snap only onto a reef the winning fish uses, and never onto a reef inside an area closed to it.
+- Season cutoffs elsewhere follow the map's 0.4 gate: trolling route (which fish set the line depth) and Best ramp
+  ("in season" list).

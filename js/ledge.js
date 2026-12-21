@@ -138,7 +138,8 @@ export const LEDGE_BOOST_MAX_AGE_H = 36;
  */
 export function ledgeBreaksForScoring(pieces, maxAgeH = LEDGE_BOOST_MAX_AGE_H, sinceBuildH = 0) {
   const extra = Number.isFinite(sinceBuildH) && sinceBuildH > 0 ? sinceBuildH : 0;
-  return (pieces || []).filter((f) => !(Number.isFinite(f?.properties?.age_h) && f.properties.age_h + extra > maxAgeH));
+  // soft breaks (2 °F over ~10 nm on day-old blended data) are drawn but never boost the score
+  return (pieces || []).filter((f) => !f?.properties?.soft && !(Number.isFinite(f?.properties?.age_h) && f.properties.age_h + extra > maxAgeH));
 }
 
 /** Break strength 0.6 (3 °F in ~5 nm) .. 1 (5 °F or more). */

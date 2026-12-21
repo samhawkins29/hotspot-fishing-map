@@ -21,7 +21,7 @@ as live. On that blended data a real winter ledge break often never reaches
 the steepest stretch of the local gradient and at least 4 nm long (without that
 the whole winter shelf lights up: 2,700 nm of lines on Dec 21). Those lines
 are tagged soft=true; the app draws them thinner and dashed and calls them a
-"soft break (blended satellite data)". Fresh readings (< 12 h) and shallow
+"soft break (blended satellite data)". Readings 24 h old or newer and shallow
 water keep the plain 3 °F rule.
 
 Used by tools/fetch_satellite.py; can also be run on its own for testing:

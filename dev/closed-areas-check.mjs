@@ -88,6 +88,19 @@ for (let y = Math.round((GRID.north - 25.4) / GRID.step); y <= Math.round((GRID.
   for (let x = Math.round((-82.0 - GRID.west) / GRID.step); x <= Math.round((-80.1 - GRID.west) / GRID.step); x++) if (ms[y * W + x] > 0) keysOut++;
 for (let j = 0; j < S.n; j++) if (mr[j] > 0 && S.lat[j] < 25.4 && S.lon[j] > -82) keysRings++;
 check('mutton snapper Dec still shows on Keys reefs outside the no-take zones', keysOut > 100 && keysRings > 10, `${keysOut} cells, ${keysRings} rings`);
+// small zones: tap Molasses Reef SPA (smaller than one grid cell) and every Keys zone's own cell
+const mol = send({ type: 'explain', lon: -80.3751, lat: 25.0091, ids: ['mutton_snapper'], month: 12 });
+check('tap on Molasses Reef (small SPA) closes mutton snapper', /Molasses/.test(mol.closed?.name || '') && mol.results.length === 0, mol.closed?.name || 'open');
+let missed = [];
+for (const a of keysAreas) {
+  const k = kIdx(a.id);
+  const v = a.ring.find((p) => true);
+  // centre of the grid cell holding one zone corner: a tap there must name a closed area
+  const lon = GRID.west + Math.round((v[0] - GRID.west) / GRID.step) * GRID.step, lat = GRID.north - Math.round((GRID.north - v[1]) / GRID.step) * GRID.step;
+  const r = send({ type: 'explain', lon, lat, ids: ['mutton_snapper'], month: 12 });
+  if (!r.closed) missed.push(a.id);
+}
+check('every Keys zone closes at least the grid cell around its corners', missed.length === 0, missed.length ? missed.join(', ') : `${keysAreas.length} zones`);
 // map label from the area's own months (The Edges Jan-Apr, no months = name only)
 check('closed-area map labels come from each area\'s months', areaLabel(areas.areas.find((a) => a.id === 'the_edges')) === 'The Edges (Jan-Apr)' && areaLabel({ name: 'X', months: [5, 6, 7, 8, 9, 10] }) === 'X (May-Oct)' && areaLabel({ name: 'Y', months: null }) === 'Y', '');
 // Madison-Swanson / Steamboat Lumps: no trolling window since Aug 20, 2021 (86 FR 38418)

@@ -21,8 +21,8 @@ const ok = (name, cond, info = '') => { if (!cond) fails++; console.log(`${cond 
 
 // ---------------------------------------------------------------- pure engine
 // season weight and badges
-ok('season weight: 0.39 -> 0 (gate), 0.4 -> 0.85, 0.7 -> 0.925, 1 -> 1',
-  seasonWeight(0.39) === 0 && Math.abs(seasonWeight(0.4) - 0.85) < 1e-9 && Math.abs(seasonWeight(0.7) - 0.925) < 1e-9 && seasonWeight(1) === 1);
+ok('season weight: 0.39 -> 0 (gate), 0.4 -> 0.7, 0.7 -> 0.85, 1 -> 1',
+  seasonWeight(0.39) === 0 && Math.abs(seasonWeight(0.4) - 0.7) < 1e-9 && Math.abs(seasonWeight(0.7) - 0.85) < 1e-9 && seasonWeight(1) === 1);
 ok('badges: 0.75 hot, 0.74 none, 0.6 none, 0.59 slow, 0.4 slow, 0.39 none',
   seasonBadge(0.75) === 'hot' && seasonBadge(0.74) === null && seasonBadge(0.6) === null && seasonBadge(0.59) === 'slow' && seasonBadge(0.4) === 'slow' && seasonBadge(0.39) === null);
 {
@@ -30,7 +30,7 @@ ok('badges: 0.75 hot, 0.74 none, 0.6 none, 0.59 slow, 0.4 slow, 0.39 none',
   const e = { lon: -79.9, lat: 26.5, region: reg('SE'), depth: 600, sstF: 80, front: 0.5, chl: 0.08, edge: NaN, chlAgeDays: 0, dBreak: 0, dSteep: 0 };
   const nov = evalCell(C, mahi, e, 11, null, null, true), oct = evalCell(C, mahi, e, 10, null, null, true), may = evalCell(C, mahi, e, 5, null, null, true);
   ok('mahi SE November (season 0.3) gated out', nov === null);
-  ok('mahi SE October (season 0.4) shows with a Slow month badge, 85% of May', oct && oct.badge === 'slow' && Math.abs(oct.score / may.score - 0.85) < 0.02, `${oct?.score} vs ${may?.score}`);
+  ok('mahi SE October (season 0.4) shows with a Slow month badge, 70% of May, under 75', oct && oct.badge === 'slow' && Math.abs(oct.score / may.score - 0.7) < 0.02 && oct.score <= 74, `${oct?.score} vs ${may?.score}`);
   ok('mahi SE May card: Hot month badge, no season text in "Holding it back"', may.badge === 'hot' && explainParts(C, mahi, may).badgeText === 'Hot month' && !/season/.test(explainParts(C, mahi, oct).limiting || ''));
 }
 
@@ -86,8 +86,9 @@ ok('badges: 0.75 hot, 0.74 none, 0.6 none, 0.59 slow, 0.4 slow, 0.39 none',
   ok('wahoo keeps the min + 10 ft margin', evalCell(C, wahoo, { ...e, depth: 250, depthMin: wmin + 5 }, 1, null, null) === null);
 }
 
-// Pulley Ridge gets a region (SW)
-ok('Pulley Ridge (25.0N 84.2W) is in the SW region', C.regions[regionOf(C, -84.2, 25.0)]?.id === 'SW');
+// Pulley Ridge (about 83.5-83.9W, 24.8-26.0N) gets a region: Keys box reaches 84.0W (deep reef, Keys seasons)
+ok('Pulley Ridge (25.0N 83.8W) is in the KEYS region', C.regions[regionOf(C, -83.8, 25.0)]?.id === 'KEYS');
+ok('deep Gulf west of 84.2W off the Tortugas stays unscored', regionOf(C, -84.5, 24.8) === -1);
 ok('Key West stays KEYS', C.regions[regionOf(C, -81.8, 24.5)]?.id === 'KEYS');
 
 // ---------------------------------------------------------------- real worker
@@ -165,6 +166,12 @@ const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i
     sstHist: [{ date: '2026-05-08', grid: { ...g, data: fill(Float32Array, 81) } }, { date: '2026-05-09', grid: { ...g, data: hole(Float32Array, 81, NaN) } }] });
   const back = send({ type: 'explain', ids: ['dolphinfish'], ...at, month: 5 }).results[0];
   ok('worker: cloud gap uses the older daily blend (81F) for the SST term', Math.abs(back.S.sst - 1) < 1e-6, back.S.sst.toFixed(2));
+}
+
+// slow month: shows, but never in the "very good" color (75+)
+{
+  const { SLOW_MONTH_MAX } = await import('../js/hotspot-engine.js');
+  ok('slow-month cap is just under very good', SLOW_MONTH_MAX === 74 && seasonWeight(0.4) === 0.7 && seasonWeight(1) === 1, `${SLOW_MONTH_MAX}, ${seasonWeight(0.4)}`);
 }
 
 console.log(fails ? `${fails} FAILED` : 'all engine checks passed');

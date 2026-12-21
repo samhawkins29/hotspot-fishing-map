@@ -62,7 +62,7 @@ const aprPomp = r?.score ?? 0;
 r = evalCell(C, sp, { ...base, lon: -81.38, lat: 30.3, region: reg('NE'), depth: 10, sstF: F(28), front: 0 }, 7, null, packStructures({ features: [] }), true);
 // 2026-12-21 season weight: a slow month (season 0.4-0.6) still shows its best water (was 45 when
 // season multiplied the score); habitat ranks spots, the card says "Slow month"
-check('pompano NE July (slow month, season weight)', r?.score ?? 0, 79, 6);
+check('pompano NE July (slow month, season weight)', r?.score ?? 0, 67, 6);
 check('pompano NE July carries the Slow month badge', r?.badge === 'slow' ? 1 : 0, 1, 0);
 check('pompano NE July still below April', (r?.score ?? 0) < aprPomp ? 1 : 0, 1, 0);
 // 4. kings ECF January 19C
