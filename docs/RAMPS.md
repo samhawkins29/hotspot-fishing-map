@@ -62,6 +62,11 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
   the router block the low ones.
 - Closures FWC hasn't caught: `closed_until` / `status_note` in `ramp-extras.json` (Oriole Beach to Feb 20 2027,
   Joe's Bayou construction).
+- Water the charts can't see, like a dam: `no_sea_route: true` in `ramp-extras.json` drops the ramp's exits to open
+  water, `near_box: [west, south, east, north]` keeps only the nearby spots inside that box, and `small_boats: true`
+  limits it to inshore searches. Used for the Guana Lake ramp (SJ30003RG): it launches into Guana Lake above the Guana
+  River dam, 90 m from the River Access Ramp, so the router was sending lake boats to the ocean. Kept on purpose as a
+  lake (inshore) ramp, with a warning on its card (Samuel, Dec 21).
 
 ## Known gaps
 
