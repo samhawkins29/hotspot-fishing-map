@@ -31,7 +31,8 @@ def bullseye(size, bg=NAVY):
     for frac, col in RINGS:
         r = frac * big
         d.ellipse([c - r, c - r, c + r, c + r], fill=col)
-    return im.resize((size, size), Image.LANCZOS)
+    # Play wants a 32-bit PNG (with alpha) for the store icon; fully opaque is fine
+    return im.resize((size, size), Image.LANCZOS).convert('RGBA')
 
 
 def main():

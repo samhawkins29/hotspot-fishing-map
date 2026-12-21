@@ -43,13 +43,8 @@ assert.match(privacy, /Effective \w+ \d+, \d{4}/, 'privacy page has an effective
 
 // ---- service worker keeps the new shell files ----
 const sw = read('sw.js');
-for (const f of ['privacy.html', 'js/install.js', 'manifest.webmanifest', ...m.icons.filter((i) => parseInt(i.sizes, 10) <= 512).map((i) => i.src)])
+for (const f of ['privacy.html', 'manifest.webmanifest', ...m.icons.filter((i) => parseInt(i.sizes, 10) <= 512).map((i) => i.src)])
   assert.ok(sw.includes(`'${f}'`), `sw.js SHELL_FILES is missing ${f}`);
-
-// ---- install item in Settings ----
-const html = read('index.html');
-assert.match(html, /data-install hidden/, 'Install as an app starts hidden');
-assert.ok(html.includes('src="js/install.js"'), 'index.html loads js/install.js');
 
 // ---- Digital Asset Links template for the Android app ----
 const al = JSON.parse(read('store/user-site/.well-known/assetlinks.json'));

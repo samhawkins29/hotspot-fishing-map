@@ -65,7 +65,7 @@ store/     Play store icon, files for the samhawkins29.github.io repo (Android a
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides), install.js (Settings > Install as an app)
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-sizing.json (swivel/crimp charts from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx

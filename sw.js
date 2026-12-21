@@ -15,7 +15,6 @@ const SHELL_FILES = [
   'index.html',
   'terms.html',
   'privacy.html',
-  'js/install.js',
   'css/app.css',
   'js/app.js',
   'js/geo.js',

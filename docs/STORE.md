@@ -12,7 +12,7 @@ The store apps are thin wrappers around the live site, so there is still one app
 |---|---|---|---|
 | Android, Google Play | Trusted Web Activity (TWA): the site full screen in Chrome, no address bar | [PWABuilder](https://www.pwabuilder.com) (Android package) | Web changes show up by themselves. Re-upload only for a new icon, name or manifest change, or Play's yearly target-API rule |
 | Windows, Microsoft Store | MSIX package that opens the site in Edge's web app runtime | PWABuilder (Windows package) | Same as Android |
-| Windows, no store | Install straight from Chrome or Edge (address bar install icon, or Settings > Install as an app) | Nothing to build | Always current |
+| Windows, no store | Install straight from Chrome or Edge (address bar install icon, or the app's Install button once PR 73 is in) | Nothing to build | Always current |
 | iPhone | Safari > Share > Add to Home Screen | Nothing to build | Always current (no App Store version planned yet) |
 
 ## Done in the repo (Dec 21)
@@ -21,7 +21,7 @@ The store apps are thin wrappers around the live site, so there is still one app
 - `icons/`: redrawn sharp at 192, 512, 1024 plus maskable 192/512 (same bullseye; rings sit inside the 80% safe circle). Built by `tools/build_store_assets.py`.
 - `store/play-icon-512.png`: Play's 512 x 512 store icon.
 - `privacy.html`: stand-alone privacy policy for the store listings, the same list as terms section 7 plus Android/Windows notes. `node dev/store-check.mjs` fails if the two lists drift.
-- Settings > **Install as an app**: shows only when Chrome or Edge can install the app (Windows, Android, Chromebook), hidden once installed.
+- In-app Install button (Android/Windows one tap, iPhone steps): built in the offline thread (PR 73, `js/install.js`), not here.
 - `store/user-site/`: files for the separate `samhawkins29.github.io` repo that prove to Android that the app owns the site (below).
 - Screenshots, feature graphic and store description: made in the "Create marketing screenshots and selling points" thread; files go to project files `store/`.
 
@@ -64,6 +64,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 - **Developer account**: $25 one time at play.google.com/console, personal account, ID check and phone/device check.
 - **12 testers for 14 days** ([Play Help](https://support.google.com/googleplay/android-developer/answer/14151465)): new personal accounts must run a closed test with at least 12 testers opted in for 14 days in a row before they can apply for production. Ben, family and fishing friends with Android phones; they join through a Google Group or email list and install from the Play link.
 - After 14 days: apply for production access (a short form about the test), then roll out.
+- **Not just a website in a wrapper**: Play can reject wrapped sites under its minimum-functionality rule. The description and screenshots should show what a website can't: works offline at sea, live GPS, catch log, float plan, trip prep.
 
 ### Store listing (Main store listing)
 
@@ -76,7 +77,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 | Feature graphic | 1024 x 500 from the marketing thread |
 | Screenshots | phone 2 to 8; 7 inch and 10 inch tablet 4 or more each (needed to be shown to tablet users) |
 | Category | Sports |
-| Contact email | **owner picks** (shown publicly) |
+| Contact email | **owner picks** (shown publicly). Add the same email to the Contact section of `privacy.html` before submitting (Play wants a privacy contact, not only GitHub issues) |
 | Website | https://samhawkins29.github.io/hotspot-fishing-map/ |
 | Privacy policy | https://samhawkins29.github.io/hotspot-fishing-map/privacy.html |
 
@@ -94,17 +95,18 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 
 ### When accounts and the $9.99 monthly subscription ship (thread "Plan user accounts and free vs paid versions")
 
-- **Billing on Android**: in-app subscriptions bought in the Android app go through Google Play Billing (Digital Goods API in a TWA; PWABuilder's "Google Play billing" option) or, in the US, Play's opt-in [alternative billing program](https://support.google.com/googleplay/android-developer/answer/16497028) (enroll in Play Console, report sales, 10% fee on auto-renewing subscriptions). A plain Stripe checkout inside the Android app without either is a policy violation.
+- **Billing on Android**: in-app subscriptions bought in the Android app go through Google Play Billing (Digital Goods API in a TWA; PWABuilder's "Google Play billing" option) or, in the US, Play's opt-in [alternative billing program](https://support.google.com/googleplay/android-developer/answer/16497028) (enroll in Play Console, report sales, 10% fee on auto-renewing subscriptions; US users only, so other countries would need Play Billing). Play Billing's own fee on subscriptions is 15%. A plain Stripe checkout inside the Android app without either is a policy violation.
 - **Windows**: Microsoft Store lets non-game apps use their own payment system, so the web checkout can stay as is.
 - **Data safety changes to**: Personal info > Email address and User IDs (collected, account management, required); Financial info > Purchase history (collected, app functionality); not shared; encrypted in transit; users can request deletion.
 - **Account deletion**: Play requires an in-app "Delete account" path and a public web page to request deletion; its URL goes in Data safety.
 - **App access**: give Play reviewers a test login.
+- **Public address**: a personal Play account that sells anything must show a public physical address on the listing (a PO box or business address service works).
 - **Terms and privacy**: `terms.html` says "free, non-commercial hobby project" and `privacy.html` says "no accounts". Both must be rewritten (subscription, auto-renew, cancel and refund terms) before the first paid sale; a lawyer review is worth it once money changes hands.
 
 ## Windows
 
 ### Right now, no store needed
-Open the app in Chrome or Edge on Windows > Settings (gear) > **Install as an app**, or the install icon at the right of the address bar. It gets a Start menu and taskbar icon, its own window, and works offline like on the tablet.
+Open the app in Chrome or Edge on Windows and click the install icon at the right of the address bar (or the app's Install button once PR 73 is in). It gets a Start menu and taskbar icon, its own window, and works offline like on the tablet.
 
 ### Microsoft Store
 1. Microsoft developer account at [Partner Center](https://learn.microsoft.com/en-us/windows/apps/get-started/sign-up): free for individuals since Sep 2025 ([Windows blog](https://blogs.windows.com/windowsdeveloper/2025/09/10/free-developer-registration-for-individual-developers-on-microsoft-store/)). ID check.

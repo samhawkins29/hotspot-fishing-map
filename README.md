@@ -8,7 +8,7 @@ Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 
 ## Install it
 
-- **Android tablet or phone, Windows PC, Chromebook:** open the live app in Chrome or Edge, then Settings (⚙) > **Install as an app** (or the install icon in the address bar). It gets its own icon and window and works offline.
+- **Android tablet or phone, Windows PC, Chromebook:** open the live app in Chrome or Edge and tap the install icon in the address bar (or the browser menu > Install / Add to Home screen). It gets its own icon and window and works offline.
 - **iPhone:** Safari > Share > Add to Home Screen.
 - **Google Play and Microsoft Store:** in progress, see [docs/STORE.md](docs/STORE.md).
 
