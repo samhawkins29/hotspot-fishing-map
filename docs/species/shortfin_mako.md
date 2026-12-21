@@ -110,7 +110,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is from memory. Shown for information only, never scored.
+**Caveats:** Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is an estimate not yet tied to a source. Shown for information only, never scored.
 
 **Rules note:** Highly migratory species; check current NOAA HMS and FWC shark rules.
 

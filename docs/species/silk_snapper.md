@@ -112,7 +112,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 
 **Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
 
-**Caveats:** Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are from memory. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.
+**Caveats:** Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are estimates not yet tied to a source. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.
 
 **Rules-file sources:** `allen1985`; [williams2024](https://doi.org/10.3389/fmars.2024.1409336)
 

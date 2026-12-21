@@ -117,7 +117,7 @@ NE: peak Jun, Jul, Aug; shown 6/12 months; ECF: peak none; shown 7/12 months; SE
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Gulf movements by size and season are from a strong tagging study (ajemian2020, 56 sharks); the temperature range and SE Florida/Keys seasons are from memory. Shown for information only, never scored.
+**Caveats:** Gulf movements by size and season are from a strong tagging study (ajemian2020, 56 sharks); the temperature range and SE Florida/Keys seasons are estimates not yet tied to a source. Shown for information only, never scored.
 
 **Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
 

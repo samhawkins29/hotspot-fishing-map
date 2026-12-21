@@ -113,7 +113,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 **Release tip:** Keep sharks in the water, use non-offset, non-stainless circle hooks, and carry a cutter so you can cut the leader close to the hook if you cannot remove it safely. Check whether the species is prohibited before you fish.
 
-**Caveats:** The only verified fact is that bonnetheads are nearly absent from the shelf (drymon2010). Inshore habitat, temperature and seasons are from memory. Seagrass, its key habitat, is not mapped.
+**Caveats:** The only verified fact is that bonnetheads are nearly absent from the shelf (drymon2010). Inshore habitat, temperature and seasons are estimates not yet tied to a source. Seagrass, its key habitat, is not mapped.
 
 **Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
 

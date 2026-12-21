@@ -108,7 +108,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** No source was verified this round; habitat, temperature and seasons are from memory and general references.
+**Caveats:** No source was verified this round; habitat, temperature and seasons are estimates from general references, not yet tied to a source.
 
 **Rules-file sources:** [goodwin1986](https://aquila.usm.edu/goms/vol8/iss2/2)
 

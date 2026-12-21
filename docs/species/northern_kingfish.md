@@ -111,7 +111,7 @@ NE: peak Apr, May, Oct, Nov; shown 12/12 months; ECF: peak none; shown 5/12 mont
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are from memory.
+**Caveats:** Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are estimates not yet tied to a source.
 
 **Rules-file sources:** [fwc_nkingfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish)
 

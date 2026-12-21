@@ -115,7 +115,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; S
 
 **Release tip:** Invasive: removal is encouraged, so do not release it. The spines are venomous: use puncture-resistant gloves or a containment tube, and if stung soak the wound in hot (not scalding) water and seek medical care if symptoms are severe.
 
-**Caveats:** The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly from memory. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.
+**Caveats:** The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly an estimate not yet tied to a source. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.
 
 **Rules note:** Invasive species: FWC encourages removal, including by spearfishing. Check current FWC rules on gear and on areas where spearfishing is limited.
 

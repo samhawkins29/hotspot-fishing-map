@@ -113,7 +113,7 @@ NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 month
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Juvenile temperature, depth and timing at Cape Canaveral come from a verified telemetry study (reyier2014, 54 juveniles). Adult Jupiter months and depths, and the upper temperature bound, are from memory. Shown for information only, never scored.
+**Caveats:** Juvenile temperature, depth and timing at Cape Canaveral come from a verified telemetry study (reyier2014, 54 juveniles). Adult Jupiter months and depths, and the upper temperature bound, are estimates not yet tied to a source. Shown for information only, never scored.
 
 **Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
 

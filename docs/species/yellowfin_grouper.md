@@ -116,7 +116,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is from memory. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.
+**Caveats:** Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is an estimate not yet tied to a source. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.
 
 **Rules note:** Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one. In the Gulf, deep-water and area seasonal closures (including the Edges) also apply.
 

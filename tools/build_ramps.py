@@ -230,9 +230,12 @@ def main():
     ramps, dropped = [], {'filter': 0, 'no_water': 0}
     snap = int(math.ceil(SNAP_M / (111000.0 / R)))
     snap_far = int(math.ceil(SNAP_FAR_M / (111000.0 / R)))
+    seen_ids = set()   # FWC lists a few ramps twice (same id, two water body names, e.g. Philippe Park)
     for f in feats:
         p = f['properties']
         if not keep(p): dropped['filter'] += 1; continue
+        if p.get('RampID') in seen_ids: dropped['filter'] += 1; continue
+        seen_ids.add(p.get('RampID'))
         lat, lon = p['Latitude'], p['Longitude']
         if f.get('geometry') and f['geometry'].get('coordinates'):
             lon, lat = f['geometry']['coordinates'][:2]

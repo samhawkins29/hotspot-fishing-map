@@ -113,7 +113,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Ja
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are from memory, and high post-release mortality is reported but not verified here. Shown for information only, never scored.
+**Caveats:** Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are estimates not yet tied to a source, and high post-release mortality is reported but not verified here. Shown for information only, never scored.
 
 **Rules note:** Shore-based shark fishing in Florida needs the free FWC shark permit; check FWC and HMS shark rules.
 

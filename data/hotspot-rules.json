@@ -1269,7 +1269,7 @@
       "NE",
       "ECF"
      ],
-     "text": "High-speed trolling (about 14-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.",
+     "text": "High-speed trolling (about 12-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.",
      "confidence": "medium"
     },
     {
@@ -7716,6 +7716,14 @@
     "opt_max": 150,
     "max": 230
    },
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 12,
+     "opt_min": 20,
+     "opt_max": 120,
+     "max": 230
+    }
+   },
    "depth_confidence": "high",
    "structure": {
     "weight": 0.4,
@@ -7930,9 +7938,11 @@
     "season": "Year-round on Keys and SE Florida reefs."
    },
    "overall_confidence": "medium",
-   "caveats": "Depth is documented (about 33-230 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.",
+   "caveats": "Depth is documented (about 33-230 ft); in the Keys the floor is lowered to 12 ft (best 20-120 ft) because Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman forecasts, Dec 2026 back-check; estimate). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.",
    "sources": [
-    "noaa_yellowtail"
+    "noaa_yellowtail",
+    "keysweekly_brandenburg_yellowtail",
+    "fs_keys_forecast_hawk_channel"
    ]
   },
   {
@@ -10900,6 +10910,26 @@
     "opt_max": 160,
     "max": 350
    },
+   "depth_ft_by_region": {
+    "SW": {
+     "min": 4,
+     "opt_min": 8,
+     "opt_max": 60,
+     "max": 150
+    },
+    "BIGBEND": {
+     "min": 4,
+     "opt_min": 8,
+     "opt_max": 60,
+     "max": 150
+    },
+    "PAN": {
+     "min": 10,
+     "opt_min": 20,
+     "opt_max": 120,
+     "max": 250
+    }
+   },
    "depth_confidence": "low",
    "structure": {
     "weight": 0.55,
@@ -11093,10 +11123,12 @@
     "season": "Year-round; most common off NE Florida."
    },
    "overall_confidence": "low",
-   "caveats": "Depth for Florida is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
+   "caveats": "Depth for Florida is a best guess. On the Gulf side (SW, Big Bend) sea bass run small and shallow, best 8-60 ft, after Gulf captains' reports of sea bass in 6-20 ft off Homosassa and Tampa Bay; Panhandle best 20-120 ft (estimates, Dec 2026 back-check). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
    "sources": [
     "safmc_spawning",
-    "vecchio2025"
+    "vecchio2025",
+    "fs_bigbend_forecast_seabass",
+    "fs_westcentral_forecast_seabass"
    ]
   },
   {
@@ -17125,7 +17157,7 @@
     "season": "Mostly the Keys and Dry Tortugas year-round; less common off SE Florida and on SW Florida deep reefs."
    },
    "overall_confidence": "low",
-   "caveats": "Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is from memory. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.",
+   "caveats": "Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is an estimate not yet tied to a source. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.",
    "sources": [
     "gcoos_yfg",
     "schaerer2012",
@@ -17371,7 +17403,7 @@
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "low",
-   "caveats": "Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are from memory. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.",
+   "caveats": "Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are estimates not yet tied to a source. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.",
    "sources": [
     "allen1985",
     "williams2024"
@@ -19077,7 +19109,7 @@
     "season": "Resident year-round statewide; in the north, cold bottom water in winter slows feeding."
    },
    "overall_confidence": "medium",
-   "caveats": "The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly from memory. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.",
+   "caveats": "The cold limits (50°F lethal, 61°F feeding stops) come from a verified lab study; the map applies them to surface temperature, which is only a proxy for bottom water. Depth to 1,000 ft is partly an estimate not yet tied to a source. Seasons are estimates. Ciguatera risk is reported as low but not zero. Regulatory status was not re-checked this round.",
    "sources": [
     "kimball2004",
     "dahl2014",
@@ -19313,7 +19345,7 @@
     "season": "Rare for Florida anglers; mostly cooler months to spring off NE and east-central Florida and in the deep eastern Gulf."
    },
    "overall_confidence": "low",
-   "caveats": "The only verified data are archival tags from Hawaii (deep by day, near the surface at night). Florida occurrence and seasons are from memory and very rough. Small bigeye are easily mistaken for yellowfin.",
+   "caveats": "The only verified data are archival tags from Hawaii (deep by day, near the surface at night). Florida occurrence and seasons are estimates not yet tied to a source and very rough. Small bigeye are easily mistaken for yellowfin.",
    "sources": [
     "musyl2003",
     "hms_permit"
@@ -20010,7 +20042,7 @@
     "season": "Present year-round in south Florida and the big Gulf estuaries (Tampa Bay, Charlotte Harbor, Florida Bay); a warm-season fish in the north."
    },
    "overall_confidence": "low",
-   "caveats": "The only verified fact is that bonnetheads are nearly absent from the shelf (drymon2010). Inshore habitat, temperature and seasons are from memory. Seagrass, its key habitat, is not mapped.",
+   "caveats": "The only verified fact is that bonnetheads are nearly absent from the shelf (drymon2010). Inshore habitat, temperature and seasons are estimates not yet tied to a source. Seagrass, its key habitat, is not mapped.",
    "sources": [
     "drymon2010",
     "fwc_sharks",
@@ -20230,7 +20262,7 @@
     "season": "Gulf: on the shelf and nearshore in summer, moving off the shelf in fall and winter (large sharks). SE Florida and the Keys: present year-round."
    },
    "overall_confidence": "low",
-   "caveats": "Gulf movements by size and season are from a strong tagging study (ajemian2020, 56 sharks); the temperature range and SE Florida/Keys seasons are from memory. Shown for information only, never scored.",
+   "caveats": "Gulf movements by size and season are from a strong tagging study (ajemian2020, 56 sharks); the temperature range and SE Florida/Keys seasons are estimates not yet tied to a source. Shown for information only, never scored.",
    "sources": [
     "ajemian2020",
     "vaudo2014",
@@ -20446,7 +20478,7 @@
     "season": "Most likely in winter and spring along the Gulf Stream edge and over the deep eastern Gulf; Gulf males leave in late summer."
    },
    "overall_confidence": "low",
-   "caveats": "Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is from memory. Shown for information only, never scored.",
+   "caveats": "Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is an estimate not yet tied to a source. Shown for information only, never scored.",
    "sources": [
     "gibson2021",
     "vaudo2016",
@@ -20673,7 +20705,7 @@
     "season": "Returns to the same areas each year: off SE Florida (Jupiter) mainly in winter, and in the Keys and Boca Grande passes in spring and summer during the tarpon run."
    },
    "overall_confidence": "low",
-   "caveats": "Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are from memory, and high post-release mortality is reported but not verified here. Shown for information only, never scored.",
+   "caveats": "Return visits to Jupiter are verified (guttridge2017, abstract); the Gulf survey caught none deeper than about 100 ft (drymon2010). Temperature and the Keys/SW spring-summer peak are estimates not yet tied to a source, and high post-release mortality is reported but not verified here. Shown for information only, never scored.",
    "sources": [
     "guttridge2017",
     "drymon2010",
@@ -20899,7 +20931,7 @@
     "season": "Juveniles winter in the Cape Canaveral surf (about mid-Nov to Feb-Apr) and leave in spring; adults gather off Jupiter in winter. A cold snap below 59°F pushes them south toward SE Florida."
    },
    "overall_confidence": "medium",
-   "caveats": "Juvenile temperature, depth and timing at Cape Canaveral come from a verified telemetry study (reyier2014, 54 juveniles). Adult Jupiter months and depths, and the upper temperature bound, are from memory. Shown for information only, never scored.",
+   "caveats": "Juvenile temperature, depth and timing at Cape Canaveral come from a verified telemetry study (reyier2014, 54 juveniles). Adult Jupiter months and depths, and the upper temperature bound, are estimates not yet tied to a source. Shown for information only, never scored.",
    "sources": [
     "reyier2014",
     "fwc_sharks",
@@ -21146,7 +21178,7 @@
     "season": "Year-round in south Florida; mostly spring to fall in the north."
    },
    "overall_confidence": "low",
-   "caveats": "No source was verified this round; habitat, temperature and seasons are from memory and general references.",
+   "caveats": "No source was verified this round; habitat, temperature and seasons are estimates from general references, not yet tied to a source.",
    "sources": [
     "goodwin1986"
    ]
@@ -22092,7 +22124,7 @@
     "season": "Mainly NE Florida to the Cape, best in spring and fall; some move offshore in winter. Scarce in the Gulf and south Florida. Dark bars and a long first dorsal spine."
    },
    "overall_confidence": "low",
-   "caveats": "Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are from memory.",
+   "caveats": "Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are estimates not yet tied to a source.",
    "sources": [
     "fwc_nkingfish"
    ]
@@ -22621,7 +22653,7 @@
     "gcoos_redgrouper",
     "noaa_wfmpa"
    ],
-   "notes": "GCOOS says closed year-round; NOAA lists seasonal rules. Use current NOAA rules (crosscheck C3)."
+   "notes": "Closed to fishing for all but highly migratory species (tunas, billfish, sharks) year-round in the app's closed-areas layer (50 CFR 622.34); whether surface trolling for other pelagics is allowed in some months is being checked against the rule text. Use current NOAA rules."
   },
   {
    "id": "steamboat_lumps",
@@ -22654,7 +22686,7 @@
     "gcoos_redgrouper",
     "noaa_wfmpa"
    ],
-   "notes": "Check current NOAA rules (crosscheck C3)."
+   "notes": "Closed to fishing for all but highly migratory species (tunas, billfish, sharks) year-round in the app's closed-areas layer (50 CFR 622.34). Use current NOAA rules."
   },
   {
    "id": "the_edges",
@@ -22807,7 +22839,7 @@
    "sources": [
     "structures_readme"
    ],
-   "notes": "Boundary polygons are not yet in the app (NOAA host unreachable during the structure build). Check current FWC and NOAA rules before fishing here."
+   "notes": "The Oculina Bank closed area is drawn from 50 CFR 622.224 and never ranked: no fishing for snapper-grouper species there, all year. Check current FWC and NOAA rules before fishing here."
   },
   {
    "id": "keys_sanctuary_zones",
@@ -23105,7 +23137,7 @@
    "sources": [
     "oe_pulley2014"
    ],
-   "notes": "Habitat protections may apply. Check current FWC and NOAA rules before fishing here."
+   "notes": "Pulley Ridge is a federal Habitat Area of Particular Concern with anchoring and bottom-gear limits in its protected part. Check current FWC and NOAA rules before fishing here."
   },
   {
    "id": "desoto_canyon",
@@ -23259,11 +23291,35 @@
   "Structure distance-decay values are estimates.",
   "Inshore habitat layers (seagrass, oyster, mangrove, docks/bridges, inlets, aids to navigation) are missing; satellite SST is coarse for estuaries.",
   "Many reef-fish temperature curves, and lane snapper, almaco, red porgy, black sea bass (FL depth), yellowedge, Gulf flounder, ladyfish are largely unsourced.",
-  "Closed-area polygons (Madison-Swanson, Steamboat Lumps, Oculina Bank, deepwater MPAs, Tortugas reserves) are not yet a layer.",
-  "Sargassum, sea-surface height/eddies and bottom temperature would add skill but are not in the app.",
+  "Federal closed areas (Madison-Swanson, Steamboat Lumps, Oculina Bank, the Atlantic deep-water MPAs) are in data/closed-areas.json; Keys sanctuary no-take zones and the Tortugas reserves are being added.",
+  "Sargassum (weedlines) is in the app; sea-surface height/eddies and bottom temperature would add skill but are not.",
   "Slope/shelf-break weights rest on descriptive evidence; most season arrays for the 26 species added 2026-12-18 are estimates."
  ],
  "sources": [
+  {
+   "id": "keysweekly_brandenburg_yellowtail",
+   "citation": "Keys Weekly: Captain Joel's fishin' holes, seasonal bites in Marathon (yellowtail on reefs and wrecks from 20 to 100 ft in December)",
+   "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/",
+   "type": "magazine"
+  },
+  {
+   "id": "fs_keys_forecast_hawk_channel",
+   "citation": "Florida Sportsman: Keys fishing forecast (Hawk Channel patch reefs in 15-35 ft producing reef fish)",
+   "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041",
+   "type": "magazine"
+  },
+  {
+   "id": "fs_bigbend_forecast_seabass",
+   "citation": "Florida Sportsman: Big Bend forecast (black sea bass in 6-10 ft off Homosassa in May)",
+   "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038",
+   "type": "magazine"
+  },
+  {
+   "id": "fs_westcentral_forecast_seabass",
+   "citation": "Florida Sportsman: West central weekend fishing forecast (black sea bass in 10-20 ft nearshore Tampa Bay)",
+   "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040",
+   "type": "magazine"
+  },
   {
    "id": "schlenker2021",
    "citation": "Schlenker et al. 2021. Dolphinfish satellite tagging, Florida Straits and northern Gulf. Frontiers in Marine Science 8:626082",

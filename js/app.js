@@ -1358,6 +1358,8 @@ function structureHTML(p) {
   const sources = parse(p.sources);
   const community = parse(p.community_notes);
   const extra = parse(p.additional_deployments);
+  // FWC writes an unknown month/day as "00/00/2015": show just the year then.
+  const deployDate = (v) => (typeof v === 'string' ? v.replace(/^00\/00\/(\d{4})$/, '$1').replace(/^(\d{2})\/00\/(\d{4})$/, '$1/$2') : v);
   const rows = [
     ['Type', typeInfo.label || p.structure_type],
     ['Category', CATEGORY_LABELS[p.category] || p.category],
@@ -1368,7 +1370,7 @@ function structureHTML(p) {
     ['Tonnage', p.tonnage],
     ['Vessel', p.vessel_type],
     ['Year sunk', p.year_sunk],
-    ['Deployed', p.deploy_date],
+    ['Deployed', deployDate(p.deploy_date)],
     ['Lat / Lon', p.lat_dm && p.lon_dm ? `${p.lat_dm}  ${p.lon_dm}` : null],
     ['County', p.county],
     ['Waters', p.jurisdiction],
@@ -1383,7 +1385,7 @@ function structureHTML(p) {
   if (p.description) html += `<p>${esc(p.description)}</p>`;
   if (p.history && !/^ENC /.test(p.history)) html += `<p class="small">${esc(p.history)}</p>`;
   html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
-  if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [x.deploy_date, x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
+  if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [deployDate(x.deploy_date), x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
   if (typeInfo.about) html += `<p class="about"><strong>Why fish hold here:</strong> ${esc(typeInfo.about)}</p>`;
   if (Array.isArray(community) && community.length) {
     html += community.map((c) => (typeof c === 'object'

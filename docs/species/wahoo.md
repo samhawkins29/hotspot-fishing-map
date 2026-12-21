@@ -108,7 +108,7 @@ NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, No
 
 ### Techniques in the app
 
-- Jan, Feb, Mar, Apr, Oct, Nov, Dec, NE, ECF (medium): High-speed trolling (about 14-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.
+- Jan, Feb, Mar, Apr, Oct, Nov, Dec, NE, ECF (medium): High-speed trolling (about 12-18 knots) with chrome-head skirted lures on wire, working temperature breaks along the Ledge and shelf edge.
 - Jan, Feb, Mar, Nov, Dec, NE (low): Slow-troll live blue runners or bonito along the Ledge.
 - Jan, Feb, Mar, Apr, May, Oct, Nov, Dec, SE, KEYS (low): High-speed trolling lures on wire, or slow-trolling live baits, along the reef edge and drop-offs in about 150-300 ft, especially after fall and winter cold fronts.
 - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, PAN (low): Troll high-speed lures or rigged baits along the 100-fathom curve and around deep rigs and ledges.
