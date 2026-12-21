@@ -44,6 +44,19 @@ SHARP_F = 2.0        # SST change across the edge (within ~5 nm) to call it shar
 ARROW_STEP_DEG = 0.3
 LOOP_WEST_OF = -83.0  # west of here (in the Gulf) the same current is called the Loop Current
 KT_PER_MS = 1.943844
+# Southeast Florida (Florida Current): the 0.25 deg altimetry is poor within ~25 km of the beach.
+# Off Palm Beach the nearshore cells even show southward flow where the current runs north at
+# 2+ m/s, so the band sat ~15 nm off Palm Beach and ~10 nm off Miami (Dec 21 2026 back-check).
+# Inside this box, per row, cells WEST of the strongest northward cell that aren't flowing clearly
+# north are replaced by that row's westernmost good cell, at most SE_FL_FILL_CELLS coarse cells
+# shoreward; a slower northward edge (SE_FL_BAND_MS) counts as stream over water SHORE_FILL_FT+
+# deep. Where the latest SST shows cooler shelf water, SST still decides. All values are estimates.
+SE_FL_BOX = (25.0, 27.8, -80.7, -79.0)   # south, north, west, east
+SE_FL_FILL_CELLS = 1    # coarse (0.2-0.25 deg) cells to carry the current shoreward
+SE_FL_NORTH_MS = 0.2    # northward speed that counts as "clearly the Florida Current"
+SE_FL_BAND_MS = 0.3
+SHORE_FILL_FT = 100
+SE_FL_SST_F = 1.5       # forced cells must be within this of the stream's own temperature
 
 
 def _name(lon):
@@ -61,8 +74,9 @@ def _upsample(a, alat, alon, lats, lons):
     fx = (lons - alon[0]) / (alon[1] - alon[0])
     Y, X = np.meshgrid(fy, fx, indexing="ij")
     out = ndimage.map_coordinates(np.where(nan, 0.0, a), [Y, X], order=1, mode="nearest")
-    bad = ndimage.map_coordinates(nan.astype("f8"), [Y, X], order=1, mode="nearest") > 0.5
-    return np.where(bad, np.nan, out)
+    wt = ndimage.map_coordinates((~nan).astype("f8"), [Y, X], order=1, mode="nearest")
+    # divide by the weight of the real cells, so a cell next to a gap keeps its full speed
+    return np.where(wt >= 0.5, out / np.maximum(wt, 1e-9), np.nan)
 
 
 def _nconv(val, w, sigma_cells):
@@ -115,14 +129,39 @@ def gulfstream_geojson(sst_f, lats, lons, u, v, clat, clon, depth_ft=None, sst_i
     """
     step = abs(float(lons[1] - lons[0]))
     km = step * 111.32
+    u = np.array(u, "f8"); v = np.array(v, "f8")
+    clat_ = np.asarray(clat, "f8"); clon_ = np.asarray(clon, "f8")
+    if depth_ft is not None:
+        s_, n_, w_, e_ = SE_FL_BOX
+        cols = np.flatnonzero((clon_ >= w_) & (clon_ <= e_))
+        for r in np.flatnonzero((clat_ >= s_) & (clat_ <= n_)):
+            row_v = v[r, cols]
+            if not np.isfinite(row_v).any() or np.nanmax(row_v) <= SE_FL_NORTH_MS:
+                continue
+            core = int(np.nanargmax(row_v))
+            good = [k for k in range(core + 1) if row_v[k] > SE_FL_NORTH_MS]
+            west_good = good[0]  # westernmost clearly-northward cell at or west of the core
+            for k in range(max(0, west_good - SE_FL_FILL_CELLS), west_good):
+                c = cols[k]
+                if not (v[r, c] > SE_FL_NORTH_MS):  # slack, southward or no data: coastal altimetry error
+                    u[r, c], v[r, c] = u[r, cols[west_good]], v[r, cols[west_good]]
     U = _upsample(u, clat, clon, lats, lons)
     V = _upsample(v, clat, clon, lats, lons)
+    se_box = np.zeros(U.shape, bool)
+    if depth_ft is not None:
+        s_, n_, w_, e_ = SE_FL_BOX
+        LAT, LON = np.meshgrid(lats, lons, indexing="ij")
+        se_box = (LAT >= s_) & (LAT <= n_) & (LON >= w_) & (LON <= e_)
     SP = np.hypot(U, V)
     SPz = np.nan_to_num(SP)
     water = np.ones(SP.shape, bool) if depth_ft is None else depth_ft > 0
     deep = np.ones(SP.shape, bool) if depth_ft is None else depth_ft >= MIN_DEPTH_FT
 
     band = (SPz >= BAND_MS) & deep
+    # Florida Current off SE Florida: weaker, northward-flowing cells over the slope count too
+    se_band = se_box & (SPz >= SE_FL_BAND_MS) & (np.nan_to_num(V) > 0) & (depth_ft >= SHORE_FILL_FT if depth_ft is not None else False)
+    se_band = _keep_pieces(se_band | band, lambda lab, n: np.asarray(ndimage.maximum(SPz, lab, range(1, n + 1))) >= PIECE_CORE_MS) & se_band
+    band |= se_band
     used_sst = 0
     m = band.copy()
     if sst_f is not None and np.isfinite(sst_f).sum() > 1000:
@@ -138,6 +177,10 @@ def gulfstream_geojson(sst_f, lats, lons, u, v, clat, clon, depth_ft=None, sst_i
         t_wall = t_out + WALL_FRACTION * contrast
         zone = (dist_band < 60) & water & ok_t & has
         m = np.where(zone, ts >= t_wall, band)
+        # SE Florida: the wall is often a weak SST step, so keep the current-based edge there unless
+        # the SST says the water is clearly cooler than the stream (then the current is offshore)
+        warm = ~has | ~np.isfinite(t_core) | (ts >= t_core - SE_FL_SST_F)
+        m |= se_band & warm
         used_sst = int(zone.sum())
     m &= deep
     # a round brush ~8 km across trims thin spurs and fills small notches, so the band reads cleanly

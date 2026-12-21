@@ -32,27 +32,59 @@ Engine: `js/hotspot-engine.js` (pure functions, used by Node checks too), run in
 Display: `js/hotspots.js` (heat map), `js/topspots.js` (Top spots card).
 
 ```
-score = 100 × season[region][month] × gates × weighted geometric mean of terms × modifiers (capped ±30%)
+score = 100 × seasonWeight × gates × weighted geometric mean of terms × extras (capped to ×0.7–×1.3)
+seasonWeight = 0.7 + 0.3 × (season − 0.4) / 0.6       for season ≥ 0.4; season < 0.4 is a gate (not shown)
+slow month (season < 0.6): score capped at 74, just under "very good"
 ```
 
-- **Gates**: depth (`depth_ft.min`/`max`; `gate_max: false` makes deep water taper instead of cut off), cold-kill
-  (`sst_c.lethal_min`), prohibited species, federal closed areas (`data/closed-areas.json` via `js/closed-areas.js`:
-  North Florida MPA, Oculina Bank closed area, St. Lucie Hump, East Hump, Warsaw Hole close snapper-grouper fish;
-  Madison-Swanson and Steamboat Lumps close every fish but HMS all year, The Edges Jan-Apr; checked by
-  `node dev/closed-areas-check.mjs`). Offshore fish with min depth ≥ 60 ft need the shallowest depth
-  within ~0.5 nm to be at least min + 10 ft (wahoo never scores shallower than 110 ft).
+- **Gates**: season under 0.4 (the fish is not around), depth (`depth_ft.min`/`max`; `gate_max: false` makes deep
+  water taper instead of cut off), cold-kill (`sst_c.lethal_min`), the cold-snap shallow-flat zero (`js/modifiers.js`,
+  lasting cold-stress water on a flat at or under `cold_refuge_depth_ft`), prohibited species, federal closed areas
+  (`data/closed-areas.json` via `js/closed-areas.js`: North Florida MPA, Oculina Bank closed area, St. Lucie Hump,
+  East Hump, Warsaw Hole close snapper-grouper fish; Madison-Swanson and Steamboat Lumps close every fish but HMS
+  all year (the old May-Oct trolling window ended Aug 20, 2021, 86 FR 38418), The Edges Jan-Apr; 35 Florida Keys
+  sanctuary no-take zones (SPAs, Western Sambo and Tortugas ecological reserves, conservation, restoration and special
+  use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`). Reefs and wrecks inside an area
+  that closes a fish all year are not structure candidates for it, so they never lift nearby water or get a ring.
+  Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
+  never scores shallower than 110 ft); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
+  only 0.85 × min, so the wall itself isn't cut off.
 - **Terms** (weights in `species[].weights`, terms with weight 0 or missing data are dropped):
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).
+  - Cloud gaps: when an SST or chlorophyll image is loaded but this cell has no reading, the term is not dropped
+    (that let a full gap beat measured, merely-fair water). SST uses the newest older daily blend that saw the cell
+    (`sstHist`), else a neutral 0.6; chlorophyll uses a neutral 0.7 (chl gaps cover over half the water on most days, so a lower value would dim good water everywhere; 0.7 still keeps a gap from beating measured fair water). Confidence still drops one level. With no image
+    at all (offline, first run), the term is dropped as before.
   - Front: temperature break strength, warm/cold side; `front.floor` keeps a measured "no front" above a cloud gap.
   - Chlorophyll: preferred mg/m³ band plus color-edge bonus; coastal mask where satellite chl is unreliable.
   - Depth: core band `opt_min`–`opt_max`, `depth_ft_by_region`, `seasonal_depth` (with region limits).
   - Slope: steep bottom (80 ft/nm Atlantic/Keys, 40 ft/nm Gulf) and the shelf break, from the depth grid.
   - Structure: distance to reefs, wrecks, ledges, by `structure_type`, with `relief_pref` and `type_multiplier`
-    (tall wrecks for amberjack, natural bottom for red grouper and hogfish), small cluster bonus (0.03 each, max 0.09).
-- **Season** multiplies the score, so a season value under about 0.5 effectively hides the fish. Season = biology, not law.
-- Reef fish score on structure points; single reefs get heat-colored rings (score 60+).
+    (tall wrecks for amberjack, natural bottom for red grouper and hogfish), small cluster bonus (0.03 each, max 0.09)
+    that counts only reefs at least `density_bonus.min_separation_nm` (0.1 nm) apart, so a reef logged twice counts
+    once. `type_quality` and `position_error_nm` are looked up by the original type first (e.g. `charted_hard_bottom`),
+    then by its alias. A wreck whose depth is a NOAA chart sounding uses `depth_est_ft` (the bottom), not the sounding
+    (the top of the wreck), for the depth filter.
+- **Season** (biology, not law): under 0.4 the fish is gated out. From 0.4 up it is a weight (0.7 at 0.4, 1.0 at
+  1.0), so habitat ranks the spots and a slow month still shows its best water, but a slow-month fish (season under 0.6)
+  tops out at 74, never the "very good" color: before this (Dec 21 back-check) slow fish such as December sailfish off NE
+  Florida lit up 30,000+ cells at 78. Some 0.4–0.6 season values may still mean "rare here" and need a back-check. Badges on the tap card, on Top spots
+  (each spot's fish) and on the inshore card: **Hot month** at 0.75+, **Slow month** from 0.4 to under 0.6. Fish list
+  dots: Hot 0.75+, Fair 0.6+, Slow 0.4+, Not around under 0.4. `hotspots.suggestedSpecies` (catch log suggestions)
+  lists fish at 0.4+ (every fish that can show on the map there).
+- **Extras cap**: written modifiers (red tide ×0.2, tarpon arrival ×0.3, upwelling ×0.6, mullet run ×1.15) times the
+  ledge-break bonus are clamped to ×0.7–×1.3 together (`capExtras` in `js/modifiers.js`), offshore and inshore. Their card
+  notes still explain why. The cold-snap flat zero is a gate, not an extra.
+- **Inshore season** (`js/inshore.js`): season 0.4+ uses the same weight; 0 < season < 0.4 keeps the old raw multiplier so
+  out-of-season water still reads as faint blue.
+- Reef fish score on the grid like every fish (the structure term is part of each cell's score). Rings are display only:
+  a reef or wreck gets a heat-colored ring (60+) only when it is a structure candidate for the fish that scores best on its
+  cell (never a no-take reef, never a type the fish doesn't use).
 - Display classes: 40 fair, 60 good, 75 very good. Top spots lists local peaks in view, at least 3 nm apart, with a cutoff that
-  follows the best water in view (40–55).
+  follows the best water in view (40–55). Spots that tie on the shown score are ordered by the worker's `fine` value: the
+  unrounded score with the structure term uncapped, plus a tie-break under 1 point (relief past full credit on a log scale,
+  depth near the middle of the core band, nearness to steep bottom, distinct reefs within 0.25 nm). The shown score stays
+  0–100. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
 
 ## Inshore species
 
@@ -91,6 +123,9 @@ reminder (links only), confidence. Text is plain angler language.
 
 ```
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
+node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
+node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
+node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat
 ```
@@ -101,6 +136,72 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 ## Open questions
 
 - Closed-season badge for Gulf red snapper, gag, amberjack and triggerfish (biology says present, harvest closed).
+- Slow months now show (season weight, 2026-12-21). Season values of 0.4-0.6 that really mean "rare here" (e.g. Atlantic
+  red grouper, Gulf-side mutton snapper) should be lowered under 0.4 after a back-check, or they light up wide areas.
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
 - Hard bottom polygons and the Jacksonville Ledge in structure scoring.
 - Validation against real catch data.
+
+### Dec 21 follow-up (independent back-check of PR 75)
+
+- Small closed zones (most Keys SPAs and nurseries) were smaller than one ~0.6 nm grid cell and missed every cell centre.
+  A cell is now closed when a zone covers one of its corners or has a corner inside it, and a tap checks the exact point
+  first. `dev/closed-areas-check.mjs` taps Molasses Reef and every Keys zone's own cell.
+- Soft breaks (2 °F over ~10 nm on day-old blended data) are drawn but never feed the wahoo ledge boost.
+- Pulley Ridge: the KEYS box reaches 84.0W (deep mesophotic reef, Keys seasons) instead of stretching SW down to 24.5N,
+  which had switched on ~18k cells of open deep Gulf.
+- Top spots pins snap only onto a reef the winning fish uses, and never onto a reef inside an area closed to it.
+- Season cutoffs elsewhere follow the map's 0.4 gate: trolling route (which fish set the line depth) and Best ramp
+  ("in season" list).
+- **Uncommon here** (Dec 21, second follow-up): a fish whose best month in a region is still under 0.6 is only caught
+  there now and then. About 140 fish-region pairs show with this badge; 55 of them were raised to a flat 0.5 on Dec 19 as "caught here
+  occasionally" (`dev/backcheck-2026-12-19-season-changes.json`, basis `regional-occasional`), and most of the rest are
+  the researched raises that stopped at 0.5-0.55 (red snapper SE, mutton snapper NE, snook NE...). They keep showing
+  (Samuel's Dec 19 call: raise where caught), badged **Uncommon here**, and top out at 59 ("fair"), so they never look
+  like a local staple. Deep-water fish with a flat 0.5 all year (snowy grouper, scamp off NE/ECF, tilefish) fall in this
+  group too; that matches Samuel's note that scamp are rare nearshore off Jax, but raise a region's values to 0.6+ if
+  the fish is a regular catch there. Fish-list dots stay Hot / Fair / Slow / Not around. Inshore cells (`js/inshore.js`)
+  use their own `season_by_region` and are left out of the Uncommon badge and cap on purpose, but slow months (0.4 to under 0.6) top out at 74 there too. Inshore cells also score 0 inside closed areas (`data/closed-areas.json`) for the fish an area closes. Top spots shows no season pill on inshore spots, because the pill uses the offshore season. Capped spots keep
+  their order: the Top spots ranking value is squeezed under the cap, not clamped.
+- **Inlet exit points** (`js/inlets.js` `exit`): Key Largo (the grid paints the reef line as a 1 ft wall), Crystal
+  River and Cedar Key (long channels across 2-8 ft flats) start the run out at a point past the reef or at the channel's
+  12 ft end; the card names that first piece "by chart".
+- Dec 21 review: lane snapper SW (May-Sep 0.6; Gulf Council: ~98% of Gulf landings in Florida, peak May-Aug; FWC: most
+  common in south Florida) and gag ECF (0.6 all year like NE; SEDAR 71-WP05 east Florida landings, NOAA Oculina spawning
+  aggregations) were raised above the badge line. Left at 0.5 for lack of a source showing a regular catch: great
+  barracuda SW, hogfish ECF, bull shark NE/PAN summer, almaco jack (UF/IFAS: mostly bycatch), cero SE, tripletail KEYS,
+  spinner shark SW. Raise them only with a cited source.
+- **Chlorophyll cloud gaps** (Dec 21): chlorophyll uses the newest older daily image (`data/sat/chl_YYYYMMDD.bin`) that saw
+  the cell: dailies up to 7 days before today's image are read, and a reading is used if it is no more than 10 days older
+  than today's image and no more than 10 days old counted from now, so a stalled feed can't reach further back (each daily is already gap-filled from earlier passes, so a 2-day-old daily can hold an 8-day-old
+  reading; 10 days is an estimate: blue Gulf Stream/Loop Current water and green shelf water hold their color for a week
+  or more). The filled value scores like a measured one (same band and edge terms); when it is over 3 days old the cell
+  loses one confidence level (per cell from `_age.bin`). The tap card says "Water color from Dec 8 (clouds since)." Only
+  when no daily saw the cell does the neutral 0.7 apply. The older dailies load once per data build, only when today's
+  image covers under 95% of the most water the dailies have shown on this device; offline, days not in the cache are
+  skipped. Code: `chlBackAdd` in `js/hotspot-engine.js`, `loadChlBack` in `js/satellite.js`.
+- **Closed-area holes**: an area may have `holes` (open water inside it), e.g. the 1 nm circle around Garden Key in the
+  Dry Tortugas Research Natural Area (added Dec 21, NOAA MPA Inventory 2023, rule `all_fish`). French Reef is not a
+  no-take zone: the Jan 17, 2025 Restoration Blueprint rule dropped it (NOAA's 2026 layer puts it in the Key Largo
+  Management Area, fishing allowed).
+
+### Inshore (Dec 21)
+
+- **Top spots ties.** Shown inshore scores are whole numbers. Equal scores are ranked by a tie-break under 1 point, used
+  only for ranking (`tieBreak` in `js/inshore.js`): share of the fish's habitats (affinity ≥ 0.3, not inlet) within
+  ~300 m (0.45), nearness to a drop-off (0.3), and chart depth near the middle of the fish's best band (0.25). No more
+  than 2 Top spots may share the same short reason unless there aren't enough other spots in view. Tile depths are mostly
+  the middle of the chart's depth band (e.g. 12–18 ft → ~15 ft); the card says so.
+- **Tiles in view.** At most 16 one-degree tiles (a 2560x1440 view at zoom 9 touches up to 13); over that the Top spots
+  card says "Zoom in a little for inshore spots."
+- **Cold snap, unknown depth.** Cells with no chart depth that sit on a mapped seagrass bed or oyster bar are shallow
+  flats and drop to 0 in a lasting cold snap like other flats. Unknown-depth charted river and canal cells stay refuges.
+- **Tide** (`tide` in `data/inshore-rules.json`). Stage from the nearest NOAA CO-OPS station within 20 nm
+  (`data/sat/tides_latest.json`), only when the map shows the current month. Falling tide favors channel edges, creek
+  mouths (marsh edge on a drop-off) and holes 5–12 ft+; rising tide favors marsh and mangrove edges, oyster bars and grass
+  flats, weighted by shallowness (≤4 ft full, ≥10 ft none). Factor = 1 + amp × (0.4 + 0.6 × progress through the
+  half-cycle) × position (−1..1); amp per species (red drum 0.15, trout 0.12, snook 0.10, southern flounder 0.10, gulf
+  flounder 0.08, sheepshead 0 because sources disagree), at most ±15%, through the extras cap (×0.7–×1.3 combined).
+  Directions come from FWC (Tampa Bay guide), the species knowledge files and captain tips graded usable in
+  `data/tip-grades.json`; the amounts are estimates. No tide data or no near station: no effect. Check:
+  `node dev/inshore-check.mjs`.

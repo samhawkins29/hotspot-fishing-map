@@ -163,12 +163,12 @@
     "Monroe"
    ],
    "bbox": [
-    -83.6,
+    -84.0,
     23.8,
     -79.45,
     25.85
    ],
-   "notes": "Monroe County incl. Florida Bay, Everglades National Park backcountry (mainland Monroe) and the Dry Tortugas. Winter king mackerel mixing zone (NOAA). Many no-take sanctuary zones (98 structure points carry a regulation_note), Tortugas South Ecological Reserve (Riley's Hump) and Western Dry Rocks seasonal closure. Gulf Council manages the mixing zone."
+   "notes": "Monroe County incl. Florida Bay, Everglades National Park backcountry (mainland Monroe) and the Dry Tortugas. Winter king mackerel mixing zone (NOAA). Many no-take sanctuary zones (98 structure points carry a regulation_note), Tortugas South Ecological Reserve (Riley's Hump) and Western Dry Rocks seasonal closure. Bbox reaches 84.0W so Pulley Ridge (deep mesophotic reef, HAPC: no anchoring) scores with Keys seasons. Gulf Council manages the mixing zone."
   },
   {
    "id": "SW",
@@ -8079,11 +8079,11 @@
      0.5,
      0.5,
      0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.5,
      0.5,
      0.5
@@ -8167,10 +8167,12 @@
     "season": "Year-round, most common in south Florida."
    },
    "overall_confidence": "low",
-   "caveats": "No good source was found for depth, temperature or season; these are best guesses.",
+   "caveats": "No good source was found for depth, temperature or season; these are best guesses. SW (Pinellas-Collier) raised to 0.6 in May-Sep on Dec 21, 2026: Gulf lane snapper are almost all landed in Florida, most in May-Aug, and FWC calls them most common in south Florida; the split between SW and the Keys is not published, so the 0.6 is an estimate.",
    "sources": [
     "fwc_keys_guide",
-    "trejo2021"
+    "trejo2021",
+    "gmfmc_lane_2023",
+    "fwc_lane_profile"
    ]
   },
   {
@@ -8505,18 +8507,18 @@
      0.6
     ],
     "ECF": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6
     ],
     "SE": [
      0.5,
@@ -8662,7 +8664,7 @@
     "season": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later."
    },
    "overall_confidence": "medium",
-   "caveats": "Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.",
+   "caveats": "Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. ECF (Volusia-St Lucie) raised from 0.5 to 0.6 all year on Dec 21, 2026, the same as NE: east Florida has by far the most Atlantic gag recreational landings (SEDAR 71-WP05) and gag spawn on the Oculina reefs from Fort Pierce to Cape Canaveral (NOAA); the month shape is an estimate.",
    "sources": [
     "fwc_gag",
     "gcoos_gag",
@@ -8671,7 +8673,9 @@
     "ifas_charlotte_bait",
     "crosscheck_r1",
     "lowerrebarbieri2020",
-    "scdnr_gag2015"
+    "scdnr_gag2015",
+    "sedar71_wp05",
+    "noaa_oculina_hapc"
    ],
    "seasonal_depth": [
     {
@@ -30692,6 +30696,34 @@
    "url": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653",
    "type": "magazine",
    "added": "2026-12-19 jax_inshore"
+  },
+  {
+   "id": "gmfmc_lane_2023",
+   "citation": "Gulf Council. Catch limit modifications for Gulf lane snapper (options paper, tab B-6a): about 98% of Gulf lane snapper landings are in Florida; recreational landings peak in waves 3-4 (May-Aug, about 54%)",
+   "url": "https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf",
+   "type": "agency_report",
+   "added": "2026-12-21 uncommon_review"
+  },
+  {
+   "id": "fwc_lane_profile",
+   "citation": "FWC species profile: Lane snapper (coastal waters near structure, most common in south Florida; spawns March-September)",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/",
+   "type": "agency",
+   "added": "2026-12-21 uncommon_review"
+  },
+  {
+   "id": "sedar71_wp05",
+   "citation": "SEDAR 71-WP05. General recreational survey data for gag in the South Atlantic: Table 1 annual landings by state, east Florida (FLE) far above every other state",
+   "url": "https://sedarweb.org/documents/sedar-71-wp05-general-recreational-survey-data-for-gag-in-the-south-atlantic",
+   "type": "agency_report",
+   "added": "2026-12-21 uncommon_review"
+  },
+  {
+   "id": "noaa_oculina_hapc",
+   "citation": "NOAA Fisheries. Oculina Habitat Area of Particular Concern (Fort Pierce to Cape Canaveral): gag and scamp spawning aggregations observed on Oculina reefs",
+   "url": "https://www.fisheries.noaa.gov/southeast/science-data/oculina-habitat-area-particular-concern",
+   "type": "agency",
+   "added": "2026-12-21 uncommon_review"
   },
   {
    "id": "safmc_banksb",

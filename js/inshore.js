@@ -9,15 +9,18 @@
 //   getSST: async () => grid { north, south, west, east, width, height, data (°F, NaN = none) } or null
 //   getModInputs: async () => ({ sstHist, sstDate, redTide }) or null (js/modifiers.js loadModInputs):
 //     yesterday's SST for the 2-day cold-stress rule and red tide samples; optional
+//   getTides: async () => tides_latest.json or null (optional; default: fetch data/sat/tides_latest.json)
+//   now: () => ms (optional, for checks; default Date.now)
 //
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { GRID, compileRules, regionOf, localTier, trap } from './hotspot-engine.js';
-import { modMult, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
+import { GRID, compileRules, regionOf, localTier, trap, seasonWeight, SEASON_GATE, SLOW_MONTH_MAX } from './hotspot-engine.js';
+import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
+import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
-import { HEAT_STOPS } from './hotspots.js';
+import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { rulesFold } from './fishrules.js';
 
 const LAYER_ID = 'inshore';
@@ -34,6 +37,12 @@ const SHOW_MIN = 15;      // faint blue below the hot spot cut so the cold water
 const SPOT_MIN = 55;      // top spots must reach this
 const SPOT_SEP_NM = 0.6;
 const MAX_SPOTS = 5;
+const MAX_SAME_REASON = 2; // Top spots: at most this many with the exact same short reason
+// Tiles are 1 x 1 degree. At zoom 9 a 1280x800 tablet view touches 4-6 of them, a 2560x1440 desktop
+// view up to 13 (Cedar Key; the old cap of 10 hid the layer there with no hint). Over this cap the
+// layer asks for a little more zoom instead of loading half the state
+const MAX_VIEW_TILES = 16;
+const MAX_CACHED_TILES = 20; // decoded tiles kept (LRU), about 1-1.5 MB each at most
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Habitat score (0..1) and parts for one cell. cell = { depth ft|NaN, grass 0..2, d: {feature: meters} } */
@@ -67,6 +76,71 @@ export function habitatScore(R, spRule, month, cold, cell, region = null) {
   }
   const hab = Hn * (0.25 + 0.75 * depthR) * pull;
   return { hab, H: Hn, depthR, pull, terms, params: p };
+}
+
+/** Ranking tie-break for Top spots only (0..1, never shown): habitats this fish uses within ~300 m,
+ *  nearness to a drop-off, and how close the chart depth sits to the middle of the fish's best band.
+ *  Many cells reach full habitat credit with the same chart depth band, so without this the
+ *  top spots tied on score and reason (Dec 2026 review). p = seasonalParams(...). */
+export function tieBreak(p, cell) {
+  let n = 0, tot = 0;
+  for (const f of FEATURES) {
+    if (f === 'inlet' || !((p.affinity[f] || 0) >= 0.3)) continue;
+    tot++;
+    if ((f === 'seagrass' && cell.grass > 0) || cell.d[f] <= 300) n++;
+  }
+  const habN = tot ? n / tot : 0;
+  const ce = cell.d.channel_edge;
+  const ch = Number.isFinite(ce) ? Math.exp(-Math.max(0, ce - CELL_EDGE_M) / 300) : 0;
+  const mid = (p.depth.opt_min + p.depth.opt_max) / 2, half = Math.max(1, (p.depth.opt_max - p.depth.opt_min) / 2);
+  const dep = Number.isFinite(cell.depth) ? Math.max(0, 1 - Math.abs(cell.depth - mid) / (2 * half)) : 0.3;
+  return Math.min(0.999, 0.45 * habN + 0.3 * ch + 0.25 * dep);
+}
+
+/** Inshore cells with no chart depth that were added only because they sit on a mapped seagrass
+ *  bed or oyster bar (tools/build_inshore.py): shallow flats. The other unknown-depth cells are
+ *  charted river and canal areas with no depth area. */
+export const unknownIsFlat = (cell) => !Number.isFinite(cell.depth) && (cell.grass > 0 || cell.d.oyster === 0);
+
+/** Stage of one tide station at time `now` (ms): { falling, p (0..1 through this half-cycle),
+ *  next: Date of the next high or low, nextKind 'high'|'low' } or null outside the predictions. */
+export function stationStage(base, events, now) {
+  if (!Number.isFinite(base) || !events?.length) return null;
+  const t = now / 60000 - base;
+  const i = events.findIndex((e) => e[0] > t);
+  if (i <= 0) return null;
+  const a = events[i - 1], b = events[i];
+  return { falling: a[2] === 1, p: Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))), next: new Date((base + b[0]) * 60000), nextKind: b[2] === 1 ? 'high' : 'low' };
+}
+
+/** Where a cell sits between the low-tide side (channel edges, creek mouths, holes) and the
+ *  high-tide side (marsh edges, oyster bars, grass flats). Returns the signed position T (-1..1)
+ *  for the stage: > 0 = this stage favors the cell. Estimates (docs/SCORING.md, Tide). */
+export function tidePosition(R, cell, falling) {
+  const fr = R.features;
+  const ker = (f) => {
+    const d = cell.d[f];
+    return Number.isFinite(d) && d <= fr[f].max_effect_m ? Math.exp(-Math.max(0, d - CELL_EDGE_M) / fr[f].distance_scale_m) : 0;
+  };
+  const kChan = ker('channel_edge'), kMarsh = ker('marsh_edge'), kOy = ker('oyster');
+  const dep = cell.depth;
+  // shallow: 1 at 4 ft or less, 0 at 10 ft or more; unknown depth: flats added for habitat count as shallow
+  const shallow = Number.isFinite(dep) ? Math.max(0, Math.min(1, (10 - dep) / 6)) : unknownIsFlat(cell) ? 1 : 0.5;
+  const hole = Number.isFinite(dep) ? Math.max(0, Math.min(1, (dep - 5) / 7)) : 0; // 5 ft -> 0, 12 ft+ -> 1
+  const F = Math.max(kMarsh, kOy, cell.grass > 0 ? 1 : 0) * shallow;
+  const D = Math.max(kChan, hole);
+  const M = Math.min(kMarsh, kChan); // creek mouth: marsh edge right on a drop-off
+  const T = falling ? Math.max(D, M) - F * (1 - D) : F - D * (1 - F);
+  return Math.max(-1, Math.min(1, T));
+}
+
+/** Tide multiplier for one species at one cell given a station stage (or null). */
+export function tideMult(R, id, st, cell) {
+  const tp = R.tide, sp = tp?.species?.[id];
+  if (!st || !sp || !(sp.amp > 0)) return 1;
+  const amp = Math.min(sp.amp, tp.max_effect ?? 0.15);
+  const w = 0.4 + 0.6 * st.p;
+  return 1 + amp * w * tidePosition(R, cell, st.falling);
 }
 
 /** Compile restricted areas (no entering, anchoring or fishing; GeoJSON features with Polygon or
@@ -135,6 +209,9 @@ export async function initInshore(map, opts) {
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
   ]);
   const C = compileRules(rules);
+  // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
+  // no inshore hot spots for a fish the area closes, same as offshore
+  const CA = compileClosedAreas(await fetch(base + 'closed-areas.json').then((r) => r.json()).catch(() => null), rules);
   const G = index.grid;
   const CH = Object.fromEntries(index.channels.map((c, i) => [c, i]));
   const unit = index.dist_unit_m;
@@ -151,6 +228,12 @@ export async function initInshore(map, opts) {
   const MULLET_INLET_M = 3704; // fall mullet run: within ~2 nm of an inlet or pass
   let lastMs = 0;
   const sstCache = new Map();
+  const nowMs = () => (opts.now ? opts.now() : Date.now());
+  // tide stage (NOAA CO-OPS high/low predictions): stations, the stage of each at the time in use
+  // (null = no tide effect: no data, or the map shows another month), and a key for the score cache
+  let tideData = null, tideNow = null, tideSig = '';
+  const TIDE_NM = R.tide?.max_station_nm ?? 20;
+  let tooMany = false; // more tiles in view than MAX_VIEW_TILES
 
   // ---- tiles ----
   function loadTile(t) {
@@ -193,13 +276,12 @@ export async function initInshore(map, opts) {
     };
     return { t, N, ox, oy, lx, ly, planes, find, scored: new Map() };
   }
-  // keep at most MAX_TILES decoded tiles; drop the least recently used
-  const MAX_TILES = 10;
+  // keep at most MAX_CACHED_TILES decoded tiles; drop the least recently used
   function touch(key) {
     const p = tiles.get(key);
     if (!p) return;
     tiles.delete(key); tiles.set(key, p);
-    while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
+    while (tiles.size > MAX_CACHED_TILES) tiles.delete(tiles.keys().next().value);
   }
   const tilesIn = (w, s, e, n) => index.tiles.filter((t) => t.bbox[0] < e && t.bbox[2] > w && t.bbox[1] < n && t.bbox[3] > s);
 
@@ -239,10 +321,35 @@ export async function initInshore(map, opts) {
     return v;
   }
 
+  // ---- tide ----
+  /** Index of the nearest tide station within TIDE_NM of a place, or -1. */
+  function nearestStation(lon, lat) {
+    const st = tideData?.stations;
+    if (!st?.length) return -1;
+    const cos = Math.cos(lat * Math.PI / 180);
+    let best = -1, bd = TIDE_NM;
+    for (let s = 0; s < st.length; s++) {
+      const d = Math.hypot((st[s].lon - lon) * cos, st[s].lat - lat) * 60;
+      if (d <= bd) { bd = d; best = s; }
+    }
+    return best;
+  }
+  /** Stage of every station now, only when the map's month is this month (the tide is a today thing). */
+  function refreshTideNow() {
+    const now = nowMs();
+    if (!tideData?.stations?.length || hotspots.month !== new Date(now).getMonth() + 1) { tideNow = null; tideSig = ''; return; }
+    tideNow = tideData.stations.map((s) => stationStage(tideData.base, s.e, now));
+    // rescore when a station turns or moves a fifth of the way through its half-cycle
+    tideSig = tideNow.map((t) => (t ? (t.falling ? 'f' : 'r') + Math.floor(t.p * 5) : '-')).join('');
+  }
+  const tideFor = (si) => (tideNow && si >= 0 ? tideNow[si] : null);
+
   // ---- scoring ----
   function evalCell(sp, spRule, month, lon, lat, cell, detail = false, pre = null) {
     // federal restricted areas (e.g. Naval Station Mayport): never a hot spot
     if (pre ? pre.blocked : restrictedAt(lon, lat)) return null;
+    const ak = pre ? pre.area : areaIndexAt(CA, lon, lat);
+    if (ak >= 0 && areaCloses(CA, ak, sp.id, month)) return null;
     const reg = pre ? pre.reg : regionOf(C, lon, lat);
     // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
     // instead of throwing, which used to stop every inshore cell in view from drawing
@@ -267,18 +374,30 @@ export async function initInshore(map, opts) {
     const h = habitatScore(R, spRule, month, cold, cell, C.regions[reg].id);
     // written modifiers (js/modifiers.js): tarpon arrival, 2-day cold stress, red tide, fall mullet run
     const ctx = { region: reg, sstF, sstPrevF: pre ? pre.sstPrevF : sstNear(lon, lat, prevGrid, prevCache),
-      redTide: pre ? pre.rt : maskAt(rtMask, GRID, lon, lat), mullet: cell.d.inlet <= MULLET_INLET_M };
+      redTide: pre ? pre.rt : maskAt(rtMask, GRID, lon, lat), mullet: cell.d.inlet <= MULLET_INLET_M,
+      unknownShallow: unknownIsFlat(cell) };
     const mo = detail ? { notes: [], cold: false } : null;
-    const modK = modMult(C.mods, sp, ctx, month, sstC, cell.depth, C.coldRefugeFt, mo);
-    const score = Math.round(100 * season * h.hab * temp * modK);
+    // tide stage at the nearest station (within ~20 nm): +-15% at most, inside the extras cap
+    const si = pre ? pre.ts : (tideNow ? nearestStation(lon, lat) : -1);
+    const tst = tideFor(si);
+    const tideK = tideMult(R, sp.id, tst, cell);
+    // extras capped at +-30% like offshore; a lasting cold snap on an open flat (0) stays a gate
+    const modK = capExtras(modMult(C.mods, sp, ctx, month, sstC, cell.depth, C.coldRefugeFt, mo) * tideK);
+    // season: from 0.4 up the shared gentle weight (habitat ranks spots, slow months still show);
+    // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
+    const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
+    let score = Math.round(100 * seasonK * h.hab * temp * modK);
+    // slow month (0.4 to under 0.6) tops out at 74 like offshore, never "very good"
+    if (season >= SEASON_GATE && season < 0.6) score = Math.min(score, SLOW_MONTH_MAX);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
-    return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold,
+    const tide = tideK !== 1 ? { k: tideK, falling: tst.falling, next: tst.next, nextKind: tst.nextKind, station: tideData.stations[si] } : null;
+    return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold, tide,
       notes: mo.notes.filter((n) => !(lethal && n.id === 'cold')), ...h };
   }
 
   function scoreTile(tile, id, month) {
-    const key = `${id}|${month}|${sstGrid ? 1 : 0}`;
+    const key = `${id}|${month}|${sstGrid ? 1 : 0}|${R.tide?.species?.[id]?.amp > 0 ? tideSig : ''}`;
     if (tile.scored.has(key)) return tile.scored.get(key);
     const sp = C.byId[id], spRule = R.species[id];
     const out = new Uint8Array(tile.N);
@@ -294,7 +413,12 @@ export async function initInshore(map, opts) {
     }
     if (!tile.blocked) {
       tile.blocked = new Uint8Array(tile.N);
-      for (let i = 0; i < tile.N; i++) tile.blocked[i] = restrictedAt(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i])) ? 1 : 0;
+      tile.area = new Int8Array(tile.N);
+      for (let i = 0; i < tile.N; i++) {
+        const lon = lonOf(tile.ox + tile.lx[i]), lat = latOf(tile.oy + tile.ly[i]);
+        tile.blocked[i] = restrictedAt(lon, lat) ? 1 : 0;
+        tile.area[i] = areaIndexAt(CA, lon, lat);
+      }
     }
     if (tile.modFor !== prevGrid || tile.rtFor !== rtMask) {
       tile.sstPrev = new Float32Array(tile.N).fill(NaN);
@@ -306,9 +430,15 @@ export async function initInshore(map, opts) {
       }
       tile.modFor = prevGrid; tile.rtFor = rtMask;
     }
-    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0 };
+    if (tideNow && tile.tideFor !== tideData) {
+      tile.ts = new Int16Array(tile.N);
+      for (let i = 0; i < tile.N; i++) tile.ts[i] = nearestStation(lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]));
+      tile.tideFor = tideData;
+    }
+    const pre = { reg: 0, sstF: NaN, sstPrevF: NaN, rt: 0, blocked: 0, area: -1, ts: -1 };
     for (let i = 0; i < tile.N; i++) {
-      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i];
+      pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i]; pre.area = tile.area[i];
+      pre.ts = tideNow ? tile.ts[i] : -1;
       const s = evalCell(sp, spRule, month, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]), cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
     }
@@ -325,18 +455,20 @@ export async function initInshore(map, opts) {
     const my = ++seq;
     const t0 = performance.now();
     const ids = activeIds();
+    tooMany = false;
     if (!visible()) {
       hide();
       spots = [];
       emit();
       return;
     }
+    refreshTideNow();
     const b = map.getBounds();
     const w = Math.max(b.getWest(), G.west), e = Math.min(b.getEast(), G.west + G.width * G.step);
     const s = Math.max(b.getSouth(), G.north - G.height * G.step), n = Math.min(b.getNorth(), G.north);
     const list = tilesIn(w, s, e, n);
     let loaded;
-    if (list.length > MAX_TILES) { hide(); last = null; spots = []; emit(); return; }
+    if (list.length > MAX_VIEW_TILES) { tooMany = true; hide(); last = null; spots = []; emit(); return; }
     try { loaded = await Promise.all(list.map(loadTile)); list.forEach((t) => touch(t.f)); } catch (err) { console.warn('inshore tiles unavailable', err); loaded = []; }
     if (my !== seq) return;
     const x0 = Math.max(0, Math.floor((w - G.west) / G.step)), x1 = Math.min(G.width - 1, Math.ceil((e - G.west) / G.step));
@@ -380,8 +512,27 @@ export async function initInshore(map, opts) {
   }
   function hide() { if (map.getLayer(LAYER_ID)) map.setLayoutProperty(LAYER_ID, 'visibility', 'none'); }
 
+  /** Tie-break (0..1) for the cell at grid x/y for a fish, from cached tile data; 0 if not loaded. */
+  function fineAt(gx, gy, id) {
+    const c = cellAt(lonOf(gx), latOf(gy));
+    if (!c || !c.tile.reg) return 0;
+    const spRule = R.species[id], reg = C.regions[c.tile.reg[c.i]];
+    if (!spRule || !reg) return 0;
+    const sstF = c.tile.sst ? c.tile.sst[c.i] : NaN;
+    const cold = spRule.cold_trigger_f != null && Number.isFinite(sstF) && sstF < spRule.cold_trigger_f;
+    return tieBreak(seasonalParams(spRule, hotspots.month, cold, reg.id), cellOf(c.tile, c.i));
+  }
+
   function findSpots(r) {
     const { W, H, score, best, x0, y0, ids } = r;
+    // shown scores stay whole numbers; equal scores are ranked by a small tie-break (habitat mix
+    // within ~300 m, drop-off close by, depth near the middle of the fish's band)
+    const fine = new Map();
+    const rank = (k) => {
+      let f = fine.get(k);
+      if (f === undefined) { f = fineAt(x0 + (k % W), y0 + Math.floor(k / W), ids[best[k]]); fine.set(k, f); }
+      return score[k] + f;
+    };
     const cand = [];
     const PR = 2;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -391,26 +542,38 @@ export async function initInshore(map, opts) {
       for (let dy = -PR; dy <= PR && peak; dy++) for (let dx = -PR; dx <= PR; dx++) {
         const xx = x + dx, yy = y + dy;
         if ((!dx && !dy) || xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-        const u = score[yy * W + xx];
-        if (u > v || (u === v && (dy < 0 || (dy === 0 && dx < 0)))) { peak = false; break; }
+        const kk = yy * W + xx, u = score[kk];
+        if (u < v || best[kk] === 255) continue;
+        if (u > v) { peak = false; break; }
+        const a = rank(k), b = rank(kk);
+        if (b > a || (b === a && (dy < 0 || (dy === 0 && dx < 0)))) { peak = false; break; }
       }
-      if (peak) cand.push([v, x, y]);
+      if (peak) cand.push([rank(k), x, y, v]);
     }
     cand.sort((a, c) => c[0] - a[0]);
     const out = [];
+    const sameReason = new Map(), skipped = [];
     const cos = Math.cos(map.getCenter().lat * Math.PI / 180);
-    for (const [v, x, y] of cand) {
+    for (const [, x, y, v] of cand) {
       const lon = lonOf(x0 + x), lat = latOf(y0 + y);
       if (out.some((z) => Math.hypot((z.lon - lon) * cos, z.lat - lat) * 60 < SPOT_SEP_NM)) continue;
       const id = ids[best[y * W + x]];
-      out.push({ lon, lat, peak: v, fish: C.byId[id]?.common || id, id, inshore: true, label: '' });
+      // short reason ("oyster bar, drop-off, ~6 ft"); if ties remain, don't fill the list with one story
+      const d = detailAt(lon, lat, id);
+      const label = d ? shortReason(d) : '';
+      const n = sameReason.get(label) || 0;
+      const z = { lon, lat, peak: v, fish: C.byId[id]?.common || id, id, inshore: true, label };
+      if (label && n >= MAX_SAME_REASON) { if (skipped.length < MAX_SPOTS) skipped.push(z); continue; }
+      sameReason.set(label, n + 1);
+      out.push(z);
       if (out.length >= MAX_SPOTS) break;
     }
-    // short reason for each spot ("oyster bar, drop-off, ~6 ft")
-    for (const z of out) {
-      const d = detailAt(z.lon, z.lat, z.id);
-      if (d) z.label = shortReason(d);
+    // too few different spots in view: fill up with the repeats rather than show a short list
+    for (const z of skipped) {
+      if (out.length >= MAX_SPOTS) break;
+      if (!out.some((o) => Math.hypot((o.lon - z.lon) * cos, o.lat - z.lat) * 60 < SPOT_SEP_NM)) out.push(z);
     }
+    out.sort((a, b) => b.peak - a.peak);
     return out;
   }
 
@@ -444,6 +607,15 @@ export async function initInshore(map, opts) {
     return parts.join(', ');
   }
 
+  /** "Falling tide (Mayport, low 2:14 PM): fish pull to channel edges and creek mouths (+8% here)." */
+  function tideLine(t) {
+    const name = String(t.station.name || 'nearest station').replace(/\s*\([^)]*\)/g, '').trim();
+    const time = t.next.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    const pct = Math.round((t.k - 1) * 100);
+    const what = t.falling ? 'fish pull to channel edges, creek mouths and deeper holes' : 'fish push up onto marsh edges, oyster bars and grass flats';
+    return `${t.falling ? 'Falling' : 'Rising'} tide (${name}, ${t.nextKind} ${time}): ${what}${pct ? ` (${pct > 0 ? '+' : ''}${pct}% here)` : ''}.`;
+  }
+
   /** Info-sheet HTML for a tap, plus the ids it covered (so the offshore card can skip them). */
   async function explainAt(lon, lat) {
     const ids = activeIds();
@@ -458,6 +630,12 @@ export async function initInshore(map, opts) {
     if (blockedBy) {
       return { html: `<div class="hs"><div class="hs-card"><h3>Restricted area</h3><p class="hs-warn">${esc(blockedBy.name || 'Restricted area')} (${esc(blockedBy.rule || 'federal rule')}): no entering, anchoring or fishing. No hot spots are shown here.</p></div></div>`, ids };
     }
+    const ak = areaIndexAt(CA, c.lon, c.lat);
+    if (ak >= 0 && ids.every((id) => areaCloses(CA, ak, id, hotspots.month))) {
+      const a = CA.areas[ak];
+      return { html: `<div class="hs"><div class="hs-card"><h3>Closed area</h3><p class="hs-warn">${esc(a.name)} is closed to ${esc(a.label || 'fishing')}${a.months?.length && a.months.length < 12 ? ` in ${esc(areaLabel(a).slice(a.name.length + 2, -1))}` : ''}. No hot spots are shown here for the fish you picked.</p></div></div>`, ids };
+    }
+    refreshTideNow();
     const results = ids.map((id) => ({ id, r: evalCell(C.byId[id], R.species[id], hotspots.month, c.lon, c.lat, cell, true) }))
       .filter((x) => x.r).sort((a, b) => b.r.score - a.r.score);
     if (!results.length) return null;
@@ -468,9 +646,10 @@ export async function initInshore(map, opts) {
       const spRule = R.species[id], raw = C.byId[id].raw;
       const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
       h += `<div class="hs-card hs-${cls.replace(' ', '-')}">`;
-      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
+      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> ${seasonPillHTML(r.season)} <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
       if (r.lethal) h += '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>';
       h += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
+      if (r.tide && !r.lethal && !r.coldStress) h += `<p class="hs-small hs-tide">${esc(tideLine(r.tide))}</p>`;
       const top = r.terms.slice(0, 2);
       if (top.length) {
         h += `<p><strong>Why here:</strong> ${esc(top.map((t) => featureText(t)).join('; '))}. `;
@@ -480,16 +659,17 @@ export async function initInshore(map, opts) {
         h += '<p><strong>Why here:</strong> no mapped grass, oysters, marsh edge, docks, bridges, rocks or drop-offs close by.</p>';
       }
       const lim = [];
-      if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart says about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart says about ${Math.round(cell.depth)} ft)`);
-      if (r.season < 0.5) lim.push('not their best season in this area');
-      else if (r.season <= 0.5 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
+      if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart depth band about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart depth band about ${Math.round(cell.depth)} ft)`);
+      if (r.season < SEASON_GATE) lim.push('not their season in this area');
+      else if (r.season < 0.6 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
       // same layout as the offshore card: lead in view, the rest folded (docs/CARDS.md)
       let more = '';
       if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
-      more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
+      // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
+      more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
       more += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
       h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
       if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
@@ -523,6 +703,10 @@ export async function initInshore(map, opts) {
     prevGrid = sstHistoryFields(mi?.sstHist, mi?.sstDate).prev;
     rtMask = mi?.redTide ? redTideMask(mi.redTide, C.mods, GRID) : null;
     prevCache.clear();
+    try {
+      tideData = opts.getTides ? await opts.getTides() : await fetch(base + 'sat/tides_latest.json').then((r) => (r.ok ? r.json() : null));
+    } catch { tideData = null; }
+    if (!tideData?.stations?.length || !Number.isFinite(tideData.base)) tideData = null;
     for (const p of tiles.values()) if (p.resolved) p.resolved.scored.clear();
   }
 
@@ -532,6 +716,13 @@ export async function initInshore(map, opts) {
   hotspots.onChange(schedule);
   await refreshSST();
   schedule();
+  // tide shading follows the clock while the map sits still (tablet left on the console):
+  // every 10 minutes, redraw only when a station's stage has moved on
+  if (typeof document !== 'undefined' && !opts.now) setInterval(() => {
+    if (!tideData || document.hidden) return;
+    const was = tideSig; refreshTideNow();
+    if (tideSig !== was) schedule();
+  }, 600000);
 
   return {
     get spots() { return spots; },
@@ -549,6 +740,7 @@ export async function initInshore(map, opts) {
     /** One-line hint for the top spots card when an inshore fish is picked but the map is zoomed out. */
     hint() {
       const ids = activeIds();
+      if (ids.length && tooMany && map.getZoom() >= INSHORE_MIN_ZOOM) return 'Zoom in a little for inshore spots.';
       if (!ids.length || map.getZoom() >= INSHORE_MIN_ZOOM) return '';
       const names = ids.slice(0, 2).map((id) => (C.byId[id]?.common || id).replace(/\s*\(.*\)$/, '').toLowerCase());
       return `Zoom in on a bay, river or the ICW to see inshore spots for ${names.join(' and ')}${ids.length > 2 ? ' and more' : ''}.`;
@@ -558,6 +750,8 @@ export async function initInshore(map, opts) {
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     async refresh() { await refreshSST(); schedule(); },
     update: schedule,
-    stats: () => ({ cells: index.cells, tiles: index.tiles.length, cached: tiles.size, ms: lastMs }),
+    stats: () => ({ cells: index.cells, tiles: index.tiles.length, cached: tiles.size, ms: lastMs, tooMany }),
+    /** Checks and dev scripts only: the real scoring path on cells of a tile. */
+    _debug: { evalCell, cellOf, loadTile, tilesIn, lonOf, latOf, fineAt, findSpots, scoreTile, update, refreshTideNow, nearestStation, rules: R, C, MAX_VIEW_TILES },
   };
 }

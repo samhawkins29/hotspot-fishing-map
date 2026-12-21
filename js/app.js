@@ -11,6 +11,7 @@ import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
+import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
@@ -20,7 +21,7 @@ import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { initCatchLog } from './catchlog.js';
-import { conditionsFor, distNM } from './conditions.js';
+import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
@@ -390,8 +391,11 @@ map.on('load', async () => {
           chl: r.chl?.grid || null,
           edge: r.edge?.grid || null,
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
+          // cloud gaps in that image: newest older daily chlorophyll per spot ({ grid, lag hours }) and the image time
+          chlBack: r.chlBack || null, chlTime: r.chl?.time || null,
           // temperature breaks that cross the shelf-edge ledge (wahoo boost)
-          ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
+          // (not on readings over 36 h old: the boost would point at where the break was days ago)
+          ledgeBreaks: ledgeBreaksForScoring(breaks?.ledgeSegments, undefined, breaks?.sinceBuildH?.()).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
           // weedlines (Sargassum) for mahi, wahoo, tripletail and the open-water jacks
           sarg: r.sarg?.grid || null, sargDate: r.sarg?.date || '',
         };
@@ -697,7 +701,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 function closedHint(region, month) {
   return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
 }
-const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
+// Fish list dots (season = biology, not legal season): hot 0.75+, fair 0.6+, slow 0.4+ (still shows on
+// the map with a "Slow month" badge), not around under 0.4 (the engine's season gate, never shown offshore)
+const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.6 ? 'fair' : v >= 0.4 ? 'slow' : 'off');
 let panelRegion = null, panelMonth = null, panelArea = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
 map.on('moveend', () => {
@@ -731,7 +737,7 @@ function buildPanel() {
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
@@ -740,18 +746,18 @@ function buildPanel() {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
     panelRegion = seas.region; panelMonth = seas.month; panelArea = seas.areaName;
-    const rank = { peak: 0, fair: 1, off: 2 };
+    const rank = { peak: 0, fair: 1, slow: 2, off: 3 };
     const nameOf = (it) => seas.names?.[it.id] || it.label; // local name, e.g. "White trout (sand seatrout)" in NE
     // only fish people actually catch around the map center (rules regional_species);
     // a fish that is switched on stays listed so it can be switched off
     const species = hotspots.speciesItems()
       .filter((it) => seas.local?.[it.id] !== 0 || it.on)
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
-      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || nameOf(a.it).localeCompare(nameOf(b.it)))
+      .sort((a, b) => ((rank[a.status] ?? 4) - (rank[b.status] ?? 4)) || nameOf(a.it).localeCompare(nameOf(b.it)))
       .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
       .map(({ it, status, closed }) => ({
         hint: closed ? closedHint(seas.region, seas.month) : undefined,
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now hot month' : status === 'fair' ? ' in season' : status === 'slow' ? ' in season slow month' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
@@ -1447,6 +1453,9 @@ map.on('click', (e) => {
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
+// Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
+const SHALLOW_SST_FT = 6;
+
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
@@ -1465,6 +1474,12 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
+  // a note where satellite temps are known to be off (same depth rule as the Depth row)
+  const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+  if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
+    html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
+  }
+  html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
   html += onWater?.cardButtonsHTML() || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
@@ -1499,6 +1514,13 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
   });
   togglePanel('info-sheet', true);
+  const buoySlot = $('#info-body .buoy-wtmp');
+  if (buoySlot) {
+    const openFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+    buoyTempHTML(at.lon, at.lat, v?.sstF ?? null, openFt)
+      .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
+      .catch(() => {});
+  }
   if (hotspots) {
     try {
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;

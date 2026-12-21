@@ -10,7 +10,8 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
+import { areaLabel } from './closed-areas.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
@@ -36,10 +37,16 @@ export { HEAT_STOPS };
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Outlines of the federal closed areas, always shown (only 8 small areas): red dashed line + name.
+/** Small pill for the season this month: "Hot month" (0.75+) or "Slow month" (0.4-0.6), else ''. */
+export function seasonPillHTML(season, peak = 1) {
+  const b = seasonBadge(season, peak);
+  return b ? `<span class="hs-season hs-season-${b}">${SEASON_BADGE_TEXT[b]}</span>` : '';
+}
+
+// Outlines of the federal closed areas and Keys sanctuary no-take zones, always shown: red dashed line + name.
 function drawClosedAreas(map, data) {
   if (!data?.areas || map.getSource('closed-areas')) return;
-  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: a.name + (a.months ? ' (Jan-Apr)' : '') }, geometry: { type: 'Polygon', coordinates: [a.ring] } }));
+  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: areaLabel(a) }, geometry: { type: 'Polygon', coordinates: [a.ring, ...(a.holes || [])] } }));
   map.addSource('closed-areas', { type: 'geojson', data: { type: 'FeatureCollection', features } });
   const before = map.getLayer('tap-point') ? 'tap-point' : undefined;
   map.addLayer({ id: 'closed-areas-fill', type: 'fill', source: 'closed-areas', minzoom: 6, paint: { 'fill-color': '#c62828', 'fill-opacity': 0.06 } }, before);
@@ -103,15 +110,15 @@ export async function initHotspots(map, opts = {}) {
   // reef fish hot spot is often a single structure, too small to see in the heat map.
   const STRUCT_ID = 'hotspot-structs';
   const heatExpr = ['interpolate', ['linear'], ['get', 's'], ...HEAT_STOPS.flatMap(([t, c]) => [C.minScore + t * (100 - C.minScore), c])];
+  // Display only: the reef fish score is on the grid; the ring marks the reefs that earn it.
+  // r.ring[k] (from the worker) = the cell score when structure k is a candidate for the fish that
+  // scores best there, else 0, so no-take reefs and wrong-type structures never get a ring.
   function drawStructs(r) {
     const feats = [];
-    if (r && state.selected.size && state.on) {
-      const W = GRID.width;
+    if (r && r.ring && state.selected.size && state.on) {
       for (let k = 0; k < S.n; k++) {
-        const x = Math.round((S.lon[k] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[k]) / GRID.step);
-        if (x < 0 || y < 0 || x >= W || y >= GRID.height) continue;
-        const sc = r.score[y * W + x];
-        if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: Math.round(sc) } });
+        const sc = r.ring[k];
+        if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: sc } });
       }
     }
     const data = { type: 'FeatureCollection', features: feats };
@@ -171,6 +178,11 @@ export async function initHotspots(map, opts = {}) {
     msg.sstHist = (inp.sstHist || []).filter((h) => h?.grid?.data).map((h) => ({ date: h.date, grid: { ...h.grid, data: h.grid.data.slice() } }));
     msg.sstHist.forEach((h) => transfer.push(h.grid.data.buffer));
     msg.sstDate = inp.sstDate || null;
+    // chlorophyll cloud-gap fill (js/satellite.js loadChlBack): older value per cell + hours before today's image
+    const cb = inp.chlBack;
+    msg.chlBack = cb?.grid?.data && cb.lag ? { ...cb.grid, data: cb.grid.data.slice(), lag: cb.lag.slice() } : null;
+    if (msg.chlBack) transfer.push(msg.chlBack.data.buffer, msg.chlBack.lag.buffer);
+    msg.chlTime = inp.chlTime || null;
     msg.redTide = inp.redTide || null;
     await call(msg, transfer);
     inputsLoaded = true;
@@ -251,7 +263,7 @@ export async function initHotspots(map, opts = {}) {
       const p = explainParts(C, sp, r);
       h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
       // Lead: score, the reason and what holds it back stay in view; the rest folds (Samuel: short tap card)
-      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
+      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> ${seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1)} <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
       if (p.cold) {
         h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
       } else {
@@ -317,7 +329,7 @@ export async function initHotspots(map, opts = {}) {
     return C.species
       .filter((sp) => !sp.infoOnly)
       .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: localSeason(C, sp, reg, lon, lat, month) }))
-      .filter((s) => s.season >= 0.5)
+      .filter((s) => s.season >= SEASON_GATE) // every fish that can show on the map here this month
       .sort((a, b) => b.season - a.season || a.common_name.localeCompare(b.common_name))
       .slice(0, 8)
       .map((s) => ({ ...s, region: C.regions[reg].id }));
@@ -394,11 +406,29 @@ export async function initHotspots(map, opts = {}) {
         scores: (res.results || []).map((r) => ({ id: r.id, score: Math.round(r.score), structName: r.structName || null, structDist: Number.isFinite(r.structDist) ? r.structDist : null })),
       };
     },
-    // Latest scores for the route planner: { grid, score, best, names } or null when no fish is picked.
+    // Latest scores for the route planner and Top spots: { grid, score, fine, best, names } or null when
+    // no fish is picked. fine = unrounded score x100 plus a small tie-break (orders spots that tie).
     scoreGrid() {
       const r = state.last;
       if (!r || !state.selected.size || !state.on) return null;
-      return { grid: GRID, score: r.score, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
+      return { grid: GRID, score: r.score, fine: r.fine || null, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
+    },
+    /** For Top spots: the reef or wreck behind each point's score ([{lon, lat, name} | null]), when the
+     *  best fish there scores on structure and the reef is within about one cell. */
+    async snapSpots(points) {
+      if (!points?.length || !state.selected.size) return points ? points.map(() => null) : [];
+      const res = await call({ type: 'snap', points: points.map((p) => ({ lon: p.lon, lat: p.lat, fishId: p.fishId || null })), ids: [...state.selected], month: state.month });
+      return res.points || [];
+    },
+    /** Season value (0..1) for a fish at a spot this month, for badges. */
+    seasonOf(id, lon, lat, month = state.month) {
+      const sp = C.byId[id], reg = regionOf(C, lon, lat);
+      return sp && reg >= 0 ? localSeason(C, sp, reg, lon, lat, month) : 0;
+    },
+    /** The fish's best month in the region at a spot (under 0.6 = "Uncommon here"). */
+    peakOf(id, lon, lat) {
+      const sp = C.byId[id], reg = regionOf(C, lon, lat);
+      return sp && reg >= 0 ? sp.peak[reg] : 1;
     },
     /** Score fish over all of Florida without changing the map (Tools > Best ramp). Returns { score, ids } or null. */
     async scoreOnly(ids, month = state.month) {

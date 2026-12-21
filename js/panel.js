@@ -8,7 +8,7 @@
 //   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
 //   item.opacityLabel / item.showOpacity: rename or hide the ⋯ slider
 //   item.inlineOpacity: show the slider right under the row while the layer is on (not behind ⋯)
-//   item.status: optional 'peak' | 'fair' | 'off' -> colored dot before the label (good time to fish, not legal season)
+//   item.status: optional 'peak' | 'fair' | 'slow' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 const SYNONYMS = {
   mahi: ['dolphinfish', 'dolphin', 'dorado'],
@@ -51,7 +51,7 @@ const SYNONYMS = {
   break: ['front', 'temperature break'],
 };
 
-const STATUS_WORDS = { peak: 'Peak now', fair: 'Fair now', off: 'Slow now' };
+const STATUS_WORDS = { peak: 'Hot month', fair: 'Fair month', slow: 'Slow month', off: 'Not around now' };
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -172,7 +172,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         </button>
         ${isCollapsed || !s.filters?.length ? '' : `<div class="sp-chips" role="group" aria-label="Filter ${esc(s.title)}">${
           [{ id: '', label: 'All' }, ...s.filters].map((x) => `<button type="button" class="sp-chip" data-filter="${esc(x.id)}" aria-pressed="${(activeFilter[s.id] || '') === x.id}">${esc(x.label)}</button>`).join('')}</div>`}
-        ${isCollapsed || !s.legend ? '' : `<div class="sp-legend"><span class="sp-legend-where">${esc(s.legend)}:</span> <span class="sp-dot s-peak"></span>Peak <span class="sp-dot s-fair"></span>Fair <span class="sp-dot s-off"></span>Slow <span class="sp-legend-note">Not legal season.</span></div>`}
+        ${isCollapsed || !s.legend ? '' : `<div class="sp-legend"><span class="sp-legend-where">${esc(s.legend)}:</span> <span class="sp-dot s-peak"></span>Hot <span class="sp-dot s-fair"></span>Fair <span class="sp-dot s-slow"></span>Slow <span class="sp-dot s-off"></span>Not around <span class="sp-legend-note">Not legal season.</span></div>`}
         ${isCollapsed ? '' : `<div class="sp-items">${shown.map(itemHTML).join('')}
           ${!showAll ? `<button type="button" class="sp-showall">Show all ${items.length}</button>` : ''}
           ${!qWords.length && expanded.has(s.id) && items.length > limit + 1 ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}

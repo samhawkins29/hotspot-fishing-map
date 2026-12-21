@@ -2,6 +2,7 @@
 // Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
 // so the browser never talks to NOAA directly and everything works offline once cached.
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
+import { CHL_BACK_MAX_H, chlBackInit, chlBackAdd } from './hotspot-engine.js';
 
 const SST_IDS = { latest: 'sst_latest', pass: 'sst_pass', blend: 'sst_blend' };
 const SST_NAMES = { sst_latest: 'Latest hourly', sst_pass: 'single pass', sst_blend: 'cloud-free blend' };
@@ -96,6 +97,47 @@ export function initSatellite(map, opts = {}) {
     for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : Math.pow(10, raw[i] / 10000 - 3);
     const age = item.age ? await get(item.age, Uint8Array) : null;
     return { grid: { ...gridDef('chl'), data }, age, item };
+  }
+
+  // Older daily chlorophyll for cloud gaps in today's image (hot spot scoring only): newest older
+  // reading per spot from the dailies up to 7 days back (chlBackAdd in js/hotspot-engine.js). Built
+  // once per data build and kept (one Float32 + one Uint8 grid, ~1.6 MB); each older file is read,
+  // merged and dropped. Offline, days the service worker never cached are skipped quietly.
+  // Skipped when today's image already covers 95%+ of the most water the dailies have ever shown
+  // (remembered on this device after the first full pass), so a clear day costs nothing extra.
+  const CHL_BACK_MIN_GAP = 0.05;
+  let chlBackMemo = null; // { key, promise }
+  function loadChlBack(items, latest) {
+    const last = items.at(-1);
+    const key = `${last.file}|${state.manifest?.generated || ''}`;
+    if (chlBackMemo?.key === key) return chlBackMemo.promise;
+    const promise = (async () => {
+      const t0 = Date.parse(last.time);
+      const lagOf = (it) => (t0 - Date.parse(it.time)) / 36e5;
+      const older = items.slice(0, -1).filter((it) => lagOf(it) > 0 && lagOf(it) <= CHL_BACK_MAX_H).sort((a, b) => lagOf(a) - lagOf(b));
+      if (!older.length) return null;
+      const L = latest.data;
+      let have = 0;
+      for (let i = 0; i < L.length; i++) if (L[i] === L[i]) have++;
+      const waterKey = `hs-chl-water-v1:${latest.width}x${latest.height}`;
+      let water = 0;
+      try { water = +localStorage.getItem(waterKey) || 0; } catch { /* private mode */ }
+      if (water && have >= (1 - CHL_BACK_MIN_GAP) * water) return null;
+      const acc = chlBackInit(L);
+      for (const it of older) {
+        let raw, age = null;
+        try {
+          raw = await fetchArray(BASE + it.file, Uint16Array);
+          if (!it.age) continue; // without it the reading's age is unknown: skip the day
+          age = await fetchArray(BASE + it.age, Uint8Array);
+        } catch { continue; }
+        chlBackAdd(acc, L, raw, age, lagOf(it));
+      }
+      try { if (have + acc.extra > water) localStorage.setItem(waterKey, String(have + acc.extra)); } catch { /* ignore */ }
+      return acc.filled ? { grid: { ...latest, data: acc.data }, lag: acc.lag, filled: acc.filled } : null;
+    })().catch(() => null);
+    chlBackMemo = { key, promise };
+    return promise;
   }
 
   // Weedlines: newest Sargassum grid (uint8 0..100, 255 none), skipped once older than
@@ -667,7 +709,9 @@ export function initSatellite(map, opts = {}) {
         p.chledge?.items?.length ? safe(get(p.chledge.items[0].file, Uint8Array).then((data) => ({ grid: { ...m.grids.chl, data }, date: p.chledge.items[0].date }))) : null,
         sargItem ? safe(loadSarg(sargItem).then((x) => ({ grid: x.grid, date: sargItem.date }))) : null,
       ]);
-      return { manifest: m, sst, front, chl, edge, sarg };
+      // cloud gaps in today's chlorophyll: older dailies (null when there are none or offline)
+      const chlBack = chl ? await loadChlBack(chlItems, chl.grid) : null;
+      return { manifest: m, sst, front, chl, edge, sarg, chlBack };
     },
     refresh: refreshManifest,
     get manifest() { return state.manifest; },
