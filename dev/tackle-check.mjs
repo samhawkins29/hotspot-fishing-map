@@ -7,7 +7,7 @@
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
 import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, MAX_FISH } from '../js/tripprep-engine.js';
-import { RigDiagram } from '../js/rigbook-diagram.js';
+import { rigArtHTML } from '../js/rig-art.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
@@ -128,7 +128,7 @@ for (const r of book.rigs) {
   for (const sp of r.species) if (!ruleIds.includes(sp)) fail(`rig book ${r.id}: unknown fish ${sp}`);
   for (const g of r.regions) if (!regionIds.has(g)) fail(`rig book ${r.id}: unknown region ${g}`);
   if (r.parts.length - 1 !== r.connections.length) fail(`rig book ${r.id}: connections must be one fewer than parts`);
-  if (!/<svg[^>]*>.*<\/svg>$/s.test(RigDiagram.overviewSvg(r))) fail(`rig book ${r.id}: drawing did not build`);
+  if (!/<svg[^>]*>.*<\/svg>/s.test(rigArtHTML(r))) fail(`rig book ${r.id}: drawing did not build`);
   if (r.origin !== 'samuel' && !(r.sources || []).length) fail(`rig book ${r.id}: researched rig without a source`);
 }
 walk({ rigbook: book.rigs }, 'rigbook');

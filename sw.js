@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v50-noaa-fallback-1';
+const VERSION = 'v52-noaa-fallback-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -14,6 +14,7 @@ const SHELL_FILES = [
   './',
   'index.html',
   'terms.html',
+  'privacy.html',
   'css/app.css',
   'js/app.js',
   'js/geo.js',
@@ -65,15 +66,18 @@ const SHELL_FILES = [
   'js/ramps-engine.js',
   'js/tripprep.js',
   'js/tripprep-engine.js',
-  'js/rigbook-diagram.js',
+  'js/rig-art.js',
   'css/tripprep.css',
   'js/guides.js',
   'css/guides.css',
+  'css/rig-art.css',
   'js/watermask.js',
   'css/hotspots.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'icons/icon-maskable-192.png',
+  'icons/icon-maskable-512.png',
   'vendor/maplibre/maplibre-gl.mjs',
   'vendor/maplibre/maplibre-gl-worker.mjs',
   'vendor/maplibre/maplibre-gl.css',
@@ -96,6 +100,7 @@ const CORE_DATA = [
   'data/ramps.json',
   'data/ramps-sea.bin',
   'data/tackle.json',
+  'data/rig-parts.json',
   'data/guides/index.json',
   'data/guides/live-bait.json',
   'data/guides/fishing-styles.json',
