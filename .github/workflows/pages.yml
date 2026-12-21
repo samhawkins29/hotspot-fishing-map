@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v7
 
@@ -40,14 +40,14 @@ jobs:
           key: sat-${{ github.run_id }}
           restore-keys: sat-
 
-      # --budget-min: stop starting downloads after 22 min and write what we have; timeout-minutes is
+      # --budget-min: stop starting downloads (and cap every wait) at 20 min and write what we have; timeout-minutes is
       # the hard stop. Either way the steps below still restore missing products and deploy
       # (Dec 20 2026: a hanging NOAA server ran the whole job out of time and nothing deployed).
       - name: Fetch satellite data (SST, chlorophyll, fronts)
         id: fetch
         continue-on-error: true
-        timeout-minutes: 26
-        run: python tools/fetch_satellite.py --out data/sat --goes-hours 12 --budget-min 22
+        timeout-minutes: 30
+        run: python tools/fetch_satellite.py --out data/sat --goes-hours 12 --budget-min 20
 
       - name: Drop half-written satellite files if that step was cut off
         if: always()

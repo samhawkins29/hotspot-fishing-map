@@ -82,8 +82,9 @@ zero trust and are graded by `tools/grade_tips.py` into `data/tip-grades.json`. 
 - Dec 18-21 2026: `coastwatch.noaa.gov/erddap` was up but listed **no datasets** (every ID 404). The STAR THREDDS
   server on the same host kept serving NOAA-20 chlorophyll; AOML's ERDDAP kept the altimetry currents; MUR on pfeg
   covered SST. `fetch_satellite.py` now gives each "does this server have it?" check 2 tries of 25 s, stops retrying
-  on 404s, marks a server that times out or answers 5xx as down for the rest of the run, and stops starting new
-  downloads after `--budget-min` (22 in the workflow) so restore and deploy always run.
+  on 4xx, marks a server that times out or answers 502/503/504 as down for the rest of the run, opens THREDDS only when
+  ERDDAP chlorophyll is missing or over 36 h old (90 s / 120 s limits per open / day), and stops starting new
+  downloads and caps every wait at `--budget-min` (20 in the workflow; the step's hard stop is 30) so restore and deploy always run.
 - Buoy water temperatures for back-checks: `coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet` (variable `WTMP`, °C);
   `www.ndbc.noaa.gov` is not reachable from the Claude cloud session.
 

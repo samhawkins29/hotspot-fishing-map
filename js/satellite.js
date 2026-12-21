@@ -391,7 +391,7 @@ export function initSatellite(map, opts = {}) {
       // instead of "2 h old" (Dec 21 2026 back-check: 99% of the map was 2 days old, 1-8 F warm).
       parts.push(productId === 'sst_latest'
         ? (fi && fi.share >= 0.5
-          ? `SST: ${Math.round(fi.share * 100)}% from older readings (clouds), about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
+          ? `SST: ${Math.floor(fi.share * 100)}% from older readings (clouds), about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
           : `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`)
         : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }

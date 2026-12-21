@@ -51,7 +51,7 @@ AOML_ERDDAP = "https://cwcgom.aoml.noaa.gov/erddap"
 # dataset -> servers to try, for datasets that don't live on the CoastWatch pair
 DATASET_SERVERS = {"miamicurrents": [AOML_ERDDAP]}
 # A server that hangs (time-outs, 5xx) instead of answering 404 is marked down for the rest of
-# the run, so one sick server can't eat the whole job (Dec 20 2026: 3 x 180 s per dataset check
+# the run, so one sick server can't eat the whole job (Dec 20 2026: about 6 minutes of retries per dataset check
 # on coastwatch.noaa.gov ran the job into its 40-minute limit and nothing was deployed).
 PROBE_TIMEOUT = 25      # seconds for "does this server have the dataset?" checks
 PROBE_TRIES = 2
@@ -80,25 +80,29 @@ def http_get(url, dest=None, tries=3, timeout=180):
     for i in range(tries):
         if _deadline_passed():
             raise TimeoutError("job time budget used up")
+        left = _budget_left()
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            # never wait past the time budget (the workflow's hard stop is a few minutes later)
+            with urllib.request.urlopen(req, timeout=max(5, min(timeout, left)) if left is not None else timeout) as r:
                 data = r.read()
-            if dest:
-                with open(dest, "wb") as f:
-                    f.write(data)
-                return dest
-            return data
         except urllib.error.HTTPError as e:
             last = e
             if 400 <= e.code < 500:  # 404 etc.: asking again won't help
                 break
             log("  retry", i + 1, url[:120], e)
             time.sleep(4 * (i + 1))
+            continue
         except Exception as e:  # network error or time-out
             last = e
             log("  retry", i + 1, url[:120], e)
             time.sleep(4 * (i + 1))
+            continue
+        if dest:  # outside the try: a local disk error is not a server problem
+            with open(dest, "wb") as f:
+                f.write(data)
+            return dest
+        return data
     raise last
 
 
@@ -110,6 +114,10 @@ def _deadline_passed():
     return _budget_s is not None and time.time() - _t0 > _budget_s
 
 
+def _budget_left():
+    return None if _budget_s is None else _budget_s - (time.time() - _t0)
+
+
 def _server_of_url(url):
     for srv in ERDDAP_SERVERS + [AOML_ERDDAP]:
         if url.startswith(srv):
@@ -119,9 +127,11 @@ def _server_of_url(url):
 
 def _is_outage(e):
     """Time-out, connection failure or 5xx: the server is sick, not just missing a dataset."""
+    import socket
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500
-    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
+        # 502/503/504 = the server or its gateway is down; a plain 500 is often one dataset's own error
+        return e.code in (502, 503, 504)
+    return isinstance(e, (urllib.error.URLError, TimeoutError, socket.timeout, ConnectionError))
 
 
 def erddap_get(url, **kw):
@@ -216,10 +226,43 @@ THREDDS_CHL_VAR = "chl_oci"
 THREDDS_CHL_LABEL = "NOAA-20 VIIRS chlorophyll 4 km (NOAA STAR THREDDS, CoastWatch ERDDAP unavailable)"
 
 
+THREDDS_HOST = "https://coastwatch.noaa.gov/erddap"  # same machine as the main ERDDAP: share its "down" flag
+
+
+def _with_timeout(fn, secs, *args):
+    """Run fn in a daemon thread; give up after secs (OPeNDAP reads in netCDF4 have no timeout of their own)."""
+    import threading
+    left = _budget_left()
+    if left is not None:
+        secs = max(5, min(secs, left))
+    box = {}
+
+    def run():
+        try:
+            box["v"] = fn(*args)
+        except Exception as e:  # noqa: BLE001
+            box["e"] = e
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    th.join(secs)
+    if th.is_alive():
+        _down.add(THREDDS_HOST)
+        raise TimeoutError(f"THREDDS did not answer in {secs:.0f} s")
+    if "e" in box:
+        raise box["e"]
+    return box["v"]
+
+
 def thredds_chl_open():
     """Open the aggregated daily N20 chlorophyll over OPeNDAP -> dict with times (ISO) and the Florida window."""
     if _deadline_passed():
         raise TimeoutError("job time budget used up")
+    if THREDDS_HOST in _down:
+        raise RuntimeError("coastwatch.noaa.gov is down this run")
+    return _with_timeout(_thredds_chl_open, 90)
+
+
+def _thredds_chl_open():
     d = netCDF4.Dataset(THREDDS_CHL)
     t = np.asarray(d["time_baseline"][:], "f8")  # seconds since 1970
     lat = np.asarray(d["rows"][:], "f8")
@@ -241,7 +284,7 @@ def thredds_chl_day(th, t_iso):
         raise TimeoutError("job time budget used up")
     k = th["n"] - len(th["t"]) + th["times"].index(t_iso)
     (y0, y1), (x0, x1) = th["iy"], th["ix"]
-    a = th["ds"][THREDDS_CHL_VAR][k, 0, y0:y1, x0:x1]
+    a = _with_timeout(lambda: th["ds"][THREDDS_CHL_VAR][k, 0, y0:y1, x0:x1], 120)
     return np.ma.filled(np.ma.asarray(a, "f4"), np.nan), th["lat"], th["lon"]
 
 
@@ -316,9 +359,10 @@ def goes_list(hours, now):
     # full-hour one, so 12 files really cover 12 hours
     best = {}
     for ts, span, k in keys:
-        if ts not in best or span > best[ts][0]:
-            best[ts] = (span, k)
-    out = sorted(((ts, k) for ts, (span, k) in best.items()), reverse=True)
+        hr = ts.replace(minute=0)
+        if hr not in best or span > best[hr][1]:
+            best[hr] = (ts, span, k)
+    out = sorted(((ts, k) for ts, span, k in best.values()), reverse=True)
     return out[:hours]
 
 
@@ -390,7 +434,11 @@ def fill_from(values, times, ref_time, layers):
         if arr is None:
             continue
         lt = np.full(v.shape, ts, "f8") if np.isscalar(ts) else ts
-        newer = np.isfinite(arr) & np.isfinite(lt) & ~base_ok & (np.isnan(v) | (lt > np.nan_to_num(t, nan=-np.inf)))
+        # a reading stamped after ref_time (e.g. next day's OLCI for a chlorophyll day) only fills
+        # cells nothing else has; it never wins over a real same-day or older reading
+        later = lt > ref_time
+        newer = np.isfinite(arr) & np.isfinite(lt) & ~base_ok & (
+            np.isnan(v) | (~later & (lt > np.nan_to_num(t, nan=-np.inf))))
         v[newer] = arr[newer]
         t[newer] = lt[newer]
     age = np.where(np.isfinite(v), np.clip((ref_time - t) / 3600.0, 0, 254), 255)
@@ -772,7 +820,7 @@ def main():
                     lo = f"[({WEST - pad}):1:({EAST + pad})]"
                     q = ",".join(f"{v}[({t})]{la}{lo}" for v in ("u_current", "v_current"))
                     path = os.path.join(a.work, "currents.nc")
-                    http_get(f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}", path, timeout=300)
+                    erddap_get(f"{erddap_url(ds)}.nc?{urllib.parse.quote(q, safe='[]():,')}", dest=path, tries=2, timeout=120)
                     d = netCDF4.Dataset(path)
                     u = np.ma.filled(d["u_current"][:].astype("f8"), np.nan).reshape(d["u_current"].shape[-2:])
                     v = np.ma.filled(d["v_current"][:].astype("f8"), np.nan).reshape(d["v_current"].shape[-2:])
@@ -823,12 +871,14 @@ def main():
             # or is more than a day behind it. (NASA Aqua MODIS on coastwatch.pfeg was tried and
             # had almost no Florida coverage in Dec 2026, so it is not used.)
             th = None
-            try:
-                th = thredds_chl_open()
-                if times is None or time_key(th["times"][-1]).timestamp() > time_key(times[-1]).timestamp() + 86400:
-                    ds, label, times = "thredds", THREDDS_CHL_LABEL, th["times"]
-            except Exception as e:  # noqa: BLE001
-                err("chl_thredds", e)
+            erddap_behind = times is None or (now - time_key(times[-1])).total_seconds() > 36 * 3600
+            if erddap_behind:  # only touch THREDDS when ERDDAP has nothing recent
+                try:
+                    th = thredds_chl_open()
+                    if times is None or time_key(th["times"][-1]).timestamp() > time_key(times[-1]).timestamp() + 86400:
+                        ds, label, times = "thredds", THREDDS_CHL_LABEL, th["times"]
+                except Exception as e:  # noqa: BLE001
+                    err("chl_thredds", e)
             if ds is None:
                 raise RuntimeError("no chlorophyll dataset reachable")
             desc = erddap_lat_desc(ds) if ds != "thredds" else None
@@ -849,6 +899,11 @@ def main():
                 c = np.where((c > 0.001) & (c < 100), c, np.nan)
                 chl_days.append((t, regrid_nearest(c, lat, lon, clat, clon)))
                 log("Chl", ds, t, int(np.isfinite(chl_days[-1][1]).sum()))
+            if th:
+                try:
+                    th["ds"].close()
+                except Exception:  # noqa: BLE001
+                    pass
             olci = None
             for ds2 in ("noaacwS3AOLCIchlaDaily", "noaacwS3BOLCIchlaDaily"):
                 try:
