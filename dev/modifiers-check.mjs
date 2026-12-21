@@ -5,7 +5,7 @@
 // Run: node dev/modifiers-check.mjs
 import { readFileSync } from 'node:fs';
 import { GRID, compileRules, evalCell, explainParts, packStructures } from '../js/hotspot-engine.js';
-import { sstHistoryFields, redTideMask, maskAt } from '../js/modifiers.js';
+import { sstHistoryFields, redTideMask, maskAt, capExtras, EXTRAS_CAP } from '../js/modifiers.js';
 
 const root = new URL('../', import.meta.url);
 const rules = JSON.parse(readFileSync(new URL('data/hotspot-rules.json', root)));
@@ -22,6 +22,10 @@ const ev = (id, env, month) => evalCell(C, C.byId[id], { front: NaN, chl: NaN, e
 const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
 
 // ---------------------------------------------------------------- engine
+// 2026-12-21 cap (docs/SCORING.md): the combined extras (modifiers x ledge-break bonus) move a score
+// at most 30% either way, so x0.2 / x0.3 / x0.6 all land on x0.7; the cold-snap flat zero stays a gate.
+ok('cap: 0.2 -> 0.7, 0.06 -> 0.7, 1.4375 -> 1.3, 1.15 stays, 0 stays 0 (gate)',
+  capExtras(0.2) === EXTRAS_CAP.min && capExtras(0.06) === 0.7 && capExtras(1.25 * 1.15) === EXTRAS_CAP.max && capExtras(1.15) === 1.15 && capExtras(0) === 0);
 // 0. no modifier inputs: modK = 1 for every species in many places and months
 {
   let moved = 0, n = 0;
@@ -39,7 +43,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
   const nb = { lon: -81.4, lat: 30.3, region: reg('NE'), depth: 10 };
   const cool = ev('tarpon', { ...nb, sstF: 75 }, 7), warm = ev('tarpon', { ...nb, sstF: 80 }, 7);
   const cool0 = { ...cool };
-  ok('tarpon NE July at 75F: x0.3 arrival factor', Math.abs(cool.modK - 0.3) < 1e-9 && cool.score < 0.4 * warm.score, `${cool.score} vs ${warm.score} at 80F`);
+  ok('tarpon NE July at 75F: x0.3 arrival factor, capped to x0.7', Math.abs(cool.modK - 0.3) < 1e-9 && Math.abs(cool.extras - 0.7) < 1e-9 && Math.abs(ratio(cool, warm) - 0.7) < 0.03, `${cool.score} vs ${warm.score} at 80F`);
   const p = explainParts(C, C.byId.tarpon, cool0);
   ok('tarpon card explains the 79F arrival', p.notes.some((x) => /arrive here once the water near shore reaches about 79°F; it's 75°F now/.test(x.text)), p.notes.map((x) => x.text).join(' | '));
   ok('tarpon NE at 80F: no arrival penalty', warm.modK === 1);
@@ -52,7 +56,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
   const k = { lon: -81.2, lat: 30.3, region: reg('NE'), depth: 40, sstF: 72 };
   const base = ev('king_mackerel', k, 7);
   const up = ev('king_mackerel', { ...k, sstDropF: 9 }, 7);
-  ok('kings NE July, 9F drop near shore: x0.6', Math.abs(ratio(up, base) - 0.6) < 0.03, `${up.score} vs ${base.score}`);
+  ok('kings NE July, 9F drop near shore: x0.6 capped to x0.7', Math.abs(ratio(up, base) - 0.7) < 0.03, `${up.score} vs ${base.score}`);
   ok('upwelling card note', explainParts(C, C.byId.king_mackerel, up).notes.some((x) => /Cold upwelling water near shore/.test(x.text)));
   ok('5F drop: no change', ev('king_mackerel', { ...k, sstDropF: 5 }, 7).score === base.score);
   ok('80 ft (offshore of the upwelling): no change', ev('king_mackerel', { ...k, depth: 80, sstDropF: 9 }, 7).modK === 1);
@@ -88,7 +92,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
 {
   const g = { lon: -84.0, lat: 29.0, region: reg('BIGBEND'), depth: 60, sstF: F(22) };
   const base = ev('red_grouper', g, 12), rt = ev('red_grouper', { ...g, redTide: 1 }, 12);
-  ok('red grouper Big Bend in a bloom: x0.2', Math.abs(ratio(rt, base) - 0.2) < 0.03, `${rt.score} vs ${base.score}`);
+  ok('red grouper Big Bend in a bloom: x0.2 capped to x0.7', Math.abs(ratio(rt, base) - 0.7) < 0.03, `${rt.score} vs ${base.score}`);
   ok('red tide card note + FWC link', explainParts(C, C.byId.red_grouper, rt).notes.some((x) => /Red tide reported near here/.test(x.text) && /myfwc\.com/.test(x.link)));
   ok('kings (coastal pelagic) in a bloom: unchanged', (ev('king_mackerel', { ...g, redTide: 1 }, 10)?.modK ?? 1) === 1);
   ok('Atlantic (NE) red grouper flagged: unchanged', (ev('red_grouper', { ...g, region: reg('NE'), redTide: 1 }, 12)?.modK ?? 1) === 1);
@@ -164,7 +168,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
   const k1b = score(['king_mackerel'], 7);
   // NE beach box off Jacksonville: compare to the same SST without the history
   const a = sumIn(k1b, -81.45, 30.0, -81.2, 30.6), b = sumIn(k1, -81.45, 30.0, -81.2, 30.6);
-  ok('worker: NE nearshore kings lose 40%+ after a 10F drop (x0.6, more drop under the display cut)', a > 0 && b / a < 0.75, `sum ${b} vs ${a}`);
+  ok('worker: NE nearshore kings lose 25%+ after a 10F drop (x0.7 cap, more drop under the display cut)', a > 0 && b / a < 0.8, `sum ${b} vs ${a}`);
   const off0 = sumIn(k1b, -80.6, 30.0, -80.3, 30.6), off1 = sumIn(k1, -80.6, 30.0, -80.3, 30.6);
   ok('worker: deep water offshore unchanged by upwelling', off0 === off1);
   ok('worker: no SST history -> same as before the feature', k0.length === N);
@@ -175,7 +179,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
   send({ ...plain, redTide: { generated: new Date().toISOString(), bloom_cells_per_l: 1e5, points: [[-83.3, 29.0, 2e6, new Date().toISOString().slice(0, 10)], [-83.3, 29.2, 5000, new Date().toISOString().slice(0, 10)]] } });
   const r1 = score(['red_grouper', 'gag'], 12);
   const ra = sumIn(r0, -83.35, 28.95, -83.25, 29.05), rb = sumIn(r1, -83.35, 28.95, -83.25, 29.05);
-  ok('worker: Gulf reef fish inside a fake bloom drop to ~20%', ra > 0 && rb / ra < 0.3, `sum ${rb} vs ${ra}`);
+  ok('worker: Gulf reef fish inside a fake bloom drop 30%+ (x0.7 cap, more under the display cut)', ra > 0 && rb / ra < 0.75, `sum ${rb} vs ${ra}`);
   ok('worker: low-count sample (5,000 cells/L) does not count', sumIn(r0, -83.35, 29.15 + 0.1, -83.25, 29.25 + 0.1) === sumIn(r1, -83.35, 29.15 + 0.1, -83.25, 29.25 + 0.1));
   const ex = send({ type: 'explain', ids: ['red_grouper'], lon: -83.3, lat: 29.0, month: 12 });
   ok('worker: explain card carries the red tide note', ex.results[0]?.modNotes?.some((x) => x.id === 'redtide') ?? false);
@@ -242,7 +246,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
     mods = { redTide: { generated: new Date().toISOString(), points: [[shallow.lon, shallow.lat, 1e6, new Date().toISOString().slice(0, 10)]] } };
     await ins.refresh();
     const h2 = (await ins.explainAt(shallow.lon, shallow.lat)).html;
-    ok('inshore: red drum in a SW bloom x0.2 with note', Math.abs(sc(h2) - before * 0.2) <= 1 && /Red tide reported near here/.test(h2), `${sc(h2)} vs ${before}`);
+    ok('inshore: red drum in a SW bloom x0.7 (capped) with note', Math.abs(sc(h2) - before * 0.7) <= 1 && /Red tide reported near here/.test(h2), `${sc(h2)} vs ${before}`);
     // tarpon arrival: a Big Bend cell in June at 76F vs 80F
     hs.selected = ['tarpon']; hs.month = 6; mods = null;
     let bb = null;
@@ -252,7 +256,7 @@ const ratio = (a, b) => (a && b && b.score ? a.score / b.score : NaN);
       const w = sc((await ins.explainAt(bb.lon, bb.lat)).html);
       sstNow = sst(76); await ins.refresh();
       const hc = (await ins.explainAt(bb.lon, bb.lat)).html;
-      ok('inshore: Big Bend tarpon in June held back below 79F', sc(hc) < w * 0.45 && /reaches about 79°F; it&#39;s 76°F now/.test(hc), `${sc(hc)} vs ${w}`);
+      ok('inshore: Big Bend tarpon in June held back below 79F (x0.7 cap)', Math.abs(sc(hc) - w * 0.7) <= 1.5 && /reaches about 79°F; it&#39;s 76°F now/.test(hc), `${sc(hc)} vs ${w}`);
     } else ok('inshore: found a Big Bend tarpon cell', false);
   }
 }

@@ -4,7 +4,9 @@
 // Run: node dev/species-audit.mjs [--month 12] [--sat DIR] [--mode real|ideal|none] [--species id,id] [--json out.json]
 //   --sat DIR   folder with manifest.json + the .bin files from data/sat/ (live SST/chl)
 //   --mode real  use the satellite files (default when --sat is given)
-//          ideal every cell gets the species' optimum SST, a moderate front and preferred chlorophyll
+//          ideal every cell gets the species' optimum SST, a full-strength front on its preferred side,
+//                preferred chlorophyll and a full color edge (truly ideal water, so only depth,
+//                structure, slope and season shape the map)
 //          none  no satellite data at all (SST/front/chl terms dropped)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -76,9 +78,9 @@ function idealInputs(sp) {
   return {
     type: 'inputs', chlAgeDays: 1,
     sst: { ...g, data: new Float32Array(n).fill(sc * 9 / 5 + 32) },
-    front: { ...g, data: new Int8Array(n).fill(sp.frontSide === 'cold' ? -50 : 50) },
+    front: { ...g, data: new Int8Array(n).fill(sp.frontSide === 'cold' ? -100 : 100) },
     chl: { ...g, data: new Float32Array(n).fill(pref) },
-    edge: { ...g, data: new Uint8Array(n).fill(50) },
+    edge: { ...g, data: new Uint8Array(n).fill(100) },
   };
 }
 const noInputs = { type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null };

@@ -11,6 +11,7 @@ import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
+import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
@@ -371,7 +372,8 @@ map.on('load', async () => {
           edge: r.edge?.grid || null,
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
           // temperature breaks that cross the shelf-edge ledge (wahoo boost)
-          ledgeBreaks: (breaks?.ledgeSegments || []).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
+          // (not on readings over 36 h old: the boost would point at where the break was days ago)
+          ledgeBreaks: ledgeBreaksForScoring(breaks?.ledgeSegments, undefined, breaks?.sinceBuildH?.()).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),
           // weedlines (Sargassum) for mahi, wahoo, tripletail and the open-water jacks
           sarg: r.sarg?.grid || null, sargDate: r.sarg?.date || '',
         };
@@ -648,7 +650,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 function closedHint(region, month) {
   return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
 }
-const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
+// Fish list dots (season = biology, not legal season): hot 0.75+, fair 0.6+, slow 0.4+ (still shows on
+// the map with a "Slow month" badge), not around under 0.4 (the engine's season gate, never shown offshore)
+const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.6 ? 'fair' : v >= 0.4 ? 'slow' : 'off');
 let panelRegion = null, panelMonth = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
 map.on('moveend', () => {
@@ -681,7 +685,7 @@ function buildPanel() {
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
@@ -690,14 +694,14 @@ function buildPanel() {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
     panelRegion = seas.region; panelMonth = seas.month;
-    const rank = { peak: 0, fair: 1, off: 2 };
+    const rank = { peak: 0, fair: 1, slow: 2, off: 3 };
     const species = hotspots.speciesItems()
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
-      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
+      .sort((a, b) => ((rank[a.status] ?? 4) - (rank[b.status] ?? 4)) || a.it.label.localeCompare(b.it.label))
       .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
       .map(({ it, status, closed }) => ({
         hint: closed ? closedHint(seas.region, seas.month) : undefined,
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now hot month' : status === 'fair' ? ' in season' : status === 'slow' ? ' in season slow month' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);

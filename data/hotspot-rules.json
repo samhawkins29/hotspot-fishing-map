@@ -184,11 +184,11 @@
    ],
    "bbox": [
     -85.0,
-    25.8,
+    24.5,
     -80.8,
     28.18
    ],
-   "notes": "Gulf. Wide, shallow West Florida Shelf; federal waters start 9 nm out. Red tide/hypoxia risk on the shelf. Boca Grande Pass tarpon, Tampa Bay-Charlotte Harbor red drum spawning aggregations. Collier/Lee line is the Gulf king mackerel zone split (NOAA)."
+   "notes": "Gulf. Wide, shallow West Florida Shelf (bbox reaches 24.5N so Pulley Ridge, west of the Keys box, gets a region); federal waters start 9 nm out. Red tide/hypoxia risk on the shelf. Boca Grande Pass tarpon, Tampa Bay-Charlotte Harbor red drum spawning aggregations. Collier/Lee line is the Gulf king mackerel zone split (NOAA)."
   },
   {
    "id": "BIGBEND",

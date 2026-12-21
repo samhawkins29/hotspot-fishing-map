@@ -1,0 +1,171 @@
+// Checks for the 2026-12-21 hot spot engine fixes, through the real worker (js/hotspot-worker.js)
+// and the pure engine (js/hotspot-engine.js):
+//   season gate (< 0.4 never shows) and weight, Hot month / Slow month badge thresholds,
+//   extras cap (x0.7..x1.3), rings only on candidate reefs, tie-break ("fine") ordering,
+//   cloud gaps vs measured water, chart-sounding wreck depth, duplicate reefs and the density
+//   bonus, the reef-wall depth gate, Pulley Ridge region, per-type position error.
+// Run: node dev/engine-check.mjs
+import { readFileSync } from 'node:fs';
+import {
+  GRID, compileRules, evalCell, regionOf, packStructures, buildStructIndex, trapR,
+  seasonWeight, seasonBadge, SEASON_GATE, explainParts,
+} from '../js/hotspot-engine.js';
+
+const root = new URL('../', import.meta.url);
+const J = (f) => JSON.parse(readFileSync(new URL(f, root)));
+const rules = J('data/hotspot-rules.json');
+const C = compileRules(rules);
+const reg = (id) => C.regions.findIndex((r) => r.id === id);
+let fails = 0;
+const ok = (name, cond, info = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${info !== '' ? `  (${info})` : ''}`); };
+
+// ---------------------------------------------------------------- pure engine
+// season weight and badges
+ok('season weight: 0.39 -> 0 (gate), 0.4 -> 0.85, 0.7 -> 0.925, 1 -> 1',
+  seasonWeight(0.39) === 0 && Math.abs(seasonWeight(0.4) - 0.85) < 1e-9 && Math.abs(seasonWeight(0.7) - 0.925) < 1e-9 && seasonWeight(1) === 1);
+ok('badges: 0.75 hot, 0.74 none, 0.6 none, 0.59 slow, 0.4 slow, 0.39 none',
+  seasonBadge(0.75) === 'hot' && seasonBadge(0.74) === null && seasonBadge(0.6) === null && seasonBadge(0.59) === 'slow' && seasonBadge(0.4) === 'slow' && seasonBadge(0.39) === null);
+{
+  const mahi = C.byId.dolphinfish;
+  const e = { lon: -79.9, lat: 26.5, region: reg('SE'), depth: 600, sstF: 80, front: 0.5, chl: 0.08, edge: NaN, chlAgeDays: 0, dBreak: 0, dSteep: 0 };
+  const nov = evalCell(C, mahi, e, 11, null, null, true), oct = evalCell(C, mahi, e, 10, null, null, true), may = evalCell(C, mahi, e, 5, null, null, true);
+  ok('mahi SE November (season 0.3) gated out', nov === null);
+  ok('mahi SE October (season 0.4) shows with a Slow month badge, 85% of May', oct && oct.badge === 'slow' && Math.abs(oct.score / may.score - 0.85) < 0.02, `${oct?.score} vs ${may?.score}`);
+  ok('mahi SE May card: Hot month badge, no season text in "Holding it back"', may.badge === 'hot' && explainParts(C, mahi, may).badgeText === 'Hot month' && !/season/.test(explainParts(C, mahi, oct).limiting || ''));
+}
+
+// wreck depth from a chart sounding: least depth is the top of the wreck, use the bottom estimate
+{
+  const S = packStructures({ features: [
+    { geometry: { coordinates: [-80, 27] }, properties: { structure_type: 'charted_wreck', depth_ft: 40, depth_est_ft: 95, depth_source: 'NOAA chart sounding (least depth over the wreck)' } },
+    { geometry: { coordinates: [-80, 27.1] }, properties: { structure_type: 'vessel', depth_ft: 70, depth_est_ft: 95, depth_source: 'FWC reported' } },
+  ] });
+  ok('chart-sounding wreck uses depth_est_ft (95), FWC depth stays depth_ft (70)', S.depth[0] === 95 && S.depth[1] === 70, `${S.depth[0]}, ${S.depth[1]}`);
+}
+
+// position error by the original type (charted_hard_bottom is renamed before scoring)
+{
+  const S = packStructures({ features: [{ geometry: { coordinates: [-80, 27] }, properties: { structure_type: 'charted_hard_bottom', depth_ft: 100, confidence: 'medium' } }] });
+  const idx = buildStructIndex(C, C.byId.red_snapper, S);
+  ok('charted_hard_bottom gets its 0.2 nm position error', idx && Math.abs(idx.err[0] - (rules.scoring.structure_scoring.position_error_nm.charted_hard_bottom)) < 1e-6, idx?.err[0]);
+}
+
+// duplicates: two reefs 0.05 nm apart count once for the density bonus, 0.3 nm apart count twice
+{
+  const sp = C.byId.red_snapper;
+  const lat = 30.0, lon = -86.5, dLon = (nm) => nm / 60 / Math.cos(lat * Math.PI / 180);
+  const pt = (x) => ({ geometry: { coordinates: [x, lat] }, properties: { structure_type: 'reef_modules', depth_ft: 100, confidence: 'medium' } });
+  const k = (feats) => { const S = packStructures({ features: feats }); const idx = buildStructIndex(C, sp, S); return evalCell(C, sp, { lon, lat, region: reg('PAN'), depth: 100, sstF: 80, front: NaN, chl: NaN, edge: NaN }, 7, idx, S, true); };
+  const one = k([pt(lon)]), dup = k([pt(lon), pt(lon + dLon(0.05))]), two = k([pt(lon), pt(lon + dLon(0.3))]);
+  ok('duplicate reef 0.05 nm apart adds no density bonus', Math.abs(dup.S.struct - one.S.struct) < 1e-9, `${one.S.struct.toFixed(3)} vs ${dup.S.struct.toFixed(3)}`);
+  ok('second reef 0.3 nm apart adds the bonus', two.S.struct > one.S.struct + 0.01, `${one.S.struct.toFixed(3)} vs ${two.S.struct.toFixed(3)}`);
+}
+
+// tie-break: two wrecks that both max out the structure term; the taller one wins on "fine"
+{
+  const sp = C.byId.greater_amberjack;
+  const lat = 30.0, lon = -86.5;
+  const at = (relief) => {
+    const S = packStructures({ features: [{ geometry: { coordinates: [lon, lat] }, properties: { structure_type: 'vessel', depth_ft: 150, confidence: 'high', relief_ft: relief } }] });
+    return evalCell(C, sp, { lon, lat, region: reg('PAN'), depth: 150, sstF: 75, front: NaN, chl: NaN, edge: NaN, dSteep: 2 }, 6, buildStructIndex(C, sp, S), S, true);
+  };
+  const lo = at(25), hi = at(80);
+  ok('amberjack: 25 ft and 80 ft wrecks tie on the shown score', lo.score === hi.score, `${lo.score} / ${hi.score}`);
+  ok('amberjack: the 80 ft wreck ranks first on the tie-break', hi.fine > lo.fine, `${hi.fine.toFixed(2)} vs ${lo.fine.toFixed(2)}`);
+  ok('tie-break stays under 1.5 points above the raw score', hi.fine - hi.score < 1.5 && hi.fine >= hi.score - 0.5, hi.fine.toFixed(2));
+}
+
+// reef-wall depth gate: snowy grouper (wall fish, min 300 ft) keeps a cell whose shallowest
+// neighbour is 270 ft; wahoo-style offshore fish still need min + 10 ft
+{
+  const sg = C.byId.snowy_grouper;
+  const e = { lon: -80, lat: 27, region: reg('SE'), depth: 500, depthMin: 270, sstF: NaN, front: NaN, chl: NaN, edge: NaN, dSteep: 0 };
+  ok('snowy grouper on the wall (shallowest nearby 270 ft, 0.9 x min) is kept', evalCell(C, sg, e, 6, null, null) !== null);
+  ok('snowy grouper with 240 ft nearby (0.8 x min) is still cut', evalCell(C, sg, { ...e, depthMin: 240 }, 6, null, null) === null);
+  const wahoo = C.byId.wahoo, wmin = (C.byId.wahoo.depthByRegion[reg('SE')] || wahoo.depth).min;
+  ok('wahoo keeps the min + 10 ft margin', evalCell(C, wahoo, { ...e, depth: 250, depthMin: wmin + 5 }, 1, null, null) === null);
+}
+
+// Pulley Ridge gets a region (SW)
+ok('Pulley Ridge (25.0N 84.2W) is in the SW region', C.regions[regionOf(C, -84.2, 25.0)]?.id === 'SW');
+ok('Key West stays KEYS', C.regions[regionOf(C, -81.8, 24.5)]?.id === 'KEYS');
+
+// ---------------------------------------------------------------- real worker
+let last = null;
+globalThis.postMessage = (m) => { last = m; };
+globalThis.onmessage = null;
+await import('../js/hotspot-worker.js');
+const send = (m) => { last = null; globalThis.onmessage({ data: m }); if (last?.type === 'error') throw new Error(last.message); return last; };
+const S = packStructures(J('data/structures.json'));
+const dh = J('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
+const dd = new Uint16Array(dh.width * dh.height);
+for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
+send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: J('data/closed-areas.json') });
+const W = GRID.width, N = W * GRID.height;
+const g = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 501, height: 401 };
+const fill = (T, v) => new T(g.width * g.height).fill(v);
+const regIdx = new Int8Array(N);
+for (let y = 0; y < GRID.height; y++) for (let x = 0; x < W; x++) regIdx[y * W + x] = regionOf(C, GRID.west + x * GRID.step, GRID.north - y * GRID.step);
+const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i] === r && sc[i] > 0) n++; return n; };
+
+// season gate through the worker: mahi in SE, ideal water everywhere
+{
+  send({ type: 'inputs', chlAgeDays: 0, sst: { ...g, data: fill(Float32Array, 80) }, front: { ...g, data: fill(Int8Array, 100) }, chl: { ...g, data: fill(Float32Array, 0.05) }, edge: { ...g, data: fill(Uint8Array, 100) } });
+  const se = reg('SE');
+  const nov = cellsIn(send({ type: 'score', ids: ['dolphinfish'], month: 11 }).score, se);
+  const oct = cellsIn(send({ type: 'score', ids: ['dolphinfish'], month: 10 }).score, se);
+  const may = cellsIn(send({ type: 'score', ids: ['dolphinfish'], month: 5 }).score, se);
+  ok('worker: mahi SE November (0.3) shows nothing', nov === 0, nov);
+  ok('worker: mahi SE October (0.4, slow month) shows most of May\'s water', oct > 0.8 * may, `${oct} vs ${may} cells`);
+  const ex = send({ type: 'explain', ids: ['dolphinfish'], lon: -79.9, lat: 26.5, month: 10 });
+  ok('worker: October tap card carries the Slow month badge', ex.results[0]?.badge === 'slow', ex.results[0]?.badge);
+}
+
+// tie-break: red snapper PAN July, many cells share the top score; fine separates them
+{
+  const res = send({ type: 'score', ids: ['red_snapper'], month: 7 });
+  let top = 0; for (let i = 0; i < N; i++) if (res.score[i] > top) top = res.score[i];
+  const fines = new Set();
+  let n = 0;
+  for (let i = 0; i < N; i++) if (res.score[i] === top) { n++; fines.add(res.fine[i]); }
+  ok('worker: cells tied on the top score get distinct fine values', n > 1 && fines.size > Math.min(n, 10) / 2, `${n} cells at ${top}, ${fines.size} distinct fine`);
+  let bad = 0;
+  for (let i = 0; i < N; i++) if (res.score[i] > 0 && res.fine[i] < (res.score[i] - 0.5) * 100) bad++;
+  ok('worker: fine never sits below the shown score', bad === 0, bad);
+  // rings: every ringed structure is a red snapper candidate (preferred type, not no-take)
+  const pref = C.byId.red_snapper.struct.preferred;
+  let wrong = 0, rings = 0;
+  for (let k = 0; k < S.n; k++) if (res.ring[k] > 0) { rings++; if (!pref.has(S.typeNames[S.type[k]]) || S.notake[k]) wrong++; }
+  ok('worker: rings only on red snapper candidate structures', rings > 0 && wrong === 0, `${rings} rings, ${wrong} wrong`);
+  // snap: a top cell next to a reef snaps onto it
+  let at = -1;
+  for (let i = 0; i < N && at < 0; i++) if (res.score[i] === top) at = i;
+  const p = { lon: GRID.west + (at % W) * GRID.step, lat: GRID.north - Math.floor(at / W) * GRID.step };
+  const sn = send({ type: 'snap', points: [p], ids: ['red_snapper'], month: 7 }).points[0];
+  ok('worker: Top spots pin snaps onto the reef behind the score', sn && Math.hypot((sn.lon - p.lon) * 60 * Math.cos(p.lat * Math.PI / 180), (sn.lat - p.lat) * 60) <= 0.9, JSON.stringify(sn));
+}
+
+// clouds: a full gap (no SST, no chlorophyll) must not beat measured, merely-fair water
+{
+  const mahi = C.byId.dolphinfish;
+  let sFair = 25;
+  for (let c = 19; c <= 25; c += 0.1) if (trapR(c, mahi.sst.min, mahi.sst.opt_min, mahi.sst.opt_max, mahi.sst.max) >= 0.65) { sFair = c; break; }
+  const fairF = sFair * 9 / 5 + 32, chlFair = mahi.chlPref[1] * 2; // 2x the band top: 0.65 on the chl term
+  const hole = (T, v, gap) => { const d = fill(T, v); for (let y = 0; y < g.height; y++) for (let x = 0; x < g.width; x++) { const lon = g.west + x * 0.02, lat = g.north - y * 0.02; if (lon > -80.3 && lon < -79.5 && lat > 26.0 && lat < 27.0) d[y * g.width + x] = gap; } return d; };
+  const at = { lon: -79.9, lat: 26.5 };
+  send({ type: 'inputs', chlAgeDays: 0, sst: { ...g, data: fill(Float32Array, fairF) }, chl: { ...g, data: fill(Float32Array, chlFair) }, front: null, edge: null });
+  const meas = send({ type: 'explain', ids: ['dolphinfish'], ...at, month: 5 }).results[0];
+  send({ type: 'inputs', chlAgeDays: 0, sst: { ...g, data: hole(Float32Array, fairF, NaN) }, chl: { ...g, data: hole(Float32Array, chlFair, NaN) }, front: null, edge: null });
+  const gap = send({ type: 'explain', ids: ['dolphinfish'], ...at, month: 5 }).results[0];
+  ok('worker: measured fair water is fair (SST and chl terms 0.6+)', meas.S.sst >= 0.6 && meas.S.chl >= 0.6, `sst ${meas.S.sst.toFixed(2)} chl ${meas.S.chl.toFixed(2)}`);
+  ok('worker: a cloud gap does not beat measured fair water', gap.score <= meas.score, `gap ${gap.score} vs measured ${meas.score}`);
+  ok('worker: the cloud gap keeps the confidence drop', gap.conf < meas.conf || gap.dropped, `conf ${gap.conf} vs ${meas.conf}`);
+  // gap filled from the newest older daily blend that saw the spot
+  send({ type: 'inputs', chlAgeDays: 0, sst: { ...g, data: hole(Float32Array, fairF, NaN) }, chl: null, front: null, edge: null, sstDate: '2026-05-10',
+    sstHist: [{ date: '2026-05-08', grid: { ...g, data: fill(Float32Array, 81) } }, { date: '2026-05-09', grid: { ...g, data: hole(Float32Array, 81, NaN) } }] });
+  const back = send({ type: 'explain', ids: ['dolphinfish'], ...at, month: 5 }).results[0];
+  ok('worker: cloud gap uses the older daily blend (81F) for the SST term', Math.abs(back.S.sst - 1) < 1e-6, back.S.sst.toFixed(2));
+}
+
+console.log(fails ? `${fails} FAILED` : 'all engine checks passed');
+process.exit(fails ? 1 : 0);

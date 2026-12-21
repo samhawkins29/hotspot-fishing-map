@@ -1,9 +1,11 @@
 // Federal closed areas (data/closed-areas.json): runs the real hot spot worker and checks that
 // snapper-grouper fish score 0 inside the North Florida MPA and Oculina, Gulf fish score 0 in
-// Steamboat Lumps / Madison-Swanson, The Edges only Jan-Apr, and wahoo/tuna are untouched.
+// Steamboat Lumps / Madison-Swanson, The Edges only Jan-Apr, and wahoo/tuna are untouched; Florida Keys
+// sanctuary no-take zones (SPAs, ecological reserves) close every fish and their reefs never get a ring.
 // Run: node dev/closed-areas-check.mjs
 import { readFileSync } from 'node:fs';
 import { GRID, packStructures } from '../js/hotspot-engine.js';
+import { compileClosedAreas, areaIndexAt, areaLabel } from '../js/closed-areas.js';
 
 const root = new URL('../', import.meta.url);
 let lastMsg = null;
@@ -16,7 +18,8 @@ const rules = J('data/hotspot-rules.json'), areas = J('data/closed-areas.json');
 const dh = J('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
-send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: packStructures(J('data/structures.json')), closedAreas: areas });
+const S = packStructures(J('data/structures.json'));
+send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: areas });
 send({ type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null });
 
 const W = GRID.width;
@@ -46,5 +49,49 @@ const exp = send({ type: 'explain', lon: -80.13, lat: 30.40, ids: ['red_snapper'
 check('tap inside North Florida MPA names the area and red snapper', exp.closed?.name === 'North Florida MPA' && exp.closed.ids.includes('red_snapper') && !exp.closed.ids.includes('wahoo'), JSON.stringify(exp.closed?.ids));
 const edges = (m) => send({ type: 'explain', lon: -85.0, lat: 28.5, ids: ['red_grouper'], month: m }).closed?.ids.length || 0;
 check('The Edges closes red grouper in March, not in July', edges(3) === 1 && edges(7) === 0, `${edges(3)}/${edges(7)}`);
+
+// ---- Florida Keys National Marine Sanctuary no-take zones (all fish, all year)
+const CA = compileClosedAreas(areas, rules);
+const kIdx = (id) => CA.areas.findIndex((a) => a.id === id);
+function maxInPoly(id, sp, month) {
+  const k = kIdx(id), [w, s, e, n] = CA.areas[k].bbox;
+  const { score, ring } = send({ type: 'score', ids: [sp], month });
+  let mx = 0, cells = 0;
+  for (let y = Math.floor((GRID.north - n) / GRID.step); y <= Math.ceil((GRID.north - s) / GRID.step); y++)
+    for (let x = Math.floor((w - GRID.west) / GRID.step); x <= Math.ceil((e - GRID.west) / GRID.step); x++) {
+      if (areaIndexAt(CA, GRID.west + x * GRID.step, GRID.north - y * GRID.step) !== k) continue;
+      cells++; mx = Math.max(mx, score[y * W + x]);
+    }
+  let ringed = 0;
+  for (let j = 0; j < S.n; j++) if (ring[j] > 0 && areaIndexAt(CA, S.lon[j], S.lat[j]) === k) ringed++;
+  return { mx, cells, ringed };
+}
+const keysAreas = areas.areas.filter((a) => a.id.startsWith('fknms_'));
+check('Keys no-take zones loaded (SPAs, Western Sambo, Tortugas North/South)', keysAreas.length >= 20 && ['fknms_western_sambo_ecological_reserve', 'fknms_tortugas_north_ecological_reserve', 'fknms_tortugas_south_ecological_reserve', 'fknms_carysfort_reef_sanctuary_preservation_area'].every((id) => kIdx(id) >= 0), keysAreas.length);
+check('every Keys zone cites its source and date', keysAreas.every((a) => a.rule === 'all_fish' && /2026/.test(a.cite) && /arcgis\.com/.test(a.source || '')), '');
+for (const id of ['fknms_carysfort_reef_sanctuary_preservation_area', 'fknms_western_sambo_ecological_reserve', 'fknms_looe_key_sanctuary_preservation_area']) {
+  const m = maxInPoly(id, 'mutton_snapper', 12);
+  check(`mutton snapper Dec inside ${CA.areas[kIdx(id)].name} = 0, no ring on its reefs`, m.mx === 0 && m.ringed === 0, `${m.cells} cells, max ${m.mx}, ${m.ringed} rings`);
+}
+const tn = maxInPoly('fknms_tortugas_north_ecological_reserve', 'yellowtail_snapper', 6);
+check('yellowtail inside Tortugas North Ecological Reserve = 0', tn.cells > 0 && tn.mx === 0, `${tn.cells} cells, max ${tn.mx}`);
+const tw = maxInPoly('fknms_tortugas_north_ecological_reserve', 'wahoo', 12);
+check('wahoo inside Tortugas North = 0 too (no-take covers every fish)', tw.mx === 0, tw.mx);
+const car = CA.areas[kIdx('fknms_carysfort_reef_sanctuary_preservation_area')];
+const cx = car.ring.reduce((a, p) => a + p[0], 0) / car.ring.length, cy = car.ring.reduce((a, p) => a + p[1], 0) / car.ring.length;
+const ec = send({ type: 'explain', lon: cx, lat: cy, ids: ['mutton_snapper', 'wahoo'], month: 12 });
+check('tap inside Carysfort SPA names it and closes mutton snapper and wahoo', /Carysfort/.test(ec.closed?.name || '') && ec.closed.ids.length === 2 && ec.results.length === 0, JSON.stringify(ec.closed?.ids));
+// mutton snapper still lights reefs just outside the Keys zones
+const { score: ms, ring: mr } = send({ type: 'score', ids: ['mutton_snapper'], month: 12 });
+let keysOut = 0, keysRings = 0;
+for (let y = Math.round((GRID.north - 25.4) / GRID.step); y <= Math.round((GRID.north - 24.4) / GRID.step); y++)
+  for (let x = Math.round((-82.0 - GRID.west) / GRID.step); x <= Math.round((-80.1 - GRID.west) / GRID.step); x++) if (ms[y * W + x] > 0) keysOut++;
+for (let j = 0; j < S.n; j++) if (mr[j] > 0 && S.lat[j] < 25.4 && S.lon[j] > -82) keysRings++;
+check('mutton snapper Dec still shows on Keys reefs outside the no-take zones', keysOut > 100 && keysRings > 10, `${keysOut} cells, ${keysRings} rings`);
+// map label from the area's own months (The Edges Jan-Apr, no months = name only)
+check('closed-area map labels come from each area\'s months', areaLabel(areas.areas.find((a) => a.id === 'the_edges')) === 'The Edges (Jan-Apr)' && areaLabel({ name: 'X', months: [5, 6, 7, 8, 9, 10] }) === 'X (May-Oct)' && areaLabel({ name: 'Y', months: null }) === 'Y', '');
+// Madison-Swanson / Steamboat Lumps: no trolling window since Aug 20, 2021 (86 FR 38418)
+check('king mackerel inside Steamboat Lumps = 0 in July too (no summer trolling exception)', maxIn('steamboat_lumps', 'king_mackerel', 7) === 0, maxIn('steamboat_lumps', 'king_mackerel', 7));
+
 if (fail) { console.log(`${fail} failed`); process.exit(1); }
 console.log('all closed-area checks passed');

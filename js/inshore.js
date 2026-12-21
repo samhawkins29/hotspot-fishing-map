@@ -13,11 +13,11 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { GRID, compileRules, regionOf, trap } from './hotspot-engine.js';
-import { modMult, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
+import { GRID, compileRules, regionOf, trap, seasonWeight, SEASON_GATE } from './hotspot-engine.js';
+import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
-import { HEAT_STOPS } from './hotspots.js';
+import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { rulesBlock } from './fishrules.js';
 
 const LAYER_ID = 'inshore';
@@ -267,8 +267,12 @@ export async function initInshore(map, opts) {
     const ctx = { region: reg, sstF, sstPrevF: pre ? pre.sstPrevF : sstNear(lon, lat, prevGrid, prevCache),
       redTide: pre ? pre.rt : maskAt(rtMask, GRID, lon, lat), mullet: cell.d.inlet <= MULLET_INLET_M };
     const mo = detail ? { notes: [], cold: false } : null;
-    const modK = modMult(C.mods, sp, ctx, month, sstC, cell.depth, C.coldRefugeFt, mo);
-    const score = Math.round(100 * season * h.hab * temp * modK);
+    // extras capped at +-30% like offshore; a lasting cold snap on an open flat (0) stays a gate
+    const modK = capExtras(modMult(C.mods, sp, ctx, month, sstC, cell.depth, C.coldRefugeFt, mo));
+    // season: from 0.4 up the shared gentle weight (habitat ranks spots, slow months still show);
+    // under 0.4 the old faint multiplier, so out-of-season water reads as cold blue
+    const seasonK = season >= SEASON_GATE ? seasonWeight(season) : season;
+    const score = Math.round(100 * seasonK * h.hab * temp * modK);
     if (!detail) return score;
     const lethal = sp.lethal != null && Number.isFinite(sstC) && sstC <= sp.lethal;
     return { score, season, temp, sstF, cold, region: C.regions[reg].id, lethal, modK, coldStress: mo.cold,
@@ -466,7 +470,7 @@ export async function initInshore(map, opts) {
       const spRule = R.species[id], raw = C.byId[id].raw;
       const cls = r.score >= 75 ? 'very good' : r.score >= 60 ? 'good' : r.score >= minS ? 'fair' : 'low';
       h += `<div class="hs-card hs-${cls.replace(' ', '-')}">`;
-      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
+      h += `<h3>${esc(raw.common_name)}: ${r.score}/100 <span class="hs-badge">${esc(cls)}</span> ${seasonPillHTML(r.season)} <span class="hs-conf">${esc(spRule.confidence || 'medium')} confidence</span></h3>`;
       if (r.lethal) h += '<p class="hs-warn">Cold stress: water near here is at or below the cold-kill level for this fish. Leave fish in their deep refuges alone.</p>';
       h += r.notes.map((n) => `<p class="${n.warn ? 'hs-warn' : 'hs-small'}">${esc(n.text)}${n.link ? ` <a href="${esc(n.link)}" target="_blank" rel="noopener">FWC red tide map</a>` : ''}</p>`).join('');
       const top = r.terms.slice(0, 2);
@@ -479,8 +483,8 @@ export async function initInshore(map, opts) {
       }
       const lim = [];
       if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart says about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart says about ${Math.round(cell.depth)} ft)`);
-      if (r.season < 0.5) lim.push('not their best season in this area');
-      else if (r.season <= 0.5 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
+      if (r.season < SEASON_GATE) lim.push('not their season in this area');
+      else if (r.season < 0.6 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;

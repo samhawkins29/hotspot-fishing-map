@@ -2,14 +2,19 @@
 // (pure functions, no DOM). Used by js/hotspot-engine.js (evalCell), js/hotspot-worker.js
 // (per-cell inputs) and js/inshore.js (inshore map).
 //
-//   arrival_cue      migrating tarpon in NE/ECF/BIGBEND/PAN only once water reaches 26 C
-//   upwelling        NE/ECF Jun-Sep: nearshore SST fell >= 8 F in 1-3 days -> x0.6
+//   arrival_cue      migrating tarpon in NE/ECF/BIGBEND/PAN only once water reaches 26 C (x0.3, x0.7 after the cap)
+//   upwelling        NE/ECF Jun-Sep: nearshore SST fell >= 8 F in 1-3 days -> x0.6 (x0.7 after the cap)
 //   cold_snap        SST <= species cold_rule.stress_c for 2+ days: warning, shallow ~0
-//   red_tide         Gulf coast bloom (>= 100,000 cells/L within ~5 nm) -> x0.2
+//   red_tide         Gulf coast bloom (>= 100,000 cells/L within ~5 nm) -> x0.2 (x0.7 after the cap)
 //   fall_mullet_run  Sep-Nov near inlets and beaches -> x1.15 for mullet-run predators
 //
 // Every modifier needs its own input (SST history, red tide samples, month and place);
 // when an input is missing the multiplier is 1, so scores never change without data.
+//
+// Cap (docs/SCORING.md): the combined extras (these modifiers times the ledge-break bonus)
+// move a score by at most 30% either way, so x0.2 red tide, x0.3 tarpon arrival and x0.6
+// upwelling all end up as x0.7. The one exception is a gate, not a factor: a lasting cold
+// snap zeroes open shallow flats (modMult returns exactly 0), like the cold-kill gate.
 
 const DEF = {
   arrival_cue: { factor: 0.3 },
@@ -22,6 +27,15 @@ const DEF = {
     inlet_nm: 2, beach_depth_ft: 20, beach_nm: 2,
   },
 };
+
+export const EXTRAS_CAP = Object.freeze({ min: 0.7, max: 1.3 });
+
+/** Clamp the combined extras multiplier to the cap; exactly 0 (cold-snap gate) stays 0. */
+export function capExtras(k) {
+  if (k === 0) return 0;
+  if (!Number.isFinite(k)) return 1;
+  return Math.min(EXTRAS_CAP.max, Math.max(EXTRAS_CAP.min, k));
+}
 
 const F2C = (f) => (f - 32) * 5 / 9;
 const C2F = (c) => c * 9 / 5 + 32;

@@ -89,6 +89,8 @@
 .sp-dot.s-peak { background: var(--dot-peak); }
 .sp-dot.s-fair { background: var(--dot-fair); }
 .sp-dot.s-off { background: var(--dot-off); }
+/* slow month: hollow ring in the fair color, so it reads apart from fair (filled) and not around (gray) */
+.sp-dot.s-slow { background: transparent; border: 3px solid var(--dot-fair); }
 .sp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: .78rem; opacity: 0.85; padding: 0 0 6px; }
 .sp-legend .sp-dot { width: 12px; height: 12px; flex-basis: 12px; margin: 0 2px 0 6px; }
 .sp-legend-where + .sp-dot { margin-left: 0; }

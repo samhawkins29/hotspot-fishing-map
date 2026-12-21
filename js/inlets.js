@@ -1,5 +1,10 @@
 // Florida inlets and passes used as route start and end points.
-// Positions are just outside each inlet mouth (approximate, from NOAA charts).
+// Positions are just outside each inlet mouth (approximate, from NOAA charts), on water the app's depth
+// grid reads as 7 ft or deeper (2026-12-21: Marco's point was on land; Boynton, Boca, Hillsboro, Islamorada,
+// Marathon, Sarasota, Longboat, Anclote read 1-6 ft; Steinhatchee is the outer end of its ~3 nm channel).
+// The trolling route lets the run out cross 6 ft water within 3 nm of an inlet (js/route.js).
+// Some inlets have no 12 ft water out to the wahoo band (Crystal River, Cedar Key, Steinhatchee):
+// the route then falls back to the next inlet or says so.
 // Fishing aid only: run the inlet itself by eye and by chart.
 export const INLETS = [
   // Atlantic, north to south
@@ -15,32 +20,32 @@ export const INLETS = [
   { id: 'stlucie', name: 'St. Lucie Inlet', lat: 27.165, lon: -80.140 },
   { id: 'jupiter', name: 'Jupiter Inlet', lat: 26.944, lon: -80.060 },
   { id: 'palmbeach', name: 'Palm Beach Inlet', lat: 26.772, lon: -80.025 },
-  { id: 'boynton', name: 'Boynton Inlet', lat: 26.545, lon: -80.035 },
-  { id: 'boca', name: 'Boca Raton Inlet', lat: 26.336, lon: -80.060 },
-  { id: 'hillsboro', name: 'Hillsboro Inlet', lat: 26.257, lon: -80.070 },
+  { id: 'boynton', name: 'Boynton Inlet', lat: 26.545, lon: -80.031 },
+  { id: 'boca', name: 'Boca Raton Inlet', lat: 26.336, lon: -80.056 },
+  { id: 'hillsboro', name: 'Hillsboro Inlet', lat: 26.256, lon: -80.067 },
   { id: 'evergl', name: 'Port Everglades', lat: 26.093, lon: -80.095 },
   { id: 'haulover', name: 'Haulover Inlet', lat: 25.900, lon: -80.110 },
   { id: 'govcut', name: 'Government Cut (Miami)', lat: 25.760, lon: -80.115 },
   // Keys
   { id: 'largo', name: 'Key Largo (Port Largo)', lat: 25.080, lon: -80.410 },
-  { id: 'islamorada', name: 'Islamorada (Whale Harbor)', lat: 24.935, lon: -80.600 },
-  { id: 'marathon', name: 'Marathon (Sister Creek)', lat: 24.690, lon: -81.075 },
+  { id: 'islamorada', name: 'Islamorada (Whale Harbor)', lat: 24.929, lon: -80.596 },
+  { id: 'marathon', name: 'Marathon (Sister Creek)', lat: 24.687, lon: -81.073 },
   { id: 'keywest', name: 'Key West (Main Ship Channel)', lat: 24.520, lon: -81.800 },
   // Gulf, south to north
-  { id: 'marco', name: 'Marco Island (Capri Pass)', lat: 25.970, lon: -81.745 },
+  { id: 'marco', name: 'Marco Island (Capri Pass)', lat: 25.969, lon: -81.749 },
   { id: 'naples', name: 'Naples (Gordon Pass)', lat: 26.093, lon: -81.810 },
   { id: 'fmb', name: 'Fort Myers Beach', lat: 26.445, lon: -81.965 },
   { id: 'bocagrande', name: 'Boca Grande Pass', lat: 26.705, lon: -82.270 },
   { id: 'venice', name: 'Venice Inlet', lat: 27.112, lon: -82.475 },
-  { id: 'sarasota', name: 'Big Sarasota Pass', lat: 27.280, lon: -82.575 },
-  { id: 'longboat', name: 'Longboat Pass', lat: 27.440, lon: -82.700 },
+  { id: 'sarasota', name: 'Big Sarasota Pass', lat: 27.280, lon: -82.578 },
+  { id: 'longboat', name: 'Longboat Pass', lat: 27.439, lon: -82.703 },
   { id: 'tampa', name: 'Tampa Bay (Egmont Channel)', lat: 27.595, lon: -82.790 },
   { id: 'johns', name: "John's Pass", lat: 27.778, lon: -82.790 },
   { id: 'clearwater', name: 'Clearwater Pass', lat: 27.960, lon: -82.840 },
-  { id: 'anclote', name: 'Anclote (Tarpon Springs)', lat: 28.170, lon: -82.860 },
+  { id: 'anclote', name: 'Anclote (Tarpon Springs)', lat: 28.170, lon: -82.869 },
   { id: 'crystal', name: 'Crystal River', lat: 28.900, lon: -82.770 },
   { id: 'cedarkey', name: 'Cedar Key', lat: 29.110, lon: -83.060 },
-  { id: 'steinhatchee', name: 'Steinhatchee', lat: 29.660, lon: -83.420 },
+  { id: 'steinhatchee', name: 'Steinhatchee', lat: 29.656, lon: -83.470 },
   { id: 'stmarks', name: 'St. Marks', lat: 30.040, lon: -84.180 },
   { id: 'carrabelle', name: 'Carrabelle (East Pass)', lat: 29.800, lon: -84.640 },
   { id: 'apalach', name: 'Apalachicola (West Pass)', lat: 29.610, lon: -85.100 },
