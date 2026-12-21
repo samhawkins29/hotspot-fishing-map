@@ -14,12 +14,12 @@ export function showSafetyNote({ force = false } = {}) {
   const today = new Date().toLocaleDateString('en-CA');
   try {
     const t = JSON.parse(localStorage.getItem(TERMS_KEY) || 'null');
-    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return;
+    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return false;
   } catch { /* private mode: show it */ }
-  if (document.querySelector('.safety-wrap')) return;
+  if (document.querySelector('.safety-wrap')) return false;
   const wrap = document.createElement('div');
   wrap.className = 'safety-wrap';
-  wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title">
+  wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title" tabindex="-1">
     <h2 id="safety-title">Before you head out</h2>
     <ul>
       <li>Check the marine forecast and seas, and turn back if it builds.</li>
@@ -30,7 +30,7 @@ export function showSafetyNote({ force = false } = {}) {
     </ul>
     <p class="safety-links">${LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</p>
     <p class="safety-foot">Fishing aid only. Not for navigation.</p>
-    <p class="safety-terms">By tapping I agree you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
+    <p class="safety-terms">By tapping "I agree" you accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
     <button type="button" class="safety-ok">I agree</button>
   </div>`;
   document.body.appendChild(wrap);
@@ -40,7 +40,13 @@ export function showSafetyNote({ force = false } = {}) {
       localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
     } catch { /* ignore */ }
     wrap.remove();
+    document.dispatchEvent(new CustomEvent('safetyclosed')); // first-run tips and the Today card wait for this
   };
   wrap.querySelector('.safety-ok').addEventListener('click', close);
-  wrap.querySelector('.safety-ok').focus();
+  // Focus the dialog itself, not "I agree": focusing the button scrolled a phone straight to the bottom,
+  // past the title and the safety list (iPhone back-check, Dec 21). Start at the top.
+  const dlg = wrap.querySelector('.safety');
+  dlg.focus({ preventScroll: true });
+  wrap.scrollTop = 0; dlg.scrollTop = 0;
+  return true;
 }

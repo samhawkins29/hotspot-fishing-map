@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v60-buoytemp-1';
+const VERSION = 'v61-buoytemp-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -59,6 +59,7 @@ const SHELL_FILES = [
   'css/rail.css',
   'css/theme.css',
   'js/theme.js',
+  'js/sun.js',
   'js/theme-boot.js',
   'js/map-theme.js',
   'js/icons.js',
@@ -74,6 +75,15 @@ const SHELL_FILES = [
   'css/rig-art.css',
   'js/watermask.js',
   'css/hotspots.css',
+  'js/onwater.js',
+  'js/forecast.js',
+  'js/today.js',
+  'js/goto.js',
+  'js/mob.js',
+  'js/share.js',
+  'js/tour.js',
+  'js/beep.js',
+  'css/onwater.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -121,6 +131,7 @@ const CORE_DATA = [
   'data/sat/manifest.json',
   'data/sat/wind_latest.json',
   'data/sat/tides_latest.json',
+  'data/sat/forecast_latest.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -188,10 +199,11 @@ async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) cache.put(req, res.clone());
+    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
     return res;
   } catch (e) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    // data/sat files precached at install sit in DATA, not SAT: look in every cache
+    const hit = await cache.match(req, { ignoreSearch: true }) || await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
     throw e;
   }
@@ -200,7 +212,7 @@ async function networkFirst(req, cacheName) {
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
   if (hit) return hit;
   const res = await net;
   if (res) return res;
@@ -219,8 +231,8 @@ async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
   try {
     const res = await fetch(req);
     if (res.ok) {
-      await cache.put(req, res.clone());
-      trimCache(cache, max);
+      // storage full: still show the tile, just don't save it
+      try { await cache.put(req, res.clone()); trimCache(cache, max); } catch { /* quota */ }
     }
     return res;
   } catch {

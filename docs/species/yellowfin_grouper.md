@@ -84,6 +84,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | hidden (rare) | hidden (rare) | occasional | hidden (rare) | hidden (rare) | hidden (rare) |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -116,7 +124,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is from memory. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.
+**Caveats:** Depth and spawning come from a GCOOS profile that cites no references and from Caribbean work. Florida distribution is an estimate not yet tied to a source. Temperature and seasons are best guesses. Large yellowfin grouper carry a reported ciguatera risk in the Caribbean.
 
 **Rules note:** Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one. In the Gulf, deep-water and area seasonal closures (including the Edges) also apply.
 

@@ -1,0 +1,3299 @@
+{
+ "tiers": {
+  "NE": {
+   "dolphinfish": "common",
+   "wahoo": "common",
+   "sailfish": "occasional",
+   "blue_marlin": "occasional",
+   "white_marlin": "occasional",
+   "swordfish": "occasional",
+   "yellowfin_tuna": "occasional",
+   "blackfin_tuna": "common",
+   "skipjack_tuna": "occasional",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "rare",
+   "cobia": "common",
+   "bluefish": "common",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "occasional",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "occasional",
+   "red_snapper": "common",
+   "vermilion_snapper": "common",
+   "gray_snapper": "common",
+   "mutton_snapper": "occasional",
+   "yellowtail_snapper": "rare",
+   "lane_snapper": "occasional",
+   "cubera_snapper": "rare",
+   "gag": "common",
+   "red_grouper": "occasional",
+   "black_grouper": "rare",
+   "scamp": "common",
+   "goliath_grouper": "occasional",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "common",
+   "hogfish": "occasional",
+   "black_sea_bass": "common",
+   "red_porgy": "common",
+   "golden_tilefish": "occasional",
+   "blueline_tilefish": "occasional",
+   "snowy_grouper": "occasional",
+   "yellowedge_grouper": "rare",
+   "common_snook": "occasional",
+   "red_drum": "common",
+   "spotted_seatrout": "common",
+   "tarpon": "occasional",
+   "bonefish": "rare",
+   "permit": "rare",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "common",
+   "southern_flounder": "common",
+   "gulf_flounder": "occasional",
+   "weakfish": "occasional",
+   "southern_kingfish": "common",
+   "ladyfish": "occasional",
+   "striped_mullet": "common",
+   "white_grunt": "common",
+   "red_hind": "rare",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "occasional",
+   "queen_snapper": "rare",
+   "blackfin_snapper": "rare",
+   "queen_triggerfish": "rare",
+   "atlantic_spadefish": "common",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "occasional",
+   "atlantic_sharpnose_shark": "common",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "occasional",
+   "lemon_shark": "occasional",
+   "blue_runner": "common",
+   "atlantic_croaker": "common",
+   "sand_seatrout": "occasional",
+   "gulf_kingfish": "common",
+   "northern_kingfish": "occasional",
+   "spot": "common",
+   "hardhead_catfish": "common",
+   "gafftopsail_catfish": "common",
+   "pinfish": "common",
+   "silver_perch": "common",
+   "spottail_pinfish": "common",
+   "tomtate": "common",
+   "sand_perch": "common",
+   "whitebone_porgy": "common",
+   "knobbed_porgy": "common",
+   "bank_sea_bass": "common",
+   "nurse_shark": "occasional",
+   "summer_flounder": "occasional",
+   "atlantic_stingray": "common",
+   "southern_stingray": "occasional",
+   "jolthead_porgy": "occasional",
+   "littlehead_porgy": "rare",
+   "lookdown": "occasional",
+   "pigfish": "occasional",
+   "finetooth_shark": "occasional",
+   "blacknose_shark": "occasional",
+   "horse_eye_jack": "rare",
+   "lesser_amberjack": "occasional",
+   "sailors_choice": "rare",
+   "silver_seatrout": "occasional",
+   "barrelfish": "rare",
+   "wreckfish": "rare",
+   "bar_jack": "rare",
+   "bluestriped_grunt": "rare",
+   "french_grunt": "rare",
+   "graysby": "rare",
+   "margate": "rare",
+   "schoolmaster": "rare"
+  },
+  "ECF": {
+   "dolphinfish": "common",
+   "wahoo": "common",
+   "sailfish": "common",
+   "blue_marlin": "occasional",
+   "white_marlin": "occasional",
+   "swordfish": "occasional",
+   "yellowfin_tuna": "occasional",
+   "blackfin_tuna": "common",
+   "skipjack_tuna": "occasional",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "rare",
+   "cobia": "common",
+   "bluefish": "common",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "common",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "common",
+   "red_snapper": "common",
+   "vermilion_snapper": "common",
+   "gray_snapper": "common",
+   "mutton_snapper": "occasional",
+   "yellowtail_snapper": "rare",
+   "lane_snapper": "occasional",
+   "cubera_snapper": "rare",
+   "gag": "common",
+   "red_grouper": "occasional",
+   "black_grouper": "occasional",
+   "scamp": "common",
+   "goliath_grouper": "common",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "common",
+   "hogfish": "occasional",
+   "black_sea_bass": "common",
+   "red_porgy": "occasional",
+   "golden_tilefish": "occasional",
+   "blueline_tilefish": "occasional",
+   "snowy_grouper": "occasional",
+   "yellowedge_grouper": "rare",
+   "common_snook": "common",
+   "red_drum": "common",
+   "spotted_seatrout": "common",
+   "tarpon": "common",
+   "bonefish": "rare",
+   "permit": "occasional",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "common",
+   "southern_flounder": "common",
+   "gulf_flounder": "occasional",
+   "weakfish": "rare",
+   "southern_kingfish": "common",
+   "ladyfish": "common",
+   "striped_mullet": "common",
+   "white_grunt": "common",
+   "red_hind": "rare",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "occasional",
+   "queen_snapper": "occasional",
+   "blackfin_snapper": "occasional",
+   "queen_triggerfish": "occasional",
+   "atlantic_spadefish": "common",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "occasional",
+   "atlantic_sharpnose_shark": "common",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "occasional",
+   "lemon_shark": "common",
+   "blue_runner": "common",
+   "atlantic_croaker": "common",
+   "sand_seatrout": "rare",
+   "gulf_kingfish": "common",
+   "northern_kingfish": "rare",
+   "spot": "occasional",
+   "hardhead_catfish": "common",
+   "gafftopsail_catfish": "common",
+   "pinfish": "common",
+   "silver_perch": "occasional",
+   "spottail_pinfish": "occasional",
+   "tomtate": "common",
+   "sand_perch": "common",
+   "whitebone_porgy": "occasional",
+   "knobbed_porgy": "occasional",
+   "bank_sea_bass": "occasional",
+   "nurse_shark": "common",
+   "summer_flounder": "rare",
+   "atlantic_stingray": "common",
+   "southern_stingray": "common",
+   "jolthead_porgy": "occasional",
+   "littlehead_porgy": "occasional",
+   "lookdown": "occasional",
+   "pigfish": "occasional",
+   "finetooth_shark": "occasional",
+   "blacknose_shark": "occasional",
+   "horse_eye_jack": "occasional",
+   "lesser_amberjack": "occasional",
+   "sailors_choice": "occasional",
+   "silver_seatrout": "rare",
+   "barrelfish": "rare",
+   "wreckfish": "rare",
+   "bar_jack": "rare",
+   "bluestriped_grunt": "rare",
+   "french_grunt": "rare",
+   "graysby": "rare",
+   "margate": "rare",
+   "schoolmaster": "rare"
+  },
+  "SE": {
+   "dolphinfish": "common",
+   "wahoo": "common",
+   "sailfish": "common",
+   "blue_marlin": "occasional",
+   "white_marlin": "occasional",
+   "swordfish": "common",
+   "yellowfin_tuna": "occasional",
+   "blackfin_tuna": "common",
+   "skipjack_tuna": "occasional",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "occasional",
+   "cobia": "common",
+   "bluefish": "occasional",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "common",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "common",
+   "bull_shark": "common",
+   "red_snapper": "occasional",
+   "vermilion_snapper": "common",
+   "gray_snapper": "common",
+   "mutton_snapper": "common",
+   "yellowtail_snapper": "common",
+   "lane_snapper": "common",
+   "cubera_snapper": "occasional",
+   "gag": "occasional",
+   "red_grouper": "occasional",
+   "black_grouper": "common",
+   "scamp": "occasional",
+   "goliath_grouper": "common",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "occasional",
+   "hogfish": "common",
+   "black_sea_bass": "rare",
+   "red_porgy": "rare",
+   "golden_tilefish": "occasional",
+   "blueline_tilefish": "occasional",
+   "snowy_grouper": "occasional",
+   "yellowedge_grouper": "rare",
+   "common_snook": "common",
+   "red_drum": "occasional",
+   "spotted_seatrout": "occasional",
+   "tarpon": "common",
+   "bonefish": "occasional",
+   "permit": "common",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "occasional",
+   "southern_flounder": "rare",
+   "gulf_flounder": "occasional",
+   "weakfish": "rare",
+   "southern_kingfish": "occasional",
+   "ladyfish": "common",
+   "striped_mullet": "common",
+   "white_grunt": "common",
+   "red_hind": "occasional",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "occasional",
+   "queen_snapper": "occasional",
+   "blackfin_snapper": "occasional",
+   "queen_triggerfish": "occasional",
+   "atlantic_spadefish": "occasional",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "occasional",
+   "atlantic_sharpnose_shark": "occasional",
+   "bonnethead": "occasional",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "occasional",
+   "great_hammerhead": "occasional",
+   "lemon_shark": "common",
+   "blue_runner": "common",
+   "atlantic_croaker": "rare",
+   "sand_seatrout": "rare",
+   "gulf_kingfish": "occasional",
+   "northern_kingfish": "rare",
+   "spot": "rare",
+   "bluestriped_grunt": "common",
+   "jolthead_porgy": "common",
+   "horse_eye_jack": "common",
+   "schoolmaster": "occasional",
+   "margate": "occasional",
+   "graysby": "occasional",
+   "bar_jack": "occasional",
+   "mahogany_snapper": "rare",
+   "french_grunt": "occasional",
+   "tomtate": "occasional",
+   "sailors_choice": "occasional",
+   "porkfish": "occasional",
+   "saucereye_porgy": "occasional",
+   "whitebone_porgy": "occasional",
+   "coney": "occasional",
+   "sand_tilefish": "occasional",
+   "nurse_shark": "common",
+   "pinfish": "common",
+   "yellow_jack": "occasional",
+   "palometa": "occasional",
+   "ocean_triggerfish": "occasional",
+   "squirrelfish": "occasional",
+   "hardhead_catfish": "occasional",
+   "yellowmouth_grouper": "rare",
+   "bank_sea_bass": "rare",
+   "gafftopsail_catfish": "rare",
+   "knobbed_porgy": "rare",
+   "pigfish": "rare",
+   "sand_perch": "rare",
+   "silver_perch": "rare",
+   "spottail_pinfish": "rare"
+  },
+  "KEYS": {
+   "dolphinfish": "common",
+   "wahoo": "common",
+   "sailfish": "common",
+   "blue_marlin": "occasional",
+   "white_marlin": "occasional",
+   "swordfish": "common",
+   "yellowfin_tuna": "occasional",
+   "blackfin_tuna": "common",
+   "skipjack_tuna": "occasional",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "common",
+   "cobia": "common",
+   "bluefish": "rare",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "common",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "common",
+   "red_snapper": "occasional",
+   "vermilion_snapper": "occasional",
+   "gray_snapper": "common",
+   "mutton_snapper": "common",
+   "yellowtail_snapper": "common",
+   "lane_snapper": "common",
+   "cubera_snapper": "occasional",
+   "gag": "occasional",
+   "red_grouper": "common",
+   "black_grouper": "common",
+   "scamp": "occasional",
+   "goliath_grouper": "common",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "occasional",
+   "hogfish": "common",
+   "black_sea_bass": "rare",
+   "red_porgy": "rare",
+   "golden_tilefish": "occasional",
+   "blueline_tilefish": "occasional",
+   "snowy_grouper": "occasional",
+   "yellowedge_grouper": "occasional",
+   "common_snook": "common",
+   "red_drum": "common",
+   "spotted_seatrout": "occasional",
+   "tarpon": "common",
+   "bonefish": "common",
+   "permit": "common",
+   "florida_pompano": "occasional",
+   "sheepshead": "occasional",
+   "black_drum": "occasional",
+   "southern_flounder": "rare",
+   "gulf_flounder": "rare",
+   "weakfish": "rare",
+   "southern_kingfish": "rare",
+   "ladyfish": "common",
+   "striped_mullet": "occasional",
+   "white_grunt": "common",
+   "red_hind": "common",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "occasional",
+   "silk_snapper": "occasional",
+   "queen_snapper": "occasional",
+   "blackfin_snapper": "occasional",
+   "queen_triggerfish": "occasional",
+   "atlantic_spadefish": "occasional",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "occasional",
+   "atlantic_sharpnose_shark": "occasional",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "common",
+   "lemon_shark": "common",
+   "blue_runner": "common",
+   "atlantic_croaker": "rare",
+   "sand_seatrout": "rare",
+   "gulf_kingfish": "rare",
+   "northern_kingfish": "rare",
+   "spot": "rare",
+   "bluestriped_grunt": "common",
+   "jolthead_porgy": "common",
+   "horse_eye_jack": "common",
+   "schoolmaster": "common",
+   "margate": "common",
+   "graysby": "common",
+   "bar_jack": "common",
+   "mahogany_snapper": "occasional",
+   "french_grunt": "common",
+   "tomtate": "occasional",
+   "sailors_choice": "occasional",
+   "porkfish": "occasional",
+   "saucereye_porgy": "occasional",
+   "whitebone_porgy": "rare",
+   "coney": "occasional",
+   "sand_tilefish": "occasional",
+   "nurse_shark": "common",
+   "pinfish": "common",
+   "yellow_jack": "occasional",
+   "palometa": "occasional",
+   "ocean_triggerfish": "occasional",
+   "squirrelfish": "occasional",
+   "hardhead_catfish": "rare",
+   "yellowmouth_grouper": "occasional",
+   "bank_sea_bass": "rare",
+   "gafftopsail_catfish": "rare",
+   "knobbed_porgy": "rare",
+   "pigfish": "rare",
+   "sand_perch": "rare",
+   "silver_perch": "rare",
+   "spottail_pinfish": "rare"
+  },
+  "SW": {
+   "dolphinfish": "occasional",
+   "wahoo": "occasional",
+   "sailfish": "rare",
+   "blue_marlin": "rare",
+   "white_marlin": "rare",
+   "swordfish": "rare",
+   "yellowfin_tuna": "rare",
+   "blackfin_tuna": "occasional",
+   "skipjack_tuna": "rare",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "rare",
+   "cobia": "common",
+   "bluefish": "occasional",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "occasional",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "common",
+   "red_snapper": "occasional",
+   "vermilion_snapper": "occasional",
+   "gray_snapper": "common",
+   "mutton_snapper": "occasional",
+   "yellowtail_snapper": "rare",
+   "lane_snapper": "common",
+   "cubera_snapper": "rare",
+   "gag": "common",
+   "red_grouper": "common",
+   "black_grouper": "occasional",
+   "scamp": "occasional",
+   "goliath_grouper": "common",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "occasional",
+   "hogfish": "common",
+   "black_sea_bass": "occasional",
+   "red_porgy": "occasional",
+   "golden_tilefish": "rare",
+   "blueline_tilefish": "rare",
+   "snowy_grouper": "rare",
+   "yellowedge_grouper": "rare",
+   "common_snook": "common",
+   "red_drum": "common",
+   "spotted_seatrout": "common",
+   "tarpon": "common",
+   "bonefish": "rare",
+   "permit": "occasional",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "common",
+   "southern_flounder": "occasional",
+   "gulf_flounder": "common",
+   "weakfish": "rare",
+   "southern_kingfish": "common",
+   "ladyfish": "common",
+   "striped_mullet": "common",
+   "white_grunt": "common",
+   "red_hind": "rare",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "occasional",
+   "queen_snapper": "rare",
+   "blackfin_snapper": "rare",
+   "queen_triggerfish": "rare",
+   "atlantic_spadefish": "common",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "rare",
+   "atlantic_sharpnose_shark": "common",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "common",
+   "lemon_shark": "occasional",
+   "blue_runner": "common",
+   "atlantic_croaker": "occasional",
+   "sand_seatrout": "common",
+   "gulf_kingfish": "common",
+   "northern_kingfish": "rare",
+   "spot": "occasional",
+   "pinfish": "common",
+   "hardhead_catfish": "common",
+   "gafftopsail_catfish": "common",
+   "sand_perch": "common",
+   "tomtate": "common",
+   "whitebone_porgy": "occasional",
+   "knobbed_porgy": "occasional",
+   "jolthead_porgy": "occasional",
+   "pigfish": "occasional",
+   "silver_perch": "occasional",
+   "spottail_pinfish": "occasional",
+   "lesser_amberjack": "rare",
+   "bank_sea_bass": "occasional",
+   "atlantic_stingray": "common",
+   "finetooth_shark": "occasional",
+   "blacknose_shark": "occasional",
+   "inshore_lizardfish": "common",
+   "bar_jack": "rare",
+   "bluestriped_grunt": "rare",
+   "french_grunt": "rare",
+   "graysby": "rare",
+   "horse_eye_jack": "rare",
+   "margate": "rare",
+   "nurse_shark": "rare",
+   "schoolmaster": "rare"
+  },
+  "BIGBEND": {
+   "dolphinfish": "occasional",
+   "wahoo": "rare",
+   "sailfish": "rare",
+   "blue_marlin": "rare",
+   "white_marlin": "rare",
+   "swordfish": "rare",
+   "yellowfin_tuna": "rare",
+   "blackfin_tuna": "occasional",
+   "skipjack_tuna": "rare",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "rare",
+   "cobia": "common",
+   "bluefish": "occasional",
+   "crevalle_jack": "common",
+   "tripletail": "common",
+   "great_barracuda": "occasional",
+   "little_tunny": "occasional",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "occasional",
+   "red_snapper": "common",
+   "vermilion_snapper": "common",
+   "gray_snapper": "common",
+   "mutton_snapper": "rare",
+   "yellowtail_snapper": "rare",
+   "lane_snapper": "occasional",
+   "cubera_snapper": "rare",
+   "gag": "common",
+   "red_grouper": "common",
+   "black_grouper": "rare",
+   "scamp": "occasional",
+   "goliath_grouper": "occasional",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "common",
+   "hogfish": "common",
+   "black_sea_bass": "common",
+   "red_porgy": "occasional",
+   "golden_tilefish": "rare",
+   "blueline_tilefish": "rare",
+   "snowy_grouper": "rare",
+   "yellowedge_grouper": "rare",
+   "common_snook": "rare",
+   "red_drum": "common",
+   "spotted_seatrout": "common",
+   "tarpon": "common",
+   "bonefish": "rare",
+   "permit": "rare",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "common",
+   "southern_flounder": "common",
+   "gulf_flounder": "occasional",
+   "weakfish": "rare",
+   "southern_kingfish": "occasional",
+   "ladyfish": "common",
+   "striped_mullet": "common",
+   "white_grunt": "common",
+   "red_hind": "rare",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "rare",
+   "queen_snapper": "rare",
+   "blackfin_snapper": "rare",
+   "queen_triggerfish": "rare",
+   "atlantic_spadefish": "occasional",
+   "african_pompano": "rare",
+   "banded_rudderfish": "occasional",
+   "lionfish": "occasional",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "rare",
+   "atlantic_sharpnose_shark": "common",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "occasional",
+   "lemon_shark": "rare",
+   "blue_runner": "common",
+   "atlantic_croaker": "common",
+   "sand_seatrout": "common",
+   "gulf_kingfish": "occasional",
+   "northern_kingfish": "rare",
+   "spot": "common",
+   "pinfish": "common",
+   "hardhead_catfish": "common",
+   "gafftopsail_catfish": "common",
+   "sand_perch": "common",
+   "tomtate": "common",
+   "whitebone_porgy": "occasional",
+   "knobbed_porgy": "occasional",
+   "jolthead_porgy": "occasional",
+   "pigfish": "common",
+   "silver_perch": "common",
+   "spottail_pinfish": "occasional",
+   "lesser_amberjack": "rare",
+   "bank_sea_bass": "occasional",
+   "atlantic_stingray": "common",
+   "finetooth_shark": "occasional",
+   "blacknose_shark": "occasional",
+   "inshore_lizardfish": "common",
+   "bar_jack": "rare",
+   "bluestriped_grunt": "rare",
+   "french_grunt": "rare",
+   "graysby": "rare",
+   "horse_eye_jack": "rare",
+   "margate": "rare",
+   "nurse_shark": "rare",
+   "schoolmaster": "rare"
+  },
+  "PAN": {
+   "dolphinfish": "common",
+   "wahoo": "occasional",
+   "sailfish": "occasional",
+   "blue_marlin": "common",
+   "white_marlin": "occasional",
+   "swordfish": "occasional",
+   "yellowfin_tuna": "occasional",
+   "blackfin_tuna": "occasional",
+   "skipjack_tuna": "occasional",
+   "bluefin_tuna": "rare",
+   "king_mackerel": "common",
+   "spanish_mackerel": "common",
+   "cero": "rare",
+   "cobia": "common",
+   "bluefish": "occasional",
+   "crevalle_jack": "common",
+   "tripletail": "occasional",
+   "great_barracuda": "occasional",
+   "little_tunny": "common",
+   "blacktip_shark": "common",
+   "spinner_shark": "occasional",
+   "bull_shark": "common",
+   "red_snapper": "common",
+   "vermilion_snapper": "common",
+   "gray_snapper": "common",
+   "mutton_snapper": "rare",
+   "yellowtail_snapper": "rare",
+   "lane_snapper": "occasional",
+   "cubera_snapper": "rare",
+   "gag": "common",
+   "red_grouper": "occasional",
+   "black_grouper": "rare",
+   "scamp": "common",
+   "goliath_grouper": "occasional",
+   "greater_amberjack": "common",
+   "almaco_jack": "occasional",
+   "gray_triggerfish": "common",
+   "hogfish": "occasional",
+   "black_sea_bass": "occasional",
+   "red_porgy": "occasional",
+   "golden_tilefish": "occasional",
+   "blueline_tilefish": "occasional",
+   "snowy_grouper": "occasional",
+   "yellowedge_grouper": "occasional",
+   "common_snook": "rare",
+   "red_drum": "common",
+   "spotted_seatrout": "common",
+   "tarpon": "occasional",
+   "bonefish": "rare",
+   "permit": "rare",
+   "florida_pompano": "common",
+   "sheepshead": "common",
+   "black_drum": "common",
+   "southern_flounder": "common",
+   "gulf_flounder": "occasional",
+   "weakfish": "rare",
+   "southern_kingfish": "common",
+   "ladyfish": "common",
+   "striped_mullet": "common",
+   "white_grunt": "occasional",
+   "red_hind": "rare",
+   "rock_hind": "occasional",
+   "yellowfin_grouper": "rare",
+   "silk_snapper": "occasional",
+   "queen_snapper": "rare",
+   "blackfin_snapper": "rare",
+   "queen_triggerfish": "rare",
+   "atlantic_spadefish": "common",
+   "african_pompano": "occasional",
+   "banded_rudderfish": "occasional",
+   "lionfish": "common",
+   "bigeye_tuna": "rare",
+   "rainbow_runner": "occasional",
+   "atlantic_sharpnose_shark": "common",
+   "bonnethead": "common",
+   "tiger_shark": "occasional",
+   "shortfin_mako": "rare",
+   "great_hammerhead": "occasional",
+   "lemon_shark": "rare",
+   "blue_runner": "common",
+   "atlantic_croaker": "common",
+   "sand_seatrout": "common",
+   "gulf_kingfish": "common",
+   "northern_kingfish": "rare",
+   "spot": "common",
+   "pinfish": "common",
+   "hardhead_catfish": "common",
+   "gafftopsail_catfish": "common",
+   "sand_perch": "common",
+   "tomtate": "common",
+   "whitebone_porgy": "common",
+   "knobbed_porgy": "occasional",
+   "jolthead_porgy": "rare",
+   "pigfish": "common",
+   "silver_perch": "common",
+   "spottail_pinfish": "occasional",
+   "lesser_amberjack": "occasional",
+   "bank_sea_bass": "occasional",
+   "atlantic_stingray": "common",
+   "finetooth_shark": "occasional",
+   "blacknose_shark": "occasional",
+   "inshore_lizardfish": "common",
+   "bar_jack": "rare",
+   "bluestriped_grunt": "rare",
+   "french_grunt": "rare",
+   "graysby": "rare",
+   "horse_eye_jack": "rare",
+   "margate": "rare",
+   "nurse_shark": "rare",
+   "schoolmaster": "rare"
+  }
+ },
+ "evidence": {
+  "NE": {
+   "dolphinfish": {
+    "conf": "high",
+    "evidence": "Spring-summer staple trolled at the Ledge/Gulf Stream. fb_jax_deep, fs_ne_offshore"
+   },
+   "wahoo": {
+    "conf": "medium",
+    "evidence": "Ledge/Gulf Stream winter-fall target; many reports incl. 66 and 80 lb fish. fs_ne_offshore, fb_staug"
+   },
+   "sailfish": {
+    "conf": "medium",
+    "evidence": "Caught every year, often as bycatch while bottom fishing or trolling the Ledge. fs_ne_offshore, fb_jax_deep"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Summer Gulf Stream; few releases a season. fb_jax_deep, fs_ne_offshore"
+   },
+   "white_marlin": {
+    "conf": "low",
+    "evidence": "Named as late-summer target by Jax charters. fb_jax_deep"
+   },
+   "swordfish": {
+    "conf": "medium",
+    "evidence": "Daytime deep-drop and night trips from St Augustine/Mayport. fb_staug"
+   },
+   "yellowfin_tuna": {
+    "conf": "low",
+    "evidence": "estimate: occasional at the Ledge and beyond; blackfin far more common. est"
+   },
+   "blackfin_tuna": {
+    "conf": "medium",
+    "evidence": "Caught on jigs/cigar plugs at the Ledge. fs_ne_offshore"
+   },
+   "skipjack_tuna": {
+    "conf": "low",
+    "evidence": "estimate: incidental while trolling; locals often lump with 'bonito'. est"
+   },
+   "bluefin_tuna": {
+    "conf": "medium",
+    "evidence": "Winter strays only. est"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "Nearshore/offshore staple, also from deep piers. fwc_duval_guide, fs_ne_offshore"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "Inshore-nearshore. fwc_duval_guide"
+   },
+   "cero": {
+    "conf": "medium",
+    "evidence": "Tropical; essentially absent this far north. est"
+   },
+   "cobia": {
+    "conf": "high",
+    "evidence": "Spring run, buoys/wrecks/inlets. fwc_duval_guide, fs_ne_offshore"
+   },
+   "bluefish": {
+    "conf": "high",
+    "evidence": "Schools along beaches/inlets. fwc_duval_guide"
+   },
+   "crevalle_jack": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide ('common to inshore waters and open sea')"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Summer along buoys/crab-trap floats; targeted by some. est"
+   },
+   "great_barracuda": {
+    "conf": "medium",
+    "evidence": "Frequent nuisance catch offshore in summer. fs_ne_offshore"
+   },
+   "little_tunny": {
+    "conf": "medium",
+    "evidence": "'Bonito' on jigs/plugs. fs_ne_offshore"
+   },
+   "blacktip_shark": {
+    "conf": "high",
+    "evidence": "Surf/inlets spring-fall. est, fwc_duval_piers"
+   },
+   "spinner_shark": {
+    "conf": "medium",
+    "evidence": "Spring/summer surf with blacktips. est"
+   },
+   "bull_shark": {
+    "conf": "medium",
+    "evidence": "St Johns River/inlets summer. est"
+   },
+   "red_snapper": {
+    "conf": "high",
+    "evidence": "Plentiful on reefs; heavily released. fb_jax_deep, fs_ne_offshore"
+   },
+   "vermilion_snapper": {
+    "conf": "high",
+    "evidence": "Common bottom catch (beeliners). fs_ne_offshore"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "Jetties/inshore and reefs; 13 lb fish reported. fs_ne_offshore, fishbrain_staug"
+   },
+   "mutton_snapper": {
+    "conf": "medium",
+    "evidence": "Reported off St Augustine with gags. fs_ne_offshore"
+   },
+   "yellowtail_snapper": {
+    "conf": "medium",
+    "evidence": "Tropical; strays only. est"
+   },
+   "lane_snapper": {
+    "conf": "low",
+    "evidence": "estimate: small numbers on nearshore ledges in summer. est"
+   },
+   "cubera_snapper": {
+    "conf": "medium",
+    "evidence": "est"
+   },
+   "gag": {
+    "conf": "high",
+    "evidence": "fs_ne_offshore, fwc_duval_guide"
+   },
+   "red_grouper": {
+    "conf": "low",
+    "evidence": "Present but far fewer than gag/scamp on Atlantic side. fwc_duval_guide, est"
+   },
+   "black_grouper": {
+    "conf": "low",
+    "evidence": "Listed by FWC Duval guide but uncommon this far north (estimate). fwc_duval_guide, est"
+   },
+   "scamp": {
+    "conf": "high",
+    "evidence": "Jax ledges are a scamp hotspot. fs_ne_offshore"
+   },
+   "goliath_grouper": {
+    "conf": "medium",
+    "evidence": "Reported on NE wrecks/reefs, increasing. fs_ne_offshore"
+   },
+   "greater_amberjack": {
+    "conf": "high",
+    "evidence": "Abundant on reefs/wrecks year-round. fb_jax_deep, fs_ne_offshore"
+   },
+   "almaco_jack": {
+    "conf": "medium",
+    "evidence": "fs_ne_offshore"
+   },
+   "gray_triggerfish": {
+    "conf": "high",
+    "evidence": "Common bottom catch. fs_ne_offshore"
+   },
+   "hogfish": {
+    "conf": "low",
+    "evidence": "Mostly speared on ledges; FWC regulates Atlantic hogfish here (fb_staug lists a hogfish season). fb_staug, est"
+   },
+   "black_sea_bass": {
+    "conf": "high",
+    "evidence": "Staple nearshore bottom fish. fs_ne_offshore"
+   },
+   "red_porgy": {
+    "conf": "medium",
+    "evidence": "Common bottom catch. fs_ne_offshore"
+   },
+   "golden_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop specialty (brief counts NE deep-drop). est"
+   },
+   "blueline_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop. est"
+   },
+   "snowy_grouper": {
+    "conf": "medium",
+    "evidence": "Deep-drop. est"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "Mostly a Gulf deep fish. est"
+   },
+   "common_snook": {
+    "conf": "medium",
+    "evidence": "FWC notes a new NE Florida snook fishery; mostly St Augustine-Matanzas, fewer in Jax; vulnerable to cold kills. fwc_snook_ne, fb_staug"
+   },
+   "red_drum": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide, fishbrain_staug (top saltwater species)"
+   },
+   "spotted_seatrout": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide"
+   },
+   "tarpon": {
+    "conf": "medium",
+    "evidence": "Summer at St Johns jetties, Nassau Sound, St Augustine. fwc_duval_guide, fb_staug"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Out of range. est"
+   },
+   "permit": {
+    "conf": "low",
+    "evidence": "Some taken on nearshore wrecks; FWC season mentioned for St Augustine (fb_staug) but no catch reports found. est"
+   },
+   "florida_pompano": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide"
+   },
+   "sheepshead": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide, coj_riverlife"
+   },
+   "black_drum": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide, fishbrain_staug"
+   },
+   "southern_flounder": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide"
+   },
+   "gulf_flounder": {
+    "conf": "low",
+    "evidence": "Mixed with southern flounder near inlets/reefs. est"
+   },
+   "weakfish": {
+    "conf": "medium",
+    "evidence": "St Johns 'yellowmouth trout'. coj_riverlife, fwc_duval_guide"
+   },
+   "southern_kingfish": {
+    "conf": "high",
+    "evidence": "fwc_duval_guide ('common along beaches')"
+   },
+   "ladyfish": {
+    "conf": "medium",
+    "evidence": "Pier catch. fwc_duval_piers"
+   },
+   "striped_mullet": {
+    "conf": "high",
+    "evidence": "coj_riverlife; cast-net/bait"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "estimate; top headboat species South Atlantic-wide. srhs_2023"
+   },
+   "red_hind": {
+    "conf": "low",
+    "evidence": "One FS report (may be rock hind misID). fs_ne_offshore"
+   },
+   "rock_hind": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "yellowfin_grouper": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "silk_snapper": {
+    "conf": "low",
+    "evidence": "Deep-drop bycatch. est"
+   },
+   "queen_snapper": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "blackfin_snapper": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "queen_triggerfish": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "Pier and nearshore summer schools. fwc_duval_piers"
+   },
+   "african_pompano": {
+    "conf": "medium",
+    "evidence": "Occasional 30 lb fish. fs_ne_offshore"
+   },
+   "banded_rudderfish": {
+    "conf": "low",
+    "evidence": "Reef bycatch with AJ. est"
+   },
+   "lionfish": {
+    "conf": "medium",
+    "evidence": "Dense on NE ledges; mostly speared (hook catch occasional). est"
+   },
+   "bigeye_tuna": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "rainbow_runner": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "high",
+    "evidence": "Most common small shark from surf/piers. fwc_duval_piers, est"
+   },
+   "bonnethead": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "Offshore bycatch reports. fs_ne_offshore"
+   },
+   "shortfin_mako": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "Hammerheads in NE reports. fs_ne_offshore"
+   },
+   "lemon_shark": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "atlantic_croaker": {
+    "conf": "high",
+    "evidence": "coj_riverlife, fwc_duval_guide (2005 guide popular fish)"
+   },
+   "sand_seatrout": {
+    "conf": "low",
+    "evidence": "Jax 'white/silver trout' are mostly silver seatrout (C. nothus); true sand seatrout uncommon on Atlantic side. est"
+   },
+   "gulf_kingfish": {
+    "conf": "high",
+    "evidence": "Surf whiting. est"
+   },
+   "northern_kingfish": {
+    "conf": "medium",
+    "evidence": "Cool-season surf/St Johns. est"
+   },
+   "spot": {
+    "conf": "high",
+    "evidence": "coj_riverlife ('popular fish')"
+   }
+  },
+  "ECF": {
+   "dolphinfish": {
+    "conf": "high",
+    "evidence": "Most common offshore catch in all ECF ports. fs_ecf_offshore, fishbrain_canaveral"
+   },
+   "wahoo": {
+    "conf": "medium",
+    "evidence": "Caught off Ponce, Canaveral, Sebastian, Ft Pierce. fs_ecf_offshore, ca_ftpierce_2021"
+   },
+   "sailfish": {
+    "conf": "high",
+    "evidence": "Winter run; 100-fathom line only 21-30 nm off Sebastian/Ft Pierce. fb_ftpierce, fs_ecf_offshore, regions_json"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Released off Sebastian in 400 ft. fs_ecf_offshore"
+   },
+   "white_marlin": {
+    "conf": "low",
+    "evidence": "estimate: Gulf Stream bycatch, fewer than blue marlin. est"
+   },
+   "swordfish": {
+    "conf": "medium",
+    "evidence": "Night/day trips from Port Canaveral and Ft Pierce. fs_ecf_offshore"
+   },
+   "yellowfin_tuna": {
+    "conf": "low",
+    "evidence": "estimate: occasional in Gulf Stream; blackfin dominate. est"
+   },
+   "blackfin_tuna": {
+    "conf": "medium",
+    "evidence": "Trolled off Canaveral and Ponce. fs_ecf_offshore"
+   },
+   "skipjack_tuna": {
+    "conf": "low",
+    "evidence": "estimate. est"
+   },
+   "bluefin_tuna": {
+    "conf": "medium",
+    "evidence": "Strays only. est"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "Reefs, Pelican Flats, Rolldown. fs_ecf_offshore, fb_ponce, fishbrain_canaveral"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "Inlets/jetties, wrecks off Ponce. fb_ftpierce, sitd_sebastian, fs_ecf_offshore"
+   },
+   "cero": {
+    "conf": "low",
+    "evidence": "Occasional at Ft Pierce/St Lucie reefs only; see subarea. est"
+   },
+   "cobia": {
+    "conf": "high",
+    "evidence": "Sebastian, Ponce, Canaveral; winter boundary at Cape Canaveral. fs_ecf_offshore, regions_json"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Inlets/jetties, Ponce jetty. fb_ponce, fb_ftpierce"
+   },
+   "crevalle_jack": {
+    "conf": "high",
+    "evidence": "fb_ftpierce, fb_ponce, sebdaily"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Sebastian, Ponce, Canaveral near flotsam. fs_ecf_offshore"
+   },
+   "great_barracuda": {
+    "conf": "medium",
+    "evidence": "Trolling bycatch at several ports. fs_ecf_offshore"
+   },
+   "little_tunny": {
+    "conf": "medium",
+    "evidence": "fs_ecf_offshore ('bonito')"
+   },
+   "blacktip_shark": {
+    "conf": "high",
+    "evidence": "Winter migration past Ft Pierce; surf. fb_ftpierce"
+   },
+   "spinner_shark": {
+    "conf": "medium",
+    "evidence": "estimate. est"
+   },
+   "bull_shark": {
+    "conf": "medium",
+    "evidence": "IRL, inlets, bridges. est"
+   },
+   "red_snapper": {
+    "conf": "high",
+    "evidence": "Top Fishbrain species at Port Canaveral. fishbrain_canaveral, fs_ecf_offshore, fb_ponce"
+   },
+   "vermilion_snapper": {
+    "conf": "medium",
+    "evidence": "Ponce ledges. fs_ecf_offshore"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "Limits off Ft Pierce; Sebastian inlet. ca_ftpierce_2021, sitd_sebastian, fs_ecf_offshore"
+   },
+   "mutton_snapper": {
+    "conf": "medium",
+    "evidence": "Common Sebastian south (10+ lb fish Ft Pierce reef) but not named in Ponce/Canaveral reports; see subarea. ca_ftpierce_2021, fb_ftpierce, fs_ecf_offshore"
+   },
+   "yellowtail_snapper": {
+    "conf": "low",
+    "evidence": "Not named in any ECF report found; a few off Ft Pierce in warm months (estimate). See subarea. fs_ecf_offshore, est"
+   },
+   "lane_snapper": {
+    "conf": "medium",
+    "evidence": "Ft Pierce reefs/wrecks. fb_ftpierce"
+   },
+   "cubera_snapper": {
+    "conf": "low",
+    "evidence": "A few big fish at Sebastian/Ft Pierce inlets and wrecks each summer (estimate). est"
+   },
+   "gag": {
+    "conf": "high",
+    "evidence": "Canaveral, Ponce 'trophy gags', Ft Pierce. fs_ecf_offshore, fb_ftpierce"
+   },
+   "red_grouper": {
+    "conf": "low",
+    "evidence": "Named at Ft Pierce. fb_ftpierce"
+   },
+   "black_grouper": {
+    "conf": "medium",
+    "evidence": "Named as Gulf Stream species on Treasure Coast. tcpalm_tc"
+   },
+   "scamp": {
+    "conf": "medium",
+    "evidence": "Canaveral, Sebastian (often small). fs_ecf_offshore"
+   },
+   "goliath_grouper": {
+    "conf": "medium",
+    "evidence": "Common on Sebastian/Ft Pierce/Canaveral wrecks and inlets (estimate; catch-and-release). est"
+   },
+   "greater_amberjack": {
+    "conf": "high",
+    "evidence": "fs_ecf_offshore, fb_ftpierce"
+   },
+   "almaco_jack": {
+    "conf": "low",
+    "evidence": "estimate. est"
+   },
+   "gray_triggerfish": {
+    "conf": "medium",
+    "evidence": "Ponce, Sebastian. fs_ecf_offshore"
+   },
+   "hogfish": {
+    "conf": "low",
+    "evidence": "estimate: speared/caught on Ft Pierce/Sebastian reefs. est"
+   },
+   "black_sea_bass": {
+    "conf": "medium",
+    "evidence": "Ponce; 'everywhere' off Sebastian. fs_ecf_offshore"
+   },
+   "red_porgy": {
+    "conf": "low",
+    "evidence": "Porgies reported at Ponce; red porgy thins out south. fs_ecf_offshore, est"
+   },
+   "golden_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop off Canaveral/Ft Pierce. est"
+   },
+   "blueline_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop. est"
+   },
+   "snowy_grouper": {
+    "conf": "medium",
+    "evidence": "Deep-drop. est"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "Core of ECF inshore fishing (IRL, Sebastian, Ft Pierce, Ponce jetty). fb_ftpierce, fb_ponce, sebdaily"
+   },
+   "red_drum": {
+    "conf": "high",
+    "evidence": "fb_ponce, sebdaily"
+   },
+   "spotted_seatrout": {
+    "conf": "high",
+    "evidence": "fb_ftpierce (state record from Ft Pierce)"
+   },
+   "tarpon": {
+    "conf": "medium",
+    "evidence": "Summer/fall mullet run, IRL, inlets. fb_ftpierce, fb_ponce"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Out of range except stray. est"
+   },
+   "permit": {
+    "conf": "medium",
+    "evidence": "Surf and wrecks Sebastian-Ft Pierce; scarce north of Canaveral (estimate). est"
+   },
+   "florida_pompano": {
+    "conf": "high",
+    "evidence": "fb_ponce, sebdaily-type reports"
+   },
+   "sheepshead": {
+    "conf": "high",
+    "evidence": "fb_ponce, sebdaily"
+   },
+   "black_drum": {
+    "conf": "high",
+    "evidence": "fb_ponce"
+   },
+   "southern_flounder": {
+    "conf": "medium",
+    "evidence": "fb_ftpierce, fb_ponce ('flounder')"
+   },
+   "gulf_flounder": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "weakfish": {
+    "conf": "low",
+    "evidence": "Southern edge of range; few reports. est"
+   },
+   "southern_kingfish": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "ladyfish": {
+    "conf": "high",
+    "evidence": "IRL/inlets. est"
+   },
+   "striped_mullet": {
+    "conf": "high",
+    "evidence": "Fall mullet run. est"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "srhs_2023, est"
+   },
+   "red_hind": {
+    "conf": "low",
+    "evidence": "Mostly south of Ft Pierce. est"
+   },
+   "rock_hind": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "yellowfin_grouper": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "silk_snapper": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "queen_snapper": {
+    "conf": "low",
+    "evidence": "Deep-drop off Canaveral/Ft Pierce (estimate). est"
+   },
+   "blackfin_snapper": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "queen_triggerfish": {
+    "conf": "low",
+    "evidence": "Treasure Coast reefs (estimate). est"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "est"
+   },
+   "african_pompano": {
+    "conf": "medium",
+    "evidence": "Bethel Shoal off Sebastian. fs_ecf_offshore"
+   },
+   "banded_rudderfish": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "lionfish": {
+    "conf": "medium",
+    "evidence": "est"
+   },
+   "bigeye_tuna": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "rainbow_runner": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "bonnethead": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "est"
+   },
+   "shortfin_mako": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "est"
+   },
+   "lemon_shark": {
+    "conf": "medium",
+    "evidence": "Cape Canaveral/inlets aggregations. est"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "sitd_sebastian"
+   },
+   "atlantic_croaker": {
+    "conf": "medium",
+    "evidence": "Northern ECF/Mosquito Lagoon; less south. est"
+   },
+   "sand_seatrout": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "gulf_kingfish": {
+    "conf": "high",
+    "evidence": "est"
+   },
+   "northern_kingfish": {
+    "conf": "low",
+    "evidence": "est"
+   },
+   "spot": {
+    "conf": "medium",
+    "evidence": "est"
+   }
+  },
+  "SE": {
+   "dolphinfish": {
+    "conf": "high",
+    "evidence": "Top offshore target both regions; #5 landed in BNP creel [bnp_creel]; [fwc_keys_guide]"
+   },
+   "wahoo": {
+    "conf": "medium",
+    "evidence": "Gulf Stream target, winter peak [fwc_keys_guide]; SE estimate (judgment from regional fishing knowledge)"
+   },
+   "sailfish": {
+    "conf": "high",
+    "evidence": "Palm Beach-Miami winter sailfish fishery; Keys [fwc_keys_guide]"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Caught yearly off Gulf Stream, not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "white_marlin": {
+    "conf": "low",
+    "evidence": "Few each year, mostly spring; estimate (judgment from regional fishing knowledge)"
+   },
+   "swordfish": {
+    "conf": "high",
+    "evidence": "Daytime deep-drop sword fishery Miami-Islamorada; listed offshore SE [fb_jupiter]"
+   },
+   "yellowfin_tuna": {
+    "conf": "low",
+    "evidence": "A few yearly (Keys humps, Gulf Stream); not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "blackfin_tuna": {
+    "conf": "high",
+    "evidence": "Staple at Keys humps and SE reef edge [fb_jupiter]; estimate (judgment from regional fishing knowledge)"
+   },
+   "skipjack_tuna": {
+    "conf": "medium",
+    "evidence": "Taken at humps/weedlines, mostly as bait; estimate (judgment from regional fishing knowledge)"
+   },
+   "bluefin_tuna": {
+    "conf": "high",
+    "evidence": "Strays only (spawning fish pass far offshore); estimate (judgment from regional fishing knowledge)"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]; [fb_kw_partyboat]"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "Winter staple SE beaches and Keys [fwc_keys_guide]; [fb_kw_partyboat]"
+   },
+   "cero": {
+    "conf": "medium",
+    "evidence": "'Common in south Florida' reefs/wrecks [fwc_keys_guide]; Key West party boat [fb_kw_partyboat]; less targeted north of Miami"
+   },
+   "cobia": {
+    "conf": "medium",
+    "evidence": "[fb_jupiter]; winter manta/shark-following fish SE, Gulf-side wrecks Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Winter runs reach Jupiter-Palm Beach [fb_jupiter]; few reach Keys"
+   },
+   "crevalle_jack": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide] 'common inshore and open sea'; 9% of SE rec reef landings by weight [sefcri_tm550]"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Trap floats/weedlines; estimate (judgment from regional fishing knowledge)"
+   },
+   "great_barracuda": {
+    "conf": "high",
+    "evidence": "23% of SE rec reef-fish landings by weight [sefcri_tm550]; [swsm_tortugas]"
+   },
+   "little_tunny": {
+    "conf": "high",
+    "evidence": "Ubiquitous 'bonito' on SE/Keys reefs [swsm_tortugas]"
+   },
+   "blacktip_shark": {
+    "conf": "high",
+    "evidence": "Winter Palm Beach-Jupiter aggregation [regions.json]; resident on Keys flats/reef (app season 0.2 looks low); estimate (judgment from regional fishing knowledge)"
+   },
+   "spinner_shark": {
+    "conf": "medium",
+    "evidence": "Migrates with blacktips along SE beaches; fewer in Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "bull_shark": {
+    "conf": "high",
+    "evidence": "Inlets/reefs SE; Keys bridges and tarpon spots; estimate (judgment from regional fishing knowledge)"
+   },
+   "red_snapper": {
+    "conf": "medium",
+    "evidence": "Caught on Jupiter/Palm Beach deep reef in the short Atlantic season [fb_jupiter],[fwc_atl_red_snapper]; 'not a bread-and-butter species in the Keys' [keysweekly_rs]"
+   },
+   "vermilion_snapper": {
+    "conf": "medium",
+    "evidence": "7% of SE headboat reef landings by weight [sefcri_tm550]; listed Jupiter [fb_jupiter]; Keys deeper reef only (estimate)"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "#3 landed in BNP [bnp_creel]; [fwc_keys_guide]"
+   },
+   "mutton_snapper": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_kw_partyboat]; 11% SE headboat by weight [sefcri_tm550]"
+   },
+   "yellowtail_snapper": {
+    "conf": "high",
+    "evidence": "#8 BNP [bnp_creel]; 17% SE headboat [sefcri_tm550]; [fwc_keys_guide]"
+   },
+   "lane_snapper": {
+    "conf": "medium",
+    "evidence": "'Most common in south Florida' [fwc_keys_guide]; [fb_kw_partyboat]"
+   },
+   "cubera_snapper": {
+    "conf": "medium",
+    "evidence": "Targeted at summer spawning sites; not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "gag": {
+    "conf": "medium",
+    "evidence": "[fb_jupiter]; [swsm_tortugas]; scarcer than black grouper in S FL"
+   },
+   "red_grouper": {
+    "conf": "medium",
+    "evidence": "Keys party boats and Tortugas [fb_kw_partyboat],[swsm_tortugas]; 17k FLs headboat discards 2023 [safmc_srhs2023]; SE less common"
+   },
+   "black_grouper": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; Mycteroperca 13% SE rec reef landings [sefcri_tm550]"
+   },
+   "scamp": {
+    "conf": "low",
+    "evidence": "[swsm_tortugas]; deep reef only; estimate (judgment from regional fishing knowledge)"
+   },
+   "goliath_grouper": {
+    "conf": "high",
+    "evidence": "'More abundant in southern Florida' [fwc_keys_guide]; catch-and-release Jupiter wrecks [fb_jupiter]"
+   },
+   "greater_amberjack": {
+    "conf": "high",
+    "evidence": "14% of SE rec reef landings by weight [sefcri_tm550]; [fb_tortugas]"
+   },
+   "almaco_jack": {
+    "conf": "medium",
+    "evidence": "Deep wrecks/reef; estimate (judgment from regional fishing knowledge)"
+   },
+   "gray_triggerfish": {
+    "conf": "medium",
+    "evidence": "SE rec landings fell 97k->15k lb 1990-2000; 6% SE headboat [sefcri_tm550]; Keys estimate"
+   },
+   "hogfish": {
+    "conf": "high",
+    "evidence": "#6 BNP [bnp_creel]; [fwc_keys_guide]"
+   },
+   "black_sea_bass": {
+    "conf": "medium",
+    "evidence": "Temperate; not in SE/Keys landings lists [sefcri_tm550],[bnp_creel]; estimate"
+   },
+   "red_porgy": {
+    "conf": "medium",
+    "evidence": "Carolinas-NE FL deep reef fish; estimate (judgment from regional fishing knowledge)"
+   },
+   "golden_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop 600-1000 ft off Palm Beach-Miami; estimate (judgment from regional fishing knowledge)"
+   },
+   "blueline_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "snowy_grouper": {
+    "conf": "medium",
+    "evidence": "Deep-drop; estimate (judgment from regional fishing knowledge)"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "Mainly Gulf deep water; Key West/Gulf-side deep drops; estimate (judgment from regional fishing knowledge)"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]; [fb_tortugas]"
+   },
+   "red_drum": {
+    "conf": "medium",
+    "evidence": "Florida Bay schools [fs_keys_redfish]; SE mostly Stuart-Jupiter lagoon [fb_jupiter]; scarce in Miami and Lower Keys (see subareas)"
+   },
+   "spotted_seatrout": {
+    "conf": "medium",
+    "evidence": "Common in Martin Co. IRL/St Lucie and Florida Bay; scarce Miami/Lower Keys (see subareas); [fb_jupiter]"
+   },
+   "tarpon": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]"
+   },
+   "bonefish": {
+    "conf": "medium",
+    "evidence": "Biscayne Bay flats fishery (Miami only) [bassp_biscayne]; Keys staple [fwc_keys_guide]"
+   },
+   "permit": {
+    "conf": "medium",
+    "evidence": "'Most abundant in south Florida' [fwc_keys_guide]; Jupiter wrecks [fb_jupiter]"
+   },
+   "florida_pompano": {
+    "conf": "medium",
+    "evidence": "Winter surf/inlet fishery Stuart-Palm Beach; few in Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "sheepshead": {
+    "conf": "medium",
+    "evidence": "4% SE rec reef landings by weight [sefcri_tm550]; Keys bridges/canals [fwc_keys_guide]"
+   },
+   "black_drum": {
+    "conf": "medium",
+    "evidence": "[fb_jupiter]; Florida Bay/bridges; estimate (judgment from regional fishing knowledge)"
+   },
+   "southern_flounder": {
+    "conf": "low",
+    "evidence": "Mostly Gulf flounder in SE; estimate (judgment from regional fishing knowledge)"
+   },
+   "gulf_flounder": {
+    "conf": "low",
+    "evidence": "Inlets/Lake Worth; Keys flatfish are mostly peacock flounder (estimate)"
+   },
+   "weakfish": {
+    "conf": "high",
+    "evidence": "Temperate, not in S FL catch; estimate (judgment from regional fishing knowledge)"
+   },
+   "southern_kingfish": {
+    "conf": "low",
+    "evidence": "Some in SE surf; estimate (judgment from regional fishing knowledge)"
+   },
+   "ladyfish": {
+    "conf": "medium",
+    "evidence": "Inlets/lagoons; Keys backcountry; estimate (judgment from regional fishing knowledge)"
+   },
+   "striped_mullet": {
+    "conf": "medium",
+    "evidence": "Fall mullet run along SE beaches; cast-net fish; estimate (judgment from regional fishing knowledge)"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "#1 landed fish in BNP creel (15.8%) [bnp_creel]"
+   },
+   "red_hind": {
+    "conf": "low",
+    "evidence": "Keys reef/Tortugas ('strawberry grouper' [swsm_tortugas]); fewer SE; estimate"
+   },
+   "rock_hind": {
+    "conf": "medium",
+    "evidence": "Small reef grouper bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "yellowfin_grouper": {
+    "conf": "low",
+    "evidence": "Mostly Keys/Tortugas; estimate (judgment from regional fishing knowledge)"
+   },
+   "silk_snapper": {
+    "conf": "medium",
+    "evidence": "Deep-drop 300-800 ft; estimate (judgment from regional fishing knowledge)"
+   },
+   "queen_snapper": {
+    "conf": "medium",
+    "evidence": "Night/deep-drop; estimate (judgment from regional fishing knowledge)"
+   },
+   "blackfin_snapper": {
+    "conf": "low",
+    "evidence": "Deep ledges; estimate (judgment from regional fishing knowledge)"
+   },
+   "queen_triggerfish": {
+    "conf": "medium",
+    "evidence": "Reef bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "Wrecks/buoys; estimate (judgment from regional fishing knowledge)"
+   },
+   "african_pompano": {
+    "conf": "medium",
+    "evidence": "[fwc_keys_guide]; Jupiter-Palm Beach deep wrecks; estimate (judgment from regional fishing knowledge)"
+   },
+   "banded_rudderfish": {
+    "conf": "low",
+    "evidence": "estimate (judgment from regional fishing knowledge)"
+   },
+   "lionfish": {
+    "conf": "high",
+    "evidence": "'Most abundant invasive' [nps_bisc]; heavily speared"
+   },
+   "bigeye_tuna": {
+    "conf": "medium",
+    "evidence": "estimate (judgment from regional fishing knowledge)"
+   },
+   "rainbow_runner": {
+    "conf": "medium",
+    "evidence": "Weedlines/humps; estimate (judgment from regional fishing knowledge)"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "medium",
+    "evidence": "Beach/pier bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "bonnethead": {
+    "conf": "medium",
+    "evidence": "Keys flats staple shark; Biscayne/Lake Worth SE; estimate (judgment from regional fishing knowledge)"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "Shore and reef shark fishing; estimate (judgment from regional fishing knowledge)"
+   },
+   "shortfin_mako": {
+    "conf": "low",
+    "evidence": "Night sword trips SE; rarely Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "Follows tarpon (Bahia Honda/7-Mile Bridge) and SE blacktip migration; estimate (judgment from regional fishing knowledge)"
+   },
+   "lemon_shark": {
+    "conf": "high",
+    "evidence": "Jupiter winter aggregation; Keys flats; estimate (judgment from regional fishing knowledge)"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "13% SE rec reef landings, 11% SE headboat [sefcri_tm550]"
+   },
+   "atlantic_croaker": {
+    "conf": "medium",
+    "evidence": "Temperate; absent from S FL landings lists [sefcri_tm550],[bnp_creel]"
+   },
+   "sand_seatrout": {
+    "conf": "medium",
+    "evidence": "Gulf/temperate estuaries; estimate (judgment from regional fishing knowledge)"
+   },
+   "gulf_kingfish": {
+    "conf": "medium",
+    "evidence": "Surf 'whiting' Jupiter-Palm Beach in winter; estimate (judgment from regional fishing knowledge)"
+   },
+   "northern_kingfish": {
+    "conf": "high",
+    "evidence": "Temperate; estimate (judgment from regional fishing knowledge)"
+   },
+   "spot": {
+    "conf": "high",
+    "evidence": "Temperate; estimate (judgment from regional fishing knowledge)"
+   }
+  },
+  "KEYS": {
+   "dolphinfish": {
+    "conf": "high",
+    "evidence": "Top offshore target both regions; #5 landed in BNP creel [bnp_creel]; [fwc_keys_guide]"
+   },
+   "wahoo": {
+    "conf": "high",
+    "evidence": "Gulf Stream target, winter peak [fwc_keys_guide]; SE estimate (judgment from regional fishing knowledge)"
+   },
+   "sailfish": {
+    "conf": "high",
+    "evidence": "Palm Beach-Miami winter sailfish fishery; Keys [fwc_keys_guide]"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Caught yearly off Gulf Stream, not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "white_marlin": {
+    "conf": "low",
+    "evidence": "Few each year, mostly spring; estimate (judgment from regional fishing knowledge)"
+   },
+   "swordfish": {
+    "conf": "high",
+    "evidence": "Daytime deep-drop sword fishery Miami-Islamorada; listed offshore SE [fb_jupiter]"
+   },
+   "yellowfin_tuna": {
+    "conf": "low",
+    "evidence": "A few yearly (Keys humps, Gulf Stream); not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "blackfin_tuna": {
+    "conf": "high",
+    "evidence": "Staple at Keys humps and SE reef edge [fb_jupiter]; estimate (judgment from regional fishing knowledge)"
+   },
+   "skipjack_tuna": {
+    "conf": "medium",
+    "evidence": "Taken at humps/weedlines, mostly as bait; estimate (judgment from regional fishing knowledge)"
+   },
+   "bluefin_tuna": {
+    "conf": "high",
+    "evidence": "Strays only (spawning fish pass far offshore); estimate (judgment from regional fishing knowledge)"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]; [fb_kw_partyboat]"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "Winter staple SE beaches and Keys [fwc_keys_guide]; [fb_kw_partyboat]"
+   },
+   "cero": {
+    "conf": "high",
+    "evidence": "'Common in south Florida' reefs/wrecks [fwc_keys_guide]; Key West party boat [fb_kw_partyboat]; less targeted north of Miami"
+   },
+   "cobia": {
+    "conf": "medium",
+    "evidence": "[fb_jupiter]; winter manta/shark-following fish SE, Gulf-side wrecks Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Winter runs reach Jupiter-Palm Beach [fb_jupiter]; few reach Keys"
+   },
+   "crevalle_jack": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide] 'common inshore and open sea'; 9% of SE rec reef landings by weight [sefcri_tm550]"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Trap floats/weedlines; estimate (judgment from regional fishing knowledge)"
+   },
+   "great_barracuda": {
+    "conf": "high",
+    "evidence": "23% of SE rec reef-fish landings by weight [sefcri_tm550]; [swsm_tortugas]"
+   },
+   "little_tunny": {
+    "conf": "high",
+    "evidence": "Ubiquitous 'bonito' on SE/Keys reefs [swsm_tortugas]"
+   },
+   "blacktip_shark": {
+    "conf": "medium",
+    "evidence": "Winter Palm Beach-Jupiter aggregation [regions.json]; resident on Keys flats/reef (app season 0.2 looks low); estimate (judgment from regional fishing knowledge)"
+   },
+   "spinner_shark": {
+    "conf": "low",
+    "evidence": "Migrates with blacktips along SE beaches; fewer in Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "bull_shark": {
+    "conf": "medium",
+    "evidence": "Inlets/reefs SE; Keys bridges and tarpon spots; estimate (judgment from regional fishing knowledge)"
+   },
+   "red_snapper": {
+    "conf": "medium",
+    "evidence": "Caught on Jupiter/Palm Beach deep reef in the short Atlantic season [fb_jupiter],[fwc_atl_red_snapper]; 'not a bread-and-butter species in the Keys' [keysweekly_rs]"
+   },
+   "vermilion_snapper": {
+    "conf": "low",
+    "evidence": "7% of SE headboat reef landings by weight [sefcri_tm550]; listed Jupiter [fb_jupiter]; Keys deeper reef only (estimate)"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "#3 landed in BNP [bnp_creel]; [fwc_keys_guide]"
+   },
+   "mutton_snapper": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_kw_partyboat]; 11% SE headboat by weight [sefcri_tm550]"
+   },
+   "yellowtail_snapper": {
+    "conf": "high",
+    "evidence": "#8 BNP [bnp_creel]; 17% SE headboat [sefcri_tm550]; [fwc_keys_guide]"
+   },
+   "lane_snapper": {
+    "conf": "high",
+    "evidence": "'Most common in south Florida' [fwc_keys_guide]; [fb_kw_partyboat]"
+   },
+   "cubera_snapper": {
+    "conf": "medium",
+    "evidence": "Targeted at summer spawning sites; not a staple; estimate (judgment from regional fishing knowledge)"
+   },
+   "gag": {
+    "conf": "medium",
+    "evidence": "[fb_jupiter]; [swsm_tortugas]; scarcer than black grouper in S FL"
+   },
+   "red_grouper": {
+    "conf": "medium",
+    "evidence": "Keys party boats and Tortugas [fb_kw_partyboat],[swsm_tortugas]; 17k FLs headboat discards 2023 [safmc_srhs2023]; SE less common"
+   },
+   "black_grouper": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; Mycteroperca 13% SE rec reef landings [sefcri_tm550]"
+   },
+   "scamp": {
+    "conf": "low",
+    "evidence": "[swsm_tortugas]; deep reef only; estimate (judgment from regional fishing knowledge)"
+   },
+   "goliath_grouper": {
+    "conf": "high",
+    "evidence": "'More abundant in southern Florida' [fwc_keys_guide]; catch-and-release Jupiter wrecks [fb_jupiter]"
+   },
+   "greater_amberjack": {
+    "conf": "high",
+    "evidence": "14% of SE rec reef landings by weight [sefcri_tm550]; [fb_tortugas]"
+   },
+   "almaco_jack": {
+    "conf": "medium",
+    "evidence": "Deep wrecks/reef; estimate (judgment from regional fishing knowledge)"
+   },
+   "gray_triggerfish": {
+    "conf": "low",
+    "evidence": "SE rec landings fell 97k->15k lb 1990-2000; 6% SE headboat [sefcri_tm550]; Keys estimate"
+   },
+   "hogfish": {
+    "conf": "high",
+    "evidence": "#6 BNP [bnp_creel]; [fwc_keys_guide]"
+   },
+   "black_sea_bass": {
+    "conf": "high",
+    "evidence": "Temperate; not in SE/Keys landings lists [sefcri_tm550],[bnp_creel]; estimate"
+   },
+   "red_porgy": {
+    "conf": "medium",
+    "evidence": "Carolinas-NE FL deep reef fish; estimate (judgment from regional fishing knowledge)"
+   },
+   "golden_tilefish": {
+    "conf": "low",
+    "evidence": "Deep-drop 600-1000 ft off Palm Beach-Miami; estimate (judgment from regional fishing knowledge)"
+   },
+   "blueline_tilefish": {
+    "conf": "low",
+    "evidence": "Deep-drop bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "snowy_grouper": {
+    "conf": "medium",
+    "evidence": "Deep-drop; estimate (judgment from regional fishing knowledge)"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "Mainly Gulf deep water; Key West/Gulf-side deep drops; estimate (judgment from regional fishing knowledge)"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]; [fb_tortugas]"
+   },
+   "red_drum": {
+    "conf": "medium",
+    "evidence": "Florida Bay schools [fs_keys_redfish]; SE mostly Stuart-Jupiter lagoon [fb_jupiter]; scarce in Miami and Lower Keys (see subareas)"
+   },
+   "spotted_seatrout": {
+    "conf": "medium",
+    "evidence": "Common in Martin Co. IRL/St Lucie and Florida Bay; scarce Miami/Lower Keys (see subareas); [fb_jupiter]"
+   },
+   "tarpon": {
+    "conf": "high",
+    "evidence": "[fwc_keys_guide]; [fb_jupiter]"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Biscayne Bay flats fishery (Miami only) [bassp_biscayne]; Keys staple [fwc_keys_guide]"
+   },
+   "permit": {
+    "conf": "high",
+    "evidence": "'Most abundant in south Florida' [fwc_keys_guide]; Jupiter wrecks [fb_jupiter]"
+   },
+   "florida_pompano": {
+    "conf": "low",
+    "evidence": "Winter surf/inlet fishery Stuart-Palm Beach; few in Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "sheepshead": {
+    "conf": "medium",
+    "evidence": "4% SE rec reef landings by weight [sefcri_tm550]; Keys bridges/canals [fwc_keys_guide]"
+   },
+   "black_drum": {
+    "conf": "low",
+    "evidence": "[fb_jupiter]; Florida Bay/bridges; estimate (judgment from regional fishing knowledge)"
+   },
+   "southern_flounder": {
+    "conf": "medium",
+    "evidence": "Mostly Gulf flounder in SE; estimate (judgment from regional fishing knowledge)"
+   },
+   "gulf_flounder": {
+    "conf": "low",
+    "evidence": "Inlets/Lake Worth; Keys flatfish are mostly peacock flounder (estimate)"
+   },
+   "weakfish": {
+    "conf": "high",
+    "evidence": "Temperate, not in S FL catch; estimate (judgment from regional fishing knowledge)"
+   },
+   "southern_kingfish": {
+    "conf": "medium",
+    "evidence": "Some in SE surf; estimate (judgment from regional fishing knowledge)"
+   },
+   "ladyfish": {
+    "conf": "medium",
+    "evidence": "Inlets/lagoons; Keys backcountry; estimate (judgment from regional fishing knowledge)"
+   },
+   "striped_mullet": {
+    "conf": "medium",
+    "evidence": "Fall mullet run along SE beaches; cast-net fish; estimate (judgment from regional fishing knowledge)"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "#1 landed fish in BNP creel (15.8%) [bnp_creel]"
+   },
+   "red_hind": {
+    "conf": "low",
+    "evidence": "Keys reef/Tortugas ('strawberry grouper' [swsm_tortugas]); fewer SE; estimate"
+   },
+   "rock_hind": {
+    "conf": "medium",
+    "evidence": "Small reef grouper bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "yellowfin_grouper": {
+    "conf": "low",
+    "evidence": "Mostly Keys/Tortugas; estimate (judgment from regional fishing knowledge)"
+   },
+   "silk_snapper": {
+    "conf": "medium",
+    "evidence": "Deep-drop 300-800 ft; estimate (judgment from regional fishing knowledge)"
+   },
+   "queen_snapper": {
+    "conf": "medium",
+    "evidence": "Night/deep-drop; estimate (judgment from regional fishing knowledge)"
+   },
+   "blackfin_snapper": {
+    "conf": "low",
+    "evidence": "Deep ledges; estimate (judgment from regional fishing knowledge)"
+   },
+   "queen_triggerfish": {
+    "conf": "medium",
+    "evidence": "Reef bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "Wrecks/buoys; estimate (judgment from regional fishing knowledge)"
+   },
+   "african_pompano": {
+    "conf": "medium",
+    "evidence": "[fwc_keys_guide]; Jupiter-Palm Beach deep wrecks; estimate (judgment from regional fishing knowledge)"
+   },
+   "banded_rudderfish": {
+    "conf": "low",
+    "evidence": "estimate (judgment from regional fishing knowledge)"
+   },
+   "lionfish": {
+    "conf": "high",
+    "evidence": "'Most abundant invasive' [nps_bisc]; heavily speared"
+   },
+   "bigeye_tuna": {
+    "conf": "medium",
+    "evidence": "estimate (judgment from regional fishing knowledge)"
+   },
+   "rainbow_runner": {
+    "conf": "medium",
+    "evidence": "Weedlines/humps; estimate (judgment from regional fishing knowledge)"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "low",
+    "evidence": "Beach/pier bycatch; estimate (judgment from regional fishing knowledge)"
+   },
+   "bonnethead": {
+    "conf": "medium",
+    "evidence": "Keys flats staple shark; Biscayne/Lake Worth SE; estimate (judgment from regional fishing knowledge)"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "Shore and reef shark fishing; estimate (judgment from regional fishing knowledge)"
+   },
+   "shortfin_mako": {
+    "conf": "low",
+    "evidence": "Night sword trips SE; rarely Keys; estimate (judgment from regional fishing knowledge)"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "Follows tarpon (Bahia Honda/7-Mile Bridge) and SE blacktip migration; estimate (judgment from regional fishing knowledge)"
+   },
+   "lemon_shark": {
+    "conf": "medium",
+    "evidence": "Jupiter winter aggregation; Keys flats; estimate (judgment from regional fishing knowledge)"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "13% SE rec reef landings, 11% SE headboat [sefcri_tm550]"
+   },
+   "atlantic_croaker": {
+    "conf": "high",
+    "evidence": "Temperate; absent from S FL landings lists [sefcri_tm550],[bnp_creel]"
+   },
+   "sand_seatrout": {
+    "conf": "medium",
+    "evidence": "Gulf/temperate estuaries; estimate (judgment from regional fishing knowledge)"
+   },
+   "gulf_kingfish": {
+    "conf": "medium",
+    "evidence": "Surf 'whiting' Jupiter-Palm Beach in winter; estimate (judgment from regional fishing knowledge)"
+   },
+   "northern_kingfish": {
+    "conf": "high",
+    "evidence": "Temperate; estimate (judgment from regional fishing knowledge)"
+   },
+   "spot": {
+    "conf": "high",
+    "evidence": "Temperate; estimate (judgment from regional fishing knowledge)"
+   }
+  },
+  "SW": {
+   "dolphinfish": {
+    "conf": "medium",
+    "evidence": "Naples boats find mahi past ~40 mi [fb_naples_deepsea]; Hubbard's lists as possible pelagic [hubbards_20260301]"
+   },
+   "wahoo": {
+    "conf": "low",
+    "evidence": "Naples past ~40 mi [fb_naples_deepsea]; estimate"
+   },
+   "sailfish": {
+    "conf": "medium",
+    "evidence": "Naples guide says sails mainly at Dry Tortugas, not Naples [fb_naples_deepsea]"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Billfish 100+ mi out from Naples [fb_naples_deepsea]"
+   },
+   "white_marlin": {
+    "conf": "medium",
+    "evidence": "As blue marlin [fb_naples_deepsea]"
+   },
+   "swordfish": {
+    "conf": "low",
+    "evidence": "Deep-drop target mentioned for Naples [fb_naples_deepsea], very long runs; estimate"
+   },
+   "yellowfin_tuna": {
+    "conf": "low",
+    "evidence": "Tuna beyond 40 mi from Naples [fb_naples_deepsea]; yellowfin need 100+ mi, estimate"
+   },
+   "blackfin_tuna": {
+    "conf": "low",
+    "evidence": "Tuna offshore Naples and Pinellas [fb_naples_deepsea][hubbards_20260301]"
+   },
+   "skipjack_tuna": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "bluefin_tuna": {
+    "conf": "high",
+    "evidence": "Gulf bluefin are spawning giants far offshore; not a recreational target, estimate"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "Listed in Tampa Bay, Sarasota, Charlotte Harbor guides [fwc_wheretofish][fwc_tampa_sportfish]"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "No. 7 Gulf-wide by catch [noaa_gulf_snapshot2017]; SW guides [fwc_wheretofish]"
+   },
+   "cero": {
+    "conf": "medium",
+    "evidence": "Tropical (Keys/SE); not in any SW source; hide, estimate"
+   },
+   "cobia": {
+    "conf": "high",
+    "evidence": "SW guides [fwc_wheretofish]; Naples winter cobia [fb_naples_deepsea]"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Winter visitor, estimate"
+   },
+   "crevalle_jack": {
+    "conf": "high",
+    "evidence": "'Common inshore and open sea' [fwc_tampa_sportfish]"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Crab-trap buoys in Charlotte Harbor/Tampa Bay, estimate"
+   },
+   "great_barracuda": {
+    "conf": "medium",
+    "evidence": "Offshore wrecks Naples to Tampa in summer, estimate"
+   },
+   "little_tunny": {
+    "conf": "medium",
+    "evidence": "Nearshore schools Tampa-Naples, estimate"
+   },
+   "blacktip_shark": {
+    "conf": "high",
+    "evidence": "Hubbard's inshore [hubbards_20260301]"
+   },
+   "spinner_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "bull_shark": {
+    "conf": "high",
+    "evidence": "Boca Grande Pass / Tampa Bay tarpon-season sharks, estimate"
+   },
+   "red_snapper": {
+    "conf": "medium",
+    "evidence": "Pinellas boats catch them in 100+ ft [hubbards_20260301]; abundant far off Naples but long run [fb_naples_deepsea]"
+   },
+   "vermilion_snapper": {
+    "conf": "medium",
+    "evidence": "Offshore Pinellas [hubbards_20260301]"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "No. 2 Gulf-wide [noaa_gulf_snapshot2017]; Tampa Bay guide [fwc_tampa_sportfish]"
+   },
+   "mutton_snapper": {
+    "conf": "medium",
+    "evidence": "Offshore Naples Jun-Sep [fb_naples_deepsea]; Hubbard's offshore [hubbards_20260301]"
+   },
+   "yellowtail_snapper": {
+    "conf": "medium",
+    "evidence": "Tropical; occasional only off south Collier (one generic guide claims Naples [fb_naples_deepsea]); hide region-wide, estimate"
+   },
+   "lane_snapper": {
+    "conf": "medium",
+    "evidence": "Nearshore Pinellas [hubbards_20260301]; ~40 mi off Naples [fb_naples_deepsea]"
+   },
+   "cubera_snapper": {
+    "conf": "medium",
+    "evidence": "A few big fish on deep wrecks; estimate"
+   },
+   "gag": {
+    "conf": "high",
+    "evidence": "Tampa guide [fwc_tampa_sportfish]; Naples [fb_naples_deepsea]"
+   },
+   "red_grouper": {
+    "conf": "high",
+    "evidence": "Hubbard's nearshore and offshore [hubbards_20260301]; Naples [fb_naples_deepsea]"
+   },
+   "black_grouper": {
+    "conf": "medium",
+    "evidence": "Naples cooler months [fb_naples_deepsea]; Tampa guide [fwc_tampa_sportfish]"
+   },
+   "scamp": {
+    "conf": "medium",
+    "evidence": "Hubbard's offshore [hubbards_20260301]"
+   },
+   "goliath_grouper": {
+    "conf": "medium",
+    "evidence": "Catch-and-release Naples/Boca Grande [fb_naples_deepsea]"
+   },
+   "greater_amberjack": {
+    "conf": "medium",
+    "evidence": "Naples Nov-Mar [fb_naples_deepsea]"
+   },
+   "almaco_jack": {
+    "conf": "medium",
+    "evidence": "Hubbard's offshore [hubbards_20260301]"
+   },
+   "gray_triggerfish": {
+    "conf": "medium",
+    "evidence": "Pinellas nearshore when open [hubbards_20260301]"
+   },
+   "hogfish": {
+    "conf": "high",
+    "evidence": "Tampa and Sarasota guides [fwc_wheretofish]; Hubbard's [hubbards_20260301]"
+   },
+   "black_sea_bass": {
+    "conf": "medium",
+    "evidence": "Small fish on nearshore Pinellas hard bottom, estimate"
+   },
+   "red_porgy": {
+    "conf": "low",
+    "evidence": "'Porgies' offshore [hubbards_20260301]"
+   },
+   "golden_tilefish": {
+    "conf": "medium",
+    "evidence": "Deep-drop target mentioned for Naples [fb_naples_deepsea] but 100+ mi run; estimate"
+   },
+   "blueline_tilefish": {
+    "conf": "medium",
+    "evidence": "Present in eastern Gulf [noaa_blueline] but rarely reached"
+   },
+   "snowy_grouper": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "SW deep-drop boats, estimate"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "Tampa, Sarasota, Charlotte Harbor guides [fwc_wheretofish]"
+   },
+   "red_drum": {
+    "conf": "high",
+    "evidence": "No. 3 Gulf-wide [noaa_gulf_snapshot2017]; all guides [fwc_wheretofish]"
+   },
+   "spotted_seatrout": {
+    "conf": "high",
+    "evidence": "No. 1 Gulf-wide [noaa_gulf_snapshot2017]"
+   },
+   "tarpon": {
+    "conf": "high",
+    "evidence": "Tampa, Sarasota, Charlotte guides [fwc_wheretofish]"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Tropical flats fish; not in any SW source; hide"
+   },
+   "permit": {
+    "conf": "medium",
+    "evidence": "Offshore wrecks/Boca Grande Pass; Naples [fb_naples_deepsea]; Tampa ID list [fwc_tampa_sportfish]"
+   },
+   "florida_pompano": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "sheepshead": {
+    "conf": "high",
+    "evidence": "No. 8 Gulf-wide [noaa_gulf_snapshot2017]"
+   },
+   "black_drum": {
+    "conf": "medium",
+    "evidence": "Tampa, Charlotte guides [fwc_wheretofish]"
+   },
+   "southern_flounder": {
+    "conf": "medium",
+    "evidence": "SW flounder are mostly Gulf flounder; estimate"
+   },
+   "gulf_flounder": {
+    "conf": "medium",
+    "evidence": "Tampa/Sarasota/Charlotte guides list Gulf flounder [fwc_wheretofish]"
+   },
+   "weakfish": {
+    "conf": "high",
+    "evidence": "Atlantic species (Cynoscion regalis); Gulf equivalents are sand/silver seatrout; hide"
+   },
+   "southern_kingfish": {
+    "conf": "medium",
+    "evidence": "Bay and beach whiting, estimate"
+   },
+   "ladyfish": {
+    "conf": "high",
+    "evidence": "Listed in all SW guides [fwc_wheretofish]"
+   },
+   "striped_mullet": {
+    "conf": "high",
+    "evidence": "Sarasota guide [fwc_wheretofish]"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "No. 6 Gulf-wide [noaa_gulf_snapshot2017]; spawning off Tampa Bay [stallings2016 in app]"
+   },
+   "red_hind": {
+    "conf": "high",
+    "evidence": "Tropical; estimate"
+   },
+   "rock_hind": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "yellowfin_grouper": {
+    "conf": "medium",
+    "evidence": "Tropical; estimate"
+   },
+   "silk_snapper": {
+    "conf": "low",
+    "evidence": "Deep drops; estimate"
+   },
+   "queen_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blackfin_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "queen_triggerfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "Nearshore reefs/markers, estimate"
+   },
+   "african_pompano": {
+    "conf": "low",
+    "evidence": "Offshore wrecks, estimate"
+   },
+   "banded_rudderfish": {
+    "conf": "medium",
+    "evidence": "On Tampa ID list [fwc_tampa_sportfish]"
+   },
+   "lionfish": {
+    "conf": "medium",
+    "evidence": "Offshore reefs; estimate"
+   },
+   "bigeye_tuna": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "rainbow_runner": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "high",
+    "evidence": "Most common small shark, estimate"
+   },
+   "bonnethead": {
+    "conf": "high",
+    "evidence": "Hubbard's inshore [hubbards_20260301]"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "shortfin_mako": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "Boca Grande tarpon season, estimate"
+   },
+   "lemon_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "atlantic_croaker": {
+    "conf": "medium",
+    "evidence": "Present in Tampa Bay but less than north; estimate"
+   },
+   "sand_seatrout": {
+    "conf": "medium",
+    "evidence": "No. 4 Gulf-wide [noaa_gulf_snapshot2017]; Tampa Bay channels"
+   },
+   "gulf_kingfish": {
+    "conf": "medium",
+    "evidence": "Surf whiting on SW beaches, estimate"
+   },
+   "northern_kingfish": {
+    "conf": "medium",
+    "evidence": "Mainly Atlantic; scattered Gulf records, estimate"
+   },
+   "spot": {
+    "conf": "low",
+    "evidence": "estimate"
+   }
+  },
+  "BIGBEND": {
+   "dolphinfish": {
+    "conf": "low",
+    "evidence": "Mahi at Middle Grounds floating debris [fs_bigbend_grouper]; long run, estimate"
+   },
+   "wahoo": {
+    "conf": "medium",
+    "evidence": "Not in Big Bend guides [fwc_wheretofish]; shelf edge too far, estimate"
+   },
+   "sailfish": {
+    "conf": "medium",
+    "evidence": "No Big Bend source; estimate"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Shelf edge very far; estimate"
+   },
+   "white_marlin": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "swordfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "yellowfin_tuna": {
+    "conf": "medium",
+    "evidence": "Tuna listed only for Apalachee Bay offshore [fwc_wheretofish]; estimate"
+   },
+   "blackfin_tuna": {
+    "conf": "low",
+    "evidence": "Tuna listed Apalachee Bay offshore [fwc_wheretofish]"
+   },
+   "skipjack_tuna": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "bluefin_tuna": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "Kings off Crystal River and Cedar Key Seahorse Reef [fs_bigbend_grouper]"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "Nature Coast guide [fwc_wheretofish]"
+   },
+   "cero": {
+    "conf": "high",
+    "evidence": "Out of range, estimate"
+   },
+   "cobia": {
+    "conf": "high",
+    "evidence": "Nature Coast and Apalachee guides [fwc_wheretofish]; Homosassa rock piles [fs_bigbend_grouper]"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Listed in Nature Coast guide [fwc_wheretofish]"
+   },
+   "crevalle_jack": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Listed Apalachee Bay guide [fwc_wheretofish]; Steinhatchee trap-line fishery, estimate"
+   },
+   "great_barracuda": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "little_tunny": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blacktip_shark": {
+    "conf": "medium",
+    "evidence": "Blacktip off Crystal River [fs_bigbend_grouper]"
+   },
+   "spinner_shark": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "bull_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "red_snapper": {
+    "conf": "high",
+    "evidence": "Red snapper 60-200 ft off Homosassa/Steinhatchee [fs_bigbend_grouper]; Apalachee offshore [fwc_wheretofish]"
+   },
+   "vermilion_snapper": {
+    "conf": "medium",
+    "evidence": "Middle Grounds [fs_bigbend_grouper]"
+   },
+   "gray_snapper": {
+    "conf": "high",
+    "evidence": "Homosassa reports [fs_bigbend_grouper]"
+   },
+   "mutton_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "yellowtail_snapper": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "lane_snapper": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "cubera_snapper": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "gag": {
+    "conf": "high",
+    "evidence": "Core Big Bend fishery, 15-100 ft [fs_bigbend_grouper]"
+   },
+   "red_grouper": {
+    "conf": "high",
+    "evidence": "Homosassa/Crystal River 15-65 ft [fs_bigbend_grouper]"
+   },
+   "black_grouper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "scamp": {
+    "conf": "medium",
+    "evidence": "Deep trips [fs_bigbend_grouper]"
+   },
+   "goliath_grouper": {
+    "conf": "medium",
+    "evidence": "Nature Coast wrecks/springs mouths, estimate"
+   },
+   "greater_amberjack": {
+    "conf": "medium",
+    "evidence": "Homosassa wrecks, Middle Grounds [fs_bigbend_grouper]"
+   },
+   "almaco_jack": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "gray_triggerfish": {
+    "conf": "medium",
+    "evidence": "Homosassa 30-65 ft [fs_bigbend_grouper]; Apalachee guide [fwc_wheretofish]"
+   },
+   "hogfish": {
+    "conf": "medium",
+    "evidence": "Homosassa 30-50 ft [fs_bigbend_grouper]"
+   },
+   "black_sea_bass": {
+    "conf": "medium",
+    "evidence": "Sea bass 30-65 ft off Homosassa [fs_bigbend_grouper]"
+   },
+   "red_porgy": {
+    "conf": "medium",
+    "evidence": "Red porgy ~100 ft, Middle Grounds [fs_bigbend_grouper]"
+   },
+   "golden_tilefish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blueline_tilefish": {
+    "conf": "medium",
+    "evidence": "[noaa_blueline]; estimate"
+   },
+   "snowy_grouper": {
+    "conf": "low",
+    "evidence": "380-465 ft deep trip report [fs_bigbend_grouper]"
+   },
+   "yellowedge_grouper": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "Established Crystal River/Homosassa, growing at Cedar Key since 2007 [ifas_snook_pan][ufifas_snook_expansion]; rare north of Cedar Key -> see subarea"
+   },
+   "red_drum": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "spotted_seatrout": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "tarpon": {
+    "conf": "medium",
+    "evidence": "Homosassa summer giants (famous), Crystal River; estimate"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Out of range"
+   },
+   "permit": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "florida_pompano": {
+    "conf": "medium",
+    "evidence": "Apalachee guide [fwc_wheretofish]"
+   },
+   "sheepshead": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "black_drum": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "southern_flounder": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "gulf_flounder": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "weakfish": {
+    "conf": "high",
+    "evidence": "Atlantic only"
+   },
+   "southern_kingfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "ladyfish": {
+    "conf": "medium",
+    "evidence": "Homosassa [fs_bigbend_grouper]"
+   },
+   "striped_mullet": {
+    "conf": "high",
+    "evidence": "Cast-net staple, estimate"
+   },
+   "white_grunt": {
+    "conf": "high",
+    "evidence": "Grunts 30-50 ft off Homosassa [fs_bigbend_grouper]"
+   },
+   "red_hind": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "rock_hind": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "yellowfin_grouper": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "silk_snapper": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "queen_snapper": {
+    "conf": "medium",
+    "evidence": "'Beeliner (queen snapper)' report at Middle Grounds is probably vermilion misnamed [fs_bigbend_grouper]"
+   },
+   "blackfin_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "queen_triggerfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "african_pompano": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "banded_rudderfish": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "lionfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "bigeye_tuna": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "rainbow_runner": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "bonnethead": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "tiger_shark": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "shortfin_mako": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "great_hammerhead": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "lemon_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blue_runner": {
+    "conf": "medium",
+    "evidence": "Cedar Key [fs_bigbend_grouper]"
+   },
+   "atlantic_croaker": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "sand_seatrout": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "gulf_kingfish": {
+    "conf": "medium",
+    "evidence": "Big Bend has almost no surf beaches; estimate"
+   },
+   "northern_kingfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "spot": {
+    "conf": "medium",
+    "evidence": "estimate"
+   }
+  },
+  "PAN": {
+   "dolphinfish": {
+    "conf": "high",
+    "evidence": "Listed offshore species in all PAN county guides [fwc_wheretofish]; summer staple out of Destin/Pensacola"
+   },
+   "wahoo": {
+    "conf": "medium",
+    "evidence": "Listed offshore Escambia/Okaloosa guides [fwc_wheretofish]; ~35 mi blue water [visitpensacola_species]"
+   },
+   "sailfish": {
+    "conf": "medium",
+    "evidence": "Listed in Escambia, Okaloosa, Bay guides [fwc_wheretofish]"
+   },
+   "blue_marlin": {
+    "conf": "medium",
+    "evidence": "Marlin listed Escambia/Okaloosa/Bay offshore [fwc_wheretofish]; major tournament fishery out of Destin/Pensacola/Orange Beach, estimate"
+   },
+   "white_marlin": {
+    "conf": "medium",
+    "evidence": "Marlin listed PAN offshore [fwc_wheretofish]; less frequent than blues, estimate"
+   },
+   "swordfish": {
+    "conf": "medium",
+    "evidence": "DeSoto Canyon close to shore [regions.json note]; daytime sword trips out of Destin/Pensacola, estimate"
+   },
+   "yellowfin_tuna": {
+    "conf": "medium",
+    "evidence": "Tuna in PAN guides [fwc_wheretofish]; rigs/canyon trips, estimate"
+   },
+   "blackfin_tuna": {
+    "conf": "high",
+    "evidence": "Blackfin listed in all PAN guides [fwc_wheretofish]; fall schools near Navarre pier [fs_navarre_pier]"
+   },
+   "skipjack_tuna": {
+    "conf": "low",
+    "evidence": "Common in blue water off PAN, estimate"
+   },
+   "bluefin_tuna": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "king_mackerel": {
+    "conf": "high",
+    "evidence": "All PAN guides; pier summer runs [fwc_wheretofish][fs_navarre_pier]"
+   },
+   "spanish_mackerel": {
+    "conf": "high",
+    "evidence": "All PAN guides [fwc_wheretofish]"
+   },
+   "cero": {
+    "conf": "high",
+    "evidence": "Out of range, estimate"
+   },
+   "cobia": {
+    "conf": "high",
+    "evidence": "Spring run; all PAN guides [fwc_wheretofish]"
+   },
+   "bluefish": {
+    "conf": "medium",
+    "evidence": "Winter-spring in passes and surf, estimate"
+   },
+   "crevalle_jack": {
+    "conf": "medium",
+    "evidence": "Pier catch [fs_navarre_pier]"
+   },
+   "tripletail": {
+    "conf": "medium",
+    "evidence": "Listed Apalachicola guide [fwc_wheretofish]; strongest in eastern PAN, estimate"
+   },
+   "great_barracuda": {
+    "conf": "low",
+    "evidence": "Summer around rigs/wrecks, estimate"
+   },
+   "little_tunny": {
+    "conf": "medium",
+    "evidence": "'Bonito' schools near Navarre pier in fall [fs_navarre_pier]"
+   },
+   "blacktip_shark": {
+    "conf": "medium",
+    "evidence": "Pier hookups [fs_navarre_pier]"
+   },
+   "spinner_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "bull_shark": {
+    "conf": "medium",
+    "evidence": "Common summer in Pensacola/Choctawhatchee bays, estimate"
+   },
+   "red_snapper": {
+    "conf": "high",
+    "evidence": "No. 9 Gulf-wide [noaa_gulf_snapshot2017]; Pensacola 'red snapper capital' [visitpensacola_species]"
+   },
+   "vermilion_snapper": {
+    "conf": "high",
+    "evidence": "'Most popular fish on Destin party boats' [ifas_destin_partyboat]"
+   },
+   "gray_snapper": {
+    "conf": "medium",
+    "evidence": "Pensacola alt-snapper [visitpensacola_species]"
+   },
+   "mutton_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "yellowtail_snapper": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "lane_snapper": {
+    "conf": "medium",
+    "evidence": "Named among Pensacola snappers [visitpensacola_species]"
+   },
+   "cubera_snapper": {
+    "conf": "medium",
+    "evidence": "Named by Pensacola tourism page [visitpensacola_species] but true cuberas are very scarce here, estimate"
+   },
+   "gag": {
+    "conf": "high",
+    "evidence": "Grouper in all PAN guides [fwc_wheretofish]"
+   },
+   "red_grouper": {
+    "conf": "medium",
+    "evidence": "Fewer west of Cape San Blas; gag/scamp dominate PAN grouper catch, estimate"
+   },
+   "black_grouper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "scamp": {
+    "conf": "medium",
+    "evidence": "Signature PAN grouper on deep reefs, estimate"
+   },
+   "goliath_grouper": {
+    "conf": "low",
+    "evidence": "Expanding into PAN wrecks [ifas_franklin_goliath], estimate"
+   },
+   "greater_amberjack": {
+    "conf": "high",
+    "evidence": "Okaloosa/Gulf County guides [fwc_wheretofish]"
+   },
+   "almaco_jack": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "gray_triggerfish": {
+    "conf": "high",
+    "evidence": "All PAN guides [fwc_wheretofish]"
+   },
+   "hogfish": {
+    "conf": "medium",
+    "evidence": "Mostly spearfishing, estimate"
+   },
+   "black_sea_bass": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "red_porgy": {
+    "conf": "medium",
+    "evidence": "'Porgy' listed in all PAN offshore guides [fwc_wheretofish]"
+   },
+   "golden_tilefish": {
+    "conf": "low",
+    "evidence": "Deep drops off Destin/Pensacola where shelf edge is close, estimate"
+   },
+   "blueline_tilefish": {
+    "conf": "low",
+    "evidence": "Gulf stock exists [noaa_blueline]; incidental on PAN deep drops, estimate"
+   },
+   "snowy_grouper": {
+    "conf": "medium",
+    "evidence": "PAN deep-drop staple, estimate"
+   },
+   "yellowedge_grouper": {
+    "conf": "medium",
+    "evidence": "PAN deep drops, estimate"
+   },
+   "common_snook": {
+    "conf": "high",
+    "evidence": "'Not common' in Panhandle [ifas_snook_pan]"
+   },
+   "red_drum": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish][visitpensacola_species]"
+   },
+   "spotted_seatrout": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "tarpon": {
+    "conf": "medium",
+    "evidence": "Listed PAN guides [fwc_wheretofish]; 'sometimes' bite at Navarre pier [fs_navarre_pier]"
+   },
+   "bonefish": {
+    "conf": "high",
+    "evidence": "Out of range"
+   },
+   "permit": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "florida_pompano": {
+    "conf": "high",
+    "evidence": "Spring surf run [fs_navarre_pier]"
+   },
+   "sheepshead": {
+    "conf": "high",
+    "evidence": "[fwc_wheretofish]"
+   },
+   "black_drum": {
+    "conf": "medium",
+    "evidence": "[fwc_wheretofish][visitpensacola_species]"
+   },
+   "southern_flounder": {
+    "conf": "high",
+    "evidence": "Fall flounder run, PAN guides [fwc_wheretofish][visitpensacola_species]"
+   },
+   "gulf_flounder": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "weakfish": {
+    "conf": "high",
+    "evidence": "Atlantic only"
+   },
+   "southern_kingfish": {
+    "conf": "medium",
+    "evidence": "Whiting in surf [fs_navarre_pier]"
+   },
+   "ladyfish": {
+    "conf": "medium",
+    "evidence": "Listed in Escambia/Okaloosa/Bay guides [fwc_wheretofish]"
+   },
+   "striped_mullet": {
+    "conf": "high",
+    "evidence": "Cast nets in bayous [visitpensacola_species]"
+   },
+   "white_grunt": {
+    "conf": "medium",
+    "evidence": "PAN 'grunts' are often tomtate; estimate"
+   },
+   "red_hind": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "rock_hind": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "yellowfin_grouper": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "silk_snapper": {
+    "conf": "low",
+    "evidence": "Deep drops; estimate"
+   },
+   "queen_snapper": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "blackfin_snapper": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "queen_triggerfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "atlantic_spadefish": {
+    "conf": "medium",
+    "evidence": "Gulf passes/jetties/nearshore wrecks, estimate"
+   },
+   "african_pompano": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "banded_rudderfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "lionfish": {
+    "conf": "high",
+    "evidence": "Big PAN spearing/derby fishery, estimate"
+   },
+   "bigeye_tuna": {
+    "conf": "medium",
+    "evidence": "Few, around deepwater rigs; estimate"
+   },
+   "rainbow_runner": {
+    "conf": "low",
+    "evidence": "estimate"
+   },
+   "atlantic_sharpnose_shark": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "bonnethead": {
+    "conf": "high",
+    "evidence": "estimate"
+   },
+   "tiger_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "shortfin_mako": {
+    "conf": "low",
+    "evidence": "Offshore PAN occasionally; estimate"
+   },
+   "great_hammerhead": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "lemon_shark": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "blue_runner": {
+    "conf": "high",
+    "evidence": "Pier [fs_navarre_pier]"
+   },
+   "atlantic_croaker": {
+    "conf": "medium",
+    "evidence": "No. 5 Gulf-wide [noaa_gulf_snapshot2017]; northern Gulf bays"
+   },
+   "sand_seatrout": {
+    "conf": "high",
+    "evidence": "[noaa_gulf_snapshot2017]"
+   },
+   "gulf_kingfish": {
+    "conf": "high",
+    "evidence": "Surf whiting [fs_navarre_pier]"
+   },
+   "northern_kingfish": {
+    "conf": "medium",
+    "evidence": "estimate"
+   },
+   "spot": {
+    "conf": "medium",
+    "evidence": "estimate"
+   }
+  }
+ },
+ "subareas": [
+  {
+   "id": "ECF_TC",
+   "parent": "ECF",
+   "name": "Treasure Coast (Sebastian Inlet to St. Lucie)",
+   "bbox": [
+    -81.2,
+    27.2,
+    -78.8,
+    27.86
+   ],
+   "tiers": {
+    "mutton_snapper": "common",
+    "yellowtail_snapper": "occasional",
+    "lane_snapper": "common",
+    "permit": "occasional",
+    "goliath_grouper": "common",
+    "black_grouper": "occasional",
+    "cubera_snapper": "occasional",
+    "cero": "occasional",
+    "red_hind": "occasional",
+    "queen_triggerfish": "occasional",
+    "sailfish": "common",
+    "black_sea_bass": "occasional",
+    "atlantic_croaker": "occasional",
+    "littlehead_porgy": "occasional",
+    "sailors_choice": "occasional"
+   },
+   "why": "The Gulf Stream runs about 21 nm off Fort Pierce vs 35-44 nm off Canaveral, and Fort Pierce reports add tropical reef fish (mutton, lane, yellowtail) that Ponce and Canaveral reports never name."
+  },
+  {
+   "id": "SE_NORTH",
+   "parent": "SE",
+   "name": "Martin and Palm Beach",
+   "bbox": [
+    -80.95,
+    26.32,
+    -79.45,
+    27.2
+   ],
+   "tiers": {
+    "spotted_seatrout": "common",
+    "red_drum": "occasional",
+    "bonefish": "rare",
+    "florida_pompano": "common",
+    "gulf_kingfish": "occasional",
+    "red_snapper": "occasional",
+    "bluefish": "occasional"
+   },
+   "why": "St. Lucie and Lake Worth lagoons hold a trout, redfish and pompano fishery; bonefish thin out north of Biscayne Bay."
+  },
+  {
+   "id": "SE_SOUTH",
+   "parent": "SE",
+   "name": "Broward and Miami-Dade",
+   "bbox": [
+    -80.95,
+    25.25,
+    -79.45,
+    26.32
+   ],
+   "tiers": {
+    "spotted_seatrout": "rare",
+    "red_drum": "rare",
+    "bonefish": "common",
+    "florida_pompano": "common",
+    "red_snapper": "rare",
+    "bluefish": "occasional"
+   },
+   "why": "Biscayne Bay bonefish; seatrout and redfish are scarce. Broward piers still have a winter pompano and bluefish run (back-check fix)."
+  },
+  {
+   "id": "BIGBEND_S",
+   "parent": "BIGBEND",
+   "name": "Pasco to Cedar Key (south of the Suwannee)",
+   "bbox": [
+    -85.25,
+    28.17,
+    -82.3,
+    29.3
+   ],
+   "tiers": {
+    "common_snook": "common",
+    "tarpon": "common",
+    "ladyfish": "common"
+   },
+   "why": "Snook are established from Anclote and Crystal River to Cedar Key but rare from Steinhatchee to Apalachicola; the Homosassa tarpon fishery fits the same line."
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "icon": "🔦",
  "kind": "bottom",
  "summary": "Fishing 300 to 1,000+ ft on the upper slope for tilefish, snowy and yellowedge grouper and deep snapper: rigs, weights, reels, finding the bottom, and drifting",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "sources": {
   "fs_sword_day": {
    "title": "Florida Sportsman: Florida daytime swordfish",
@@ -20,6 +20,31 @@
    "title": "Salt Water Sportsman: How to catch blueline tilefish",
    "url": "https://www.saltwatersportsman.com/how-to-catch-blueline-tilefish/",
    "type": "magazine"
+  },
+  "fwc_barotrauma": {
+   "title": "FWC: Barotrauma and descending devices",
+   "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
+   "type": "agency"
+  },
+  "ifas_descend": {
+   "title": "UF/IFAS Monroe County: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+   "type": "academic"
+  },
+  "noaa_descend": {
+   "title": "NOAA Fisheries bulletin: DESCEND Act requirements for reef fish fishermen",
+   "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-reminds-reef-fish-fishermen-descend-act-requirements-and-announces",
+   "type": "agency"
+  },
+  "cfr_622_183": {
+   "title": "50 CFR 622.183: South Atlantic snapper-grouper area closures (North Florida, St. Lucie Hump and East Hump MPAs)",
+   "url": "https://www.ecfr.gov/current/title-50/chapter-VI/part-622/subpart-I/section-622.183",
+   "type": "agency"
+  },
+  "noaa_hms_permit": {
+   "title": "NOAA Fisheries: Atlantic HMS Angling permit",
+   "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit",
+   "type": "agency"
   }
  },
  "sections": [
@@ -113,7 +138,10 @@
      ]
     },
     {
-     "warn": "Deep fish cannot be released alive reliably. Decide what you will keep before you drop, and check limits first."
+     "warn": "Deep fish often die after release because their swim bladder swells on the way up. A descending device that sends the fish back to the depth it came from gives it the best chance. Decide what you will keep before you drop, and check limits first.",
+     "src": [
+      "fwc_barotrauma"
+     ]
     },
     {
      "p": "Daytime swordfish is a related deep game: a bait dropped to the bottom in 1,200-1,800 ft off Southeast Florida and the Keys.",
@@ -134,6 +162,26 @@
    "title": "Rules",
    "short": "Rules",
    "blocks": [
+    {
+     "p": "Have a descending device rigged and ready (a weighted clip or lip grip on its own line) whenever you bottom fish deep. Federal and FWC reef fish gear rules have required one in many cases, and the rules change (the Gulf DESCEND Act requirement lapsed in January 2026 with renewal pending), so treat it as standard gear and confirm the current gear rules with FWC and NOAA Fisheries.",
+     "src": [
+      "ifas_descend",
+      "fwc_barotrauma",
+      "noaa_descend"
+     ]
+    },
+    {
+     "warn": "No bottom fishing for snapper, grouper, tilefish and the other snapper-grouper fish inside the Atlantic deep-water marine protected areas: the North Florida MPA (off Jacksonville and St. Augustine), the St. Lucie Hump and the East Hump. Trolling for wahoo, mahi and tuna is allowed there. The map shades these areas and never ranks them. Not for navigation: check the chart boxes before you drop.",
+     "src": [
+      "cfr_622_183"
+     ]
+    },
+    {
+     "p": "Swordfish (day or night), tunas, billfish and sharks are Highly Migratory Species: a federal HMS Angling permit is needed on a private boat in federal water (a charter boat has its own). Swordfish and billfish you keep must also be reported to NOAA.",
+     "src": [
+      "noaa_hms_permit"
+     ]
+    },
     {
      "fwc": "Tilefish, snowy grouper and other deep fish have tight limits and seasons, set by NOAA in federal water. Check them before you go."
     }

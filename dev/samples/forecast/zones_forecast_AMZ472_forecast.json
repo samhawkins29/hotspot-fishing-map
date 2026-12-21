@@ -1,0 +1,36 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1"
+  }
+ ],
+ "type": "Feature",
+ "geometry": null,
+ "properties": {
+  "zone": "https://api.weather.gov/zones/forecast/AMZ472",
+  "updated": "2026-12-21T09:41:00+00:00",
+  "periods": [
+   {
+    "number": 1,
+    "name": "Today",
+    "detailedForecast": "...SMALL CRAFT ADVISORY IN EFFECT THROUGH THIS EVENING... NE winds 20 to 25 kt with gusts up to 30 kt. Seas 6 to 8 ft, occasionally to 10 ft. Wave Detail: NE 7 ft at 9 seconds and E 3 ft at 5 seconds. Showers likely."
+   },
+   {
+    "number": 2,
+    "name": "Tonight",
+    "detailedForecast": "NE winds 15 to 20 kt. Seas 5 to 7 ft. Dominant period 9 seconds. A chance of showers."
+   },
+   {
+    "number": 3,
+    "name": "Mon",
+    "detailedForecast": "E winds 10 to 15 kt. Seas 4 to 6 ft."
+   },
+   {
+    "number": 4,
+    "name": "Mon Night",
+    "detailedForecast": "E winds 10 to 15 kt. Seas 4 to 5 ft."
+   }
+  ]
+ }
+}

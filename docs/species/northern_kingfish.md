@@ -79,6 +79,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Two-hook surf (pompano) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -111,7 +119,7 @@ NE: peak Apr, May, Oct, Nov; shown 12/12 months; ECF: peak none; shown 5/12 mont
 
 **Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
 
-**Caveats:** Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are from memory.
+**Caveats:** Habitat, spawning and diet are from the FWC profile (verified); Florida range, temperature and seasons are estimates not yet tied to a source.
 
 **Rules-file sources:** [fwc_nkingfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish)
 

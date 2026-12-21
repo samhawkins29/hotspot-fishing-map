@@ -1,0 +1,169 @@
+// On the water checks: NWS forecast parsing and the go / no-go call (on the fixtures in dev/samples/),
+// share link round trip, Go To math against measure.js / geo.js, anchor drift trigger.
+// node dev/onwater-check.mjs
+import { readFileSync } from 'node:fs';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime } from '../js/forecast.js';
+import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
+import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
+import { anchorCheck, FT_PER_NM } from '../js/mob.js';
+import { distanceNM, bearingDeg } from '../js/geo.js';
+
+let fails = 0, n = 0;
+const ok = (cond, msg) => { n++; if (!cond) { fails++; console.log('FAIL', msg); } else console.log('ok  ', msg); };
+const near = (a, b, tol) => Math.abs(a - b) <= tol;
+
+// ---------------------------------------------------------------------------
+// 1. Forecast text parsing (wording from real NWS marine zone forecasts)
+// ---------------------------------------------------------------------------
+{
+  const p = parsePeriod('...SMALL CRAFT ADVISORY IN EFFECT THROUGH THIS EVENING... NE winds 20 to 25 kt with gusts up to 30 kt. Seas 6 to 8 ft, occasionally to 10 ft. Wave Detail: NE 7 ft at 9 seconds and E 3 ft at 5 seconds. Showers likely.');
+  ok(p.dir === 'NE' && p.windLo === 20 && p.windHi === 25, `wind NE 20-25 (${p.dir} ${p.windLo}-${p.windHi})`);
+  ok(p.gust === 30, 'gusts 30 kt, not counted as wind');
+  ok(p.seasLo === 6 && p.seasHi === 8 && p.seasOcc === 10, 'seas 6-8 occasionally 10');
+  ok(p.periodS === 9, 'period from Wave Detail (9 s)');
+  ok(p.sca, 'small craft advisory headline seen');
+}
+{
+  const p = parsePeriod('NE winds 10 to 15 kt, becoming E 5 to 10 kt after midnight. Seas 2 to 3 ft. Dominant period 8 seconds.');
+  ok(p.windLo === 5 && p.windHi === 15, 'wind range across "becoming" (5-15)');
+  ok(p.seasHi === 3 && p.periodS === 8, 'seas 3, dominant period 8');
+}
+{
+  const p = parsePeriod('Variable winds less than 5 kt. Bay waters smooth.');
+  ok(p.windLo === 0 && p.windHi === 5, 'variable winds less than 5 kt');
+  ok(p.bay === 'smooth' && p.seasHi === 0, 'bay waters smooth -> 0 ft for the call');
+  ok(/under 5 kt/.test(periodLine(p)) && /bay smooth/.test(periodLine(p)), `period line: ${periodLine(p)}`);
+}
+{
+  const p = parsePeriod('S winds around 10 kt. Seas 2 ft or less.');
+  ok(p.windHi === 10 && p.seasHi === 2, 'around 10 kt, seas 2 ft or less');
+  const q = parsePeriod('SW winds 15 kt. Seas less than 1 foot.');
+  ok(q.windHi === 15 && q.seasLo === 0 && q.seasHi === 1, 'seas less than 1 foot');
+  const k = parsePeriod('Northeast winds 15 to 20 knots with gusts to around 25 knots. Seas 4 to 6 feet.');
+  ok(k.windHi === 20 && k.gust === 25 && k.seasHi === 6 && k.dir === 'NE', `"knots", spelled-out direction, "gusts to around" (${k.dir} ${k.windHi} g${k.gust}, ${k.seasHi} ft)`);
+  const b = parsePeriod('E winds 10 to 15 kt. Seas 2 to 3 ft, building to 4 to 5 ft in the afternoon.');
+  ok(b.seasHi === 5, `"building to 4 to 5 ft" raises the top seas (${b.seasHi})`);
+  const c = parsePeriod('SMALL CRAFT SHOULD EXERCISE CAUTION. N winds 15 to 20 kt. Seas 3 to 5 ft.');
+  ok(c.caution && !c.sca, 'exercise caution seen, not an advisory');
+}
+
+// ---------------------------------------------------------------------------
+// 2. Zones and the go / no-go call on the fixture file (tools/fetch_forecast.py --from-dir dev/samples/forecast)
+// ---------------------------------------------------------------------------
+const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', import.meta.url), 'utf8'));
+{
+  const mayport = pickZone(fc, 30.40, -81.30);
+  ok(mayport?.zone.id === 'AMZ452' && mayport.inside, `Mayport nearshore is in AMZ452 (${mayport?.zone.id})`);
+  const ledge = pickZone(fc, 30.30, -80.55);
+  ok(ledge?.zone.id === 'AMZ472' && ledge.inside, `the ledge 45 nm out is in AMZ472 (${ledge?.zone.id})`);
+  const tampa = pickZone(fc, 27.75, -82.55);
+  ok(tampa?.zone.id === 'GMZ830' && !tampa.inside, 'Tampa Bay picks the nearest zone point (no outline in fixture)');
+  ok(pickZone(fc, 24.5, -70) === null, 'far out at sea: no zone');
+
+  const z452 = mayport.zone, z472 = ledge.zone;
+  const c1 = goCall({ periods: z452.periods, alerts: alertsFor(fc, 'AMZ452', Date.parse('2026-12-21T15:00:00Z')) });
+  ok(c1.level === 'go', `AMZ452 today (seas 2-3, wind 10-15): Go (${c1.level}: ${c1.reason})`);
+  const al = alertsFor(fc, 'AMZ472', Date.parse('2026-12-21T15:00:00Z'));
+  ok(al.length === 1 && al[0].event === 'Small Craft Advisory', 'SCA alert found for AMZ472');
+  ok(alertsFor(fc, 'AMZ472', Date.parse('2026-12-22T03:00:00Z')).length === 0, 'expired alert drops off');
+  const c2 = goCall({ periods: z472.periods, alerts: al });
+  ok(c2.level === 'stay' && /Small Craft Advisory/.test(c2.reason), `AMZ472 with SCA: Stay in (${c2.reason})`);
+  const c2b = goCall({ periods: z472.periods, alerts: [] });
+  ok(c2b.level === 'stay', 'AMZ472 without the alert: the SCA headline in the text still says stay in');
+  const z454 = fc.zones.find((z) => z.id === 'AMZ454');
+  const c3 = goCall({ periods: z454.periods, alerts: [] });
+  ok(c3.level === 'think' && /seas to 5 ft/i.test(c3.reason), `AMZ454 seas 3-5, wind 15-20: Think twice (${c3.reason})`);
+  const c3b = goCall({ periods: z454.periods, alerts: [], user: { goSeas: 5, goWind: 20 } });
+  ok(c3b.level === 'think' && /caution/i.test(c3b.reason), 'bigger boat numbers: within limits but "exercise caution" still says think twice');
+  const bay = fc.zones.find((z) => z.id === 'GMZ830');
+  ok(goCall({ periods: bay.periods }).level === 'go', 'Tampa Bay light chop, 5-10 kt: Go');
+}
+{
+  // thresholds and buoy
+  const P = (t) => [{ name: 'Today', text: t }];
+  ok(goCall({ periods: P('E winds 10 kt. Seas 3 ft.') }).level === 'go', 'exactly 3 ft / 10 kt: Go (limits are inclusive)');
+  ok(goCall({ periods: P('E winds 16 kt. Seas 2 ft.') }).level === 'think', '16 kt: Think twice');
+  ok(goCall({ periods: P('E winds 25 kt. Seas 4 ft.') }).level === 'stay', '25 kt: Stay in');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 6 to 7 ft.') }).level === 'stay', 'seas 6-7: Stay in');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), buoy: { windKt: 9, seasFt: 6.4 } }).level === 'stay', 'buoy reading 6.4 ft overrides a calm forecast');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Special Marine Warning' }] }).level === 'stay', 'Special Marine Warning: Stay in');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Gale Warning' }] }).level === 'stay', 'Gale Warning: Stay in');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Marine Dense Fog Advisory' }] }).level === 'think', 'fog advisory: Think twice');
+  ok(goCall({}).level === null, 'no data: no call');
+  ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), ageH: 20 }).level === 'think', 'forecast 20 h old: Think twice, not Go');
+  ok(goCall({ periods: P('Winds light and variable. A chance of showers.') }).level === 'think', 'text with no wind or seas numbers: Think twice, not Go');
+  const L = limits({ goSeas: 5, goWind: 22 });
+  ok(L.staySeas === 7 && L.stayWind === 27, 'stay-in numbers move up with a bigger boat');
+  ok(limits({ goSeas: 99, goWind: -3 }).goSeas === 10 && limits({ goWind: -3 }).goWind === 5, 'limits clamp to sane values');
+  ok(ageLine('2026-12-21T08:00:00Z', false, Date.parse('2026-12-21T14:00:00Z')) === 'Forecast from 6 h ago, no signal.', 'age line offline');
+  ok(sstTime({ products: { a: { kind: 'sst', items: [{ time: '2026-12-20T09:00:00Z' }, { time: '2026-12-21T09:00:00Z' }] }, c: { kind: 'chl', items: [{ time: '2026-12-22T00:00:00Z' }] } } }) === '2026-12-21T09:00:00Z', 'newest SST time ignores chlorophyll');
+}
+
+// ---------------------------------------------------------------------------
+// 3. Share link round trip
+// ---------------------------------------------------------------------------
+{
+  const pts = [
+    { lat: 30.39612, lon: -81.39823, name: 'Mayport' },
+    { lat: 30.2, lon: -80.55, name: 'Ledge 1' },
+    { lat: 30.05, lon: -80.48, name: 'Ledge 2 ✓' },
+    { lat: 24.55, lon: -81.8, name: '' },
+  ];
+  const h = encodeShare({ kind: 'route', points: pts, title: 'Wahoo line' });
+  ok(/^share=1\.r\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*$/.test(h), `link is URL-safe (${h.length} chars)`);
+  const d = decodeShare('#' + h);
+  ok(d && d.kind === 'route' && d.title === 'Wahoo line' && d.points.length === 4, 'decodes kind, title and count');
+  ok(d.points.every((p, i) => near(p.lat, pts[i].lat, 1e-5) && near(p.lon, pts[i].lon, 1e-5)), 'coordinates within 1e-5 degree (~1 m)');
+  ok(d.points.map((p) => p.name).join('|') === 'Mayport|Ledge 1|Ledge 2 ✓|', 'names round trip (UTF-8)');
+  const s = decodeShare('https://x/app/#' + encodeShare({ kind: 'spot', points: [{ lat: 29.1, lon: -83.05 }] }));
+  ok(s && s.kind === 'spot' && s.points.length === 1 && near(s.points[0].lon, -83.05, 1e-6) && s.title === '', 'spot link from a full URL, no names');
+  ok(decodeShare('#share=1.r.!!!..') === null && decodeShare('#nothing') === null && decodeShare('#share=1.r.AA..') === null, 'bad links are ignored');
+  const many = Array.from({ length: 300 }, (_, i) => ({ lat: 27 + i / 1000, lon: -80 - i / 1000 }));
+  ok(decodeShare(encodeShare({ points: many })).points.length === MAX_SHARE_POINTS, `long routes cut at ${MAX_SHARE_POINTS} points`);
+  const g = sharedGPX(d);
+  ok(/Not for navigation/.test(g) && (g.match(/<rtept /g) || []).length === 4, 'shared GPX has the route and the "Not for navigation" line');
+}
+
+// ---------------------------------------------------------------------------
+// 4. Go To math against measure.js (geo.js distanceNM / bearingDeg)
+// ---------------------------------------------------------------------------
+{
+  const start = { lat: 30.4, lon: -81.4 }, target = { lat: 30.4, lon: -80.4 };
+  const pos = { lat: 30.45, lon: -80.9 };
+  const g = navTo(pos, target, start);
+  ok(near(g.nm, distanceNM(pos, target), 1e-9) && near(g.brg, bearingDeg(pos, target), 1e-9), 'distance and bearing match measure.js math');
+  ok(g.xteNm < 0 && near(Math.abs(g.xteNm), 3.0, 0.1), `3 nm north of an eastbound line: ${fmtXte(g.xteNm)} (left)`);
+  const s2 = navTo({ lat: 30.35, lon: -80.9 }, target, start);
+  ok(s2.xteNm > 0 && near(s2.xteNm, 3.0, 0.1), `3 nm south: ${fmtXte(s2.xteNm)} (right)`);
+  ok(near(navTo({ lat: 30.4, lon: -80.9 }, target, start).xteNm, 0, 0.1), 'on the rhumb line: under 0.1 nm (great-circle bulge only)');
+  ok(navTo(pos, target).xteNm === null, 'no start point: no cross-track');
+  ok(near(etaMin(10, 20), 30, 1e-9) && etaMin(10, 0.2) === null, 'ETA 10 nm at 20 kn = 30 min; drifting = none');
+  ok(fmtEta(30) === '30 min' && fmtEta(125) === '2 h 05' && fmtEta(null) === '--', 'ETA text');
+  ok(brg3(359.7) === '000°T' && brg3(5) === '005°T', 'bearing text wraps at 360');
+  const arrive = navTo({ lat: 30.4 + 0.09 / 60, lon: -80.4 }, target, start);
+  ok(arrive.nm < 0.1, `0.09 nm out counts as arrived (${arrive.nm.toFixed(3)} nm)`);
+}
+
+// ---------------------------------------------------------------------------
+// 5. Anchor drift trigger
+// ---------------------------------------------------------------------------
+{
+  const a = { lat: 29.9, lon: -81.3 };
+  const ftNorth = (ft) => ({ lat: a.lat + ft / FT_PER_NM / 60, lon: a.lon });
+  const st = { outCount: 0 };
+  let r = anchorCheck(a, ftNorth(100), 150, st);
+  ok(!r.outside && !r.alarm && near(r.ft, 100, 1), `100 ft out on a 150 ft circle: fine (${r.ft.toFixed(0)} ft)`);
+  r = anchorCheck(a, ftNorth(180), 150, st);
+  ok(r.outside && !r.alarm, 'first fix outside: no alarm yet (one jumpy fix)');
+  r = anchorCheck(a, ftNorth(190), 150, st);
+  ok(r.alarm, 'second fix outside: alarm');
+  r = anchorCheck(a, ftNorth(120), 150, st);
+  ok(!r.alarm && st.outCount === 0, 'back inside: alarm clears and the count resets');
+  anchorCheck(a, ftNorth(200), 150, st);
+  ok(anchorCheck(a, ftNorth(140), 150, st).alarm === false, 'outside then inside: no alarm');
+}
+
+console.log(`\n${n - fails}/${n} passed`);
+if (fails) process.exit(1);

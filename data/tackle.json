@@ -6045,6 +6045,386 @@
    "sources": [
     "rules_techniques"
    ]
+  },
+  "bank_sea_bass": {
+   "profile": "reef_light",
+   "baits": [
+    "Cut squid strips",
+    "Cut fish"
+   ],
+   "focus": [
+    "Mixed in with black sea bass on ledges and live bottom: same small hooks and baits.",
+    "Learn to tell the two apart before you keep any."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "bar_jack": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "chum_freeline",
+    "jig_soft"
+   ],
+   "baits": [
+    "Small pieces of shrimp"
+   ],
+   "lures": [
+    "Small jigs",
+    "Small flies"
+   ],
+   "focus": [
+    "Chum over shallow patch reefs and the reef line, then cast small jigs into the slick."
+   ],
+   "variations": [
+    "Catch them on a sabiki or small jig to use as live bait for bigger fish."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "bluestriped_grunt": {
+   "profile": "reef_light",
+   "setups": [
+    "light_spin"
+   ],
+   "baits": [
+    "Small pieces of shrimp",
+    "Squid strips"
+   ],
+   "focus": [
+    "Anchor up-current of patch reefs, chum lightly and fish small baits on the bottom; evenings are good."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "french_grunt": {
+   "profile": "reef_light",
+   "setups": [
+    "light_spin"
+   ],
+   "baits": [
+    "Small pieces of shrimp",
+    "Squid strips"
+   ],
+   "focus": [
+    "Small hooks on shallow reefs and ledges; mostly caught while fishing for snapper."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "gafftopsail_catfish": {
+   "setups": [
+    "inshore_spin",
+    "surf"
+   ],
+   "rigs": [
+    "fishfinder",
+    "surf_dropper"
+   ],
+   "baits": [
+    "Live shrimp",
+    "Cut bait",
+    "Small crabs"
+   ],
+   "lures": [
+    "Spoons",
+    "Soft plastics"
+   ],
+   "focus": [
+    "Passes, channels, the surf and piers; they fight hard.",
+    "Sharp, venomous spines and slime: hold the fish with a towel or lip gripper."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fwc_handling"
+   ]
+  },
+  "graysby": {
+   "profile": "reef_light",
+   "baits": [
+    "Small live baits",
+    "Cut bait"
+   ],
+   "focus": [
+    "Drop tight into holes on coral heads and ledges and pull them out of the rocks fast."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "hardhead_catfish": {
+   "setups": [
+    "inshore_spin"
+   ],
+   "rigs": [
+    "fishfinder"
+   ],
+   "baits": [
+    "Shrimp",
+    "Cut bait"
+   ],
+   "lures": [],
+   "focus": [
+    "Bites almost any natural bait on the bottom in murky water.",
+    "To avoid them, fish lures or live bait off the bottom.",
+    "Sharp, venomous spines: unhook with pliers and keep hands clear."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fwc_handling"
+   ]
+  },
+  "horse_eye_jack": {
+   "setups": [
+    "medium_spin"
+   ],
+   "rigs": [
+    "jig_soft",
+    "float_live"
+   ],
+   "baits": [
+    "Live pilchards or pinfish"
+   ],
+   "lures": [
+    "Bucktail jigs",
+    "Swimming plugs"
+   ],
+   "focus": [
+    "At night work bridge shadow lines and inlets; by day look for schools over wrecks and reef edges."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "jolthead_porgy": {
+   "profile": "reef_light",
+   "baits": [
+    "Cut squid",
+    "Shrimp",
+    "Crab pieces"
+   ],
+   "focus": [
+    "Fish the reef edge and the sand next to it; wary fish, so use light leader and a small hook."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "knobbed_porgy": {
+   "profile": "reef_light",
+   "baits": [
+    "Cut squid",
+    "Shrimp",
+    "Cut bait"
+   ],
+   "focus": [
+    "Anchor on ledges and live bottom in about 60-180 ft; small, strong hooks."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "margate": {
+   "profile": "reef_light",
+   "baits": [
+    "Shrimp",
+    "Squid",
+    "Cut fish"
+   ],
+   "focus": [
+    "Anchor near the sand edge of a patch reef or wreck and chum; late afternoon into night is best."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "nurse_shark": {
+   "profile": "shark",
+   "baits": [
+    "Cut bait or squid on the bottom"
+   ],
+   "focus": [
+    "Mostly hooked by accident at night on reefs, ledges and bridges.",
+    "Use circle hooks and carry a cutting tool; check the FWC shark rules before keeping one."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques",
+    "fwc_sharks"
+   ]
+  },
+  "pigfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "shrimp_float"
+   ],
+   "baits": [
+    "Bits of shrimp"
+   ],
+   "lures": [],
+   "focus": [
+    "Mostly caught as live bait: small hooks over grass flats and channel edges, or a bait trap.",
+    "Free-line or cork a live pigfish for big spotted seatrout."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "pinfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "sabiki"
+   ],
+   "baits": [
+    "Bits of shrimp or squid"
+   ],
+   "lures": [],
+   "focus": [
+    "Top live bait for snook, redfish, trout and grouper: small hooks over grass, docks and pilings.",
+    "A pinfish trap baited with crushed crab or fish fills the well fast; keep them in well-aerated water."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "sand_perch": {
+   "profile": "reef_light",
+   "setups": [
+    "light_spin"
+   ],
+   "baits": [
+    "Cut squid",
+    "Shrimp"
+   ],
+   "focus": [
+    "Sand and shell bottom near reefs, bays and bridges; often kept as grouper bait.",
+    "Sharp gill covers: handle with care."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "schoolmaster": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "chum_freeline",
+    "knocker_light"
+   ],
+   "baits": [
+    "Live shrimp",
+    "Small baitfish"
+   ],
+   "lures": [],
+   "focus": [
+    "Patch reefs, coral heads and mangrove edges; wary in clear water, so use light leader and a little chum."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "silver_perch": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "fishfinder"
+   ],
+   "baits": [
+    "Shrimp",
+    "Bloodworms"
+   ],
+   "lures": [],
+   "focus": [
+    "Jacksonville 'yellowtail': small hooks on the bottom around the St. Johns River, docks and jetties.",
+    "Best on a moving tide and at night."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "spottail_pinfish": {
+   "setups": [
+    "light_spin"
+   ],
+   "rigs": [
+    "knocker_light"
+   ],
+   "baits": [
+    "Shrimp bits",
+    "Clam",
+    "Fiddler crab"
+   ],
+   "lures": [],
+   "focus": [
+    "Small hooks tight to jetty rocks and nearshore reefs, often next to sheepshead."
+   ],
+   "variations": [],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "tomtate": {
+   "profile": "reef_light",
+   "baits": [
+    "Squid bits",
+    "Shrimp"
+   ],
+   "focus": [
+    "Small hooks over low ledges and live bottom; often kept as live or cut bait for grouper and snapper."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
+  },
+  "whitebone_porgy": {
+   "profile": "reef_light",
+   "baits": [
+    "Cut squid",
+    "Cut bait"
+   ],
+   "focus": [
+    "Called 'ringtail' around Jacksonville: anchor on ledges and live bottom in about 50-120 ft."
+   ],
+   "basis": "estimate",
+   "sources": [
+    "rules_techniques"
+   ]
   }
  },
  "release": {
@@ -6151,7 +6531,7 @@
     "best_max": 77,
     "note": "Look for a 0.5 to 3 F break over structure. One skipper keeps to water no warmer than 75 F; one magazine calls 78 F ideal. See jax_captain_check."
    },
-   "spread_note": "Steve Grant's 5-lure spread (source fs_hst_grant). Run 3 to 4 lines in seas over 4 ft (tht_slow_wahoo, CJFL). Mark lines so a lure goes back at the same distance.",
+   "spread_note": "Steve Grant's 5-lure spread (source fs_hst_grant). Run 3 to 4 lines in seas over 4 ft (CJFL). Mark lines so a lure goes back at the same distance.",
    "pattern": [
     "s_turns",
     "straight_track",
@@ -6165,16 +6545,8 @@
      "url": "https://floridasportsman.com/editorial/high-speed-wahoo-tactics/397950"
     },
     {
-     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
-     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
-    },
-    {
      "title": "Resident Community News (Jacksonville): Winter wahoo",
      "url": "https://residentnews.net/?p=28448"
-    },
-    {
-     "title": "The Hull Truth: Saint Augustine / Jacksonville fishing report thread (page 1)",
-     "url": "https://www.thehulltruth.com/florida-georgia/1049721-saint-augustine-jacksonville-fishing-report.html"
     }
    ]
   },
@@ -6222,10 +6594,6 @@
     {
      "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
      "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"
-    },
-    {
-     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
-     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
     }
    ]
   },
@@ -6533,10 +6901,6 @@
     {
      "title": "Florida Sportsman: Wahoo fishing, seven tips (Capt. Robert Johnson St. Augustine, Capt. Ron Schatman Miami, Capt. George LaBonte Jupiter)",
      "url": "https://www.floridasportsman.com/editorial/wahoo-fishing-seven-tips/396241"
-    },
-    {
-     "title": "The Hull Truth: Driving when wahoo fishing, what do you do?",
-     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1383253-driving-when-wahoo-fishing-what-do-you-do.html"
     }
    ]
   },
@@ -6570,10 +6934,6 @@
    "timing": null,
    "confidence": "medium",
    "sources": [
-    {
-     "title": "The Hull Truth: Slow trolling wahoo 7-9 kts",
-     "url": "https://www.thehulltruth.com/sportfishing-charters-forum/1296445-slow-trolling-wahoo-7-9-kts.html"
-    },
     {
      "title": "In The Spread: Targeting wahoo by depth, temperature and season",
      "url": "https://inthespread.com/blog/the-best-depth-for-wahoo-fishing-366"
@@ -7035,10 +7395,6 @@
    "timing": null,
    "confidence": "high",
    "sources": [
-    {
-     "title": "The Hull Truth (Gulf Coast): How to high speed troll for wahoo",
-     "url": "https://www.thehulltruth.com/gulf-coast/1186867-how-high-speed-troll-hst-wahoo.html"
-    },
     {
      "title": "In The Spread: Wahoo fishing in Florida from the Keys to Destin (Seth Horne)",
      "url": "https://inthespread.com/blog/wahoo-fishing-in-florida-expert-regional-tactics-376"

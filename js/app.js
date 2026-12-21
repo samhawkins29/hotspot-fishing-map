@@ -24,7 +24,7 @@ import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
-import { mountThemeSwitch, getTheme } from './theme.js';
+import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
@@ -34,9 +34,11 @@ import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initCards } from './cards.js';
 import { restoreState } from './restore.js';
+import { initOnWater } from './onwater.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
-showSafetyNote();
+let onWater = null; // js/onwater.js, set up after GPS below
+const safetyShown = showSafetyNote(); // true when the start screen is up (first-run tips and Today wait for it)
 
 // ---------------------------------------------------------------------------
 // Config
@@ -44,6 +46,9 @@ showSafetyNote();
 const START_CENTER = [-81.4, 30.4]; // Mayport
 // Bounds centered on Mayport, wide enough to reach the Gulf Stream.
 const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
+// Upright tablet (taller than wide): fit Mayport out to the Gulf Stream by width, coast to the west wall,
+// instead of the landscape box that zoomed out to Hilton Head - Daytona (Samuel's back-check, Dec 21)
+const START_BOUNDS_UPRIGHT = [[-81.6, 30.05], [-79.7, 30.75]];
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
 const CHART_WMS =
@@ -193,7 +198,9 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 
 const map = new maplibregl.Map({
   container: 'map',
-  bounds: START_BOUNDS,
+  ...(window.innerHeight > window.innerWidth * 1.15 && window.innerWidth >= 700
+    ? { bounds: START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: 90, right: 10, top: 10, bottom: 10 } } } // clear of the rail
+    : { bounds: START_BOUNDS }),
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,
@@ -354,6 +361,8 @@ map.on('load', async () => {
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
   if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  const gr = $('#gpx-slot .gpx-remove');
+  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove waypoints'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
@@ -386,7 +395,7 @@ map.on('load', async () => {
         };
       },
     });
-    hotspots.onChange(() => route?.schedule());
+    hotspots.onChange(() => { route?.schedule(); syncQuick(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
     hotspots.onChange(dimSat); dimSat();
@@ -446,6 +455,8 @@ function initBreaksAndRoute() {
     getHotspots: () => hotspots,
     getMyPosition: () => myPosition,
     getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
+    onState: () => syncQuick(),
+    onShareLink: (plan) => onWater?.share.shareRoute(plan.points, `Trolling route ${plan.totalNm.toFixed(1)} nm`),
   });
   route.renderCard($('#route-card'));
   syncQuick();
@@ -601,10 +612,18 @@ function satItem(it, extra = {}) {
 // Tools menu rows for the trolling breaks and the trolling route; a dot on Tools when something in it is on
 function syncQuick() {
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
-  $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
-  $('#btn-savegpx').disabled = !route?.item.on;
+  // the route row reads ON only when a line can show; on a fresh start with no fish it says so instead
+  const routeShows = !!route?.showing;
+  $('#btn-route').setAttribute('aria-pressed', String(routeShows));
+  const rh = $('#route-row-hint');
+  if (rh) {
+    const waiting = !!route?.item.on && !routeShows && !!hotspots;
+    rh.hidden = !waiting;
+    rh.textContent = !waiting ? '' : hotspots.selected.length ? 'Pick a trolled fish (wahoo, mahi, tuna, kings), or tap for wahoo' : 'Pick a fish first, or tap for wahoo';
+  }
+  $('#btn-savegpx').disabled = !routeShows;
   const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
-  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
+  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn', '#tm-anchor'].some(isOn));
   $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
   rail?.renderPins();
 }
@@ -629,8 +648,8 @@ async function setRouteTool(on, { pickFish = true } = {}) {
   if (on) {
     const before = viewState();
     route.item.setOn(true);
-    // the route follows the hot spots, so pick wahoo if no fish is picked yet
-    if (pickFish && hotspots && !hotspots.selected.length) {
+    // the route follows the hot spots, so pick wahoo if no trolled fish is showing yet
+    if (pickFish && hotspots && !(hotspots.item.on && hotspots.selected.some((id) => hotspots.isTrolled?.(id) ?? true))) {
       hotspots.toggleSpecies('wahoo', true);
       if (!hotspots.item.on) hotspots.item.setOn(true);
       buildPanel();
@@ -649,7 +668,8 @@ async function setRouteTool(on, { pickFish = true } = {}) {
   panel?.updateItem('route', { on: route.item.on });
   syncQuick();
 }
-$('#btn-route').addEventListener('click', () => setRouteTool(!route?.item.on));
+// "on" but waiting for a fish counts as off here: tapping it picks wahoo and draws the line
+$('#btn-route').addEventListener('click', () => setRouteTool(!route?.showing));
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
@@ -667,13 +687,13 @@ function closedHint(region, month) {
   return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
 }
 const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
-let panelRegion = null, panelMonth = null;
+let panelRegion = null, panelMonth = null, panelArea = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
 map.on('moveend', () => {
   if (!hotspots || !panel) return;
   const c = map.getCenter();
   const sa = hotspots.seasonAt(c.lng, c.lat);
-  if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
+  if (sa.region !== panelRegion || sa.month !== panelMonth || sa.areaName !== panelArea) buildPanel();
 });
 
 let panelSections = [];
@@ -700,7 +720,7 @@ function buildPanel() {
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
@@ -708,15 +728,19 @@ function buildPanel() {
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
-    panelRegion = seas.region; panelMonth = seas.month;
+    panelRegion = seas.region; panelMonth = seas.month; panelArea = seas.areaName;
     const rank = { peak: 0, fair: 1, off: 2 };
+    const nameOf = (it) => seas.names?.[it.id] || it.label; // local name, e.g. "White trout (sand seatrout)" in NE
+    // only fish people actually catch around the map center (rules regional_species);
+    // a fish that is switched on stays listed so it can be switched off
     const species = hotspots.speciesItems()
+      .filter((it) => seas.local?.[it.id] !== 0 || it.on)
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
-      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
+      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || nameOf(a.it).localeCompare(nameOf(b.it)))
       .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
       .map(({ it, status, closed }) => ({
         hint: closed ? closedHint(seas.region, seas.month) : undefined,
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
@@ -746,7 +770,7 @@ function buildPanel() {
     }
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
-      legend: `Good time to fish now in ${seas.regionName} (${MONTH_NAMES[seas.month - 1]})`,
+      legend: `Fish caught around ${seas.areaName || seas.regionName}. Good time to fish now (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
         { id: 'offshore_pelagic', label: 'Offshore blue water' },
         { id: 'reef_bottom', label: 'Reef / bottom' },
@@ -1036,7 +1060,7 @@ function railTools() {
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
       const txt = b.querySelector('.tm-txt');
       const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
-      return { id: b.id, label, icon: ico, on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
+      return { id: b.id, label, icon: ico, keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
     });
 }
 rail = initRail({
@@ -1062,6 +1086,18 @@ rail = initRail({
     showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
   },
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
+  showingFish: () => (hotspots?.item.on ? hotspots.selected : []),
+  fishName: (id) => { // local name where the map is (e.g. "White trout" in NE), else the common name
+    try { const c = map.getCenter(); const n = hotspots?.seasonAt(c.lng, c.lat)?.names?.[id]; if (n) return n; } catch { /* not ready */ }
+    return hotspots?.speciesName(id) || id;
+  },
+  switchFish: async (id) => {
+    if (!hotspots) return;
+    await hotspots.setSelected([id]);
+    hotspots.item.setOn(true);
+    buildPanel();
+    syncQuick();
+  },
 });
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
@@ -1123,6 +1159,8 @@ $('#btn-rules').addEventListener('click', async () => {
 // Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
 // the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
 mountThemeSwitch();
+// Auto Night: Night look after sunset at the map center, Day after sunrise (when the chosen look is Day)
+startAutoNight(() => { const c = map.getCenter(); return { lat: c.lat, lon: c.lng }; });
 document.addEventListener('themechange', () => { if (panel) buildPanel(); }); // legends follow the theme
 function appMapTheme() {
   const T = (day, night, sun = day) => ({ day, night, sun });
@@ -1143,23 +1181,33 @@ function appMapTheme() {
   };
 }
 
-// Keep screen on (Screen Wake Lock API)
+// Keep screen on (Screen Wake Lock API). GPS, Follow me, Go To and the anchor alarm also keep it on while they
+// run ("holds"); when they stop it goes back to what the Keep screen on switch says.
 let wakeLock = null;
 const wakeBtn = $('#btn-wake');
+const wakeHolds = new Set();
+const wakeWanted = () => !!settings.wake || wakeHolds.size > 0;
 async function applyWakeLock() {
-  wakeBtn.setAttribute('aria-pressed', String(!!settings.wake));
+  wakeBtn.setAttribute('aria-pressed', String(wakeWanted()));
   syncQuick();
   if (!('wakeLock' in navigator)) { wakeBtn.disabled = true; return; }
   try {
-    if (settings.wake && !wakeLock && document.visibilityState === 'visible') {
+    if (wakeWanted() && !wakeLock && document.visibilityState === 'visible') {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
-    } else if (!settings.wake && wakeLock) {
+    } else if (!wakeWanted() && wakeLock) {
       await wakeLock.release(); wakeLock = null;
     }
   } catch { /* denied, e.g. battery saver */ }
 }
-wakeBtn.addEventListener('click', () => { settings.wake = !settings.wake; saveSettings(); applyWakeLock(); });
+function holdWake(tag) { wakeHolds.add(tag); applyWakeLock(); }
+function releaseWake(tag) { if (wakeHolds.delete(tag)) applyWakeLock(); }
+// tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good.
+// Go To and the anchor alarm keep their holds: a dark screen there would hide a steer-back or a dragging anchor.
+wakeBtn.addEventListener('click', () => {
+  if (wakeWanted()) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
+  saveSettings(); applyWakeLock();
+});
 
 // Settings > Safety note: the start screen again (safety list, "Not for navigation", Terms link)
 $('#btn-safety').addEventListener('click', () => { closeMenus(); showSafetyNote({ force: true }); });
@@ -1231,7 +1279,21 @@ let lastFix = null;      // {lon, lat, t}
 let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
-$('#btn-gps').addEventListener('click', () => { followStartedGPS = false; return watchId === null ? startGPS() : stopGPS(); });
+$('#btn-gps').addEventListener('click', () => { followStartedGPS = false; gpsByTools = false; return watchId === null ? startGPS() : stopGPS(); });
+// Tools that need GPS (Go To, man overboard, anchor alarm) turn it on if it was off and back off when the last one stops
+const gpsHolds = new Set();
+let gpsByTools = false;
+function holdGPS(tag) {
+  gpsHolds.add(tag);
+  if (watchId === null) { startGPS(); gpsByTools = true; }
+}
+function releaseGPS(tag) {
+  if (!gpsHolds.delete(tag) || gpsHolds.size) return;
+  if (gpsByTools && !followStartedGPS && watchId !== null) stopGPS();
+  gpsByTools = false;
+}
+const fixListeners = new Set();
+let lastMotion = { kn: null, hdg: null };
 // tapping the position box while GPS is off turns it on
 $('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
 $('#btn-follow').addEventListener('click', () => {
@@ -1251,6 +1313,7 @@ function startGPS() {
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
+  holdWake('gps'); // web apps lose GPS when the screen sleeps
 }
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
@@ -1260,6 +1323,8 @@ function stopGPS() {
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
+  gpsByTools = false;
+  releaseWake('gps');
 }
 function onGpsError(err) {
   const msg = err.code === 1 ? 'GPS permission denied. Allow location for this site.' : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
@@ -1271,17 +1336,20 @@ function onFix(pos) {
   const now = pos.timestamp || Date.now();
   let kn = typeof speed === 'number' && !Number.isNaN(speed) ? speed * MS_TO_KN : null;
   let hdg = typeof heading === 'number' && !Number.isNaN(heading) ? heading : null;
-  // Some devices report no speed/heading: derive from the previous fix.
+  // Some devices report no speed/heading (often when slow or stopped): derive them from the last real
+  // movement, ignoring GPS jitter (a 10 m wobble in 1 s would otherwise read as ~19 kn).
+  let moved = true;
   if (lastFix) {
-    const dtH = (now - lastFix.t) / 3600000;
-    const dNm = distanceNM(lastFix, { lat, lon });
-    if (kn === null && dtH > 0) kn = dNm / dtH;
-    if (hdg === null && dNm > 0.005) hdg = bearingDeg(lastFix, { lat, lon });
+    const dtS = (now - lastFix.t) / 1000;
+    const dM = distanceNM(lastFix, { lat, lon }) * 1852;
+    moved = dtS >= 3 && dM > Math.max(15, 2 * (accuracy || 0));
+    if (kn === null) kn = moved ? (dM / 1852) / (dtS / 3600) : 0;
+    if (hdg === null && moved) hdg = bearingDeg(lastFix, { lat, lon });
   }
   if (kn !== null && kn < 0.8) hdg = null; // drifting: heading is noise
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
-  lastFix = { lon, lat, t: now };
+  if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
   myPosition = { lon, lat, acc: accuracy, t: now };
 
   const props = showHdg !== null ? { heading: showHdg } : {};
@@ -1295,10 +1363,23 @@ function onFix(pos) {
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
+  lastMotion = { kn, hdg: showHdg };
+  for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
 }
 if (settings.gps) startGPS();
+
+// On the water (js/onwater.js): Today card, Go To, man overboard, anchor alarm, share by link, first-run tips
+onWater = initOnWater({
+  map, getMyPosition: () => myPosition, getMotion: () => lastMotion,
+  onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
+  holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
+  getManifest: () => sat?.manifest || null,
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); togglePanel('info-sheet', false); },
+  onChange: syncQuick,
+  safetyShown,
+});
 
 function makeArrowImage() {
   const size = 72; // drawn at 2x
@@ -1356,7 +1437,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
   const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, last clear reading ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>`
-    : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
+    : map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
+      ? '<span class="muted">No satellite reading for this spot (clouds, land or data not loaded)</span>'
+      : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   let html = `<dl class="kv big">
@@ -1372,11 +1455,15 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   }
   html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
+  html += onWater?.cardButtonsHTML() || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
-  if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
-  if (myPosition) {
-    const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
-    html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
+  const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
+  if (wpt) {
+    html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
+    // a waypoint card always says how far it is, or how to get that
+    html += myPosition ? `<p class="wpt-from"><strong>${fromYou()}</strong></p>` : '<p class="small muted wpt-from">Turn on GPS for distance (tap the position box, top right).</p>';
+  } else if (myPosition) {
+    html += `<p class="small muted">${fromYou()}</p>`;
   }
   if (brk && breaks) html += breaks.describe(brk.properties, at);
   if (gs && gulfStream) html += gulfStream.describe(gs, at);
@@ -1395,6 +1482,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
+  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '' });
   $('#btn-catch-here')?.addEventListener('click', () => {
     const mark = structure?.properties?.name || wpt?.properties?.name || null;
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
@@ -1431,6 +1519,8 @@ function structureHTML(p) {
   const sources = parse(p.sources);
   const community = parse(p.community_notes);
   const extra = parse(p.additional_deployments);
+  // FWC writes an unknown month/day as "00/00/2015": show just the year then.
+  const deployDate = (v) => (typeof v === 'string' ? v.replace(/^00\/00\/(\d{4})$/, '$1').replace(/^(\d{2})\/00\/(\d{4})$/, '$1/$2') : v);
   const rows = [
     ['Type', typeInfo.label || p.structure_type],
     ['Category', CATEGORY_LABELS[p.category] || p.category],
@@ -1441,7 +1531,7 @@ function structureHTML(p) {
     ['Tonnage', p.tonnage],
     ['Vessel', p.vessel_type],
     ['Year sunk', p.year_sunk],
-    ['Deployed', p.deploy_date],
+    ['Deployed', deployDate(p.deploy_date)],
     ['Lat / Lon', p.lat_dm && p.lon_dm ? `${p.lat_dm}  ${p.lon_dm}` : null],
     ['County', p.county],
     ['Waters', p.jurisdiction],
@@ -1456,7 +1546,7 @@ function structureHTML(p) {
   if (p.description) html += `<p>${esc(p.description)}</p>`;
   if (p.history && !/^ENC /.test(p.history)) html += `<p class="small">${esc(p.history)}</p>`;
   html += `<dl class="kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
-  if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [x.deploy_date, x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
+  if (Array.isArray(extra) && extra.length) html += `<p class="small">Also deployed here: ${esc(extra.map((x) => (typeof x === 'object' ? [deployDate(x.deploy_date), x.material || x.description].filter(Boolean).join(' ') : x)).join('; '))}</p>`;
   if (typeInfo.about) html += `<p class="about"><strong>Why fish hold here:</strong> ${esc(typeInfo.about)}</p>`;
   if (Array.isArray(community) && community.length) {
     html += community.map((c) => (typeof c === 'object'
@@ -1485,6 +1575,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     document.body.appendChild(b);
   });
 }
+
+// Ask the browser to keep saved maps and data when storage runs low (offline use).
+navigator.storage?.persist?.().catch(() => {});
 
 // expose for debugging and later steps
 window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep };
