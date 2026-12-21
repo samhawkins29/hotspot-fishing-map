@@ -302,42 +302,82 @@ export function explainJoint(c) {
 // ---- Knot guides ("How to tie") ----
 const LINE_LIKE = new Set([...LINE_TYPES, 'bimini-loop']);
 const EYED = new Set(['hook', 'swivel', 'snap-swivel', 'three-way-swivel', 'lure', 'jig']);
-const isWire = (p) => p?.type === 'wire' && !/cable|multi[- ]?strand|stranded|7x7|49[- ]strand/i.test(`${p.label || ''} ${p.size || ''}`);
-// A knot the rig doesn't name ("Knot", "Hook knot (not specified)", no name at all)
-const GENERIC = /^(knot|hook knot|swivel knot|leader knot|leader-to-swivel knot|leader knot to swivel|line-to-leader knot)\b|not specified|not named/i;
+// Single-strand wire is haywired; cable (7-strand, 49-strand, coated) is crimped.
+const isWire = (p) => p?.type === 'wire' && (/single[- ]strand/i.test(`${p.label || ''} ${p.size || ''}`)
+  || !/cable|strand|7x7|49|multi|coated/i.test(`${p.label || ''} ${p.size || ''}`));
+const isCable = (p) => p?.type === 'wire' && !isWire(p);
+// A knot the rig doesn't name ("Knot", "Hook knot (not specified)", "Braid tied to snap swivel", no name at all)
+const GENERIC = /^(knot|hook knot|swivel knot|leader knot|leader-to-swivel knot|leader knot to swivel|line-to-leader knot)\b|not specified|not named|^(braid|line|leader|main line) tied to /i;
+const SLIDERS = new Set(['sinker', 'bead', 'float']);
+/** Heaviest lb test in a line part's size ("80-130 lb" -> 130), or null. */
+export function lineLb(p) {
+  if (!p || !LINE_TYPES.has(p.type) || !p.size) return null;
+  const m = [...String(p.size).matchAll(/(\d[\d,]*)\s*(?:-\s*(\d[\d,]*))?\s*lb/g)].map((x) => Number((x[2] || x[1]).replace(',', '')));
+  return m.length ? Math.max(...m) : null;
+}
+/** A line's lb test; an unsized line ("Backbone between swivels") takes it from the same kind of line above it. */
+function lbOf(line, up) {
+  const own = lineLb(line);
+  if (own) return own;
+  const same = (up || []).find((p) => p !== line && p?.type === line?.type && lineLb(p));
+  return same ? lineLb(same) : null;
+}
+/** The line a knot at this joint is tied in, looking past sliding sinkers, beads and floats. chain: nearest part first. */
+function lineAt(chain) {
+  for (const p of chain || []) { if (LINE_LIKE.has(p?.type)) return p; if (!SLIDERS.has(p?.type)) return null; }
+  return null;
+}
 
 /**
- * Which knot guide fits this connection? above/below are the parts it joins.
+ * Which knot guide fits this connection? above/below are the parts it joins; up/down (optional) are the parts above
+ * and below in order, nearest first, so a knot under a sliding sinker can see the line it is tied in.
  * Returns { knot, suggested } or null. suggested = the rig doesn't name the knot; this is one that works there.
  */
-export function knotFor(c, above, below) {
+export function knotFor(c, above, below, up = [above], down = [below]) {
   if (!KNOTS || !c || c.type === 'clip') return null;
   const get = (id) => KNOTS.find((k) => k.id === id) || null;
-  if (c.knot) { const k = get(c.knot); return k && { knot: k, suggested: false }; }
+  const pick = (id, suggested) => { const k = get(id); return k ? { knot: k, suggested } : null; };
+  if (c.knot) return pick(c.knot, false);
   const name = String(c.name || '').toLowerCase();
   let best = null, at = Infinity;
   if (name) for (const k of KNOTS) for (const m of k.match || []) { const i = name.indexOf(m); if (i >= 0 && i < at) { best = k; at = i; } }
   if (best) return { knot: best, suggested: false };
   if (name === 'tied in line') {
     const loop = [above, below].find((p) => p?.type === 'dropper-loop');
-    if (loop && !/floss/i.test(`${loop.label || ''} ${loop.notes || ''}`)) return { knot: get('dropper-loop'), suggested: false };
+    if (loop && !/floss/i.test(`${loop.label || ''} ${loop.notes || ''}`)) return pick('dropper-loop', false);
   }
-  if (c.type === 'crimp') { const k = get('crimp'); return k && { knot: k, suggested: !name }; }
+  if (c.type === 'crimp') return pick('crimp', !name);
   if (c.type !== 'knot' || (name && !GENERIC.test(name))) return null;
-  // Unnamed knot: single-strand wire gets a haywire twist; two lines get a uni-to-uni; anything else (hook, swivel,
-  // lure, sinker eye) a uni knot, the one knot FWC names as good for braid and that works in mono and fluorocarbon.
-  // Mono or braid to wire has no drawn guide (that is an Albright), so nothing is suggested there. Wire gets a haywire
-  // only to a hook, swivel, lure or jig eye.
-  // A dropper loop is itself the knot (its row above opens the dropper loop guide); how the hook goes on varies.
+  // Unnamed knot. A dropper loop is itself the knot (its own row opens that guide), and how the hook goes on varies.
   if ([above, below].some((p) => p?.type === 'dropper-loop')) return null;
-  const wa = isWire(above), wb = isWire(below);
-  if (wa || wb) {
-    if (!EYED.has((wa ? below : above)?.type)) return null;
-    const k = get('haywire-twist'); return k && { knot: k, suggested: true };
+  const lu = lineAt(up), ld = lineAt(down);
+  // Wire: single-strand gets a haywire twist, cable a crimp, but only at a hook, swivel, lure or jig eye. Mono or braid
+  // to wire is an Albright (no drawing yet), so nothing is suggested there.
+  const wire = [above, below].find((p) => p?.type === 'wire');
+  if (wire) {
+    const other = wire === above ? below : above;
+    if (!EYED.has(other?.type)) return null;
+    return pick(isWire(wire) ? 'haywire-twist' : 'crimp', true);
   }
-  if ([above, below].some((p) => p?.type === 'wire')) return null;   // cable: crimped, not knotted
-  const k = get(LINE_LIKE.has(above?.type) && LINE_LIKE.has(below?.type) ? 'uni-to-uni' : 'uni-knot');
-  return k && { knot: k, suggested: true };
+  // Two lines (also through a sliding float, bead or sinker): braid to a mono or fluoro leader gets an FG knot; mono to
+  // a leader up to 60 lb and no more than 2.5x the main line gets a uni-to-uni. Bigger jumps want a swivel, wind-on or
+  // Bimini and Albright: nothing suggested.
+  const ea = LINE_LIKE.has(above?.type) ? above : SLIDERS.has(above?.type) ? lu : null;
+  const eb = LINE_LIKE.has(below?.type) ? below : SLIDERS.has(below?.type) ? ld : null;
+  if (ea && eb) {
+    if (ea.type === 'braid' && (eb.type === 'mono' || eb.type === 'fluoro')) return pick('fg-knot', true);
+    if (ea.type === 'bimini-loop' || eb.type === 'bimini-loop') return null;
+    const a = lbOf(ea, up), b = lbOf(eb, up);
+    if (a && b && Math.max(a, b) <= 60 && Math.max(a, b) / Math.min(a, b) <= 2.5) return pick('uni-to-uni', true);
+    return null;
+  }
+  // Line to an eye (hook, swivel, lure, sinker): a uni knot, the knot FWC names as good for braid that works in mono
+  // and fluoro too. Heavy mono or fluoro (100 lb and up) is usually crimped instead, as is any line from 150 lb.
+  const line = lu || ld;
+  if (!line) return null;
+  const lb = lbOf(line, up);
+  if (lb && (lb >= 150 || (lb >= 100 && line.type !== 'braid'))) return pick('crimp', true);
+  return pick('uni-knot', true);
 }
 
 const KC = { a: 'rk-a', b: 'rk-b', w: 'rk-w' };
@@ -388,13 +428,15 @@ export function knotStepSVG(knot, i) {
   return `<svg class="rk-svg" viewBox="0 0 200 200" role="img" aria-label="${esc(knot.name)}, step ${i + 1}"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="rk-arrow-solid"/></marker></defs>${(st.art || []).map((p) => knotPiece(p, mk)).join('')}</svg>`;
 }
 /** The "How to tie" fold-out for a knot guide. */
-function tieHTML(f) {
+function tieHTML(f, onCable) {
   const k = f.knot;
   const steps = k.steps.map((st, i) => `<li><div class="rk-pic">${knotStepSVG(k, i)}</div><p><b>${i + 1}.</b> ${esc(st.text)}</p></li>`).join('');
   const src = (k.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ');
-  return `<details class="ra-tie"><summary>How to tie${f.suggested ? ' (one that works here)' : ''}: ${esc(k.name)} <span class="ra-tie-n">(${k.steps.length} steps)</span></summary>
+  const wireOnly = k.kind === 'wire';
+  return `<details class="ra-howto"><summary>How to tie${f.suggested ? ' (one that works here)' : ''}: ${esc(k.name)} <span class="ra-howto-n">(${k.steps.length} steps)</span></summary>
     ${f.suggested ? `<p class="ra-note">The rig doesn't name this knot. The ${esc(k.name.toLowerCase())} is a common, reliable choice for this joint; use the one you trust.</p>` : ''}
-    <p class="rk-key"><span class="rk-key-a">Main line</span><span class="rk-key-b">Tag end or leader</span></p>
+    ${k.id === 'crimp' && onCable ? '<p class="ra-tip">On cable, trim the tag close instead of melting it; the melting step is for mono and fluorocarbon.</p>' : ''}
+    ${wireOnly ? '' : '<p class="rk-key"><span class="rk-key-a">Main line</span><span class="rk-key-b">Tag end or leader</span></p>'}
     <ol class="ra-steps">${steps}</ol>
     ${k.note ? `<p class="ra-tip">${esc(k.note)}</p>` : ''}
     <p class="ra-src">Drawings from the Rig Book. Sources: ${src}</p></details>`;
@@ -416,11 +458,13 @@ function rowsOf(rig) {
   const rows = [];
   const parts = rig.parts || [], cons = rig.connections || [];
   parts.forEach((p, i) => {
-    if (i > 0) rows.push({ kind: 'joint', c: cons[i - 1] || null, col: 'main', above: parts[i - 1], below: p, id: `j${i - 1}` });
+    if (i > 0) rows.push({ kind: 'joint', c: cons[i - 1] || null, col: 'main', above: parts[i - 1], below: p, id: `j${i - 1}`,
+      up: parts.slice(0, i).reverse(), down: parts.slice(i) });
     rows.push({ kind: 'part', p, col: 'main', last: i === parts.length - 1, id: `p${i}`, n: String(i + 1) });
     const br = p.branch?.parts || [];
     br.forEach((bp, j) => {
-      rows.push({ kind: 'joint', c: p.branch.connections?.[j] || null, col: 'branch', above: j ? br[j - 1] : p, below: bp, id: `j${i}-${j}`, first: j === 0 });
+      rows.push({ kind: 'joint', c: p.branch.connections?.[j] || null, col: 'branch', above: j ? br[j - 1] : p, below: bp, id: `j${i}-${j}`, first: j === 0,
+        up: [...br.slice(0, j).reverse(), p], down: br.slice(j) });
       rows.push({ kind: 'part', p: bp, col: 'branch', last: j === br.length - 1, id: `p${i}-${j}`, n: `${i + 1}${String.fromCharCode(97 + j)}` });
     });
   });
@@ -528,7 +572,7 @@ function cardHTML(entry, idx) {
       ${r.c?.notes ? `<p class="ra-note">${esc(r.c.notes)}</p>` : ''}
       ${e.tip ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
       ${srcLinks(e.src)}
-      ${(() => { const f = knotFor(r.c, r.above, r.below); return f ? tieHTML(f) : ''; })()}`;
+      ${(() => { const f = knotFor(r.c, r.above, r.below, r.up, r.down); return f ? tieHTML(f, [r.above, r.below].some(isCable)) : ''; })()}`;
   } else {
     const p = r.p, e = explainPart(p);
     const bits = [p.size, p.length].filter(Boolean);

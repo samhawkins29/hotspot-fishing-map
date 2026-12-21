@@ -14,9 +14,9 @@
 // - no size, bag or season limits in the part text
 // - knot guides (data/rig-knots.json): each has steps with drawings and sources, every piece kind is drawable,
 //   every step draws; named knots/crimps in the rigs open the right guide; clips never get one; a suggested guide for
-//   an unnamed knot is never a line-to-line knot at a hook or a knot on cable
+//   an unnamed knot fits the joint: no haywire on cable, no uni on heavy mono (crimp), no uni-to-uni across a big jump
 import { readFileSync } from 'node:fs';
-import { rigArtHTML, setRigParts, setRigKnots, knotFor, knotStepSVG, explainPart, explainJoint, hookScale } from '../js/rig-art.js';
+import { rigArtHTML, setRigParts, setRigKnots, knotFor, knotStepSVG, lineLb, explainPart, explainJoint, hookScale } from '../js/rig-art.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const tackle = read('data/tackle.json');
@@ -183,24 +183,45 @@ for (const k of knotsData.knots) {
 }
 // every joint in every drawing: what guide opens, and is it sensible?
 const kcount = {}; let tieNamed = 0, tieSuggested = 0, joints = 0;
-const NAMED_EXPECT = [[/bimini/i, 'bimini-twist'], [/haywire/i, 'haywire-twist'], [/\bfg knot/i, 'fg-knot'], [/palomar/i, 'palomar'], [/snell/i, 'snell'], [/dropper loop/i, 'dropper-loop']];
+const NAMED_EXPECT = [[/bimini/i, 'bimini-twist'], [/haywire/i, 'haywire-twist'], [/\bfg knot/i, 'fg-knot'], [/palomar/i, 'palomar'],
+  [/snell/i, 'snell'], [/dropper loop/i, 'dropper-loop'], [/uni[- ]to[- ]uni|double uni/i, 'uni-to-uni'], [/surgeon/i, 'surgeons-loop'],
+  [/clinch/i, 'improved-clinch'], [/trilene/i, 'trilene'], [/no[- ]name|bristol/i, 'no-name'], [/\bpr knot/i, 'pr-knot'], [/crimp/i, 'crimp']];
+const CABLE = /cable|strand|7x7|49|multi|coated/i;
+const cable = (p) => p?.type === 'wire' && CABLE.test(`${p.label || ''} ${p.size || ''}`) && !/single[- ]strand/i.test(`${p.label || ''} ${p.size || ''}`);
+const SLIDE = new Set(['sinker', 'bead', 'float']);
+const lineIn = (chain) => { for (const p of chain) { if (LINES.has(p?.type) || p?.type === 'bimini-loop') return p; if (!SLIDE.has(p?.type)) return null; } return null; };
 const knotWalk = (ps, cs, at, isBranch = false) => {
   cs.forEach((c, i) => {
     joints++;
-    const f = knotFor(c, ps[i], ps[i + 1]);
+    // a branch's chain upward ends at the part it hangs from (ps[0])
+    const up = ps.slice(0, i + 1).reverse(), down = ps.slice(i + 1);
+    const f = knotFor(c, ps[i], ps[i + 1], up, down);
     if (c?.type === 'clip' && f) fail(`${at} joint ${i}: a clip got a knot guide`);
     if (!f) return;
     kcount[f.knot.id] = (kcount[f.knot.id] || 0) + 1;
+    const pair = [ps[i], ps[i + 1]];
+    if (f.knot.id === 'haywire-twist' && pair.some(cable)) fail(`${at} joint ${i}: haywire twist on cable`);
     if (f.suggested) {
       tieSuggested++;
-      const lines = [ps[i], ps[i + 1]].filter((p) => LINES.has(p?.type) || p?.type === 'bimini-loop').length;
-      if (f.knot.id === 'uni-to-uni' && lines < 2) fail(`${at} joint ${i}: line-to-line knot suggested where one side is not a line`);
-      if ([ps[i], ps[i + 1]].some((p) => p?.type === 'dropper-loop')) fail(`${at} joint ${i}: guide suggested at a dropper loop`);
+      const lines = pair.filter((p) => LINES.has(p?.type) || p?.type === 'bimini-loop').length;
+      if (pair.some((p) => p?.type === 'dropper-loop')) fail(`${at} joint ${i}: guide suggested at a dropper loop`);
+      if (['uni-to-uni', 'fg-knot'].includes(f.knot.id) && lines < 2 && !pair.some((p) => SLIDE.has(p?.type))) fail(`${at} joint ${i}: line-to-line knot suggested where one side is not a line`);
       if (f.knot.id === 'uni-knot' && lines === 2) fail(`${at} joint ${i}: hook knot suggested between two lines`);
-      if (f.knot.id !== 'crimp' && f.knot.id !== 'haywire-twist' && [ps[i], ps[i + 1]].some((p) => p?.type === 'wire')) fail(`${at} joint ${i}: knot suggested on wire`);
+      if (!['crimp', 'haywire-twist'].includes(f.knot.id) && pair.some((p) => p?.type === 'wire')) fail(`${at} joint ${i}: knot suggested on wire`);
+      if (f.knot.id === 'crimp' && pair.some((p) => p?.type === 'wire' && !cable(p))) fail(`${at} joint ${i}: crimp suggested on single-strand wire`);
+      const lbOf = (l) => lineLb(l) || lineLb(up.find((p) => p !== l && p?.type === l?.type && lineLb(p)));
+      const ln = lineIn(up) || lineIn(down), lb = ln && lbOf(ln);
+      if (f.knot.id === 'uni-knot' && lb && (lb >= 150 || (lb >= 100 && ln.type !== 'braid'))) fail(`${at} joint ${i}: uni knot suggested on ${lb} lb ${ln.type} (crimp it)`);
+      if (f.knot.id === 'uni-to-uni') {
+        const ea = LINES.has(ps[i]?.type) ? ps[i] : lineIn(up), eb = LINES.has(ps[i + 1]?.type) ? ps[i + 1] : lineIn(down);
+        const a = ea && lbOf(ea), b = eb && lbOf(eb);
+        if (!a || !b || Math.max(a, b) > 60 || Math.max(a, b) / Math.min(a, b) > 2.5) fail(`${at} joint ${i}: uni-to-uni suggested between ${a} and ${b} lb`);
+      }
     } else {
       tieNamed++;
-      for (const [re, id] of NAMED_EXPECT) if (re.test(c?.name || '') && !/\(or /i.test(c.name) && f.knot.id !== id && c.name.search(re) === 0) fail(`${at} joint ${i}: "${c.name}" opened ${f.knot.id}`);
+      // the knot word that comes first in the name must open its guide
+      const hits = NAMED_EXPECT.map(([re, id]) => [c?.name?.search(re) ?? -1, id]).filter(([pos]) => pos >= 0).sort((x, y) => x[0] - y[0]);
+      if (hits.length && f.knot.id !== hits[0][1]) fail(`${at} joint ${i}: "${c.name}" opened ${f.knot.id}, expected ${hits[0][1]}`);
     }
   });
   // a branch's first connection joins the part it hangs from to the branch's first part

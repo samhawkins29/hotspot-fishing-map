@@ -132,9 +132,13 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   picked the way the Rig Book picks it (`knotFor` in `js/rig-art.js`): a named knot (or its earliest match word, so
   "FG knot (or PR knot)" opens the FG knot), "tied in line" next to a dropper loop, and an unnamed crimp opens the
   crimp guide. Clips, snaps and split rings never get one. Where the rig doesn't name the knot, the card offers one
-  that works there and says so: a haywire twist for single-strand wire to a hook, swivel, lure or jig eye, a
-  uni-to-uni between two lines, and a uni knot to anything with an eye. Nothing is suggested at a dropper loop (the
-  loop is the knot), on cable (crimped), or for mono or braid to wire (an Albright; no drawing yet). Drawing colors
+  that works there and says so. Single-strand wire to a hook, swivel, lure or jig eye gets a haywire twist, and cable
+  (seven-strand, 49-strand, coated) gets a crimp. Line to an eye gets a uni knot, or a crimp on mono or fluorocarbon
+  from 100 lb and any line from 150 lb (an unsized line takes the test of the same kind of line above it). Braid to a
+  mono or fluoro leader gets an FG knot. Two lines get a uni-to-uni only up to 60 lb and no more than 2.5 times apart.
+  Nothing is suggested at a dropper loop (the loop is the knot), for mono or braid to wire (an Albright; no drawing
+  yet) or across a big size jump (swivel, wind-on or Bimini territory). The crimp guide on cable adds "trim the tag,
+  don't melt it". Drawing colors
   use the `--ra-*` theme tokens (main line = mono color, tag end or leader = braid color). The check makes sure every
   step draws, every knot has https sources, clips never get a guide and no suggestion lands somewhere it doesn't fit.
 
