@@ -288,6 +288,26 @@ export function initSatellite(map, opts = {}) {
     if (map.getLayer('sat-filled-label')) map.setPaintProperty('sat-filled-label', 'text-opacity', layerState.filled.opacity);
   }
 
+  // Which past days are saved on this device, so the date chips can grey out the rest when offline.
+  let savedDays = null;
+  let dayNote = '';
+  async function checkSaved() {
+    if (!state.manifest || typeof caches === 'undefined') return;
+    const p = products();
+    const out = new Set();
+    for (const d of dates()) {
+      const files = ['sst_pass', 'sst_blend'].map((id) => (p[id]?.items || []).find((x) => x.date === d)?.file).filter(Boolean);
+      for (const f of files) {
+        if (await caches.match(new URL(BASE + f, location.href).href, { ignoreSearch: true }).catch(() => null)) { out.add(d); break; }
+      }
+    }
+    const changed = !savedDays || savedDays.size !== out.size || [...out].some((d) => !savedDays.has(d));
+    savedDays = out;
+    if (changed) refreshUI();
+  }
+  window.addEventListener('offline', () => { checkSaved(); refreshUI(); });
+  window.addEventListener('online', () => refreshUI());
+
   let loadSeq = 0;
   async function loadView({ keepRange = false } = {}) {
     if (!state.manifest) return;
@@ -308,6 +328,12 @@ export function initSatellite(map, opts = {}) {
       await renderOutline();
     } catch (e) {
       console.warn('satellite load failed', e);
+      // a past day that isn't saved on this device (offline or weak signal): go back to the latest
+      if (seq === loadSeq && state.choice !== 'latest') {
+        dayNote = `${fmtDay(state.choice)} isn't saved on this device, so the latest is shown.`;
+        state.choice = 'latest'; save();
+        return loadView({ keepRange });
+      }
     }
     // weedlines on their own so an SST/chlorophyll failure never hides them (and vice versa)
     const sargItem = pickSarg();
@@ -317,6 +343,7 @@ export function initSatellite(map, opts = {}) {
     state.sarg = sarg;
     renderSarg();
     refreshUI();
+    checkSaved();
   }
 
   // ---------- manifest / auto refresh ----------
@@ -434,8 +461,15 @@ export function initSatellite(map, opts = {}) {
   function controlsHTML(note) {
     if (!state.manifest) return `<p class="sat-note">${esc(note || 'Loading satellite data…')}</p>`;
     const ds = dates();
+    // offline: days that aren't saved on this device are greyed out (they can't load)
+    const off = (d) => typeof navigator !== 'undefined' && navigator.onLine === false && savedDays && !savedDays.has(d) && state.choice !== d;
+    const anyOff = ds.some(off);
     const chips = [`<button class="sat-chip" data-choice="latest" aria-pressed="${state.choice === 'latest'}">Latest</button>`]
-      .concat(ds.map((d) => `<button class="sat-chip" data-choice="${d}" aria-pressed="${state.choice === d}">${esc(fmtDay(d))}</button>`)).join('');
+      .concat(ds.map((d) => off(d)
+        ? `<button class="sat-chip sat-chip-off" data-choice="${d}" aria-pressed="false" disabled title="Not saved on this device">${esc(fmtDay(d))}</button>`
+        : `<button class="sat-chip" data-choice="${d}" aria-pressed="${state.choice === d}">${esc(fmtDay(d))}</button>`)).join('');
+    const offNote = dayNote || anyOff
+      ? `<p class="sat-note">${esc(dayNote)}${dayNote && anyOff ? ' ' : ''}${anyOff ? 'Grey days aren\'t saved on this device. Next time you have signal, save them with Tools &gt; Download this area.' : ''}</p>` : '';
     const p = products();
     const hasPass = (p.sst_pass?.items || []).some((x) => x.date === state.choice);
     const hasBlend = (p.sst_blend?.items || []).some((x) => x.date === state.choice);
@@ -474,6 +508,7 @@ export function initSatellite(map, opts = {}) {
         : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDays(sp.from_date, sp.date))}. Only big mats in 68°F+ water show (${esc(sp.clear_pct ?? '?')}% of the water was clear). Mostly April to October.`}</p>` : '';
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
+      ${offNote}
       ${dailyToggle}
       ${layerState.sst.on ? sstLegend : ''}
       ${chlLegend}
@@ -483,6 +518,7 @@ export function initSatellite(map, opts = {}) {
 
   function wire(el) {
     el.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+      dayNote = '';
       state.choice = b.dataset.choice; save(); loadView(); opts.onChange?.('choice');
     }));
     el.querySelectorAll('[data-daily]').forEach((b) => b.addEventListener('click', () => {

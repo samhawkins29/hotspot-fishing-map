@@ -114,7 +114,14 @@ Narrow charted channels (like the ICW land cut at Palm Valley) and charted river
 
 Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or oysters are mapped there; Big Bend chart depths are coarse; mangrove maps stop north of about 29.9° N; no tide input yet.
 
-Coming next: draw-a-box offline download and install steps (step 4).
+## Offline
+
+Works with no signal once data is saved. **Tools > Download this area** saves the NOAA chart for the map on screen
+or a box you draw (Normal detail to zoom 12, or Close-in to zoom 13) plus all 7 days of water temp and water color,
+shows the size first, and lists saved areas with date and size. Hard bottom, fish havens, inshore spots, guides and
+the newest satellite pictures save by themselves after the app opens with signal. With weak signal the app uses saved
+copies after a few seconds instead of waiting. An Offline badge shows when there's no connection, and features that
+need internet say so. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## Written score modifiers
 

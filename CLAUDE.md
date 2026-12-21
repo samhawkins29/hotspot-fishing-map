@@ -47,6 +47,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
+| [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
 | [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip |
@@ -63,7 +64,7 @@ index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA mani
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rigbook-diagram.js (generated from the Rig Book), guides.js (Tools > Guides)
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), offline.js (Tools > Download this area, offline pack, Offline badge), rigbook-diagram.js (generated from the Rig Book), guides.js (Tools > Guides)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
@@ -88,12 +89,14 @@ node dev/trip-check.mjs                         # float plan message and boat ch
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
 node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
 node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
+node dev/offline-check.mjs                      # every data file saved for offline, area download tile addresses
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # re-grade all tips (if either tips file changed)
 ```
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.
 - Bump `VERSION` in `sw.js` when shell files change, and add new shell files to `SHELL_FILES`, or the tablet keeps old code.
+  A new data file the app loads goes in `CORE_DATA` (sw.js) or `PACK_STATIC` (js/offline.js), or it won't work offline.
 - If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 - If GPS or data handling changes, update the privacy section of `terms.html`.
 - If you changed a fish's rules, run `python3 -I tools/build_species_docs.py` and commit `docs/species/`. Put what you

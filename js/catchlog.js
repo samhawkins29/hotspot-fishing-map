@@ -287,6 +287,7 @@ export function initCatchLog(map, opts = {}) {
         <label class="cl-field">Your name on shared catches<input id="cl-angler" value="${esc(angler())}" placeholder="e.g. Samuel" autocomplete="name"></label>
         <button class="wide-btn" data-catch="share">${canShare ? 'Send to our catch log' : 'Save file for our catch log'}</button>
         <div class="cl-row"><button class="cl-small" data-catch="csv">Save spreadsheet (CSV)</button><button class="cl-small" data-catch="gpx">Save waypoints (GPX)</button></div>
+        ${navigator.onLine === false ? '<p class="small" role="note">You\'re offline. Catches are saved on this device. Sending them to the shared folder needs signal, so send them when you\'re back in range.</p>' : ''}
         <p class="small muted">Catches stay on this device until you send or save them. Send it to the shared Google Drive folder (pick Drive in the share list). It holds every catch with its spot and conditions, so we can check the hot spots against real fish.</p>
       </div>` : '<p class="muted">No catches yet. Tap “Log a catch” when a fish hits.</p>'}
       <ul class="cl-list">${items}</ul>`);

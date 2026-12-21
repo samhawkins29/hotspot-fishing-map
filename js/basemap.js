@@ -41,7 +41,8 @@ export function latestFullDay(now = new Date()) {
 async function firstThatLoads(urls) {
   for (const u of urls) {
     try {
-      const res = await fetch(fill(u), { mode: 'cors' });
+      // weak signal: don't hang the base map on a server check
+      const res = await fetch(fill(u), { mode: 'cors', signal: AbortSignal.timeout?.(5000) });
       if (res.ok && (res.headers.get('content-type') || '').startsWith('image/')) return u;
     } catch { /* try the next one */ }
   }

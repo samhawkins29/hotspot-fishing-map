@@ -1,6 +1,10 @@
 // Service worker: keeps the app and its data working offline.
-// Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v49-tightlayers-1';
+// Data files: network first, but if the network has not answered in NET_WAIT_MS and a saved copy exists,
+// the saved copy is used (weak signal offshore used to leave the map empty for a minute or more).
+// "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
+// js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
+// in the background after the app opens with signal, through networkFirst() below.
+const VERSION = 'v50-offline-3';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -8,6 +12,7 @@ const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
 const MAX_IMAGERY_TILES = 3000;
+const NET_WAIT_MS = 3500; // weak signal: use the saved copy after this long
 const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
 
 const SHELL_FILES = [
@@ -70,6 +75,8 @@ const SHELL_FILES = [
   'js/guides.js',
   'css/guides.css',
   'js/watermask.js',
+  'js/offline.js',
+  'css/offline.css',
   'css/hotspots.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
@@ -155,6 +162,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // "Download this area" fetches tiles itself with cache: 'no-store' and saves them in its own area-* cache;
+  // let those go straight to the network so they don't also fill (and trim) the viewed-tiles cache.
+  if (req.cache === 'no-store' && url.origin !== self.location.origin) return;
   if (url.hostname === 'gis.charttools.noaa.gov') {
     event.respondWith(chartTile(req));
     return;
@@ -177,16 +187,42 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(staleWhileRevalidate(req, SHELL));
 });
 
+// After one slow answer, the next requests use saved copies right away for a while (each one would
+// otherwise wait NET_WAIT_MS again), still refreshing them in the background.
+let slowUntil = 0;
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) cache.put(req, res.clone());
+  const saved = () => cache.match(req, { ignoreSearch: true });
+  const started = Date.now();
+  const net = fetch(req, { cache: 'no-cache' }).then((res) => {
+    if (res.ok) cache.put(req, res.clone()).catch(() => {});
+    if (Date.now() - started < NET_WAIT_MS) slowUntil = 0; // signal is back
     return res;
+  });
+  if (Date.now() < slowUntil) {
+    const hit = await saved();
+    if (hit) { net.catch(() => {}); return hit; }
+  }
+  // Weak signal: if the network is slow and there is a saved copy, use it. The download keeps going
+  // in the background and refreshes the saved copy for next time.
+  let timer;
+  const slow = new Promise((resolve) => { timer = setTimeout(resolve, NET_WAIT_MS, 'slow'); });
+  try {
+    const first = await Promise.race([net, slow]);
+    if (first === 'slow') slowUntil = Date.now() + 30000;
+    if (first !== 'slow') {
+      if (first.ok) return first;
+      return (await saved()) || first; // server error: the saved copy beats an error page
+    }
+    const hit = await saved();
+    if (hit) { net.catch(() => {}); return hit; }
+    return await net; // nothing saved: wait for the network after all
   } catch (e) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    const hit = await saved();
     if (hit) return hit;
     throw e;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
