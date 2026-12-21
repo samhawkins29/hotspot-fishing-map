@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "674dd4c",
+  "commit": "7ab5730",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book by tools/import_rigbook.py. Edit rigs in the Rig Book, then re-run the import.",
@@ -476,10 +476,9 @@
       },
       {
        "type": "lure",
-       "label": "Chugger or Ilander skirt",
+       "label": "Chugger or Ilander skirt (optional)",
        "size": null,
-       "why": "Protects the ballyhoo's head and adds color and a smoke trail so the bait swims longer and draws strikes.",
-       "notes": "Leader is pushed through the skirt's hole; skirt sits over the ballyhoo's head. Skirt size not given."
+       "why": "Protects the ballyhoo's head and adds color and a smoke trail so the bait swims longer and draws strikes."
       },
       {
        "type": "sinker",
@@ -3985,7 +3984,7 @@
     {
      "type": "snap-swivel",
      "label": "Ball-bearing snap swivel",
-     "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+     "size": "Rated above 200 lb, e.g. Mustad DLT08 #8 snap swivel (240 lb)",
      "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
      "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
      "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
@@ -4204,7 +4203,7 @@
       {
        "type": "snap-swivel",
        "label": "Ball-bearing snap swivel",
-       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "size": "Rated above 200 lb, e.g. Mustad DLT08 #8 snap swivel (240 lb)",
        "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
        "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
        "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
@@ -4398,7 +4397,7 @@
       {
        "type": "snap-swivel",
        "label": "Ball-bearing snap swivel",
-       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "size": "Rated above 200 lb, e.g. Mustad DLT08 #8 snap swivel (240 lb)",
        "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
        "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
        "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
@@ -4590,7 +4589,7 @@
       {
        "type": "snap-swivel",
        "label": "Ball-bearing snap swivel",
-       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "size": "Rated above 200 lb, e.g. Mustad DLT08 #8 snap swivel (240 lb)",
        "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
        "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
        "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
@@ -4782,7 +4781,7 @@
       },
       {
        "type": "snap-swivel",
-       "label": "Ball-bearing snap swivel",
+       "label": "Swivel at the top of the rig (SWS)",
        "size": "250 lb",
        "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
        "notes": "SWS blueline rig: 250 lb swivel at the top of the rig.",
@@ -6643,8 +6642,8 @@
       },
       {
        "type": "knot",
-       "name": "Clinch knot",
-       "notes": "Leader to cork bottom (Salt Strong)."
+       "name": null,
+       "notes": "Neither source names the knot for a heavy leader; the clinch knot in the light versions isn't a good choice at 60-80 lb."
       },
       {
        "type": "loop",
@@ -6695,7 +6694,7 @@
     {
      "type": "swivel",
      "label": "Barrel swivel",
-     "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+     "size": "Rated above 50 lb, e.g. SPRO Power Swivel #7 (75 lb)",
      "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
      "notes": "Swivel joins main line and leader; size not given by Gray. Woodward (SF) uses an 80 lb barrel swivel on his short-leader rig.",
      "sizeFrom": "chart"
@@ -6780,7 +6779,7 @@
       {
        "type": "swivel",
        "label": "Barrel swivel",
-       "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+       "size": "Rated above 50 lb, e.g. SPRO Power Swivel #7 (75 lb)",
        "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
        "notes": "Swivel joins main line and leader; size not given by Gray. Woodward (SF) uses an 80 lb barrel swivel on his short-leader rig.",
        "sizeFrom": "chart"
@@ -6827,7 +6826,7 @@
     {
      "id": "gray",
      "label": "Capt. Charlie Gray",
-     "for": "Capt. Charlie Gray (Dauphin Island, nearshore drop-offs 6-20 ft): 30-50 lb braid, 2-4 oz egg sinker, 3-4 ft of 30-40 lb fluoro, circle hook with a small blue crab.",
+     "for": "Capt. Charlie Gray (Dauphin Island, nearshore drop-offs 6-20 ft): 30-50 lb braid, 2-4 oz egg sinker, 3-4 ft of 30-40 lb fluoro, circle hook with a small blue crab 3-5 in across. He gives no hook size or swivel; the swivel is matched from the chart.",
      "parts": [
       {
        "type": "braid",
@@ -6845,7 +6844,7 @@
       {
        "type": "swivel",
        "label": "Barrel swivel",
-       "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+       "size": "Rated above 50 lb, e.g. SPRO Power Swivel #7 (75 lb)",
        "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
        "notes": "Swivel joins main line and leader; size not given by Gray. Woodward (SF) uses an 80 lb barrel swivel on his short-leader rig.",
        "sizeFrom": "chart"
@@ -6860,9 +6859,8 @@
       {
        "type": "hook",
        "label": "Circle hook + blue crab",
-       "size": "3/0-7/0",
+       "size": null,
        "why": "Circle hook sets in the corner of the mouth; Gray says crabs draw fewer sharks and jacks than finfish baits.",
-       "notes": "Small blue crabs 3-5 in across the shell (Gray). Woodward: mid-wire, non-stainless inline circle with at least 1/2 in gap.",
        "whySource": "https://www.saltwatersportsman.com/?p=53774"
       }
      ],
@@ -6892,7 +6890,7 @@
     {
      "id": "woodward",
      "label": "Short leader (Woodward)",
-     "for": "Woodward (Sport Fishing): 10 in of 80 lb mono, sinker within 6 in of the hook to cut gut-hooking and line wraps, 3-6 oz, 80 lb barrel swivel, non-stainless inline circle with at least 1/2 in gap. He gives no main line or hook number.",
+     "for": "Woodward (Sport Fishing): a short 10 in leader of 80 lb mono, which keeps the sinker close to the hook to cut gut-hooking and line wraps; 3-6 oz, 80 lb barrel swivel, non-stainless inline circle with at least 1/2 in gap. He gives no main line or hook number.",
      "parts": [
       {
        "type": "braid",
@@ -7201,8 +7199,8 @@
     },
     {
      "id": "structure",
-     "label": "Heavy structure (Florida Sportsman)",
-     "for": "Florida Sportsman for heavy structure: 20 lb braid, 12-18 in of 20 lb fluoro on a Carolina rig, 1/0 short-shank hook for fiddlers (1/0-2/0 for shrimp).",
+     "label": "Heavy structure (Florida Sportsman, combined)",
+     "for": "Two Florida Sportsman pieces: 20 lb braid and 20 lb fluoro for heavy structure, plus Catch More Big Sheepshead's 12-18 in Carolina leader and 1/0 short-shank hook for fiddlers (1/0-2/0 for shrimp).",
      "parts": [
       {
        "type": "braid",
@@ -7268,7 +7266,7 @@
     {
      "id": "saltstrong",
      "label": "Salt Strong (combined)",
-     "for": "Salt Strong: 15-30 lb mono leader and a #1 live-bait hook. It gives no main line or leader length; the swivel is matched from the chart.",
+     "for": "Salt Strong (Acevedo): 15-30 lb mono leader, a #1 live-bait hook tied with a Trilene knot, and a split shot instead of an egg sinker and swivel. It gives no main line, weight or leader length.",
      "parts": [
       {
        "type": "braid",
@@ -7279,18 +7277,16 @@
       },
       {
        "type": "sinker",
-       "label": "Small egg sinker",
+       "label": "Split shot (Salt Strong)",
        "size": null,
        "why": "Just enough weight to reach bottom without spooking fish.",
-       "notes": "Only 'just enough weight to reach bottom'; no ounce given by either source.",
        "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
       },
       {
        "type": "swivel",
-       "label": "Swivel",
-       "size": "Rated above 30 lb, e.g. SPRO Power Swivel #10 (35 lb)",
-       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom.",
-       "sizeFrom": "chart"
+       "label": "No swivel (Salt Strong uses none)",
+       "size": null,
+       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom."
       },
       {
        "type": "mono",
@@ -7392,7 +7388,7 @@
     {
      "type": "swivel",
      "label": "Lower swivel",
-     "size": "Rated at least 60 lb, e.g. SPRO Power Swivel #7 (75 lb)",
+     "size": "Rated above 80 lb, e.g. SPRO Power Swivel #5 (120 lb)",
      "why": "Lower stop for the sinker and the joint to the bite leader.",
      "notes": "Size not given.",
      "whySource": "https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138",
@@ -8210,9 +8206,10 @@
       },
       {
        "type": "hook",
-       "label": "Offset worm hook + live shrimp",
+       "label": "Wacky worm hook + live shrimp",
        "size": "3/0",
        "why": "Big enough that bonefish can't swallow it; hidden inside the threaded shrimp.",
+       "notes": "TackleDirect: 3/0 Gamakatsu wacky worm hook, live shrimp threaded through the tail plus a dead shrimp on top for scent.",
        "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
       }
      ],

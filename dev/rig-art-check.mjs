@@ -99,14 +99,17 @@ function checkChain(list, cons, at, ctx) {
     }
     // matched hardware
     if (HARDWARE.has(p.type)) {
-      const near = [list[i - 1], next, p.branch?.parts?.[0], ctx.branch && i === 0 ? ctx.parent : null].map(maxLb).filter(Boolean);
+      // the line on each side, looking past sliding sinkers, beads, floats and lights clipped in between
+      const PASS = new Set(['sinker', 'bead', 'float', 'light']);
+      const lineSide = (arr) => { for (const q of arr) { if (LINES.has(q?.type)) return q; if (!PASS.has(q?.type)) return null; } return null; };
+      const near = [lineSide(list.slice(0, i).reverse()), lineSide(list.slice(i + 1)), p.branch?.parts?.[0], ctx.branch && i === 0 ? ctx.parent : null].map(maxLb).filter(Boolean);
       const need = near.length ? Math.max(...near) : null;
       const r = ratingOf(p.size);
       if (need && r != null && r < need) flag(`${pa}: rated ${r} lb but tied to ${need} lb line`);
       // the chart example ("e.g. SPRO #4 snap swivel (100 lb)") must be rated above the line: the sizing chart's rule
       const ex = String(p.size || '').match(/\((\d+) lb\)\s*$/);
       if (need && ex && Number(ex[1]) <= need) flag(`${pa}: chart example rated ${ex[1]} lb, not above the ${need} lb line`);
-      if (need && r == null && (!ctx.bookRig || ctx.sizeSet)) fail(`${pa}: no lb rating (should be matched from the chart to ${need} lb)`);
+      if (need && r == null && p.size != null && (!ctx.bookRig || ctx.sizeSet)) fail(`${pa}: no lb rating (should be matched from the chart to ${need} lb)`);
     }
     if (p.branch) checkChain(p.branch.parts || [], p.branch.connections || [], `${pa} branch`, { ...ctx, branch: true, parent: p });
   });
