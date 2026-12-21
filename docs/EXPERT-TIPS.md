@@ -7,13 +7,13 @@ how other features should use it, and how it gets back-checked over time.
 Fishing aid only. Not for navigation. Tips are what experts have said in public, written in our own words. They are not
 rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
-## What's in it (2026-12-20)
+## What's in it (2026-12-21)
 
 | | Count |
 |---|---|
-| Experts | 73 (18 Jacksonville / NE Florida; every Florida city now has at least two) |
-| Sources | 132, each with a link |
-| Tips | 465 |
+| Experts | 128 (every Florida city has at least four) |
+| Sources | 204, each with a link (72 YouTube videos) |
+| Tips | 1006 (359 pass the zero-trust grade) |
 
 Main groups:
 
@@ -27,7 +27,7 @@ Main groups:
   tips found yet) and several Jacksonville wahoo and cobia anglers quoted in articles.
 - **Capt. Mike Genoun** (Marathon): Samuel's "Captain Mike", founder of Florida Sport Fishing magazine and host of
   Florida Sport Fishing TV and Capt. Mike's Rigging Station. Yellowtail chum and rigs, Ponce Inlet mangrove snapper,
-  party-boat basics. His filmed seminars (terminal tackle, queen snapper and snowy grouper) are listed but not watched yet.
+  party-boat basics. His filmed seminars (terminal tackle, wahoo, kite fishing, dolphin, deep dropping, wreck and reef fishing) are now in from their transcripts (110 tips).
 - **Seminar speakers statewide**: George Poveromo, Harry Vernon III, Jimbo Thomas, Capt. Mike Anderson (Tampa,
   Reel Animals), John Lloyd (Ponce Inlet).
 - **Magazine captains statewide (added 2026-12-20)**: captains who write for or are profiled in Florida Sport Fishing
@@ -39,14 +39,16 @@ Main groups:
   Hotza, Nguyen (Panhandle). Research notes per coast: [expert-tips-research/](expert-tips-research/).
 - **Release**: Nick Haddad (Florida Sea Grant, Return 'Em Right) on descending devices.
 
-### Why there are no video transcripts
+### Video transcripts (added 2026-12-21)
 
-YouTube blocks video pages and captions from the cloud machines Claude works on (it bounces to a captcha). So tips
-come from text: captains' own websites and reports, magazine articles that quote them, podcast pages, and video
-descriptions reposted elsewhere. Each source says how it was read (`full`, `summary` or `title_only`).
-Next step (2026-12-20): pull auto-captions with yt-dlp on Samuel's own computer, region by region, and paraphrase
-them into tips with timestamps. Until then, to add a video, copy its transcript from the YouTube app ("Show transcript") into a chat with Claude and ask
-for tips from it; the source then gets `type: youtube` with the video URL and timestamps.
+YouTube blocks video pages and captions from the cloud machines Claude works on, so on Dec 21 a Remote Control session
+on Samuel's PC pulled English auto-captions with yt-dlp for 72 Florida videos (local captains, Capt. Mike Genoun's
+seminars, BlacktipH, Blair Wiggins, Hubbard's Marina, Keys party boats and regional channels) and drafted 542 tips with
+timestamps. 541 are in the library (one had an unclear speaker), each source `type: youtube`, `read: full`, with the
+moment in the video in the tip's `timestamp`. They were cross-checked like every other tip; 130 pass the trust grade.
+Videos, numbers, rule conflicts and leads: [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
+To add more videos: run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
+St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
 
 ## Trust grades and forum/club tips
 
@@ -143,27 +145,27 @@ no longer use (`review.status: retired`).
 ## Captain roster by city
 
 Goal: the top socially active, teaching captains in each major Florida fishing city, Jacksonville first.
-`python3 -I tools/check_expert_tips.py` prints the live roster. Status on 2026-12-20:
+`python3 -I tools/check_expert_tips.py` prints the live roster. Status on 2026-12-21 (YouTube names in italics):
 
 | City | Captains in the file | Status |
 |---|---|---|
-| Jacksonville / Mayport | Sipler, Cockerham, Eggers, Starling, Dingman, Bump, Stuart, Altman, Ryals, Waltz, Faver (+ quoted anglers) | Good; Waltz and Faver need tips |
-| St. Augustine | Laidler, Middleton | Thin: season calendars only |
-| Daytona / Ponce Inlet | John Lloyd, Bob Stone, John Ellis | Thin |
-| Space Coast | Cameron, Le, Spoerle, Kosiba, Tanner, Austin, Van Horn, Lum, Palermo, Corr, Gorichky | Good on kings, cobia, tripletail |
-| Stuart / Treasure Coast | Pat Price, Mike Holliday, Scott Fawcett | Thin |
-| Palm Beach / Jupiter | Josh Jorgensen, Mark Lamb, George Labonte | Thin outside BlacktipH |
-| Fort Lauderdale / Miami | Boyle, Panos, Bouncer Smith, Poveromo, Vernon, Jimbo Thomas, Dudas, Dana, Doll | Good on swordfish, kites, trolling |
-| Florida Keys | Stanczyk, Taute, Mike Genoun, Brandenburg, Connell, Attales | Good |
-| Naples / Fort Myers | Stamper, Drogue, Sklorenko | Started; offshore thin |
-| Tampa Bay | Mike Anderson, Ray Markham | Thin |
-| Big Bend | William Toney, Greg DeVault | Started; no offshore captain |
-| Panhandle | Lanier, Mitchell, Barnes, Hotza, Nguyen | Started; no Pensacola captain |
+| Jacksonville / Mayport | Sipler, Cockerham, Eggers, Starling, Dingman, Bump, Stuart, Altman, Ryals, Waltz, Faver (+ quoted anglers), *Sea-Squatch Fishing, Reel Hazardous, Just Fishing in Florida, Salt Strong* | Good; Waltz and Faver need tips |
+| St. Augustine | Laidler, Middleton, *Freedom Fishing, North Florida Saltwater Fishing* | Thin |
+| Daytona / Ponce Inlet | John Lloyd, Bob Stone, John Ellis, *Dustin Lee Outdoors, Hardcore Fishing of Daytona* | Good on bottom fishing and kings |
+| Space Coast | Cameron, Le, Spoerle, Kosiba, Tanner, Austin, Van Horn, Lum, Palermo, Corr, Gorichky, *Blair Wiggins, Jim Ross, JohnnyJigsTV, coltonsoutdoors* | Good on kings, cobia, tripletail |
+| Stuart / Treasure Coast | Pat Price, Mike Holliday, Scott Fawcett, *Eric Davis, Florida Sport Fishing TV, FishAholic, Sam Heaton* | Started |
+| Palm Beach / Jupiter | Josh Jorgensen, Mark Lamb, George Labonte, *Carl Torsen, Scott Walker, Bar Jacks, GotEmOnGreg, Steve Roger* | Good |
+| Fort Lauderdale / Miami | Boyle, Panos, Bouncer Smith, Poveromo, Vernon, Jimbo Thomas, Dudas, Dana, Doll, *The Offshore Show, Hog Squad (Capt. Dylan), Real Guides, Landshark Outdoors* | Good on swordfish, kites, trolling |
+| Florida Keys | Stanczyk, Taute, Mike Genoun, Brandenburg, Connell, Attales, *Andy Mill, Michael Sisto, Capt. Matt (Marathon), Billy Roach, Walt Mason, Tank Diaz, Boat Daddy* | Good |
+| Naples / Fort Myers | Stamper, Drogue, Sklorenko, *Fisher Family Adventures, Capt. Gordy, Jason Diver* | Good |
+| Tampa Bay | Mike Anderson, Ray Markham, *Dylan Hubbard, Alex Applefield, GROUPERMVP, Randall Shaw, See Ya Dude, Badfish TV, Hog Squad* | Good |
+| Big Bend | William Toney, Greg DeVault, *Capt. Matt (GON), NickeeGee* | Thin offshore |
+| Panhandle | Lanier, Mitchell, Barnes, Hotza, Nguyen, *Southern Salt and Saltwater Mercs (Pensacola), VitaminDee TV, Otwell Outdoors, FishingBooker* | Started |
 | Outside Florida | Blake Rigby (Venice, Louisiana) | Shown (Samuel decided 2026-12-20) |
 
 ## Known gaps
 
-- No YouTube transcripts (see above). BlacktipH swordfish, sailfish and wahoo detail is thin for that reason.
+- YouTube transcripts: about 30 videos are still to pull (Big Bend and St. Augustine thin). Most YouTube tips are one creator's report (grade D) until someone else says the same.
 - Black sea bass and blackfin tuna are still thin; St. Augustine and Daytona have no tackle or depth detail yet.
 - The magazine batch (2026-12-20) was read through page summaries (`read: summary`). 19 of its tips differ from the
   app's depth or season numbers (marked `differs` with a note: shallow Gulf sea bass and red grouper, Keys yellowtail
@@ -171,6 +173,4 @@ Goal: the top socially active, teaching captains in each major Florida fishing c
   web-reading limit stopped the batch before about 25 more articles (listed in the research notes).
 - Some Space Coast and Florida Sport Fishing sources are 2010-2017; re-check their timing and location tips first.
 - All of Rigby's tips come from one podcast, read through a summary, with speakers not labeled.
-- Capt. Mike Genoun's seminars and TV episodes are video only. His tips so far come from his Florida Sport Fishing
-  articles; pasted transcripts of the Terminal Tackle and Queen Snapper / Snowy Grouper seminars would add a lot.
   Many Florida Sport Fishing articles carry no byline and are not credited to him.
