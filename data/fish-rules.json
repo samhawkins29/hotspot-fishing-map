@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T15:45:46Z",
- "checked_date": "2026-12-20",
+ "generated": "2026-12-21T19:53:49Z",
+ "checked_date": "2026-12-21",
  "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
  "fish_rules_app": {
   "label": "Fish Rules app (FWC recommends it)",
@@ -126,7 +126,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "wahoo": {
@@ -158,7 +158,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "sailfish": {
@@ -193,7 +193,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "63\" lower jaw fork length",
@@ -231,7 +231,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "99\" lower jaw fork length",
@@ -269,7 +269,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "66\" lower jaw fork length",
@@ -308,7 +308,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "47\" lower jaw fork length",
@@ -342,7 +342,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -376,7 +376,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -410,7 +410,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -444,7 +444,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "School 27\" to under 47\", large school/small medium 47\" to under 73\", trophy 73\" or more",
@@ -482,7 +482,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "little_tunny": {
@@ -515,7 +515,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "king_mackerel": {
@@ -566,7 +566,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -610,7 +610,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -664,7 +664,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "cobia": {
@@ -696,7 +696,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -775,7 +775,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "crevalle_jack": {
@@ -809,7 +809,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "tripletail": {
@@ -844,7 +844,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "great_barracuda": {
@@ -899,7 +899,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "rainbow_runner": {
@@ -933,7 +933,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "blue_runner": {
@@ -967,7 +967,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "blacktip_shark": {
@@ -1000,7 +1000,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1037,7 +1037,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1074,7 +1074,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1111,7 +1111,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1148,7 +1148,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1182,7 +1182,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1216,7 +1216,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "",
@@ -1250,7 +1250,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "78\" fork length",
@@ -1284,7 +1284,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1358,7 +1358,7 @@
      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -1458,7 +1458,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1528,7 +1528,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1594,7 +1594,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1660,7 +1660,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1728,7 +1728,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1795,7 +1795,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1858,7 +1858,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1921,7 +1921,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1984,7 +1984,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2050,7 +2050,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2148,7 +2148,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2247,7 +2247,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2328,7 +2328,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2410,7 +2410,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2485,7 +2485,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2550,7 +2550,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2613,7 +2613,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2694,7 +2694,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2739,7 +2739,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2807,7 +2807,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2869,7 +2869,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2916,7 +2916,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2981,7 +2981,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3028,7 +3028,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "hogfish": {
@@ -3082,7 +3082,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3151,7 +3151,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -3210,7 +3210,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3313,7 +3313,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3426,7 +3426,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3491,7 +3491,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "atlantic_spadefish": {
@@ -3525,7 +3525,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "lionfish": {
@@ -3559,7 +3559,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "african_pompano": {
@@ -3595,7 +3595,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "common_snook": {
@@ -3788,7 +3788,7 @@
      "status_federal_why": "inside closed dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "red_drum": {
@@ -3961,7 +3961,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "spotted_seatrout": {
@@ -4169,7 +4169,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "tarpon": {
@@ -4199,7 +4199,7 @@
      "status_federal_why": "harvest not allowed"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "bonefish": {
@@ -4229,7 +4229,7 @@
      "status_federal_why": "harvest not allowed"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "permit": {
@@ -4290,7 +4290,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -4332,7 +4332,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "sheepshead": {
@@ -4368,7 +4368,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "black_drum": {
@@ -4402,7 +4402,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "southern_flounder": {
@@ -4438,7 +4438,7 @@
      "status_federal_why": "outside closed dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "gulf_flounder": {
@@ -4474,7 +4474,7 @@
      "status_federal_why": "outside closed dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "weakfish": {
@@ -4523,7 +4523,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "sand_seatrout": {
@@ -4558,7 +4558,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "southern_kingfish": {
@@ -4592,7 +4592,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "gulf_kingfish": {
@@ -4626,7 +4626,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "northern_kingfish": {
@@ -4660,7 +4660,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "ladyfish": {
@@ -4694,7 +4694,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "striped_mullet": {
@@ -4729,7 +4729,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "atlantic_croaker": {
@@ -4780,7 +4780,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
   "spot": {
@@ -4831,11 +4831,11 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-20",
+   "checked": "2026-12-21",
    "changed": "2026-12-19"
   },
-  "bank_sea_bass": {
-   "id": "bank_sea_bass",
+  "pinfish": {
+   "id": "pinfish",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -4857,8 +4857,7 @@
       "Open year-round"
      ],
      "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
-      "Federal snapper-grouper limits can apply offshore in the Atlantic. Black sea bass rules apply to black sea bass only, so check ID."
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -4869,8 +4868,212 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "bar_jack": {
-   "id": "bar_jack",
+  "pigfish": {
+   "id": "pigfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "spottail_pinfish": {
+   "id": "spottail_pinfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "silver_perch": {
+   "id": "silver_perch",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "hardhead_catfish": {
+   "id": "hardhead_catfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "gafftopsail_catfish": {
+   "id": "gafftopsail_catfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "sand_perch": {
+   "id": "sand_perch",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "tomtate": {
+   "id": "tomtate",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -4893,7 +5096,7 @@
      ],
      "notes": [
       "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
-      "Federal snapper-grouper jack limits can apply offshore in the Atlantic."
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -4974,8 +5177,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "gafftopsail_catfish": {
-   "id": "gafftopsail_catfish",
+  "margate": {
+   "id": "margate",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -4997,7 +5200,8 @@
       "Open year-round"
      ],
      "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -5008,141 +5212,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "graysby": {
-   "id": "graysby",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
-   "kind": "species",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Up to 4 per person within the 4 grouper aggregate"
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    },
-    {
-     "coasts": [
-      "atlantic"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Up to 3 per person within 3 grouper aggregate"
-     ],
-     "season": [
-      "Open May 1-Dec. 31"
-     ],
-     "notes": [
-      "Special regulations apply for these species when fishing in Biscayne National Park."
-     ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21",
-   "federal": {
-    "atlantic": [
-     {
-      "species": "Shallow Water Grouper",
-      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
-      "recreational": "January 1 - April 30",
-      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
-      "status": "open",
-      "status_why": "outside closed dates"
-     }
-    ]
-   }
-  },
-  "hardhead_catfish": {
-   "id": "hardhead_catfish",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "atlantic",
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
-     ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21"
-  },
-  "horse_eye_jack": {
-   "id": "horse_eye_jack",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "atlantic",
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
-     ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21"
-  },
-  "jolthead_porgy": {
-   "id": "jolthead_porgy",
+  "whitebone_porgy": {
+   "id": "whitebone_porgy",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -5211,8 +5282,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "margate": {
-   "id": "margate",
+  "jolthead_porgy": {
+   "id": "jolthead_porgy",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -5235,7 +5306,7 @@
      ],
      "notes": [
       "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
-      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+      "Federal snapper-grouper limits can apply to porgies offshore in the Atlantic."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -5246,41 +5317,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "nurse_shark": {
-   "id": "nurse_shark",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
-   "kind": "shark",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "atlantic",
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "A 54 inch (fork length) minimum size limit"
-     ],
-     "bag": [
-      "1 shark per person per day.",
-      "Vessel limit: 2 sharks per vessel"
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21"
-  },
-  "pigfish": {
-   "id": "pigfish",
+  "bank_sea_bass": {
+   "id": "bank_sea_bass",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -5302,7 +5340,8 @@
       "Open year-round"
      ],
      "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper limits can apply offshore in the Atlantic. Black sea bass rules apply to black sea bass only, so check ID."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -5313,8 +5352,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "pinfish": {
-   "id": "pinfish",
+  "bar_jack": {
+   "id": "bar_jack",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -5336,7 +5375,8 @@
       "Open year-round"
      ],
      "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper jack limits can apply offshore in the Atlantic."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -5347,8 +5387,8 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "sand_perch": {
-   "id": "sand_perch",
+  "horse_eye_jack": {
+   "id": "horse_eye_jack",
    "source": "FWC",
    "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
    "kind": "unregulated",
@@ -5435,16 +5475,15 @@
    "checked": "2026-12-21",
    "changed": "2026-12-21"
   },
-  "silver_perch": {
-   "id": "silver_perch",
+  "graysby": {
+   "id": "graysby",
    "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
    "regional": false,
    "places": [
     {
      "coasts": [
-      "atlantic",
       "gulf"
      ],
      "label": "",
@@ -5452,13 +5491,33 @@
       "None"
      ],
      "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
+      "Up to 4 per person within the 4 grouper aggregate"
      ],
      "season": [
       "Open year-round"
      ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
      "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+      "Special regulations apply for these species when fishing in Biscayne National Park."
      ],
      "status_state": "open",
      "status_state_why": "inside open dates",
@@ -5467,13 +5526,25 @@
     }
    ],
    "checked": "2026-12-21",
-   "changed": "2026-12-21"
+   "changed": "2026-12-21",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ]
+   }
   },
-  "spottail_pinfish": {
-   "id": "spottail_pinfish",
+  "nurse_shark": {
+   "id": "nurse_shark",
    "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
    "regional": false,
    "places": [
     {
@@ -5483,87 +5554,16 @@
      ],
      "label": "",
      "size": [
-      "None"
+      "A 54 inch (fork length) minimum size limit"
      ],
      "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
      ],
      "season": [
       "Open year-round"
      ],
-     "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
-     ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21"
-  },
-  "tomtate": {
-   "id": "tomtate",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "atlantic",
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
-      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
-     ],
-     "status_state": "open",
-     "status_state_why": "inside open dates",
-     "status_federal": "open",
-     "status_federal_why": "inside open dates"
-    }
-   ],
-   "checked": "2026-12-21",
-   "changed": "2026-12-21"
-  },
-  "whitebone_porgy": {
-   "id": "whitebone_porgy",
-   "source": "FWC",
-   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
-   "kind": "unregulated",
-   "regional": false,
-   "places": [
-    {
-     "coasts": [
-      "atlantic",
-      "gulf"
-     ],
-     "label": "",
-     "size": [
-      "None"
-     ],
-     "bag": [
-      "Two fish or 100 pounds per person, per day - whichever is more."
-     ],
-     "season": [
-      "Open year-round"
-     ],
-     "notes": [
-      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
-      "Federal snapper-grouper limits can apply to porgies offshore in the Atlantic."
-     ],
+     "notes": [],
      "status_state": "open",
      "status_state_why": "inside open dates",
      "status_federal": "open",
@@ -5654,6 +5654,11 @@
   ],
   "noaa_bulletins": [
    {
+    "title": "Gulf of America Individual Fishing Quota (IFQ) Program Reminders",
+    "date": "December 21, 2026",
+    "url": "https://www.fisheries.noaa.gov/bulletin/gulf-america-individual-fishing-quota-ifq-program-reminders-0"
+   },
+   {
     "title": "NOAA Fisheries Announces Catch Limit Increases for Blueline Tilefish in the South Atlantic",
     "date": "December 10, 2026",
     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-catch-limit-increases-blueline-tilefish-south-atlantic"
@@ -5697,11 +5702,6 @@
     "title": "NOAA Fisheries Announces Changes to Gag Grouper, Black Grouper, and Black Sea Bass Management Measures in the South Atlantic",
     "date": "September 28, 2026",
     "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-announces-changes-gag-grouper-black-grouper-and-black-sea-bass"
-   },
-   {
-    "title": "Funding Opportunity Reminder: Pre-Proposals for Innovative Solutions to Fisheries Bycatch Challenges Due October 5, 2026",
-    "date": "September 25, 2026",
-    "url": "https://www.fisheries.noaa.gov/bulletin/funding-opportunity-reminder-pre-proposals-innovative-solutions-fisheries-bycatch"
    }
   ]
  },
@@ -5786,10 +5786,8 @@
    }
   ],
   "ecfr_635": {
-   "latest_change": "2025-08-07",
-   "sections": [
-    "Appendix A to Part 635"
-   ],
+   "latest_change": "",
+   "sections": [],
    "url": "https://www.ecfr.gov/current/title-50/part-635"
   },
   "fedreg_635": [
