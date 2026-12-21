@@ -66,6 +66,9 @@ MANUAL_CHANGES = {
 JAX_PR = 32
 MANUAL_CHANGES.setdefault("southern_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: season Oct-Nov 1.0, Dec 0.7, Jan-Mar 0.6, Apr 0.8, May-Sep 0.7; inshore-only season Jan-Feb 0.5 (few stay in the creeks); Jan-Feb offshore core 50-120 ft; Nov-Dec inshore favors jetties, inlets and lower-river docks (inlet pull), Mar-Apr returning fish near inlets; NE techniques. Why: South Atlantic satellite tags (2020-22) put spawners at 50-100 ft Nov-Jan; Jax guides still catch them moving out in early-mid December; the map piled flounder up downtown and far upriver."))
 MANUAL_CHANGES.setdefault("gulf_flounder", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida season 0.4 -> 0.5 (faint, never a Top spot inshore); inshore kept near inlets (salty water, inlet pull); Nov-Feb offshore core 60-130 ft. Why: needs salinity over ~20 ppt (Gilbert 1986); spawns offshore at 20-40 m."))
+GAPS_PR = "gaps-2026-12-21"
+MANUAL_CHANGES.setdefault("yellowtail_snapper", []).append(("2026-12-21", GAPS_PR, "open", "Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate."))
+MANUAL_CHANGES.setdefault("black_sea_bass", []).append(("2026-12-21", GAPS_PR, "open", "Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates."))
 MANUAL_CHANGES.setdefault("sheepshead", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks."))
 MANUAL_CHANGES.setdefault("spotted_seatrout", []).append(("2026-12-19", JAX_PR, "merged", "NE Florida: seagrass weight 1.0 -> 0.2 all year (almost none mapped north of the Indian River Lagoon); marsh edge, oyster, creek-mouth drop-offs and docks carry the score by season; winter 2/4-12/20 ft; inshore temperature band 45/55-82°F; NE techniques by season. Why: FWC SIMM and FL DEP show no NE seagrass, and NE guides fish creek bends, oyster bars and spartina edges."))
 # University research round, 2026-12-19 (PR open): cited changes from tools/university_2026_12/apply.py.
@@ -211,6 +214,33 @@ def peak_summary(season):
     return out
 
 
+TIER_WORD = {"common": "common", "occasional": "occasional", "rare": "hidden (rare)"}
+
+
+def caught_lines(sid, ctx):
+    """Per-region caught-here tier from rules regional_species (shown/hidden in the fish list)."""
+    rs = ctx.get("regional") or {}
+    if not rs.get("regions"):
+        return []
+    tier = {}
+    for rid, lists in rs["regions"].items():
+        for k in ("common", "occasional", "rare"):
+            if sid in lists.get(k, []):
+                tier[rid] = k
+    L = ["### Where it's caught (fish list)", "",
+         "From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and "
+         "get hot spots; rare ones are hidden there.", "",
+         "| " + " | ".join(rs["regions"].keys()) + " |", "|" + "---|" * len(rs["regions"]),
+         "| " + " | ".join(TIER_WORD.get(tier.get(r), "-") for r in rs["regions"]) + " |"]
+    subs = [f"{a['name']} ({a['parent']}): {TIER_WORD[k]}" for a in rs.get("subareas", []) for k in ("common", "occasional", "rare") if sid in a.get(k, [])]
+    if subs:
+        L += ["", "Sub-areas: " + "; ".join(subs) + "."]
+    ln = [f"{rid}: \"{names[sid]}\"" for rid, names in (rs.get("local_names") or {}).items() if sid in names]
+    if ln:
+        L += ["", "Local name in the list: " + "; ".join(ln) + "."]
+    return L + [""]
+
+
 def live_block(sp, ctx):
     sid = sp["id"]
     L = []
@@ -268,6 +298,7 @@ def live_block(sp, ctx):
         L.append(f"| Trip prep tackle | {', '.join(names) or '-'}; {'sourced' if basis == 'sourced' else 'typical practice (no source checked yet)'} "
                  f"(`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |")
     L.append("")
+    L += caught_lines(sid, ctx)
     if sp.get("season"):
         L.append("### Season by region (0-1, biology not legal season; under 0.5 is hidden)")
         L.append("")
@@ -441,7 +472,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     tackle_path = os.path.join(repo, "data/tackle.json")
     tackle = json.load(open(tackle_path, encoding="utf-8")) if os.path.exists(tackle_path) else None
-    ctx = {"tackle": tackle, "rules_version": rules.get("version"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
+    ctx = {"tackle": tackle, "rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
            "sources": {s["id"]: s for s in rules.get("sources", [])},
            "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
     index_rows = []
@@ -497,6 +528,8 @@ def main():
          "| Cobia beach run | `data/cobia-run.json`, `data/cobia-run.png` |",
          "| Wahoo route depth band | `js/route.js` (`BAND_OVERRIDES`) |",
          "| Science round patches and per-fish change list | `tools/science_2026_12/` |",
+         "| Which fish show in each region's list (caught-here tiers, sub-areas) | `data/hotspot-rules.json` `regional_species`; built by `tools/regional_lists_2026_12_21/apply.py` |",
+         "| Regional list research and back-check | project files `hotspots/regional-2026-12-19/`; per-fish evidence in `tools/regional_lists_2026_12_21/regional_tiers.json` |",
          "| Science summaries per fish | project files `hotspots/science/species/` (copied into each file here) |",
          "| Evidence, offshore review, back-check | project files `hotspots/science/evidence/`, `offshore-review/`, `BACKCHECK.md` |",
          "| Species audit (every fish in season shows) | project files `hotspots/audit-2026-12-18/` |",

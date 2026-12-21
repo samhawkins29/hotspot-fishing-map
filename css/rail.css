@@ -50,6 +50,9 @@ body {
   display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%;
   background: var(--rail-hover); font-size: 1.2rem;
 }
+/* Me menu open: the button turns accent, so flip the avatar circle (accent-fg disc, accent figure) instead of
+   leaving a light disc under a light figure (white on white in Day) */
+.rail-btn[aria-expanded="true"] .rail-avatar, .rail-btn[aria-pressed="true"] .rail-avatar { background: var(--rail-active-fg); color: var(--rail-active-bg); }
 #btn-tools.has-on::before { top: 6px; right: 10px; }
 
 /* ---- Top right: gear + position box ---- */
@@ -107,6 +110,20 @@ a.tm-item { text-decoration: none; }
 }
 .srch-pin[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 .srch-empty { color: var(--row-hint); padding: 8px 2px; }
+/* second fish picked from Search: "Show both" / "Switch to ..." (js/rail.js askFish) */
+.srch-ask { padding: 6px 2px; }
+.srch-ask-q { margin: 4px 2px 12px; font-size: 1.05rem; line-height: 1.35; }
+.srch-ask-btns { display: flex; gap: 8px; }
+.srch-ask-btn {
+  flex: 1 1 0; min-width: 0; min-height: var(--touch-lg); padding: 6px 12px; border-radius: var(--radius);
+  border: 2px solid var(--row-line); background: var(--row-bg); color: var(--row-fg); font: inherit; font-weight: 700; cursor: pointer;
+}
+.srch-ask-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.srch-ask-btn:focus-visible, .srch-ask-back:focus-visible { outline: none; box-shadow: var(--focus); }
+.srch-ask-back {
+  display: block; width: 100%; margin-top: 10px; min-height: var(--touch); border: none; background: transparent;
+  color: var(--link); font: inherit; font-weight: 600; cursor: pointer;
+}
 
 /* Map views and Best ramp sheets open beside the rail like the other panels */
 #views-sheet, #ramps-sheet {
@@ -158,10 +175,17 @@ a.tm-item { text-decoration: none; }
   .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
   #views-sheet, #ramps-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
-/* Phone on its side: short screen, slim rail buttons */
-@media (max-height: 500px) and (orientation: landscape) {
-  :root { --rail-btn: 50px; --touch-lg: 54px; --rail-size: 64px; }
+/* Short screens (phone on its side, about 852 x 393): icons only on the rail (labels hidden, the name stays
+   as the button's accessible name and tooltip), and a smaller position box */
+@media (max-height: 500px) {
+  :root { --rail-btn: 48px; --touch-lg: 52px; --rail-size: 60px; }
   .rail-btn { font-size: .66rem; }
-  .rail-ico { font-size: 1.25rem; }
+  .rail-top .rail-lbl, .rail-me .rail-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rail-ico { font-size: 1.3rem; }
   .rail-avatar { width: 1.7em; height: 1.7em; font-size: 1rem; }
+  #rail { gap: 2px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .readout { padding: 3px 8px; min-height: 44px; font-size: .78rem; line-height: 1.15; }
+  .readout .ro-pos { font-size: .85rem; }
+  .readout .ro-nav { font-size: .72rem; }
+  .gear-btn { width: 44px; height: 44px; font-size: 1.25rem; }
 }

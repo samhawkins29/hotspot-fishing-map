@@ -57,7 +57,7 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function haystack(item, section) {
-  return ' ' + norm([item.label, ...(item.keywords || []), section.title].join(' ')) + ' ';
+  return ' ' + norm([item.label, ...[].concat(item.keywords || []), section.title].join(' ')) + ' ';
 }
 
 /** True when every query word (or one of its synonyms) matches a word prefix in the haystack. */
@@ -148,7 +148,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
       let items = s.items;
       const f = s.filters?.length ? (activeFilter[s.id] || '') : '';
       if (f && !s.filters.some((x) => x.id === f)) activeFilter[s.id] = '';
-      else if (f) items = items.filter((it) => !it.filterKey || it.filterKey === f);
+      else if (f && !qWords.length) items = items.filter((it) => !it.filterKey || it.filterKey === f); // a search looks past the filter chip
       if (qWords.length) items = items.filter((it) => matches(haystack(it, s), qWords));
       if (qWords.length && !items.length) continue;
       total += items.length;

@@ -35,6 +35,13 @@
 .ts-legend i { flex: 1; height: 12px; border-radius: 6px; border: 1px solid var(--border-strong); }
 .ts-legend-cap { display: flex; justify-content: space-between; margin: 2px 30px 6px; font-size: .75rem; color: var(--muted); }
 .ts-note { margin: 4px 6px 6px; font-size: .85rem; color: var(--muted); }
+/* the list stays put while you pan; this brings it up to date for the view on screen */
+.ts-refresh {
+  display: block; width: calc(100% - 12px); margin: 6px 6px 2px; min-height: var(--touch); padding: 0 14px;
+  border: var(--border-w) solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-fg);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.ts-refresh:focus-visible { outline: none; box-shadow: var(--focus); }
 .ts-closed { color: inherit; font-weight: 700; border-left: 4px solid var(--danger); padding-left: 8px; }
 .update-toast {
   position: absolute; z-index: 20; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 40px);

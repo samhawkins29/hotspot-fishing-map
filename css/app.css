@@ -109,6 +109,17 @@ body.tap-beside #info-sheet {
 .tm-gpx { display: flex; flex-direction: column; gap: 4px; }
 .tm-gpx .gpx-status:empty { display: none; }
 .tm-gpx .gpx-status { font-size: .85rem; color: var(--muted); padding: 0 6px; }
+.tm-gpx .gpx-remove[hidden], .gpx-confirm[hidden] { display: none; }
+/* Remove waypoints asks right in the menu (js/gpx.js) */
+.gpx-confirm { border: var(--border-w) solid var(--danger); border-radius: var(--radius); padding: 8px; background: var(--surface-2); }
+.gpx-confirm-q { margin: 0 2px 8px; font-weight: 600; }
+.gpx-confirm-btns { display: flex; gap: 8px; }
+.gpx-confirm-btns button {
+  flex: 1 1 0; min-height: var(--touch); border-radius: var(--radius); font: inherit; font-weight: 700; cursor: pointer;
+  border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--text);
+}
+.gpx-confirm-btns .gpx-yes { background: var(--danger); border-color: var(--danger); color: var(--danger-fg); }
+.gpx-confirm-btns button:focus-visible { outline: none; box-shadow: var(--focus); }
 .tm-item {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: var(--touch-lg); padding: 6px 14px; flex: none;
   border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
@@ -141,6 +152,7 @@ body.tap-beside #info-sheet {
   width: min(32em, 100%); max-height: 90%; overflow-y: auto; background: var(--panel); color: var(--panel-fg);
   border-radius: var(--radius); padding: 14px 18px 18px; box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
 }
+.safety:focus { outline: none; } /* focused on open so a phone starts at the title (js/safety.js) */
 .safety h2 { margin: 4px 0 8px; font-size: 1.3rem; }
 .safety ul { margin: 0 0 10px; padding-left: 1.2em; line-height: 1.45; }
 .safety li { margin: 4px 0; }

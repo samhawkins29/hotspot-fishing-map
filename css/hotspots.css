@@ -1,8 +1,8 @@
 /* Hot spot explanation cards (inside the tap info sheet). Colors from css/theme.css. */
-/* The left bar uses the hot spot heat colors, which mean the same thing in every theme. */
-.hs-card { border-left: 6px solid #3ddc4a; padding: 4px 0 4px 10px; margin: 10px 0; }
-.hs-card.hs-good { border-color: #ff8a00; }
-.hs-card.hs-very-good { border-color: #ff1a00; }
+/* The left bar uses the hot spot heat colors (HEAT_STOPS in js/map-theme.js), which mean the same thing in every theme. */
+.hs-card { border-left: 6px solid #ffbf2e; padding: 4px 0 4px 10px; margin: 10px 0; }
+.hs-card.hs-good { border-color: #ff8a1c; }
+.hs-card.hs-very-good { border-color: #c4122f; }
 .hs-card.hs-info { border-color: var(--text-3); }
 .hs-card h3 { margin: 4px 0; font-size: 1.1rem; }
 .hs-card p { margin: 5px 0; }
@@ -37,6 +37,7 @@
 .fr-head { font-weight: 700; margin-bottom: 4px; }
 .fr-row { display: flex; gap: 8px; font-size: .92rem; margin: 3px 0; }
 .fr-k { flex: 0 0 4.2em; color: var(--text-2); font-weight: var(--weight-strong); }
+.fr-nomin .fr-k { flex: 0 1 auto; color: var(--text); } /* "No minimum size" reads as one phrase, not a label */
 .fr-place { font-size: .85rem; font-weight: var(--weight-strong); margin-top: 6px; color: var(--text); }
 .fr-badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .85rem; font-weight: 700; vertical-align: middle; }
 .fr-closed { background: var(--danger); color: var(--danger-fg); }

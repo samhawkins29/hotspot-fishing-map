@@ -15,7 +15,7 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { GRID, compileRules, regionOf, trap, seasonWeight, SEASON_GATE } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localTier, trap, seasonWeight, SEASON_GATE } from './hotspot-engine.js';
 import { modMult, capExtras, redTideMask, maskAt, sstHistoryFields } from './modifiers.js';
 import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
@@ -348,6 +348,8 @@ export async function initInshore(map, opts) {
     // cells outside every scoring region (Georgia, Alabama, inland river tiles) have no season: skip them
     // instead of throwing, which used to stop every inshore cell in view from drawing
     if (reg == null || !sp.season?.[reg]) return null;
+    // fish nobody catches around here (rules regional_species "rare") get no inshore hot spots
+    if (!localTier(C, sp, reg, lon, lat)) return null;
     // inshore-only season by region (e.g. most flounder leave the creeks for the ocean in winter
     // while the offshore layer still shows them), else the rules-file season
     const season = (spRule.season_by_region?.[C.regions[reg]?.id]?.[month - 1] ?? sp.season[reg]?.[month - 1]) || 0;
@@ -424,7 +426,7 @@ export async function initInshore(map, opts) {
     for (let i = 0; i < tile.N; i++) {
       pre.reg = tile.reg[i]; pre.sstF = tile.sst[i]; pre.sstPrevF = tile.sstPrev[i]; pre.rt = tile.rt[i]; pre.blocked = tile.blocked[i];
       pre.ts = tideNow ? tile.ts[i] : -1;
-      const s = evalCell(sp, spRule, month, 0, 0, cellOf(tile, i), false, pre);
+      const s = evalCell(sp, spRule, month, lonOf(tile.ox + tile.lx[i]), latOf(tile.oy + tile.ly[i]), cellOf(tile, i), false, pre);
       out[i] = s == null ? 0 : Math.min(100, s);
     }
     tile.scored.set(key, out);

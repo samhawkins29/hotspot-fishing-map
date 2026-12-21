@@ -64,6 +64,9 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 15 / 45-160 / 350; confidence low |
+| Depth in SW | 4 / 8-60 / 150 |
+| Depth in BIGBEND | 4 / 8-60 / 150 |
+| Depth in PAN | 10 / 20-120 / 250 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.4, struct 0.55 |
 | Structure | prefers rock, reef_modules, ledge, hardbottom_polygon, survey_hardbottom_station, concrete, patch_reef, charted_wreck, unverified_reef_site; reach 0.5 nm; relief none |
@@ -71,6 +74,16 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Spawning | Feb, Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | hidden (rare) | hidden (rare) | occasional | common | occasional |
+
+Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -101,14 +114,15 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Depth for Florida is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+**Caveats:** Depth for Florida is a best guess. On the Gulf side (SW, Big Bend) sea bass run small and shallow, best 8-60 ft, after Gulf captains' reports of sea bass in 6-20 ft off Homosassa and Tampa Bay; Panhandle best 20-120 ft (estimates, Dec 2026 back-check). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [vecchio2025](https://doi.org/10.3390/fishes10020053)
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [vecchio2025](https://doi.org/10.3390/fishes10020053); [fs_bigbend_forecast_seabass](https://floridasportsman.com/editorial/forecasts-big-bend/402038); [fs_westcentral_forecast_seabass](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning Mar-Apr -> Feb-May, peak late Mar (vecchio2025). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 10, 'opt_min': 30, 'opt_max': 150, 'max': 300} -> {'min': 15, 'opt_min': 45, 'opt_max': 160, 'max': 350}
+- 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates.
 
 ## Where the data lives
 

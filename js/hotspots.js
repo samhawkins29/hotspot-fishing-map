@@ -10,12 +10,13 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, packStructures, explainParts, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
 import { areaLabel } from './closed-areas.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
 import { rulesBlock, rulesFold } from './fishrules.js';
+import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -31,7 +32,8 @@ const GROUP_LABELS = {
 const TROLLED = new Set(['king_mackerel', 'spanish_mackerel', 'cero', 'bluefish', 'little_tunny', 'great_barracuda']);
 const NOT_TROLLED = new Set(['swordfish']);
 
-export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
+// heat colors live with the other map colors (js/map-theme.js); re-exported for topspots.js and inshore.js
+export { HEAT_STOPS };
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -101,7 +103,7 @@ export async function initHotspots(map, opts = {}) {
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
 
   // ---- drawing ----
-  // heat map: cool blue (just made the cut) through green and yellow to red (best water)
+  // heat map: pale yellow (just made the cut) through orange to deep red (best water)
   const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
   // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
@@ -326,7 +328,7 @@ export async function initHotspots(map, opts = {}) {
     if (reg < 0) return [];
     return C.species
       .filter((sp) => !sp.infoOnly)
-      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: sp.season[reg][month - 1] || 0 }))
+      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: localSeason(C, sp, reg, lon, lat, month) }))
       .filter((s) => s.season >= SEASON_GATE) // every fish that can show on the map here this month
       .sort((a, b) => b.season - a.season || a.common_name.localeCompare(b.common_name))
       .slice(0, 8)
@@ -340,12 +342,12 @@ export async function initHotspots(map, opts = {}) {
     const sp = C.byId[id];
     const reg = regionOf(C, lon, lat);
     if (!sp || reg < 0) return null;
-    const arr = sp.season[reg];
+    const arr = localTier(C, sp, reg, lon, lat) ? sp.season[reg] : new Array(12).fill(0);
     const top = Math.max(...arr);
     const runs = [];
     if (top >= 0.5) {
       for (let m = 0; m < 12; m++) {
-        if (arr[m] < top * 0.8) continue;
+        if (arr[m] < top * 0.8 || arr[m] < 0.5) continue; // only months that count as in season
         const last = runs.at(-1);
         if (last && last[1] === m - 1) last[1] = m; else runs.push([m, m]);
       }
@@ -359,9 +361,16 @@ export async function initHotspots(map, opts = {}) {
   /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
   function seasonAt(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
-    const values = {};
-    for (const sp of C.species) values[sp.id] = reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
-    return reg >= 0 ? { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values } : { region: null, regionName: '', month, values };
+    // local: caught-here tier (0 = not caught around here, hidden from the fish list); names: local fish names
+    const values = {}, local = {}, names = {};
+    for (const sp of C.species) {
+      local[sp.id] = reg >= 0 ? localTier(C, sp, reg, lon, lat) : 1;
+      values[sp.id] = reg >= 0 ? localSeason(C, sp, reg, lon, lat, month) : 0;
+    }
+    if (reg < 0) return { region: null, regionName: '', areaName: '', month, values, local, names };
+    Object.assign(names, C.localNames[C.regions[reg].id] || {});
+    const sub = subareaOf(C, reg, lon, lat);
+    return { region: C.regions[reg].id, regionName: C.regions[reg].name, areaName: sub ? sub.name : C.regions[reg].name, month, values, local, names };
   }
 
   let debounce = null;
@@ -414,7 +423,7 @@ export async function initHotspots(map, opts = {}) {
     /** Season value (0..1) for a fish at a spot this month, for badges. */
     seasonOf(id, lon, lat, month = state.month) {
       const sp = C.byId[id], reg = regionOf(C, lon, lat);
-      return sp && reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
+      return sp && reg >= 0 ? localSeason(C, sp, reg, lon, lat, month) : 0;
     },
     /** The fish's best month in the region at a spot (under 0.6 = "Uncommon here"). */
     peakOf(id, lon, lat) {

@@ -1,0 +1,140 @@
+# Gafftopsail catfish (*Bagre marinus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gafftopsail_catfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** A bigger, harder-fighting sea catfish (often 2-3 lb, up to about 10 lb) with long ribbon fins. Some anglers target them in summer in passes, channels, the surf and around jetties and piers with live shrimp, crabs, cut bait or small pinfish. Venomous spines: handle with care.
+
+### Habitat and depth
+- Marine fish that enters turbid rivers, creeks and lakes; Gulf, South Florida and Atlantic coasts [flmnh_gafftop].
+- Coastal and brackish water, near the bottom around jetties, piers and pilings [ldwf_gafftop]. Bay and Gulf waters [tpwd_gafftop].
+- No depth numbers; app depths are an estimate.
+
+### Water temperature
+- No numbers found. Treated as a warm-season fish in the app (estimate).
+
+### Structure and bottom type
+- Jetties, piers and pilings [ldwf_gafftop].
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in NE, ECF, SW, BIGBEND and PAN; rare in SE and KEYS (regional research tiers).
+- Late spring to early fall peak (estimate; regional notes call it a big summer catch in the St. Johns, ICW, surf and Indian River Lagoon).
+
+### Spawning
+- Spring [tpwd_gafftop; ldwf_gafftop]. Males carry eggs up to 1 in across in their mouths for up to about 65 days without feeding [tpwd_gafftop].
+
+### Forage
+- Live prey and scavenging by smell [ldwf_gafftop]; crabs, shrimp and small fish (estimate from baits that work [tpwd_gafftop]).
+
+### Fishing implications
+- Good baits: live shrimp, small crabs, small live pinfish; also artificial worms and spoons. Bottom baits work best, but they feed through the water column [tpwd_gafftop].
+- Edible but slimy and harder to clean [tpwd_gafftop]; many Florida anglers keep them (regional notes).
+- Serrated dorsal and pectoral spines carry venomous slime and cause painful wounds [ldwf_gafftop].
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: inshore, nearshore.
+- SST °F: min 60 / opt 72-88 / max 95 (low confidence).
+- Depth ft: min 1 / opt 4-40 / max 150 (low; estimate).
+- Structure: concrete, rock, obstruction (weight 0.05).
+- Spawning months 4-7.
+- Season weights (Jan-Dec; estimate):
+  - NE 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
+  - ECF 0.2,0.2,0.4,0.7,0.9,1,1,1,0.9,0.7,0.4,0.2
+  - SE 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
+  - SW 0.3,0.3,0.5,0.8,1,1,1,1,0.9,0.8,0.5,0.3
+  - BIGBEND 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
+  - PAN 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
+- Release tip includes spine handling and first aid (hot water soak).
+- Regulatory: not a prohibited species in Florida (status only).
+
+### Sources
+- [flmnh_gafftop] Florida Museum of Natural History. Florida Fishes Gallery: Gafftopsail catfish (Bagre marinus). https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/gafftopsail-catfish (academic_other; verified this round: yes)
+- [ldwf_gafftop] Louisiana Department of Wildlife and Fisheries. Species profile: Gafftopsail catfish. https://www.wlf.louisiana.gov/species/detail/85 (agency; verified this round: yes)
+- [tpwd_gafftop] Texas Parks and Wildlife Department. Species profile: Gafftopsail catfish (Bagre marinus). https://tpwd.texas.gov/huntwild/wild/species/gafftop (agency; verified this round: yes)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | low; season basis: estimate |
+| Depth ft (min / core / max) | 1 / 4-40 / 150; confidence low |
+| Water temp °F (min / best / max) | 60 / 72-88 / 95; cold kill -; confidence low |
+| Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
+| Structure | prefers concrete, rock, obstruction; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Apr, May, Jun, Jul |
+| Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Fish-finder (Carolina) rig, Two-hook surf (pompano) rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | hidden (rare) | hidden (rare) | common | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
+| ECF | 0.2 | 0.2 | 0.4 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.2 |
+| SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| SW | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.3 |
+| BIGBEND | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
+
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+
+### What the card says (why)
+
+- **sst:** A warm-water fish, best in about 72-88°F; they leave the shallows when it turns cold.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often in about 4-40 ft in bays, passes, the surf and nearshore.
+- **structure:** Often near jetties, piers and pilings; jetties are partly in this map, piers mostly not.
+- **season:** A late spring to early fall fish in north and central Florida and the Gulf coast; rare in SE Florida and the Keys.
+
+**Forage:**
+- all year: crabs, shrimp, small fish, dead bait and scraps
+
+### Techniques in the app
+
+- May, Jun, Jul, Aug, Sep, all regions (medium): Live shrimp, small crabs, cut bait or small pinfish on the bottom in passes, channels, the surf and around piers; they also hit spoons and soft plastics and fight hard.
+
+**Release tip:** Venomous spines: the top (dorsal) fin and both side (pectoral) fins have sharp, serrated spines coated in toxic slime, and a stab causes severe pain and swelling. Do not grab the fish bare-handed. Use pliers or a dehooker and hold it with a towel or glove by sliding your hand down from the head behind the spines, or shake it off over the water without touching it. If the hook is deep, cut the line close to the hook. Do not toss dead catfish on piers or beaches; the spines stay dangerous. If stabbed, soak the wound in hot water you can stand and see a doctor if pain or swelling is severe or it gets red later. The long ribbon fins and the slime coat get on everything; a lip gripper helps.
+
+**Caveats:** Temperatures, depths and months are estimates; sources read were Louisiana and Texas agency pages plus the FLMNH range page.
+
+**Rules-file sources:** [flmnh_gafftop](https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/gafftopsail-catfish); [ldwf_gafftop](https://www.wlf.louisiana.gov/species/detail/85); [tpwd_gafftop](https://tpwd.texas.gov/huntwild/wild/species/gafftop); [fwc_handling](https://myfwc.com/fishing/saltwater/recreational/fish-handling/)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "gafftopsail_catfish"` (source of truth)
+- Science summary (project files): `hotspots/science/species/gafftopsail_catfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+<!-- live:end -->
