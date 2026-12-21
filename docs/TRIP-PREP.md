@@ -113,6 +113,13 @@ smaller with the size, and line gets thicker with its pound test, so changing th
 - **Size drop-down:** rigs with size options show "Size [Light ▾]" above the drawing. Each option is a whole matched
   set (`sizes[n].art`): main line, sinker, swivel, leader, hook and crimp together, in the order they sit on the line.
   Picking one saves it for that fish (as before) and redraws the rig.
+- **Rig Book size sets:** a Rig Book rig can list `sizes` (in the Rig Book's rigs.json): each is one source's
+  matched set, written as changes to the rig's parts and connections by index, with a `for` line saying whose setup
+  it is. `tools/import_rigbook.py` expands each into whole parts and connections in `data/rigbook.json`, with the rig
+  as written first ("Full range (all sources)"). `bookRigSized()` in `js/tripprep-engine.js` picks the set (saved as
+  `book:<rig id>` in `hotspot.tripprep.sizes.v1`, shared by every fish; Guides keep it for the visit). The check
+  fails a size set whose numbers aren't in that rig's own Rig Book text, whose swivel is rated under its line, or
+  whose parts are out of order.
 - **Trip prep rigs' drawings** (`art` on each rig, or on each size) were added by
   `tools/rig_art_2026_12/add_rig_art.py` (applied once; edit `data/tackle.json` directly from now on). Every number
   in a drawing must appear in that rig's sourced parts text. Swivels with no rating in the source get the smallest

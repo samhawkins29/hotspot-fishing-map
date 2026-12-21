@@ -9,6 +9,7 @@
 // openGuide(id) opens one guide from anywhere (trip prep rundowns link here).
 import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
+import { bookRigSized } from './tripprep-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -57,11 +58,12 @@ function tackleRigHTML(id, t) {
     ${parts?.length ? `<details class="tp-how"><summary>Parts list</summary><p class="gd-parts">${parts.map(esc).join('; ')}</p></details>` : ''}
     ${t.when ? `<p class="gd-muted">${esc(t.when)}</p>` : ''}</div>`;
 }
-function bookRigHTML(r) {
+function bookRigHTML(r0) {
+  const r = bookRigSized(r0, guideSizes[`book:${r0.id}`]);
   return `<div class="tp-book gd-book">
       <p class="tp-book-name"><b>${esc(r.name)}</b>${r.origin === 'samuel' ? ' <span class="tp-book-who">Samuel\'s rig</span>' : r.captain ? ` <span class="tp-book-who">${esc(r.captain)}</span>` : ''}</p>
       ${r.summary ? `<p class="gd-muted">${esc(r.summary)}</p>` : ''}
-      ${drawing(r, `gbook|${r.id}`)}
+      ${drawing(r, `gbook|${r.id}`, { sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
       <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
     </div>`;
 }
@@ -200,8 +202,9 @@ export function initGuides({ beforeOpen } = {}) {
   bindRigArt(sheet, {
     onSize(key, sizeId) {
       const [kind, id] = key.split('|');
-      if (kind !== 'gtk') return;
-      guideSizes[id] = sizeId;
+      if (kind === 'gbook') guideSizes[`book:${id}`] = sizeId;
+      else if (kind === 'gtk') guideSizes[id] = sizeId;
+      else return;
       if (current) renderGuide(current, true);
     },
   });

@@ -213,6 +213,29 @@ def main():
                 dropped.append(f'{w}: blocked source {s.get("url")}')
         if len(rigs[-1]['parts']) - 1 != len(rigs[-1]['connections']):
             sys.exit(f'{w}: connections must be one fewer than parts')
+        # Sizes people run: each Rig Book size is one source's matched set, written as changes by index. Expand
+        # each into a whole rig (parts + connections) for the drawing's size drop-down; the rig as written in the
+        # Rig Book comes first as "Full range".
+        if r.get('sizes'):
+            sets = [{'id': 'all', 'label': 'Full range (all sources)',
+                     'for': 'Every source\'s range, as written in the Rig Book.',
+                     'parts': rigs[-1]['parts'], 'connections': rigs[-1]['connections']}]
+            for sz in r['sizes']:
+                ps = [dict(x) for x in r.get('parts') or []]
+                cs = [dict(x) for x in r.get('connections') or []]
+                for k, o in (sz.get('parts') or {}).items():
+                    i = int(k)
+                    if i >= len(ps):
+                        sys.exit(f'{w} size {sz["id"]}: no part {i}')
+                    ps[i].update(o)
+                for k, o in (sz.get('connections') or {}).items():
+                    i = int(k)
+                    if i >= len(cs):
+                        sys.exit(f'{w} size {sz["id"]}: no connection {i}')
+                    cs[i].update(o)
+                sets.append({'id': sz['id'], 'label': clean(sz['label'], w + '.sizes'), 'for': clean(sz.get('for'), w + '.sizes'),
+                             'parts': [part(x, w) for x in ps], 'connections': [conn(x, w) for x in cs]})
+            rigs[-1]['sizes'] = sets
 
     out = {
         'version': 1,

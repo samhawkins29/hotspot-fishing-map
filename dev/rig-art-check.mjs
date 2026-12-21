@@ -150,6 +150,27 @@ for (const r of book.rigs) {
 }
 bookMode = false;
 
+// Rig Book size sets (the drop-down on Rig Book rigs): new data, so mismatches here fail. Every number in a set must
+// appear in that rig's own Rig Book text (part sizes, lengths, notes, connection notes, "sources differ" notes), unless
+// matched from the chart; hardware must be rated for the heaviest line; the first set is the rig as written.
+let bookSets = 0;
+for (const r of book.rigs.filter((x) => x.sizes?.length)) {
+  const allP = (ps) => ps.flatMap((p) => [p, ...(p.branch?.parts || [])]);
+  const text = [...allP(r.parts).flatMap((p) => [p.label, p.size, p.length, p.notes, p.why]), ...r.connections.flatMap((c) => [c.name, c.notes]),
+    ...(r.differ || []), r.notes, r.summary].filter(Boolean).join(' | ').replace(/\s*\/\s*/g, '/');
+  if (r.sizes[0].id !== 'all' || JSON.stringify(r.sizes[0].parts) !== JSON.stringify(r.parts)) fail(`rigbook ${r.id}: first size set must be the rig as written`);
+  const ids = new Set();
+  for (const sz of r.sizes) {
+    const at = `rigbook ${r.id}/${sz.id}`;
+    if (ids.has(sz.id)) fail(`${at}: duplicate size id`); ids.add(sz.id);
+    if (!sz.label || !sz.for) fail(`${at}: needs a label and a "for" line`);
+    if (sz.parts.length !== r.parts.length || sz.connections.length !== r.connections.length) fail(`${at}: parts or joints differ in count from the rig`);
+    checkChain(sz.parts, sz.connections, at, { bookRig: true, text });
+    drawOk({ ...r, parts: sz.parts, connections: sz.connections }, at);
+    bookSets++; drawn++;
+  }
+}
+
 // size ladders: light -> heavy never steps down in hook size or leader strength
 const LADDERS = ['knocker_heavy', 'chicken', 'deep_drop_tandem', 'surf_dropper', 'live_flatline'];
 const allParts = (art) => art.parts.flatMap((p) => [p, ...(p.branch?.parts || [])]);
@@ -167,7 +188,7 @@ for (const id of LADDERS) {
 }
 
 const types = new Set([...Object.values(tackle.rigs).flatMap((r) => (r.sizes?.length ? r.sizes.map((s) => s.art) : [r.art])), ...book.rigs].flatMap((a) => allParts(a).map((p) => p.type)));
-console.log(`rig art: ${drawn} drawings checked (${Object.keys(tackle.rigs).length} trip prep rigs incl. size sets, ${book.rigs.length} Rig Book rigs), ${types.size} part types, ${Object.keys(parts.types).length} explained`);
+console.log(`rig art: ${drawn} drawings checked (${Object.keys(tackle.rigs).length} trip prep rigs incl. size sets, ${book.rigs.length} Rig Book rigs, ${bookSets} Rig Book size sets), ${types.size} part types, ${Object.keys(parts.types).length} explained`);
 if (warns) console.log(`${warns} Rig Book mismatch(es) to fix in the Rig Book (shown as drawn; not failures here)`);
 if (fails) { console.log(`${fails} problem(s)`); process.exit(1); }
 console.log('rig art: all checks passed');
