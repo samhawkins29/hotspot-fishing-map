@@ -117,6 +117,18 @@ export function rigBookFor(book, id, region, max = 3) {
     .map(({ r }) => r);
 }
 
+/**
+ * A Rig Book rig drawn with the size set the person picked (sizes["book:<id>"], shared by every fish). Rig Book size
+ * sets are whole matched sets ({ id, label, for, parts, connections }); the first is the rig as written ("Full range").
+ * Adds sizeId, sizeLabel (empty for the full range), sizeFor and sizeSets (for the drop-down).
+ */
+export function bookRigSized(r, pick) {
+  if (!r?.sizes?.length) return r;
+  const s = r.sizes.find((x) => x.id === pick) || r.sizes[0];
+  return { ...r, parts: s.parts, connections: s.connections, sizeId: s.id, sizeFor: s.for || '',
+    sizeLabel: s.id === r.sizes[0].id ? '' : s.label, sizeSets: r.sizes.map(({ id, label, for: f }) => ({ id, label, for: f })) };
+}
+
 // Forum, club and store tips (data/community-tips.json + data/tip-grades.json, optional). Zero trust: only tips
 // whose grade says use (score 40+, not disputed) are shown, best score first. Rules in docs/TIP-TRUST.md.
 export function anglerTipsFor(com, grades, id, region, month, max = 2) {
@@ -226,7 +238,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
-    bookRigs: rigBookFor(book, id, region),
+    bookRigs: rigBookFor(book, id, region).map((r) => bookRigSized(r, chosen[`book:${r.id}`])),
     guides: [],
     anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
