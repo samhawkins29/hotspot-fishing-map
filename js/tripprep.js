@@ -81,7 +81,7 @@ function art(rig, opts) {
 function bookRigsHTML(rigs, printing) {
   if (!rigs?.length) return '';
   // Rig Book rigs with size sets come already drawn with the picked set (tripprep-engine bookRigSized)
-  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel.toLowerCase())}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
+  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
   const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
   const cards = rigs.map((r) => {
     const k = knots(r);
@@ -166,7 +166,7 @@ export function rundownHTML(r, { printing = false } = {}) {
   const moon = moonPhase(new Date(r.dateObj.getFullYear(), r.dateObj.getMonth(), r.dateObj.getDate(), 12));
   const p = r.pack;
   const packRods = p.rods.map((s) => `<li><b>${esc(s.name)}</b> (${esc(s.for.join(', '))}): ${printing ? `${esc(s.rod)}; ${esc(s.reel)}; ` : ''}${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
-  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel.toLowerCase())}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
+  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel)}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
   const checklist = document.getElementById('tm-checklist') ? '<button type="button" class="tp-btn" data-tp-checklist>Open the boat checklist</button>' : '';
   return `<div class="tp-doc">
     <header class="tp-head">

@@ -86,7 +86,16 @@ function checkChain(list, cons, at, ctx) {
     if (!ctx.branch && i === 0 && !LINES.has(p.type) && !ctx.bookRig) fail(`${pa}: a rig starts with the line from the reel`);
     // numbers must come from the sourced text
     if (ctx.text && p.sizeFrom !== 'chart') {
-      for (const n of [...nums(p.size), ...nums(p.length)]) if (!ctx.text.includes(n)) fail(`${pa}: "${n}" is not in the sourced parts text`);
+      const has = (n) => new RegExp(`(^|[^\\d/.])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d/.]*\\d)`).test(ctx.text);
+      for (const n of [...nums(p.size), ...nums(p.length)]) if (!has(n)) fail(`${pa}: "${n}" is not in the sourced parts text`);
+      // size sets: a number with a unit ("40 lb", "12-16 oz") must appear with that unit in the text (each end of a range)
+      if (ctx.sizeSet) for (const v of [p.size, p.length]) for (const m of String(v || '').matchAll(/(\d[\d/.]*)(?:\s*-\s*(\d[\d/.]*))?\s*(lb|oz|ft|in|g|mm)\b/g)) {
+        for (const n of [m[1], m[2]].filter(Boolean)) {
+          const e = n.replace(/[./]/g, '\\$&');
+          const re = new RegExp(`(^|[^\\d/.])(${e}(\\s*(-|to)\\s*[\\d/.]+)?|[\\d/.]+\\s*(-|to)\\s*${e})\\s*${m[3]}\\b`);
+          if (!re.test(ctx.text)) fail(`${pa}: "${n} ${m[3]}" is not in the rig's own text`);
+        }
+      }
     }
     // matched hardware
     if (HARDWARE.has(p.type)) {
@@ -94,7 +103,10 @@ function checkChain(list, cons, at, ctx) {
       const need = near.length ? Math.max(...near) : null;
       const r = ratingOf(p.size);
       if (need && r != null && r < need) flag(`${pa}: rated ${r} lb but tied to ${need} lb line`);
-      if (need && r == null && !ctx.bookRig) fail(`${pa}: no lb rating (should be matched from the chart to ${need} lb)`);
+      // the chart example ("e.g. SPRO #4 snap swivel (100 lb)") must be rated above the line: the sizing chart's rule
+      const ex = String(p.size || '').match(/\((\d+) lb\)\s*$/);
+      if (need && ex && Number(ex[1]) <= need) flag(`${pa}: chart example rated ${ex[1]} lb, not above the ${need} lb line`);
+      if (need && r == null && (!ctx.bookRig || ctx.sizeSet)) fail(`${pa}: no lb rating (should be matched from the chart to ${need} lb)`);
     }
     if (p.branch) checkChain(p.branch.parts || [], p.branch.connections || [], `${pa} branch`, { ...ctx, branch: true, parent: p });
   });
@@ -115,6 +127,14 @@ function checkChain(list, cons, at, ctx) {
           if (Number(m[1]) > hi || Number(m[1]) < lo) fail(`${ca}: sleeve ${row.sleeve} is charted for ${row.lbRange}, not ${m[1]} lb`);
         }
       }
+    }
+    // Rig Book size sets: a chart-matched sleeve ("Hi-Seas Grand Slam 2.3 mm ...", "Jinkai size E") must be charted
+    // for the leader it crimps (some named sleeve covers its lb)
+    if (ctx.sizeSet && c?.type === 'crimp' && c.sizeFrom === 'chart') {
+      const lb = Math.max(0, ...pair.map(maxLb).filter(Boolean));
+      const named = sizing.crimps.filter((r) => r.line === 'mono' && (c.size.includes(r.sleeve.replace(/^\d.*?\((.*)\)$/, '$1')) && (r.brand.startsWith('Hi-Seas') ? c.size.includes(r.sleeve.split(' (')[0]) : r.brand === 'Jinkai' && new RegExp(`${r.sleeve.replace(/[()/]/g, '.')}(?![A-Z])`).test(c.size))));
+      if (!named.length) fail(`${ca}: sleeve "${c.size}" not found in the chart`);
+      else if (lb && !named.some((r) => { const ns = (r.lbRange.match(/\d+/g) || []).map(Number); return Math.max(...ns) >= lb && Math.min(...ns) <= lb * 1.5; })) fail(`${ca}: no named sleeve is charted for ${lb} lb`);
     }
     const above = ctx.branch ? [ctx.parent, ...list.slice(0, i + 1)] : list.slice(0, i + 2);
     if (/haywire/i.test(c?.name || '') && !above.some((x) => x?.type === 'wire')) flag(`${ca}: haywire twist with no wire`);
@@ -157,7 +177,7 @@ let bookSets = 0;
 for (const r of book.rigs.filter((x) => x.sizes?.length)) {
   const allP = (ps) => ps.flatMap((p) => [p, ...(p.branch?.parts || [])]);
   const text = [...allP(r.parts).flatMap((p) => [p.label, p.size, p.length, p.notes, p.why]), ...r.connections.flatMap((c) => [c.name, c.notes]),
-    ...(r.differ || []), r.notes, r.summary].filter(Boolean).join(' | ').replace(/\s*\/\s*/g, '/');
+    ...(r.differ || []), r.notes, r.summary, r.verified].filter(Boolean).join(' | ').replace(/\s*\/\s*/g, '/');
   if (r.sizes[0].id !== 'all' || JSON.stringify(r.sizes[0].parts) !== JSON.stringify(r.parts)) fail(`rigbook ${r.id}: first size set must be the rig as written`);
   const ids = new Set();
   for (const sz of r.sizes) {
@@ -165,7 +185,7 @@ for (const r of book.rigs.filter((x) => x.sizes?.length)) {
     if (ids.has(sz.id)) fail(`${at}: duplicate size id`); ids.add(sz.id);
     if (!sz.label || !sz.for) fail(`${at}: needs a label and a "for" line`);
     if (sz.parts.length !== r.parts.length || sz.connections.length !== r.connections.length) fail(`${at}: parts or joints differ in count from the rig`);
-    checkChain(sz.parts, sz.connections, at, { bookRig: true, text });
+    checkChain(sz.parts, sz.connections, at, { bookRig: true, sizeSet: true, text });
     drawOk({ ...r, parts: sz.parts, connections: sz.connections }, at);
     bookSets++; drawn++;
   }
