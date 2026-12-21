@@ -19,11 +19,12 @@
 </div>
 <div id="out">Loading…</div>
 <script type="module">
-import { rigArtHTML, bindRigArt, setRigParts } from '../js/rig-art.js';
+import { rigArtHTML, bindRigArt, setRigParts, setRigKnots } from '../js/rig-art.js';
 import { bookRigSized } from '../js/tripprep-engine.js';
 const get = (u) => fetch(u).then((r) => r.json());
-const [tackle, book, parts] = await Promise.all([get('../data/tackle.json'), get('../data/rigbook.json'), get('../data/rig-parts.json')]);
+const [tackle, book, parts, knots] = await Promise.all([get('../data/tackle.json'), get('../data/rigbook.json'), get('../data/rig-parts.json'), get('../data/rig-knots.json')]);
 setRigParts(parts);
+setRigKnots(knots);
 const sizes = {};
 const all = [
   ...Object.entries(tackle.rigs).map(([id, r]) => ({ id: 'tk:' + id, name: r.name, tk: r })),
