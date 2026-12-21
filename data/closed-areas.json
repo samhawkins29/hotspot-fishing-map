@@ -1,5 +1,5 @@
 {
- "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20). Not for navigation: check the chart and NOAA Fisheries before fishing near these lines. Florida Keys sanctuary no-take zones and the Tortugas Ecological Reserves are not included yet.",
+ "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20) and, for the Florida Keys National Marine Sanctuary no-take zones (Sanctuary Preservation Areas, Ecological Reserves, Conservation, Restoration and Special Use Areas where fishing is not allowed), the official NOAA FKNMS zone outlines (downloaded 2026-12-21, simplified to about 50 m). The Dry Tortugas National Park Research Natural Area (NPS no-take zone, 36 CFR 7.27) uses the outline from the NOAA Marine Protected Areas Inventory 2023 (downloaded 2026-12-21, simplified to about 50 m). French Reef is not listed: the Restoration Blueprint final rule (90 FR, Jan 17, 2025) dropped it from the Sanctuary Preservation Areas and it now sits in the Key Largo Management Area, where fishing is allowed. Wildlife Management Areas (bird and turtle islands) are not included. Not for navigation: check the chart, NOAA Fisheries and floridakeys.noaa.gov before fishing near these lines.",
  "rules": {
   "snapper_grouper": {
    "label": "snapper-grouper species",
@@ -17,6 +17,9 @@
   },
   "all_but_hms": {
    "label": "all fish except tunas, billfish and sharks (HMS)"
+  },
+  "all_fish": {
+   "label": "all fish (no-take zone)"
   }
  },
  "hms": [
@@ -224,7 +227,7 @@
     ]
    ],
    "text": "Federal closed area: no fishing at all, all year, except for tunas, billfish and other highly migratory species (HMS rules).",
-   "cite": "50 CFR 622.34"
+   "cite": "50 CFR 622.34; the old May-Oct surface trolling exception ended Aug 20, 2021 (86 FR 38418, NOAA Fisheries bulletin FB21-048)"
   },
   {
    "id": "steamboat_lumps",
@@ -255,7 +258,7 @@
     ]
    ],
    "text": "Federal closed area: no fishing at all, all year, except for tunas, billfish and other highly migratory species (HMS rules).",
-   "cite": "50 CFR 622.34"
+   "cite": "50 CFR 622.34; the old May-Oct surface trolling exception ended Aug 20, 2021 (86 FR 38418, NOAA Fisheries bulletin FB21-048)"
   },
   {
    "id": "the_edges",
@@ -292,6 +295,1386 @@
    ],
    "text": "Federal seasonal closed area: no fishing at all from January through April, except for tunas, billfish and other highly migratory species (HMS rules).",
    "cite": "50 CFR 622.34"
+  },
+  {
+   "id": "fknms_alligator_reef_sanctuary_preservation_area",
+   "name": "Alligator Reef SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.60967,
+     24.84691
+    ],
+    [
+     -80.62083,
+     24.84002
+    ],
+    [
+     -80.62716,
+     24.84683
+    ],
+    [
+     -80.6195,
+     24.85383
+    ],
+    [
+     -80.60967,
+     24.84691
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 14, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_carysfort_reef_nursery_restoration_area",
+   "name": "Carysfort Reef Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.21169,
+     25.23492
+    ],
+    [
+     -80.21302,
+     25.23231
+    ],
+    [
+     -80.21709,
+     25.23405
+    ],
+    [
+     -80.21573,
+     25.23671
+    ],
+    [
+     -80.21169,
+     25.23492
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 5, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_carysfort_reef_sanctuary_preservation_area",
+   "name": "Carysfort Reef SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.19447,
+     25.22734
+    ],
+    [
+     -80.20821,
+     25.19451
+    ],
+    [
+     -80.23208,
+     25.20476
+    ],
+    [
+     -80.21573,
+     25.23671
+    ],
+    [
+     -80.19447,
+     25.22734
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 15, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_cheeca_rocks_sanctuary_preservation_area",
+   "name": "Cheeca Rocks SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.61917,
+     24.90367
+    ],
+    [
+     -80.61517,
+     24.907
+    ],
+    [
+     -80.61284,
+     24.90417
+    ],
+    [
+     -80.61667,
+     24.90167
+    ],
+    [
+     -80.61917,
+     24.90367
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 35, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_coffins_patch_sanctuary_preservation_area",
+   "name": "Coffins Patch SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.95883,
+     24.68533
+    ],
+    [
+     -80.97217,
+     24.67917
+    ],
+    [
+     -80.97467,
+     24.68433
+    ],
+    [
+     -80.96133,
+     24.69117
+    ],
+    [
+     -80.95883,
+     24.68533
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 16, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_conch_reef_conservation_area",
+   "name": "Conch Reef Conservation Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.44883,
+     24.95167
+    ],
+    [
+     -80.45433,
+     24.94717
+    ],
+    [
+     -80.45703,
+     24.94986
+    ],
+    [
+     -80.45433,
+     24.95567
+    ],
+    [
+     -80.44883,
+     24.95167
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 2, Conservation Area)"
+  },
+  {
+   "id": "fknms_conch_reef_sanctuary_preservation_area",
+   "name": "Conch Reef SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.45703,
+     24.94986
+    ],
+    [
+     -80.45867,
+     24.94633
+    ],
+    [
+     -80.46217,
+     24.94933
+    ],
+    [
+     -80.45783,
+     24.958
+    ],
+    [
+     -80.45433,
+     24.95567
+    ],
+    [
+     -80.45703,
+     24.94986
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 17, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_davis_reef_sanctuary_preservation_area",
+   "name": "Davis Reef SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.50083,
+     24.9235
+    ],
+    [
+     -80.50583,
+     24.9185
+    ],
+    [
+     -80.50867,
+     24.92233
+    ],
+    [
+     -80.5045,
+     24.92683
+    ],
+    [
+     -80.50083,
+     24.9235
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 18, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_eastern_dry_rocks_sanctuary_preservation_area",
+   "name": "Eastern Dry Rocks SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.84767,
+     24.462
+    ],
+    [
+     -81.8425,
+     24.46534
+    ],
+    [
+     -81.83884,
+     24.46217
+    ],
+    [
+     -81.84667,
+     24.45784
+    ],
+    [
+     -81.84767,
+     24.462
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 34, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_eastern_sambo_special_use_area",
+   "name": "Eastern Sambo Special Use Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.666,
+     24.4895
+    ],
+    [
+     -81.66717,
+     24.49617
+    ],
+    [
+     -81.65984,
+     24.49734
+    ],
+    [
+     -81.65584,
+     24.4925
+    ],
+    [
+     -81.666,
+     24.4895
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 38, Special Use Area)"
+  },
+  {
+   "id": "fknms_hen_and_chickens_sanctuary_preservation_area",
+   "name": "Hen and Chickens SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.55317,
+     24.934
+    ],
+    [
+     -80.54767,
+     24.93967
+    ],
+    [
+     -80.54384,
+     24.93684
+    ],
+    [
+     -80.54917,
+     24.931
+    ],
+    [
+     -80.55317,
+     24.934
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 36, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_horseshoe_reef_habitat_restoration_area",
+   "name": "Horseshoe Reef Habitat Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.285,
+     25.13806
+    ],
+    [
+     -80.28979,
+     25.13196
+    ],
+    [
+     -80.29796,
+     25.13797
+    ],
+    [
+     -80.29317,
+     25.14422
+    ],
+    [
+     -80.285,
+     25.13806
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 6, Restoration Area-Habitat)"
+  },
+  {
+   "id": "fknms_islamorada_nursery_restoration_area",
+   "name": "Islamorada Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.56321,
+     24.88776
+    ],
+    [
+     -80.56755,
+     24.88777
+    ],
+    [
+     -80.56753,
+     24.89171
+    ],
+    [
+     -80.5632,
+     24.8917
+    ],
+    [
+     -80.56321,
+     24.88776
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 27, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_key_largo_dry_rocks_grecian_rocks_sanctuary_preservation_area",
+   "name": "Key Largo Dry Rocks-Grecian Rocks SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.29468,
+     25.12432
+    ],
+    [
+     -80.30565,
+     25.10502
+    ],
+    [
+     -80.31061,
+     25.1088
+    ],
+    [
+     -80.2985,
+     25.1265
+    ],
+    [
+     -80.29468,
+     25.12432
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 19, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_key_largo_nursery_restoration_area",
+   "name": "Key Largo Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.31483,
+     25.08092
+    ],
+    [
+     -80.3148,
+     25.08485
+    ],
+    [
+     -80.31048,
+     25.08483
+    ],
+    [
+     -80.31051,
+     25.0809
+    ],
+    [
+     -80.31483,
+     25.08092
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 26, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_key_west_nursery_restoration_area",
+   "name": "Key West Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.77372,
+     24.47717
+    ],
+    [
+     -81.77809,
+     24.47712
+    ],
+    [
+     -81.77811,
+     24.48104
+    ],
+    [
+     -81.77368,
+     24.48105
+    ],
+    [
+     -81.77372,
+     24.47717
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 7, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_looe_key_east_nursery_restoration_area",
+   "name": "Looe Key East Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.39638,
+     24.56109
+    ],
+    [
+     -81.40124,
+     24.55911
+    ],
+    [
+     -81.40272,
+     24.56385
+    ],
+    [
+     -81.39802,
+     24.56554
+    ],
+    [
+     -81.39638,
+     24.56109
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 8, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_looe_key_sanctuary_preservation_area",
+   "name": "Looe Key SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.3975,
+     24.545
+    ],
+    [
+     -81.41167,
+     24.542
+    ],
+    [
+     -81.4135,
+     24.552
+    ],
+    [
+     -81.4005,
+     24.554
+    ],
+    [
+     -81.3975,
+     24.545
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 20, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_looe_key_west_nursery_restoration_area",
+   "name": "Looe Key West Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.41267,
+     24.54745
+    ],
+    [
+     -81.41568,
+     24.54705
+    ],
+    [
+     -81.41663,
+     24.55149
+    ],
+    [
+     -81.4135,
+     24.552
+    ],
+    [
+     -81.41267,
+     24.54745
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 9, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_middle_keys_nursery_restoration_area",
+   "name": "Middle Keys Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.01548,
+     24.65533
+    ],
+    [
+     -81.01932,
+     24.65337
+    ],
+    [
+     -81.02141,
+     24.65659
+    ],
+    [
+     -81.01799,
+     24.65858
+    ],
+    [
+     -81.01548,
+     24.65533
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 10, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_molasses_reef_sanctuary_preservation_area",
+   "name": "Molasses Reef SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.364,
+     25.01767
+    ],
+    [
+     -80.37833,
+     25.00483
+    ],
+    [
+     -80.3805,
+     25.012
+    ],
+    [
+     -80.3755,
+     25.01667
+    ],
+    [
+     -80.364,
+     25.01767
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 21, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_newfound_harbor_key_sanctuary_preservation_area",
+   "name": "Newfound Harbor Key SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.39667,
+     24.61234
+    ],
+    [
+     -81.39767,
+     24.61667
+    ],
+    [
+     -81.389,
+     24.61834
+    ],
+    [
+     -81.388,
+     24.61417
+    ],
+    [
+     -81.39667,
+     24.61234
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 37, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_pickles_reef_east_habitat_restoration_area",
+   "name": "Pickles Reef East Habitat Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.41356,
+     24.98708
+    ],
+    [
+     -80.41647,
+     24.98417
+    ],
+    [
+     -80.4211,
+     24.98883
+    ],
+    [
+     -80.41819,
+     24.9914
+    ],
+    [
+     -80.41356,
+     24.98708
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 11, Restoration Area-Habitat)"
+  },
+  {
+   "id": "fknms_rock_key_sanctuary_preservation_area",
+   "name": "Rock Key SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.86084,
+     24.4575
+    ],
+    [
+     -81.85584,
+     24.458
+    ],
+    [
+     -81.8525,
+     24.455
+    ],
+    [
+     -81.86,
+     24.4535
+    ],
+    [
+     -81.86084,
+     24.4575
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 33, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_sand_key_sanctuary_preservation_area",
+   "name": "Sand Key SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.8825,
+     24.45034
+    ],
+    [
+     -81.88234,
+     24.46017
+    ],
+    [
+     -81.8715,
+     24.45967
+    ],
+    [
+     -81.872,
+     24.45017
+    ],
+    [
+     -81.8825,
+     24.45034
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027. Catch-and-release trolling is allowed here; the map still shows it as closed.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 32, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_sombrero_key_sanctuary_preservation_area",
+   "name": "Sombrero Key SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.10317,
+     24.625
+    ],
+    [
+     -81.11483,
+     24.62083
+    ],
+    [
+     -81.11675,
+     24.62537
+    ],
+    [
+     -81.11399,
+     24.62629
+    ],
+    [
+     -81.113,
+     24.63184
+    ],
+    [
+     -81.1079,
+     24.62832
+    ],
+    [
+     -81.10498,
+     24.6293
+    ],
+    [
+     -81.10317,
+     24.625
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 22, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_tavernier_nursery_restoration_area",
+   "name": "Tavernier Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.43332,
+     24.98459
+    ],
+    [
+     -80.43372,
+     24.97864
+    ],
+    [
+     -80.4412,
+     24.97866
+    ],
+    [
+     -80.44055,
+     24.98488
+    ],
+    [
+     -80.43332,
+     24.98459
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 12, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_tennessee_reef_conservation_area",
+   "name": "Tennessee Reef Conservation Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.74189,
+     24.75788
+    ],
+    [
+     -80.75147,
+     24.75157
+    ],
+    [
+     -80.75955,
+     24.76495
+    ],
+    [
+     -80.75115,
+     24.77003
+    ],
+    [
+     -80.74189,
+     24.75788
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 3, Conservation Area)"
+  },
+  {
+   "id": "fknms_the_elbow_nursery_restoration_area",
+   "name": "The Elbow Nursery Restoration Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.26266,
+     25.1472
+    ],
+    [
+     -80.2664,
+     25.1432
+    ],
+    [
+     -80.26901,
+     25.14515
+    ],
+    [
+     -80.26534,
+     25.14928
+    ],
+    [
+     -80.26266,
+     25.1472
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 13, Restoration Area-Nursery)"
+  },
+  {
+   "id": "fknms_the_elbow_sanctuary_preservation_area",
+   "name": "The Elbow SPA",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -80.25367,
+     25.14917
+    ],
+    [
+     -80.26067,
+     25.13633
+    ],
+    [
+     -80.26783,
+     25.14167
+    ],
+    [
+     -80.2605,
+     25.1495
+    ],
+    [
+     -80.25367,
+     25.14917
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 23, Sanctuary Preservation Area)"
+  },
+  {
+   "id": "fknms_tortugas_north_conservation_area",
+   "name": "Tortugas North Conservation Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -82.99914,
+     24.7667
+    ],
+    [
+     -83.01104,
+     24.75987
+    ],
+    [
+     -83.02664,
+     24.74916
+    ],
+    [
+     -83.04296,
+     24.73906
+    ],
+    [
+     -83.05437,
+     24.73026
+    ],
+    [
+     -83.0652,
+     24.72027
+    ],
+    [
+     -83.07631,
+     24.70772
+    ],
+    [
+     -83.08587,
+     24.69417
+    ],
+    [
+     -83.09381,
+     24.67973
+    ],
+    [
+     -83.1,
+     24.66461
+    ],
+    [
+     -83.1,
+     24.76667
+    ],
+    [
+     -82.99914,
+     24.7667
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 30, Conservation Area)"
+  },
+  {
+   "id": "fknms_tortugas_north_ecological_reserve",
+   "name": "Tortugas North Ecological Reserve",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -83.1,
+     24.66461
+    ],
+    [
+     -83.09381,
+     24.67973
+    ],
+    [
+     -83.08587,
+     24.69417
+    ],
+    [
+     -83.07631,
+     24.70772
+    ],
+    [
+     -83.0652,
+     24.72027
+    ],
+    [
+     -83.05437,
+     24.73026
+    ],
+    [
+     -83.04296,
+     24.73906
+    ],
+    [
+     -83.02664,
+     24.74916
+    ],
+    [
+     -83.01104,
+     24.75987
+    ],
+    [
+     -82.99914,
+     24.7667
+    ],
+    [
+     -82.9,
+     24.76667
+    ],
+    [
+     -82.8,
+     24.76334
+    ],
+    [
+     -82.8,
+     24.7255
+    ],
+    [
+     -82.86667,
+     24.7255
+    ],
+    [
+     -82.9,
+     24.71667
+    ],
+    [
+     -82.96667,
+     24.65
+    ],
+    [
+     -83.1,
+     24.65
+    ],
+    [
+     -83.1,
+     24.66461
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 41, Ecological Reserve)"
+  },
+  {
+   "id": "fknms_tortugas_south_conservation_area",
+   "name": "Tortugas South Conservation Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -83.08923,
+     24.55002
+    ],
+    [
+     -83.08333,
+     24.54046
+    ],
+    [
+     -83.08333,
+     24.3
+    ],
+    [
+     -83.16711,
+     24.30084
+    ],
+    [
+     -83.16627,
+     24.55017
+    ],
+    [
+     -83.08923,
+     24.55002
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 29, Conservation Area)"
+  },
+  {
+   "id": "fknms_tortugas_south_ecological_reserve",
+   "name": "Tortugas South Ecological Reserve",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -83.08333,
+     24.54046
+    ],
+    [
+     -83.08923,
+     24.55002
+    ],
+    [
+     -83.08333,
+     24.55
+    ],
+    [
+     -83.08333,
+     24.54046
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary zone: no fishing of any kind and no anchoring. Transit only: keep moving through without stopping.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 42, Ecological Reserve)"
+  },
+  {
+   "id": "fknms_western_sambo_ecological_reserve",
+   "name": "Western Sambo Ecological Reserve",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -81.7184,
+     24.5578
+    ],
+    [
+     -81.71709,
+     24.55707
+    ],
+    [
+     -81.71077,
+     24.55615
+    ],
+    [
+     -81.69735,
+     24.55961
+    ],
+    [
+     -81.69017,
+     24.55901
+    ],
+    [
+     -81.68831,
+     24.55922
+    ],
+    [
+     -81.68775,
+     24.56002
+    ],
+    [
+     -81.68542,
+     24.55862
+    ],
+    [
+     -81.68183,
+     24.56134
+    ],
+    [
+     -81.68001,
+     24.56166
+    ],
+    [
+     -81.69834,
+     24.48084
+    ],
+    [
+     -81.72834,
+     24.475
+    ],
+    [
+     -81.7184,
+     24.5578
+    ]
+   ],
+   "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
+   "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 31, Ecological Reserve)"
+  },
+  {
+   "id": "drto_research_natural_area",
+   "name": "Dry Tortugas Research Natural Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -82.849844,
+     24.725555
+    ],
+    [
+     -82.849841,
+     24.60043
+    ],
+    [
+     -82.883176,
+     24.60043
+    ],
+    [
+     -82.966667,
+     24.600429
+    ],
+    [
+     -82.966667,
+     24.65
+    ],
+    [
+     -82.900002,
+     24.716667
+    ],
+    [
+     -82.866668,
+     24.725554
+    ],
+    [
+     -82.849844,
+     24.725555
+    ]
+   ],
+   "text": "Dry Tortugas National Park no-take zone (about 46 square miles, in place since 2007): no fishing of any kind and no taking any marine life. The water around Garden Key (Fort Jefferson) is outside it. Check the park's boating rules and permits at nps.gov/drto before you go.",
+   "cite": "36 CFR 7.27 (NPS final rule published Dec 20, 2006); outline from the NOAA Marine Protected Areas Inventory 2023 (site FLNMS17, managed by NPS, 119.97 sq km; downloaded 2026-12-21), simplified to about 50 m. The 1 nm circle around Garden Key (fishing allowed) is a hole in the outline (holes)",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0 (FID 892, Dry Tortugas Research Natural Area)",
+   "holes": [
+    [
+     [
+      -82.877971,
+      24.612365
+     ],
+     [
+      -82.8717,
+      24.611434
+     ],
+     [
+      -82.865463,
+      24.61252
+     ],
+     [
+      -82.862592,
+      24.613786
+     ],
+     [
+      -82.857783,
+      24.617577
+     ],
+     [
+      -82.854681,
+      24.622644
+     ],
+     [
+      -82.853661,
+      24.628378
+     ],
+     [
+      -82.854846,
+      24.634078
+     ],
+     [
+      -82.856233,
+      24.636704
+     ],
+     [
+      -82.86038,
+      24.641102
+     ],
+     [
+      -82.865925,
+      24.643938
+     ],
+     [
+      -82.872199,
+      24.644869
+     ],
+     [
+      -82.878435,
+      24.643784
+     ],
+     [
+      -82.883894,
+      24.640813
+     ],
+     [
+      -82.886118,
+      24.638725
+     ],
+     [
+      -82.889219,
+      24.633659
+     ],
+     [
+      -82.890238,
+      24.627923
+     ],
+     [
+      -82.889916,
+      24.625024
+     ],
+     [
+      -82.887663,
+      24.619597
+     ],
+     [
+      -82.883515,
+      24.615198
+     ],
+     [
+      -82.877971,
+      24.612365
+     ]
+    ]
+   ]
   }
  ]
 }

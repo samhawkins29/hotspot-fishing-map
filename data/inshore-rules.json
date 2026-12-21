@@ -1966,6 +1966,20 @@
   "southern_kingfish": "Whiting are a surf and beach species on sandy bottom. The scored cells are estuary, river, ICW and inlet water, which is mostly outside their habitat.",
   "striped_mullet": "Mullet are everywhere in Florida estuaries and are mostly bait, caught with cast nets rather than targeted with a map. Use the fall mullet run (Sep to Dec, toward inlets) as a forage bonus for snook, tarpon, redfish and jacks instead."
  },
+ "tide": {
+  "about": "Tide stage at the nearest NOAA CO-OPS station (data/sat/tides_latest.json, high/low predictions) nudges inshore cells for a few fish: on a falling tide toward channel edges, creek mouths and deeper holes; on a rising tide toward marsh and mangrove edges, oyster bars and grass flats. Directions come from the sources below; every number here is an estimate. Used only when the map's month is the current month and the station is within max_station_nm. The factor goes through the extras cap (x0.7-x1.3 with the other modifiers).",
+  "max_effect": 0.15,
+  "max_station_nm": 20,
+  "build": "estimate: the effect is 40% of the species amplitude just after the tide turns, building to 100% by the next high or low",
+  "species": {
+   "red_drum": { "amp": 0.15, "why": "Marsh and mangrove edges at higher tides, creek mouths, oyster bars and holes as it falls (docs/species/red_drum.md inshore notes; expert tips greg_stamper_redfish_oysters_low_mangroves_high, greg_devault_winter_airboat_low_tides, cockerham_summer_reds_incoming, all graded usable in data/tip-grades.json). Amplitude is an estimate." },
+   "spotted_seatrout": { "amp": 0.12, "why": "Falling/low tide pulls trout into creek-mouth holes and drop-offs, high/incoming puts them on shallow edges (docs/species/spotted_seatrout.md, 3+ sources; expert tip william_toney_trout_rock_grass_jighead). Amplitude is an estimate." },
+   "common_snook": { "amp": 0.10, "why": "Mangrove fringe at high tide (FWC Tampa Bay boating and angling guide, fwc_tampa_guide); creek mouths on the outgoing (expert tip william_toney_snook_creek_mouths). Amplitude is an estimate." },
+   "southern_flounder": { "amp": 0.10, "why": "Docks and creek mouths on the falling tide, best from the end of the falling tide into the start of the incoming (docs/species/southern_flounder.md; expert tip cockerham_flounder_falling_tide). Amplitude is an estimate." },
+   "gulf_flounder": { "amp": 0.08, "why": "Same falling-tide pattern as southern flounder (expert tip cockerham_flounder_falling_tide); fewer sources name gulf flounder, so a smaller estimate." },
+   "sheepshead": { "amp": 0, "why": "Sources disagree on tide stage for sheepshead; moving water mildly better (docs/species/sheepshead.md). No stage effect until a back-check finds agreement." }
+  }
+ },
  "new_sources": {
   "fs_trout_regional": "https://floridasportsman.com/editorial/regional-seatrout-winter-tactics/397948",
   "fs_trout_deep": "https://www.floridasportsman.com/editorial/deep-for-winter-trout/396524",

@@ -16,7 +16,10 @@
 //   route.schedule()    replan soon (call when inputs change)
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
-import { viewMoved } from './geo.js';
+import { buildLedge } from './ledge.js';
+import { getDepthGrid } from './depth.js';
+import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
+import { toDM, viewMoved } from './geo.js';
 
 const SRC = 'route';
 const STORE = 'hotspot.route.v2';
@@ -30,6 +33,8 @@ const AUTO_REACH = 60, AUTO_REACH_MAX = 100;
 // S-turns: the default ("standard") is about 20° each side of the edge's direction (wahoo crews'
 // gentle swing), weaving 0.5 nm either side of it (inside the "couple of miles" NE Florida crews
 // stay within). Leg length follows from those two: 1 nm across / tan(20°) = about 2.75 nm per zig.
+// A pattern is at least 2 zigs (3 points); when the stops are closer than that, the zigs get shorter
+// and the swing narrower at the same angle, so the pattern fits 80% of the gap between stops.
 const S_SIZES = {
   tight: { swingNm: 0.25, deg: 15, label: 'Tight' },
   std: { swingNm: 0.5, deg: 20, label: 'Standard' },
@@ -37,9 +42,13 @@ const S_SIZES = {
 };
 function sTurnCfg(sepNm, size = 'std') {
   const z = S_SIZES[size] || S_SIZES.std;
-  const zigNm = (2 * z.swingNm) / Math.tan(z.deg * Math.PI / 180);
-  const zigs = clamp(Math.round((sepNm * 0.8) / zigNm), 1, 4);
-  return { lengthNm: zigs * zigNm, swingNm: z.swingNm, zigs };
+  const tan = Math.tan(z.deg * Math.PI / 180), room = sepNm * 0.8;
+  let zigNm = (2 * z.swingNm) / tan, swingNm = z.swingNm;
+  const zigs = clamp(Math.round(room / zigNm), 2, 4);
+  if (zigs * zigNm > room) { zigNm = room / zigs; swingNm = (zigNm * tan) / 2; }
+  // under ~200 yards either side it is no longer a weave: run straight
+  if (swingNm < 0.1) return null;
+  return { lengthNm: zigs * zigNm, swingNm, zigs };
 }
 const sHint = (size) => { const z = S_SIZES[size] || S_SIZES.std; return `About ${z.deg}° each side, ${z.swingNm} nm either side of the edge`; };
 // Waypoint depth: 0 = each fish's own band (wahoo 120-300 ft). Others set one band for the whole line.
@@ -50,6 +59,13 @@ const legFloorOf = (lo) => Math.round((lo - Math.max(10, lo * 0.08)) / 5) * 5;
 const STOPS = [0, 2, 3, 4, 5, 6, 8, 10];
 const DEFAULTS = { start: 'auto', reach: 0, len: 0, sturns: false, runout: true, ssize: 'std', depth: 0, stops: 0 };
 const MIN_WATER_FT = 12;
+// The run out may cross 6 ft water within 3 nm of an inlet (the depth grid is ~0.5 nm, so a dredged
+// channel reads shallower than it is); everywhere else it keeps to 12 ft.
+const MOUTH_FT = 6, MOUTH_NM = 3;
+// Waypoints whose fish band tops out under this (wahoo 300 ft, kingfish 150 ft) are band-limited:
+// their S-turns swing along the depth contour so the pattern stays on the ledge.
+const CONTOUR_BAND_MAX = 2000;
+const pad2 = (v) => String(v).padStart(2, '0');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const brg3 = (b) => `${String(Math.round(b) % 360).padStart(3, '0')}°T`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -73,7 +89,7 @@ export function initRoute(map, opts) {
       const n = [0, 1, 2, 3, 4, 5, 6, 8, 10][saved.stops] || 0;
       return n ? Math.max(1, STOPS.indexOf(n)) : 0;
     })(),
-    open: false, setOpen: false,
+    open: false, setOpen: false, wptOpen: false,
   };
   const KEYS = Object.keys(DEFAULTS);
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])), sv: 2 })); } catch { /* full */ } };
@@ -84,7 +100,10 @@ export function initRoute(map, opts) {
   const replanHere = () => { planBox = null; };
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
-  const isWater = deeper(MIN_WATER_FT);
+  const nearMouth = (lon, lat) => INLETS.some((i) => Math.abs(i.lat - lat) < MOUTH_NM / 60 && distNm(i, { lon, lat }) <= MOUTH_NM);
+  // boat water for the run out: 12 ft, or 6 ft close to an inlet mouth
+  const isWater = (lon, lat) => { const d = depthAt(lon, lat); return d != null && (d >= MIN_WATER_FT || (d >= MOUTH_FT && nearMouth(lon, lat))); };
+  let runGraph = null;
   const graphs = new Map(); // water graph per waypoint floor
   // Depth bands per fish. Waypoints (stops, S-turns, detour turns) sit inside the fish's core band
   // (rules depth_ft.opt_min..opt_max). The runs between them never go shallower than the leg floor,
@@ -94,9 +113,14 @@ export function initRoute(map, opts) {
   const legOf = new Map(); // waypoint floor -> leg floor, filled from the bands in use
   const legFt = (ft) => legOf.get(ft) ?? (ft > MIN_WATER_FT ? Math.round(ft * 0.92) : ft);
   const legDeeper = (ft) => deeper(legFt(ft));
+  const hiOf = new Map(); // waypoint floor -> top of that band, where detour TURN points should sit
   const graphFor = (ft) => {
-    const k = `${ft}/${legFt(ft)}`;
-    if (!graphs.has(k)) graphs.set(k, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8, legDeeper(ft)));
+    const hi = hiOf.get(ft);
+    const k = `${ft}/${legFt(ft)}/${hi ?? ''}`;
+    // TURN points prefer the band (wahoo 120-300 ft); the old grid took any cell 120 ft+ and put
+    // 40 of 56 TURNs on long lines past 300 ft (deepest 1,496 ft)
+    const prefer = hi ? (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft && d <= hi; } : null;
+    if (!graphs.has(k)) graphs.set(k, makeWaterGraph(deeper(ft), ft > MIN_WATER_FT ? 0 : 0.8, legDeeper(ft), { prefer }));
     return graphs.get(k);
   };
   const inBand = (b) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= b.lo && d <= b.hi; };
@@ -114,10 +138,13 @@ export function initRoute(map, opts) {
     }
     b.id = id; b.who = hs?.speciesName?.(id) || id;
     legOf.set(b.lo, Math.min(legOf.get(b.lo) ?? Infinity, b.leg));
+    setHi(b);
     return b;
   }
+  // TURN points for a floor sit in the widest band that uses that floor (fixed: the band's own top)
+  function setHi(b) { if (b.hi < 20000) hiOf.set(b.lo, Math.max(hiOf.get(b.lo) ?? 0, b.hi)); }
   const WAHOO_DEFAULT = { lo: 120, hi: 300, prefLo: 150, prefHi: 250, leg: 110, id: 'wahoo', who: 'wahoo' };
-  legOf.set(120, 110);
+  legOf.set(120, 110); hiOf.set(120, 300);
 
   /** The route is only for trolled fish: hidden when no fish is picked or every picked fish is a bottom, reef or inshore fish. */
   function trolled() {
@@ -140,6 +167,7 @@ export function initRoute(map, opts) {
       const [lo, hi] = fix, leg = legFloorOf(lo);
       legOf.set(lo, Math.min(legOf.get(lo) ?? Infinity, leg));
       const b = { lo, hi, prefLo: lo, prefHi: hi, leg, id: 'custom', who: 'your setting' };
+      setHi(b);
       return { line: b, bands: [b], byId: {} };
     }
     // a fish that is out of season here does not set the line depth (an out-of-season kingfish
@@ -147,7 +175,7 @@ export function initRoute(map, opts) {
     let ids = trolled().ids;
     const hs = getHotspots(), c = planBox ? { lng: (planBox.w + planBox.e) / 2, lat: (planBox.s + planBox.n) / 2 } : map.getCenter();
     if (hs?.fishSeasonAt && ids.length > 1) {
-      const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.5);
+      const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.4);
       if (inSeason.length) ids = inSeason;
     }
     const bands = ids.map(bandFor).filter(Boolean);
@@ -170,6 +198,41 @@ export function initRoute(map, opts) {
     return ok >= 10;
   }
   const inletNm = (p) => INLETS.reduce((m, i) => Math.min(m, distNm(p, i)), Infinity);
+  /** Direction of the depth contour at a band-limited stop (along the ledge), or null on flat bottom
+   *  or for fish with no top to their band (then S-turns follow the temperature edge). */
+  function contourAt(c) {
+    const b = c.band;
+    if (!b || b.hi > CONTOUR_BAND_MAX) return null;
+    const r = 0.6, v = [0, 90, 180, 270].map((deg) => { const q = offset(c, deg, r); return depthAt(q.lon, q.lat); });
+    if (v.some((x) => x == null)) return null;
+    const gy = (v[0] - v[2]) / (2 * r), gx = (v[1] - v[3]) / (2 * r); // ft per nm, north and east
+    if (Math.hypot(gx, gy) < 5) return null;
+    return (Math.atan2(gx, gy) * 180 / Math.PI + 90 + 360) % 360;
+  }
+  // The ledge (js/ledge.js) over the whole depth grid, built once when a wahoo line first needs it. The old
+  // check only applied when some ledge spot was on screen, so a view inside the ledge drew on mid-shelf humps.
+  let ledge = null;
+  // (no ledge inside the Bahamas boxes; js/ledge.js takes them as its third argument)
+  const ledgeMask = () => { if (!ledge) { const g = getDepthGrid(); if (g) ledge = buildLedge(g, undefined, ex.rawBoxes); } return ledge; };
+  // Bahamas boxes (data/hotspot-rules.json region_assignment.exclude_boxes) and federal closed areas
+  // (data/closed-areas.json): breaks there are not stops. Loaded once; the line still works without them.
+  let extras = null;
+  const loadExtras = () => extras || (extras = Promise.all([
+    fetch('data/hotspot-rules.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('data/closed-areas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([rules, closed]) => ({
+    rawBoxes: rules?.region_assignment?.exclude_boxes || [],
+    boxes: (rules?.region_assignment?.exclude_boxes || []).map((b) => b.bbox),
+    CA: closed ? compileClosedAreas(closed, rules) : null,
+  })));
+  let ex = { rawBoxes: [], boxes: [], CA: null };
+  const inExcluded = (p) => ex.boxes.some(([w, so, e, n]) => p.lon >= w && p.lon <= e && p.lat >= so && p.lat <= n);
+  function closedFor(p, ids) {
+    const k = areaIndexAt(ex.CA, p.lon, p.lat);
+    if (k < 0) return false;
+    const month = getHotspots()?.month || new Date().getMonth() + 1;
+    return ids.some((id) => areaCloses(ex.CA, k, id, month));
+  }
 
   // ---------- layers ----------
   function ensureLayers() {
@@ -265,9 +328,12 @@ export function initRoute(map, opts) {
         acc += distNm(a, b);
         if (acc < stepNm || !inBox(b, bx)) continue;
         acc = 0;
-        const v = clamp(0.45 + 0.08 * (p.dT - 3), 0.45, 0.75) + (p.key ? 0.25 : 0) + 0.3 * hsAt(hs, b.lon, b.lat) / 100;
+        // soft breaks (2 °F over ~10 nm on day-old blended data) are weaker leads than a sharp 3 °F+ edge
+        const base = p.soft ? 0.3 : clamp(0.45 + 0.08 * (p.dT - 3), 0.45, 0.75);
+        const v = base + (p.key ? (p.soft ? 0.1 : 0.25) : 0) + 0.3 * hsAt(hs, b.lon, b.lat) / 100;
+        const what = p.soft ? 'soft break' : 'break';
         out.push({ lon: b.lon, lat: b.lat, value: Math.min(1.3, v), kind: 'break', axis: bearing(a, b),
-          label: p.key ? `77°F break (${p.dT}°F change)` : `${p.t}°F break (${p.dT}°F change)` });
+          label: p.key ? `77°F ${what} (${p.dT}°F change)` : `${p.t}°F ${what} (${p.dT}°F change)` });
       }
     }
     return out;
@@ -287,15 +353,18 @@ export function initRoute(map, opts) {
 
   function pickStart(bx) {
     const me = getMyPosition();
-    if (s.start === 'gps' && me) return { lon: me.lon, lat: me.lat, name: 'My position' };
+    // at the dock or in the channel of an inlet with an exit point (Key Largo reef gap, long Gulf channels):
+    // plan through that inlet's exit like the inlet itself
+    const viaExit = (p) => { const i = INLETS.find((q) => q.exit && distNm(q, p) <= 3); return i ? { lon: p.lon, lat: p.lat, name: 'My position', exit: i.exit } : { lon: p.lon, lat: p.lat, name: 'My position' }; };
+    if (s.start === 'gps' && me) return viaExit(me);
     const fixed = INLETS.find((i) => i.id === s.start);
     if (fixed) return fixed;
-    if (me && inBox(me, bx)) return { lon: me.lon, lat: me.lat, name: 'My position' };
+    if (me && inBox(me, bx)) return viaExit(me);
     const home = INLETS.find((i) => i.id === DEFAULT_INLET);
     if (home && inBox(home, bx)) return home;
-    const c = { lon: (bx.w + bx.e) / 2, lat: (bx.s + bx.n) / 2 };
-    return [...INLETS].sort((a, b) => distNm(c, a) - distNm(c, b))[0];
+    return inletsByDistance(bx)[0];
   }
+  const inletsByDistance = (bx) => { const c = { lon: (bx.w + bx.e) / 2, lat: (bx.s + bx.n) / 2 }; return [...INLETS].sort((a, b) => distNm(c, a) - distNm(c, b)); };
 
   // ---------- planning ----------
   async function replan() {
@@ -310,6 +379,7 @@ export function initRoute(map, opts) {
     const key = tr.ids.slice().sort().join(',');
     if (key !== fishKey) { fishKey = key; planBox = null; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
+    ex = await loadExtras();
     const bx = planBox || (planBox = viewBox());
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || autoLen(diag);
@@ -320,23 +390,33 @@ export function initRoute(map, opts) {
     const line = B.line;
     const floor = { ft: line.lo, who: line.who, label: bandLabel(B.bands) };
     const isDeep = deeper(line.lo);
+    // breaks in the Bahamas boxes or in a federal closed area that closes a picked fish are not stops
+    // (a home-port-off line off Bimini used to be all break stops in Bahamas water)
+    const ids = tr.ids.length ? tr.ids : ['wahoo'];
+    const breakOk = (c) => !inExcluded(c) && !closedFor(c, ids);
     // every stop gets its fish's band (breaks use the line band); waypoints must sit inside it,
     // and the preferred part of the band (wahoo 150-250 ft) ranks higher
     const all = [];
-    for (const c of [...hotspotCandidates(bx, sepNm), ...breakCandidates(bx, sepNm)]) {
+    for (const c of [...hotspotCandidates(bx, sepNm), ...breakCandidates(bx, sepNm).filter(breakOk)]) {
+      if (inExcluded(c)) continue;
       const b = (c.sid && B.byId[c.sid]) || line;
       const d = depthAt(c.lon, c.lat);
       if (d == null || d < b.lo || d > b.hi || !solid(c, b)) continue;
       const pref = d >= b.prefLo && d <= b.prefHi ? 1 : 0.7;
       all.push({ ...c, floor: b.lo, band: b, value: c.value * pref });
     }
-    // wahoo stops stay on or within ~2 nm of the ledge (the 100-300 ft shelf-edge drop) when the ledge is in
-    // view: the 120-300 ft band alone also matches mid-shelf humps 15-27 nm inside the ledge off Jax
-    if (breaks?.ledgeAt) {
-      const nearLedge = (c) => breaks.ledgeAt(c.lon, c.lat) || [1, 2].some((nm) => [0, 45, 90, 135, 180, 225, 270, 315].some((b) => { const q = offset(c, b, nm); return breaks.ledgeAt(q.lon, q.lat); }));
-      const isWahoo = (c) => c.band?.id === 'wahoo';
-      const ok = all.filter((c) => !isWahoo(c) || nearLedge(c));
-      if (ok.some(isWahoo)) all.splice(0, all.length, ...ok);
+    // wahoo stops stay on or within ~2 nm of the ledge (the 100-300 ft shelf-edge drop, whole map, not just
+    // what is on screen): the 120-300 ft band alone also matches mid-shelf humps 15-27 nm inside the ledge off Jax
+    let offLedge = false;
+    const isWahoo = (c) => c.band?.id === 'wahoo';
+    if (all.some(isWahoo)) {
+      const L = ledgeMask();
+      if (L) {
+        const nearLedge = (c) => L.at(c.lon, c.lat) || [1, 2].some((nm) => [0, 45, 90, 135, 180, 225, 270, 315].some((b) => { const q = offset(c, b, nm); return L.at(q.lon, q.lat); }));
+        const ok = all.filter((c) => !isWahoo(c) || nearLedge(c));
+        offLedge = !ok.some(isWahoo);
+        all.splice(0, all.length, ...ok);
+      }
     }
     for (const c of all) c.port = inletNm(c);
     // stay close to port: prefer the nearest good water, stretch only if nothing is closer
@@ -345,45 +425,77 @@ export function initRoute(map, opts) {
     if (!REACH[s.reach] && cands.length < 2) { reach = AUTO_REACH_MAX; cands = all.filter((c) => c.port <= reach); }
     // with the home port on, water nearer an inlet ranks higher; with it off the best water wins
     if (s.runout) cands = cands.map((c) => ({ ...c, value: c.value * (1 - 0.35 * (c.port / reach)) }));
-    const start = pickStart(bx);
+    let start = pickStart(bx);
     const hsOn = !!getHotspots()?.scoreGrid?.();
     lastInfo = { floor, reach, candidates: cands.length };
     // the picked fish have no hot spot good enough in view: no line (breaks alone used to draw a long line
     // for mahi and sailfish in December, when nothing scored 40+)
     if (hsOn && cands.length && !cands.some((c) => c.kind === 'hotspot')) {
       plan = null; draw();
-      note = 'None of the fish you picked has a good spot in view right now, so there is no line. Zoom out, move the map or pick another fish.';
+      note = offLedge ? 'No ledge water in view (the 100-300 ft drop wahoo follow), so there is no wahoo line. Zoom out or move the map.'
+        : 'None of the fish you picked has a good spot in view right now, so there is no line. Zoom out, move the map or pick another fish.';
       renderCard();
       return;
     }
     if (!cands.length) {
       plan = null; draw();
-      note = all.length ? `No good water within ${reach} nm of an inlet in view. Raise "Max from port" or move the map.`
-        : hsOn ? `No hot spots or breaks in ${floor.ft} ft+ water in view. Zoom out or move the map.`
-          : `No temperature breaks in ${floor.ft} ft+ water in view. Pick a fish under Layers to add its hot spots, or zoom out.`;
+      note = offLedge ? 'No ledge water in view (the 100-300 ft drop wahoo follow), so there is no wahoo line. Zoom out or move the map.'
+        : all.length ? `No good water within ${reach} nm of an inlet in view. Raise "Max from port" or move the map.`
+          : hsOn ? `No hot spots or breaks in ${floor.ft} ft+ water in view. Zoom out or move the map.`
+            : `No temperature breaks in ${floor.ft} ft+ water in view. Pick a fish under Layers to add its hot spots, or zoom out.`;
       renderCard();
       return;
     }
     // S-turns at two stops plus a run between them must fit the line length, or run it straight
-    let sCfg = s.sturns ? sTurnCfg(sepNm, s.ssize) : null, sDropped = false;
+    let sCfg = s.sturns ? sTurnCfg(sepNm, s.ssize) : null, sDropped = false, sTight = s.sturns && !sCfg;
     if (sCfg && Number.isFinite(budget)) {
       const sLen = sCfg.zigs * Math.hypot(sCfg.lengthNm / sCfg.zigs, 2 * sCfg.swingNm);
       if (2 * sLen + 1 > budget) { sCfg = null; sDropped = true; }
     }
-    plan = planRoute({
-      origin: start, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
-      isWater, graph: graphFor(MIN_WATER_FT), isDeep, graphDeep: graphFor(line.lo),
-      deepFor: (c) => inBand(c.band || line),
+    if (!runGraph) runGraph = makeWaterGraph(isWater, 0.8);
+    const planFrom = (origin) => planRoute({
+      origin, candidates: cands, maxStops, maxNm: budget, minSepNm: sepNm,
+      isWater, graph: runGraph, isDeep, graphDeep: graphFor(line.lo),
+      // stops and S-turn points sit in their fish's band and outside closed areas that close a picked fish
+      deepFor: (c) => { const ok = inBand(c.band || line); return (lon, lat) => ok(lon, lat) && !closedFor({ lon, lat }, ids); },
       lineFloorFt: line.lo, deepFloor: (ft) => ({ pred: legDeeper(ft), graph: graphFor(ft) }),
       isDeepLeg: legDeeper(line.lo), legFor: (c) => legDeeper((c.band || line).lo),
-      sTurns: sCfg, axisAt, portFree: !s.runout,
+      sTurns: sCfg, axisAt, contourAt, portFree: !s.runout,
+      requireKind: hsOn ? 'hotspot' : null,
     });
+    // inlets with an exit point (reef gap or long channel the depth grid can't see): plan from the exit,
+    // then put the inlet-to-exit piece at the front of the run out
+    const planVia = (o) => {
+      if (!o.exit) return planFrom(o);
+      const ex = { lon: o.exit.lon, lat: o.exit.lat, name: o.name };
+      const p = planFrom(ex);
+      if (p.runIn?.path) p.runIn = { ...p.runIn, path: [{ lon: o.lon, lat: o.lat }, ...p.runIn.path], nm: p.runIn.nm + distNm(o, ex), brg: bearing(o, ex), via: o.exit.via };
+      return p;
+    };
+    plan = planVia(start);
+    // a dead-end inlet (no 12 ft water out to the band on our depth grid, even from its exit point):
+    // Auto tries the next nearest inlets; a picked inlet or your position says so
+    let fellBack = null;
+    const dead = plan.noRunOut ? start : null;
+    if (dead && s.start === 'auto' && start.name !== 'My position') {
+      for (const alt of inletsByDistance(bx).filter((i) => i.id !== start.id).slice(0, 5)) {
+        const p2 = planVia(alt);
+        if (p2.stops) { plan = p2; start = alt; fellBack = alt; break; }
+      }
+    }
     if (start.name === 'My position') { const me = getMyPosition(); lastGpsPlan = me ? { ...me } : null; }
-    note = !plan.stops ? 'Line length is too short for any stop. Slide it longer.'
-      : plan.stops === 1 ? 'Only one good spot fits here, so there is no line to troll. Zoom out, move the map or make the line longer.'
-        : !hsOn ? 'Using temperature breaks. Pick a fish under Layers to add its hot spots.'
-          : s.runout && s.start === 'gps' && !getMyPosition() ? 'No GPS fix yet, so the line starts from the nearest inlet.'
-            : sDropped ? 'Line length is too short for S-turns, so it runs straight. Make the line longer for S-turns.' : '';
+    const noLine = (dead && !fellBack) || plan.stops < 2;
+    const sNote = noLine || !s.sturns ? ''
+      : sDropped || plan.sDropped ? 'Line length is too short for S-turns, so it runs straight. Make the line longer for S-turns.'
+        : sTight || plan.sNoRoom ? 'Not enough room for two S-turn runs here, so the line runs straight. Zoom out or make the line longer for S-turns.'
+          : plan.sNone ? 'The edge is too narrow here for S-turns, so the line runs straight.' : '';
+    const main = dead && !fellBack ? `No deep-water route from ${dead.name} to ${floor.label} water in view. ${s.start === 'auto' || s.start === 'gps' ? 'Move the map toward another inlet' : 'Pick another inlet under Line settings'}.`
+      : !plan.stops ? 'Line length is too short for any stop. Slide it longer.'
+        : plan.stops === 1 ? 'Only one good spot fits here, so there is no line to troll. Zoom out, move the map or make the line longer.'
+          : fellBack ? `${dead.name} has no deep-water route out to this water, so the line starts from ${fellBack.name}.`
+            : !hsOn ? 'Using temperature breaks. Pick a fish under Layers to add its hot spots.'
+              : s.runout && s.start === 'gps' && !getMyPosition() ? 'No GPS fix yet, so the line starts from the nearest inlet.' : '';
+    note = [main, sNote].filter(Boolean).join(' ');
     draw();
     renderCard();
   }
@@ -415,25 +527,28 @@ export function initRoute(map, opts) {
   }
 
   // ---------- GPX ----------
-  function gpxText() {
-    const now = new Date();
-    const day = now.toISOString().slice(0, 10);
+  // Positions stay in decimal degrees (what GPX holds). The route and its points carry the day and time
+  // (local), so a second route saved the same day doesn't overwrite or merge with the first on the plotter
+  // (Garmin units merge waypoints that share a name): route "HOTSPOT 12-21 0930", points "HS10930" (10 characters at most: older Garmin units cut names at 10).
+  const stampOf = (t) => ({ day: `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`, hm: `${pad2(t.getHours())}${pad2(t.getMinutes())}`, dd: pad2(t.getDate()) });
+  function gpxText(now = new Date()) {
+    const st = stampOf(now), day = st.day;
     const x = (v) => esc(v);
-    const pts = plan.points.map((p) => `  <rtept lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><name>${x(p.name)}</name>${p.desc ? `<desc>${x(p.desc)}</desc>` : ''}<sym>${p.kind === 'hotspot' || p.kind === 'break' || (p.kind === 's' && p.name.endsWith('A')) ? 'Fishing Area' : 'Waypoint'}</sym></rtept>`).join('\n');
+    const pts = plan.points.map((p) => `  <rtept lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><name>${x(`${p.name.slice(0, 6)}${st.hm}`)}</name>${p.desc ? `<desc>${x(p.desc)}</desc>` : ''}<sym>${p.kind === 'hotspot' || p.kind === 'break' || (p.kind === 's' && p.name.endsWith('A')) ? 'Fishing Area' : 'Waypoint'}</sym></rtept>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Hotspot Fishing Map" xmlns="http://www.topografix.com/GPX/1/1">
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
-  <name>HOTSPOT ${day.slice(5)}</name>
-  <desc>Trolling line, ${plan.stops} stop${plan.stops === 1 ? '' : 's'}, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <name>HOTSPOT ${day.slice(5)} ${st.hm}</name>
+  <desc>Trolling line, ${plan.stops} stop${plan.stops === 1 ? '' : 's'}, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}${plan.runIn.via ? `, ${x(plan.runIn.via)},` : ''}: ${plan.runIn.nm.toFixed(1)} nm, first heading ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
 `;
   }
   function gpxFile() {
-    const name = `hotspot-route-${new Date().toISOString().slice(0, 10)}.gpx`;
-    return new File([gpxText()], name, { type: 'application/gpx+xml' });
+    const now = new Date(), st = stampOf(now);
+    return new File([gpxText(now)], `hotspot-route-${st.day}-${st.hm}.gpx`, { type: 'application/gpx+xml' });
   }
   function download() {
     if (!plan || plan.stops < 2) return;
@@ -504,7 +619,7 @@ ${pts}
       : `<span class="rt-title"><strong>Trolling route</strong><small>${plan && plan.stops === 1 ? '1 spot, no line' : 'No route'}</small></span>`;
     const movedAway = plan && plan.stops > 1 && planBox && viewMoved(planBox, viewBox());
     const ri = s.runout ? plan?.runIn : null;
-    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
+    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? `, ${esc(ri.via)},` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
       : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');
@@ -524,6 +639,9 @@ ${pts}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
         ${s.setOpen ? settingsHtml() : ''}
         <ol class="rt-legs">${legs}</ol>
+        ${plan && plan.stops > 1 ? `<button type="button" class="rt-settings" data-act="wpts" aria-expanded="${s.wptOpen}">📍 Waypoints (degrees and minutes)</button>
+        ${s.wptOpen ? `<ol class="rt-legs rt-wpts">${plan.points.map((p) => `<li><span>${esc(p.name)}</span><b>${esc(toDM(p.lat, true))}  ${esc(toDM(p.lon, false))}</b></li>`).join('')}</ol>
+        <p class="small muted">Same points as the GPX, for typing into a plotter by hand.</p>` : ''}` : ''}
         <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>Save GPX route</button>
@@ -531,7 +649,7 @@ ${pts}
           ${opts.onShareLink ? `<button class="wide-btn" data-act="sharelink" ${plan && plan.stops > 1 ? '' : 'disabled'}>🔗 Share link</button>` : ''}
         </div>
         ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
-        <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
+        <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths. Stops stay out of closed areas for your fish, but the runs between them can cross one, and it does not know about shoals, buoys or traffic. Check it on the chart before using autopilot.</p>
       </div>`;
     cardEl.scrollTop = top;
   }
@@ -541,6 +659,7 @@ ${pts}
     const act = btn?.dataset.act;
     if (act === 'toggle') { s.open = !s.open; renderCard(null, true); if (s.open) announceOpen(); }
     else if (act === 'settings') { s.setOpen = !s.setOpen; renderCard(null, true); }
+    else if (act === 'wpts') { s.wptOpen = !s.wptOpen; renderCard(null, true); }
     else if (act === 'gear') { const show = !(s.open && s.setOpen); s.open = show || s.open; s.setOpen = show; renderCard(null, true); if (show) { cardEl.querySelector('.rt-settings')?.scrollIntoView({ block: 'nearest' }); announceOpen(); } }
     else if (act === 'port') { const v = btn.dataset.v === 'on'; if (v !== s.runout) setAndReplan('runout', v); }
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
@@ -605,6 +724,7 @@ ${pts}
     refreshSST() { sst = null; if (s.sturns) schedule(); },
     get plan() { return plan; },
     get info() { return lastInfo; },
+    get note() { return note; },
     gpxText: () => (plan ? gpxText() : null),
     // Tools menu "Save route as GPX": open the route card at its Save buttons (the terms line sits right above them)
     openSave() {

@@ -85,7 +85,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
 
@@ -106,14 +106,15 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
 
-**Caveats:** No good source was found for depth, temperature or season; these are best guesses.
+**Caveats:** No good source was found for depth, temperature or season; these are best guesses. SW (Pinellas-Collier) raised to 0.6 in May-Sep on Dec 21, 2026: Gulf lane snapper are almost all landed in Florida, most in May-Aug, and FWC calls them most common in south Florida; the split between SW and the Keys is not published, so the 0.6 is an estimate.
 
-**Rules-file sources:** [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [trejo2021](https://doi.org/10.1002/mcf2.10142)
+**Rules-file sources:** [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [trejo2021](https://doi.org/10.1002/mcf2.10142); [gmfmc_lane_2023](https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf); [fwc_lane_profile](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Jul, peaks May/Jul, 7-26 m (trejo2021; Tortugas aggregations secondary). Proposed Aug not in source, dropped. ECF season proposal rejected (anecdote). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.3} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.5, 'struct': 0.35}; depth {'min': 0, 'opt_min': 20, 'opt_max': 120, 'max': 400} -> {'min': 0, 'opt_min': 20, 'opt_max': 130, 'max': 400}
+- 2026-12-21 [#75](https://github.com/samhawkins29/hotspot-fishing-map/pull/75) **(PR open, not live yet)**: SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate.
 
 ## Where the data lives
 

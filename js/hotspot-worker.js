@@ -1,9 +1,9 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
-import { GRID, compileRules, regionOf, buildStructIndex, evalCell } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
-import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
+import { compileClosedAreas, areaIndexAt, areaCloses, areaClosesAllYear } from './closed-areas.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
@@ -11,16 +11,17 @@ let depthCell = null;  // Float32Array per GRID cell, NaN = land/none
 let depthMinCell = null; // shallowest depth within about 0.5 nm of the cell, 0 = land nearby
 let regionCell = null; // Int8Array per GRID cell, -1 = not Florida water (never scored)
 let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); Int8Array per cell, -1 = none
+let areaStruct = null; // closed area holding each structure point, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
-const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '' };
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
 // nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
 const structCache = new Map();
 // written modifiers (js/modifiers.js): yesterday's SST and the 1-3 day SST drop (daily blend
 // history), the red tide bloom footprint and the fall mullet run zone (inlets and beaches)
-const hist = { prev: null, prevMap: null, drop: null, dropMap: null };
+const hist = { prev: null, prevMap: null, drop: null, dropMap: null, back: null, backMap: null };
 let redTide = null, mullet = null;
 
 function mapGrid(g) {
@@ -76,6 +77,31 @@ function init(msg) {
       areaCell[i] = CA ? areaIndexAt(CA, lonCol[x], latRow[y]) : -1;
     }
   }
+  // small zones (most Keys SPAs and nurseries) can miss every cell centre: also close a cell
+  // when a zone covers one of its corners or has a corner inside it
+  if (CA) {
+    const h = GRID.step / 2;
+    CA.areas.forEach((a, k) => {
+      const [w, so, e, n] = a.bbox;
+      const x0 = Math.max(0, Math.floor((w - GRID.west) / GRID.step)), x1 = Math.min(GRID.width - 1, Math.ceil((e - GRID.west) / GRID.step));
+      const y0 = Math.max(0, Math.floor((GRID.north - n) / GRID.step)), y1 = Math.min(GRID.height - 1, Math.ceil((GRID.north - so) / GRID.step));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const i = y * GRID.width + x;
+        if (areaCell[i] >= 0) continue;
+        for (const [dx, dy] of [[-h, -h], [h, -h], [-h, h], [h, h]]) {
+          const q = areaIndexAt(CA, lonCol[x] + dx, latRow[y] + dy);
+          if (q >= 0) { areaCell[i] = q; break; }
+        }
+      }
+      for (const [lon, lat] of a.ring) {
+        const x = Math.round((lon - GRID.west) / GRID.step), y = Math.round((GRID.north - lat) / GRID.step);
+        if (x >= 0 && y >= 0 && x < GRID.width && y < GRID.height && areaCell[y * GRID.width + x] < 0) areaCell[y * GRID.width + x] = k;
+      }
+    });
+  }
+  areaStruct = new Int8Array(S.n).fill(-1);
+  if (CA) for (let k = 0; k < S.n; k++) areaStruct[k] = areaIndexAt(CA, S.lon[k], S.lat[k]);
+  structCache.clear();
   ({ dSteep, dBreak } = slopeDistances(msg.rules.scoring?.slope || {}));
   mullet = mulletZone(C.mods, GRID, depthCell, INLETS);
 }
@@ -167,6 +193,11 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  // cloud gaps in today's chlorophyll: newest older daily per spot (lag = hours before today's image)
+  const cb = msg.chlBack;
+  inputs.chlBack = inputs.chl && cb?.data && cb.lag?.length === cb.data.length
+    ? { g: cb, lag: cb.lag, map: sameGrid(cb, inputs.chl.g) ? inputs.chl.map : mapGrid(cb) } : null;
+  inputs.chlTime = Date.parse(msg.chlTime || '') || 0;
   inputs.sarg = msg.sarg ? { g: msg.sarg, map: mapGrid(msg.sarg), halo: sargHalo(msg.sarg, C.sargReachNm) } : null;
   inputs.sargDate = msg.sargDate || '';
   rasterLedgeBreaks(msg.ledgeBreaks || []);
@@ -177,7 +208,27 @@ function setModInputs(msg) {
   const h = sstHistoryFields((msg.sstHist || []).map((x) => ({ date: x.date, grid: fillGaps(x.grid) })), msg.sstDate, C.mods.up.max_days);
   hist.prev = h.prev; hist.prevMap = h.prev ? mapGrid(h.prev) : null;
   hist.drop = h.drop; hist.dropMap = h.drop ? mapGrid(h.grid) : null;
+  // cloud gaps in today's SST: newest older daily blend that saw this spot
+  hist.back = sstBackfill(msg.sstHist || []);
+  hist.backMap = hist.back ? mapGrid(hist.back) : null;
   redTide = msg.redTide ? redTideMask(msg.redTide, C.mods, GRID) : null;
+}
+
+const sameGrid = (a, b) => a.width === b.width && a.height === b.height && a.west === b.west && a.east === b.east && a.north === b.north && a.south === b.south;
+
+// Newest finite value per pixel over the daily SST blends (same grid), or null.
+function sstBackfill(items) {
+  const list = items.filter((x) => x?.grid?.data).sort((a, b) => (a.date < b.date ? 1 : -1));
+  if (!list.length) return null;
+  const g = list[0].grid, n = g.data.length;
+  const data = new Float32Array(n).fill(NaN);
+  let any = false;
+  for (const it of list) {
+    if (it.grid.data.length !== n) continue;
+    const d = it.grid.data;
+    for (let i = 0; i < n; i++) if (!Number.isFinite(data[i]) && Number.isFinite(d[i])) { data[i] = d[i]; any = true; }
+  }
+  return any ? { ...g, data } : null;
 }
 
 // Weedlines: Sargassum density (uint8 0..100, 255 = none) -> 0..1 "weed within reach",
@@ -242,11 +293,15 @@ function rasterLedgeBreaks(segs) {
   }
 }
 
+let j0;
 function envAt(i, x, y, env) {
   env.lon = lonCol[x]; env.lat = latRow[y];
   env.region = regionCell[i]; env.depth = depthCell[i]; env.depthMin = depthMinCell[i];
   env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN; env.sarg = NaN; env.sargDate = inputs.sargDate;
+  // an image is loaded, so a missing reading here is a cloud gap (engine: neutral, not dropped)
+  env.hasSst = !!inputs.sst; env.hasChl = !!inputs.chl;
+  env.sstBackF = hist.backMap && (j0 = hist.backMap[i]) >= 0 ? hist.back.data[j0] : NaN;
   env.dLB = ledgeD ? ledgeD[i] : Infinity; env.sLB = ledgeS ? ledgeS[i] : 0; env.dTLB = ledgeT ? ledgeT[i] : 0;
   let j;
   if (inputs.sst && (j = inputs.sst.map[i]) >= 0) env.sstF = inputs.sst.g.data[j];
@@ -257,6 +312,13 @@ function envAt(i, x, y, env) {
     env.front = v === 0 && (!Number.isFinite(env.sstF) || sstFilled) ? NaN : v / 100;
   }
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
+  env.chlBack = NaN; env.chlBackAgeDays = NaN; env.chlBackDate = '';
+  // the 10-day limit counts from now, not from today's image (a stalled feed must not score 2-week-old water)
+  if (inputs.chlBack && !(env.chl > 0) && (j = inputs.chlBack.map[i]) >= 0 && inputs.chlBack.lag[j] !== 255
+    && inputs.chlAgeDays * 24 + inputs.chlBack.lag[j] <= CHL_BACK_MAX_READ_H) {
+    env.chlBack = inputs.chlBack.g.data[j];
+    env.chlBackAgeDays = inputs.chlAgeDays + inputs.chlBack.lag[j] / 24;
+  }
   if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
   if (inputs.sarg && (j = inputs.sarg.map[i]) >= 0) env.sarg = inputs.sarg.halo[j];
   env.chlAgeDays = inputs.chlAgeDays;
@@ -267,8 +329,13 @@ function envAt(i, x, y, env) {
   return env;
 }
 
+// reefs inside a closed area that closes this fish all year (e.g. a Keys sanctuary
+// preservation area) are not candidates, so they neither lift nearby water nor get a ring
 function structIdx(sp) {
-  if (!structCache.has(sp.id)) structCache.set(sp.id, buildStructIndex(C, sp, S));
+  if (!structCache.has(sp.id)) {
+    const skip = areaStruct ? (i) => areaStruct[i] >= 0 && areaClosesAllYear(CA, areaStruct[i], sp.id) : null;
+    structCache.set(sp.id, buildStructIndex(C, sp, S, skip));
+  }
   return structCache.get(sp.id);
 }
 
@@ -277,6 +344,7 @@ function score(msg) {
   const sps = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly);
   const n = GRID.width * GRID.height;
   const out = new Uint8Array(n), conf = new Uint8Array(n), best = new Uint8Array(n).fill(255);
+  const fine = new Uint16Array(n); // unrounded score x100 (+ tie-break) for ordering Top spots
   const env = {};
   const idxs = sps.map(structIdx);
   // closedBy[s][k]: species s may not be fished in closed area k this month -> score stays 0
@@ -290,13 +358,58 @@ function score(msg) {
       for (let s = 0; s < sps.length; s++) {
         if (k >= 0 && closedBy[s][k]) continue;
         const r = evalCell(C, sps[s], env, msg.month, idxs[s], S);
-        if (r && r.score > out[i]) { out[i] = Math.min(100, r.score); conf[i] = r.conf; best[i] = s; }
+        if (!r || !(r.score > 0)) continue;
+        const f = Math.min(65535, Math.round(r.fine * 100));
+        if (r.score > out[i] || (r.score === out[i] && f > fine[i])) { out[i] = Math.min(100, r.score); conf[i] = r.conf; best[i] = s; fine[i] = f; }
       }
     }
   }
-  for (let i = 0; i < n; i++) if (out[i] < C.minScore) { out[i] = 0; best[i] = 255; }
-  postMessage({ type: 'scored', reqId: msg.reqId, score: out, conf, best, ids: sps.map((s) => s.id), ms: Math.round(performance.now() - t0) },
-    [out.buffer, conf.buffer, best.buffer]);
+  for (let i = 0; i < n; i++) if (out[i] < C.minScore) { out[i] = 0; best[i] = 255; fine[i] = 0; }
+  // rings: a reef or wreck gets one only when it is a candidate for the fish that scores best
+  // on its cell (never a no-take reef, never a wreck the fish doesn't use)
+  const ring = new Uint8Array(S.n);
+  idxs.forEach((idx, s) => {
+    if (!idx) return;
+    for (const k of idx.keep) {
+      const x = Math.round((S.lon[k] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[k]) / GRID.step);
+      if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) continue;
+      const i = y * GRID.width + x;
+      if (best[i] === s && out[i] > ring[k]) ring[k] = out[i];
+    }
+  });
+  postMessage({ type: 'scored', reqId: msg.reqId, score: out, conf, best, fine, ring, ids: sps.map((s) => s.id), ms: Math.round(performance.now() - t0) },
+    [out.buffer, conf.buffer, best.buffer, fine.buffer, ring.buffer]);
+}
+
+// Top spots: move each listed spot onto the reef or wreck that earns its score, when the best
+// fish there scores on structure and the reef is close (within about one cell).
+const SNAP_NM = 0.6;
+function snap(msg) {
+  const out = (msg.points || []).map((p) => {
+    const x = Math.round((p.lon - GRID.west) / GRID.step), y = Math.round((GRID.north - p.lat) / GRID.step);
+    if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) return null;
+    const i = y * GRID.width + x;
+    const env = envAt(i, x, y, {});
+    let bestR = null;
+    // only the fish that won this spot (when Top spots says which), so the pin never moves onto another fish's reef
+    const ids = p.fishId && msg.ids.includes(p.fishId) ? [p.fishId] : msg.ids;
+    for (const id of ids) {
+      const sp = C.byId[id];
+      if (!sp || sp.infoOnly || !(sp.w.struct > 0)) continue;
+      const k = areaCell[i];
+      if (k >= 0 && areaCloses(CA, k, id, msg.month)) continue;
+      const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
+      if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM) continue;
+      // the reef itself must be open to this fish this month (seasonal closures included)
+      const kr = areaStruct[r.structBest];
+      if (kr >= 0 && areaCloses(CA, kr, id, msg.month)) continue;
+      if (!bestR || r.score > bestR.score) bestR = r;
+    }
+    if (!bestR) return null;
+    const b = bestR.structBest;
+    return { lon: S.lon[b], lat: S.lat[b], name: S.names?.[b] || '' };
+  });
+  postMessage({ type: 'snapped', reqId: msg.reqId, points: out });
 }
 
 function explain(msg) {
@@ -304,8 +417,15 @@ function explain(msg) {
   if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) return postMessage({ type: 'explained', reqId: msg.reqId, results: [], region: null });
   const i = y * GRID.width + x;
   const env = envAt(i, x, y, {});
+  // date of the older chlorophyll image behind a cloud-gap fill (card note)
+  if (env.chlBack > 0) {
+    const lagH = inputs.chlBack.lag[inputs.chlBack.map[i]];
+    env.chlBackDate = inputs.chlTime ? new Date(inputs.chlTime - lagH * 36e5).toISOString().slice(0, 10) : '';
+  }
   const results = [];
-  const k = areaCell[i];
+  // the exact tap point first (a small no-take zone inside the cell), then the cell
+  const kTap = CA ? areaIndexAt(CA, msg.lon, msg.lat) : -1;
+  const k = kTap >= 0 ? kTap : areaCell[i];
   const closed = k >= 0 ? { name: CA.areas[k].name, text: CA.areas[k].text, cite: CA.areas[k].cite, ids: [] } : null;
   for (const id of msg.ids) {
     const sp = C.byId[id];
@@ -325,6 +445,7 @@ onmessage = (e) => {
     else if (m.type === 'inputs') { setInputs(m); postMessage({ type: 'inputs-ok', reqId: m.reqId }); }
     else if (m.type === 'score') score(m);
     else if (m.type === 'explain') explain(m);
+    else if (m.type === 'snap') snap(m);
   } catch (err) {
     postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
   }

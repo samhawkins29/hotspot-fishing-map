@@ -98,7 +98,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
-| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 | SE | 0.5 | 0.5 | 0.5 | 0.4 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 |
 | KEYS | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
@@ -125,15 +125,16 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Release tip:** Fish from deep water often come up with a swollen belly or bulging eyes. Send it back down quickly with a descending device (best practice; check current rules), and use circle hooks and a dehooker.
 
-**Caveats:** Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
+**Caveats:** Depth and spawning timing come from FWC; regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. ECF (Volusia-St Lucie) raised from 0.5 to 0.6 all year on Dec 21, 2026, the same as NE: east Florida has by far the most Atlantic gag recreational landings (SEDAR 71-WP05) and gag spawn on the Oculina reefs from Fort Pierce to Cape Canaveral (NOAA); the month shape is an estimate.
 
-**Rules-file sources:** [fwc_gag](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/); [gcoos_gag](https://geo.gcoos.org/restore/species_profiles/Gag/); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [nccos_loopcurrent](https://coastalscience.noaa.gov/?p=36093); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [lowerrebarbieri2020](https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/); [scdnr_gag2015](https://www.dnr.sc.gov/swap/supplemental/marine/gag2015.pdf)
+**Rules-file sources:** [fwc_gag](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/); [gcoos_gag](https://geo.gcoos.org/restore/species_profiles/Gag/); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [nccos_loopcurrent](https://coastalscience.noaa.gov/?p=36093); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [lowerrebarbieri2020](https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/); [scdnr_gag2015](https://www.dnr.sc.gov/swap/supplemental/marine/gag2015.pdf); [sedar71_wp05](https://sedarweb.org/documents/sedar-71-wp05-general-recreational-survey-data-for-gag-in-the-south-atlantic); [noaa_oculina_hapc](https://www.fisheries.noaa.gov/southeast/science-data/oculina-habitat-area-particular-concern)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 46/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth_ft_by_region set; seasonal_depth set
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning months Feb-Mar -> Jan-Apr (text only). Why: FWRI saw active spawning Feb 1-Apr 18 at 230-330 ft; SC DNR gives Atlantic Jan-Apr.
+- 2026-12-21 [#75](https://github.com/samhawkins29/hotspot-fishing-map/pull/75) **(PR open, not live yet)**: ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate.
 
 ## Where the data lives
 

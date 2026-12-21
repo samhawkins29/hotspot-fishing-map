@@ -99,7 +99,7 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     const q = query.trim().toLowerCase();
     const hit = (s) => !q || s.name.toLowerCase().includes(q) || s.id.replace(/_/g, ' ').includes(q);
     const list = all.filter(hit).sort((a, b) => b.season - a.season || a.name.localeCompare(b.name));
-    return { now: list.filter((s) => s.season >= 0.5), rest: list.filter((s) => s.season < 0.5) };
+    return { now: list.filter((s) => s.season >= 0.4), rest: list.filter((s) => s.season < 0.4) }; // 0.4 = shows on the map (SEASON_GATE)
   }
 
   function chip(s) {

@@ -1,7 +1,8 @@
 # Trolling breaks and trolling route
 
 Code: `js/breaks.js`, `js/route.js` (layers, card, GPX), `js/route-plan.js` (planner), `js/inlets.js` (Florida inlets).
-Checks: `node dev/route-check.mjs`. Fishing aid only, not for navigation.
+Checks: `node dev/route-check.mjs` (planner) and `node dev/route-app-check.mjs` (the whole route as the app runs it).
+Fishing aid only, not for navigation.
 
 ## Trolling breaks
 
@@ -25,18 +26,24 @@ route's line settings (gear on the route card) are kept. What to put back is sav
 | Rule | Value | Why |
 |---|---|---|
 | Which fish | Trolled fish only (wahoo, mahi, tunas, billfish, kingfish, Spanish mackerel, bluefish, little tunny, barracuda). Hidden when only bottom, reef or inshore fish are picked. | A trolling line makes no sense for snapper or trout. |
-| **Wahoo waypoints** | **120–300 ft**, spots in **150–250 ft** along the ledge rank higher | Jacksonville captain advice, checked against forums and magazines (high confidence for NE Florida). The old line sat at 80–107 ft and was too shallow. |
-| **Wahoo legs and S-turns** | **Never under 110 ft**, no shallow graze allowance | Safety floor; the 10 ft margin matches the depth grid's error vs the chart (p90 ~12 ft). |
+| **Wahoo waypoints** | **120–300 ft**, spots in **150–250 ft** along the ledge rank higher. This includes the TURN points a leg uses to stay in deep water. | Jacksonville captain advice, checked against forums and magazines (high confidence for NE Florida). The old line sat at 80–107 ft and was too shallow. |
+| TURN points (detours) | Routed on a 0.04° grid that prefers cells in the band: runs into 300–400 ft cells cost 3×, deeper cells 10×; a TURN that still lands outside 120–300 ft moves to the nearest in-band spot within 3 nm that keeps both runs 110 ft+ | Until 2026-12-21 any 120 ft+ cell was a turn: 40 of 56 TURNs on long lines sat past 300 ft (deepest 1,496 ft). |
+| **Wahoo legs and S-turns** | **Never under 110 ft**, no shallow graze allowance. Every run is checked every **0.01 nm**; each grid step a detour keeps is re-checked at that spacing and blocked if it dips | Safety floor; the 10 ft margin matches the depth grid's error vs the chart (p90 ~12 ft). At 0.03 nm (and ~0.3 nm on grid steps) a 108–109 ft sample slipped through. |
 | Other trolled fish | Waypoints in the fish's core band (`depth_ft.opt_min`–`opt_max` from the rules); legs at least halfway between `min` and `opt_min` (kingfish: waypoints 30–150 ft, legs 20 ft+) | Each fish keeps its own band, also when fish are mixed. |
-| Wahoo near the ledge | When the ledge (100–300 ft shelf-edge drop, `js/ledge.js`) is in view, wahoo stops must be on it or within ~2 nm | The band alone also matched mid-shelf humps 15–27 nm inside the ledge (captain back-check 2026-12-20). |
+| Wahoo near the ledge | Wahoo stops must be on the ledge (100–300 ft shelf-edge drop, `js/ledge.js`, built over the whole map, none in the Bahamas boxes) or within ~2 nm. With none in view: no wahoo line, and the card says "No ledge water in view … Zoom out or move the map". A fixed Waypoint depth skips this rule. | The band alone also matched mid-shelf humps 15–27 nm inside the ledge (captain back-check 2026-12-20). Until 2026-12-21 the rule only applied when some ledge spot was on screen. |
 | Out-of-season fish | A picked fish whose season here is under 0.5 does not set the line depth | An out-of-season kingfish pulled every wahoo stop to 50–107 ft. |
-| No good spot, no line | If none of the picked fish has a hot spot (55+) in view, no line is drawn, even when breaks are on screen | Breaks alone drew a 67 nm mahi/sailfish line in December when nothing scored 40+. |
-| One direction | Stops are ordered along the line from first to last when that is no more than 15% longer | The old order could double back past water already trolled. |
+| No good spot, no line | If none of the picked fish has a hot spot (55+) in view, no line is drawn, even when breaks are on screen. The finished line always keeps at least one hot spot stop (the first stop picked is a hot spot, and trimming never drops the last one) | Breaks alone drew a 67 nm mahi/sailfish line in December when nothing scored 40+. A home-port-off line off Bimini was all break stops, 0 hot spots (2026-12-21). |
+| Bahamas and closed areas | Breaks in the Bahamas boxes (`data/hotspot-rules.json` `region_assignment.exclude_boxes`) are never stops. Breaks, stops and S-turn points inside a federal or sanctuary closed area (`data/closed-areas.json`) that closes a picked fish this month are dropped (hot spots there already score 0) | A line of break stops on the Bahamas bank, and S-turns swinging into Steamboat Lumps, were possible. |
+| One direction | Always: stops are ordered along the axis through the two farthest stops, starting at the end nearest the inlet. If that order runs past the line length, the weakest stops are dropped (never below 2) | The old order was kept only when one-direction was at most 15% longer, so long lines could double back past water already trolled. |
+| Never one stop | Trimming a line that runs long stops at 2 stops; it then drops the S-turns (and says so) rather than lose a stop | Trimming used to go down to 1 stop, which is not a line. |
 | Solid deep water | A stop counts only if most samples 0.5 and 1 nm around it (10 of 16) are at the leg floor or deeper | No lone deep pixels inside shallow water. |
-| What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. | The owner runs out, then trolls the line. |
+| What's in the GPX | The trolling line only, first stop to last stop, starting at the end nearest the inlet. The run out from the inlet is drawn dashed with distance and bearing, and is **not** in the GPX points. Positions in decimal degrees. The file, route and point names carry the local day and time (`hotspot-route-2026-12-21-0930.gpx`, route `HOTSPOT 12-21 0930`, points `HS10930`, `TURN20930`, 10 characters at most because older Garmin units cut names at 10) | The owner runs out, then trolls the line. Garmin units merge waypoints that share a name, so a second route the same day used to clash with the first. |
+| Waypoint list | On the route card, **📍 Waypoints (degrees and minutes)** opens a list of the same points as `30° 24.000' N  080° 30.000' W`; folded away by default | For typing into a plotter by hand. |
 | Close to port | Auto: within 60 nm of the nearest inlet, stretching to 100 nm only when nothing good is closer. Fixed 20–150 nm options. Closer water ranks higher. | Fuel and time. |
-| S-turns | About 20° each side, optional; narrowed or dropped where they would cross the floor | Captain and forum consensus; straighten on a hookup. |
+| S-turns | About 20° each side, optional; narrowed or dropped where they would cross the floor. At least 2 zigs (3 points); when stops are close, the zigs get shorter and the swing narrower at the same angle so the pattern fits 80% of the gap (under ~0.1 nm swing it runs straight and says so). Length is set aside only at stops where the pattern fits. Two patterns never overlap; when two don't fit, the line runs straight with 2+ stops and says so. Wahoo (and any fish with a top to its band) swing **along the depth contour**, so the pattern stays on the ledge; the temperature edge sets the direction only off the ledge (no band top, or flat bottom) | Until 2026-12-21 a 1-zig pattern was allowed but never drawn, so S-turns silently vanished unless stops were ~5 nm apart, and length was still reserved for them. Swinging along the SST edge pointed patterns across the ledge. |
 | Start from | Auto: Mayport when in view, else GPS position, else nearest inlet (changeable under Line settings). With Home port off, the line is the best water on screen with no run out (only which end it starts from looks at the port). | Home port first. |
+| Run out water | 12 ft, or 6 ft within 3 nm of an inlet point (the ~0.5 nm depth grid reads dredged channels shallower than they are). Inlet points sit on water the grid reads as 7 ft+ (`js/inlets.js`; Marco's was on land) | |
+| Dead-end inlets | When no stop can be reached from the start over that water (Key Largo, Crystal River, Cedar Key on the current grid): Auto tries the next 5 nearest inlets and says "<inlet> has no deep-water route out to this water, so the line starts from <other>"; a picked inlet or your position says "No deep-water route from <inlet> …" | The card used to say "Line length is too short for any stop", which sent people to the wrong slider. |
 | Export | GPX `<rte>` for Garmin chartplotters; Terms link next to Save/Share | |
 
 ### Three wahoo depth numbers, and why they differ
@@ -85,7 +92,23 @@ Full library: project files `trolling/trolling-library.json` and its README.
 
 ### When changing the planner
 
-Run `node dev/route-check.mjs` (random routes with the widest S-turns and tight length limits: no wahoo waypoint outside
-120–300 ft, no leg sample under 110 ft at 0.03 nm spacing, nothing over the length limit, no inlet in the line, mixed fish).
+Run both checks:
+
+- `node dev/route-check.mjs`: the planner alone (`js/route-plan.js`) with the app's bilinear depth: random routes with the
+  widest S-turns and tight length limits, no wahoo waypoint (TURN points too) outside 120–300 ft, no leg sample under
+  110 ft at 0.01 nm spacing, nothing over the length limit, no inlet in the line, mixed fish, S-turns at close spacing,
+  long lines with detours (one direction, a hot spot stop).
+- `node dev/route-app-check.mjs` (`--verbose` for one line per view): the real `js/route.js` on a stub map with the app's
+  `depthAt` and `buildLedge`, synthetic wahoo-like hot spots (45–95 in 100–1,200 ft) and synthetic breaks, over the
+  Atlantic, Keys, SW Gulf, Big Bend, Panhandle and the Bahamas edge, straight and S-turns, home port on and off, long
+  lines, closed areas and dead-end inlets. It fails on any waypoint outside 120–300 ft, any leg sample under 110 ft at
+  0.01 nm, S-turns picked but neither drawn nor explained, a line with no hot spot stop, a stop in a Bahamas box or a
+  closed area, fewer than 2 stops, doubling back, a line over its length, a dead-end inlet with no fallback or message,
+  or an inlet point on land.
+
+2026-12-21 numbers (before → after the back-check fixes): TURN points outside 120–300 ft 11 → 0 (8 → 0 past 400 ft),
+S-turns picked but not drawn 21 of 56 → 0, lines with no hot spot stop 15 → 0, lines in a Bahamas box 5 → 0, stops in a
+closed area 5 → 0, lines doubling back 2 → 0, dead-end inlets handled 1/9 → 9/9, inlet points on land 1 → 0.
+
 Then check in headless Chrome off Mayport with live data. Bump the settings key in `js/route.js` if saved slider values
 would no longer make sense.

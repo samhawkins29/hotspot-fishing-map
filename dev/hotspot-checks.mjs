@@ -33,7 +33,9 @@ check('wahoo on the shelf break beats 10 nm away by 10+ points', wOn - wOff >= 1
   const plain = evalCell(C, sp, { ...wl, dLB: Infinity, sLB: 0 }, 1, null, S0, true);
   const onLb = evalCell(C, sp, { ...wl, dLB: 0.1, sLB: 1, dTLB: 5 }, 1, null, S0, true);
   const farLb = evalCell(C, sp, { ...wl, dLB: 3, sLB: 1, dTLB: 5 }, 1, null, S0, true);
-  check('wahoo ledge break boost ~25%', Math.round(100 * (onLb.score / plain.score - 1)), 25, 2);
+  // the extras multiplier (ledge bonus x modifiers) is 1.25 here; the shown score may hit the 100 cap
+  check('wahoo ledge break boost ~25%', Math.round(100 * (onLb.extras / plain.extras - 1)), 25, 2);
+  check('wahoo ledge break never lowers the score', onLb.score >= plain.score ? 1 : 0, 1, 0);
   check('wahoo ledge break 3 nm away: no boost', farLb.score - plain.score, 0, 0);
   const ex = explainParts(C, sp, onLb);
   check('wahoo card names the ledge break first', /crosses the ledge/.test(ex.why[0] || '') ? 1 : 0, 1, 0);
@@ -56,8 +58,13 @@ check('red snapper 1 nm away (structure reach now 0.5 nm, tracking data)', r?.sc
 sp = C.byId.florida_pompano;
 r = evalCell(C, sp, { ...base, lon: -81.38, lat: 30.3, region: reg('NE'), depth: 10, sstF: F(22), front: 0 }, 4, buildStructIndex(C, sp, S0.n ? S0 : packStructures({ features: [] })), packStructures({ features: [] }));
 check('pompano NE April', r?.score ?? 0, 90, 6);
-r = evalCell(C, sp, { ...base, lon: -81.38, lat: 30.3, region: reg('NE'), depth: 10, sstF: F(28), front: 0 }, 7, null, packStructures({ features: [] }));
-check('pompano NE July', r?.score ?? 0, 45, 6);
+const aprPomp = r?.score ?? 0;
+r = evalCell(C, sp, { ...base, lon: -81.38, lat: 30.3, region: reg('NE'), depth: 10, sstF: F(28), front: 0 }, 7, null, packStructures({ features: [] }), true);
+// 2026-12-21 season weight: a slow month (season 0.4-0.6) still shows its best water (was 45 when
+// season multiplied the score); habitat ranks spots, the card says "Slow month"
+check('pompano NE July (slow month, season weight)', r?.score ?? 0, 67, 6);
+check('pompano NE July carries the Slow month badge', r?.badge === 'slow' ? 1 : 0, 1, 0);
+check('pompano NE July still below April', (r?.score ?? 0) < aprPomp ? 1 : 0, 1, 0);
 // 4. kings ECF January 19C
 sp = C.byId.king_mackerel;
 r = evalCell(C, sp, { ...base, lon: -80.4, lat: 28.4, region: reg('ECF'), depth: 80, sstF: F(19), front: 0 }, 1, null, S0);
