@@ -1,0 +1,140 @@
+# Bluestriped grunt (*Haemulon sciurus*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluestriped_grunt.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** Fish patch reefs, rocky bottom and reef drop-offs next to grass in about 8-50 ft, from Biscayne Bay to the Keys. Bridges and channel edges hold them too. Year-round in SE Florida and the Keys; rare elsewhere.
+
+### Habitat and depth
+- Adults form small groups over coral and rocky bottom, especially near drop-offs; juveniles live in shallow turtle grass [flmnh_bluestriped].
+- Found down to about 98 ft (30 m) [flmnh_bluestriped].
+
+### Water temperature
+- No thermal study found. The app range is an estimate for a tropical reef fish that is common only in SE Florida and the Keys.
+
+### Structure and bottom type
+- Coral and rocky reef, near drop-offs, with seagrass and mangroves nearby for feeding [flmnh_bluestriped].
+- Bridge pilings and channel edges are well known spots in Biscayne and the Keys (estimate; not a mapped structure type).
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- #9 fish landed in the Biscayne National Park creel survey, 1976-1991: 10,692 fish, 4.1% of landings; another 4,546 released [bnp_creel].
+- Present in SE Florida reef landings, though declining [sefcri_tm550, not verified this round].
+- Common in SE and KEYS year-round. Rare in NE, ECF, SW, BIGBEND and PAN (range reaches South Carolina and the Gulf, but few are caught) [flmnh_bluestriped; tiers are estimates].
+
+### Spawning
+- Caribbean spawning is reported Jan-Apr; spawning behavior is poorly known [flmnh_bluestriped].
+- Maturity at about 12-14 in (30.5-35.5 cm); juveniles settle into seagrass at under 1 in [flmnh_bluestriped].
+- No Florida spawning study found.
+
+### Forage
+- Feeds mainly in seagrass and mangrove areas on crustaceans, small clams and small fishes [flmnh_bluestriped].
+
+### Fishing implications
+- Shallow patch reefs with grass around them are the core spot. Bridge and channel fishing also works (estimate).
+- Fish small baits on the bottom near structure; evenings are worth trying, as grunts feed at night (inference from related grunts).
+
+### What the app uses (new entry this round)
+- Group: reef_bottom. Zones: inshore, nearshore, offshore.
+- SST °F: min 64 / opt 74-86 / max 90 (estimate, low confidence).
+- Depth ft: min 3 / opt 8-50 / max 100 (medium).
+- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck.
+- Spawning months: 1, 2, 3, 4.
+- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
+  - NE 0,0,0,0,0,0,0,0,0,0,0,0
+  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
+  - SE 0.8,0.8,0.8,0.9,1,1,1,1,1,0.9,0.9,0.8
+  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
+  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
+  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
+  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
+- Regulatory: not prohibited (status only).
+
+### Sources
+- [flmnh_bluestriped] Florida Museum of Natural History, Discover Fishes: Bluestriped grunt (Haemulon sciurus) species profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus (academic_other; verified this round: yes)
+- [bnp_creel] Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report). https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf (agency; verified this round: yes)
+- [sefcri_tm550] SEFCRI: Southeast Florida (Martin to Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat. NOAA Tech Memo NMFS-SEFSC-550. https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf (agency; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Reef / bottom (zones: inshore, nearshore, offshore) |
+| Overall confidence | low; season basis: mixed |
+| Depth ft (min / core / max) | 3 / 8-50 / 100; confidence medium |
+| Water temp °F (min / best / max) | 64 / 74-86 / 90; cold kill -; confidence low |
+| Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
+| Structure | prefers patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Mar, Apr |
+| Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | hidden (rare) | common | common | hidden (rare) | hidden (rare) | hidden (rare) |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ECF | 0 | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 | 0 |
+| SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
+| KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
+| BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+
+### What the card says (why)
+
+- **sst:** Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often found in about 8-50 ft of water, rarely past 100 ft.
+- **structure:** Holds in small groups on patch reefs, rocky bottom and reef drop-offs next to grass; spots near mapped reef score higher.
+- **season:** A year-round fish in SE Florida and the Keys, and one of the top fish kept in Biscayne National Park. Rare north of Palm Beach and on the Gulf coast.
+
+**Forage:**
+- all year: crabs, shrimp, small clams, small fishes
+
+### Techniques in the app
+
+- all year, SE, KEYS (low): Anchor up-current of Hawk Channel and Biscayne patch reefs, chum lightly, and fish small pieces of shrimp or squid on the bottom. Bridge and channel edges also hold them, and evenings are good.
+
+**Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly.
+
+**Caveats:** Depth comes from a museum profile, not a Florida survey. No temperature study exists; the range is a best guess for a tropical reef fish. Spawning months are from the Caribbean. Season values are tiers plus judgment, not monthly catch data. Bridges and mangrove edges, where many are caught, are not mapped structure.
+
+**Rules-file sources:** [flmnh_bluestriped](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus); [bnp_creel](https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf); [sefcri_tm550](https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "bluestriped_grunt"` (source of truth)
+- Science summary (project files): `hotspots/science/species/bluestriped_grunt.md`
+- No other project-files evidence mentions this fish by name.
+<!-- live:end -->

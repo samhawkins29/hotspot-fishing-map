@@ -649,13 +649,13 @@ function closedHint(region, month) {
   return month === new Date().getMonth() + 1 ? 'Closed to keeping now: release only' : `Closed to keeping in ${MONTHS[month - 1]}: release only`;
 }
 const seasonStatus = (v) => (v >= 0.75 ? 'peak' : v >= 0.5 ? 'fair' : 'off'); // below 0.5 a fish can't reach the map's cutoff
-let panelRegion = null, panelMonth = null;
+let panelRegion = null, panelMonth = null, panelArea = null;
 // Rebuild the fish list when the map moves into another region (season dots follow the map)
 map.on('moveend', () => {
   if (!hotspots || !panel) return;
   const c = map.getCenter();
   const sa = hotspots.seasonAt(c.lng, c.lat);
-  if (sa.region !== panelRegion || sa.month !== panelMonth) buildPanel();
+  if (sa.region !== panelRegion || sa.month !== panelMonth || sa.areaName !== panelArea) buildPanel();
 });
 
 let panelSections = [];
@@ -689,15 +689,19 @@ function buildPanel() {
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
-    panelRegion = seas.region; panelMonth = seas.month;
+    panelRegion = seas.region; panelMonth = seas.month; panelArea = seas.areaName;
     const rank = { peak: 0, fair: 1, off: 2 };
+    const nameOf = (it) => seas.names?.[it.id] || it.label; // local name, e.g. "White trout (sand seatrout)" in NE
+    // only fish people actually catch around the map center (rules regional_species);
+    // a fish that is switched on stays listed so it can be switched off
     const species = hotspots.speciesItems()
+      .filter((it) => seas.local?.[it.id] !== 0 || it.on)
       .map((it) => ({ it, status: it.infoOnly ? null : seasonStatus(seas.values[it.id]) }))
-      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || a.it.label.localeCompare(b.it.label))
+      .sort((a, b) => ((rank[a.status] ?? 3) - (rank[b.status] ?? 3)) || nameOf(a.it).localeCompare(nameOf(b.it)))
       .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
       .map(({ it, status, closed }) => ({
         hint: closed ? closedHint(seas.region, seas.month) : undefined,
-        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : it.label, status, keywords: it.keywords + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
+        id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now' : status === 'fair' ? ' in season' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
         note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
@@ -727,7 +731,7 @@ function buildPanel() {
     }
     sections.push({
       id: 'fish', title: 'Fish hot spots', limit: 8,
-      legend: `Good time to fish now in ${seas.regionName} (${MONTH_NAMES[seas.month - 1]})`,
+      legend: `Fish caught around ${seas.areaName || seas.regionName}. Good time to fish now (${MONTH_NAMES[seas.month - 1]})`,
       filters: [
         { id: 'offshore_pelagic', label: 'Offshore blue water' },
         { id: 'reef_bottom', label: 'Reef / bottom' },

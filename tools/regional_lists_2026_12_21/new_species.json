@@ -1,0 +1,5377 @@
+{
+ "bank_sea_bass": {
+  "id": "bank_sea_bass",
+  "common_name": "Bank sea bass",
+  "scientific_name": "Centropristis ocyurus",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 54.0,
+   "opt_min": 62.0,
+   "opt_max": 80.0,
+   "max": 86.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.2,
+   "opt_min": 16.7,
+   "opt_max": 26.7,
+   "max": 30.0
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 30,
+   "opt_min": 60,
+   "opt_max": 160,
+   "max": 500
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "patch_reef",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_rock_bottom",
+    "survey_hardbottom_station",
+    "charted_wreck",
+    "shipwreck",
+    "fish_haven"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Hard bottom and high-relief areas (safmc_banksb). Small fish with a small range, so a short reach like other small sea bass."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to where this fish is)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "SE": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "KEYS": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "SW": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "BIGBEND": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "PAN": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "brittle stars",
+     "calico scallops",
+     "small fish"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "where": "Offshore in early spring, first at age 2-3 (safmc_banksb). Exact months and Gulf timing not confirmed.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Small hooks with squid or cut bait on ledges and live bottom, usually mixed in with black sea bass. Learn to tell the two apart (bank sea bass has a more rounded tail without long streamers).",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "No temperature study found; surface water of about 62-80°F is a best guess.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Found in about 50-500 ft, most often about 60-160 ft on shelf reefs.",
+   "structure": "Holds on hard bottom and high-relief ledges; spots near mapped structure score higher.",
+   "season": "Common off NE Florida, occasional elsewhere on the Atlantic and Gulf coasts, rare in SE Florida and the Keys. Present all year."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth and habitat come from the SAFMC species page; SERFS trap catches are fairly even in shallow water but sparse in the far south (serfs_trends2025), and abundance is far below its long-term mean. Spawning months are a guess from 'early spring'. Often mistaken for black sea bass. No temperature data. Seasons are estimates.",
+  "sources": [
+   "safmc_banksb",
+   "serfs_trends2025"
+  ],
+  "new_sources": [
+   {
+    "id": "safmc_banksb",
+    "citation": "South Atlantic Fishery Management Council. Species page: Sea Bass, Bank.",
+    "url": "https://safmc.net/species/sea-bass-bank/",
+    "type": "agency"
+   },
+   {
+    "id": "serfs_trends2025",
+    "citation": "Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes).",
+    "url": "https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "bar_jack": {
+  "id": "bar_jack",
+  "common_name": "Bar jack",
+  "scientific_name": "Caranx ruber",
+  "group": "coastal_pelagic",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 68.0,
+   "opt_min": 74.0,
+   "opt_max": 82.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 20.0,
+   "opt_min": 23.3,
+   "opt_max": 27.8,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [
+   "fishbase_barjack"
+  ],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 10,
+   "opt_max": 70,
+   "max": 115
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.35,
+   "preferred_types": [
+    "coral_reef",
+    "patch_reef",
+    "reef_modules",
+    "vessel",
+    "shipwreck",
+    "ledge",
+    "hardbottom_polygon"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.25,
+   "floor": 0.2,
+   "notes": "Clear, shallow water over coral reefs (flmnh_barjack, fishbase_barjack). Schools move around the reef, so a medium reach."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor; a reef-top fish of clear water."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used. It favors clear water, but no source gives a chlorophyll level."
+  },
+  "weights": {
+   "sst": 0.3,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.3,
+   "struct": 0.35
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.2,
+    0.15,
+    0.1,
+    0.05,
+    0.0
+   ],
+   "SE": [
+    0.4,
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "KEYS": [
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "SW": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.2,
+    0.15,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small fish",
+     "shrimp",
+     "other invertebrates"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "where": "Offshore waters, Feb-Aug; young fish drift in the Gulf Stream and shelter under sargassum (flmnh_barjack).",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "KEYS",
+     "SE"
+    ],
+    "text": "Chum over shallow patch reefs and the reef line, then cast small jigs, flies or bits of shrimp into the slick. Also caught as live bait for bigger fish.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use light circle hooks, keep the fish in the water when you can and release it quickly.",
+  "why": {
+   "sst": "FishBase lists a preferred range of about 74-82°F.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Mostly in water shallower than about 70 ft, rarely past 115 ft.",
+   "structure": "Schools over coral reefs in clear water; spots near mapped reef score higher.",
+   "season": "Common year-round in the Keys; seen now and then in SE Florida, mostly in warm months; rare elsewhere."
+  },
+  "overall_confidence": "low",
+  "caveats": "Habitat and depth are from FishBase and the Florida Museum. The temperature range is a FishBase model estimate, not a field study. Seasons are estimates. Large bar jacks have caused ciguatera (fishbase_barjack).",
+  "sources": [
+   "flmnh_barjack",
+   "fishbase_barjack",
+   "sefcri_tm550"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_barjack",
+    "citation": "Florida Museum of Natural History, Discover Fishes: bar jack (Caranx ruber).",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack",
+    "type": "academic_other"
+   },
+   {
+    "id": "fishbase_barjack",
+    "citation": "FishBase species summary: Caranx ruber, bar jack (preferred temperature from AquaMaps model).",
+    "url": "https://www.fishbase.org/summary/1918",
+    "type": "academic_other"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "bluestriped_grunt": {
+  "id": "bluestriped_grunt",
+  "common_name": "Bluestriped grunt",
+  "scientific_name": "Haemulon sciurus",
+  "group": "reef_bottom",
+  "zones": [
+   "inshore",
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 64.0,
+   "opt_min": 74.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 17.8,
+   "opt_min": 23.3,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 8,
+   "opt_max": 50,
+   "max": 100
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "patch_reef",
+    "coral_reef",
+    "ledge",
+    "rock",
+    "hardbottom_polygon",
+    "charted_coral_bottom",
+    "charted_hard_bottom",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "shipwreck",
+    "charted_wreck"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Small groups over coral and rocky bottom, especially near drop-offs; feeds over nearby seagrass and mangrove edges (flmnh_bluestriped). Also a bridge and channel fish in Biscayne and the Keys (bnp_creel context, estimate); bridges are not a mapped structure type."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to reef-fish location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE": [
+    0.8,
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "small clams",
+     "small fishes"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "where": "Caribbean reports Jan-Apr; spawning behavior is poorly known (flmnh_bluestriped). Florida timing not studied.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Anchor up-current of Hawk Channel and Biscayne patch reefs, chum lightly, and fish small pieces of shrimp or squid on the bottom. Bridge and channel edges also hold them, and evenings are good.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly.",
+  "why": {
+   "sst": "Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 8-50 ft of water, rarely past 100 ft.",
+   "structure": "Holds in small groups on patch reefs, rocky bottom and reef drop-offs next to grass; spots near mapped reef score higher.",
+   "season": "A year-round fish in SE Florida and the Keys, and one of the top fish kept in Biscayne National Park. Rare north of Palm Beach and on the Gulf coast."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth comes from a museum profile, not a Florida survey. No temperature study exists; the range is a best guess for a tropical reef fish. Spawning months are from the Caribbean. Season values are tiers plus judgment, not monthly catch data. Bridges and mangrove edges, where many are caught, are not mapped structure.",
+  "sources": [
+   "flmnh_bluestriped",
+   "bnp_creel",
+   "sefcri_tm550"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_bluestriped",
+    "citation": "Florida Museum of Natural History, Discover Fishes: Bluestriped grunt (Haemulon sciurus) species profile.",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus",
+    "type": "academic_other"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin to Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat. NOAA Tech Memo NMFS-SEFSC-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "french_grunt": {
+  "id": "french_grunt",
+  "common_name": "French grunt",
+  "scientific_name": "Haemulon flavolineatum",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 64.0,
+   "opt_min": 74.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 17.8,
+   "opt_min": 23.3,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 10,
+   "opt_max": 60,
+   "max": 200
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "patch_reef",
+    "coral_reef",
+    "ledge",
+    "rock",
+    "hardbottom_polygon",
+    "charted_coral_bottom",
+    "charted_hard_bottom",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "shipwreck",
+    "charted_wreck"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Large daytime schools over coral, rocky bottom and under ledges, often near elkhorn coral; spreads over nearby sand and grass at night to feed (flmnh_frenchgrunt). Small home range, so a short reach."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to reef-fish location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small crabs and shrimp",
+     "worms",
+     "small molluscs"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [],
+   "where": "Not known. Little is known about reproduction; eggs are pelagic and the larval stage lasts about 15 days (flmnh_frenchgrunt).",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Mostly caught as bycatch on shallow reefs and ledges. Small hooks and bits of shrimp or squid on the bottom will catch them; they also make good live bait for larger reef fish where that is allowed.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly.",
+  "why": {
+   "sst": "Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 10-60 ft of water, but reported down to about 200 ft.",
+   "structure": "Schools tight to coral heads, ledges and rocky reef by day; spots near mapped reef score higher.",
+   "season": "Year-round and abundant on Keys reefs; less common in SE Florida and rare elsewhere in the state."
+  },
+  "overall_confidence": "low",
+  "caveats": "A small fish that is usually bycatch, so catch data are poor; Biscayne creel counts lump it with unidentified grunts. No temperature or Florida spawning study found. Seasons are tiers plus judgment.",
+  "sources": [
+   "flmnh_frenchgrunt",
+   "bnp_creel",
+   "noaa_fknms_reeffish"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_frenchgrunt",
+    "citation": "Florida Museum of Natural History, Discover Fishes: French grunt (Haemulon flavolineatum) species profile.",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum",
+    "type": "academic_other"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "noaa_fknms_reeffish",
+    "citation": "NOAA Sanctuaries: Distribution and sighting frequency of reef fishes in the Florida Keys National Marine Sanctuary (Jeffrey et al.).",
+    "url": "https://sanctuaries.noaa.gov/science/conservation/reeffish.html",
+    "type": "agency"
+   }
+  ]
+ },
+ "gafftopsail_catfish": {
+  "id": "gafftopsail_catfish",
+  "common_name": "Gafftopsail catfish",
+  "scientific_name": "Bagre marinus",
+  "group": "inshore",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 60.0,
+   "opt_min": 72.0,
+   "opt_max": 88.0,
+   "max": 95.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 15.6,
+   "opt_min": 22.2,
+   "opt_max": 31.1,
+   "max": 35.0
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 1,
+   "opt_min": 4,
+   "opt_max": 40,
+   "max": 150
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.05,
+   "preferred_types": [
+    "concrete",
+    "rock",
+    "obstruction"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.3,
+   "notes": "Near the bottom around jetties, piers and pilings, and in passes and channels. Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Tidal temperature fronts at inlets can matter (NWS Sebastian Inlet) but are below satellite resolution."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used: satellite chlorophyll is unreliable inside 66 ft."
+  },
+  "weights": {
+   "sst": 0.45,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.05
+  },
+  "season": {
+   "NE": [
+    0.1,
+    0.1,
+    0.3,
+    0.6,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.3,
+    0.1
+   ],
+   "ECF": [
+    0.2,
+    0.2,
+    0.4,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.4,
+    0.2
+   ],
+   "SE": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "KEYS": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "SW": [
+    0.3,
+    0.3,
+    0.5,
+    0.8,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.8,
+    0.5,
+    0.3
+   ],
+   "BIGBEND": [
+    0.1,
+    0.1,
+    0.3,
+    0.6,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.3,
+    0.1
+   ],
+   "PAN": [
+    0.1,
+    0.1,
+    0.3,
+    0.6,
+    0.9,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.3,
+    0.1
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "small fish",
+     "dead bait and scraps"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "where": "Spring; males carry the large eggs in their mouths for up to about 65 days and do not eat [tpwd_gafftop]. Months are an estimate.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "text": "Live shrimp, small crabs, cut bait or small pinfish on the bottom in passes, channels, the surf and around piers; they also hit spoons and soft plastics and fight hard.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Venomous spines: the top (dorsal) fin and both side (pectoral) fins have sharp, serrated spines coated in toxic slime, and a stab causes severe pain and swelling. Do not grab the fish bare-handed. Use pliers or a dehooker and hold it with a towel or glove by sliding your hand down from the head behind the spines, or shake it off over the water without touching it. If the hook is deep, cut the line close to the hook. Do not toss dead catfish on piers or beaches; the spines stay dangerous. If stabbed, soak the wound in hot water you can stand and see a doctor if pain or swelling is severe or it gets red later. The long ribbon fins and the slime coat get on everything; a lip gripper helps.",
+  "why": {
+   "sst": "A warm-water fish, best in about 72-88°F; they leave the shallows when it turns cold.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often in about 4-40 ft in bays, passes, the surf and nearshore.",
+   "structure": "Often near jetties, piers and pilings; jetties are partly in this map, piers mostly not.",
+   "season": "A late spring to early fall fish in north and central Florida and the Gulf coast; rare in SE Florida and the Keys."
+  },
+  "overall_confidence": "low",
+  "caveats": "Temperatures, depths and months are estimates; sources read were Louisiana and Texas agency pages plus the FLMNH range page.",
+  "sources": [
+   "flmnh_gafftop",
+   "ldwf_gafftop",
+   "tpwd_gafftop",
+   "fwc_handling"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_gafftop",
+    "citation": "Florida Museum of Natural History. Florida Fishes Gallery: Gafftopsail catfish (Bagre marinus).",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/gafftopsail-catfish",
+    "type": "academic_other"
+   },
+   {
+    "id": "ldwf_gafftop",
+    "citation": "Louisiana Department of Wildlife and Fisheries. Species profile: Gafftopsail catfish.",
+    "url": "https://www.wlf.louisiana.gov/species/detail/85",
+    "type": "agency"
+   },
+   {
+    "id": "tpwd_gafftop",
+    "citation": "Texas Parks and Wildlife Department. Species profile: Gafftopsail catfish (Bagre marinus).",
+    "url": "https://tpwd.texas.gov/huntwild/wild/species/gafftop",
+    "type": "agency"
+   }
+  ]
+ },
+ "graysby": {
+  "id": "graysby",
+  "common_name": "Graysby",
+  "scientific_name": "Cephalopholis cruentata",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 64.0,
+   "opt_min": 74.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 17.8,
+   "opt_min": 23.3,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 5,
+   "opt_min": 20,
+   "opt_max": 100,
+   "max": 300
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "patch_reef",
+    "coral_reef",
+    "ledge",
+    "rock",
+    "hardbottom_polygon",
+    "charted_coral_bottom",
+    "charted_hard_bottom",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "shipwreck",
+    "charted_wreck",
+    "unverified_reef_site"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.6,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Solitary and secretive; hides in holes in coral reefs and rocky ledges by day and hunts at night (fishbase_graysby). In the Gulf, mostly on rocky ledges deeper than about 90 ft (fishbase_graysby)."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to reef-fish location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small reef fishes (for example brown chromis)",
+     "shrimp (juveniles)"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "where": "Not observed in Florida. A SE US age study assumed an April peak from Caribbean reports (burton2019_graysby); a Curacao study (cited in FishBase) puts spawning in summer, with sex change right after Aug-Sep spawning. Treat months as uncertain.",
+   "protected_sites_note": "None known. Graysby fall under the shallow-water grouper rules; check current FWC and federal rules."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Usually caught while fishing the bottom for snapper and grunts. Small live or cut bait dropped tight into holes on coral heads and ledges works best; be ready to pull them out of the rocks fast.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 20-100 ft of water; reported much deeper in the Caribbean.",
+   "structure": "Hides in holes in coral heads and ledges; spots on or right next to mapped reef score higher.",
+   "season": "The most common small grouper on Keys reefs year-round; less common in SE Florida. Rare elsewhere in Florida."
+  },
+  "overall_confidence": "low",
+  "caveats": "Spawning timing conflicts (spring vs summer) and has not been studied in Florida. Depth max uses Caribbean sightings to about 475-560 ft (145 m Belize, 170 m Jamaica) only as an outer bound; the app caps at 300 ft. No temperature study. Seasons are tiers plus judgment. Not prohibited; graysby are a regulated grouper (status only).",
+  "sources": [
+   "fishbase_graysby",
+   "burton2019_graysby",
+   "sefcri_tm550",
+   "noaa_fknms_reeffish",
+   "bnp_creel"
+  ],
+  "new_sources": [
+   {
+    "id": "fishbase_graysby",
+    "citation": "FishBase species summary: Cephalopholis cruentata, Graysby.",
+    "url": "https://fishbase.se/summary/12",
+    "type": "academic_other"
+   },
+   {
+    "id": "burton2019_graysby",
+    "citation": "Burton ML, Potts JC, Ostrowski AD, Shertzer KW. 2019. Age, growth, and natural mortality of graysby, Cephalopholis cruentata, from the southeastern United States. Fishes 4(3):36.",
+    "url": "https://doi.org/10.3390/fishes4030036",
+    "type": "peer_reviewed"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin to Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat. NOAA Tech Memo NMFS-SEFSC-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "noaa_fknms_reeffish",
+    "citation": "NOAA Sanctuaries: Distribution and sighting frequency of reef fishes in the Florida Keys National Marine Sanctuary (Jeffrey et al.).",
+    "url": "https://sanctuaries.noaa.gov/science/conservation/reeffish.html",
+    "type": "agency"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "hardhead_catfish": {
+  "id": "hardhead_catfish",
+  "common_name": "Hardhead catfish",
+  "scientific_name": "Ariopsis felis",
+  "group": "inshore",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 55.0,
+   "opt_min": 68.0,
+   "opt_max": 88.0,
+   "max": 95.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.8,
+   "opt_min": 20.0,
+   "opt_max": 31.1,
+   "max": 35.0
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 1,
+   "opt_min": 3,
+   "opt_max": 30,
+   "max": 120
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.05,
+   "preferred_types": [
+    "concrete",
+    "rock"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.3,
+   "notes": "Mostly open mud and sand bottom in bays, rivers and along beaches; piers help. Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Tidal temperature fronts at inlets can matter (NWS Sebastian Inlet) but are below satellite resolution."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used: satellite chlorophyll is unreliable inside 66 ft."
+  },
+  "weights": {
+   "sst": 0.45,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.05
+  },
+  "season": {
+   "NE": [
+    0.3,
+    0.3,
+    0.5,
+    0.8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.6,
+    0.4
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.5
+   ],
+   "SE": [
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "KEYS": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "SW": [
+    0.5,
+    0.5,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.6
+   ],
+   "BIGBEND": [
+    0.3,
+    0.3,
+    0.5,
+    0.8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.8,
+    0.5,
+    0.3
+   ],
+   "PAN": [
+    0.3,
+    0.3,
+    0.5,
+    0.8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.8,
+    0.5,
+    0.3
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "worms",
+     "small fish",
+     "algae",
+     "scraps and dead bait"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "where": "Shallow marine bays; males carry the eggs and young in their mouths [lasg_seacatfish].",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "Bites almost any natural bait on the bottom in murky water. To avoid them, fish artificial lures or live bait off the bottom.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Venomous spines: the top (dorsal) fin and both side (pectoral) fins have sharp, serrated spines coated in toxic slime, and a stab causes severe pain and swelling. Do not grab the fish bare-handed. Use pliers or a dehooker and hold it with a towel or glove by sliding your hand down from the head behind the spines, or shake it off over the water without touching it. If the hook is deep, cut the line close to the hook. Do not toss dead catfish on piers or beaches; the spines stay dangerous. If stabbed, soak the wound in hot water you can stand and see a doctor if pain or swelling is severe or it gets red later.",
+  "why": {
+   "sst": "Most active in about 68-88°F water; they move deeper when it gets cold.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often in about 3-30 ft in bays, rivers and along the beach, deeper in winter.",
+   "structure": "Mostly over open mud and sand; piers and docks are not in this map.",
+   "season": "Very common in bays and on piers from spring to fall nearly statewide, less so in SE Florida and rare in the Keys; they move to deeper water in winter."
+  },
+  "overall_confidence": "low",
+  "caveats": "Mostly an unwanted catch. Temperature and depth numbers are estimates; sources read were Gulf (Louisiana, Texas) agency pages plus the FLMNH range page.",
+  "sources": [
+   "flmnh_hardhead",
+   "lasg_seacatfish",
+   "tpwd_hardhead",
+   "fwc_handling"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_hardhead",
+    "citation": "Florida Museum of Natural History. Florida Fishes Gallery: Hardhead catfish (Ariopsis felis).",
+    "url": "https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish",
+    "type": "academic_other"
+   },
+   {
+    "id": "lasg_seacatfish",
+    "citation": "Louisiana Sea Grant. Biological Info: Sea Catfish (hardhead catfish).",
+    "url": "https://www.laseagrant.org/fisheries/sea-catfish/",
+    "type": "academic_other"
+   },
+   {
+    "id": "tpwd_hardhead",
+    "citation": "Texas Parks and Wildlife Department. Species profile: Hardhead catfish (Ariopsis felis).",
+    "url": "https://tpwd.texas.gov/huntwild/wild/species/hardhead",
+    "type": "agency"
+   }
+  ]
+ },
+ "horse_eye_jack": {
+  "id": "horse_eye_jack",
+  "common_name": "Horse-eye jack",
+  "scientific_name": "Caranx latus",
+  "group": "coastal_pelagic",
+  "zones": [
+   "inshore",
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 68.0,
+   "opt_min": 74.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 20.0,
+   "opt_min": 23.3,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 10,
+   "opt_max": 120,
+   "max": 460
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.3,
+   "preferred_types": [
+    "shipwreck",
+    "charted_wreck",
+    "vessel",
+    "concrete",
+    "reef_modules",
+    "metal",
+    "coral_reef",
+    "patch_reef",
+    "ledge",
+    "obstruction"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 1.0,
+   "decay_nm": 0.33,
+   "floor": 0.25,
+   "notes": "Schools around offshore reefs (fwc_horseeye, fishbase_horseeye) and, per anglers, wrecks, bridges and inlet jetties (not verified). A school roams, so a wider reach than a bottom fish."
+  },
+  "front": {
+   "weight": 0.1,
+   "side": "warm",
+   "notes": "A warm-water jack; color and temperature edges may hold bait (estimate, no source)."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used (no source links chlorophyll to this jack)."
+  },
+  "weights": {
+   "sst": 0.35,
+   "front": 0.1,
+   "chl": 0.0,
+   "depth": 0.25,
+   "struct": 0.3
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.05,
+    0.0
+   ],
+   "ECF": [
+    0.3,
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "SE": [
+    0.8,
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small fish",
+     "shrimp",
+     "other invertebrates"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [],
+   "where": "Not documented in Florida; eggs float in open water (fishbase_horseeye).",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "At night, work bridge shadow lines and inlets with live bait, jigs or swimming plugs. By day, look for schools over wrecks and reef edges.",
+    "confidence": "low"
+   },
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "regions": [
+     "ECF"
+    ],
+    "text": "Try inlets and nearshore wrecks around Sebastian and Fort Pierce in the warm months.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Fight it quickly on heavy enough tackle, keep it in the water if you can, and release it quickly. Often mistaken for crevalle jack.",
+  "why": {
+   "sst": "Usually in about 74-86°F water (estimate).",
+   "front": "Warm edges may hold bait, so temperature breaks count a little.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Mostly in the top 65 ft; anglers also find them over wrecks to about 120 ft.",
+   "structure": "Schools around reefs, wrecks, bridges and inlets; spots near mapped structure score higher.",
+   "season": "Year-round in SE Florida and the Keys; seen in east-central Florida in warm months; rare elsewhere."
+  },
+  "overall_confidence": "low",
+  "caveats": "FWC and FishBase give only general habitat (schools near offshore reefs, usually 0-66 ft, can enter brackish water and rivers). Bridge and inlet use, temperature, seasons and the front setting are estimates. Spawning in Florida is undocumented. Easily confused with crevalle jack.",
+  "sources": [
+   "fwc_horseeye",
+   "fishbase_horseeye",
+   "sefcri_tm550"
+  ],
+  "new_sources": [
+   {
+    "id": "fwc_horseeye",
+    "citation": "FWC species profile: horse-eye jack (Caranx latus).",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack",
+    "type": "agency"
+   },
+   {
+    "id": "fishbase_horseeye",
+    "citation": "FishBase species summary: Caranx latus, horse-eye jack.",
+    "url": "https://fishbase.net.br/summary/1935",
+    "type": "academic_other"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "jolthead_porgy": {
+  "id": "jolthead_porgy",
+  "common_name": "Jolthead porgy",
+  "scientific_name": "Calamus bajonado",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 62.0,
+   "opt_min": 70.0,
+   "opt_max": 84.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 16.7,
+   "opt_min": 21.1,
+   "opt_max": 28.9,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 10,
+   "opt_min": 30,
+   "opt_max": 150,
+   "max": 400
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "coral_reef",
+    "patch_reef",
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_coral_bottom"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Coral and hard bottom, more often than vegetated sand (fishbase_jolthead). Big adults are usually alone and roam reef edges and sand next to the reef, so a short reach."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to porgy location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "ECF": [
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "SE": [
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "BIGBEND": [
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.2,
+    0.2,
+    0.15,
+    0.1,
+    0.05,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "sea urchins",
+     "crabs",
+     "molluscs"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "where": "Atlantic Florida (Fort Pierce to the Keys): ripe females Dec-Mar, peak in March (burton2017). Spawning sites and Gulf timing not known.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Fish the reef edge and the sand right next to it with cut squid, shrimp or crab on the bottom. These are wary fish, so use light leader and a small hook.",
+    "confidence": "low"
+   },
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Late winter is spawning time, so bigger fish may gather on the outer reefs.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "Surface water of about 70-84°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 30-150 ft of water, though they range from the shallows to about 650 ft.",
+   "structure": "Lives over coral and hard bottom and the sand around it; spots near mapped reef score higher.",
+   "season": "Year-round in SE Florida and the Keys, where it is a top-10 catch; less common farther north and in the Gulf, and rare in the Panhandle."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth and habitat come from FishBase; no Florida depth study was found. Temperature range is a guess. Spawning timing is from Atlantic-side Florida only. Gulf and north Florida seasons are estimates. Wide depth range (10-656 ft in FishBase) is trimmed to a typical fishing range.",
+  "sources": [
+   "burton2017",
+   "fishbase_jolthead",
+   "bnp_creel",
+   "sefcri_tm550",
+   "srhs_2023"
+  ],
+  "new_sources": [
+   {
+    "id": "burton2017",
+    "citation": "Burton ML, Potts JC, Page J, Poholek A. 2017. Age, growth, mortality and reproductive seasonality of jolthead porgy, Calamus bajonado, from Florida waters. PeerJ 5:e3774.",
+    "url": "https://doi.org/10.7717/peerj.3774",
+    "type": "peer_reviewed"
+   },
+   {
+    "id": "fishbase_jolthead",
+    "citation": "FishBase species summary: Calamus bajonado, jolthead porgy.",
+    "url": "https://fishbase.org/summary/1221",
+    "type": "academic_other"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "srhs_2023",
+    "citation": "SEFSC Southeast Region Headboat Survey 2023 annual report (South Atlantic landings in numbers).",
+    "url": "https://safmc.net/documents/fc2_a7c_2023srhsannualreport_202406-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "knobbed_porgy": {
+  "id": "knobbed_porgy",
+  "common_name": "Knobbed porgy",
+  "scientific_name": "Calamus nodosus",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 55.0,
+   "opt_min": 64.0,
+   "opt_max": 82.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.8,
+   "opt_min": 17.8,
+   "opt_max": 27.8,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 30,
+   "opt_min": 60,
+   "opt_max": 180,
+   "max": 330
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.45,
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "patch_reef",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_rock_bottom",
+    "survey_hardbottom_station",
+    "charted_wreck",
+    "shipwreck",
+    "fish_haven"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.25,
+   "floor": 0.2,
+   "notes": "Coastal hard bottom (fwc_knobbedporgy). SERFS trap catches are mostly in deeper water in the north of the survey area (serfs_trends2025)."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to where this fish is)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.45
+  },
+  "season": {
+   "NE": [
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.8
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "SE": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "KEYS": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "SW": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "BIGBEND": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "PAN": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "small molluscs",
+     "sea urchins and other bottom invertebrates"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "where": "Ripe females seen February-April with an April peak (burton2019). The abstract as read ties these ripe fish to the Florida Keys; Atlantic shelf timing likely similar but not confirmed.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Anchor on ledges and live bottom in 60-180 ft and fish squid, shrimp or cut bait on the bottom with small, strong hooks. Often caught with black sea bass and other porgies.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "No temperature study found; surface water of about 64-82°F is a best guess.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Best guess core of about 60-180 ft, in the deeper part of reef trap surveys.",
+   "structure": "Lives on hard bottom; spots near ledges and live bottom score higher.",
+   "season": "Common off NE Florida, occasional elsewhere on the Atlantic and Gulf coasts, rare in SE Florida and the Keys. Present all year."
+  },
+  "overall_confidence": "low",
+  "caveats": "No depth numbers found this round; the depth range is an estimate built from the SERFS note that catches are in deeper water (survey covers about 46-360 ft). Spawning comes from a study abstract only. The study's Keys samples hint the fish may be more common in the Keys than the 'rare' tier says. No temperature data. Seasons are estimates.",
+  "sources": [
+   "fwc_knobbedporgy",
+   "burton2019",
+   "serfs_trends2025"
+  ],
+  "new_sources": [
+   {
+    "id": "fwc_knobbedporgy",
+    "citation": "Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Knobbed porgy, Calamus nodosus.",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/",
+    "type": "agency"
+   },
+   {
+    "id": "burton2019",
+    "citation": "Burton ML, Potts JC, Poholek AJ, Ostrowski A, Page J. 2019. Age, growth, natural mortality, and reproductive seasonality of knobbed porgy from southeastern United States waters. Marine and Coastal Fisheries 11(2):231-245. https://doi.org/10.1002/mcf2.10074",
+    "url": "https://repository.library.noaa.gov/view/noaa/51777",
+    "type": "peer_reviewed"
+   },
+   {
+    "id": "serfs_trends2025",
+    "citation": "Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes).",
+    "url": "https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "margate": {
+  "id": "margate",
+  "common_name": "White margate",
+  "scientific_name": "Haemulon album",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 64.0,
+   "opt_min": 74.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 17.8,
+   "opt_min": 23.3,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 5,
+   "opt_min": 15,
+   "opt_max": 90,
+   "max": 200
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "patch_reef",
+    "coral_reef",
+    "ledge",
+    "rock",
+    "hardbottom_polygon",
+    "charted_coral_bottom",
+    "charted_hard_bottom",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "shipwreck",
+    "charted_wreck",
+    "unverified_reef_site"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Coral reefs and wrecks next to sand flats and seagrass, where it roots in the sand for buried prey (fishbase_margate). In the Keys, patch reefs with sand halos are the classic night spots (angler lore, not verified)."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to reef-fish location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "buried worms (peanut worms)",
+     "heart urchins",
+     "crabs and shrimp",
+     "small molluscs"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [],
+   "where": "Not known for Florida. Fish pair up to breed and lay pelagic eggs; length at first maturity about 12 in (fishbase_margate).",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Anchor near the sand edge of a patch reef or wreck, chum, and fish shrimp, squid or cut fish on the bottom. Late afternoon into night is best.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 15-90 ft of water; reported to about 200 ft.",
+   "structure": "Stays near reefs and wrecks but feeds on the sand and grass beside them; spots near mapped reef score higher.",
+   "season": "Year-round in the Keys and less common in SE Florida. Rare elsewhere in Florida."
+  },
+  "overall_confidence": "low",
+  "caveats": "Evidence is thin. FishBase gives 66-197 ft (20-60 m), which looks deep for Keys patch reefs where anglers catch them shallower, so the optimal depth is widened by judgment. The Biscayne creel 'Margate' row may lump white and black margate. No temperature or Florida spawning data. Seasons are tiers plus judgment.",
+  "sources": [
+   "fishbase_margate",
+   "bnp_creel"
+  ],
+  "new_sources": [
+   {
+    "id": "fishbase_margate",
+    "citation": "FishBase species summary: Haemulon album, White margate.",
+    "url": "https://www.fishbase.se/summary/1126",
+    "type": "academic_other"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "nurse_shark": {
+  "id": "nurse_shark",
+  "common_name": "Nurse shark",
+  "scientific_name": "Ginglymostoma cirratum",
+  "group": "coastal_pelagic",
+  "zones": [
+   "inshore",
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 66.0,
+   "opt_min": 74.0,
+   "opt_max": 88.0,
+   "max": 92.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 18.9,
+   "opt_min": 23.3,
+   "opt_max": 31.1,
+   "max": 33.3
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 10,
+   "opt_max": 70,
+   "max": 250
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.4,
+   "preferred_types": [
+    "ledge",
+    "coral_reef",
+    "patch_reef",
+    "rock",
+    "hardbottom_polygon",
+    "shipwreck",
+    "vessel",
+    "concrete",
+    "reef_modules",
+    "charted_hard_bottom"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.2,
+   "notes": "Rests by day in caves, crevices and on sand next to reefs and rocks, returning to the same sites (flmnh_nurse). Uses flats, hard bottom and deeper reefs (nps_drto_nurse)."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Not known to matter for this bottom-resting shark."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used."
+  },
+  "weights": {
+   "sst": 0.2,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.4
+  },
+  "season": {
+   "NE": [
+    0.1,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.4,
+    0.2,
+    0.1
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.6,
+    0.5
+   ],
+   "SE": [
+    0.8,
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.1,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.2,
+    0.2,
+    0.15,
+    0.1,
+    0.05,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small fish",
+     "stingrays",
+     "octopus and squid",
+     "clams and conchs",
+     "crabs and lobsters"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    6,
+    7
+   ],
+   "where": "Mating in June-July in shallow channels (3-7 ft) at the Dry Tortugas; many sharks return each year (nps_drto_nurse). Pups are born in late spring or early summer every other year (flmnh_nurse).",
+   "protected_sites_note": "Dry Tortugas National Park's closed area protects mating sharks, pregnant females and newborns (nps_drto_nurse)."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "ECF",
+     "SE",
+     "KEYS"
+    ],
+    "text": "Mostly hooked by accident at night on reefs, ledges and bridges when fishing cut bait or squid on the bottom.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Keep the shark in the water, do not lift it by the tail, and cut the leader close to the hook. Nurse sharks bite and hold, so keep hands well away from the mouth.",
+  "why": {
+   "sst": "Usually in about 74-88°F water (estimate).",
+   "front": "Temperature breaks are not known to matter for this shark.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Adults rest by day at about 10-250 ft and move into water shallower than about 65 ft at night.",
+   "structure": "Rests in caves, under ledges and on sand next to reefs by day, often at the same spot; spots near mapped reef and rock score higher.",
+   "season": "Common year-round in SE Florida and the Keys and in east-central Florida in warm months; occasional in NE Florida in summer; rare in the Gulf regions here."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth, habits and diet are from the Florida Museum; mating timing from the NPS Dry Tortugas study. Temperature and seasons are estimates. The rare Gulf tiers come from the regional list; the Florida Museum calls it common in south Florida and the Keys. Not on Florida's prohibited shark list (fwc_sharks, cached copy of 2026-12-18 read this round).",
+  "sources": [
+   "flmnh_nurse",
+   "nps_drto_nurse",
+   "fwc_sharks"
+  ],
+  "regulatory_note": "Not prohibited: nurse shark may be harvested in Florida state waters under FWC shark rules (fwc_sharks). Shore-based shark fishing needs the free FWC shark permit; check FWC and HMS shark rules.",
+  "new_sources": [
+   {
+    "id": "flmnh_nurse",
+    "citation": "Florida Museum of Natural History, Discover Fishes: nurse shark (Ginglymostoma cirratum).",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/",
+    "type": "academic_other"
+   },
+   {
+    "id": "nps_drto_nurse",
+    "citation": "National Park Service, Dry Tortugas NP: Nurse shark research (mating-area tagging study).",
+    "url": "https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm",
+    "type": "agency"
+   }
+  ]
+ },
+ "pigfish": {
+  "id": "pigfish",
+  "common_name": "Pigfish",
+  "scientific_name": "Orthopristis chrysoptera",
+  "group": "inshore",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 56.7,
+   "opt_min": 72.0,
+   "opt_max": 84.0,
+   "max": 96.8
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 13.7,
+   "opt_min": 22.2,
+   "opt_max": 28.9,
+   "max": 36.0
+  },
+  "sst_confidence": "medium",
+  "sst_source_ids": [
+   "ifas_fa160"
+  ],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 1,
+   "opt_min": 3,
+   "opt_max": 20,
+   "max": 120
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.05,
+   "preferred_types": [
+    "concrete",
+    "rock",
+    "reef_modules"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.3,
+   "notes": "Juveniles on seagrass; adults on deeper flats, channel edges, sandy bottom and mid-shelf reefs. Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Tidal temperature fronts at inlets can matter (NWS Sebastian Inlet) but are below satellite resolution."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used: satellite chlorophyll is unreliable inside 66 ft."
+  },
+  "weights": {
+   "sst": 0.45,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.05
+  },
+  "season": {
+   "NE": [
+    0.2,
+    0.2,
+    0.4,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.5,
+    0.3,
+    0.2
+   ],
+   "ECF": [
+    0.3,
+    0.3,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "SE": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "KEYS": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "SW": [
+    0.4,
+    0.4,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "BIGBEND": [
+    0.3,
+    0.3,
+    0.6,
+    0.9,
+    1,
+    1,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.5,
+    0.3
+   ],
+   "PAN": [
+    0.2,
+    0.2,
+    0.5,
+    0.8,
+    1,
+    1,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.5,
+    0.2
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "shrimp",
+     "crabs",
+     "polychaete worms",
+     "amphipods",
+     "small bivalves"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "where": "At dusk offshore before moving inshore, or in calm nearshore water such as harbors and inlets; most in March-April [ifas_fa160].",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "text": "For bait: small hooks with shrimp bits over grass flats and channel edges, or traps. Free-line or cork a live pigfish for big seatrout.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
+  "why": {
+   "sst": "Prefer about 79°F water and tolerate about 57-97°F; they leave the shallows when it gets too cold or hot.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Young fish on grass flats in a few feet of water; adults on deeper flats and channel edges, some on reefs offshore.",
+   "structure": "Grass flats and channel edges are not in this map; nearshore reefs are.",
+   "season": "Mostly a spring-to-fall fish, most common on Big Bend and Panhandle grass flats; scarce in SE Florida and the Keys."
+  },
+  "overall_confidence": "low",
+  "caveats": "Shown for information only as a bait fish. Seasons and depths are estimates; only the IFAS aquaculture fact sheet was read.",
+  "sources": [
+   "ifas_fa160"
+  ],
+  "info_only_note": "Pigfish are mostly caught as live bait, and are a favorite bait for big spotted seatrout. They are also a small panfish. The map shows this fish for information only and does not rank spots for it. Look for them on grass flats and channel edges, mainly spring to fall.",
+  "info_label": "bait fish",
+  "new_sources": [
+   {
+    "id": "ifas_fa160",
+    "citation": "Cassiano EJ, Ohs CL, Hill JE. 2018 (orig. 2009). Candidate Species for Florida Aquaculture: Pigfish, Orthopristis chrysoptera. UF/IFAS Extension FA160.",
+    "url": "https://ask.ifas.ufl.edu/publication/FA160/pdf",
+    "type": "academic_other"
+   }
+  ]
+ },
+ "pinfish": {
+  "id": "pinfish",
+  "common_name": "Pinfish",
+  "scientific_name": "Lagodon rhomboides",
+  "group": "inshore",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 50.0,
+   "opt_min": 64.0,
+   "opt_max": 86.0,
+   "max": 95.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 10.0,
+   "opt_min": 17.8,
+   "opt_max": 30.0,
+   "max": 35.0
+  },
+  "sst_confidence": "medium",
+  "sst_source_ids": [
+   "srac7210"
+  ],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 1,
+   "opt_min": 2,
+   "opt_max": 15,
+   "max": 100
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.05,
+   "preferred_types": [
+    "concrete",
+    "rock",
+    "reef_modules",
+    "other"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.3,
+   "notes": "Seagrass, docks, pilings and jetties inshore; adults also on nearshore and offshore reefs. Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Tidal temperature fronts at inlets can matter (NWS Sebastian Inlet) but are below satellite resolution."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used: satellite chlorophyll is unreliable inside 66 ft."
+  },
+  "weights": {
+   "sst": 0.45,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.05
+  },
+  "season": {
+   "NE": [
+    0.6,
+    0.6,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.6
+   ],
+   "ECF": [
+    0.8,
+    0.8,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.8
+   ],
+   "SE": [
+    0.8,
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.8
+   ],
+   "KEYS": [
+    0.8,
+    0.8,
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.8
+   ],
+   "SW": [
+    0.8,
+    0.8,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.8
+   ],
+   "BIGBEND": [
+    0.5,
+    0.5,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.5
+   ],
+   "PAN": [
+    0.5,
+    0.5,
+    0.7,
+    0.9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.5
+   ]
+  },
+  "season_confidence": "medium",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "shrimp and mysids",
+     "amphipods",
+     "small crabs",
+     "fish eggs",
+     "seagrass and algae (larger fish)"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "where": "Offshore on the shelf, late fall to early winter [srac7210]; months beyond that are an estimate.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "For bait: small hooks with bits of shrimp or squid over grass flats, docks and pilings, or a pinfish trap baited with crushed crab or fish. Keep them lively in a well-aerated bait well.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
+  "why": {
+   "sst": "Comfortable in about 64-86°F and tolerate 50-95°F, so they stay in most Florida shallows all year.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often in about 2-15 ft over grass and around docks; bigger fish also on reefs out to about 100 ft.",
+   "structure": "Seagrass, docks and pilings are the key spots, and most are not in this map.",
+   "season": "Common statewide all year; thinner in the shallows of north Florida in winter when adults move offshore to spawn."
+  },
+  "overall_confidence": "medium",
+  "caveats": "Shown for information only as a bait fish. Depth numbers are an estimate; FLMNH page confirms Florida-wide range but gives little biology.",
+  "sources": [
+   "srac7210",
+   "flmnh_pinfish",
+   "ifas_charlotte_bait"
+  ],
+  "info_only_note": "Pinfish are the most common inshore catch in Florida and the top live bait for snook, redfish, trout, grouper and more. The map shows this fish for information only and does not rank spots for it. Look for them over seagrass, around docks and pilings, and on near-shore reefs.",
+  "info_label": "bait fish",
+  "new_sources": [
+   {
+    "id": "srac7210",
+    "citation": "Southern Regional Aquaculture Center. Species Profile: Pinfish, Lagodon rhomboides. SRAC Publication 7210.",
+    "url": "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf",
+    "type": "academic_other"
+   },
+   {
+    "id": "flmnh_pinfish",
+    "citation": "Florida Museum of Natural History. Florida Fishes Gallery: Pinfish (Lagodon rhomboides).",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/pinfish",
+    "type": "academic_other"
+   }
+  ]
+ },
+ "sand_perch": {
+  "id": "sand_perch",
+  "common_name": "Sand perch",
+  "scientific_name": "Diplectrum formosum",
+  "group": "reef_bottom",
+  "zones": [
+   "inshore",
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 54.0,
+   "opt_min": 64.0,
+   "opt_max": 84.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.2,
+   "opt_min": 17.8,
+   "opt_max": 28.9,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 3,
+   "opt_min": 20,
+   "opt_max": 120,
+   "max": 260
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.3,
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "patch_reef",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_rock_bottom",
+    "survey_hardbottom_station",
+    "charted_wreck",
+    "shipwreck"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 1.0,
+   "decay_nm": 0.33,
+   "floor": 0.35,
+   "notes": "Lives on sand, shell and seagrass in bays and on the shelf; offshore it is usually near wrecks and reefs (flmnh_sandperch). Sits on the sand around structure rather than in it, so low weight, long reach and a high floor."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to where this fish is)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.55,
+   "struct": 0.3
+  },
+  "season": {
+   "NE": [
+    0.6,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8,
+    0.6
+   ],
+   "ECF": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "SE": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "KEYS": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "SW": [
+    0.8,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.8
+   ],
+   "BIGBEND": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "PAN": [
+    0.6,
+    0.6,
+    0.7,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.7,
+    0.6
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "shrimp",
+     "crabs",
+     "amphipods",
+     "small fish such as gobies, blennies and small flatfish"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "where": "Spawns all year with a peak in spring and early summer (flmnh_sandperch). Each fish is both male and female at once. FLMNH places spawning mostly in deep shelf water of 328-656 ft, which seems deep for a fish caught mostly shallower; treat with caution.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Small hooks with cut squid or shrimp on sand and shell bottom near reefs, in bays and from bridges and small boats. Often kept as bait for grouper and snapper or as a panfish. Watch the sharp gill covers.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "No temperature study found; surface water of about 64-84°F is a best guess.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often in about 20-120 ft of water, from shallow bays out to about 260 ft.",
+   "structure": "Sits on open sand and shell near reefs and wrecks, so structure helps only a little.",
+   "season": "Common in north Florida and all along the Gulf coast all year; scarce in SE Florida and the Keys."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth, habitat and spawning come from one museum profile; the deep spawning depth it gives is odd and not checked against the original study. No temperature data. Juveniles move offshore as water cools in winter (flmnh_sandperch). SERFS trap catches are patchy in shallow water (serfs_trends2025). Common bait fish but scored as a catch. Seasons are estimates.",
+  "sources": [
+   "flmnh_sandperch",
+   "serfs_trends2025"
+  ],
+  "new_sources": [
+   {
+    "id": "flmnh_sandperch",
+    "citation": "Florida Museum of Natural History. Discover Fishes: Sand perch, Diplectrum formosum.",
+    "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/",
+    "type": "academic_other"
+   },
+   {
+    "id": "serfs_trends2025",
+    "citation": "Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes).",
+    "url": "https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "schoolmaster": {
+  "id": "schoolmaster",
+  "common_name": "Schoolmaster",
+  "scientific_name": "Lutjanus apodus",
+  "group": "reef_bottom",
+  "zones": [
+   "inshore",
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 64.0,
+   "opt_min": 75.0,
+   "opt_max": 86.0,
+   "max": 90.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 17.8,
+   "opt_min": 23.9,
+   "opt_max": 30.0,
+   "max": 32.2
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 2,
+   "opt_min": 5,
+   "opt_max": 60,
+   "max": 200
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "patch_reef",
+    "coral_reef",
+    "ledge",
+    "rock",
+    "hardbottom_polygon",
+    "charted_coral_bottom",
+    "charted_hard_bottom",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "shipwreck",
+    "charted_wreck"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.15,
+   "notes": "Adults rest in daytime groups on shallow, clear coral and rocky reefs, often near elkhorn coral and sea fans (fishbase_schoolmaster, fwc_schoolmaster). Juveniles use grass flats and mangroves; mangrove shorelines are not mapped structure."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to reef-fish location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ECF": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SE": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "KEYS": [
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "SW": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.15,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "BIGBEND": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "PAN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small fishes",
+     "shrimp",
+     "crabs",
+     "worms",
+     "snails",
+     "squid and octopus"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    7,
+    8
+   ],
+   "where": "FWC gives July and August (fwc_schoolmaster). No Florida spawning-site data found.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "SE",
+     "KEYS"
+    ],
+    "text": "Fish live shrimp or small baitfish on light tackle around shallow patch reefs, coral heads and mangrove edges. They are wary in clear water, so light leader and a little chum help.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly.",
+  "why": {
+   "sst": "Surface water of about 75-86°F suits them; surface temperature says little about the bottom, so it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 5-60 ft of water; larger fish go out to about 200 ft.",
+   "structure": "Groups up on shallow coral heads and patch reefs; spots near mapped reef score higher.",
+   "season": "Year-round in the Keys and Biscayne area, less common north to Palm Beach. Rare on the Gulf coast and north."
+  },
+  "overall_confidence": "medium",
+  "caveats": "Most Florida schoolmaster are landed in SE Florida, the Keys and the Dry Tortugas (potts2016_schoolmaster). Spawning months are from the FWC profile only. No temperature study; range is a best guess. Mangrove and bridge habitat is not mapped. Seasons are tiers plus judgment.",
+  "sources": [
+   "fwc_schoolmaster",
+   "fishbase_schoolmaster",
+   "potts2016_schoolmaster",
+   "sefcri_tm550",
+   "bnp_creel"
+  ],
+  "new_sources": [
+   {
+    "id": "fwc_schoolmaster",
+    "citation": "FWC saltwater species profile: Schoolmaster (Lutjanus apodus).",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/",
+    "type": "agency"
+   },
+   {
+    "id": "fishbase_schoolmaster",
+    "citation": "FishBase species summary: Lutjanus apodus, Schoolmaster snapper.",
+    "url": "https://fishbase.se/summary/1404",
+    "type": "academic_other"
+   },
+   {
+    "id": "potts2016_schoolmaster",
+    "citation": "Potts JC, Burton ML, Myers AR. 2016. Age, growth, and natural mortality of schoolmaster (Lutjanus apodus) from the southeastern United States. PeerJ 4:e2543.",
+    "url": "https://doi.org/10.7717/peerj.2543",
+    "type": "peer_reviewed"
+   },
+   {
+    "id": "sefcri_tm550",
+    "citation": "SEFCRI: Southeast Florida (Martin to Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat. NOAA Tech Memo NMFS-SEFSC-550.",
+    "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+    "type": "agency"
+   },
+   {
+    "id": "bnp_creel",
+    "citation": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+    "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "silver_perch": {
+  "id": "silver_perch",
+  "common_name": "Silver perch",
+  "scientific_name": "Bairdiella chrysoura",
+  "group": "inshore",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 50.0,
+   "opt_min": 64.0,
+   "opt_max": 86.0,
+   "max": 92.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 10.0,
+   "opt_min": 17.8,
+   "opt_max": 30.0,
+   "max": 33.3
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 1,
+   "opt_min": 3,
+   "opt_max": 20,
+   "max": 60
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.05,
+   "preferred_types": [
+    "concrete",
+    "rock",
+    "obstruction"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.3,
+   "notes": "Sand and mud bottom in bays, tidal creeks and rivers; jetties, docks and pilings help. Inshore habitat (seagrass, oyster bars, mangroves, docks, bridges, inlets) is NOT in the structure layer; add FWC seagrass/oyster/mangrove layers later."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Tidal temperature fronts at inlets can matter (NWS Sebastian Inlet) but are below satellite resolution."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used: satellite chlorophyll is unreliable inside 66 ft."
+  },
+  "weights": {
+   "sst": 0.45,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.45,
+   "struct": 0.05
+  },
+  "season": {
+   "NE": [
+    0.4,
+    0.4,
+    0.6,
+    0.8,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.9,
+    0.7,
+    0.5
+   ],
+   "ECF": [
+    0.3,
+    0.3,
+    0.4,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "SE": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "KEYS": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "SW": [
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.4
+   ],
+   "BIGBEND": [
+    0.3,
+    0.3,
+    0.6,
+    0.8,
+    1,
+    1,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.6,
+    0.4
+   ],
+   "PAN": [
+    0.3,
+    0.3,
+    0.6,
+    0.8,
+    1,
+    1,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.6,
+    0.4
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "mixed",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "grass shrimp",
+     "mud crabs",
+     "amphipods and isopods",
+     "worms",
+     "small fish"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "where": "Shallow, salty parts of bays and other inshore areas, peak May-September [fwc_silverperch].",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "regions": [
+     "NE"
+    ],
+    "text": "Jacksonville 'yellowtail': small hooks with shrimp or bloodworm on the bottom around the St. Johns River, ICW docks and the jetties, best on moving tide and at night.",
+    "confidence": "low"
+   },
+   {
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "text": "Small hooks with shrimp bits on the bottom near channels, docks and oyster edges; often mixed in with croaker and trout.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.",
+  "why": {
+   "sst": "Best in about 64-86°F water; numbers drop after hard winters.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often in about 3-20 ft in bays, creeks and rivers.",
+   "structure": "Mostly over sand and mud; docks, pilings and jetties help but most are not in this map.",
+   "season": "A spring-to-fall panfish, most common in NE Florida (called 'yellowtail' in Jacksonville, not the snapper) and on the Big Bend and Panhandle."
+  },
+  "overall_confidence": "low",
+  "caveats": "Temperature and depth numbers are estimates. The 'yellowtail' local name comes from local knowledge, not a source read this round. Do not confuse with yellowtail snapper.",
+  "sources": [
+   "fwc_silverperch",
+   "scdnr_silverperch"
+  ],
+  "new_sources": [
+   {
+    "id": "fwc_silverperch",
+    "citation": "Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Silver perch (Bairdiella chrysoura).",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/",
+    "type": "agency"
+   },
+   {
+    "id": "scdnr_silverperch",
+    "citation": "South Carolina DNR. 2015. State Wildlife Action Plan supplemental species account: Silver perch.",
+    "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "spottail_pinfish": {
+  "id": "spottail_pinfish",
+  "common_name": "Spottail pinfish",
+  "scientific_name": "Diplodus holbrookii",
+  "group": "reef_bottom",
+  "zones": [
+   "inshore",
+   "nearshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 55.0,
+   "opt_min": 64.0,
+   "opt_max": 82.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.8,
+   "opt_min": 17.8,
+   "opt_max": 27.8,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 2,
+   "opt_min": 6,
+   "opt_max": 40,
+   "max": 92
+  },
+  "depth_confidence": "low",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "rock",
+    "concrete",
+    "reef_modules",
+    "ledge",
+    "hardbottom_polygon",
+    "charted_rock_bottom",
+    "charted_hard_bottom",
+    "vessel",
+    "patch_reef"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.3,
+   "decay_nm": 0.1,
+   "floor": 0.15,
+   "notes": "Jetty rocks, nearshore rock and live bottom and artificial reefs (angler knowledge, not verified). Also grass flats in bays (fwc_spottail, fishbase_spottail). Short reach: they stay close to the rocks."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor; this fish holds to structure."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used (no source links chlorophyll to spottail location)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    0.8
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.5
+   ],
+   "SE": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "KEYS": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "SW": [
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "BIGBEND": [
+    0.4,
+    0.4,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.5
+   ],
+   "PAN": [
+    0.3,
+    0.3,
+    0.4,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.4
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small crustaceans",
+     "worms",
+     "small molluscs",
+     "barnacles and other growth on rocks",
+     "some plant material"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "where": "Thought to spawn offshore in late fall and winter (memory, not verified).",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "NE",
+     "ECF"
+    ],
+    "text": "Fish small hooks with bits of shrimp, clam or fiddler crab tight to jetty rocks and nearshore reefs. Light tackle; often caught alongside sheepshead.",
+    "confidence": "low"
+   },
+   {
+    "months": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "regions": [
+     "SW",
+     "BIGBEND",
+     "PAN"
+    ],
+    "text": "Look around rock piles, jetties and grass edges near passes with small pieces of shrimp.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use small circle hooks, wet your hands before handling, mind the sharp spines and release the fish quickly.",
+  "why": {
+   "sst": "Water of about 64-82°F suits them (estimate); it counts only a little.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most often found in about 6-40 ft of water; FishBase lists about 3-92 ft.",
+   "structure": "Holds tight to jetty rocks, nearshore rock and reefs, and grass beds; spots near mapped structure score higher.",
+   "season": "Common year-round in NE Florida, with fall a good time; seen now and then in east-central Florida and the Gulf; rare in SE Florida and the Keys."
+  },
+  "overall_confidence": "low",
+  "caveats": "Few sources. FWC and FishBase describe vegetated bottoms in bays; the jetty and nearshore rock habit comes from angler knowledge and headboat counts (srhs_2023 lists it as a top South Atlantic headboat fish by number). Temperature, spawning and seasons are estimates. Not known from the West Indies (fishbase_spottail), which fits it being rare in the Keys.",
+  "sources": [
+   "fwc_spottail",
+   "fishbase_spottail",
+   "srhs_2023"
+  ],
+  "new_sources": [
+   {
+    "id": "fwc_spottail",
+    "citation": "FWC species profile: spottail pinfish (Diplodus holbrookii).",
+    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/",
+    "type": "agency"
+   },
+   {
+    "id": "fishbase_spottail",
+    "citation": "FishBase species summary: Diplodus holbrookii, spottail seabream.",
+    "url": "https://nrm-fishbaselinux01.nrm.se/summary/1231",
+    "type": "academic_other"
+   },
+   {
+    "id": "srhs_2023",
+    "citation": "SEFSC Southeast Region Headboat Survey 2023 annual report (South Atlantic landings in numbers).",
+    "url": "https://safmc.net/documents/fc2_a7c_2023srhsannualreport_202406-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "tomtate": {
+  "id": "tomtate",
+  "common_name": "Tomtate",
+  "scientific_name": "Haemulon aurolineatum",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 55.0,
+   "opt_min": 66.0,
+   "opt_max": 82.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.8,
+   "opt_min": 18.9,
+   "opt_max": 27.8,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [
+   "manooch1982"
+  ],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 10,
+   "opt_min": 30,
+   "opt_max": 180,
+   "max": 300
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.5,
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "patch_reef",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_rock_bottom",
+    "survey_hardbottom_station",
+    "coral_reef",
+    "charted_wreck",
+    "shipwreck",
+    "fish_haven"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.5,
+   "decay_nm": 0.167,
+   "floor": 0.2,
+   "notes": "Biggest trawl catches were over sponge-coral live bottom, with some large catches over open sand (manooch1982). Schools over patch reefs, seagrass and sand flats (fishbase_tomtate). Juveniles also use artificial reefs and ridges. Slightly higher floor than white grunt because schools roam onto sand."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to where this fish is)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.35,
+   "struct": 0.5
+  },
+  "season": {
+   "NE": [
+    0.6,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8,
+    0.6
+   ],
+   "ECF": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "SE": [
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "KEYS": [
+    0.6,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "SW": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "BIGBEND": [
+    0.6,
+    0.6,
+    0.7,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.7,
+    0.6
+   ],
+   "PAN": [
+    0.5,
+    0.5,
+    0.6,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.8,
+    0.6,
+    0.5
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "small crustaceans",
+     "small molluscs",
+     "worms and other bottom invertebrates",
+     "plankton"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "where": "Off the Carolinas to Cape Canaveral, spawning is mainly in April-May on the shelf (manooch1982). Gulf timing not studied here.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "text": "Small hooks with bits of squid or shrimp on the bottom over low ledges and live bottom. Often caught while fishing for bigger reef fish, and kept as live or cut bait for grouper and snapper.",
+    "confidence": "medium"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "Found in bottom water of about 50-82°F and rarely below 55°F, so surface water of about 66-82°F suits them.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Most common in about 30-180 ft of water; caught out to about 300 ft.",
+   "structure": "Schools over live bottom, ledges and reefs, and sometimes over nearby sand; spots near mapped structure score higher.",
+   "season": "Common on reefs from NE Florida around to the Panhandle, less so in SE Florida and the Keys. Present all year; best in late spring and summer."
+  },
+  "overall_confidence": "medium",
+  "caveats": "Depth, temperature and spawning come from one older Atlantic trawl study (Cape Fear to Cape Canaveral); Gulf fish may differ. Temperature values are bottom temperatures, not surface. Tomtate is a very common bait fish; it is scored here as a catch, as requested. Seasons are estimates.",
+  "sources": [
+   "manooch1982",
+   "fishbase_tomtate",
+   "serfs_trends2025",
+   "darcy1983"
+  ],
+  "new_sources": [
+   {
+    "id": "manooch1982",
+    "citation": "Manooch CS III, Barans CA. 1982. Distribution, abundance, and age and growth of the tomtate, Haemulon aurolineatum, along the southeastern United States coast. Fishery Bulletin 80(1):1-19.",
+    "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf",
+    "type": "peer_reviewed"
+   },
+   {
+    "id": "fishbase_tomtate",
+    "citation": "Froese R, Pauly D (eds). FishBase: Haemulon aurolineatum, Tomtate grunt.",
+    "url": "https://fishbase.se/summary/1128",
+    "type": "academic_other"
+   },
+   {
+    "id": "serfs_trends2025",
+    "citation": "Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes).",
+    "url": "https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf",
+    "type": "agency"
+   }
+  ]
+ },
+ "whitebone_porgy": {
+  "id": "whitebone_porgy",
+  "common_name": "Whitebone porgy",
+  "scientific_name": "Calamus leucosteus",
+  "group": "reef_bottom",
+  "zones": [
+   "nearshore",
+   "offshore"
+  ],
+  "sst_f": {
+   "lethal_min": null,
+   "min": 55.0,
+   "opt_min": 64.0,
+   "opt_max": 82.0,
+   "max": 88.0
+  },
+  "sst_c": {
+   "lethal_min": null,
+   "min": 12.8,
+   "opt_min": 17.8,
+   "opt_max": 27.8,
+   "max": 31.1
+  },
+  "sst_confidence": "low",
+  "sst_source_ids": [],
+  "uses_sst_for_scoring": true,
+  "depth_ft": {
+   "min": 30,
+   "opt_min": 50,
+   "opt_max": 160,
+   "max": 300
+  },
+  "depth_confidence": "medium",
+  "structure": {
+   "weight": 0.45,
+   "preferred_types": [
+    "ledge",
+    "hardbottom_polygon",
+    "rock",
+    "patch_reef",
+    "reef_modules",
+    "concrete",
+    "vessel",
+    "charted_hard_bottom",
+    "charted_rock_bottom",
+    "survey_hardbottom_station",
+    "charted_wreck",
+    "shipwreck",
+    "fish_haven"
+   ],
+   "avoid_types": [],
+   "max_distance_nm": 0.75,
+   "decay_nm": 0.25,
+   "floor": 0.2,
+   "notes": "Caught over sponge-coral live bottom and sandy open shelf, more often in tows with sponge and coral (waltz1982). Feeds on sand edges near hard bottom, so a slightly longer reach than grunts."
+  },
+  "front": {
+   "weight": 0.05,
+   "side": "any",
+   "notes": "Minor for bottom fish; surface fronts say little about the bottom."
+  },
+  "chlorophyll": {
+   "weight": 0.0,
+   "preferred_mg_m3": null,
+   "edge_weight": 0.0,
+   "notes": "Not used for bottom fish (no source links chlorophyll to where this fish is)."
+  },
+  "weights": {
+   "sst": 0.1,
+   "front": 0.05,
+   "chl": 0.0,
+   "depth": 0.4,
+   "struct": 0.45
+  },
+  "season": {
+   "NE": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.7
+   ],
+   "ECF": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.7,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "SE": [
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "KEYS": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "SW": [
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "BIGBEND": [
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.7,
+    0.7,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.5,
+    0.5
+   ],
+   "PAN": [
+    0.7,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    0.9,
+    0.9,
+    0.9,
+    0.8,
+    0.7
+   ]
+  },
+  "season_confidence": "low",
+  "season_basis": "estimate",
+  "forage": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "items": [
+     "crabs",
+     "shrimp",
+     "worms",
+     "small molluscs",
+     "sea urchins and brittle stars"
+    ]
+   }
+  ],
+  "spawning": {
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "where": "South Atlantic shelf from Cape Fear to Cape Canaveral; April-August, peak probably May (waltz1982). Starts life female; many change to male at about 7-10 in. Gulf timing not studied here.",
+   "protected_sites_note": "None."
+  },
+  "techniques": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "NE",
+     "ECF"
+    ],
+    "text": "Called 'ringtail' around Jacksonville and St. Augustine. Anchor on ledges and live bottom in 50-120 ft and fish squid or cut bait on the bottom with small hooks.",
+    "confidence": "low"
+   },
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "regions": [
+     "PAN",
+     "BIGBEND",
+     "SW"
+    ],
+    "text": "Called 'white snapper' on Destin and Pensacola party boats, caught alongside vermilion snapper on hard bottom with squid or cut bait.",
+    "confidence": "low"
+   }
+  ],
+  "release_tip": "Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.",
+  "why": {
+   "sst": "No temperature study found; surface water of about 64-82°F is a best guess.",
+   "front": "Temperature breaks matter little for this fish.",
+   "chlorophyll": "Water color is not used for this fish.",
+   "depth": "Caught in about 36-290 ft; bigger fish are deeper, and 50-160 ft is the core.",
+   "structure": "Holds on live bottom with sponges and corals and the sand around it; spots near mapped hard bottom score higher.",
+   "season": "Common off NE Florida and in the Panhandle, less common elsewhere, rare in the Keys. Present all year."
+  },
+  "overall_confidence": "low",
+  "caveats": "Depth, habitat and spawning come from one 1982 Atlantic trawl study; Gulf fish are not studied here. No temperature data. Not covered in the SERFS trend report. Local names (ringtail in NE, white snapper in the Panhandle) come from earlier regional research notes and angler reports, not checked again this round. Seasons are estimates.",
+  "sources": [
+   "waltz1982"
+  ],
+  "new_sources": [
+   {
+    "id": "waltz1982",
+    "citation": "Waltz CW, Roumillat WA, Wenner CA. 1982. Biology of the whitebone porgy, Calamus leucosteus, in the South Atlantic Bight. Fishery Bulletin 80(4):863-874.",
+    "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf",
+    "type": "peer_reviewed"
+   }
+  ]
+ }
+}

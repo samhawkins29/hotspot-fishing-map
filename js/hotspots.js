@@ -10,7 +10,7 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, packStructures, explainParts, confName } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName } from './hotspot-engine.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
@@ -294,7 +294,7 @@ export async function initHotspots(map, opts = {}) {
     if (reg < 0) return [];
     return C.species
       .filter((sp) => !sp.infoOnly)
-      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: sp.season[reg][month - 1] || 0 }))
+      .map((sp) => ({ id: sp.id, common_name: sp.common, group: sp.group, season: localSeason(C, sp, reg, lon, lat, month) }))
       .filter((s) => s.season >= 0.5)
       .sort((a, b) => b.season - a.season || a.common_name.localeCompare(b.common_name))
       .slice(0, 8)
@@ -308,7 +308,7 @@ export async function initHotspots(map, opts = {}) {
     const sp = C.byId[id];
     const reg = regionOf(C, lon, lat);
     if (!sp || reg < 0) return null;
-    const arr = sp.season[reg];
+    const arr = localTier(C, sp, reg, lon, lat) ? sp.season[reg] : new Array(12).fill(0);
     const top = Math.max(...arr);
     const runs = [];
     if (top >= 0.5) {
@@ -327,9 +327,16 @@ export async function initHotspots(map, opts = {}) {
   /** Region id/name at lon/lat and each species' season weight (0..1) there for the month. */
   function seasonAt(lon, lat, month = state.month) {
     const reg = regionOf(C, lon, lat);
-    const values = {};
-    for (const sp of C.species) values[sp.id] = reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
-    return reg >= 0 ? { region: C.regions[reg].id, regionName: C.regions[reg].name, month, values } : { region: null, regionName: '', month, values };
+    // local: caught-here tier (0 = not caught around here, hidden from the fish list); names: local fish names
+    const values = {}, local = {}, names = {};
+    for (const sp of C.species) {
+      local[sp.id] = reg >= 0 ? localTier(C, sp, reg, lon, lat) : 1;
+      values[sp.id] = reg >= 0 ? localSeason(C, sp, reg, lon, lat, month) : 0;
+    }
+    if (reg < 0) return { region: null, regionName: '', areaName: '', month, values, local, names };
+    Object.assign(names, C.localNames[C.regions[reg].id] || {});
+    const sub = subareaOf(C, reg, lon, lat);
+    return { region: C.regions[reg].id, regionName: C.regions[reg].name, areaName: sub ? sub.name : C.regions[reg].name, month, values, local, names };
   }
 
   let debounce = null;
