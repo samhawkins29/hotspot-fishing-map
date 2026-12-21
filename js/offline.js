@@ -16,6 +16,7 @@
 //
 // See docs/OFFLINE.md.
 import { placeName } from './ramps.js';
+import { isInstalled } from './install.js';
 
 const AREAS_KEY = 'hotspot.areas.v1';
 const WARM_KEY = 'hotspot.offlinePack.v1';
@@ -267,7 +268,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     lines.push(areas.length
       ? `<li>✓ ${areas.length} chart area${areas.length > 1 ? 's' : ''} downloaded (below)</li>`
       : `<li>Charts: only places you've looked at. Download an area below to be sure.</li>`);
-    const notInstalled = !(matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone === true);
+    const notInstalled = !isInstalled();
     if (notInstalled) lines.push('<li>Tip: <button type="button" class="off-link" data-off-install>install the app</button> so the tablet keeps these saved maps.</li>');
     return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
   }

@@ -15,25 +15,36 @@ const standaloneMQ = typeof matchMedia === 'function' ? matchMedia('(display-mod
 // Opened from the Google Play app (a Trusted Web Activity): the first page load has an android-app:// referrer.
 // Remember it for the session, since later loads lose the referrer.
 let fromPlayApp = false;
-try {
-  if ((document.referrer || '').startsWith('android-app://')) sessionStorage.setItem('hotspot.twa', '1');
-  fromPlayApp = sessionStorage.getItem('hotspot.twa') === '1';
-} catch { fromPlayApp = (document.referrer || '').startsWith('android-app://'); }
-export const isInstalled = () => justInstalled || fromPlayApp || !!standaloneMQ?.matches || navigator.standalone === true;
+if (typeof document !== 'undefined') {
+  const fromPlay = (document.referrer || '').startsWith('android-app://');
+  try {
+    if (fromPlay) sessionStorage.setItem('hotspot.twa', '1');
+    fromPlayApp = sessionStorage.getItem('hotspot.twa') === '1';
+  } catch { fromPlayApp = fromPlay; }
+}
+export const isInstalled = () => justInstalled || fromPlayApp || !!standaloneMQ?.matches || globalThis.navigator?.standalone === true;
 
 /** Which steps to show first: 'ios' | 'android' | 'windows' | 'mac' | 'other'. */
-export function detectDevice(ua = navigator.userAgent, platform = navigator.platform || '', touch = navigator.maxTouchPoints || 0) {
+export function detectDevice(ua = navigator.userAgent, platform = navigator.platform || '', touch = navigator.maxTouchPoints || 0,
+  uaPlatform = navigator.userAgentData?.platform || '') {
   if (/iPhone|iPad|iPod/.test(ua) || (platform === 'MacIntel' && touch > 1)) return 'ios'; // iPadOS says "Mac"
-  if (/Android/.test(ua)) return 'android';
+  if (/Android/.test(ua) || uaPlatform === 'Android') return 'android';
+  // Chrome on big Android tablets (the Galaxy Tab) asks for desktop sites by default and then says "X11; Linux"
+  // with no "Android": a touch screen or an ARM chip on Linux (not a Chromebook) means it's the tablet.
+  if (/Linux/.test(ua) && !/CrOS/.test(ua) && (touch > 0 || /arm|aarch/i.test(platform))) return 'android';
   if (/Windows/.test(ua)) return 'windows';
   if (/Macintosh/.test(ua)) return 'mac';
+  if (/CrOS|Linux/.test(ua)) return 'computer';
   return 'other';
 }
 /** Browsers that can install this app on that device. */
+const IN_APP = /FBAN|FBAV|Instagram|Line\/|GSA\/|Snapchat|LinkedInApp|Twitter|; wv\)/; // Facebook, Google app, Android WebViews...
 export function browserOK(device, ua = navigator.userAgent) {
-  if (device === 'ios') return !/FBAN|FBAV|Instagram|Line\//.test(ua); // in-app browsers can't add to Home Screen
-  const chromium = /Chrome\/|Edg\/|SamsungBrowser\//.test(ua) && !/OPR\//.test(ua);
-  return chromium;
+  if (IN_APP.test(ua)) return false; // in-app browsers can't install
+  if (device === 'ios') return true;
+  if (device === 'mac' && /Version\/(1[7-9]|[2-9]\d)[.\d]* .*Safari\//.test(ua) && !/Chrome\/|Edg\//.test(ua)) return true; // Safari 17+: Add to Dock
+  if (device === 'android' && /Firefox\/|OPR\//.test(ua)) return true; // both have Add app to Home screen
+  return /Chrome\/|Edg\/|SamsungBrowser\//.test(ua) && !/OPR\//.test(ua);
 }
 
 if (typeof window !== 'undefined') {
@@ -55,12 +66,12 @@ const STEPS = {
   android: {
     title: 'Android tablet or phone (Chrome)',
     steps: ['Tap the <b>⋮</b> menu at the top right of Chrome.', 'Tap <b>Add to home screen</b> (or <b>Install app</b>), then <b>Install</b>.', 'Open <b>Hotspot</b> from its icon on the home screen.'],
-    note: 'Samsung Internet works too: menu <b>≡</b> → <b>Add page to</b> → <b>Home screen</b>.',
+    note: 'Samsung Internet works too: menu <b>≡</b> → <b>Add page to</b> → <b>Home screen</b>. Firefox: menu <b>⋮</b> → <b>Add app to Home screen</b>.',
   },
   ios: {
     title: 'iPhone or iPad (Safari)',
-    steps: ['Open this page in <b>Safari</b> (in iOS 16.4 and newer, Chrome and Edge work too).', 'Tap the <b>Share</b> button: the square with an arrow pointing up (bottom of the screen on iPhone, top right on iPad).', 'Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open <b>Hotspot</b> from its icon. Always use the icon: a Safari tab can lose saved maps after 7 days unused.'],
-    note: 'Needs iOS 16.4 or newer.',
+    steps: ['Open this page in <b>Safari</b> (Chrome and Edge work too on iOS 16.4 and newer).', 'Tap <b>Share</b> (the square with an arrow pointing up). On iOS 26, tap <b>•••</b> at the bottom right first, then <b>Share</b>. In Chrome or Edge, Share is in the address bar.', 'Scroll down (or tap <b>More</b>) and tap <b>Add to Home Screen</b>. Leave <b>Open as Web App</b> on, then tap <b>Add</b>.', 'Open <b>Hotspot</b> from its icon. Always use the icon: a Safari tab can lose saved maps after 7 days unused.'],
+    note: 'The app itself needs iOS 16.4 or newer.',
   },
   windows: {
     title: 'Windows PC (Chrome or Edge)',
@@ -70,8 +81,12 @@ const STEPS = {
     title: 'Mac (Chrome, Edge or Safari)',
     steps: ['<b>Chrome or Edge</b>: click the install icon at the right end of the address bar, then <b>Install</b>.', '<b>Safari</b> (macOS Sonoma or newer): <b>File</b> → <b>Add to Dock</b>.'],
   },
+  computer: {
+    title: 'Chromebook or Linux (Chrome)',
+    steps: ['Click the install icon at the right end of the address bar, then <b>Install</b>.', 'No icon? <b>⋮</b> menu → <b>Cast, save, and share</b> → <b>Install page as app</b>.'],
+  },
 };
-const ORDER = ['android', 'ios', 'windows', 'mac'];
+const ORDER = ['android', 'ios', 'windows', 'mac', 'computer'];
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stepsHTML = (k) => `<ol class="inst-steps">${STEPS[k].steps.map((s) => `<li>${s}</li>`).join('')}</ol>${STEPS[k].note ? `<p class="small muted">${STEPS[k].note}</p>` : ''}`;
@@ -102,12 +117,12 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
       <h3>Install the app</h3>
       ${done
         ? `<p class="off-done" role="status">Installed ✓ ${justInstalled ? 'Open it from its icon on your home screen or Start menu.' : 'You\'re using the installed app.'}</p>`
-        : `<p class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait.</p>`}
+        : `<p class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait. Already installed? Open it from its icon instead of the browser.</p>`}
       ${canTap ? '<button type="button" class="off-btn off-btn-go" data-inst-go>📲 Install on this device</button><p class="small muted">One tap. Your browser asks you to confirm.</p>' : ''}
       ${wrongBrowser ? `<p class="warn">This browser can't install apps here. Open this page in ${device === 'ios' ? '<b>Safari</b>' : '<b>Chrome</b> or <b>Edge</b>'} and try again.</p>` : ''}
       ${note ? `<p class="warn" role="status">${esc(note)}</p>` : ''}
       ${!done && mine ? `<h4>${esc(STEPS[mine].title)}</h4>${stepsHTML(mine)}` : ''}
-      ${!done ? after : ''}
+      ${!done || justInstalled ? after : ''}
       <details class="off-more"${!mine ? ' open' : ''}><summary>${mine ? 'Other devices' : 'How to install'}</summary>
         ${ORDER.filter((k) => k !== mine).map((k) => `<h4>${esc(STEPS[k].title)}</h4>${stepsHTML(k)}`).join('')}
       </details>

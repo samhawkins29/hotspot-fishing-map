@@ -92,7 +92,7 @@ Playwright's `setOffline()` / `offline: true` does not reliably stop the service
 **Me > Install the app** (`js/install.js`, hidden once the app runs installed: display-mode standalone, `navigator.standalone` on iOS, or an `android-app://` referrer from the Google Play app, remembered in sessionStorage). On Android and Windows/Mac Chrome or
 Edge it is one tap: the app keeps the browser's `beforeinstallprompt` event and its button calls `prompt()`. Where the
 browser offers no prompt (iPhone and iPad, Firefox, in-app browsers) the sheet shows the steps for the device it
-detects first (iPadOS reports "Mac" with touch, so it counts as iPhone/iPad), other devices folded below, and says when
+detects first (iPadOS reports "Mac" with touch, so it counts as iPhone/iPad; Chrome on the Galaxy Tab in desktop-site mode reports "X11; Linux" with no "Android", so Linux with touch or an ARM chip counts as Android), other devices folded below, and says when
 the browser can't install at all. After installing, storage is marked persistent. Tools > Download this area links to
 it while the app isn't installed. The manifest is not touched here (the Google Play launch work owns it).
 

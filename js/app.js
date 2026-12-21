@@ -989,6 +989,7 @@ document.addEventListener('keydown', (e) => {
   closeMenus();
   for (const p of Object.keys(PANELS)) togglePanel(p, false);
   views.close();
+  closeTrip();
 });
 // Rail pins and search-everything (js/rail.js)
 const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
@@ -1028,7 +1029,7 @@ function railToggleItem(id) {
 }
 function railTools() {
   return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
-    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins')
+    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && !(b.id === 'me-install' && install?.installed()))
     .map((b) => {
       const icoEl = b.querySelector('.tm-ico');
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
