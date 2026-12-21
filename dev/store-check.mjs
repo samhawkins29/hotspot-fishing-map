@@ -30,6 +30,16 @@ assert.ok(has('maskable', '512x512'), 'needs a 512 maskable icon (Android launch
 assert.ok(m.icons.some((i) => parseInt(i.sizes, 10) >= 1024), 'needs a 1024 icon (Windows tiles from PWABuilder)');
 assert.deepEqual(pngSize('store/play-icon-512.png'), [512, 512], 'Play store icon must be 512x512');
 
+// ---- "already installed" check (navigator.getInstalledRelatedApps, used by the Install button) ----
+assert.equal(m.prefer_related_applications, false, 'true would hide the install prompt and push people to the store');
+const self = (m.related_applications || []).find((r) => r.platform === 'webapp');
+const SITE = 'https://samhawkins29.github.io/hotspot-fishing-map/';
+assert.ok(self, 'related_applications needs a webapp entry for this app');
+assert.equal(self.url, `${SITE}manifest.webmanifest`, 'webapp entry points at this manifest');
+assert.equal(self.id, new URL(m.id, SITE).href, 'webapp entry id must be the manifest id (desktop Chrome/Edge need it)');
+const play = (m.related_applications || []).find((r) => r.platform === 'play');
+assert.equal(play?.id, 'io.github.samhawkins29.hotspot', 'play entry uses the Play package id');
+
 // ---- privacy page: same list as terms section 7 ----
 const list = (html, from) => {
   const a = html.indexOf('<ul>', html.indexOf(from));
