@@ -6,9 +6,9 @@
 //   the rules sheet and the Fish on! sheet: one at a time. Opening one closes the tap card and folds
 //   Top spots and the route card to their title lines; they come back when the sheet closes.
 //   Tap card + Layers or Search: useful together (switch a layer, tap again to read it), so the tap card
-//   moves beside the panel when there is room (560 px), otherwise the panel closes.
-//   Tap card + Top spots / route card: the two fold to their title lines while the tap card is open and
-//   open again when it closes. Opening either of them yourself closes the tap card.
+//   moves beside the panel when there is room (560 px); otherwise the older of the two closes.
+//   Tap card + Top spots / route card: the two fold to their title lines while the tap card is open (hidden
+//   if the tap card still covers them) and open again when it closes. Opening either of them yourself closes the tap card.
 //   Top spots + route card: useful together (pick a spot, see the line), so both stay open when they fit
 //   side by side; when they would overlap (phone, upright tablet), opening one folds the other.
 //
@@ -74,7 +74,8 @@ export function initCards(opts) {
   }
 
   // The tap card sits beside an open Layers/Search panel when there is room; otherwise the panel closes.
-  function placeTap() {
+  // newest = the one just opened: when there's no room for both, the other one closes.
+  function placeTap(newest = TAP) {
     const side = [...BESIDE_OK].find(visible);
     const body = document.body;
     if (!visible(TAP) || !side) { body.classList.remove('tap-beside'); return; }
@@ -84,7 +85,22 @@ export function initCards(opts) {
       body.classList.add('tap-beside');
     } else {
       body.classList.remove('tap-beside');
-      closeSheetsExcept(null);
+      if (newest === TAP) closeSheetsExcept(null); else closeTap();
+    }
+  }
+
+  // A folded Top spots or route card that still sits under the tap card is hidden until the tap card closes,
+  // so no half-covered title lines.
+  function hideCovered() {
+    const t = el(TAP);
+    const tr = t && !t.hidden ? t.getBoundingClientRect() : null;
+    for (const id of ['top-card', 'route-card']) {
+      const c = el(id);
+      if (!c) continue;
+      c.classList.remove('under-tap');
+      if (!tr || c.hidden) continue;
+      const r = c.getBoundingClientRect();
+      if (r.left < tr.right && tr.left < r.right && r.top < tr.bottom && tr.top < r.bottom) c.classList.add('under-tap');
     }
   }
 
@@ -107,20 +123,34 @@ export function initCards(opts) {
     if (id === TAP) {
       closeSheetsExcept([...BESIDE_OK]);
       foldBoth();
-      placeTap();
-      requestAnimationFrame(keepTapInView);
+      placeTap(TAP);
+      requestAnimationFrame(() => { keepTapInView(); hideCovered(); });
       return;
     }
     if (SHEETS.has(id)) {
       closeSheetsExcept([id]);
       if (!BESIDE_OK.has(id) || !visible(TAP)) closeTap();
       foldBoth();
-      placeTap();
+      placeTap(id);
     }
   }
   function onHidden(id) {
     if (id === TAP || BESIDE_OK.has(id)) placeTap();
     if (id === TAP || SHEETS.has(id)) restore();
+    if (id === TAP) hideCovered();
+  }
+
+  // The tap card grows when the fish text loads in (and on rotate): keep the spot in sight and re-check covers.
+  if ('ResizeObserver' in window && el(TAP)) {
+    let lastH = 0;
+    new ResizeObserver(() => {
+      const t = el(TAP);
+      if (t.hidden) { lastH = 0; return; }
+      const h = t.offsetHeight;
+      if (Math.abs(h - lastH) < 8) return;
+      lastH = h;
+      requestAnimationFrame(() => { keepTapInView(); hideCovered(); });
+    }).observe(el(TAP));
   }
 
   // You opened Top spots or the route card yourself
@@ -146,6 +176,6 @@ export function initCards(opts) {
     requestAnimationFrame(stack); // top/route cards show and hide as fish and routes change
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
-  window.addEventListener('resize', () => { placeTap(); separate('route-card'); stack(); });
+  window.addEventListener('resize', () => { placeTap(); separate('route-card'); stack(); requestAnimationFrame(() => { keepTapInView(); hideCovered(); }); });
   return { separate, placeTap, stack };
 }

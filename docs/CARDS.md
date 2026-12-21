@@ -25,9 +25,9 @@ the age badge isn't a card, so neither is part of these rules.
 
 | | Side sheet | Rules / Fish on! | Tap card | Top spots | Route card |
 |---|---|---|---|---|---|
-| **Side sheet** | no, one at a time | no | only Layers or Search, and only with 560 px of map beside the panel (the tap card moves next to it) | folds while the sheet is open | folds while the sheet is open |
+| **Side sheet** | no, one at a time | no | only Layers or Search, and only with 560 px of map beside the panel (the tap card moves next to it); otherwise the one opened first closes | folds while the sheet is open | folds while the sheet is open |
 | **Rules / Fish on!** | no | no | no (Fish on! from the tap card replaces it) | folds | folds |
-| **Tap card** | see left | no | | folds while the tap card is open | folds while the tap card is open |
+| **Tap card** | see left | no | | folds while the tap card is open, hidden if still under it | folds while the tap card is open, hidden if still under it |
 | **Top spots** | | | opening it yourself closes the tap card | | yes when side by side; when they would overlap (phone, upright tablet), opening one folds the other |
 
 Why these pairs:
@@ -45,7 +45,7 @@ card that covered it closes. A card you folded or closed yourself stays that way
 ## Tap card size
 
 The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
-(or the top spot you jumped to), the map slides up so the spot sits above the card.
+(or the top spot you jumped to), the map slides up so the spot sits above the card. This is checked again when the card grows as the fish text loads in, and after rotating.
 
 ## Water temp legend
 
