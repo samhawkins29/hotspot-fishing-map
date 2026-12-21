@@ -94,7 +94,7 @@ button { font: inherit; }
   display: flex; flex-direction: column; gap: 6px; padding: 8px;
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
 }
-.tools-menu[hidden] { display: none; }
+.tools-menu[hidden], .tm-item[hidden] { display: none; }
 .tm-group { display: flex; flex-direction: column; gap: 6px; }
 #measure-slot, #maps-extra { display: contents; }
 .tm-gpx { display: flex; flex-direction: column; gap: 4px; }
