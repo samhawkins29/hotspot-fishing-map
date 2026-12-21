@@ -74,6 +74,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Big lures and rigged baits (billfish); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | occasional | occasional | occasional | hidden (rare) | hidden (rare) | common |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |

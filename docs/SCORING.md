@@ -4,7 +4,7 @@ Hot spots show **relative habitat suitability**, not guaranteed fish. Every scor
 
 ## Where the rules live
 
-- **`data/hotspot-rules.json`** (v1.1, 85 species, 7 regions, 194 sources) is the **source of truth** for offshore,
+- **`data/hotspot-rules.json`** (v1.1, 105 species, 7 regions) is the **source of truth** for offshore,
   nearshore and reef species. Edit it directly or with a reviewed patch script, then run the checks below.
 - `data/inshore-rules.json`: inshore habitat preferences (16 species) for the inshore grid.
 - `data/cobia-run.json`: cobia beach run band per region and month.
@@ -16,6 +16,15 @@ Hot spots show **relative habitat suitability**, not guaranteed fish. Every scor
 
 Regions: NE, ECF, SE, KEYS, SW, BIGBEND, PAN (`regions[]`, priority in `region_assignment`; Bahamas banks, Cay Sal and
 Georgia water are excluded by `exclude_boxes`).
+
+**Region fish lists** (`regional_species`, written by `tools/regional_lists_2026_12_21/apply.py`): every fish is
+`common`, `occasional` or `rare` in each region, from FWC guides, Biscayne NP creel data, SEFIS/headboat summaries,
+IFAS and charter/pier reports (PR #29 research, 2026-12-19; many tiers are judgment calls). Four sub-areas override their
+region inside their box: Treasure Coast, Martin/Palm Beach, Broward/Miami-Dade, and Pasco to Cedar Key (snook).
+A `rare` fish is left out of that area's fish list and gets no hot spots there (offshore engine `localSeason` and the
+inshore grid). A fish switched on stays in the list so it can be switched off. A fish with no tier counts as
+occasional (shown). To change a tier, edit `regional_tiers.json` in that folder and re-run the script (`--check` tells
+you if the rules file is out of date).
 
 ## Offshore, nearshore and reef species
 

@@ -183,7 +183,7 @@ async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req, { cache: 'no-cache' });
-    if (res.ok) cache.put(req, res.clone());
+    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
     return res;
   } catch (e) {
     const hit = await cache.match(req, { ignoreSearch: true });
@@ -195,7 +195,7 @@ async function networkFirst(req, cacheName) {
 async function staleWhileRevalidate(req, cacheName) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(req, { ignoreSearch: true });
-  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
+  const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
   if (hit) return hit;
   const res = await net;
   if (res) return res;
@@ -214,8 +214,8 @@ async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
   try {
     const res = await fetch(req);
     if (res.ok) {
-      await cache.put(req, res.clone());
-      trimCache(cache, max);
+      // storage full: still show the tile, just don't save it
+      try { await cache.put(req, res.clone()); trimCache(cache, max); } catch { /* quota */ }
     }
     return res;
   } catch {

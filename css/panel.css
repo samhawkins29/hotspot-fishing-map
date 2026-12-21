@@ -12,6 +12,7 @@
   flex: 1; min-height: var(--sp-touch); padding: 0 14px; font: inherit; font-size: 1.05rem;
   border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text);
 }
+.sp-input::-webkit-search-cancel-button { display: none; } /* the app has its own clear button */
 .sp-input:focus { outline: none; border-color: var(--accent); box-shadow: var(--focus); }
 .sp-input::placeholder { color: var(--text-3); }
 .sp-clear { min-width: var(--sp-touch); border: none; background: transparent; font-size: 1.3rem; cursor: pointer; color: inherit; }
