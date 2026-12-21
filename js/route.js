@@ -452,14 +452,23 @@ export function initRoute(map, opts) {
       sTurns: sCfg, axisAt, contourAt, portFree: !s.runout,
       requireKind: hsOn ? 'hotspot' : null,
     });
-    plan = planFrom(start);
+    // inlets with an exit point (reef gap or long channel the depth grid can't see): plan from the exit,
+    // then put the inlet-to-exit piece at the front of the run out
+    const planVia = (o) => {
+      if (!o.exit) return planFrom(o);
+      const ex = { lon: o.exit.lon, lat: o.exit.lat, name: o.name };
+      const p = planFrom(ex);
+      if (p.runIn?.path) p.runIn = { ...p.runIn, path: [{ lon: o.lon, lat: o.lat }, ...p.runIn.path], nm: p.runIn.nm + distNm(o, ex), brg: bearing(o, ex), via: o.exit.via };
+      return p;
+    };
+    plan = planVia(start);
     // a dead-end inlet (no 12 ft water out to the band: Key Largo, Crystal River, Cedar Key, Steinhatchee):
     // Auto tries the next nearest inlets; a picked inlet or your position says so
     let fellBack = null;
     const dead = plan.noRunOut ? start : null;
     if (dead && s.start === 'auto' && start.name !== 'My position') {
       for (const alt of inletsByDistance(bx).filter((i) => i.id !== start.id).slice(0, 5)) {
-        const p2 = planFrom(alt);
+        const p2 = planVia(alt);
         if (p2.stops) { plan = p2; start = alt; fellBack = alt; break; }
       }
     }
@@ -593,7 +602,7 @@ ${pts}
       ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stops`
       : plan && plan.stops === 1 ? '1 spot, no line' : '<span class="muted">No route</span>';
     const ri = s.runout ? plan?.runIn : null;
-    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
+    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? ` (${esc(ri.via)})` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
       : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');

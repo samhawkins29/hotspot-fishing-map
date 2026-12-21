@@ -168,6 +168,23 @@ const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i
   ok('worker: cloud gap uses the older daily blend (81F) for the SST term', Math.abs(back.S.sst - 1) < 1e-6, back.S.sst.toFixed(2));
 }
 
+// uncommon here: a fish whose best month in the region is under 0.6 (mutton snapper SW, peak 0.5)
+{
+  const { UNCOMMON_MAX } = await import('../js/hotspot-engine.js');
+  const mut = C.byId.mutton_snapper, swI = C.regions.findIndex((r) => r.id === 'SW'), keysI = C.regions.findIndex((r) => r.id === 'KEYS');
+  ok('mutton snapper SW peak under 0.6, Keys peak 1', mut.peak[swI] < 0.6 && mut.peak[keysI] >= 0.75, `${mut.peak[swI]} / ${mut.peak[keysI]}`);
+  ok('badge: uncommon wins over slow/hot; hot and slow unchanged for local fish', seasonBadge(0.5, 0.5) === 'uncommon' && seasonBadge(0.9, 1) === 'hot' && seasonBadge(0.5, 0.9) === 'slow' && seasonBadge(0.3, 0.5) === null);
+  const { score: sc } = send({ type: 'score', ids: ['mutton_snapper'], month: 12 });
+  let swMax = 0, keysMax = 0;
+  for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
+    const v = sc[y * GRID.width + x]; if (!v) continue;
+    const lon = GRID.west + x * GRID.step, lat = GRID.north - y * GRID.step, r = regionOf(C, lon, lat);
+    if (r === swI) swMax = Math.max(swMax, v); else if (r === keysI) keysMax = Math.max(keysMax, v);
+  }
+  ok('worker: uncommon-here fish tops out at fair (mutton snapper SW Dec)', swMax > 0 && swMax <= UNCOMMON_MAX, `SW max ${swMax}`);
+  ok('worker: same fish where it is local still goes above fair (Keys)', keysMax > UNCOMMON_MAX, `Keys max ${keysMax}`);
+}
+
 // slow month: shows, but never in the "very good" color (75+)
 {
   const { SLOW_MONTH_MAX } = await import('../js/hotspot-engine.js');

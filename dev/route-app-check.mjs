@@ -270,6 +270,8 @@ for (const [id, v, mode] of [...Object.entries(dead).map(([k, b]) => [k, b, k]),
   const said = /No deep-water route from/.test(r.note);
   const tooShortMsg = /too short for any stop/.test(r.note);
   if ((reached || said) && !tooShortMsg) deadOk++;
+  // Key Largo has an exit point past the reef: it must draw a line from Key Largo itself
+  if (id === 'largo' && !(reached && r.plan.startName === named)) fails.push(`Key Largo (${mode}) did not start from Key Largo: ${r.note || 'no line'}`);
   console.log(`  ${id} (${mode === 'auto' ? 'Auto' : 'fixed'}): ${reached ? `line ${r.plan.stops} stops from ${r.plan.startName}, run out ${r.plan.runIn.nm.toFixed(1)} nm` : 'no line'}${r.note ? `. Note: ${r.note}` : ''}`);
   if (!(reached || said) || tooShortMsg) fails.push(`dead-end ${named}: ${r.note || 'no message'}`);
   if (r.plan?.points?.length) judge(`dead-end / ${id}`, v, r, {});

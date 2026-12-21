@@ -144,3 +144,14 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Top spots pins snap only onto a reef the winning fish uses, and never onto a reef inside an area closed to it.
 - Season cutoffs elsewhere follow the map's 0.4 gate: trolling route (which fish set the line depth) and Best ramp
   ("in season" list).
+- **Uncommon here** (Dec 21, second follow-up): a fish whose best month in a region is still under 0.6 is only caught
+  there now and then. 133 fish-region pairs qualify; 55 of them were raised to a flat 0.5 on Dec 19 as "caught here
+  occasionally" (`dev/backcheck-2026-12-19-season-changes.json`, basis `regional-occasional`), and most of the rest are
+  the researched raises that stopped at 0.5-0.55 (red snapper SE, mutton snapper NE, snook NE...). They keep showing
+  (Samuel's Dec 19 call: raise where caught), badged **Uncommon here**, and top out at 59 ("fair"), so they never look
+  like a local staple. Deep-water fish with a flat 0.5 all year (snowy grouper, scamp off NE/ECF, tilefish) fall in this
+  group too; that matches Samuel's note that scamp are rare nearshore off Jax, but raise a region's values to 0.6+ if
+  the fish is a regular catch there. Fish-list dots stay Hot / Fair / Slow / Not around.
+- **Inlet exit points** (`js/inlets.js` `exit`): Key Largo (the grid paints the reef line as a 1 ft wall), Crystal
+  River and Cedar Key (long channels across 2-8 ft flats) start the run out at a point past the reef or at the channel's
+  12 ft end; the card names that first piece "by chart".

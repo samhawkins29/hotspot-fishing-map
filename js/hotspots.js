@@ -36,8 +36,8 @@ export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Small pill for the season this month: "Hot month" (0.75+) or "Slow month" (0.4-0.6), else ''. */
-export function seasonPillHTML(season) {
-  const b = seasonBadge(season);
+export function seasonPillHTML(season, peak = 1) {
+  const b = seasonBadge(season, peak);
   return b ? `<span class="hs-season hs-season-${b}">${SEASON_BADGE_TEXT[b]}</span>` : '';
 }
 
@@ -243,7 +243,7 @@ export async function initHotspots(map, opts = {}) {
       const sp = C.byId[r.id];
       const p = explainParts(C, sp, r);
       h += `<div class="hs-card hs-${esc((p.cls || 'low').replace(' ', '-'))}">`;
-      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> ${seasonPillHTML(r.season)} <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
+      h += `<h3>${esc(p.name)}: ${p.score}/100 <span class="hs-badge">${esc(p.cls || '')}</span> ${seasonPillHTML(r.season, r.badge === 'uncommon' ? 0 : 1)} <span class="hs-conf">${esc(p.confidence)} confidence</span></h3>`;
       if (p.cold) {
         h += `<p class="hs-warn">Cold stress: water here is near the cold-kill level for this fish. Please leave them alone until the water warms up.</p>`;
       } else {
@@ -390,6 +390,11 @@ export async function initHotspots(map, opts = {}) {
     seasonOf(id, lon, lat, month = state.month) {
       const sp = C.byId[id], reg = regionOf(C, lon, lat);
       return sp && reg >= 0 ? sp.season[reg][month - 1] || 0 : 0;
+    },
+    /** The fish's best month in the region at a spot (under 0.6 = "Uncommon here"). */
+    peakOf(id, lon, lat) {
+      const sp = C.byId[id], reg = regionOf(C, lon, lat);
+      return sp && reg >= 0 ? sp.peak[reg] : 1;
     },
     /** Score fish over all of Florida without changing the map (Tools > Best ramp). Returns { score, ids } or null. */
     async scoreOnly(ids, month = state.month) {

@@ -35,13 +35,19 @@ export function seasonWeight(season) {
 }
 /** A slow-month fish tops out just under "very good" (75): it shows, but never as a top pick color. */
 export const SLOW_MONTH_MAX = 74;
-/** 'hot' | 'slow' | null for a season value (0..1). */
-export function seasonBadge(season) {
+/** A fish whose best month in this region is still under 0.6 is only caught here now and then (most of
+ *  these were raised to 0.5 on Dec 19 as "caught here occasionally"): it shows, badged "Uncommon here",
+ *  and tops out at "fair" (59) so it never looks like a local staple. */
+export const UNCOMMON_MAX = 59;
+/** 'hot' | 'slow' | 'uncommon' | null for a season value (0..1); peak = the fish's best month in the region. */
+export function seasonBadge(season, peak = 1) {
+  if (!(season >= SEASON_GATE)) return null;
+  if (peak < SEASON_SLOW_BELOW) return 'uncommon';
   if (season >= SEASON_HOT) return 'hot';
-  if (season >= SEASON_GATE && season < SEASON_SLOW_BELOW) return 'slow';
+  if (season < SEASON_SLOW_BELOW) return 'slow';
   return null;
 }
-export const SEASON_BADGE_TEXT = { hot: 'Hot month', slow: 'Slow month' };
+export const SEASON_BADGE_TEXT = { hot: 'Hot month', slow: 'Slow month', uncommon: 'Uncommon here' };
 
 /** Linear trapezoid r in 0..1 (README trap without the edge scaling). */
 export function trapR(x, min, optMin, optMax, max) {
@@ -114,6 +120,7 @@ export function compileRules(rules) {
         typeMult: st.type_multiplier || null,  // e.g. natural hard bottom over modules for red grouper
       },
       season: seasonByRegion,
+      peak: seasonByRegion.map((a) => Math.max(0, ...a)), // best month per region (Uncommon here when under 0.6)
       conf: CONF_LEVEL[sp.overall_confidence] ?? 1,
       seasonEstimate: sp.season_basis === 'estimate',
       infoOnly,
@@ -462,8 +469,9 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
   const base = 100 * seasonW * gateLethal * extras;
   let score = Math.min(100, Math.round(base * hsi));
-  const slowCap = season < SEASON_SLOW_BELOW;
-  if (slowCap) score = Math.min(score, SLOW_MONTH_MAX);
+  const peak = sp.peak?.[env.region] ?? 1;
+  const cap = peak < SEASON_SLOW_BELOW ? UNCOMMON_MAX : season < SEASON_SLOW_BELOW ? SLOW_MONTH_MAX : 100;
+  if (score > cap) score = cap;
   // tie-break (under 1 point, never shown): taller relief past full credit (log scale), depth
   // near the middle of the core band, close to steep bottom, more distinct reefs within 0.25 nm
   let tb = 0;
@@ -477,12 +485,12 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
   let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
-  if (slowCap) fine = Math.min(fine, SLOW_MONTH_MAX + 0.99);
+  if (cap < 100) fine = Math.min(fine, cap + 0.99);
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, season, seasonW, badge: seasonBadge(season), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, season, seasonW, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
