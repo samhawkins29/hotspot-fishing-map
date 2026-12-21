@@ -185,7 +185,7 @@ for (const k of knotsData.knots) {
 const kcount = {}; let tieNamed = 0, tieSuggested = 0, joints = 0;
 const NAMED_EXPECT = [[/bimini/i, 'bimini-twist'], [/haywire/i, 'haywire-twist'], [/\bfg knot/i, 'fg-knot'], [/palomar/i, 'palomar'],
   [/snell/i, 'snell'], [/dropper loop/i, 'dropper-loop'], [/uni[- ]to[- ]uni|double uni/i, 'uni-to-uni'], [/surgeon/i, 'surgeons-loop'],
-  [/clinch/i, 'improved-clinch'], [/trilene/i, 'trilene'], [/no[- ]name|bristol/i, 'no-name'], [/\bpr knot/i, 'pr-knot'], [/crimp/i, 'crimp']];
+  [/clinch/i, 'improved-clinch'], [/trilene/i, 'trilene'], [/no[- ]name|bristol/i, 'no-name'], [/\bpr knot/i, 'pr-knot'], [/crimp/i, 'crimp'], [/albright/i, 'albright']];
 const CABLE = /cable|strand|7x7|49|multi|coated/i;
 const cable = (p) => p?.type === 'wire' && CABLE.test(`${p.label || ''} ${p.size || ''}`) && !/single[- ]strand/i.test(`${p.label || ''} ${p.size || ''}`);
 const SLIDE = new Set(['sinker', 'bead', 'float']);
@@ -207,7 +207,8 @@ const knotWalk = (ps, cs, at, isBranch = false) => {
       if (pair.some((p) => p?.type === 'dropper-loop')) fail(`${at} joint ${i}: guide suggested at a dropper loop`);
       if (['uni-to-uni', 'fg-knot'].includes(f.knot.id) && lines < 2 && !pair.some((p) => SLIDE.has(p?.type))) fail(`${at} joint ${i}: line-to-line knot suggested where one side is not a line`);
       if (f.knot.id === 'uni-knot' && lines === 2) fail(`${at} joint ${i}: hook knot suggested between two lines`);
-      if (!['crimp', 'haywire-twist'].includes(f.knot.id) && pair.some((p) => p?.type === 'wire')) fail(`${at} joint ${i}: knot suggested on wire`);
+      if (f.knot.id === 'albright' && (lines < 2 || pair.some(cable))) fail(`${at} joint ${i}: Albright suggested where it isn't line to single-strand wire`);
+      if (!['crimp', 'haywire-twist', 'albright'].includes(f.knot.id) && pair.some((p) => p?.type === 'wire')) fail(`${at} joint ${i}: knot suggested on wire`);
       if (f.knot.id === 'crimp' && pair.some((p) => p?.type === 'wire' && !cable(p))) fail(`${at} joint ${i}: crimp suggested on single-strand wire`);
       const lbOf = (l) => lineLb(l) || lineLb(up.find((p) => p !== l && p?.type === l?.type && lineLb(p)));
       const ln = lineIn(up) || lineIn(down), lb = ln && lbOf(ln);

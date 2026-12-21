@@ -351,11 +351,13 @@ export function knotFor(c, above, below, up = [above], down = [below]) {
   // Unnamed knot. A dropper loop is itself the knot (its own row opens that guide), and how the hook goes on varies.
   if ([above, below].some((p) => p?.type === 'dropper-loop')) return null;
   const lu = lineAt(up), ld = lineAt(down);
-  // Wire: single-strand gets a haywire twist, cable a crimp, but only at a hook, swivel, lure or jig eye. Mono or braid
-  // to wire is an Albright (no drawing yet), so nothing is suggested there.
+  // Wire: single-strand gets a haywire twist, cable a crimp, at a hook, swivel, lure or jig eye. Mono or braid to
+  // single-strand wire gets an Albright; to cable, nothing.
   const wire = [above, below].find((p) => p?.type === 'wire');
   if (wire) {
     const other = wire === above ? below : above;
+    // mono or braid to single-strand wire: an Albright
+    if (LINE_LIKE.has(other?.type) && other.type !== 'wire' && isWire(wire)) return pick('albright', true);
     if (!EYED.has(other?.type)) return null;
     return pick(isWire(wire) ? 'haywire-twist' : 'crimp', true);
   }
@@ -435,7 +437,7 @@ function tieHTML(f, onCable) {
   const wireOnly = k.kind === 'wire';
   return `<details class="ra-howto"><summary>How to tie${f.suggested ? ' (one that works here)' : ''}: ${esc(k.name)} <span class="ra-howto-n">(${k.steps.length} steps)</span></summary>
     ${f.suggested ? `<p class="ra-note">The rig doesn't name this knot. The ${esc(k.name.toLowerCase())} is a common, reliable choice for this joint; use the one you trust.</p>` : ''}
-    ${k.id === 'crimp' && onCable ? '<p class="ra-tip">On cable, trim the tag close instead of melting it; the melting step is for mono and fluorocarbon.</p>' : ''}
+    ${k.id === 'crimp' && onCable ? '<p class="ra-tip">On cable, use brass or copper sleeves, never aluminum.</p>' : ''}
     ${wireOnly ? '' : '<p class="rk-key"><span class="rk-key-a">Main line</span><span class="rk-key-b">Tag end or leader</span></p>'}
     <ol class="ra-steps">${steps}</ol>
     ${k.note ? `<p class="ra-tip">${esc(k.note)}</p>` : ''}
