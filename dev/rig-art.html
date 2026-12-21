@@ -19,10 +19,12 @@
 </div>
 <div id="out">Loading…</div>
 <script type="module">
-import { rigArtHTML, bindRigArt, setRigParts } from '../js/rig-art.js';
+import { rigArtHTML, bindRigArt, setRigParts, setRigKnots } from '../js/rig-art.js';
+import { bookRigSized } from '../js/tripprep-engine.js';
 const get = (u) => fetch(u).then((r) => r.json());
-const [tackle, book, parts] = await Promise.all([get('../data/tackle.json'), get('../data/rigbook.json'), get('../data/rig-parts.json')]);
+const [tackle, book, parts, knots] = await Promise.all([get('../data/tackle.json'), get('../data/rigbook.json'), get('../data/rig-parts.json'), get('../data/rig-knots.json')]);
 setRigParts(parts);
+setRigKnots(knots);
 const sizes = {};
 const all = [
   ...Object.entries(tackle.rigs).map(([id, r]) => ({ id: 'tk:' + id, name: r.name, tk: r })),
@@ -32,7 +34,7 @@ const pick = document.getElementById('pick');
 pick.innerHTML += all.map((r) => `<option value="${r.id}">${r.name}</option>`).join('');
 const out = document.getElementById('out');
 function html(r) {
-  if (r.rb) return rigArtHTML(r.rb, { key: r.id });
+  if (r.rb) { const v = bookRigSized(r.rb, sizes[r.id]); return rigArtHTML(v, { key: r.id, sizes: v.sizeSets, size: v.sizeId, sizeFor: v.sizeFor }); }
   const t = r.tk;
   const s = t.sizes?.length ? (t.sizes.find((x) => x.id === sizes[r.id]) || t.sizes.find((x) => x.id === t.default_size) || t.sizes[0]) : null;
   return rigArtHTML({ ...(s?.art || t.art), name: t.name }, { key: r.id, sizes: t.sizes, size: s?.id, sizeFor: s?.for });

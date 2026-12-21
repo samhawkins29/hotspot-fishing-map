@@ -380,6 +380,8 @@ export function initSatellite(map, opts = {}) {
     }
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshManifest(); });
+  // A tablet left open on the console never hides the page, so also look for a new build every 30 min.
+  setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false) refreshManifest(); }, 30 * 60 * 1000);
   window.addEventListener('online', refreshManifest);
 
   let moveTimer = null;
@@ -401,13 +403,17 @@ export function initSatellite(map, opts = {}) {
     if (!age) return null;
     if (fillCache?.age === age) return fillCache.info;
     let n = 0, filled = 0, oldest = 0;
+    const hist = new Uint32Array(256);
     for (let i = 0; i < age.length; i++) {
       const a = age[i];
       if (a === 255) continue;
       n++;
-      if (a > 3) { filled++; if (a > oldest) oldest = a; }
+      if (a > 3) { filled++; hist[a]++; if (a > oldest) oldest = a; }
     }
-    const info = n && filled / n > 0.05 ? { share: filled / n, oldest } : null;
+    // median age of the filled cells: on a cloudy day most of the map is one older reading
+    let median = 0;
+    for (let a = 0, seen = 0; a < 256; a++) { seen += hist[a]; if (seen * 2 >= filled) { median = a; break; } }
+    const info = n && filled / n > 0.05 ? { share: filled / n, oldest, median } : null;
     fillCache = { age, info };
     return info;
   }
@@ -420,8 +426,12 @@ export function initSatellite(map, opts = {}) {
       const { productId, item } = state.sstPick;
       const ageH = (Date.now() - Date.parse(item.time)) / 3600000;
       const fi = productId === 'sst_latest' ? fillInfo() : null;
+      // When clouds hide most of the water, most of "latest" is an older reading: say so up front
+      // instead of "2 h old" (Dec 21 2026 back-check: 99% of the map was 2 days old, 1-8 F warm).
       parts.push(productId === 'sst_latest'
-        ? `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`
+        ? (fi && fi.share >= 0.5
+          ? `SST: ${Math.floor(fi.share * 100)}% from older readings (clouds), about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
+          : `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`)
         : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
     if (layerState.chl.on && state.chlPick) {
