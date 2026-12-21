@@ -182,6 +182,11 @@ const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i
     if (r === swI) swMax = Math.max(swMax, v); else if (r === keysI) keysMax = Math.max(keysMax, v);
   }
   ok('worker: uncommon-here fish tops out at fair (mutton snapper SW Dec)', swMax > 0 && swMax <= UNCOMMON_MAX, `SW max ${swMax}`);
+  // capped spots keep their order: the ranking value is squeezed under the cap, not clamped
+  const res2 = send({ type: 'score', ids: ['mutton_snapper'], month: 12 });
+  const fines = new Set();
+  for (let k = 0; k < res2.score.length; k++) if (res2.score[k] === UNCOMMON_MAX && regionOf(C, GRID.west + (k % GRID.width) * GRID.step, GRID.north - Math.floor(k / GRID.width) * GRID.step) === swI) fines.add(res2.fine[k]);
+  ok('uncommon: capped 59s keep distinct ranking values (squeezed, not clamped)', fines.size > 5 && Math.max(...fines) <= 5999, `${fines.size} distinct values`);
   ok('worker: same fish where it is local still goes above fair (Keys)', keysMax > UNCOMMON_MAX, `Keys max ${keysMax}`);
 }
 

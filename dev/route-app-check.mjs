@@ -278,6 +278,12 @@ for (const [id, v, mode] of [...Object.entries(dead).map(([k, b]) => [k, b, k]),
 }
 // Inlet points sit on charted water
 const dry = INLETS.filter((i) => depthAt(i.lon, i.lat) == null).map((i) => i.id);
+// exit points (reef gap, channel end): on 12 ft+ water and outside every closed area
+for (const i of INLETS.filter((q) => q.exit)) {
+  const d = depthAt(i.exit.lon, i.exit.lat);
+  if (!(d >= 12)) fails.push(`${i.name} exit point reads ${d} ft (needs 12+)`);
+  if (areaIndexAt(CA, i.exit.lon, i.exit.lat) >= 0) fails.push(`${i.name} exit point sits in a closed area`);
+}
 
 console.log('\n== totals');
 console.log(`views ${T.views}, lines ${T.lines}`);

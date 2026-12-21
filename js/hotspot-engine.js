@@ -485,7 +485,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
   let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
-  if (cap < 100) fine = Math.min(fine, cap + 0.99);
+  // squeeze (not clamp) the ranking value under the cap so capped spots keep their order
+  if (fine > cap + 0.99) fine = cap + 0.99 * Math.min(1, (fine - cap) / (101 - cap));
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
@@ -550,7 +551,7 @@ export function explainParts(C, sp, r) {
   return {
     name: raw.common_name,
     score: r.score,
-    // 'hot' | 'slow' | null: shown as a small "Hot month" / "Slow month" pill on the card
+    // 'hot' | 'slow' | 'uncommon' | null: shown as a small "Hot month" / "Slow month" / "Uncommon here" pill on the card
     badge,
     badgeText: badge ? SEASON_BADGE_TEXT[badge] : '',
     cls: classOf(C, r.score),

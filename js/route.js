@@ -348,10 +348,13 @@ export function initRoute(map, opts) {
 
   function pickStart(bx) {
     const me = getMyPosition();
-    if (s.start === 'gps' && me) return { lon: me.lon, lat: me.lat, name: 'My position' };
+    // at the dock or in the channel of an inlet with an exit point (Key Largo reef gap, long Gulf channels):
+    // plan through that inlet's exit like the inlet itself
+    const viaExit = (p) => { const i = INLETS.find((q) => q.exit && distNm(q, p) <= 3); return i ? { lon: p.lon, lat: p.lat, name: 'My position', exit: i.exit } : { lon: p.lon, lat: p.lat, name: 'My position' }; };
+    if (s.start === 'gps' && me) return viaExit(me);
     const fixed = INLETS.find((i) => i.id === s.start);
     if (fixed) return fixed;
-    if (me && inBox(me, bx)) return { lon: me.lon, lat: me.lat, name: 'My position' };
+    if (me && inBox(me, bx)) return viaExit(me);
     const home = INLETS.find((i) => i.id === DEFAULT_INLET);
     if (home && inBox(home, bx)) return home;
     return inletsByDistance(bx)[0];
@@ -462,7 +465,7 @@ export function initRoute(map, opts) {
       return p;
     };
     plan = planVia(start);
-    // a dead-end inlet (no 12 ft water out to the band: Key Largo, Crystal River, Cedar Key, Steinhatchee):
+    // a dead-end inlet (no 12 ft water out to the band on our depth grid, even from its exit point):
     // Auto tries the next nearest inlets; a picked inlet or your position says so
     let fellBack = null;
     const dead = plan.noRunOut ? start : null;
@@ -529,7 +532,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)} ${st.hm}</name>
-  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}${plan.runIn.via ? `, ${x(plan.runIn.via)},` : ''}: ${plan.runIn.nm.toFixed(1)} nm, first heading ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -602,7 +605,7 @@ ${pts}
       ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stops`
       : plan && plan.stops === 1 ? '1 spot, no line' : '<span class="muted">No route</span>';
     const ri = s.runout ? plan?.runIn : null;
-    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? ` (${esc(ri.via)})` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
+    const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? `, ${esc(ri.via)},` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
       ? `<li class="rt-s">S-turns at ${esc(l.toTag)}: ${l.nm.toFixed(1)} nm weaving along ${brg3(l.brg)}</li>`
       : `<li><span>${esc(`→ ${l.toTag}: ${l.to}`)}</span><b>${Number.isFinite(l.nm) ? `${l.nm.toFixed(1)} nm  ${brg3(l.brg)}` : 'no water route'}</b></li>`)).join('') : '');

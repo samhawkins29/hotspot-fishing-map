@@ -165,7 +165,7 @@ export function initTopSpots(map, opts) {
           : `<p class="ts-note">Nothing scores ${minShow}+ in view. Zoom out or pan to see more.</p>`;
       }
       else {
-        // each spot's fish: its season badge for that region (Hot month / Slow month)
+        // each spot's fish: its season badge for that region (Hot month / Slow month / Uncommon here)
         const pill = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''} ${pill(z)}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${z.reef ? `${esc(z.reef)} · ` : ''}${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}° from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';

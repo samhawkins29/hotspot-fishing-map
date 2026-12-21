@@ -29,8 +29,8 @@ export const INLETS = [
   { id: 'govcut', name: 'Government Cut (Miami)', lat: 25.760, lon: -80.115 },
   // Keys
   // Key Largo: the ~0.5 nm depth grid paints the reef line as a 1 ft wall, so the run out starts at a point
-  // outside the reef (110 ft, between French and Molasses reefs); the first piece is run by chart and by eye.
-  { id: 'largo', name: 'Key Largo (Port Largo)', lat: 25.080, lon: -80.410, exit: { lat: 25.021, lon: -80.345, via: 'out Hawk Channel and through a reef gap (by chart)' } },
+  // outside the reef (~124 ft, east of Molasses Reef and clear of its no-take zone); the first piece is run by chart and by eye.
+  { id: 'largo', name: 'Key Largo (Port Largo)', lat: 25.080, lon: -80.410, exit: { lat: 25.010, lon: -80.350, via: 'out Hawk Channel and through a reef gap by chart' } },
   { id: 'islamorada', name: 'Islamorada (Whale Harbor)', lat: 24.929, lon: -80.596 },
   { id: 'marathon', name: 'Marathon (Sister Creek)', lat: 24.687, lon: -81.073 },
   { id: 'keywest', name: 'Key West (Main Ship Channel)', lat: 24.520, lon: -81.800 },
@@ -48,8 +48,8 @@ export const INLETS = [
   { id: 'anclote', name: 'Anclote (Tarpon Springs)', lat: 28.170, lon: -82.869 },
   // Crystal River and Cedar Key: long marked channels across flats the grid reads at 2-8 ft; the run out
   // starts where the grid first holds 12 ft+ water along the channel's heading.
-  { id: 'crystal', name: 'Crystal River', lat: 28.900, lon: -82.770, exit: { lat: 28.900, lon: -82.903, via: 'the marked channel west (by chart)' } },
-  { id: 'cedarkey', name: 'Cedar Key', lat: 29.110, lon: -83.060, exit: { lat: 29.043, lon: -83.060, via: 'the main channel south (by chart)' } },
+  { id: 'crystal', name: 'Crystal River', lat: 28.900, lon: -82.770, exit: { lat: 28.900, lon: -82.903, via: 'the marked channel west by chart' } },
+  { id: 'cedarkey', name: 'Cedar Key', lat: 29.110, lon: -83.060, exit: { lat: 29.043, lon: -83.060, via: 'the main channel south by chart' } },
   { id: 'steinhatchee', name: 'Steinhatchee', lat: 29.656, lon: -83.470 },
   { id: 'stmarks', name: 'St. Marks', lat: 30.040, lon: -84.180 },
   { id: 'carrabelle', name: 'Carrabelle (East Pass)', lat: 29.800, lon: -84.640 },
