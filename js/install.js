@@ -22,7 +22,18 @@ if (typeof document !== 'undefined') {
     fromPlayApp = sessionStorage.getItem('hotspot.twa') === '1';
   } catch { fromPlayApp = fromPlay; }
 }
-export const isInstalled = () => justInstalled || fromPlayApp || !!standaloneMQ?.matches || globalThis.navigator?.standalone === true;
+// Installed but opened in a browser tab: Chrome/Edge 140+ on desktop (and Android Chrome) can say so through
+// getInstalledRelatedApps, using the manifest's related_applications (the app itself and the Play app).
+let relatedInstalled = false;
+export const isInstalled = () => justInstalled || fromPlayApp || relatedInstalled || !!standaloneMQ?.matches || globalThis.navigator?.standalone === true;
+async function checkRelated() {
+  try {
+    const apps = await globalThis.navigator?.getInstalledRelatedApps?.();
+    const was = relatedInstalled;
+    relatedInstalled = Array.isArray(apps) && apps.length > 0;
+    if (was !== relatedInstalled) notify();
+  } catch { /* not supported or not allowed here */ }
+}
 
 /** Which steps to show first: 'ios' | 'android' | 'windows' | 'mac' | 'other'. */
 export function detectDevice(ua = navigator.userAgent, platform = navigator.platform || '', touch = navigator.maxTouchPoints || 0,
@@ -60,6 +71,7 @@ if (typeof window !== 'undefined') {
     notify();
   });
   standaloneMQ?.addEventListener?.('change', notify);
+  checkRelated();
 }
 
 const STEPS = {
@@ -116,7 +128,7 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
     sheet.innerHTML = `<button type="button" class="close-btn" data-inst-close aria-label="Close">✕</button>
       <h3>Install the app</h3>
       ${done
-        ? `<p class="off-done" role="status">Installed ✓ ${justInstalled ? 'Open it from its icon on your home screen or Start menu.' : 'You\'re using the installed app.'}</p>`
+        ? `<p class="off-done" role="status">Installed ✓ ${justInstalled || (relatedInstalled && !standaloneMQ?.matches) ? 'Open it from its icon on your home screen or Start menu.' : 'You\'re using the installed app.'}</p>`
         : `<p class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait. Already installed? Open it from its icon instead of the browser.</p>`}
       ${canTap ? '<button type="button" class="off-btn off-btn-go" data-inst-go>📲 Install on this device</button><p class="small muted">One tap. Your browser asks you to confirm.</p>' : ''}
       ${wrongBrowser ? `<p class="warn">This browser can't install apps here. Open this page in ${device === 'ios' ? '<b>Safari</b>' : '<b>Chrome</b> or <b>Edge</b>'} and try again.</p>` : ''}
@@ -150,7 +162,7 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
 
   listeners.add(render);
   function isOpen() { return !sheet.hidden; }
-  function open() { beforeOpen(); note = ''; sheet.hidden = false; render(); }
+  function open() { beforeOpen(); note = ''; sheet.hidden = false; render(); checkRelated(); }
   function close() { sheet.hidden = true; }
   function toggle() { if (isOpen()) close(); else open(); }
   render();
