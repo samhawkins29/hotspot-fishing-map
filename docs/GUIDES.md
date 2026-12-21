@@ -41,7 +41,7 @@ Block types (any mix of keys in one block, rendered in this order):
 | `verdict` | `{ title, text }` boxed bottom line |
 | `fwc` | `true` or a lead-in sentence; shows the daily-rules disclaimer ("confirm in the FWC Fish Rules app or at MyFWC.com") |
 | `rules` | Fish ids from `data/fish-rules.json`; shows today's size/bag/season block for the area picked (or the trip prep area) |
-| `rigs` | Rig ids from `data/tackle.json` or Samuel's Rig Book (`data/rigbook.json`, drawn with `js/rigbook-diagram.js`) |
+| `rigs` | Rig ids from `data/tackle.json` or Samuel's Rig Book (`data/rigbook.json`, drawn as tappable diagrams by `js/rig-art.js`; trip prep rigs with sizes get the Size drop-down) |
 | `pick` | `{ key, label, options: [{ id, label, blocks }] }` dropdown. Key `region` (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) defaults to the trip prep area |
 | `guide` | `{ id, label }` button to another guide (hidden if that guide isn't in the index) |
 | `src` | Source ids cited by this block, shown as small links |
