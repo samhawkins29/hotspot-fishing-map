@@ -91,6 +91,35 @@ export function closedNow(id, region) {
   return p.status_state === 'closed' || p.status_federal === 'closed';
 }
 
+// Today's open/closed in one word, using the same badges as rulesBlock: 'open', 'closed', 'mixed'
+// (state and federal waters differ, or one is unknown) or null when stale or unknown.
+export function rulesStatus(id, region) {
+  if (!data || ageDays() > STALE_DAYS) return null;
+  const rec = data.species?.[id];
+  if (!rec) return null;
+  const { main, coast } = placesFor(rec, region);
+  const p = main[0];
+  if (!p) return null;
+  const st = [p.status_state, p.status_federal];
+  const fed = coast ? (rec.federal?.[coast] || [])[0] : null;
+  if (fed?.status === 'closed') st[1] = 'closed';
+  if (st.every((x) => x === 'closed')) return 'closed';
+  if (st.every((x) => x === 'open')) return 'open';
+  return st.some((x) => x === 'closed' || x === 'open') ? 'mixed' : null;
+}
+
+// The rules block folded under one line that still says open or closed today (fish tap cards).
+// The confirm-with-FWC line stays outside, on the card.
+export function rulesFold(id, region) {
+  const body = rulesBlock(id, region);
+  if (!body) return '';
+  const st = rulesStatus(id, region);
+  const chip = st === 'closed' ? '<span class="hs-closed">Closed now: release only</span>'
+    : st === 'open' ? '<span class="hs-open">Open now</span>'
+      : st === 'mixed' ? '<span class="hs-closed">State and federal waters differ</span>' : '';
+  return `<details class="hs-more hs-rules-fold"><summary>Rules: size, bag, season ${chip}</summary>${body}</details>`;
+}
+
 // HTML block for a species card. region = app region id (NE, ECF, SE, KEYS, SW, BIGBEND, PAN) or null.
 export function rulesBlock(id, region) {
   if (!data) return '';
