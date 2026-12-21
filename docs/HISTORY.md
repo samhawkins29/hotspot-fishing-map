@@ -27,8 +27,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 ## In progress or paused (as of 2026-12-18)
 
 - **Step 4, offline area download**: built 2026-12-21 (Tools > Download this area, offline pack, weak-signal
-  timeout; see [OFFLINE.md](OFFLINE.md)). Still open: an in-app install button and steps (partial, unwired work on
-  branch `step4-offline`).
+  timeout; see [OFFLINE.md](OFFLINE.md)), and Me > Install the app with steps for Android, iPhone and Windows.
 - Open PRs: wahoo ledge breaks (#21), Jax scamp/red snapper realism (#22), UI review fixes (#24). Route Line settings (#19) merged 2026-12-18.
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 

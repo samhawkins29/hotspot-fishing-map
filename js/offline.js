@@ -267,6 +267,8 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     lines.push(areas.length
       ? `<li>✓ ${areas.length} chart area${areas.length > 1 ? 's' : ''} downloaded (below)</li>`
       : `<li>Charts: only places you've looked at. Download an area below to be sure.</li>`);
+    const notInstalled = !(matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone === true);
+    if (notInstalled) lines.push('<li>Tip: <button type="button" class="off-link" data-off-install>install the app</button> so the tablet keeps these saved maps.</li>');
     return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
   }
 
@@ -331,6 +333,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const b = e.target.closest('button');
     if (!b) return;
     if (b.matches('[data-off-close]')) { close(); return; }
+    if (b.matches('[data-off-install]')) { document.getElementById('me-install')?.click(); return; }
     if (b.matches('[data-off-draw]')) { startDraw(); return; }
     if (b.matches('[data-off-screen]')) { boxFromScreen = true; box = screenBox(); drawBox(box); render(); return; }
     if (b.dataset.offDetail) { detail = b.dataset.offDetail; render(); return; }

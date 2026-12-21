@@ -29,6 +29,7 @@ import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
 import { initOffline } from './offline.js';
+import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
@@ -859,7 +860,9 @@ const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Tools) + the offline pack saved in the background + the Offline badge (js/offline.js)
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
-tripSheets = [floatPlan, checklist, tripPrep, guides, offline];
+// Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
+const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
+tripSheets = [floatPlan, checklist, tripPrep, guides, offline, install];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -874,6 +877,7 @@ $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
+$('#me-install')?.addEventListener('click', () => install.open());
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus

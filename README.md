@@ -122,7 +122,8 @@ or a box you draw (Normal detail to zoom 12, or Close-in to zoom 13) plus all 7 
 shows the size first, and lists saved areas with date and size. Hard bottom, fish havens, inshore spots, guides and
 the newest satellite pictures save by themselves after the app opens with signal. With weak signal the app uses saved
 copies after a few seconds instead of waiting. An Offline badge shows when there's no connection, and features that
-need internet say so. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
+need internet say so. **Me > Install the app** installs it with one tap on Android and Windows (Chrome or Edge) and shows the Add to Home Screen
+steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## Written score modifiers
 
