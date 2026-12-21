@@ -12,7 +12,14 @@ const listeners = new Set();
 const notify = () => listeners.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
 
 const standaloneMQ = typeof matchMedia === 'function' ? matchMedia('(display-mode: standalone)') : null;
-export const isInstalled = () => justInstalled || !!standaloneMQ?.matches || navigator.standalone === true;
+// Opened from the Google Play app (a Trusted Web Activity): the first page load has an android-app:// referrer.
+// Remember it for the session, since later loads lose the referrer.
+let fromPlayApp = false;
+try {
+  if ((document.referrer || '').startsWith('android-app://')) sessionStorage.setItem('hotspot.twa', '1');
+  fromPlayApp = sessionStorage.getItem('hotspot.twa') === '1';
+} catch { fromPlayApp = (document.referrer || '').startsWith('android-app://'); }
+export const isInstalled = () => justInstalled || fromPlayApp || !!standaloneMQ?.matches || navigator.standalone === true;
 
 /** Which steps to show first: 'ios' | 'android' | 'windows' | 'mac' | 'other'. */
 export function detectDevice(ua = navigator.userAgent, platform = navigator.platform || '', touch = navigator.maxTouchPoints || 0) {
