@@ -1365,12 +1365,12 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
-  // Real thermometer nearby, and a note where satellite temps are known to be off
-  try { html += await buoyTempHTML(at.lon, at.lat, v?.sstF ?? null); } catch { /* no buoy file yet */ }
-  const shallowFt = depth != null && depth > 0 && depth < 40 && chartFt != null ? chartFt : depth;
+  // a note where satellite temps are known to be off (same depth rule as the Depth row)
+  const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
+  html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
   if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
@@ -1400,6 +1400,13 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
   });
   togglePanel('info-sheet', true);
+  const buoySlot = $('#info-body .buoy-wtmp');
+  if (buoySlot) {
+    const openFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+    buoyTempHTML(at.lon, at.lat, v?.sstF ?? null, openFt)
+      .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
+      .catch(() => {});
+  }
   if (hotspots) {
     try {
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;

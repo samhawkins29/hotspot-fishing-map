@@ -876,7 +876,7 @@ def main():
                 try:
                     th = thredds_chl_open()
                     # newest wins: THREDDS serves the same NOAA-20 product, so any newer day is better
-                    if times is None or time_key(th["times"][-1]).timestamp() > time_key(times[-1]).timestamp():
+                    if times is None or th["times"][-1][:10] > times[-1][:10]:  # compare days, not stamps
                         ds, label, times = "thredds", THREDDS_CHL_LABEL, th["times"]
                 except Exception as e:  # noqa: BLE001
                     err("chl_thredds", e)
