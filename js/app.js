@@ -380,6 +380,8 @@ map.on('load', async () => {
           chl: r.chl?.grid || null,
           edge: r.edge?.grid || null,
           chlAgeDays: r.chl?.time ? (Date.now() - Date.parse(r.chl.time)) / 864e5 : null,
+          // cloud gaps in that image: newest older daily chlorophyll per spot ({ grid, lag hours }) and the image time
+          chlBack: r.chlBack || null, chlTime: r.chl?.time || null,
           // temperature breaks that cross the shelf-edge ledge (wahoo boost)
           // (not on readings over 36 h old: the boost would point at where the break was days ago)
           ledgeBreaks: ledgeBreaksForScoring(breaks?.ledgeSegments, undefined, breaks?.sinceBuildH?.()).map((f) => ({ c: f.geometry.coordinates, dT: f.properties.dT })),

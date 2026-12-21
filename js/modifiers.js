@@ -72,7 +72,8 @@ export function compileModifiers(rules, regions, species = []) {
  * Score multiplier for one species at one place. ctx = { region (index), sstF,
  * sstPrevF (yesterday's daily blend, NaN/undefined = none), sstDropF (largest SST drop
  * over the last 1-3 days, °F), redTide (truthy inside a bloom footprint), mullet
- * (truthy near an inlet or beach) }. sstC = water temperature here (°C, NaN = none),
+ * (truthy near an inlet or beach), unknownShallow (truthy: treat NaN depth as a
+ * shallow flat in a cold snap) }. sstC = water temperature here (°C, NaN = none),
  * depth in ft (NaN = unknown). out (optional) gets .notes [{id, text, warn}] and .cold.
  */
 export function modMult(M, sp, ctx, month, sstC, depth, refugeFt, out = null) {
@@ -85,7 +86,10 @@ export function modMult(M, sp, ctx, month, sstC, depth, refugeFt, out = null) {
     const prevC = F2C(ctx.sstPrevF);
     const lasting = M.cs.minDays <= 1 || !Number.isFinite(prevC) || prevC <= m.stressC;
     if (lasting) {
-      if (depth <= refugeFt) k = 0; // open shallow flats: fish have left or are stunned
+      // open shallow flats: fish have left or are stunned. Unknown chart depth counts as shallow
+      // when the caller says so (inshore cells added only because they sit on a mapped seagrass
+      // bed or oyster bar); unknown depth elsewhere (charted rivers and canals) stays a refuge
+      if (depth <= refugeFt || (ctx.unknownShallow && !Number.isFinite(depth))) k = 0;
       if (out) {
         out.cold = true;
         out.notes.push({ id: 'cold', warn: true, text: `Cold-stress water (about ${Math.round(C2F(sstC))}°F): fish crowd into deep canals, rivers, creeks and deep holes until it warms. Please don't target cold-stunned fish.` });

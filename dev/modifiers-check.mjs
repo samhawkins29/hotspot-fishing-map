@@ -215,7 +215,7 @@ ok('cap: 0.2 -> 0.7, 0.06 -> 0.7, 1.4375 -> 1.3, 1.15 stays, 0 stays 0 (gate)',
   let mods = null;
   const sst = (v) => ({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 501, height: 401, data: new Float32Array(501 * 401).fill(v) });
   let sstNow = sst(57);
-  const ins = await initInshore(map, { hotspots: hs, base: 'data/', getSST: async () => sstNow, getModInputs: async () => mods });
+  const ins = await initInshore(map, { hotspots: hs, base: 'data/', getSST: async () => sstNow, getModInputs: async () => mods, getTides: async () => null }); // tide checks: dev/inshore-check.mjs
   zoom = 11;
   // find a shallow and a deep snook cell in Charlotte Harbor / Pine Island Sound
   hs.selected = ['common_snook'];

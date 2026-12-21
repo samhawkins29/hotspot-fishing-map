@@ -168,6 +168,57 @@ const cellsIn = (sc, r) => { let n = 0; for (let i = 0; i < N; i++) if (regIdx[i
   ok('worker: cloud gap uses the older daily blend (81F) for the SST term', Math.abs(back.S.sst - 1) < 1e-6, back.S.sst.toFixed(2));
 }
 
+// chlorophyll cloud gaps: newest older daily that saw the spot (js/satellite.js loadChlBack)
+{
+  const { chlBackInit, chlBackAdd, CHL_BACK_MAX_H } = await import('../js/hotspot-engine.js');
+  const mahi = C.byId.dolphinfish;
+  const at = { lon: -79.9, lat: 26.5 };
+  const inBox = (x, y) => { const lon = g.west + x * 0.02, lat = g.north - y * 0.02; return lon > -80.3 && lon < -79.5 && lat > 26.0 && lat < 27.0; };
+  const chlGood = Math.sqrt(mahi.chlPref[0] * mahi.chlPref[1]); // middle of the preferred band: term 1.0
+  const enc = (v) => Math.round((Math.log10(v) + 3) * 10000);
+  // today's image: fair water everywhere except a cloud hole over the test spot
+  const latest = fill(Float32Array, mahi.chlPref[1] * 2);
+  for (let y = 0; y < g.height; y++) for (let x = 0; x < g.width; x++) if (inBox(x, y)) latest[y * g.width + x] = NaN;
+  // older dailies (uint16 raw as in data/sat): 1 day back saw the spot at the good value, 5 days back a poor value
+  const rawDay = (v, hole) => { const r = new Uint16Array(g.width * g.height).fill(enc(v)); if (hole) for (let y = 0; y < g.height; y++) for (let x = 0; x < g.width; x++) if (inBox(x, y)) r[y * g.width + x] = 0; return r; };
+  const build = (days) => { const acc = chlBackInit(latest); for (const d of days) chlBackAdd(acc, latest, d.raw, d.age || null, d.lagH); return { ...g, data: acc.data, lag: acc.lag, filled: acc.filled }; };
+  const base = { type: 'inputs', chlAgeDays: 1, sst: { ...g, data: fill(Float32Array, 80) }, front: { ...g, data: fill(Int8Array, 100) }, edge: null, chl: { ...g, data: latest }, chlTime: '2026-12-18T12:00:00Z' };
+  const card = (extra) => { send({ ...base, ...extra }); return send({ type: 'explain', ids: ['dolphinfish'], ...at, month: 5 }).results[0]; };
+
+  const neutral = card({});
+  ok('chl gap with no older dailies: neutral 0.7 (as before)', Math.abs(neutral.S.chl - 0.7) < 1e-9 && !neutral.chlFrom, neutral.S.chl);
+  const fresh = card({ chlBack: build([{ raw: rawDay(chlGood), lagH: 24 }, { raw: rawDay(0.02), lagH: 120 }]) });
+  ok('chl gap filled from the newest older daily (1 day back, good water), not 0.7', fresh.S.chl > 0.95 && fresh.chlFrom === '2026-12-17', `${fresh.S.chl.toFixed(2)} from ${fresh.chlFrom}`);
+  ok('card says the water color is from the older image', explainParts(C, mahi, fresh).notes.some((n) => n.id === 'chlold' && /Water color from Dec 17 \(clouds since\)/.test(n.text)));
+  ok('neutral gap card has no older-image note', !explainParts(C, mahi, neutral).notes.some((n) => n.id === 'chlold'));
+  // the 1-day image also cloudy here: falls through to the 5-day one
+  const old = card({ chlBack: build([{ raw: rawDay(chlGood, true), lagH: 24 }, { raw: rawDay(chlGood), lagH: 96 }]) });
+  ok('cloudy yesterday too: uses the 4-days-back image', Math.abs(old.S.chl - fresh.S.chl) < 1e-6 && old.chlFrom === '2026-12-14', old.chlFrom);
+  ok('fill older than 3 days lowers confidence vs a 1-day fill', old.conf < fresh.conf, `${old.conf} vs ${fresh.conf}`);
+  // a reading inside an older daily keeps its own age (_age.bin hours): 1 day back image, reading 72 h older
+  const age = new Uint8Array(g.width * g.height).fill(72);
+  const aged = card({ chlBack: build([{ raw: rawDay(chlGood), age, lagH: 24 }]) });
+  ok('per-cell age from _age.bin counts (24 h image + 72 h reading = 4 days: lower confidence, date Dec 14)', aged.conf === old.conf && aged.chlFrom === '2026-12-14', `${aged.conf} ${aged.chlFrom}`);
+  const tooOld = build([{ raw: rawDay(chlGood), lagH: CHL_BACK_MAX_H + 24 }]);
+  ok('images more than 7 days older than today\'s are not used', tooOld.filled === 0);
+  const none = card({ chlBack: build([{ raw: rawDay(chlGood, true), lagH: 24 }]) });
+  ok('no reading in any day: falls back to neutral 0.7', Math.abs(none.S.chl - 0.7) < 1e-9 && !none.chlFrom, none.S.chl);
+  ok('measured cells in today\'s image are never replaced', build([{ raw: rawDay(chlGood), lagH: 24 }]).data.every((v, i) => Number.isNaN(v) || Number.isNaN(latest[i])));
+  // no older dailies (null, or an empty fill) -> the full map is exactly as before
+  send({ ...base });
+  const a = send({ type: 'score', ids: ['dolphinfish', 'wahoo', 'sailfish'], month: 5 });
+  send({ ...base, chlBack: build([{ raw: rawDay(chlGood, true).fill(0), lagH: 24 }]) });
+  const b = send({ type: 'score', ids: ['dolphinfish', 'wahoo', 'sailfish'], month: 5 });
+  ok('no older readings: scores and confidence identical to before', a.score.every((v, i) => v === b.score[i] && a.conf[i] === b.conf[i] && a.fine[i] === b.fine[i]));
+  send({ ...base, chlBack: build([{ raw: rawDay(chlGood), lagH: 24 }]) });
+  const c2 = send({ type: 'score', ids: ['dolphinfish'], month: 5 });
+  send({ ...base });
+  const a1 = send({ type: 'score', ids: ['dolphinfish'], month: 5 });
+  let ch1 = 0, out1 = 0;
+  for (let i = 0; i < N; i++) if (c2.score[i] !== a1.score[i] || c2.conf[i] !== a1.conf[i]) { ch1++; const x = i % W, y = (i / W) | 0, lon = GRID.west + x * GRID.step, lat = GRID.north - y * GRID.step; if (!(lon > -80.32 && lon < -79.48 && lat > 25.98 && lat < 27.02)) out1++; }
+  ok('fill changes only cells inside the cloud hole', ch1 > 0 && out1 === 0, `${ch1} changed, ${out1} outside`);
+}
+
 // uncommon here: a fish whose best month in the region is under 0.6 (mutton snapper SW, peak 0.5)
 {
   const { UNCOMMON_MAX } = await import('../js/hotspot-engine.js');

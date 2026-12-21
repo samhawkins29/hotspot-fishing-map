@@ -37,7 +37,8 @@ export function areaIndexAt(CA, lon, lat) {
   if (!CA) return -1;
   for (let k = 0; k < CA.areas.length; k++) {
     const b = CA.areas[k].bbox;
-    if (lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && inRing(CA.areas[k].ring, lon, lat)) return k;
+    // optional holes: open water inside an area (Garden Key circle in the Dry Tortugas RNA)
+    if (lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && inRing(CA.areas[k].ring, lon, lat) && !(CA.areas[k].holes || []).some((h) => inRing(h, lon, lat))) return k;
   }
   return -1;
 }

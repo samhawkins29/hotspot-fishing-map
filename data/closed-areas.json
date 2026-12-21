@@ -1,5 +1,5 @@
 {
- "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20) and, for the Florida Keys National Marine Sanctuary no-take zones (Sanctuary Preservation Areas, Ecological Reserves, Conservation, Restoration and Special Use Areas where fishing is not allowed), the official NOAA FKNMS zone outlines (downloaded 2026-12-21, simplified to about 50 m). Wildlife Management Areas (bird and turtle islands) are not included. Not for navigation: check the chart, NOAA Fisheries and floridakeys.noaa.gov before fishing near these lines.",
+ "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20) and, for the Florida Keys National Marine Sanctuary no-take zones (Sanctuary Preservation Areas, Ecological Reserves, Conservation, Restoration and Special Use Areas where fishing is not allowed), the official NOAA FKNMS zone outlines (downloaded 2026-12-21, simplified to about 50 m). The Dry Tortugas National Park Research Natural Area (NPS no-take zone, 36 CFR 7.27) uses the outline from the NOAA Marine Protected Areas Inventory 2023 (downloaded 2026-12-21, simplified to about 50 m). French Reef is not listed: the Restoration Blueprint final rule (90 FR, Jan 17, 2025) dropped it from the Sanctuary Preservation Areas and it now sits in the Key Largo Management Area, where fishing is allowed. Wildlife Management Areas (bird and turtle islands) are not included. Not for navigation: check the chart, NOAA Fisheries and floridakeys.noaa.gov before fishing near these lines.",
  "rules": {
   "snapper_grouper": {
    "label": "snapper-grouper species",
@@ -1543,6 +1543,138 @@
    "text": "Florida Keys National Marine Sanctuary no-take zone: no fishing of any kind and no taking any marine life. Use the mooring buoys; anchoring rules are tightening in 2027.",
    "cite": "15 CFR 922 Subpart P; zone outlines from NOAA Office of National Marine Sanctuaries, FKNMS Zone Boundaries (data edited 2026-04-28, downloaded 2026-12-21), simplified to about 50 m",
    "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FKNMS_Zone_Boundaries_With_Attributes_04282026/FeatureServer/1 (OBJECTID 31, Ecological Reserve)"
+  },
+  {
+   "id": "drto_research_natural_area",
+   "name": "Dry Tortugas Research Natural Area",
+   "rule": "all_fish",
+   "months": null,
+   "until": null,
+   "ring": [
+    [
+     -82.849844,
+     24.725555
+    ],
+    [
+     -82.849841,
+     24.60043
+    ],
+    [
+     -82.883176,
+     24.60043
+    ],
+    [
+     -82.966667,
+     24.600429
+    ],
+    [
+     -82.966667,
+     24.65
+    ],
+    [
+     -82.900002,
+     24.716667
+    ],
+    [
+     -82.866668,
+     24.725554
+    ],
+    [
+     -82.849844,
+     24.725555
+    ]
+   ],
+   "text": "Dry Tortugas National Park no-take zone (about 46 square miles, in place since 2007): no fishing of any kind and no taking any marine life. The water around Garden Key (Fort Jefferson) is outside it. Check the park's boating rules and permits at nps.gov/drto before you go.",
+   "cite": "36 CFR 7.27 (NPS final rule published Dec 20, 2006); outline from the NOAA Marine Protected Areas Inventory 2023 (site FLNMS17, managed by NPS, 119.97 sq km; downloaded 2026-12-21), simplified to about 50 m. The 1 nm circle around Garden Key (fishing allowed) is a hole in the outline (holes)",
+   "source": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0 (FID 892, Dry Tortugas Research Natural Area)",
+   "holes": [
+    [
+     [
+      -82.877971,
+      24.612365
+     ],
+     [
+      -82.8717,
+      24.611434
+     ],
+     [
+      -82.865463,
+      24.61252
+     ],
+     [
+      -82.862592,
+      24.613786
+     ],
+     [
+      -82.857783,
+      24.617577
+     ],
+     [
+      -82.854681,
+      24.622644
+     ],
+     [
+      -82.853661,
+      24.628378
+     ],
+     [
+      -82.854846,
+      24.634078
+     ],
+     [
+      -82.856233,
+      24.636704
+     ],
+     [
+      -82.86038,
+      24.641102
+     ],
+     [
+      -82.865925,
+      24.643938
+     ],
+     [
+      -82.872199,
+      24.644869
+     ],
+     [
+      -82.878435,
+      24.643784
+     ],
+     [
+      -82.883894,
+      24.640813
+     ],
+     [
+      -82.886118,
+      24.638725
+     ],
+     [
+      -82.889219,
+      24.633659
+     ],
+     [
+      -82.890238,
+      24.627923
+     ],
+     [
+      -82.889916,
+      24.625024
+     ],
+     [
+      -82.887663,
+      24.619597
+     ],
+     [
+      -82.883515,
+      24.615198
+     ],
+     [
+      -82.877971,
+      24.612365
+     ]
+    ]
+   ]
   }
  ]
 }

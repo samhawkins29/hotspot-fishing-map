@@ -44,7 +44,7 @@ export function seasonPillHTML(season, peak = 1) {
 // Outlines of the federal closed areas and Keys sanctuary no-take zones, always shown: red dashed line + name.
 function drawClosedAreas(map, data) {
   if (!data?.areas || map.getSource('closed-areas')) return;
-  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: areaLabel(a) }, geometry: { type: 'Polygon', coordinates: [a.ring] } }));
+  const features = data.areas.map((a) => ({ type: 'Feature', properties: { name: areaLabel(a) }, geometry: { type: 'Polygon', coordinates: [a.ring, ...(a.holes || [])] } }));
   map.addSource('closed-areas', { type: 'geojson', data: { type: 'FeatureCollection', features } });
   const before = map.getLayer('tap-point') ? 'tap-point' : undefined;
   map.addLayer({ id: 'closed-areas-fill', type: 'fill', source: 'closed-areas', minzoom: 6, paint: { 'fill-color': '#c62828', 'fill-opacity': 0.06 } }, before);
@@ -176,6 +176,11 @@ export async function initHotspots(map, opts = {}) {
     msg.sstHist = (inp.sstHist || []).filter((h) => h?.grid?.data).map((h) => ({ date: h.date, grid: { ...h.grid, data: h.grid.data.slice() } }));
     msg.sstHist.forEach((h) => transfer.push(h.grid.data.buffer));
     msg.sstDate = inp.sstDate || null;
+    // chlorophyll cloud-gap fill (js/satellite.js loadChlBack): older value per cell + hours before today's image
+    const cb = inp.chlBack;
+    msg.chlBack = cb?.grid?.data && cb.lag ? { ...cb.grid, data: cb.grid.data.slice(), lag: cb.lag.slice() } : null;
+    if (msg.chlBack) transfer.push(msg.chlBack.data.buffer, msg.chlBack.lag.buffer);
+    msg.chlTime = inp.chlTime || null;
     msg.redTide = inp.redTide || null;
     await call(msg, transfer);
     inputsLoaded = true;

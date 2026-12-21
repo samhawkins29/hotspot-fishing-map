@@ -2,6 +2,7 @@
 // snapper-grouper fish score 0 inside the North Florida MPA and Oculina, Gulf fish score 0 in
 // Steamboat Lumps / Madison-Swanson, The Edges only Jan-Apr, and wahoo/tuna are untouched; Florida Keys
 // sanctuary no-take zones (SPAs, ecological reserves) close every fish and their reefs never get a ring.
+// The Dry Tortugas National Park Research Natural Area (NPS no-take) closes every fish; Garden Key stays open.
 // Run: node dev/closed-areas-check.mjs
 import { readFileSync } from 'node:fs';
 import { GRID, packStructures } from '../js/hotspot-engine.js';
@@ -101,6 +102,25 @@ for (const a of keysAreas) {
   if (!r.closed) missed.push(a.id);
 }
 check('every Keys zone closes at least the grid cell around its corners', missed.length === 0, missed.length ? missed.join(', ') : `${keysAreas.length} zones`);
+// Dry Tortugas National Park Research Natural Area (NPS no-take, 36 CFR 7.27), outline from the NOAA MPA Inventory
+const rnaId = 'drto_research_natural_area', rna = areas.areas.find((a) => a.id === rnaId);
+check('Dry Tortugas RNA loaded, closes all fish, cites 36 CFR 7.27 and its NOAA source', rna && rna.rule === 'all_fish' && !rna.months && /36 CFR 7\.27/.test(rna.cite) && /2026/.test(rna.cite) && /arcgis\.com/.test(rna.source || '') && rna.text.length > 40, rna ? rna.ring.length + ' vertices' : 'missing');
+const rr = send({ type: 'explain', lon: -82.93, lat: 24.68, ids: ['red_grouper', 'yellowtail_snapper', 'wahoo'], month: 6 });
+check('tap inside the Dry Tortugas RNA closes red grouper, yellowtail and wahoo', /Research Natural Area/.test(rr.closed?.name || '') && rr.closed.ids.length === 3 && rr.results.length === 0, JSON.stringify(rr.closed?.ids));
+check('Garden Key (Fort Jefferson) circle is outside the RNA (cut-out kept)', areaIndexAt(CA, -82.8725, 24.6280) !== kIdx(rnaId) && areaIndexAt(CA, -82.93, 24.68) === kIdx(rnaId), `${areaIndexAt(CA, -82.8725, 24.6280)}`);
+const rg = maxInPoly(rnaId, 'red_grouper', 6);
+check('red grouper Jun inside the Dry Tortugas RNA = 0, no ring on its reefs', rg.cells > 0 && rg.mx === 0 && rg.ringed === 0, `${rg.cells} cells, max ${rg.mx}, ${rg.ringed} rings`);
+// new zones (Dry Tortugas RNA) cover grid cells: one cell centre inside, and the cell at its first corner names a closed area
+const newZones = [rnaId];
+const thin = newZones.filter((id) => { const k = kIdx(id), [w, s, e, n] = CA.areas[k].bbox;
+  for (let y = Math.floor((GRID.north - n) / GRID.step); y <= Math.ceil((GRID.north - s) / GRID.step); y++)
+    for (let x = Math.floor((w - GRID.west) / GRID.step); x <= Math.ceil((e - GRID.west) / GRID.step); x++)
+      if (areaIndexAt(CA, GRID.west + x * GRID.step, GRID.north - y * GRID.step) === k) return false;
+  return true; });
+const cornerMiss = newZones.filter((id) => { const v = CA.areas[kIdx(id)].ring[0];
+  const lon = GRID.west + Math.round((v[0] - GRID.west) / GRID.step) * GRID.step, lat = GRID.north - Math.round((GRID.north - v[1]) / GRID.step) * GRID.step;
+  return !send({ type: 'explain', lon, lat, ids: ['mutton_snapper'], month: 12 }).closed; });
+check('every new zone covers at least one grid cell and closes the cell at its corner', thin.length === 0 && cornerMiss.length === 0, [...thin, ...cornerMiss].join(', ') || `${newZones.length} zone(s)`);
 // map label from the area's own months (The Edges Jan-Apr, no months = name only)
 check('closed-area map labels come from each area\'s months', areaLabel(areas.areas.find((a) => a.id === 'the_edges')) === 'The Edges (Jan-Apr)' && areaLabel({ name: 'X', months: [5, 6, 7, 8, 9, 10] }) === 'X (May-Oct)' && areaLabel({ name: 'Y', months: null }) === 'Y', '');
 // Madison-Swanson / Steamboat Lumps: no trolling window since Aug 20, 2021 (86 FR 38418)

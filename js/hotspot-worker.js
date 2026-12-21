@@ -14,7 +14,7 @@ let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); In
 let areaStruct = null; // closed area holding each structure point, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
-const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '' };
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
 // nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
@@ -193,6 +193,11 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  // cloud gaps in today's chlorophyll: newest older daily per spot (lag = hours before today's image)
+  const cb = msg.chlBack;
+  inputs.chlBack = inputs.chl && cb?.data && cb.lag?.length === cb.data.length
+    ? { g: cb, lag: cb.lag, map: sameGrid(cb, inputs.chl.g) ? inputs.chl.map : mapGrid(cb) } : null;
+  inputs.chlTime = Date.parse(msg.chlTime || '') || 0;
   inputs.sarg = msg.sarg ? { g: msg.sarg, map: mapGrid(msg.sarg), halo: sargHalo(msg.sarg, C.sargReachNm) } : null;
   inputs.sargDate = msg.sargDate || '';
   rasterLedgeBreaks(msg.ledgeBreaks || []);
@@ -208,6 +213,8 @@ function setModInputs(msg) {
   hist.backMap = hist.back ? mapGrid(hist.back) : null;
   redTide = msg.redTide ? redTideMask(msg.redTide, C.mods, GRID) : null;
 }
+
+const sameGrid = (a, b) => a.width === b.width && a.height === b.height && a.west === b.west && a.east === b.east && a.north === b.north && a.south === b.south;
 
 // Newest finite value per pixel over the daily SST blends (same grid), or null.
 function sstBackfill(items) {
@@ -305,6 +312,11 @@ function envAt(i, x, y, env) {
     env.front = v === 0 && (!Number.isFinite(env.sstF) || sstFilled) ? NaN : v / 100;
   }
   if (inputs.chl && (j = inputs.chl.map[i]) >= 0) env.chl = inputs.chl.g.data[j];
+  env.chlBack = NaN; env.chlBackAgeDays = NaN; env.chlBackDate = '';
+  if (inputs.chlBack && !(env.chl > 0) && (j = inputs.chlBack.map[i]) >= 0 && inputs.chlBack.lag[j] !== 255) {
+    env.chlBack = inputs.chlBack.g.data[j];
+    env.chlBackAgeDays = inputs.chlAgeDays + inputs.chlBack.lag[j] / 24;
+  }
   if (inputs.edge && (j = inputs.edge.map[i]) >= 0) { const v = inputs.edge.g.data[j]; env.edge = v === 255 ? NaN : v / 100; }
   if (inputs.sarg && (j = inputs.sarg.map[i]) >= 0) env.sarg = inputs.sarg.halo[j];
   env.chlAgeDays = inputs.chlAgeDays;
@@ -403,6 +415,11 @@ function explain(msg) {
   if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) return postMessage({ type: 'explained', reqId: msg.reqId, results: [], region: null });
   const i = y * GRID.width + x;
   const env = envAt(i, x, y, {});
+  // date of the older chlorophyll image behind a cloud-gap fill (card note)
+  if (env.chlBack > 0) {
+    const lagH = inputs.chlBack.lag[inputs.chlBack.map[i]];
+    env.chlBackDate = inputs.chlTime ? new Date(inputs.chlTime - lagH * 36e5).toISOString().slice(0, 10) : '';
+  }
   const results = [];
   // the exact tap point first (a small no-take zone inside the cell), then the cell
   const kTap = CA ? areaIndexAt(CA, msg.lon, msg.lat) : -1;

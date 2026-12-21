@@ -73,14 +73,14 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Blackfin snapper](blackfin_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  |  |
 | Reef / bottom | [Cubera snapper](cubera_snapper.md) | low | weak |  |  | #33 |
-| Reef / bottom | [Gag grouper](gag.md) | medium | strong |  |  | #33 |
+| Reef / bottom | [Gag grouper](gag.md) | medium | strong |  |  | #33, #75 |
 | Reef / bottom | [Golden tilefish](golden_tilefish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Goliath grouper](goliath_grouper.md) | low | strong |  |  |  |
 | Reef / bottom | [Gray (mangrove) snapper](gray_snapper.md) | low | moderate | yes |  |  |
 | Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Greater amberjack](greater_amberjack.md) | medium | moderate |  |  | #33 |
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  |  |
-| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  |  |
+| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Queen snapper](queen_snapper.md) | low | weak |  |  |  |

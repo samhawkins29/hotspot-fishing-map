@@ -338,10 +338,49 @@ export function structK(idx, S, lon, lat, out) {
  * sstF (NaN = none), front (-1..1 signed, NaN = none), chl (mg/m3, NaN = none),
  * edge (0..1 S_edge, NaN = none), chlAgeDays, sarg (0..1 Sargassum within reach, NaN = none),
  * sargDate, hasSst / hasChl (an image is loaded, so a missing reading is a cloud gap),
- * sstBackF (older daily blend here, NaN = none)}. month 1..12.
+ * sstBackF (older daily blend here, NaN = none), chlBack (newest older daily chl here, mg/m3, NaN = none;
+ * used only in a gap of today's image, see chlBackAdd), chlBackAgeDays (age of that reading), chlBackDate (its date, card only)}.
+ * month 1..12.
  * Returns null when gated out, else a detail object. score is 0..100 (rounded); fine is the
  * unrounded value plus a small tie-break, used only to order spots that tie on score.
  */
+// ---------------------------------------------------------------------------
+// Chlorophyll cloud-gap fill (js/satellite.js builds it, js/hotspot-worker.js uses it):
+// for each cell with no reading in today's image, the newest reading from the older daily
+// images (data/sat/chl_YYYYMMDD.bin, uint16 (log10+3)*10000, 0 = none; _age.bin uint8 hours
+// older than the image, 255 = none). Only dailies up to CHL_BACK_MAX_H (7 days) before today's
+// image are read, and only readings up to CHL_BACK_MAX_READ_H (10 days) before it are used: each
+// daily is itself already gap-filled from passes up to 6 days older (tools/fetch_satellite.py),
+// so a 2-day-old daily can hold an 8-day-old reading. 10 days is an estimate: blue Gulf Stream /
+// Loop Current water and green shelf water hold their color for a week or more, while the exact
+// color edge moves daily (the edge term stays on today's image only). Fills over 3 days old lose
+// one confidence level, the same as an old image.
+// acc.lag = hours between that reading and today's image (255 = none); acc.extra = cells a daily
+// saw that today's image missed (any age), for the "is today's image clear enough" check.
+export const CHL_BACK_MAX_H = 168;
+export const CHL_BACK_MAX_READ_H = 240;
+export function chlBackInit(latest) {
+  const n = latest.length;
+  return { data: new Float32Array(n).fill(NaN), lag: new Uint8Array(n).fill(255), seen: new Uint8Array(n), filled: 0, extra: 0 };
+}
+/** Merge one older daily (raw uint16 values, optional uint8 age, image dayLagH hours before today's). Returns cells newly filled. */
+export function chlBackAdd(acc, latest, raw, age, dayLagH) {
+  if (!raw || raw.length !== latest.length || !(dayLagH > 0) || dayLagH > CHL_BACK_MAX_H) return 0;
+  const dl = Math.round(dayLagH);
+  let added = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const r = raw[i];
+    if (!r || latest[i] === latest[i]) continue; // no reading there, or today's image saw this spot
+    if (!acc.seen[i]) { acc.seen[i] = 1; acc.extra++; }
+    const lag = dl + (age && age[i] !== 255 ? age[i] : 0);
+    if (lag > CHL_BACK_MAX_READ_H || lag >= acc.lag[i]) continue;
+    if (acc.lag[i] === 255) { acc.filled++; added++; }
+    acc.lag[i] = lag;
+    acc.data[i] = Math.pow(10, r / 10000 - 3);
+  }
+  return added;
+}
+
 // a cloud gap in an image we do have: neutral, so it never beats measured, merely-fair water
 const GAP_NEUTRAL = 0.6;     // SST cloud gap with no older blend reading: neutral-poor
 const CHL_GAP_NEUTRAL = 0.7; // chlorophyll gaps cover over half the water on most days: a gap only
@@ -406,16 +445,21 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     const s = 0.5 + 0.5 * env.sarg;
     if (s > S_.front) { S_.front = s; weedLift = true; }
   }
-  let inMask = false;
+  let inMask = false, chlFrom = '';
   if (sp.w.chl > 0) {
     if (depth < C.chlMaskFt) {
       inMask = true; // coastal mask: chlorophyll not trusted, term dropped
       if (sp.chlEdgeW > 0) conf--;
-    } else if (Number.isFinite(env.chl) && env.chl > 0) {
-      const lvl = 0.3 + 0.7 * logTrapR(env.chl, sp.chlPref[0], sp.chlPref[1]);
+    } else if ((Number.isFinite(env.chl) && env.chl > 0) || (env.hasChl && env.chlBack > 0)) {
+      // cloud gap in today's image: the newest older daily (up to 7 days back) that saw this spot,
+      // with that reading's own age; no reading in any day: the neutral value below
+      const back = !(Number.isFinite(env.chl) && env.chl > 0);
+      const v = back ? env.chlBack : env.chl;
+      const lvl = 0.3 + 0.7 * logTrapR(v, sp.chlPref[0], sp.chlPref[1]);
       const e = sp.chlEdgeW;
       S_.chl = Number.isFinite(env.edge) ? (1 - e) * lvl + e * env.edge : lvl;
-      if (sp.w.chl >= 0.1 && env.chlAgeDays > 3) conf--;
+      if (sp.w.chl >= 0.1 && (back ? env.chlBackAgeDays : env.chlAgeDays) > 3) conf--;
+      if (back) chlFrom = env.chlBackDate || '?';
     } else {
       if (env.hasChl) S_.chl = CHL_GAP_NEUTRAL; // cloud gap in a chlorophyll image we have
       dropped = true;
@@ -494,6 +538,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   return { score, fine, conf, season, seasonW, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
+    chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
@@ -524,6 +569,10 @@ function ledgeText(raw, r) {
 }
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function chlFromText(date) {
+  const m = /^\d{4}-(\d{2})-(\d{2})/.exec(date || '');
+  return `Water color from ${m ? `${MON[+m[1] - 1]} ${+m[2]}` : 'an older image'} (clouds since).`;
+}
 function weedText(date) {
   const m = /^\d{4}-(\d{2})-(\d{2})/.exec(date || '');
   const when = m ? `, ${MON[+m[1] - 1]} ${+m[2]}` : '';
@@ -568,7 +617,11 @@ export function explainParts(C, sp, r) {
     season: raw.why?.season || '',
     cold: r.gateLethal < 1,
     // written modifier notes (js/modifiers.js); the cold-kill warning already covers cold stress
-    notes: (r.modNotes || []).filter((n) => !(r.gateLethal < 1 && n.id === 'cold')),
+    notes: [
+      ...(r.modNotes || []).filter((n) => !(r.gateLethal < 1 && n.id === 'cold')),
+      // water color came from an older image (clouds over this spot since)
+      ...(r.chlFrom && sp.w.chl > 0 && !r.inMask ? [{ id: 'chlold', text: chlFromText(r.chlFrom) }] : []),
+    ],
     coldStress: !!r.coldStress,
   };
 }

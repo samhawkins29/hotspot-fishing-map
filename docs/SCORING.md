@@ -157,3 +157,42 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - **Inlet exit points** (`js/inlets.js` `exit`): Key Largo (the grid paints the reef line as a 1 ft wall), Crystal
   River and Cedar Key (long channels across 2-8 ft flats) start the run out at a point past the reef or at the channel's
   12 ft end; the card names that first piece "by chart".
+- Dec 21 review: lane snapper SW (May-Sep 0.6; Gulf Council: ~98% of Gulf landings in Florida, peak May-Aug; FWC: most
+  common in south Florida) and gag ECF (0.6 all year like NE; SEDAR 71-WP05 east Florida landings, NOAA Oculina spawning
+  aggregations) were raised above the badge line. Left at 0.5 for lack of a source showing a regular catch: great
+  barracuda SW, hogfish ECF, bull shark NE/PAN summer, almaco jack (UF/IFAS: mostly bycatch), cero SE, tripletail KEYS,
+  spinner shark SW. Raise them only with a cited source.
+- **Chlorophyll cloud gaps** (Dec 21): chlorophyll uses the newest older daily image (`data/sat/chl_YYYYMMDD.bin`) that saw
+  the cell: dailies up to 7 days before today's image are read, and a reading is used if it is no more than 10 days older
+  than today's image (each daily is already gap-filled from earlier passes, so a 2-day-old daily can hold an 8-day-old
+  reading; 10 days is an estimate: blue Gulf Stream/Loop Current water and green shelf water hold their color for a week
+  or more). The filled value scores like a measured one (same band and edge terms); when it is over 3 days old the cell
+  loses one confidence level (per cell from `_age.bin`). The tap card says "Water color from Dec 8 (clouds since)." Only
+  when no daily saw the cell does the neutral 0.7 apply. The older dailies load once per data build, only when today's
+  image covers under 95% of the most water the dailies have shown on this device; offline, days not in the cache are
+  skipped. Code: `chlBackAdd` in `js/hotspot-engine.js`, `loadChlBack` in `js/satellite.js`.
+- **Closed-area holes**: an area may have `holes` (open water inside it), e.g. the 1 nm circle around Garden Key in the
+  Dry Tortugas Research Natural Area (added Dec 21, NOAA MPA Inventory 2023, rule `all_fish`). French Reef is not a
+  no-take zone: the Jan 17, 2025 Restoration Blueprint rule dropped it (NOAA's 2026 layer puts it in the Key Largo
+  Management Area, fishing allowed).
+
+### Inshore (Dec 21)
+
+- **Top spots ties.** Shown inshore scores are whole numbers. Equal scores are ranked by a tie-break under 1 point, used
+  only for ranking (`tieBreak` in `js/inshore.js`): share of the fish's habitats (affinity ≥ 0.3, not inlet) within
+  ~300 m (0.45), nearness to a drop-off (0.3), and chart depth near the middle of the fish's best band (0.25). No more
+  than 2 Top spots may share the same short reason unless there aren't enough other spots in view. Tile depths are mostly
+  the middle of the chart's depth band (e.g. 12–18 ft → ~15 ft); the card says so.
+- **Tiles in view.** At most 16 one-degree tiles (a 2560x1440 view at zoom 9 touches up to 13); over that the Top spots
+  card says "Zoom in a little for inshore spots."
+- **Cold snap, unknown depth.** Cells with no chart depth that sit on a mapped seagrass bed or oyster bar are shallow
+  flats and drop to 0 in a lasting cold snap like other flats. Unknown-depth charted river and canal cells stay refuges.
+- **Tide** (`tide` in `data/inshore-rules.json`). Stage from the nearest NOAA CO-OPS station within 20 nm
+  (`data/sat/tides_latest.json`), only when the map shows the current month. Falling tide favors channel edges, creek
+  mouths (marsh edge on a drop-off) and holes 5–12 ft+; rising tide favors marsh and mangrove edges, oyster bars and grass
+  flats, weighted by shallowness (≤4 ft full, ≥10 ft none). Factor = 1 + amp × (0.4 + 0.6 × progress through the
+  half-cycle) × position (−1..1); amp per species (red drum 0.15, trout 0.12, snook 0.10, southern flounder 0.10, gulf
+  flounder 0.08, sheepshead 0 because sources disagree), at most ±15%, through the extras cap (×0.7–×1.3 combined).
+  Directions come from FWC (Tampa Bay guide), the species knowledge files and captain tips graded usable in
+  `data/tip-grades.json`; the amounts are estimates. No tide data or no near station: no effect. Check:
+  `node dev/inshore-check.mjs`.
