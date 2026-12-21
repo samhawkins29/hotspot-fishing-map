@@ -1,0 +1,159 @@
+// Go To: a big bar across the top with distance (nm), bearing (°T), ETA at your speed, how far you are off
+// the line from where you started (cross-track), and an alarm when you get within 0.1 nm.
+// Works offline (GPS and math only). Keeps the screen on while it runs, turns GPS on if it was off and
+// turns it back off when you stop. Fishing aid only. Not for navigation.
+//
+// const go = initGoTo(ctx);  go.start({ lon, lat, name }, { kind: 'mob' | 'spot' }); go.stop(); go.active
+// ctx: { map, getMyPosition, getMotion() -> { kn, hdg }, onFix(fn) -> off, holdGPS(tag), releaseGPS(tag),
+//        holdWake(tag), releaseWake(tag), onStop?(target) }
+import { distanceNM, bearingDeg } from './geo.js';
+import { beep, boatOnTop } from './beep.js';
+
+export const ARRIVE_NM = 0.1;
+const R_NM = 3440.065;
+const KEY = 'hotspot.goto.v1';
+const SRC = 'goto';
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const brg3 = (b) => `${String(Math.round(((b % 360) + 360) % 360) % 360).padStart(3, '0')}°T`;
+
+/**
+ * Distance, bearing and cross-track error from pos to target, on the line start -> target.
+ * xteNm > 0: you are right of the line (steer left); < 0: left of it (steer right).
+ */
+export function navTo(pos, target, start = null) {
+  const nm = distanceNM(pos, target);
+  const brg = bearingDeg(pos, target);
+  let xteNm = null;
+  if (start && distanceNM(start, target) > 0.01) {
+    const d13 = distanceNM(start, pos) / R_NM;
+    const t13 = (bearingDeg(start, pos) * Math.PI) / 180, t12 = (bearingDeg(start, target) * Math.PI) / 180;
+    xteNm = Math.asin(Math.sin(d13) * Math.sin(t13 - t12)) * R_NM;
+  }
+  return { nm, brg, xteNm };
+}
+
+/** Minutes to go at kn knots, or null when stopped or drifting. */
+export function etaMin(nm, kn) {
+  return kn != null && kn >= 0.5 ? (nm / kn) * 60 : null;
+}
+export function fmtEta(min) {
+  if (min == null) return '--';
+  if (min < 1) return '<1 min';
+  if (min < 90) return `${Math.round(min)} min`;
+  return `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, '0')}`;
+}
+export function fmtXte(x) {
+  if (x == null) return '--';
+  const a = Math.abs(x);
+  const v = a < 0.1 ? `${Math.round(a * 6076)} ft` : `${a.toFixed(2)} nm`;
+  return a < 0.005 ? 'on line' : `${v} ${x > 0 ? 'R' : 'L'}`;
+}
+
+export function initGoTo(ctx) {
+  const { map } = ctx;
+  let target = null, startPos = null, kind = 'spot', arrived = false, armed = false, off = null;
+  const bar = document.createElement('section');
+  bar.id = 'goto-bar';
+  bar.className = 'onw-bar';
+  bar.hidden = true;
+  bar.setAttribute('aria-live', 'polite');
+  document.body.appendChild(bar);
+
+  function ensureLayers() {
+    if (!map.getSource(SRC)) map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    if (!map.getLayer('goto-line')) {
+      // fixed hues like the other on-the-water marks (same meaning in every theme)
+      map.addLayer({ id: 'goto-line-casing', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7 } });
+      map.addLayer({ id: 'goto-line', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { 'line-cap': 'round' }, paint: { 'line-color': ['case', ['==', ['get', 'kind'], 'mob'], '#d50000', '#6a1b9a'], 'line-width': 3.5, 'line-dasharray': [2, 1.4] } });
+      map.addLayer({ id: 'goto-pt', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'],
+        paint: { 'circle-radius': 11, 'circle-color': ['case', ['==', ['get', 'kind'], 'mob'], '#d50000', '#6a1b9a'], 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 4 } });
+    }
+  }
+  function draw(pos) {
+    if (!map.isStyleLoaded() && !map.getSource(SRC)) { map.once('idle', () => draw(pos)); return; }
+    ensureLayers();
+    boatOnTop(map);
+    const f = [];
+    if (target) {
+      f.push({ type: 'Feature', properties: { kind }, geometry: { type: 'Point', coordinates: [target.lon, target.lat] } });
+      if (pos) f.push({ type: 'Feature', properties: { kind }, geometry: { type: 'LineString', coordinates: [[pos.lon, pos.lat], [target.lon, target.lat]] } });
+    }
+    map.getSource(SRC).setData({ type: 'FeatureCollection', features: f });
+  }
+
+  function render() {
+    if (!target) { bar.hidden = true; return; }
+    const pos = ctx.getMyPosition();
+    const mob = kind === 'mob';
+    bar.classList.toggle('is-mob', mob);
+    let cells;
+    if (!pos) {
+      cells = '<div class="onw-wait">Waiting for GPS…</div>';
+    } else {
+      if (!startPos) startPos = { lon: pos.lon, lat: pos.lat };
+      const n = navTo(pos, target, mob ? null : startPos); // man overboard: straight back, no line to hold
+      const kn = ctx.getMotion?.()?.kn ?? null;
+      const cell = (k, v) => `<div class="onw-cell"><span>${k}</span><b>${v}</b></div>`;
+      cells = cell('Distance', n.nm < 10 ? `${n.nm.toFixed(2)} nm` : `${n.nm.toFixed(1)} nm`) + cell('Bearing', brg3(n.brg)) +
+        cell('ETA', fmtEta(etaMin(n.nm, kn))) + cell('Off line', fmtXte(n.xteNm));
+      // the alarm arms once you are a little way off (a man overboard mark starts right under you)
+      if (n.nm > ARRIVE_NM * 2) armed = true;
+      if (armed && n.nm <= ARRIVE_NM && !arrived) { arrived = true; armed = false; beep({ n: mob ? 6 : 3 }); }
+      else if (arrived && n.nm > ARRIVE_NM * 3) arrived = false; // left again: alarm again on the way back
+    }
+    bar.classList.toggle('is-arrived', arrived);
+    bar.innerHTML = `<div class="onw-bar-head"><span class="onw-to">${mob ? '🆘 Man overboard spot' : `➜ ${esc(target.name || 'Spot')}`}</span>` +
+      `<button type="button" class="onw-stop" data-act="stop">Stop</button></div>` +
+      `<div class="onw-cells">${cells}</div>` +
+      (arrived ? `<p class="onw-arrived">${mob ? 'You are at the man overboard spot. Look around you.' : 'Arrived: within 0.1 nm.'}</p>` : '') +
+      '<p class="onw-foot">Fishing aid only. Not for navigation.</p>';
+    draw(pos);
+  }
+  bar.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-act="stop"]')) return;
+    if (kind === 'mob' && !confirm('Stop steering back to the man overboard spot? The mark comes off the map.')) return;
+    stop();
+  });
+
+  function save() { try { if (target) localStorage.setItem(KEY, JSON.stringify({ target, kind, startPos })); else localStorage.removeItem(KEY); } catch { /* storage blocked */ } }
+
+  function start(t, opts = {}) {
+    if (!t || !Number.isFinite(t.lon) || !Number.isFinite(t.lat)) return;
+    const was = !!target;
+    target = { lon: t.lon, lat: t.lat, name: t.name || '' };
+    kind = opts.kind || 'spot';
+    arrived = false; armed = false;
+    const me = ctx.getMyPosition();
+    startPos = opts.startPos || (me ? { lon: me.lon, lat: me.lat } : null);
+    if (!was) {
+      ctx.holdGPS('goto');
+      ctx.holdWake('goto');
+      off = ctx.onFix(render);
+    }
+    save();
+    bar.hidden = false;
+    render();
+  }
+  function stop() {
+    if (!target) return;
+    const t = target, k = kind;
+    target = null; startPos = null; arrived = false;
+    off?.(); off = null;
+    ctx.releaseGPS('goto');
+    ctx.releaseWake('goto');
+    save();
+    bar.hidden = true;
+    draw(null);
+    ctx.onStop?.(t, k);
+  }
+
+  // came back after a reload in the middle of a Go To: carry on
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s?.target) setTimeout(() => start(s.target, { kind: s.kind, startPos: s.startPos }), 0);
+  } catch { /* nothing saved */ }
+
+  return { start, stop, get active() { return !!target; }, get kind() { return kind; }, get target() { return target; } };
+}

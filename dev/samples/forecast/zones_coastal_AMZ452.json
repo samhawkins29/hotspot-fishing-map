@@ -1,0 +1,40 @@
+{
+ "id": "https://api.weather.gov/zones/coastal/AMZ452",
+ "type": "Feature",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -81.45,
+     30.7
+    ],
+    [
+     -81.07,
+     30.7
+    ],
+    [
+     -80.98,
+     29.9
+    ],
+    [
+     -81.3,
+     29.9
+    ],
+    [
+     -81.4,
+     30.3
+    ],
+    [
+     -81.45,
+     30.7
+    ]
+   ]
+  ]
+ },
+ "properties": {
+  "id": "AMZ452",
+  "type": "coastal",
+  "name": "Coastal waters from Fernandina Beach to St. Augustine FL out 20 NM"
+ }
+}

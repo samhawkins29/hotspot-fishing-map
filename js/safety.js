@@ -14,9 +14,9 @@ export function showSafetyNote({ force = false } = {}) {
   const today = new Date().toLocaleDateString('en-CA');
   try {
     const t = JSON.parse(localStorage.getItem(TERMS_KEY) || 'null');
-    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return;
+    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return false;
   } catch { /* private mode: show it */ }
-  if (document.querySelector('.safety-wrap')) return;
+  if (document.querySelector('.safety-wrap')) return false;
   const wrap = document.createElement('div');
   wrap.className = 'safety-wrap';
   wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title">
@@ -40,7 +40,9 @@ export function showSafetyNote({ force = false } = {}) {
       localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
     } catch { /* ignore */ }
     wrap.remove();
+    document.dispatchEvent(new CustomEvent('safetyclosed')); // first-run tips and the Today card wait for this
   };
   wrap.querySelector('.safety-ok').addEventListener('click', close);
   wrap.querySelector('.safety-ok').focus();
+  return true;
 }

@@ -71,6 +71,15 @@ const SHELL_FILES = [
   'css/guides.css',
   'js/watermask.js',
   'css/hotspots.css',
+  'js/onwater.js',
+  'js/forecast.js',
+  'js/today.js',
+  'js/goto.js',
+  'js/mob.js',
+  'js/share.js',
+  'js/tour.js',
+  'js/beep.js',
+  'css/onwater.css',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -114,6 +123,7 @@ const CORE_DATA = [
   'data/sat/manifest.json',
   'data/sat/wind_latest.json',
   'data/sat/tides_latest.json',
+  'data/sat/forecast_latest.json',
 ];
 
 self.addEventListener('install', (event) => {

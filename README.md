@@ -133,6 +133,16 @@ Coming next: draw-a-box offline download and install steps (step 4).
 - **Tools > Boat checklist**: a Quick list (15 main items) or a Step by step sequence (32 steps, home to ramp to running out and back). Tap to tick; edit either list (add, take off, reorder). Gear the USCG or FWC require is marked. Saved on the device.
 - **Tools > Float plan**: fill in your contact, boat and crew once; the trip fills from the trolling route or the map. Email it or Text it opens your own mail or messages app with the plan written out, including what to do if you're late. "We're back safe" sends the all-clear. Nothing is sent by the app itself. Details: [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md). Checks: `node dev/trip-check.mjs`.
 
+## On the water: Today, Go To, man overboard, anchor alarm, share by link
+
+- **Tools > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, next 3 periods), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
+- **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
+- **Anchor alarm**: set anchor here with a radius (150 ft default); beeps, buzzes and flashes red if GPS puts you outside it. Keeps the screen on.
+- **Share link** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
+- GPS on keeps the screen on automatically. First-run tips after "I agree" (Settings > Show tips again).
+- Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md). Checks: `node dev/onwater-check.mjs`. Fishing aid only. Not for navigation.
+
 ## Catch log ("Fish on!")
 
 - **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
@@ -166,6 +176,7 @@ Display only; none of these change a score.
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
+| `data/sat/forecast_latest.json` (built in CI) | NWS marine zone forecasts, zone outlines and active marine alerts for Florida from api.weather.gov, by `tools/fetch_forecast.py` every 2 hours (Today card) |
 
 Chart tiles come live from NOAA and are cached as you view them.
 

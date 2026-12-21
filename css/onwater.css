@@ -1,0 +1,132 @@
+/* On the water: Today card, Go To bar, man overboard / anchor alarm banner, shared route card, first-run tips.
+   Colors only from css/theme.css tokens; sizes from the --touch vars in css/rail.css. */
+
+/* ---- Go To bar: across the top, between the rail and the position box ---- */
+.onw-bar {
+  position: absolute; z-index: 8; top: calc(8px + env(safe-area-inset-top));
+  left: calc(var(--rail-w) + 8px); right: calc(var(--ro-w) + 16px);
+  background: var(--surface); color: var(--text); border: 3px solid var(--accent); border-radius: var(--radius);
+  box-shadow: var(--shadow-2); padding: 6px 10px 4px;
+}
+.onw-bar[hidden] { display: none; }
+.onw-bar.is-mob { border-color: var(--danger); }
+.onw-bar.is-arrived { border-color: var(--success); }
+.onw-bar-head { display: flex; align-items: center; gap: 10px; }
+.onw-to { flex: 1; min-width: 0; font-weight: 800; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.onw-bar.is-mob .onw-to { color: var(--danger); }
+.onw-stop {
+  min-height: var(--touch); min-width: calc(var(--touch) * 1.8); border: none; border-radius: var(--radius);
+  background: var(--danger); color: var(--danger-fg); font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+}
+.onw-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.onw-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.onw-cell span { font-size: .78rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.onw-cell b { font-size: clamp(1.15rem, 2.4vw, 1.7rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.onw-wait { grid-column: 1 / -1; padding: 8px 0; font-size: 1.15rem; font-weight: 700; text-align: center; }
+.onw-arrived { margin: 4px 0 0; padding: 6px 10px; border-radius: var(--radius); background: var(--success); color: var(--success-fg); font-weight: 800; text-align: center; }
+.onw-foot { margin: 2px 0 0; font-size: .75rem; color: var(--text-3); text-align: center; }
+
+/* ---- alarm / man overboard banner: along the bottom, above the sheets ---- */
+.onw-alarm {
+  position: absolute; z-index: 10; left: calc(var(--rail-w) + 8px); right: 8px; bottom: calc(var(--bottom-h) + 8px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
+  background: var(--danger); color: var(--danger-fg); border-radius: var(--radius); box-shadow: var(--shadow-2);
+}
+.onw-alarm[hidden] { display: none; }
+.onw-alarm b { font-size: 1.25rem; font-weight: 900; }
+.onw-alarm span { flex: 1 1 14em; }
+.onw-alarm button {
+  min-height: var(--touch); padding: 0 18px; border: 2px solid var(--danger-fg); border-radius: var(--radius);
+  background: transparent; color: var(--danger-fg); font: inherit; font-weight: 800; cursor: pointer;
+}
+.onw-alarm.is-anchor { animation: onw-flash 1s steps(2, start) infinite; }
+@keyframes onw-flash { 50% { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { .onw-alarm.is-anchor { animation: none; } }
+
+/* ---- Tools rows ---- */
+.tm-item.tm-mob { background: var(--danger); border-color: var(--danger); color: var(--danger-fg); }
+.tm-item.tm-mob small { color: var(--danger-fg); opacity: .9; }
+.tm-item.tm-mob:hover { background: var(--danger); filter: brightness(1.08); }
+.rail-pin[title="Man overboard"] { background: var(--danger); color: var(--danger-fg); }
+
+/* ---- tap card buttons (Go to, Share link) ---- */
+.onw-card-btns { display: flex; gap: 8px; margin: 8px 0; }
+.onw-card-btns .wide-btn { flex: 1; }
+
+/* ---- sheets (Today, anchor, shared route) ---- */
+.onw-sheet { z-index: 8; }
+.onw-sheet h2 { margin: 6px 0 8px; font-size: 1.3rem; }
+.onw-btns { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.onw-big { font-size: 1.15rem; font-weight: 700; }
+.onw-now { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.onw-step { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.onw-step > span { min-width: 6.5em; font-weight: 600; }
+.onw-step output { min-width: 4.5em; text-align: center; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.onw-stepbtn {
+  width: var(--touch); height: var(--touch); border: 2px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface-2); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer;
+}
+.onw-go-btn { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); margin-top: 6px; }
+.onw-danger-btn { background: var(--danger); color: var(--danger-fg); border-color: var(--danger); }
+.onw-go-btn:disabled { opacity: .5; cursor: default; }
+.onw-legs { list-style: none; padding: 0; margin: 6px 0; }
+.onw-legs li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: var(--border-w) solid var(--border); }
+.onw-legs b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Today */
+.td-call { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: var(--radius); margin: 4px 0 6px; }
+.td-call b { font-size: 1.8rem; font-weight: 900; letter-spacing: .01em; }
+.td-go { background: var(--success); color: var(--success-fg); }
+.td-think { background: var(--warn-bg); color: var(--warn-fg); border: 3px solid var(--warn-line); }
+.td-stay { background: var(--danger); color: var(--danger-fg); }
+.td-none { background: var(--surface-2); color: var(--text); }
+.td-rough { margin-top: 0; }
+.td-alert { margin: 6px 0; padding: 8px 12px; border-radius: var(--radius); background: var(--danger); color: var(--danger-fg); }
+.td-periods { list-style: none; padding: 0; margin: 4px 0; }
+.td-periods li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: var(--border-w) solid var(--border); }
+.td-periods b { font-size: .95rem; }
+.td-periods span { font-size: 1.1rem; font-weight: 600; }
+.td-fold {
+  display: block; width: 100%; min-height: var(--touch-sm); margin: 6px 0; padding: 0 10px; text-align: left;
+  border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.td-kv { font-size: 1rem; }
+.td-kv dd { font-weight: 500; }
+.td-adjust { padding: 4px 0 8px; }
+.td-reset { min-height: var(--touch-sm); padding: 0 12px; border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--link); font: inherit; cursor: pointer; }
+.today-sheet a { color: var(--link); }
+
+/* ---- small toast ("Link copied") ---- */
+.onw-toast {
+  position: absolute; z-index: 12; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%);
+  bottom: calc(var(--bottom-h) + 24px); max-width: calc(100% - var(--rail-w) - 32px); padding: 12px 18px;
+  background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); font-weight: 600;
+}
+.onw-toast[hidden] { display: none; }
+
+/* ---- first-run tips ---- */
+.tour-wrap { position: fixed; inset: 0; z-index: 30; background: var(--scrim); }
+.tour-ring { position: absolute; border: 4px solid var(--accent); border-radius: var(--radius); box-shadow: 0 0 0 4px var(--surface); pointer-events: none; }
+.tour-ring[hidden] { display: none; }
+.tour-card {
+  position: absolute; width: min(24em, calc(100% - 16px)); padding: 14px 18px 16px;
+  background: var(--surface); color: var(--text); border-radius: var(--radius); box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
+}
+.tour-card h2 { margin: 2px 0 6px; font-size: 1.3rem; }
+.tour-card p { margin: 0 0 10px; }
+.tour-step { font-size: .82rem; color: var(--text-2); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.tour-btns { display: flex; gap: 10px; }
+.tour-btns button { flex: 1; min-height: var(--touch); border-radius: var(--radius); font: inherit; font-weight: 800; cursor: pointer; }
+.tour-skip { border: 2px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.tour-next { border: none; background: var(--accent); color: var(--accent-fg); }
+
+/* Upright screens: not enough room beside the position box, so the Go To bar sits under it, full width */
+@media (orientation: portrait), (max-width: 900px) {
+  .onw-bar { top: calc(var(--top-h) + 6px); right: calc(var(--map-btn) + 20px); } /* zoom buttons stay free */
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .onw-bar { left: 8px; right: 8px; }
+  .onw-cell b { font-size: 1.2rem; }
+  .onw-cell span { font-size: .7rem; }
+  .onw-alarm { left: 8px; }
+}

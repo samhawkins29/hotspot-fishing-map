@@ -512,6 +512,7 @@ ${pts}
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>Save GPX route</button>
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops > 1 ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
+          ${opts.onShareLink ? `<button class="wide-btn" data-act="sharelink" ${plan && plan.stops > 1 ? '' : 'disabled'}>🔗 Share link</button>` : ''}
         </div>
         ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
@@ -531,6 +532,7 @@ ${pts}
     else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); renderCard(null, true); replan(); }
     else if (act === 'gpx') download();
     else if (act === 'share') share();
+    else if (act === 'sharelink' && plan) opts.onShareLink?.(plan);
   }
   function onCardInput(e) {
     const k = e.target.dataset.k, i = +e.target.value;
