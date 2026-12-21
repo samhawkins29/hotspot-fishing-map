@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "a8d83bc",
+  "commit": "674dd4c",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book by tools/import_rigbook.py. Edit rigs in the Rig Book, then re-run the import.",
@@ -406,7 +406,167 @@
      "url": "https://fishtalkmag.com/blog/circle-hook-ballyhoo-rigging"
     }
    ],
-   "verified": "SWS 100 lb mono, 8/0-9/0 circle, 12 in Monel confirmed. Florida Sportsman (Grell) uses lighter gear for sailfish: 40-50 lb leader, 6/0 circle, optional skirt, 1/8-1/4 oz egg sinker; FishTalk uses 80 lb, 8/0 snelled."
+   "verified": "SWS 100 lb mono, 8/0-9/0 circle, 12 in Monel confirmed. Florida Sportsman (Grell) uses lighter gear for sailfish: 40-50 lb leader, 6/0 circle, optional skirt, 1/8-1/4 oz egg sinker; FishTalk uses 80 lb, 8/0 snelled.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Mono leader",
+       "size": "100 lb",
+       "length": null,
+       "why": "Abrasion-resistant leader between main line and bait; heavy mono stands up to bills and teeth and holds the crimped loops.",
+       "notes": "SWS (Neill): 'short piece of 100-pound mono'. Poveromo version: 100-300 lb mono for the trailer loop. No leader length given; how it attaches to the main line is not given."
+      },
+      {
+       "type": "lure",
+       "label": "Chugger or Ilander skirt",
+       "size": null,
+       "why": "Protects the ballyhoo's head and adds color and a smoke trail so the bait swims longer and draws strikes.",
+       "notes": "Leader is pushed through the skirt's hole; skirt sits over the ballyhoo's head. Skirt size not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker under the chin (optional)",
+       "size": "1/8-1/4 oz",
+       "count": 1,
+       "why": "Keeps the ballyhoo swimming under the surface instead of skipping out in a chop.",
+       "notes": "Optional. Florida Sportsman (Grell) uses a 1/8-1/4 oz egg sinker for sailfish trolling; Poveromo's SWS version also adds an egg sinker under the chin. Neill's primary version has none."
+      },
+      {
+       "type": "hook",
+       "label": "In-line circle hook + ballyhoo",
+       "size": "8/0-9/0",
+       "why": "Circle hook on a trailer loop hooks billfish in the jaw corner for clean releases; Monel wire pins the head so the bait won't wash out.",
+       "notes": "Crimped loop of leader fits over the ballyhoo's head behind the gills; a second crimp sleeve closes a loop around the circle-hook bend. A 12-inch piece of Monel wire, slid in before cinching the crimp, goes through the eye sockets three times, then through the bill and wrapped round bill and leader. Poveromo's version adds an egg sinker under the chin. Crimp sizes not given."
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Leader end pushed through the skirt's hole."
+      },
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Sinker rides on the leader under the bait's chin, below the skirt."
+      },
+      {
+       "type": "crimp",
+       "name": "Crimped trailer loop around circle-hook bend",
+       "notes": "Sleeve size not given."
+      }
+     ]
+    },
+    {
+     "id": "sailfish",
+     "label": "Sailfish (Florida Sportsman)",
+     "for": "Florida Sportsman (Grell) for sailfish: 40-50 lb leader, 6/0 circle, 1/8-1/4 oz egg sinker under the chin.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Mono leader",
+       "size": "40-50 lb",
+       "length": null,
+       "why": "Abrasion-resistant leader between main line and bait; heavy mono stands up to bills and teeth and holds the crimped loops."
+      },
+      {
+       "type": "lure",
+       "label": "Chugger or Ilander skirt",
+       "size": null,
+       "why": "Protects the ballyhoo's head and adds color and a smoke trail so the bait swims longer and draws strikes.",
+       "notes": "Leader is pushed through the skirt's hole; skirt sits over the ballyhoo's head. Skirt size not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker under the chin (optional)",
+       "size": "1/8-1/4 oz",
+       "count": 1,
+       "why": "Keeps the ballyhoo swimming under the surface instead of skipping out in a chop."
+      },
+      {
+       "type": "hook",
+       "label": "In-line circle hook + ballyhoo",
+       "size": "6/0",
+       "why": "Circle hook on a trailer loop hooks billfish in the jaw corner for clean releases; Monel wire pins the head so the bait won't wash out."
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Leader end pushed through the skirt's hole."
+      },
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Sinker rides on the leader under the bait's chin, below the skirt."
+      },
+      {
+       "type": "crimp",
+       "name": "Crimped trailer loop around circle-hook bend",
+       "size": "Hi-Seas Grand Slam 0.8 mm (Grand Slam size J) (or Jinkai size K)",
+       "sizeFrom": "chart"
+      }
+     ]
+    },
+    {
+     "id": "neill",
+     "label": "Standard (Neill, SWS)",
+     "for": "Salt Water Sportsman (Neill): a short piece of 100 lb mono and an 8/0-9/0 in-line circle; his main version has no sinker.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Mono leader",
+       "size": "100 lb",
+       "length": null,
+       "why": "Abrasion-resistant leader between main line and bait; heavy mono stands up to bills and teeth and holds the crimped loops."
+      },
+      {
+       "type": "lure",
+       "label": "Chugger or Ilander skirt",
+       "size": null,
+       "why": "Protects the ballyhoo's head and adds color and a smoke trail so the bait swims longer and draws strikes.",
+       "notes": "Leader is pushed through the skirt's hole; skirt sits over the ballyhoo's head. Skirt size not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker (optional, not used by Neill)",
+       "size": null,
+       "count": 1,
+       "why": "Keeps the ballyhoo swimming under the surface instead of skipping out in a chop."
+      },
+      {
+       "type": "hook",
+       "label": "In-line circle hook + ballyhoo",
+       "size": "8/0-9/0",
+       "why": "Circle hook on a trailer loop hooks billfish in the jaw corner for clean releases; Monel wire pins the head so the bait won't wash out."
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Leader end pushed through the skirt's hole."
+      },
+      {
+       "type": "loop",
+       "name": "Slides on leader",
+       "notes": "Sinker rides on the leader under the bait's chin, below the skirt."
+      },
+      {
+       "type": "crimp",
+       "name": "Crimped trailer loop around circle-hook bend",
+       "size": "Hi-Seas Grand Slam 1.2 mm (Grand Slam size H) (or Jinkai size J)",
+       "sizeFrom": "chart"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "kingfish-single-treble-stinger-miller",
@@ -4026,7 +4186,777 @@
      "url": "https://www.tackledirect.com/blog/deep-dropping-get-meat-in-the-box"
     }
    ],
-   "verified": "Tackle Room confirmed: 80-130 lb braid, 3-5 hooks 18-24 in apart, 2-6+ lb weights, light under the snap. SWS 101 uses 4 x 13/0 circles and 2-6 lb stick lead. TackleDirect says 65 lb braid, max 3 hooks. Backbone lb is unclear."
+   "verified": "Tackle Room confirmed: 80-130 lb braid, 3-5 hooks 18-24 in apart, 2-6+ lb weights, light under the snap. SWS 101 uses 4 x 13/0 circles and 2-6 lb stick lead. TackleDirect says 65 lb braid, max 3 hooks. Backbone lb is unclear.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Main line",
+       "size": "80-130 lb",
+       "why": "Thin diameter cuts current far better than mono, and no stretch lets you feel bites hundreds of feet down.",
+       "notes": "Tackle Room: 80-130 lb; 80 lb for tilefish, 100-130 lb for snowy grouper. Electric reels (1000-3000 size) hold at least 800 yd of 80-100 lb braid. TackleDirect uses 65 lb braid.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "snap-swivel",
+       "label": "Ball-bearing snap swivel",
+       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
+       "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "light",
+       "label": "LED deep-drop light",
+       "size": null,
+       "why": "Attracts baitfish and draws predators to the hooks in the dark at depth.",
+       "notes": "Goes just below the snap swivel or above the top hook. Green is usually best; blue and white also work. Some anglers add a light above each hook for snowy grouper or queen snapper.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "mono",
+       "label": "Rig backbone (top section)",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Heavy, stiff mono backbone resists abrasion and helps prevent tangles on the long drop and retrieve.",
+       "notes": "Tackle Room calls for a 150-200 lb mono 'main leader' on a chicken rig; it is not clear whether that is the wind-on or the rig backbone. Scaled-down blueline version (SWS): 100 lb fluorocarbon, 10-12 ft total. Top section length not given.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #1 (top)",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "SWS blueline rig: 8 in dropper loops. Tackle Room doesn't give a loop length.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #1",
+          "size": "7/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "notes": "Tackle Room: Gamakatsu Octopus circle hooks, 8/0-10/0 on chicken rigs; 7/0-9/0 for tilefish, 10/0-12/0 for snowy grouper. SWS blueline: 8/0 Owner Mutu circle. SWS Deep-Dropping 101: 13/0 circles. Bait: 6-8 in squid strips, whole squid, or cut bonito/mackerel/belly strip.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other.",
+       "notes": "Spacing between droppers (Tackle Room). SWS blueline: 20 in."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #2",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #2",
+          "size": "7/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #3",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "Tackle Room: 3-5 hooks in total. Add loops at the same spacing for 4-5 hooks. TackleDirect says no more than three.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #3",
+          "size": "7/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone to sinker",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Puts the lowest hook above the weight so baits ride just off the bottom.",
+       "notes": "Length not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Deep-drop weight (torpedo/sash or bank)",
+       "size": "2-6+ lb",
+       "why": "Gets the rig to 300-1,000+ ft; torpedo or sash weights track better in current than bank sinkers.",
+       "notes": "Tackle Room: 3-5 lb for most uses, about 2 lb in light current, 6 lb+ in strong current at 1,000 ft. Torpedo or sash weights track better; bank sinkers work at 300-500 ft. Shallower SWS blueline rig: 16-32 oz. SWS Deep-Dropping 101: 2-3 lb stick lead to start, 3-6 lb in 1,000 ft.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "Braid tied to snap swivel",
+       "notes": "No knot named in sources. Tackle Room also mentions a 150-200 lb mono wind-on leader above the rig."
+      },
+      {
+       "type": "clip",
+       "name": "Light clipped below snap swivel"
+      },
+      {
+       "type": "clip",
+       "name": "Snap to top loop of rig",
+       "notes": "Top loop knot not specified."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Surgeon's loop, sinker looped on",
+       "notes": "From the SWS blueline rig. Gives quick sinker changes."
+      }
+     ]
+    },
+    {
+     "id": "tilefish",
+     "label": "Tilefish (The Tackle Room)",
+     "for": "The Tackle Room for tilefish: 80 lb braid, 7/0-9/0 circle hooks, 3-5 lb for most uses.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Main line",
+       "size": "80 lb",
+       "why": "Thin diameter cuts current far better than mono, and no stretch lets you feel bites hundreds of feet down.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "snap-swivel",
+       "label": "Ball-bearing snap swivel",
+       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
+       "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "light",
+       "label": "LED deep-drop light",
+       "size": null,
+       "why": "Attracts baitfish and draws predators to the hooks in the dark at depth.",
+       "notes": "Goes just below the snap swivel or above the top hook. Green is usually best; blue and white also work. Some anglers add a light above each hook for snowy grouper or queen snapper.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "mono",
+       "label": "Rig backbone (top section)",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Heavy, stiff mono backbone resists abrasion and helps prevent tangles on the long drop and retrieve.",
+       "notes": "Tackle Room calls for a 150-200 lb mono 'main leader' on a chicken rig; it is not clear whether that is the wind-on or the rig backbone. Scaled-down blueline version (SWS): 100 lb fluorocarbon, 10-12 ft total. Top section length not given.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #1 (top)",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "SWS blueline rig: 8 in dropper loops. Tackle Room doesn't give a loop length.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #1",
+          "size": "7/0-9/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other.",
+       "notes": "Spacing between droppers (Tackle Room). SWS blueline: 20 in."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #2",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #2",
+          "size": "7/0-9/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #3",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "Tackle Room: 3-5 hooks in total. Add loops at the same spacing for 4-5 hooks. TackleDirect says no more than three.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #3",
+          "size": "7/0-9/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone to sinker",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Puts the lowest hook above the weight so baits ride just off the bottom.",
+       "notes": "Length not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Deep-drop weight (torpedo/sash or bank)",
+       "size": "3-5 lb",
+       "why": "Gets the rig to 300-1,000+ ft; torpedo or sash weights track better in current than bank sinkers.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "Braid tied to snap swivel",
+       "notes": "No knot named in sources. Tackle Room also mentions a 150-200 lb mono wind-on leader above the rig."
+      },
+      {
+       "type": "clip",
+       "name": "Light clipped below snap swivel"
+      },
+      {
+       "type": "clip",
+       "name": "Snap to top loop of rig",
+       "notes": "Top loop knot not specified."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Surgeon's loop, sinker looped on",
+       "notes": "From the SWS blueline rig. Gives quick sinker changes."
+      }
+     ]
+    },
+    {
+     "id": "snowy",
+     "label": "Snowy grouper (The Tackle Room)",
+     "for": "The Tackle Room for snowy grouper: 100-130 lb braid, 10/0-12/0 circle hooks, 3-5 lb (6 lb or more in strong current at 1,000 ft).",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Main line",
+       "size": "100-130 lb",
+       "why": "Thin diameter cuts current far better than mono, and no stretch lets you feel bites hundreds of feet down.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "snap-swivel",
+       "label": "Ball-bearing snap swivel",
+       "size": "Rated at least 130 lb, e.g. Mustad DLT08 #6 (155 lb)",
+       "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
+       "notes": "Tackle Room gives no rating. The SWS blueline rig uses a 250 lb swivel at the top of the rig.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "light",
+       "label": "LED deep-drop light",
+       "size": null,
+       "why": "Attracts baitfish and draws predators to the hooks in the dark at depth.",
+       "notes": "Goes just below the snap swivel or above the top hook. Green is usually best; blue and white also work. Some anglers add a light above each hook for snowy grouper or queen snapper.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "mono",
+       "label": "Rig backbone (top section)",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Heavy, stiff mono backbone resists abrasion and helps prevent tangles on the long drop and retrieve.",
+       "notes": "Tackle Room calls for a 150-200 lb mono 'main leader' on a chicken rig; it is not clear whether that is the wind-on or the rig backbone. Scaled-down blueline version (SWS): 100 lb fluorocarbon, 10-12 ft total. Top section length not given.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #1 (top)",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "SWS blueline rig: 8 in dropper loops. Tackle Room doesn't give a loop length.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #1",
+          "size": "10/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other.",
+       "notes": "Spacing between droppers (Tackle Room). SWS blueline: 20 in."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #2",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #2",
+          "size": "10/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone spacer",
+       "size": "150-200 lb",
+       "length": "18-24 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #3",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "Tackle Room: 3-5 hooks in total. Add loops at the same spacing for 4-5 hooks. TackleDirect says no more than three.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #3",
+          "size": "10/0-12/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "mono",
+       "label": "Backbone to sinker",
+       "size": "150-200 lb",
+       "length": null,
+       "why": "Puts the lowest hook above the weight so baits ride just off the bottom.",
+       "notes": "Length not given."
+      },
+      {
+       "type": "sinker",
+       "label": "Deep-drop weight (torpedo/sash or bank)",
+       "size": "3-6+ lb",
+       "why": "Gets the rig to 300-1,000+ ft; torpedo or sash weights track better in current than bank sinkers.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "Braid tied to snap swivel",
+       "notes": "No knot named in sources. Tackle Room also mentions a 150-200 lb mono wind-on leader above the rig."
+      },
+      {
+       "type": "clip",
+       "name": "Light clipped below snap swivel"
+      },
+      {
+       "type": "clip",
+       "name": "Snap to top loop of rig",
+       "notes": "Top loop knot not specified."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Surgeon's loop, sinker looped on",
+       "notes": "From the SWS blueline rig. Gives quick sinker changes."
+      }
+     ]
+    },
+    {
+     "id": "blueline",
+     "label": "Blueline, scaled down (SWS, combined)",
+     "for": "Salt Water Sportsman's blueline rig: 100 lb fluorocarbon, 10-12 ft total, 8 in dropper loops 20 in apart, 8/0 Owner Mutu circles, 16-32 oz, a 250 lb swivel at the top. Main line from The Tackle Room.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Main line",
+       "size": "80-130 lb",
+       "why": "Thin diameter cuts current far better than mono, and no stretch lets you feel bites hundreds of feet down.",
+       "notes": "Tackle Room: 80-130 lb; 80 lb for tilefish, 100-130 lb for snowy grouper. Electric reels (1000-3000 size) hold at least 800 yd of 80-100 lb braid. TackleDirect uses 65 lb braid.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "snap-swivel",
+       "label": "Ball-bearing snap swivel",
+       "size": "250 lb",
+       "why": "Ball-bearing snap at the top for easy connection to the main line and quick rig swaps.",
+       "notes": "SWS blueline rig: 250 lb swivel at the top of the rig.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "light",
+       "label": "LED deep-drop light",
+       "size": null,
+       "why": "Attracts baitfish and draws predators to the hooks in the dark at depth.",
+       "notes": "Goes just below the snap swivel or above the top hook. Green is usually best; blue and white also work. Some anglers add a light above each hook for snowy grouper or queen snapper.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "fluoro",
+       "label": "Rig backbone (top section)",
+       "size": "100 lb",
+       "length": null,
+       "why": "Heavy, stiff mono backbone resists abrasion and helps prevent tangles on the long drop and retrieve.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #1 (top)",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "SWS blueline rig: 8 in dropper loops. Tackle Room doesn't give a loop length.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #1",
+          "size": "8/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "fluoro",
+       "label": "Backbone spacer",
+       "size": "100 lb",
+       "length": "20 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #2",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #2",
+          "size": "8/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "fluoro",
+       "label": "Backbone spacer",
+       "size": "100 lb",
+       "length": "20 in",
+       "why": "Spaces hooks 18-24 in apart so baits and hooked fish don't tangle with each other."
+      },
+      {
+       "type": "dropper-loop",
+       "label": "Dropper loop #3",
+       "length": "8 in loop",
+       "why": "Loop stands the hook off the backbone so each bait hangs on its own.",
+       "notes": "Tackle Room: 3-5 hooks in total. Add loops at the same spacing for 4-5 hooks. TackleDirect says no more than three.",
+       "branch": {
+        "parts": [
+         {
+          "type": "hook",
+          "label": "Circle hook #3",
+          "size": "8/0",
+          "why": "Circle hooks hook fish on their own; you can't set a J-hook effectively at those depths.",
+          "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+         }
+        ],
+        "connections": [
+         {
+          "type": "loop",
+          "name": "Hook on dropper loop",
+          "notes": "Sources don't say how the hook attaches. Commonly the loop is passed through the eye and over the hook."
+         }
+        ]
+       }
+      },
+      {
+       "type": "fluoro",
+       "label": "Backbone to sinker",
+       "size": "100 lb",
+       "length": null,
+       "why": "Puts the lowest hook above the weight so baits ride just off the bottom."
+      },
+      {
+       "type": "sinker",
+       "label": "Deep-drop weight (torpedo/sash or bank)",
+       "size": "16-32 oz",
+       "why": "Gets the rig to 300-1,000+ ft; torpedo or sash weights track better in current than bank sinkers.",
+       "whySource": "https://thetackleroom.com/blogs/news/how-to-deep-drop-fish"
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "Braid tied to snap swivel",
+       "notes": "No knot named in sources. Tackle Room also mentions a 150-200 lb mono wind-on leader above the rig."
+      },
+      {
+       "type": "clip",
+       "name": "Light clipped below snap swivel"
+      },
+      {
+       "type": "clip",
+       "name": "Snap to top loop of rig",
+       "notes": "Top loop knot not specified."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line",
+       "notes": "Dropper loop knot tied in the backbone."
+      },
+      {
+       "type": "loop",
+       "name": "Tied in line"
+      },
+      {
+       "type": "loop",
+       "name": "Surgeon's loop, sinker looped on",
+       "notes": "From the SWS blueline rig. Gives quick sinker changes."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "night-drift-swordfish-panos",
@@ -5382,7 +6312,348 @@
      "url": "https://www.saltstrong.com/?p=29872"
     }
    ],
-   "verified": "FS, SF and FS Top 10 re-read: numbers match except cork description (fixed to FS's oval rattling cork). Salt Strong confirms braid, 20 lb flats leader, 18 in-4 ft length, and names FG and clinch knots."
+   "verified": "FS, SF and FS Top 10 re-read: numbers match except cork description (fixed to FS's oval rattling cork). Salt Strong confirms braid, 20 lb flats leader, 18 in-4 ft length, and names FG and clinch knots.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Thin, no-stretch braid casts the cork far and transfers each rod snap into a loud pop.",
+       "notes": "Markham (SF) and Salt Strong both use braid; no lb test given by any source."
+      },
+      {
+       "type": "fluoro",
+       "label": "Short stiff leader to cork",
+       "size": "30 lb",
+       "length": "15-18 in",
+       "why": "Stiff fluoro stands away from the cork so the braid doesn't tangle on the cork's top swivel.",
+       "notes": "Markham (SF): short piece of 30 lb fluoro or other stiff leader so the braid doesn't foul the cork's top swivel; no length. Salt Strong uses a 15-18 in mono buffer (no lb given).",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "float",
+       "label": "Popping cork",
+       "size": null,
+       "why": "Pop sounds like feeding fish and calls trout and reds; its beads add weight and noise, and the cork shows the strike.",
+       "notes": "FS shows a weighted oval popping cork with a rattle on titanium wire (Bomber Paradise Popper X-Treme). SF: most corks carry brass beads on a through-wire for weight and sound (hematite beads in the Speckanater give a distinct pitch); the D.O.A. Popper Clacker uses a slip sinker instead of beads. Swivel at each end of the wire. Cork size not given.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "fluoro",
+       "label": "Leader below cork",
+       "size": "15-30 lb",
+       "length": "2-4 ft",
+       "why": "Sets the depth the bait hangs; much past 6 ft is hard to cast on 7-7.5 ft rods.",
+       "notes": "FS: about 2 ft of 30 lb mono or fluoro; FS Top 10: 2-4 ft of 20 lb mono; Markham (SF): 15-20 lb fluoro in clear water, over ~6 ft is hard to cast. Stoughton (SF): 20-50 lb generally, up to 80 lb around docks. Salt Strong: 20 lb on flats, 60 lb for bull reds in murky water; 18 in to 4 ft.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "jig",
+       "label": "Jighead + soft plastic (or live shrimp hook)",
+       "size": "1/4-3/8 oz",
+       "why": "Jig or shrimp hangs just above the grass and darts each time the cork pops.",
+       "notes": "FS: 3/8 oz jighead with 4 in paddletail; FS Top 10: 1/4 oz jighead with soft plastic, or a 3/0 live-bait hook with a 1/16-1/4 oz split shot 8 in above it."
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "FG knot",
+       "notes": "Braid to buffer leader (Salt Strong). SF/FS don't name it."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Buffer to cork top (Salt Strong)."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Leader to cork bottom (Salt Strong)."
+      },
+      {
+       "type": "loop",
+       "name": "Loop knot",
+       "notes": "FS: loop knot to the lure. Salt Strong uses a clinch knot here."
+      }
+     ]
+    },
+    {
+     "id": "fs",
+     "label": "Florida Sportsman",
+     "for": "Florida Sportsman: about 2 ft of 30 lb mono or fluoro under the cork and a 3/8 oz jighead with a 4 in paddletail, tied with a loop knot.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Thin, no-stretch braid casts the cork far and transfers each rod snap into a loud pop.",
+       "notes": "Markham (SF) and Salt Strong both use braid; no lb test given by any source."
+      },
+      {
+       "type": "fluoro",
+       "label": "Short stiff leader to cork",
+       "size": "30 lb",
+       "length": "15-18 in",
+       "why": "Stiff fluoro stands away from the cork so the braid doesn't tangle on the cork's top swivel.",
+       "notes": "Markham (SF): short piece of 30 lb fluoro or other stiff leader so the braid doesn't foul the cork's top swivel; no length. Salt Strong uses a 15-18 in mono buffer (no lb given).",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "float",
+       "label": "Popping cork",
+       "size": null,
+       "why": "Pop sounds like feeding fish and calls trout and reds; its beads add weight and noise, and the cork shows the strike.",
+       "notes": "FS shows a weighted oval popping cork with a rattle on titanium wire (Bomber Paradise Popper X-Treme). SF: most corks carry brass beads on a through-wire for weight and sound (hematite beads in the Speckanater give a distinct pitch); the D.O.A. Popper Clacker uses a slip sinker instead of beads. Swivel at each end of the wire. Cork size not given.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "fluoro",
+       "label": "Leader below cork",
+       "size": "30 lb",
+       "length": "2 ft",
+       "why": "Sets the depth the bait hangs; much past 6 ft is hard to cast on 7-7.5 ft rods.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "jig",
+       "label": "Jighead + soft plastic (or live shrimp hook)",
+       "size": "3/8 oz",
+       "why": "Jig or shrimp hangs just above the grass and darts each time the cork pops."
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "FG knot",
+       "notes": "Braid to buffer leader (Salt Strong). SF/FS don't name it."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Buffer to cork top (Salt Strong)."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Leader to cork bottom (Salt Strong)."
+      },
+      {
+       "type": "loop",
+       "name": "Loop knot",
+       "notes": "FS: loop knot to the lure. Salt Strong uses a clinch knot here."
+      }
+     ]
+    },
+    {
+     "id": "top10",
+     "label": "Florida Sportsman Top 10",
+     "for": "Florida Sportsman Top 10: 2-4 ft of 20 lb mono and a 1/4 oz jighead with a soft plastic (or a 3/0 live-bait hook with a split shot 8 in above it).",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Thin, no-stretch braid casts the cork far and transfers each rod snap into a loud pop.",
+       "notes": "Markham (SF) and Salt Strong both use braid; no lb test given by any source."
+      },
+      {
+       "type": "fluoro",
+       "label": "Short stiff leader to cork",
+       "size": "30 lb",
+       "length": "15-18 in",
+       "why": "Stiff fluoro stands away from the cork so the braid doesn't tangle on the cork's top swivel.",
+       "notes": "Markham (SF): short piece of 30 lb fluoro or other stiff leader so the braid doesn't foul the cork's top swivel; no length. Salt Strong uses a 15-18 in mono buffer (no lb given).",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "float",
+       "label": "Popping cork",
+       "size": null,
+       "why": "Pop sounds like feeding fish and calls trout and reds; its beads add weight and noise, and the cork shows the strike.",
+       "notes": "FS shows a weighted oval popping cork with a rattle on titanium wire (Bomber Paradise Popper X-Treme). SF: most corks carry brass beads on a through-wire for weight and sound (hematite beads in the Speckanater give a distinct pitch); the D.O.A. Popper Clacker uses a slip sinker instead of beads. Swivel at each end of the wire. Cork size not given.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "mono",
+       "label": "Mono leader below cork",
+       "size": "20 lb",
+       "length": "2-4 ft",
+       "why": "Sets the depth the bait hangs; much past 6 ft is hard to cast on 7-7.5 ft rods.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "jig",
+       "label": "Jighead + soft plastic (or live shrimp hook)",
+       "size": "1/4 oz",
+       "why": "Jig or shrimp hangs just above the grass and darts each time the cork pops."
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "FG knot",
+       "notes": "Braid to buffer leader (Salt Strong). SF/FS don't name it."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Buffer to cork top (Salt Strong)."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Leader to cork bottom (Salt Strong)."
+      },
+      {
+       "type": "loop",
+       "name": "Loop knot",
+       "notes": "FS: loop knot to the lure. Salt Strong uses a clinch knot here."
+      }
+     ]
+    },
+    {
+     "id": "clear",
+     "label": "Clear water (Markham, combined)",
+     "for": "Markham (Sport Fishing): 15-20 lb fluoro in clear water, and over about 6 ft is hard to cast. Markham gives no jig; the 1/4-3/8 oz jighead is Florida Sportsman's.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Thin, no-stretch braid casts the cork far and transfers each rod snap into a loud pop.",
+       "notes": "Markham (SF) and Salt Strong both use braid; no lb test given by any source."
+      },
+      {
+       "type": "fluoro",
+       "label": "Short stiff leader to cork",
+       "size": "30 lb",
+       "length": "15-18 in",
+       "why": "Stiff fluoro stands away from the cork so the braid doesn't tangle on the cork's top swivel.",
+       "notes": "Markham (SF): short piece of 30 lb fluoro or other stiff leader so the braid doesn't foul the cork's top swivel; no length. Salt Strong uses a 15-18 in mono buffer (no lb given).",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "float",
+       "label": "Popping cork",
+       "size": null,
+       "why": "Pop sounds like feeding fish and calls trout and reds; its beads add weight and noise, and the cork shows the strike.",
+       "notes": "FS shows a weighted oval popping cork with a rattle on titanium wire (Bomber Paradise Popper X-Treme). SF: most corks carry brass beads on a through-wire for weight and sound (hematite beads in the Speckanater give a distinct pitch); the D.O.A. Popper Clacker uses a slip sinker instead of beads. Swivel at each end of the wire. Cork size not given.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "fluoro",
+       "label": "Leader below cork",
+       "size": "15-20 lb",
+       "length": null,
+       "why": "Sets the depth the bait hangs; much past 6 ft is hard to cast on 7-7.5 ft rods.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "jig",
+       "label": "Jighead + soft plastic (or live shrimp hook)",
+       "size": "1/4-3/8 oz",
+       "why": "Jig or shrimp hangs just above the grass and darts each time the cork pops.",
+       "notes": "FS: 3/8 oz jighead with 4 in paddletail; FS Top 10: 1/4 oz jighead with soft plastic, or a 3/0 live-bait hook with a 1/16-1/4 oz split shot 8 in above it."
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "FG knot",
+       "notes": "Braid to buffer leader (Salt Strong). SF/FS don't name it."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Buffer to cork top (Salt Strong)."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Leader to cork bottom (Salt Strong)."
+      },
+      {
+       "type": "loop",
+       "name": "Loop knot",
+       "notes": "FS: loop knot to the lure. Salt Strong uses a clinch knot here."
+      }
+     ]
+    },
+    {
+     "id": "bull",
+     "label": "Bull reds, murky water, docks (combined)",
+     "for": "Salt Strong: 60 lb for bull reds in murky water, 18 in to 4 ft; Stoughton (Sport Fishing): up to 80 lb around docks. Jighead from Florida Sportsman.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Thin, no-stretch braid casts the cork far and transfers each rod snap into a loud pop.",
+       "notes": "Markham (SF) and Salt Strong both use braid; no lb test given by any source."
+      },
+      {
+       "type": "fluoro",
+       "label": "Short stiff leader to cork",
+       "size": "30 lb",
+       "length": "15-18 in",
+       "why": "Stiff fluoro stands away from the cork so the braid doesn't tangle on the cork's top swivel.",
+       "notes": "Markham (SF): short piece of 30 lb fluoro or other stiff leader so the braid doesn't foul the cork's top swivel; no length. Salt Strong uses a 15-18 in mono buffer (no lb given).",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "float",
+       "label": "Popping cork",
+       "size": null,
+       "why": "Pop sounds like feeding fish and calls trout and reds; its beads add weight and noise, and the cork shows the strike.",
+       "notes": "FS shows a weighted oval popping cork with a rattle on titanium wire (Bomber Paradise Popper X-Treme). SF: most corks carry brass beads on a through-wire for weight and sound (hematite beads in the Speckanater give a distinct pitch); the D.O.A. Popper Clacker uses a slip sinker instead of beads. Swivel at each end of the wire. Cork size not given.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "fluoro",
+       "label": "Leader below cork",
+       "size": "60-80 lb",
+       "length": "18 in-4 ft",
+       "why": "Sets the depth the bait hangs; much past 6 ft is hard to cast on 7-7.5 ft rods.",
+       "whySource": "https://www.sportfishingmag.com/fishing-with-popping-corks/"
+      },
+      {
+       "type": "jig",
+       "label": "Jighead + soft plastic (or live shrimp hook)",
+       "size": "1/4-3/8 oz",
+       "why": "Jig or shrimp hangs just above the grass and darts each time the cork pops.",
+       "notes": "FS: 3/8 oz jighead with 4 in paddletail; FS Top 10: 1/4 oz jighead with soft plastic, or a 3/0 live-bait hook with a 1/16-1/4 oz split shot 8 in above it."
+      }
+     ],
+     "connections": [
+      {
+       "type": "knot",
+       "name": "FG knot",
+       "notes": "Braid to buffer leader (Salt Strong). SF/FS don't name it."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Buffer to cork top (Salt Strong)."
+      },
+      {
+       "type": "knot",
+       "name": "Clinch knot",
+       "notes": "Leader to cork bottom (Salt Strong)."
+      },
+      {
+       "type": "loop",
+       "name": "Loop knot",
+       "notes": "FS: loop knot to the lure. Salt Strong uses a clinch knot here."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "redfish-carolina-crab-rig",
@@ -5485,7 +6756,202 @@
      "url": "https://www.sportfishingmag.com/?p=46581"
     }
    ],
-   "verified": "SWS (Gray) re-read: all numbers match. Second source SF (Woodward) supports egg sinker + swivel + inline circle but uses a much shorter, heavier leader (10 in, 80 lb mono) and 3-6 oz sinker. FWC red drum rules confirmed."
+   "verified": "SWS (Gray) re-read: all numbers match. Second source SF (Woodward) supports egg sinker + swivel + inline circle but uses a much shorter, heavier leader (10 in, 80 lb mono) and 3-6 oz sinker. FWC red drum rules confirmed.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "30-50 lb",
+       "why": "Strong, thin braid pulls big reds off drop-offs and lets you feel bites on bottom.",
+       "notes": "Capt. Charlie Gray, Dauphin Island, AL (Gulf), nearshore drop-offs 6-20 ft."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "2-4 oz",
+       "why": "Sliding egg sinker holds the crab on bottom; a red can pick up the bait and move without dragging the weight.",
+       "notes": "Slides on the main line above the swivel."
+      },
+      {
+       "type": "swivel",
+       "label": "Barrel swivel",
+       "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+       "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
+       "notes": "Swivel joins main line and leader; size not given by Gray. Woodward (SF) uses an 80 lb barrel swivel on his short-leader rig.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "30-40 lb",
+       "length": "3-4 ft",
+       "why": "3-4 ft of fluoro lets the crab move away from the sinker and resists abrasion near structure."
+      },
+      {
+       "type": "hook",
+       "label": "Circle hook + blue crab",
+       "size": "3/0-7/0",
+       "why": "Circle hook sets in the corner of the mouth; Gray says crabs draw fewer sharks and jacks than finfish baits.",
+       "notes": "Small blue crabs 3-5 in across the shell (Gray). Woodward: mid-wire, non-stainless inline circle with at least 1/2 in gap.",
+       "whySource": "https://www.saltwatersportsman.com/?p=53774"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie; egg sinker rides above the swivel."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Not named by Gray; Woodward snells circle hooks on his bull red rigs."
+      }
+     ]
+    },
+    {
+     "id": "gray",
+     "label": "Capt. Charlie Gray",
+     "for": "Capt. Charlie Gray (Dauphin Island, nearshore drop-offs 6-20 ft): 30-50 lb braid, 2-4 oz egg sinker, 3-4 ft of 30-40 lb fluoro, circle hook with a small blue crab.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "30-50 lb",
+       "why": "Strong, thin braid pulls big reds off drop-offs and lets you feel bites on bottom.",
+       "notes": "Capt. Charlie Gray, Dauphin Island, AL (Gulf), nearshore drop-offs 6-20 ft."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "2-4 oz",
+       "why": "Sliding egg sinker holds the crab on bottom; a red can pick up the bait and move without dragging the weight."
+      },
+      {
+       "type": "swivel",
+       "label": "Barrel swivel",
+       "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+       "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
+       "notes": "Swivel joins main line and leader; size not given by Gray. Woodward (SF) uses an 80 lb barrel swivel on his short-leader rig.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "30-40 lb",
+       "length": "3-4 ft",
+       "why": "3-4 ft of fluoro lets the crab move away from the sinker and resists abrasion near structure."
+      },
+      {
+       "type": "hook",
+       "label": "Circle hook + blue crab",
+       "size": "3/0-7/0",
+       "why": "Circle hook sets in the corner of the mouth; Gray says crabs draw fewer sharks and jacks than finfish baits.",
+       "notes": "Small blue crabs 3-5 in across the shell (Gray). Woodward: mid-wire, non-stainless inline circle with at least 1/2 in gap.",
+       "whySource": "https://www.saltwatersportsman.com/?p=53774"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie; egg sinker rides above the swivel."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Not named by Gray; Woodward snells circle hooks on his bull red rigs."
+      }
+     ]
+    },
+    {
+     "id": "woodward",
+     "label": "Short leader (Woodward)",
+     "for": "Woodward (Sport Fishing): 10 in of 80 lb mono, sinker within 6 in of the hook to cut gut-hooking and line wraps, 3-6 oz, 80 lb barrel swivel, non-stainless inline circle with at least 1/2 in gap. He gives no main line or hook number.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Strong, thin braid pulls big reds off drop-offs and lets you feel bites on bottom."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "3-6 oz",
+       "why": "Sliding egg sinker holds the crab on bottom; a red can pick up the bait and move without dragging the weight."
+      },
+      {
+       "type": "swivel",
+       "label": "Barrel swivel",
+       "size": "80 lb",
+       "why": "Stops the egg sinker sliding down to the crab and joins braid to leader.",
+       "notes": "Woodward uses an 80 lb barrel swivel."
+      },
+      {
+       "type": "mono",
+       "label": "Mono leader",
+       "size": "80 lb",
+       "length": "10 in",
+       "why": "3-4 ft of fluoro lets the crab move away from the sinker and resists abrasion near structure."
+      },
+      {
+       "type": "hook",
+       "label": "Circle hook + blue crab",
+       "size": null,
+       "why": "Circle hook sets in the corner of the mouth; Gray says crabs draw fewer sharks and jacks than finfish baits.",
+       "whySource": "https://www.saltwatersportsman.com/?p=53774"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie; egg sinker rides above the swivel."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by Gray."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Not named by Gray; Woodward snells circle hooks on his bull red rigs."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "sheepshead-fiddler-carolina-rig",
@@ -5596,7 +7062,275 @@
      "url": "https://myfwc.com/fishing/saltwater/recreational/sheepshead/"
     }
    ],
-   "verified": "Both FS articles re-read: numbers match. Salt Strong (Acevedo) agrees on light leader (15-30 lb mono) and small hook (#1), uses split shot not egg sinker/swivel, and names the Trilene knot for the hook."
+   "verified": "Both FS articles re-read: numbers match. Salt Strong (Acevedo) agrees on light leader (15-30 lb mono) and small hook (#1), uses split shot not egg sinker/swivel, and names the Trilene knot for the hook.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "15-20 lb",
+       "why": "Sensitive braid feels the sheepshead's light bite, and its lack of stretch sets the hook fast.",
+       "notes": "FS (St. Augustine piece): 15 lb braid; FS heavy-structure setup: 20 lb braid on a 3000 reel and 7 ft MH rod.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "sinker",
+       "label": "Small egg sinker",
+       "size": null,
+       "why": "Just enough weight to reach bottom without spooking fish.",
+       "notes": "Only 'just enough weight to reach bottom'; no ounce given by either source.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "swivel",
+       "label": "Swivel",
+       "size": "Rated at least 25 lb, e.g. SPRO Power Swivel #10 (35 lb)",
+       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom.",
+       "notes": "FS 'Catch More Big Sheepshead' Carolina rig uses sinker-swivel-leader; the St. Augustine piece doesn't say whether a swivel is used. Size not given.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "15-25 lb",
+       "length": "12-18 in",
+       "why": "Short, abrasion-resistant leader survives barnacled pilings and keeps the bait close for feeling bites.",
+       "notes": "25 lb, about 12 in (St. Augustine, Capt. Dominic Anderson); 20 lb for heavy structure, 15 lb gets more bites but more cutoffs; Carolina rig leader 12-18 in (FS Big Sheepshead). Salt Strong: 15-30 lb mono."
+      },
+      {
+       "type": "hook",
+       "label": "Short-shank J hook + fiddler crab",
+       "size": "1/0-2/0",
+       "why": "Small, strong J fits the sheepshead's small mouth; the fiddler is hooked through a back leg hole.",
+       "notes": "1/0 J through a back leg hole of the fiddler (Anderson); 1/0 short-shank for fiddlers, 1/0-2/0 for shrimp (FS). Salt Strong uses a #1 live-bait hook.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": "Trilene knot",
+       "notes": "Salt Strong (Acevedo) ties the hook with a Trilene knot (any snug knot). FS doesn't name a knot."
+      }
+     ]
+    },
+    {
+     "id": "anderson",
+     "label": "St. Augustine (Capt. Anderson, combined)",
+     "for": "Capt. Dominic Anderson (St. Augustine, Florida Sportsman): 15 lb braid, about 12 in of 25 lb fluoro, 1/0 J hook through a back leg hole of the fiddler. The piece doesn't say if he uses a swivel; the swivel is from Florida Sportsman's Carolina rig.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "15 lb",
+       "why": "Sensitive braid feels the sheepshead's light bite, and its lack of stretch sets the hook fast.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "sinker",
+       "label": "Small egg sinker",
+       "size": null,
+       "why": "Just enough weight to reach bottom without spooking fish.",
+       "notes": "Only 'just enough weight to reach bottom'; no ounce given by either source.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "swivel",
+       "label": "Swivel",
+       "size": "Rated at least 25 lb, e.g. SPRO Power Swivel #10 (35 lb)",
+       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom.",
+       "notes": "FS 'Catch More Big Sheepshead' Carolina rig uses sinker-swivel-leader; the St. Augustine piece doesn't say whether a swivel is used. Size not given.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "25 lb",
+       "length": "12 in",
+       "why": "Short, abrasion-resistant leader survives barnacled pilings and keeps the bait close for feeling bites."
+      },
+      {
+       "type": "hook",
+       "label": "Short-shank J hook + fiddler crab",
+       "size": "1/0",
+       "why": "Small, strong J fits the sheepshead's small mouth; the fiddler is hooked through a back leg hole.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": "Trilene knot",
+       "notes": "Salt Strong (Acevedo) ties the hook with a Trilene knot (any snug knot). FS doesn't name a knot."
+      }
+     ]
+    },
+    {
+     "id": "structure",
+     "label": "Heavy structure (Florida Sportsman)",
+     "for": "Florida Sportsman for heavy structure: 20 lb braid, 12-18 in of 20 lb fluoro on a Carolina rig, 1/0 short-shank hook for fiddlers (1/0-2/0 for shrimp).",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "20 lb",
+       "why": "Sensitive braid feels the sheepshead's light bite, and its lack of stretch sets the hook fast.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "sinker",
+       "label": "Small egg sinker",
+       "size": null,
+       "why": "Just enough weight to reach bottom without spooking fish.",
+       "notes": "Only 'just enough weight to reach bottom'; no ounce given by either source.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "swivel",
+       "label": "Swivel",
+       "size": "Rated at least 25 lb, e.g. SPRO Power Swivel #10 (35 lb)",
+       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom.",
+       "notes": "FS 'Catch More Big Sheepshead' Carolina rig uses sinker-swivel-leader; the St. Augustine piece doesn't say whether a swivel is used. Size not given.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "20 lb",
+       "length": "12-18 in",
+       "why": "Short, abrasion-resistant leader survives barnacled pilings and keeps the bait close for feeling bites."
+      },
+      {
+       "type": "hook",
+       "label": "Short-shank J hook + fiddler crab",
+       "size": "1/0",
+       "why": "Small, strong J fits the sheepshead's small mouth; the fiddler is hooked through a back leg hole.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": "Trilene knot",
+       "notes": "Salt Strong (Acevedo) ties the hook with a Trilene knot (any snug knot). FS doesn't name a knot."
+      }
+     ]
+    },
+    {
+     "id": "saltstrong",
+     "label": "Salt Strong (combined)",
+     "for": "Salt Strong: 15-30 lb mono leader and a #1 live-bait hook. It gives no main line or leader length; the swivel is matched from the chart.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": null,
+       "why": "Sensitive braid feels the sheepshead's light bite, and its lack of stretch sets the hook fast.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "sinker",
+       "label": "Small egg sinker",
+       "size": null,
+       "why": "Just enough weight to reach bottom without spooking fish.",
+       "notes": "Only 'just enough weight to reach bottom'; no ounce given by either source.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      },
+      {
+       "type": "swivel",
+       "label": "Swivel",
+       "size": "Rated above 30 lb, e.g. SPRO Power Swivel #10 (35 lb)",
+       "why": "Stops the sinker sliding onto the hook and keeps the bait on a short leader near bottom.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "mono",
+       "label": "Mono leader",
+       "size": "15-30 lb",
+       "length": null,
+       "why": "Short, abrasion-resistant leader survives barnacled pilings and keeps the bait close for feeling bites."
+      },
+      {
+       "type": "hook",
+       "label": "Live-bait hook + fiddler crab",
+       "size": "#1",
+       "why": "Small, strong J fits the sheepshead's small mouth; the fiddler is hooked through a back leg hole.",
+       "whySource": "https://www.floridasportsman.com/editorial/sheepshead-fishing-florida/518996"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "(sinker slides on main line)",
+       "notes": "No tie."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": null,
+       "notes": "Knot not named by sources."
+      },
+      {
+       "type": "knot",
+       "name": "Trilene knot",
+       "notes": "Salt Strong (Acevedo) ties the hook with a Trilene knot (any snug knot). FS doesn't name a knot."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "snook-jupiter-rig",
@@ -6150,7 +7884,133 @@
      "url": "https://coastalanglermag.com/?p=7846"
     }
    ],
-   "verified": "Sport Fishing confirms 30 lb mono, 4-8 oz egg, 150 lb swivel, 30 ft 50 lb shock leader, 2/0 Mustad Octopus/circle, 80-100 ft. Rig list is in the writer's voice. Coastal Angler (Nelson) supports a 20-30 ft fluoro leader."
+   "verified": "Sport Fishing confirms 30 lb mono, 4-8 oz egg, 150 lb swivel, 30 ft 50 lb shock leader, 2/0 Mustad Octopus/circle, 80-100 ft. Rig list is in the writer's voice. Coastal Angler (Nelson) supports a 20-30 ft fluoro leader.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Main line",
+       "size": "30 lb",
+       "why": "30 lb mono stretches a little to cushion a mutton's run on light 40-size reels.",
+       "notes": "Capt. Kevin Rowley (Tight-N-Up Charters, Big Pine Key): 30 lb mono."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "4-8 oz",
+       "why": "Slides so a biting fish takes line without feeling the weight; 4-8 oz holds bottom in 80-100 ft.",
+       "notes": "Slides on the main line above the swivel (Rowley)."
+      },
+      {
+       "type": "swivel",
+       "label": "Barrel swivel",
+       "size": "150 lb class",
+       "why": "Stops the egg sinker above the leader; its 150 lb rating far exceeds the line.",
+       "notes": "Rowley's own spec; stops the egg sinker."
+      },
+      {
+       "type": "mono",
+       "label": "Long shock leader",
+       "size": "50 lb",
+       "length": "30 ft",
+       "why": "Very long leader lets the pilchard swim freely well off the sinker.",
+       "notes": "Rowley article: 30 ft of 50 lb 'shock leader'; material not stated. Nelson (Ft. Pierce): 20-30 ft of 20-30 lb fluoro, 'nearly invisible'.",
+       "whySource": "https://coastalanglermag.com/?p=7846"
+      },
+      {
+       "type": "hook",
+       "label": "Octopus or circle hook + live pilchard",
+       "size": "2/0",
+       "why": "Small hook keeps a live pilchard lively and swimming naturally.",
+       "notes": "Rowley: 2/0 Mustad Octopus or Mustad circle; large live pilchard nose-hooked or through both jaws. Nelson uses a #4 circle with pilchard, greenie, sardine or finger mullet hooked through the lips. Non-stainless J hooks allowed in Atlantic south of 28 N (FWC note on FS page)."
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Sinker slides on main line (no tie)"
+      },
+      {
+       "type": "knot",
+       "name": "Main-line knot to swivel (not specified)",
+       "notes": "Rowley names no knots."
+      },
+      {
+       "type": "knot",
+       "name": "Leader knot to swivel (not specified)"
+      },
+      {
+       "type": "knot",
+       "name": "Hook knot (not specified)"
+      }
+     ]
+    },
+    {
+     "id": "nelson",
+     "label": "Light fluoro (Nelson, combined)",
+     "for": "Nelson (Ft. Pierce): 20-30 ft of 20-30 lb fluoro, 'nearly invisible', and a #4 circle with a pilchard, greenie, sardine or finger mullet hooked through the lips. Main line, sinker and swivel are Rowley's.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Main line",
+       "size": "30 lb",
+       "why": "30 lb mono stretches a little to cushion a mutton's run on light 40-size reels.",
+       "notes": "Capt. Kevin Rowley (Tight-N-Up Charters, Big Pine Key): 30 lb mono."
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "4-8 oz",
+       "why": "Slides so a biting fish takes line without feeling the weight; 4-8 oz holds bottom in 80-100 ft.",
+       "notes": "Slides on the main line above the swivel (Rowley)."
+      },
+      {
+       "type": "swivel",
+       "label": "Barrel swivel",
+       "size": "150 lb class",
+       "why": "Stops the egg sinker above the leader; its 150 lb rating far exceeds the line.",
+       "notes": "Rowley's own spec; stops the egg sinker."
+      },
+      {
+       "type": "fluoro",
+       "label": "Long fluorocarbon leader",
+       "size": "20-30 lb",
+       "length": "20-30 ft",
+       "why": "Very long leader lets the pilchard swim freely well off the sinker.",
+       "whySource": "https://coastalanglermag.com/?p=7846"
+      },
+      {
+       "type": "hook",
+       "label": "Circle hook + live bait",
+       "size": "#4",
+       "why": "Small hook keeps a live pilchard lively and swimming naturally."
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Sinker slides on main line (no tie)"
+      },
+      {
+       "type": "knot",
+       "name": "Main-line knot to swivel (not specified)",
+       "notes": "Rowley names no knots."
+      },
+      {
+       "type": "knot",
+       "name": "Leader knot to swivel (not specified)"
+      },
+      {
+       "type": "knot",
+       "name": "Hook knot (not specified)"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "keys-bonefish-shrimp-stanczyk",
@@ -6247,7 +8107,136 @@
      "url": "https://hooked.tackledirect.com/shrimpin-bonefish"
     }
    ],
-   "verified": "Sport Fishing confirms 12 lb mono, 1/8-1/2 oz egg above swivel, 12-18 in 12-20 lb mono, 2/0 Gamakatsu Offset Worm EWG, tail-first shrimp. TackleDirect (Stanczyk) shows a heavier braid/25 lb fluoro/3/0 version."
+   "verified": "Sport Fishing confirms 12 lb mono, 1/8-1/2 oz egg above swivel, 12-18 in 12-20 lb mono, 2/0 Gamakatsu Offset Worm EWG, tail-first shrimp. TackleDirect (Stanczyk) shows a heavier braid/25 lb fluoro/3/0 version.",
+   "sizes": [
+    {
+     "id": "all",
+     "label": "Full range (all sources)",
+     "for": "Every source's range, as written in the Rig Book.",
+     "parts": [
+      {
+       "type": "mono",
+       "label": "Main line",
+       "size": "12 lb",
+       "why": "Light 12 lb mono keeps the fight sporting; heavier gear takes away the challenge.",
+       "notes": "Capt. Richard Stanczyk (Bud N' Mary's, Islamorada): 12 lb mono on light spinning tackle.",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "1/8-1/2 oz",
+       "why": "Holds the shrimp on the grass/sand edge; slides so the fish runs without feeling weight.",
+       "notes": "Slides above the swivel; heavier as current increases (Stanczyk).",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      },
+      {
+       "type": "swivel",
+       "label": "Small barrel swivel",
+       "size": "Rated at least 20 lb, e.g. Rosco 802 #10 crane (30 lb)",
+       "why": "Stops the egg sinker above the leader and keeps it off the hook.",
+       "notes": "Stanczyk (SF) gives no size; chart fill. TackleDirect's Stanczyk trip used a 50 lb SPRO barrel swivel.",
+       "sizeFrom": "chart"
+      },
+      {
+       "type": "mono",
+       "label": "Short mono leader",
+       "size": "12-20 lb",
+       "length": "12-18 in",
+       "why": "Short leader keeps the shrimp close to the sinker on the bottom edge.",
+       "notes": "Stanczyk."
+      },
+      {
+       "type": "hook",
+       "label": "Offset worm hook + live shrimp",
+       "size": "2/0",
+       "why": "Big enough that bonefish can't swallow it; hidden inside the threaded shrimp.",
+       "notes": "Gamakatsu Offset Worm EWG; a smaller hook can be swallowed. Break off the shrimp's tail and thread it on tail-first so the whole hook is hidden.",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Sinker slides on main line (no tie)"
+      },
+      {
+       "type": "knot",
+       "name": "Swivel knot (not specified)",
+       "notes": "No knots named."
+      },
+      {
+       "type": "knot",
+       "name": "Leader knot to swivel (not specified)"
+      },
+      {
+       "type": "knot",
+       "name": "Hook knot (not specified)"
+      }
+     ]
+    },
+    {
+     "id": "tackledirect",
+     "label": "Braid version (Stanczyk, TackleDirect)",
+     "for": "TackleDirect's trip with Capt. Richard Stanczyk: 30 lb braid, 3/8 oz sinker, 50 lb SPRO barrel swivel, 3 ft of 25 lb fluoro, 3/0 hook.",
+     "parts": [
+      {
+       "type": "braid",
+       "label": "Braided main line",
+       "size": "30 lb",
+       "why": "Light 12 lb mono keeps the fight sporting; heavier gear takes away the challenge.",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      },
+      {
+       "type": "sinker",
+       "label": "Egg sinker",
+       "size": "3/8 oz",
+       "why": "Holds the shrimp on the grass/sand edge; slides so the fish runs without feeling weight.",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      },
+      {
+       "type": "swivel",
+       "label": "Small barrel swivel",
+       "size": "50 lb",
+       "why": "Stops the egg sinker above the leader and keeps it off the hook.",
+       "notes": "TackleDirect: 50 lb SPRO barrel swivel."
+      },
+      {
+       "type": "fluoro",
+       "label": "Fluorocarbon leader",
+       "size": "25 lb",
+       "length": "3 ft",
+       "why": "Short leader keeps the shrimp close to the sinker on the bottom edge."
+      },
+      {
+       "type": "hook",
+       "label": "Offset worm hook + live shrimp",
+       "size": "3/0",
+       "why": "Big enough that bonefish can't swallow it; hidden inside the threaded shrimp.",
+       "whySource": "https://www.sportfishingmag.com/story/howto/fall-favorite-florida-keys-bonefish/"
+      }
+     ],
+     "connections": [
+      {
+       "type": "loop",
+       "name": "Sinker slides on main line (no tie)"
+      },
+      {
+       "type": "knot",
+       "name": "Swivel knot (not specified)",
+       "notes": "No knots named."
+      },
+      {
+       "type": "knot",
+       "name": "Leader knot to swivel (not specified)"
+      },
+      {
+       "type": "knot",
+       "name": "Hook knot (not specified)"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "permit-live-crab-wreck-geraghty",

@@ -224,10 +224,18 @@ def main():
                 ps = [dict(x) for x in r.get('parts') or []]
                 cs = [dict(x) for x in r.get('connections') or []]
                 for k, o in (sz.get('parts') or {}).items():
-                    i = int(k)
+                    i, _, j = k.partition('b')   # "4" = part 4, "4b0" = first part of part 4's branch
+                    i = int(i)
                     if i >= len(ps):
                         sys.exit(f'{w} size {sz["id"]}: no part {i}')
-                    ps[i].update(o)
+                    if j:
+                        br = json.loads(json.dumps(ps[i].get('branch') or {}))
+                        if int(j) >= len(br.get('parts') or []):
+                            sys.exit(f'{w} size {sz["id"]}: no branch part {k}')
+                        br['parts'][int(j)].update(o)
+                        ps[i]['branch'] = br
+                    else:
+                        ps[i].update(o)
                 for k, o in (sz.get('connections') or {}).items():
                     i = int(k)
                     if i >= len(cs):
