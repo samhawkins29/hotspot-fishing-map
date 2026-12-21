@@ -32,6 +32,7 @@ import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
+import { initCards } from './cards.js';
 import { restoreState } from './restore.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
@@ -324,6 +325,7 @@ map.addControl(new maplibregl.ScaleControl({ unit: 'nautical', maxWidth: 160 }),
 let basemap = null;
 let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
+let topSpots = null; // Top spots card API (js/topspots.js)
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 map.on('load', async () => {
@@ -339,7 +341,7 @@ map.on('load', async () => {
     beforeLayerId: 'contours-casing',
     onChange: () => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); },
   });
-  sat.renderControls($('#sat-controls'));
+  sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, {});
   gpx.renderImportButton($('#gpx-slot'));
@@ -403,7 +405,7 @@ map.on('load', async () => {
         },
       });
     } catch (e) { console.warn('inshore hot spots unavailable', e); }
-    initTopSpots(map, {
+    topSpots = initTopSpots(map, {
       extraSpots: () => inshore?.spots || [],
       onExtraChange: (fn) => inshore?.onChange(fn),
       extraHint: () => inshore?.hint() || '',
@@ -573,6 +575,15 @@ $('#maps-menu').addEventListener('input', (e) => {
   settings.basemap.overlay = Number(e.target.value); saveSettings(); syncChart();
 });
 
+// Water temp legend, satellite dates and color range: a fold right under "Sea surface temperature" in Layers.
+// Open by default; tap its header to hide it (remembered on this device).
+const SAT_FOLD_KEY = 'hotspot.layers.satfold.v1';
+const satFold = document.createElement('details');
+satFold.className = 'sat-fold';
+satFold.innerHTML = '<summary><span class="sat-fold-title">Water temp legend and dates</span></summary><div class="sat-fold-body"></div>';
+try { satFold.open = localStorage.getItem(SAT_FOLD_KEY) !== '0'; } catch { satFold.open = true; }
+satFold.addEventListener('toggle', () => { try { localStorage.setItem(SAT_FOLD_KEY, satFold.open ? '1' : '0'); } catch { /* private mode */ } });
+
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
@@ -675,6 +686,7 @@ function buildPanel() {
   const water = sat ? sat.items.map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    ...(it.id === 'sst' ? { attach: satFold } : {}),
     ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
@@ -1047,6 +1059,31 @@ rail = initRail({
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
 document.addEventListener('railpins', () => views.render());
+
+// Card rules (js/cards.js, docs/CARDS.md): only cards that are useful together share the screen.
+initCards({
+  map,
+  topSpots: () => topSpots,
+  route: () => route,
+  closeSheetsExcept(keep) {
+    const k = new Set(keep || []);
+    const shut = (id, fn) => { if (!k.has(id) && document.getElementById(id) && !document.getElementById(id).hidden) fn(); };
+    for (const p of Object.keys(PANELS)) shut(p, () => togglePanel(p, false));
+    shut('views-sheet', () => views.close());
+    shut('ramps-sheet', () => ramps.close());
+    shut('trip-sheet', () => tripPrep.close());
+    shut('guides-sheet', () => guides.close());
+    shut('checklist-sheet', () => checklist.close());
+    shut('floatplan-sheet', () => floatPlan.close());
+    shut('rules-sheet', () => togglePanel('rules-sheet', false));
+    shut('catch-sheet', () => catchLog?.close());
+  },
+  closeTap() {
+    if ($('#info-sheet').hidden) return;
+    togglePanel('info-sheet', false);
+    map.getSource('tap')?.setData(emptyFC);
+  },
+});
 
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {

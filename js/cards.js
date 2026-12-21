@@ -1,0 +1,151 @@
+// Card rules: which cards and sheets may share the screen, so they never pile up on top of each other.
+// Samuel (Dec 21): "Don't allow cards to pile up. Only ones that are useful together should open together."
+// The full table with reasons is in docs/CARDS.md. In short:
+//
+//   Side sheets (Layers, Search, Views, Trip prep, Guides, Boat checklist, Float plan, Best ramp),
+//   the rules sheet and the Fish on! sheet: one at a time. Opening one closes the tap card and folds
+//   Top spots and the route card to their title lines; they come back when the sheet closes.
+//   Tap card + Layers or Search: useful together (switch a layer, tap again to read it), so the tap card
+//   moves beside the panel when there is room (560 px), otherwise the panel closes.
+//   Tap card + Top spots / route card: the two fold to their title lines while the tap card is open and
+//   open again when it closes. Opening either of them yourself closes the tap card.
+//   Top spots + route card: useful together (pick a spot, see the line), so both stay open when they fit
+//   side by side; when they would overlap (phone, upright tablet), opening one folds the other.
+//
+// initCards({ map, topSpots: () => api, route: () => api, closeSheetsExcept(id), closeTap() })
+
+const SIDE = ['layers-panel', 'search-panel', 'views-sheet', 'ramps-sheet', 'trip-sheet', 'guides-sheet', 'checklist-sheet', 'floatplan-sheet'];
+const BOTTOM = ['rules-sheet', 'catch-sheet'];
+const SHEETS = new Set([...SIDE, ...BOTTOM]);
+const BESIDE_OK = new Set(['layers-panel', 'search-panel']); // may stay open beside the tap card
+const TAP = 'info-sheet';
+const BESIDE_MIN = 560; // px of map needed right of a panel for the tap card to sit beside it
+
+export function initCards(opts) {
+  const { map, closeSheetsExcept, closeTap } = opts;
+  const topSpots = () => opts.topSpots?.() || null;
+  const route = () => opts.route?.() || null;
+  const el = (id) => document.getElementById(id);
+  const visible = (id) => { const e = el(id); return !!e && !e.hidden && e.isConnected; };
+  const folded = new Set(); // 'top' / 'route' folded by these rules, to open again later
+
+  function fold(which) {
+    const api = which === 'top' ? topSpots() : route();
+    if (!api?.isOpen) return;
+    if (which === 'top') api.setOpen(false); else api.fold();
+    folded.add(which);
+  }
+  function foldBoth() { fold('top'); fold('route'); }
+  // Nothing that covers them is open any more: open again what we folded.
+  function restore() {
+    if (visible(TAP) || [...SHEETS].some(visible)) return;
+    if (folded.has('top')) topSpots()?.setOpen(true);
+    if (folded.has('route')) route()?.unfold();
+    folded.clear();
+    requestAnimationFrame(() => separate('top-card'));
+  }
+
+  // Top spots and the route card both open: fold the other one if they overlap on this screen.
+  function separate(keep) {
+    const a = el('top-card'), b = el('route-card');
+    if (!a || !b || a.hidden || b.hidden || !topSpots()?.isOpen || !route()?.isOpen) return;
+    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    if (!(r1.left < r2.right && r2.left < r1.right)) return; // side by side: both may stay open
+    if (keep === 'route-card') topSpots().setOpen(false); else route().fold();
+  }
+
+  // Same column (phone, upright tablet): Top spots sits right above the route card, never under it,
+  // so both title lines stay in reach.
+  function stack() {
+    const a = el('top-card'), b = el('route-card');
+    if (!a) return;
+    a.style.bottom = ''; a.style.maxHeight = '';
+    if (!b || b.hidden || a.hidden) return;
+    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    if (!(r1.left < r2.right && r2.left < r1.right) || r1.bottom <= r2.top - 8) return;
+    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    a.style.bottom = `${Math.round(window.innerHeight - r2.top + 8)}px`;
+    a.style.maxHeight = `${Math.max(60, Math.round(r2.top - 8 - topH - 8))}px`;
+  }
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => requestAnimationFrame(stack));
+    const watch = () => ['top-card', 'route-card'].forEach((id) => { const e = el(id); if (e) ro.observe(e); });
+    watch();
+  }
+
+  // The tap card sits beside an open Layers/Search panel when there is room; otherwise the panel closes.
+  function placeTap() {
+    const side = [...BESIDE_OK].find(visible);
+    const body = document.body;
+    if (!visible(TAP) || !side) { body.classList.remove('tap-beside'); return; }
+    const right = el(side).getBoundingClientRect().right;
+    if (window.innerWidth - right >= BESIDE_MIN) {
+      document.documentElement.style.setProperty('--side-w', `${Math.round(right)}px`);
+      body.classList.add('tap-beside');
+    } else {
+      body.classList.remove('tap-beside');
+      closeSheetsExcept(null);
+    }
+  }
+
+  // Keep the tapped spot in sight: if the tap card covers it, slide the map up so the spot sits above the card.
+  function keepTapInView() {
+    const src = map.getSource('tap');
+    const data = src?.serialize?.().data;
+    const c = data?.geometry?.coordinates || data?.features?.[0]?.geometry?.coordinates;
+    const sheet = el(TAP);
+    if (!c || !sheet || sheet.hidden) return;
+    const p = map.project(c);
+    const r = sheet.getBoundingClientRect();
+    if (p.y < r.top - 24 || p.x < r.left - 24 || p.x > r.right + 24) return;
+    const topH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h')) || 0;
+    const target = Math.max(topH + 40, r.top / 2);
+    map.panBy([0, p.y - target], { duration: 350 });
+  }
+
+  function onShown(id) {
+    if (id === TAP) {
+      closeSheetsExcept([...BESIDE_OK]);
+      foldBoth();
+      placeTap();
+      requestAnimationFrame(keepTapInView);
+      return;
+    }
+    if (SHEETS.has(id)) {
+      closeSheetsExcept([id]);
+      if (!BESIDE_OK.has(id) || !visible(TAP)) closeTap();
+      foldBoth();
+      placeTap();
+    }
+  }
+  function onHidden(id) {
+    if (id === TAP || BESIDE_OK.has(id)) placeTap();
+    if (id === TAP || SHEETS.has(id)) restore();
+  }
+
+  // You opened Top spots or the route card yourself
+  document.addEventListener('cardopen', (e) => {
+    const id = e.detail?.id;
+    folded.delete(id === 'top-card' ? 'top' : 'route');
+    if (visible(TAP)) closeTap();
+    requestAnimationFrame(() => separate(id));
+  });
+
+  const last = new Map();
+  new MutationObserver((recs) => {
+    const seen = new Set();
+    for (const r of recs) {
+      const id = r.target.id;
+      if (!id || seen.has(id) || !(id === TAP || SHEETS.has(id))) continue;
+      seen.add(id);
+      const now = !r.target.hidden;
+      if (last.get(id) === now) continue;
+      last.set(id, now);
+      now ? onShown(id) : onHidden(id);
+    }
+    requestAnimationFrame(stack); // top/route cards show and hide as fish and routes change
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+
+  window.addEventListener('resize', () => { placeTap(); separate('route-card'); stack(); });
+  return { separate, placeTap, stack };
+}

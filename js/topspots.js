@@ -183,10 +183,13 @@ export function initTopSpots(map, opts) {
     cardEl.innerHTML = h;
   }
 
+  // You opened the list: tell the card rules (js/cards.js) so cards that would cover it fold away
+  const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'top-card' } }));
+
   cardEl?.addEventListener('click', (e) => {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
-    if (e.target.closest('.ts-show')) { open = true; setHidden(false); return; }
-    if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); return; }
+    if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
+    if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;
     const z = shown.find((s) => s.n === Number(b.dataset.n));
@@ -218,5 +221,10 @@ export function initTopSpots(map, opts) {
   map.on('moveend', () => { if (hotspots.selected.length) pickVisible(); });
   opts.onExtraChange?.(() => { if (hotspots.scoreGrid()) pickVisible(); else renderCard(); });
 
-  return { update, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; } };
+  return {
+    update, show: () => { open = true; setHidden(false); }, hide: () => setHidden(true), get spots() { return shown; },
+    // fold to the title line or open the list again, without closing the card (used by js/cards.js)
+    get isOpen() { return !!cardEl && !cardEl.hidden && open && !hidden; },
+    setOpen(v) { if (open !== !!v) { open = !!v; renderCard(); } },
+  };
 }

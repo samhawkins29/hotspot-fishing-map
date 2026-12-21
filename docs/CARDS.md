@@ -1,0 +1,60 @@
+# Cards: which ones may share the screen
+
+Samuel (Dec 21, 2026): "Don't allow cards to pile up on top of each other. Go through the cards and allow or not
+allow them open together; only ones that are useful together should open together."
+
+All the rules live in one file, `js/cards.js`. It watches each card's `hidden` attribute (plus a `cardopen` event that
+Top spots and the route card send when you open them yourself), so the modules that own the cards only need two small
+hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
+
+## The cards
+
+| Card | Where | What it is |
+|---|---|---|
+| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Guides, Boat checklist, Float plan, Best ramp |
+| Rules sheet | middle | Fishing rules reminder |
+| Fish on! | bottom | Catch log sheet |
+| Tap card | bottom middle | What's at the spot you tapped (`#info-sheet`) |
+| Top spots | bottom left | Best spots list for the fish on the map (folds to its title line, X closes it to a chip) |
+| Route card | bottom right | Trolling route (folds to its one-line header) |
+
+Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
+the age badge isn't a card, so neither is part of these rules.
+
+## Which pairs may be open together
+
+| | Side sheet | Rules / Fish on! | Tap card | Top spots | Route card |
+|---|---|---|---|---|---|
+| **Side sheet** | no, one at a time | no | only Layers or Search, and only with 560 px of map beside the panel (the tap card moves next to it) | folds while the sheet is open | folds while the sheet is open |
+| **Rules / Fish on!** | no | no | no (Fish on! from the tap card replaces it) | folds | folds |
+| **Tap card** | see left | no | | folds while the tap card is open | folds while the tap card is open |
+| **Top spots** | | | opening it yourself closes the tap card | | yes when side by side; when they would overlap (phone, upright tablet), opening one folds the other |
+
+Why these pairs:
+
+- **Layers or Search + tap card:** you switch a layer on and tap again to read it. On a tablet held sideways there is
+  room, so both stay. Upright or on a phone there isn't, so the panel closes.
+- **Top spots + route card:** you pick a spot and see the line through it. On the tablet held sideways they sit in
+  opposite corners. In one column (phone, upright tablet), Top spots sits right above the route card so both title
+  lines stay reachable, and only one is open at a time.
+- **Everything else** covers the map or the same corner, so it's one at a time.
+
+"Folds" means the card shrinks to its title line. Whatever the rules folded opens again on its own when the sheet or tap
+card that covered it closes. A card you folded or closed yourself stays that way.
+
+## Tap card size
+
+The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
+(or the top spot you jumped to), the map slides up so the spot sits above the card.
+
+## Water temp legend
+
+The water temperature legend, the 7-day date chips, Single pass / Cloud-free and the color range (Adjust colors) sit
+in a fold right under **Sea surface temperature** in Layers. The fold is open by default. Tap its header to hide it;
+the app remembers that on the device (`hotspot.layers.satfold.v1`). `js/panel.js` supports this with `item.attach`: a live
+element kept under its row through every redraw.
+
+## Testing
+
+A Playwright walk at 1280x800, 800x1280 and iPhone 15: pick wahoo, open the route card, jump to top spot 1, close the
+tap card, open Layers and tap the map, open Trip prep, the rules and Fish on!, and check what's open after each step.

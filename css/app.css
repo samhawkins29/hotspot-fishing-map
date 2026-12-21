@@ -65,6 +65,12 @@ button { font: inherit; }
   padding: 8px 16px 14px; box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
 }
 .sheet .close-btn { position: sticky; float: right; top: 0; }
+/* Tap card: never taller than about 60% of the screen, so the spot you tapped stays in sight (js/cards.js pans
+   the map up if the card would cover it). Beside an open Layers or Search panel when there is room. */
+#info-sheet { max-height: min(calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)), 60vh); }
+body.tap-beside #info-sheet {
+  left: calc(var(--side-w) + (100% - var(--side-w)) / 2); width: min(40em, calc(100% - var(--side-w) - 16px));
+}
 .sheet h3 { margin: 10px 0 4px; font-size: 1.1rem; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0; }
 .kv dt { color: var(--muted); }

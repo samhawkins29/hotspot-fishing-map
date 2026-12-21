@@ -471,6 +471,8 @@ ${pts}
   }
   // A redraw replaces the card's HTML. While a picker is open or a slider is held, wait: replacing it
   // would close Android Chrome's picker (or drop the drag) before the choice lands.
+  // You opened the card: tell the card rules (js/cards.js) so cards that would cover it fold away
+  const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'route-card' } }));
   let pendingRender = false, holding = false;
   const busy = () => holding || (cardEl && cardEl.contains(document.activeElement) && document.activeElement.matches('.rt-set select'));
   function renderCard(el, force = false) {
@@ -522,9 +524,9 @@ ${pts}
   function onCardClick(e) {
     const btn = e.target.closest('[data-act]');
     const act = btn?.dataset.act;
-    if (act === 'toggle') { s.open = !s.open; renderCard(null, true); }
+    if (act === 'toggle') { s.open = !s.open; renderCard(null, true); if (s.open) announceOpen(); }
     else if (act === 'settings') { s.setOpen = !s.setOpen; renderCard(null, true); }
-    else if (act === 'gear') { const show = !(s.open && s.setOpen); s.open = show || s.open; s.setOpen = show; renderCard(null, true); if (show) cardEl.querySelector('.rt-settings')?.scrollIntoView({ block: 'nearest' }); }
+    else if (act === 'gear') { const show = !(s.open && s.setOpen); s.open = show || s.open; s.setOpen = show; renderCard(null, true); if (show) { cardEl.querySelector('.rt-settings')?.scrollIntoView({ block: 'nearest' }); announceOpen(); } }
     else if (act === 'port') { const v = btn.dataset.v === 'on'; if (v !== s.runout) setAndReplan('runout', v); }
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
@@ -572,13 +574,17 @@ ${pts}
 
   return {
     item, renderCard, schedule,
+    // fold to the one-line header or open again (used by js/cards.js so cards don't pile up)
+    get isOpen() { return !!cardEl && !cardEl.hidden && !!s.open; },
+    fold() { if (s.open) { s.open = false; renderCard(null, true); } },
+    unfold() { if (!s.open) { s.open = true; renderCard(null, true); } },
     refreshSST() { sst = null; if (s.sturns) schedule(); },
     get plan() { return plan; },
     get info() { return lastInfo; },
     gpxText: () => (plan ? gpxText() : null),
     // Tools menu "Save route as GPX": open the route card at its Save buttons (the terms line sits right above them)
     openSave() {
-      s.open = true; save(); renderCard(null, true);
+      s.open = true; save(); renderCard(null, true); announceOpen();
       cardEl?.querySelector('.rt-btns')?.scrollIntoView({ block: 'nearest' });
     },
   };
