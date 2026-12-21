@@ -1,0 +1,446 @@
+{
+ "version": 1,
+ "note": "Plain-language 'what is it, why is it used' text for every part and joint a rig drawing can show (js/rig-art.js). A variant is picked when its 'match' (case-insensitive regex) is found in the part's label. Never put size, bag or season limits here (dev/rig-art-check.mjs fails on them). Sources are ids in 'sources' below.",
+ "sources": {
+  "fwc_basics": { "title": "FWC: Fishing basics (line, leaders, terminal tackle, hooks, bait and lures)", "url": "https://myfwc.com/fishing/basics/" },
+  "fwc_gear": { "title": "FWC: Recreational gear rules (reef fish hooks, dehooking and descending devices)", "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/" },
+  "fwc_sharks": { "title": "FWC: Sharks (circle hooks, cutting device)", "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/" },
+  "fwc_handling": { "title": "FWC: Fish handling and release", "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/" },
+  "fwc_tarpon_gear": { "title": "FWRI: Gear used in Boca Grande Pass (tarpon study)", "url": "https://myfwc.com/research/saltwater/tarpon/catch-release/gear/" },
+  "rig_sizing": { "title": "Rig Book sizing charts: swivel ratings, crimp sleeves and matching rules (data/rig-sizing.json, each row sourced)", "url": "https://github.com/samhawkins29/Rig-Book/blob/main/data/sizing.json" },
+  "fs_top10rigs": { "title": "Florida Sportsman: Top 10 best rigs for Florida fishing", "url": "https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753" },
+  "fs_hs_wahoo": { "title": "Florida Sportsman: High-speed wahoo tactics (NE Florida)", "url": "https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950" },
+  "fs_kite": { "title": "Florida Sportsman: Beginner's guide to kite fishing", "url": "https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546" },
+  "fs_stinger": { "title": "Florida Sportsman: Easy stinger rigs (kingfish)", "url": "https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197" },
+  "fs_sword_day": { "title": "Florida Sportsman: Florida daytime swordfish", "url": "https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335" },
+  "fs_tilefish": { "title": "Florida Sportsman: Targeting golden tilefish", "url": "https://floridasportsman.com/editorial/targeting-golden-tilefish/401888" },
+  "fs_spanish": { "title": "Florida Sportsman: Best Spanish mackerel rigs", "url": "https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265" },
+  "fs_rig_baitfish": { "title": "Florida Sportsman: How to rig live baitfish", "url": "https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095" },
+  "fs_grouper_pros": { "title": "Florida Sportsman: Grouper bottom rigs and baits by the pros", "url": "https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790" },
+  "fs_cobia_jig": { "title": "Florida Sportsman: The jig and switch for cobia", "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296" },
+  "fs_pompano_jigs": { "title": "Florida Sportsman: Pompano fishing with jigs", "url": "https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821" },
+  "ist_mahi": { "title": "In The Spread: Complete mahi-mahi fishing tackle guide", "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168" }
+ },
+ "types": {
+  "braid": {
+   "name": "Braid (main line)",
+   "what": "Fishing line woven from many thin strands of polyethylene. It is much thinner than mono of the same strength and has almost no stretch.",
+   "why": "Thin line sinks faster, cuts through current and lets you feel every bite on the bottom. No stretch means a firm hook-set and better control near structure.",
+   "tip": "Braid is easy to see and slips in many knots, so it is almost always tied to a mono or fluorocarbon leader with a knot made for braid (FG, uni to uni, or a Bimini).",
+   "src": ["fwc_basics"]
+  },
+  "mono": {
+   "name": "Monofilament",
+   "what": "A single strand of nylon line. It stretches, floats or sinks slowly, ties easily and is cheap.",
+   "why": "Mono's stretch works like a shock absorber for hard strikes and head shakes, and it holds knots and crimps well.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "leader|wind-on|shock|bite|trace|snood|dropper|backbone|topshot|top shot", "name": "Mono leader",
+      "what": "A length of heavier monofilament between the main line and the hook or lure.",
+      "why": "The leader takes the rubbing from teeth, gill plates, rocks and wrecks so the main line doesn't break. Heavier mono is stiffer and tougher; lighter mono gets more bites in clear water.",
+      "tip": "Use a leader at least as strong as the main line for toothy or structure fish, and match every swivel and crimp to the leader strength.",
+      "src": ["fwc_basics", "rig_sizing"] },
+    { "match": "main|running|reel", "name": "Mono main line",
+      "what": "Monofilament line on the reel, the line that runs from the rod to the rig.",
+      "why": "Mono's stretch forgives mistakes with drag and hard strikes, and it costs less than braid. It is the classic line for trolling and live bait.",
+      "src": ["fwc_basics"] }
+   ]
+  },
+  "fluoro": {
+   "name": "Fluorocarbon leader",
+   "what": "A single-strand line made of fluorocarbon. It is very hard to see under water, sinks, and resists rubbing better than mono of the same strength.",
+   "why": "Line-shy fish like snapper, tuna and trout bite better on a near-invisible leader, and the hard surface holds up on rocks, barnacles and gill plates.",
+   "tip": "Fluorocarbon is stiff: wet the knot and pull it down slowly so it doesn't burn and weaken.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "main", "name": "Fluorocarbon main line",
+      "what": "Fluorocarbon used as the main line on the reel.",
+      "why": "Used on light spinning gear for very line-shy fish in clear water, where any visible line costs bites.",
+      "src": ["fwc_basics"] }
+   ]
+  },
+  "wire": {
+   "name": "Wire leader",
+   "what": "A short leader of single-strand steel, titanium or multi-strand cable.",
+   "why": "Wahoo, kingfish, mackerel, barracuda and sharks bite through mono and fluorocarbon. Wire stops bite-offs.",
+   "tip": "Wire costs bites from line-shy fish, so keep it as short and light as the fish allow. Single-strand wire is joined with a haywire twist; cable is crimped.",
+   "src": ["fwc_basics", "rig_sizing", "fs_stinger"],
+   "variants": [
+    { "match": "cable|multi|strand cable|surfstrand", "name": "Cable leader",
+      "what": "Multi-strand steel cable, flexible and very strong for its size.",
+      "why": "Cable doesn't kink the way single-strand wire does, so it survives big toothy fish and high-speed trolling.",
+      "tip": "Crimp cable with zinc-plated brass sleeves, not aluminum, to avoid corrosion between metals.",
+      "src": ["rig_sizing", "fs_hs_wahoo"] },
+    { "match": "titanium", "name": "Titanium wire",
+      "what": "Wire made of a nickel-titanium alloy that springs back straight.",
+      "why": "It doesn't kink after a fish, so one leader lasts many bites. Used for kingfish and wahoo drifts and stingers.",
+      "src": ["fwc_basics"] }
+   ]
+  },
+  "lead-core": {
+   "name": "Lead-core line",
+   "what": "Braided line with a soft lead center. The color changes every 10 yards.",
+   "why": "It sinks a bait or lure to a set depth while trolling. Count the colors let out to repeat the depth that got the bite.",
+   "src": ["fwc_basics"]
+  },
+  "bimini-loop": {
+   "name": "Bimini twist (double line)",
+   "what": "A long loop of doubled line held by a twisted section, tied in the end of the main line.",
+   "why": "It keeps close to full line strength, and the double line gives a strong place to tie on a leader or wind-on. It also takes the wear when the fish is near the boat.",
+   "src": ["fs_kite", "fs_hs_wahoo"]
+  },
+  "swivel": {
+   "name": "Barrel swivel",
+   "what": "Two rings joined by a barrel that spins.",
+   "why": "It keeps line twist out of the main line and gives a clean place to join the main line to the leader. It also stops a sliding sinker from riding down onto the hook.",
+   "tip": "Pick a swivel by its lb rating, not its size number, and use a rating higher than the heaviest line tied to it. Size numbers differ between brands.",
+   "src": ["fwc_basics", "rig_sizing"],
+   "variants": [
+    { "match": "ball[- ]?bearing", "name": "Ball-bearing swivel",
+      "what": "A swivel that spins on small ball bearings.",
+      "why": "It keeps turning under heavy load, so a spinning lure, a jig or a deep-drop rig can't twist the line. Welded-ring ball-bearing swivels are much stronger than split-ring ones of the same size.",
+      "tip": "Rated higher than the leader it holds. Black swivels flash less, so fish like wahoo and kings don't hit the swivel.",
+      "src": ["rig_sizing"] },
+    { "match": "black", "name": "Black swivel",
+      "what": "A barrel swivel with a dull black finish.",
+      "why": "A shiny swivel can draw a strike from wahoo, kingfish or mackerel and cut the line. Black doesn't flash.",
+      "src": ["fs_stinger", "rig_sizing"] }
+   ]
+  },
+  "snap-swivel": {
+   "name": "Snap swivel",
+   "what": "A swivel with a safety-pin style snap on one end.",
+   "why": "The snap lets you change a lure, weight or whole leader in seconds, and the swivel keeps twist out of the line.",
+   "tip": "The snap is usually the weakest point. Use a ball-bearing snap swivel rated above the line, and skip snaps where line-shy fish can see them.",
+   "src": ["fwc_basics", "rig_sizing"]
+  },
+  "three-way-swivel": {
+   "name": "Three-way swivel",
+   "what": "A swivel with three rings: one for the main line, one for the weight and one for the hook leader.",
+   "why": "It holds the bait off to the side, away from the main line and the weight, so it tangles less and swims more naturally near the bottom.",
+   "tip": "No standard size chart exists for three-ways: match the rating to the heaviest line tied to it.",
+   "src": ["fs_top10rigs", "rig_sizing"]
+  },
+  "crimp": {
+   "name": "Crimp sleeve",
+   "what": "A small aluminum or brass tube squeezed onto heavy leader to make a loop or hold a hook.",
+   "why": "Knots in very heavy mono or cable are bulky and weak. A crimp holds near full strength from about 80 lb up.",
+   "tip": "Use the smallest sleeve the leader will pass through, crimp a few millimeters in from each end, and don't flatten it so hard that it cuts the leader.",
+   "src": ["rig_sizing"]
+  },
+  "trolling-lead": {
+   "name": "In-line trolling lead",
+   "what": "A heavy torpedo-shaped weight with an eye at each end, put in line between the main line and the leader.",
+   "why": "It holds the lure down 20 to 40 feet at 12 to 18 knots for high-speed wahoo trolling, where a lure on the surface would skip out.",
+   "tip": "A long shock leader between the lead and the lure keeps the lure away from the lead and takes the strike.",
+   "src": ["fs_hs_wahoo"]
+  },
+  "sinker": {
+   "name": "Sinker",
+   "what": "A lead weight that takes the bait down.",
+   "why": "Use the lightest weight that holds bottom (or holds the bait at the depth you want) in the current you have that day.",
+   "src": ["fwc_basics", "fs_top10rigs"],
+   "variants": [
+    { "match": "egg|slid|knocker|barrel sinker", "name": "Egg sinker (sliding)",
+      "what": "An egg-shaped weight with a hole through the middle, so the line slides through it.",
+      "why": "A fish can pick up the bait and swim off without feeling the weight, so it holds on longer. A swivel, bead or the hook stops it from sliding down.",
+      "src": ["fwc_basics", "fs_top10rigs", "fs_grouper_pros"] },
+    { "match": "pyramid", "name": "Pyramid sinker",
+      "what": "A three or four-sided weight that digs into sand.",
+      "why": "It holds a bait in place in waves and current on the beach.",
+      "src": ["fwc_basics"] },
+    { "match": "sputnik|spider|grapnel", "name": "Sputnik (wire-leg) sinker",
+      "what": "A weight with stiff wire legs that dig into the sand and pull free when you reel hard.",
+      "why": "It holds in big surf and current where a pyramid rolls.",
+      "src": ["fs_top10rigs"] },
+    { "match": "bank|teardrop|bell|ball|drop weight|weight", "name": "Bank or ball sinker",
+      "what": "A weight tied at the bottom end of the rig.",
+      "why": "It sits on the bottom and holds the hooks above it at the depth where the fish are. Round and teardrop shapes snag less in rocks.",
+      "src": ["fwc_basics", "fs_top10rigs"] },
+    { "match": "breakaway|break[- ]away", "name": "Breakaway weight",
+      "what": "A heavy weight tied on with light line or held with a release clip.",
+      "why": "It gets a deep-drop bait down fast, then breaks off on the bite or the fight so the fish isn't dragging pounds of lead.",
+      "src": ["fs_sword_day"] },
+    { "match": "split[- ]?shot", "name": "Split shot",
+      "what": "A small round weight split partway through and pinched onto the line.",
+      "why": "Adds just a little weight to get a light bait or lure down, and can be moved or removed in seconds.",
+      "src": ["fwc_basics"] }
+   ]
+  },
+  "bead": {
+   "name": "Bead",
+   "what": "A small plastic or glass bead threaded on the line.",
+   "why": "It cushions the knot so a sliding sinker doesn't hammer and weaken it. Glow and colored beads also add a little attraction.",
+   "src": ["fs_top10rigs"],
+   "variants": [
+    { "match": "glow|lum", "name": "Glow bead",
+      "what": "A bead that glows after you hold it in light.",
+      "why": "Deep water is dark; a glow bead near the hook helps fish find the bait. It also protects the knot.",
+      "src": ["fs_tilefish"] }
+   ]
+  },
+  "dropper-loop": {
+   "name": "Dropper loop",
+   "what": "A loop tied so it stands out from the main line, with a hook (or a hook leader) hung from it.",
+   "why": "It puts several baits at different heights off the bottom without any hardware, which matters on a chicken rig fished for mixed reef fish.",
+   "tip": "Keep droppers shorter than the space between them so the hooks don't wrap each other.",
+   "src": ["fs_top10rigs"]
+  },
+  "hook": {
+   "name": "Hook",
+   "what": "The hook. Sizes run bigger as the number gets smaller (a 1 is bigger than a 6), then bigger again with /0 (a 7/0 is bigger than a 2/0).",
+   "why": "Match the hook to the size of the bait and the fish's mouth: too big hides the bait and kills it, too small pulls out or straightens.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "circle", "name": "Circle hook",
+      "what": "A hook with the point turned in toward the shank.",
+      "why": "It slides to the corner of the mouth and hooks there, so fewer fish are gut-hooked and more survive release. Don't jerk to set it: just reel tight and let the fish hook itself.",
+      "tip": "FWC gear rules call for circle hooks with natural bait for sharks and for reef fish in most Florida waters. Check the FWC gear rules for your fish and area before you go.",
+      "src": ["fwc_basics", "fwc_gear", "fwc_sharks"] },
+    { "match": "treble", "name": "Treble hook",
+      "what": "Three hooks on one shank.",
+      "why": "Used as a stinger behind a bait or on plugs because it hooks fish that bite short. Harder to remove, so it is not for fish you plan to release.",
+      "src": ["fs_stinger", "fwc_basics"] },
+    { "match": "stinger|trailer", "name": "Stinger hook",
+      "what": "A second hook set back in the bait on a short piece of wire.",
+      "why": "Kingfish and wahoo often bite the back half of a bait. The stinger catches the fish that would cut the bait in half and miss the front hook.",
+      "src": ["fs_stinger"] },
+    { "match": "assist", "name": "Assist hook",
+      "what": "A hook on a short loop of cord.",
+      "why": "Hangs free of the jig so a fish can't use the jig's weight to throw it.",
+      "src": ["fs_cobia_jig"] },
+    { "match": "\\bj\\b|j-hook|j hook|octopus|live[- ]bait|short[- ]shank|kahle|long[- ]shank", "name": "J or live-bait hook",
+      "what": "A classic hook with a straight shank and an open point (a live-bait hook has a short shank and a wide gap).",
+      "why": "Hooks fast with a strong set, which matters for fish that strike and run with a lure or a dead bait. A short shank keeps a live bait light and lively.",
+      "tip": "Where the rules call for circle hooks (reef fish and sharks with natural bait), use a circle hook instead.",
+      "src": ["fwc_basics", "fwc_gear", "fs_rig_baitfish"] }
+   ]
+  },
+  "assist-hook": {
+   "name": "Assist hooks",
+   "what": "One or two hooks on short loops of braided cord, hung from the top of a jig.",
+   "why": "Fish strike a jig at the head. Hooks that swing free hold better than a hook fixed in the jig, and tangle the line less.",
+   "src": ["fs_cobia_jig"]
+  },
+  "jig": {
+   "name": "Jig",
+   "what": "A weighted lure that you work up and down.",
+   "why": "It gets down fast and looks like a hurt baitfish when you lift and drop it, which draws reaction strikes from fish that aren't feeding.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "jig ?head|jighead", "name": "Jig head",
+      "what": "A hook molded into a lead head. A soft plastic tail or a piece of bait goes on the hook.",
+      "why": "One small piece gives you weight, hook and lure together. The head weight sets how fast it sinks.",
+      "src": ["fwc_basics"] },
+    { "match": "bucktail", "name": "Bucktail jig",
+      "what": "A lead head with deer hair tied around the hook.",
+      "why": "The hair breathes in the water and looks alive even when fished slowly. Cobia, snook and many reef fish eat it.",
+      "src": ["fs_cobia_jig"] },
+    { "match": "slow[- ]?pitch|flutter|butterfly", "name": "Slow-pitch or flutter jig",
+      "what": "A flat, wide metal jig that flutters and glides as it falls.",
+      "why": "Most strikes come on the fall. The slow flutter keeps it in front of bottom fish longer and triggers reaction strikes.",
+      "src": ["fwc_basics"] },
+    { "match": "speed|diamond|slab|metal|vertical", "name": "Metal (speed or diamond) jig",
+      "what": "A long, narrow metal jig made to sink fast and be ripped up quickly.",
+      "why": "Fast jigging looks like a fleeing baitfish and fires up amberjack, tuna and kings.",
+      "src": ["fwc_basics"] },
+    { "match": "pompano|banana", "name": "Pompano jig",
+      "what": "A small banana-shaped jig, often yellow or pink, with a short teaser of hair or nylon.",
+      "why": "Hopped along the sand, it puffs sand like the sand fleas pompano eat.",
+      "src": ["fs_pompano_jigs"] },
+    { "match": "spoon", "name": "Spoon",
+      "what": "A curved piece of shiny metal with a hook.",
+      "why": "It wobbles and flashes like a baitfish. Weedless spoons slide over grass for reds.",
+      "src": ["fwc_basics"] }
+   ]
+  },
+  "lure": {
+   "name": "Lure",
+   "what": "An artificial bait that looks like food.",
+   "why": "Lures can be trolled fast to cover water, and they don't need live bait.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "skirt|chrome|zacatak|marlin|sea witch|witch|head", "name": "Skirted trolling lure",
+      "what": "A hard head with a soft plastic skirt behind it, trolled on the surface or with a lead.",
+      "why": "The head makes the lure dive, smoke or pop, and the skirt pulses like a squid or baitfish. It covers water fast for wahoo, tuna, mahi and billfish.",
+      "src": ["ist_mahi", "fs_hs_wahoo"] },
+    { "match": "cedar", "name": "Cedar plug",
+      "what": "A plain wooden plug with a lead head.",
+      "why": "A simple, cheap lure that tuna eat very well, trolled far back in the spread.",
+      "src": ["ist_mahi"] },
+    { "match": "plug|popper|topwater|walk|chugger|nomad|dtx|minnow|diving|crank", "name": "Plug (hard bait)",
+      "what": "A hard body lure shaped like a baitfish; many have a lip that makes them dive and wiggle.",
+      "why": "It swims on its own, so it can be trolled or cast and still look alive. Diving plugs reach a set depth.",
+      "src": ["fwc_basics"] },
+    { "match": "tube|surgical", "name": "Tube lure",
+      "what": "A piece of colored surgical tubing with a hook at the tail, trolled or cast.",
+      "why": "It spins and wiggles like an eel or needlefish. Cheap and deadly on barracuda, kings and cobia.",
+      "src": ["fs_spanish"] },
+    { "match": "feather", "name": "Feather lure",
+      "what": "A small lead head with a skirt of feathers.",
+      "why": "Trolled small and fast, it looks like a small baitfish. Classic for blackfin tuna and school mahi.",
+      "src": ["ist_mahi"] },
+    { "match": "teaser|bird", "name": "Teaser or bird",
+      "what": "A splashing piece ahead of the lure, without a hook.",
+      "why": "It splashes and bubbles like a school of bait and pulls fish up to the lure behind it.",
+      "src": ["ist_mahi"] },
+    { "match": "soft|plastic|paddle|shrimp", "name": "Soft plastic",
+      "what": "A soft lure shaped like a shrimp or baitfish, put on a jig head or hook.",
+      "why": "It looks and feels like real food, and the tail swims when you reel it.",
+      "src": ["fwc_basics"] },
+    { "match": "ballyhoo", "name": "Rigged ballyhoo",
+      "what": "A whole ballyhoo rigged on a hook so it swims or skips when trolled, often under a small skirt.",
+      "why": "The classic trolling bait for sailfish, mahi, kings and wahoo. The skirt protects the bait's head and adds color.",
+      "src": ["fs_top10rigs", "ist_mahi"] }
+   ]
+  },
+  "bait": {
+   "name": "Bait",
+   "what": "Natural bait: live or dead fish, crabs, shrimp, squid or cut chunks.",
+   "why": "Fish find food by smell, sound and movement. Natural bait has all three, so it often gets bites when lures don't.",
+   "tip": "Use circle hooks with natural bait where the rules call for them (reef fish and sharks).",
+   "src": ["fwc_basics", "fwc_gear"],
+   "variants": [
+    { "match": "ballyhoo", "name": "Rigged ballyhoo",
+      "what": "A whole ballyhoo rigged on a hook so it swims or skips when trolled.",
+      "why": "The classic trolling bait for sailfish, mahi, kings and wahoo.",
+      "src": ["fs_top10rigs", "ist_mahi"] },
+    { "match": "crab", "name": "Crab",
+      "what": "A live or cut crab.",
+      "why": "Redfish, black drum, sheepshead, permit and tarpon eat crabs. Hook it through the corner of the shell so it lives.",
+      "src": ["fwc_basics"] },
+    { "match": "shrimp", "name": "Shrimp",
+      "what": "A live or dead shrimp.",
+      "why": "Almost everything inshore eats shrimp. Hook it under the horn, away from the dark spot, so it stays alive.",
+      "src": ["fwc_basics"] },
+    { "match": "eel", "name": "Live eel",
+      "what": "A live freshwater eel.",
+      "why": "Eels live a long time on the hook and swim hard. Cobia find them hard to pass up.",
+      "src": ["fs_top10rigs"] },
+    { "match": "squid", "name": "Squid",
+      "what": "A whole rigged squid (or a strip of squid).",
+      "why": "Tough on the hook and full of scent; the main bait for daytime swordfish and many deep-drop fish.",
+      "src": ["fs_sword_day"] },
+    { "match": "chunk|cut", "name": "Cut bait",
+      "what": "Chunks of oily fish like bonito, mullet or sardine.",
+      "why": "Cut bait puts out a scent trail. Good for sharks, drum, tuna in a chunk line and bottom fish.",
+      "src": ["fwc_basics"] },
+    { "match": "pilchard|sardine|goggle|runner|pinfish|herring|live", "name": "Live baitfish",
+      "what": "A live fish such as a pilchard, goggle-eye, blue runner or pinfish.",
+      "why": "Nothing swims like the real thing. Hook it through the nose or back, or bridle it, so it stays lively.",
+      "src": ["fwc_basics", "fs_rig_baitfish"] }
+   ]
+  },
+  "float": {
+   "name": "Float",
+   "what": "A float on the line.",
+   "why": "It holds the bait at a set depth and shows the bite when it goes under.",
+   "src": ["fwc_basics"],
+   "variants": [
+    { "match": "popping|cork", "name": "Popping cork",
+      "what": "A float with beads or weights that clicks and pops when you jerk it.",
+      "why": "The pop sounds like fish feeding at the surface and calls trout and reds to the bait hanging below.",
+      "src": ["fwc_basics"] },
+    { "match": "balloon", "name": "Balloon",
+      "what": "A small party balloon tied on as a float.",
+      "why": "It holds a live bait up in the water and drifts it away from the boat; it pops free on the strike.",
+      "src": ["fs_kite"] }
+   ]
+  },
+  "release-clip": {
+   "name": "Release clip",
+   "what": "A clip that holds the line and lets go when a fish pulls.",
+   "why": "It holds the line on a kite, outrigger or downrigger, or holds a breakaway weight, then lets go on the strike so the fish fights straight to the rod.",
+   "src": ["fs_kite"],
+   "variants": [
+    { "match": "kite", "name": "Kite release clip",
+      "what": "A clip on the kite line that holds the fishing line.",
+      "why": "The kite holds the bait at the surface far from the boat with no line in the water. When a fish eats, the line pops out and you fight the fish straight from the rod.",
+      "src": ["fs_kite"] }
+   ]
+  },
+  "light": {
+   "name": "Deep-drop light",
+   "what": "A small waterproof LED or strobe on the line above the hooks.",
+   "why": "It is dark at deep-drop depths. The light helps fish like tilefish, snowy grouper and swordfish find the bait.",
+   "src": ["fs_tilefish", "fs_sword_day"]
+  },
+  "sabiki": {
+   "name": "Sabiki",
+   "what": "A string of six or more tiny hooks dressed with flashy skin or fish skin, with a weight on the bottom.",
+   "why": "Jigged up and down in a bait school it catches several baitfish at once: the easiest way to fill the livewell.",
+   "src": ["fs_rig_baitfish"]
+  }
+ },
+ "joins": {
+  "knot": {
+   "name": "Knot",
+   "what": "A knot joining this part to the one above.",
+   "why": "A good knot keeps most of the line's strength. Wet it and pull it down slowly and evenly.",
+   "src": ["fwc_basics"]
+  },
+  "loop": {
+   "name": "Loop or slide",
+   "what": "A loop, or the line simply threaded through this part.",
+   "why": "Loops let a lure swing freely; threading lets a sinker or bead slide.",
+   "src": ["fwc_basics"]
+  },
+  "crimp": {
+   "name": "Crimp",
+   "what": "A crimp sleeve squeezed around heavy leader or cable.",
+   "why": "In heavy leader and cable a crimp holds better than a knot.",
+   "tip": "Use the smallest sleeve the leader will pass through and match the crimper to the sleeve.",
+   "src": ["rig_sizing"]
+  },
+  "clip": {
+   "name": "Snap or clip",
+   "what": "Snapped or clipped on.",
+   "why": "Lets you change this part quickly.",
+   "src": ["fwc_basics"]
+  },
+  "named": [
+   { "match": "bimini", "name": "Bimini twist",
+     "what": "A long doubled loop held by a row of twists.",
+     "why": "Keeps nearly full line strength and gives a double line to tie the leader to.", "src": ["fs_kite"] },
+   { "match": "\\bfg\\b", "name": "FG knot",
+     "what": "A slim knot that wraps braid around the leader many times.",
+     "why": "The thinnest, strongest way to join braid to a leader; it slides through the rod guides when casting.", "src": ["fwc_basics"] },
+   { "match": "double uni|uni to uni|uni-to-uni", "name": "Double uni knot",
+     "what": "Two uni knots, one in each line, pulled together.",
+     "why": "An easy way to join braid to a leader or two lines of different sizes.", "src": ["fwc_basics"] },
+   { "match": "uni", "name": "Uni knot",
+     "what": "A simple wrapped knot that works with braid, mono and fluorocarbon.",
+     "why": "One knot that works for almost everything; FWC names it as a good knot for braid.", "src": ["fwc_basics"] },
+   { "match": "palomar", "name": "Palomar knot",
+     "what": "A knot tied with the line doubled through the eye.",
+     "why": "Very strong and simple, and holds well in braid.", "src": ["fwc_basics"] },
+   { "match": "clinch", "name": "Improved clinch knot",
+     "what": "A knot wrapped around the line and tucked back through.",
+     "why": "Quick to tie for hooks and swivels in light to medium mono.", "src": ["fwc_basics"] },
+   { "match": "albright|slim beauty", "name": "Albright knot",
+     "what": "A knot that wraps the lighter line around a folded loop of heavier line.",
+     "why": "Joins lines of very different sizes, or mono to wire.", "src": ["fwc_basics"] },
+   { "match": "haywire", "name": "Haywire twist",
+     "what": "Single-strand wire twisted around itself, then wrapped tight.",
+     "why": "The only safe way to join single-strand wire. Wire is not crimped.", "src": ["rig_sizing", "fs_stinger"] },
+   { "match": "non[- ]slip|kreh|perfection|loop knot", "name": "Loop knot",
+     "what": "A knot that leaves a small fixed loop at the lure or hook.",
+     "why": "The lure swings freely on the loop, so it swims better than on a tight knot.", "src": ["fwc_basics"] },
+   { "match": "dropper", "name": "Dropper loop knot",
+     "what": "A knot that makes a loop standing out from the line.",
+     "why": "Hangs a hook off the main line without any hardware.", "src": ["fs_top10rigs"] },
+   { "match": "surgeon", "name": "Surgeon's loop",
+     "what": "A quick loop made by tying an overhand knot twice in doubled line.",
+     "why": "A fast loop for hanging a sinker you may need to change.", "src": ["fwc_basics"] },
+   { "match": "snell", "name": "Snell knot",
+     "what": "Line wrapped around the hook shank.",
+     "why": "Pulls the hook straight in line with the leader. Good with circle hooks.", "src": ["fwc_basics"] },
+   { "match": "crimp", "name": "Crimp",
+     "what": "A crimp sleeve squeezed around heavy leader or cable.",
+     "why": "In heavy leader and cable a crimp holds better than a knot.", "src": ["rig_sizing"] },
+   { "match": "thread|slide|sliding", "name": "Threaded on",
+     "what": "The line runs through this part, so it slides.",
+     "why": "A sliding sinker or bead lets a fish take the bait without feeling the weight.", "src": ["fs_top10rigs"] }
+  ]
+ }
+}
