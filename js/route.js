@@ -488,7 +488,7 @@ ${pts}
     pendingRender = false;
     cardEl.hidden = !s.on || hiddenForFish;
     const summary = plan && plan.stops > 1
-      ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> · ${plan.stops} stops`
+      ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stops`
       : plan && plan.stops === 1 ? '1 spot, no line' : '<span class="muted">No route</span>';
     const ri = s.runout ? plan?.runIn : null;
     const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';

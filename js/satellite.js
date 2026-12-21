@@ -414,18 +414,13 @@ export function initSatellite(map, opts = {}) {
     return '';
   }
   let badgeInfoOpen = false;
-  // Phone-width label: "SST 8 h · gaps 3d" instead of a cut-off "SST: Latest ..."
-  function shortBadge(t) {
-    return t.replace('SST: Latest hourly · ', 'SST ').replace(/ old/g, '').replace(/ h\b/g, 'h').replace(/ days?/g, 'd')
-      .replace('Chlorophyll: ', 'Chl ').replace('Weedlines: ', 'Weed: ').replace(/ {3}\| {3}/g, ' | ');
-  }
   function renderBadges() {
     const t = badgeText();
     const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
     if (!info) badgeInfoOpen = false;
     for (const el of badges) {
       el.hidden = !t;
-      el.innerHTML = `<span class="sat-badge-text sat-badge-long">${esc(t)}</span><span class="sat-badge-text sat-badge-short" aria-hidden="true">${esc(shortBadge(t))}</span>${info
+      el.innerHTML = `<span class="sat-badge-text">${esc(t)}</span>${info
         ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
         ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
       el.querySelector('.sat-badge-more')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
