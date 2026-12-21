@@ -66,11 +66,11 @@ in them.
 
 Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) (repo `samhawkins29/Rig-Book`, a rig diagram app for
 Meta Ray-Ban Display glasses, phone and iPad) is the source of truth for these rigs. `tools/import_rigbook.py` copies
-it into `data/rigbook.json` and wraps its drawing code (`js/symbols.js` + `js/diagram.js`) as `js/rigbook-diagram.js`.
-Re-run it whenever the Rig Book changes:
+it into `data/rigbook.json` (with each part's "why" note and its source link) and copies its sourced swivel and
+crimp-sleeve charts to `data/rig-sizing.json`. Re-run it whenever the Rig Book changes:
 
 ```
-python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mjs
+python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mjs && node dev/rig-art-check.mjs
 ```
 
 - **Which rigs:** rigs whose Rig Book regions include `gulf`, `south-atlantic` or `florida-keys`, plus Samuel's own
@@ -84,15 +84,48 @@ python3 -I tools/import_rigbook.py /path/to/Rig-Book && node dev/tackle-check.mj
   plus kings, blackfin and cobia. A rig still marked `guessed_fish` says so on its card.
 - **What shows:** under each fish, "From the Rig Book" lists up to 3 rigs (`rigBookFor()` in the engine): Samuel's own
   first, then rigs where this fish is the main target, popular before captain before advanced. Each card has the Rig
-  Book drawing (on a dark panel, the Rig Book's own part colors, `--rig-*` tokens in `css/theme.css`), the parts top to
-  bottom with sizes ("not set" where the Rig Book has no value yet), the knots, who it's from, notes, where sources
+  tappable drawing (see "Rig drawings you can tap" below) with each part's size beside it (blank where the Rig Book has
+  no value yet), the knots, who it's from, notes, where sources
   differ, sources, and a **Step through in Rig Book** link. Print gets one line per rig with the known sizes. The pack
   list includes them.
 - **Trust:** Rig Book rigs are Samuel's own curated content, so they are not graded like community tips. Researched rigs
   keep their source links and "sources differ" notes; captains get the no-endorsement line.
-- **Left out:** per-part notes and the Rig Book's fish photos (keeps the rundown short and offline). Sentences with
+- **Left out:** the Rig Book's fish photos (keeps the rundown offline). Per-part notes show only in the tap card. Sentences with
   size, bag or season limits are dropped on import (limits come only from `data/fish-rules.json`); the check also
   scans `data/rigbook.json` for limit text.
+
+## Rig drawings you can tap
+
+Every rig, the trip prep rigs in `data/tackle.json` and the Rig Book rigs, is drawn by `js/rig-art.js` (styles
+`css/rig-art.css`, colors `--ra-*` in `css/theme.css` for Day, Night and Sunlight). The line runs top (rod end) to
+bottom with each part's name and size beside it; droppers hang off to the side. Hooks and weights are drawn bigger or
+smaller with the size, and line gets thicker with its pound test, so changing the size changes the picture.
+
+- **Tap a part or a knot** (the whole row is the tap target, 48 px or more): a card under the drawing (beside it on
+  the tablet) says what it is, why it's used, a tip, how it's joined to the part above, and its sources. Rig Book
+  parts also show the Rig Book's own "why it's on this rig" note with its source. Part above / Part below step
+  through the rig; tap the part again or the X to close. Keyboard: Tab to a part, Enter.
+- **The text** lives in `data/rig-parts.json`: one entry per part type with variants picked from the part's label
+  (an egg sinker, pyramid or bank sinker; a circle, J, treble or stinger hook; a jig head, bucktail or slow pitch jig;
+  skirted lure, plug, tube...), plus knots, crimps, loops and clips and named knots (Bimini, FG, uni, Palomar,
+  haywire...). Each cites FWC's fishing basics and gear pages, Florida Sportsman, In The Spread or the Rig Book's
+  sizing charts. No limits ever go in it.
+- **Size drop-down:** rigs with size options show "Size [Light ▾]" above the drawing. Each option is a whole matched
+  set (`sizes[n].art`): main line, sinker, swivel, leader, hook and crimp together, in the order they sit on the line.
+  Picking one saves it for that fish (as before) and redraws the rig.
+- **Trip prep rigs' drawings** (`art` on each rig, or on each size) were added by
+  `tools/rig_art_2026_12/add_rig_art.py` (applied once; edit `data/tackle.json` directly from now on). Every number
+  in a drawing must appear in that rig's sourced parts text. Swivels with no rating in the source get the smallest
+  swivel in the Rig Book's chart rated at or above the heaviest line tied to them, and crimps get the smallest
+  charted sleeve for the leader; both are marked "matched from chart" on the card. Knots are only named where the
+  source names them.
+- **The check** `node dev/rig-art-check.mjs` draws all 87 drawings and fails on: a part with no explanation, numbers
+  not in the source, a swivel rated under the line tied to it, a crimp sleeve not charted for its leader, a crimp on
+  single-strand wire, parts out of order (anything but bait or a stinger below a hook, a bank sinker or swivel not at
+  the end, a sliding sinker with nothing below it, main line not at the top), a light-to-heavy size ladder that steps
+  down in hook or leader, or limit text. Rig Book rigs are Samuel's curated copy, so a mismatch there is printed as
+  "RIG BOOK ..." to fix in the Rig Book, not a failure. Dev page: `dev/rig-art.html` shows every drawing with a theme
+  switch.
 
 ## How-to guides
 
@@ -126,7 +159,8 @@ trip date. A saved trip older than today is ignored and the planner starts on to
 ## Known gaps
 
 - No weather or sea forecast in the rundown (no offline source); the night-before list says to check it.
-- Knots are named but not illustrated here. The Rig Book has step-by-step knot drawings (`data/knots.json`
+- Rig Book rigs have no size options yet; only the 7 trip prep rigs with sources for several sizes do.
+- Knots are named and explained in the tap card but not illustrated here. The Rig Book has step-by-step knot drawings (`data/knots.json`
   there); "Step through in Rig Book" reaches them.
 - Tackle is not yet split by region beyond the trolling library and technique notes (for example Panhandle vs Keys
   grouper leaders). Add `regions` notes on a fish when a source shows a real difference.
