@@ -10,9 +10,10 @@ gis.myfwc.com/hosting/rest/services/Open_Data/West_Florida_Shelf_Benthic_Habitat
 reached data/hardbottom.json. 4,958 polygons, 27.16-28.34 N, Pinellas to Sarasota nearshore.
 
 What it does:
-- data/hardbottom.json: appends every polygon (simplified to about 10 m, coordinates rounded to 5 decimals),
+- data/hardbottom.json: appends every polygon (coordinates rounded to 5 decimals; a 10 m simplify barely changes the
+  server copy, which FWC already generalized to about 20 m),
   with area, grid depth and distance from shore like the other polygons.
-- data/structures.json: adds one "Mapped live bottom" point per 2 km square that has polygons (center of the biggest polygon, total area), only 1 nm or more from shore, the same rule the
+- data/structures.json: adds one "Mapped live bottom" point per 2 km square that has polygons (a point on the biggest polygon, total area), only 1 nm or more from shore, the same rule the
   build used for other mapped hardbottom. These feed hot spot scoring as mapped_hardbottom.
 Refuses to run twice.
 """
@@ -59,6 +60,31 @@ def round_ring(ring):
     return out if len(out) >= 4 else None
 
 
+def inside(pt, poly):
+    """Even-odd test: pt inside the outer ring and not in a hole."""
+    x, y = pt; c = False
+    for ring in poly:
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+
+
+def point_on(poly):
+    """A point on the patch itself: the vertex average if it falls inside, else the inside point of a
+    fine grid over the patch that is closest to that average (curved or holed patches)."""
+    ring = poly[0][:-1]
+    cx = sum(q[0] for q in ring) / len(ring); cy = sum(q[1] for q in ring) / len(ring)
+    if inside((cx, cy), poly): return cx, cy
+    xs = [q[0] for q in ring]; ys = [q[1] for q in ring]; best = None; N = 40
+    for i in range(N + 1):
+        for j in range(N + 1):
+            q = (min(xs) + (max(xs) - min(xs)) * (i + 0.5) / (N + 1), min(ys) + (max(ys) - min(ys)) * (j + 0.5) / (N + 1))
+            if inside(q, poly):
+                d = (q[0] - cx) ** 2 + (q[1] - cy) ** 2
+                if best is None or d < best[0]: best = (d, q)
+    return best[1] if best else (ring[0][0], ring[0][1])
+
+
 def dm(v, pos, neg):
     h = pos if v >= 0 else neg; v = abs(v); d = int(v); m = (v - d) * 60
     return f"{d}\u00b0 {m:06.3f}' {h}"
@@ -100,6 +126,8 @@ def main():
     hb, st = json.loads(hb_path.read_text()), json.loads(st_path.read_text())
     if any(f['properties'].get('dataset') in (DATASET_SHORT,) or DATASET_TAG in str(f['properties'].get('dataset')) for f in hb['features']):
         sys.exit('data/hardbottom.json already has West Florida Shelf polygons; not adding twice.')
+    if any(f['properties'].get('name') == 'Mapped live bottom' for f in st['features']):
+        sys.exit('data/structures.json already has Mapped live bottom points; not adding twice.')
     g = DepthGrid()
 
     polys_out, centers = [], []
@@ -110,8 +138,8 @@ def main():
         polys = [pp for pp in polys if pp]
         if not polys: continue
         A = sum(ring_area_km2(pp[0]) for pp in polys)
-        big = max(polys, key=lambda pp: ring_area_km2(pp[0]))[0]
-        clat = sum(q[1] for q in big[:-1]) / (len(big) - 1); clon = sum(q[0] for q in big[:-1]) / (len(big) - 1)
+        big = max(polys, key=lambda pp: ring_area_km2(pp[0]))
+        clon, clat = point_on(big)
         depth = g.depth(clon, clat); dist = g.dist_shore_nm(clon, clat)
         geom_out = {'type': 'Polygon', 'coordinates': polys[0]} if len(polys) == 1 else {'type': 'MultiPolygon', 'coordinates': polys}
         mapped = (p.get('mapped') or '')[-4:]   # survey date, e.g. "May 08, 2015" -> "2015"
@@ -138,8 +166,8 @@ def main():
         A = sum(centers[i][2] for i in members); high = sum(1 for i in members if centers[i][3])
         n = len(members)
         hi = f"{'It is' if n == 1 else ('1 of them is' if high == 1 else f'{high} of them are')} high-cover pavement. " if high else ''
-        where = ('Point is the center of the patch. ' if n == 1 else
-                 f'Point is the center of the biggest patch; the rest lie in the same {CLUSTER_KM:.0f} km square. ')
+        where = ('Point is on the patch. ' if n == 1 else
+                 f'Point is on the biggest patch; the rest lie in the same {CLUSTER_KM:.0f} km square. ')
         desc = (f"{n} patch{'es' if n != 1 else ''} of live bottom (flat rock pavement), about {A:.2f} km2 in all, "
                 f"mapped from satellite images and checked by divers (FWC-FWRI / NSU, image dates 2011-2016). "
                 f"{hi}{where}Fish the edges and any relief you find on the sounder.")

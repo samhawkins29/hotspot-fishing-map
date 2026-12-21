@@ -62,6 +62,18 @@
    "small_boats": true,
    "source": "https://floridadep.gov/rcp/nerr-gtm/content/visit-us",
    "note": "FWC inventory names it 'Lake Access Ramp (10 HP Max)' on Guana Lake; the routing grid can't see the dam, so it was sending boats from the lake to the ocean. Kept on purpose for lake (inshore) fishing (Samuel, Dec 21)."
+  },
+  {
+   "fwc_id": "SJ00627RQ",
+   "name": "GTM Guana River Dam Recreation Area - River Access Ramp",
+   "near_box": [
+    -81.4,
+    29.8,
+    -81.2,
+    30.022
+   ],
+   "source": "https://floridadep.gov/rcp/nerr-gtm/content/visit-us",
+   "note": "River side of the Guana River dam: Guana Lake (north of the dam) can't be reached by boat from here, so lake spots are left out of this ramp's nearby water."
   }
  ]
 }
