@@ -19,7 +19,7 @@ export function showSafetyNote({ force = false } = {}) {
   if (document.querySelector('.safety-wrap')) return;
   const wrap = document.createElement('div');
   wrap.className = 'safety-wrap';
-  wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title">
+  wrap.innerHTML = `<div class="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title" tabindex="-1">
     <h2 id="safety-title">Before you head out</h2>
     <ul>
       <li>Check the marine forecast and seas, and turn back if it builds.</li>
@@ -42,5 +42,9 @@ export function showSafetyNote({ force = false } = {}) {
     wrap.remove();
   };
   wrap.querySelector('.safety-ok').addEventListener('click', close);
-  wrap.querySelector('.safety-ok').focus();
+  // Focus the dialog itself, not "I agree": focusing the button scrolled a phone straight to the bottom,
+  // past the title and the safety list (iPhone back-check, Dec 21). Start at the top.
+  const dlg = wrap.querySelector('.safety');
+  dlg.focus({ preventScroll: true });
+  wrap.scrollTop = 0; dlg.scrollTop = 0;
 }

@@ -24,7 +24,7 @@ import { conditionsFor, distNM } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
-import { mountThemeSwitch, getTheme } from './theme.js';
+import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
@@ -43,6 +43,9 @@ showSafetyNote();
 const START_CENTER = [-81.4, 30.4]; // Mayport
 // Bounds centered on Mayport, wide enough to reach the Gulf Stream.
 const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
+// Upright tablet (taller than wide): fit Mayport out to the Gulf Stream by width, coast to the west wall,
+// instead of the landscape box that zoomed out to Hilton Head - Daytona (Samuel's back-check, Dec 21)
+const START_BOUNDS_UPRIGHT = [[-81.6, 30.05], [-79.7, 30.75]];
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
 
 const CHART_WMS =
@@ -192,7 +195,9 @@ const glyphsUrl = new URL('.', document.baseURI).href + 'vendor/fonts/{fontstack
 
 const map = new maplibregl.Map({
   container: 'map',
-  bounds: START_BOUNDS,
+  ...(window.innerHeight > window.innerWidth * 1.15 && window.innerWidth >= 700
+    ? { bounds: START_BOUNDS_UPRIGHT, fitBoundsOptions: { padding: { left: 90, right: 10, top: 10, bottom: 10 } } } // clear of the rail
+    : { bounds: START_BOUNDS }),
   maxBounds: [[-100, 15], [-65, 40]],
   minZoom: 4,
   maxZoom: 17,
@@ -345,6 +350,8 @@ map.on('load', async () => {
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
   if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  const gr = $('#gpx-slot .gpx-remove');
+  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove waypoints'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
@@ -377,7 +384,7 @@ map.on('load', async () => {
         };
       },
     });
-    hotspots.onChange(() => route?.schedule());
+    hotspots.onChange(() => { route?.schedule(); syncQuick(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
     hotspots.onChange(dimSat); dimSat();
@@ -437,6 +444,7 @@ function initBreaksAndRoute() {
     getHotspots: () => hotspots,
     getMyPosition: () => myPosition,
     getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
+    onState: () => syncQuick(),
   });
   route.renderCard($('#route-card'));
   syncQuick();
@@ -583,8 +591,16 @@ function satItem(it, extra = {}) {
 // Tools menu rows for the trolling breaks and the trolling route; a dot on Tools when something in it is on
 function syncQuick() {
   $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
-  $('#btn-route').setAttribute('aria-pressed', String(!!route?.item.on));
-  $('#btn-savegpx').disabled = !route?.item.on;
+  // the route row reads ON only when a line can show; on a fresh start with no fish it says so instead
+  const routeShows = !!route?.showing;
+  $('#btn-route').setAttribute('aria-pressed', String(routeShows));
+  const rh = $('#route-row-hint');
+  if (rh) {
+    const waiting = !!route?.item.on && !routeShows && !!hotspots;
+    rh.hidden = !waiting;
+    rh.textContent = !waiting ? '' : hotspots.selected.length ? 'Pick a trolled fish (wahoo, mahi, tuna, kings), or tap for wahoo' : 'Pick a fish first, or tap for wahoo';
+  }
+  $('#btn-savegpx').disabled = !routeShows;
   const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
   $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
   $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
@@ -611,8 +627,8 @@ async function setRouteTool(on, { pickFish = true } = {}) {
   if (on) {
     const before = viewState();
     route.item.setOn(true);
-    // the route follows the hot spots, so pick wahoo if no fish is picked yet
-    if (pickFish && hotspots && !hotspots.selected.length) {
+    // the route follows the hot spots, so pick wahoo if no trolled fish is showing yet
+    if (pickFish && hotspots && !(hotspots.item.on && hotspots.selected.some((id) => hotspots.isTrolled?.(id) ?? true))) {
       hotspots.toggleSpecies('wahoo', true);
       if (!hotspots.item.on) hotspots.item.setOn(true);
       buildPanel();
@@ -631,7 +647,8 @@ async function setRouteTool(on, { pickFish = true } = {}) {
   panel?.updateItem('route', { on: route.item.on });
   syncQuick();
 }
-$('#btn-route').addEventListener('click', () => setRouteTool(!route?.item.on));
+// "on" but waiting for a fish counts as off here: tapping it picks wahoo and draws the line
+$('#btn-route').addEventListener('click', () => setRouteTool(!route?.showing));
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Season dot for a 0..1 season weight: "good time to fish", not legal open season.
@@ -681,7 +698,7 @@ function buildPanel() {
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A trolling break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
+    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
@@ -1017,7 +1034,7 @@ function railTools() {
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
       const txt = b.querySelector('.tm-txt');
       const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
-      return { id: b.id, label, icon: ico, on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
+      return { id: b.id, label, icon: ico, keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
     });
 }
 rail = initRail({
@@ -1043,6 +1060,15 @@ rail = initRail({
     showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
   },
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
+  showingFish: () => (hotspots?.item.on ? hotspots.selected : []),
+  fishName: (id) => hotspots?.speciesName(id) || id,
+  switchFish: async (id) => {
+    if (!hotspots) return;
+    await hotspots.setSelected([id]);
+    hotspots.item.setOn(true);
+    buildPanel();
+    syncQuick();
+  },
 });
 // fish and layer switches in the Layers panel light up their pinned rail icons
 $('#layer-list').addEventListener('change', () => setTimeout(() => rail.renderPins(), 0));
@@ -1079,6 +1105,8 @@ $('#btn-rules').addEventListener('click', async () => {
 // Day / Night / Sunlight look (js/theme.js, css/theme.css). The switch sits in Settings (#theme-slot);
 // the map follows through js/map-theme.js. These entries are the map layers built with app.js helpers.
 mountThemeSwitch();
+// Auto Night: Night look after sunset at the map center, Day after sunrise (when the chosen look is Day)
+startAutoNight(() => { const c = map.getCenter(); return { lat: c.lat, lon: c.lng }; });
 document.addEventListener('themechange', () => { if (panel) buildPanel(); }); // legends follow the theme
 function appMapTheme() {
   const T = (day, night, sun = day) => ({ day, night, sun });
@@ -1318,10 +1346,13 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
     </dl>`;
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
-  if (wpt) html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
-  if (myPosition) {
-    const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at);
-    html += `<p class="small muted">From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg)).padStart(3, '0')}°T</p>`;
+  const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
+  if (wpt) {
+    html += `<h3>📍 ${esc(wpt.properties.name || 'Waypoint')}</h3>${wpt.properties.desc ? `<p class="small">${esc(wpt.properties.desc)}</p>` : ''}`;
+    // a waypoint card always says how far it is, or how to get that
+    html += myPosition ? `<p class="wpt-from"><strong>${fromYou()}</strong></p>` : '<p class="small muted wpt-from">Turn on GPS for distance (tap the position box, top right).</p>';
+  } else if (myPosition) {
+    html += `<p class="small muted">${fromYou()}</p>`;
   }
   if (brk && breaks) html += breaks.describe(brk.properties, at);
   if (gs && gulfStream) html += gulfStream.describe(gs, at);

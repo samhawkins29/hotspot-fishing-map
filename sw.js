@@ -58,6 +58,7 @@ const SHELL_FILES = [
   'css/rail.css',
   'css/theme.css',
   'js/theme.js',
+  'js/sun.js',
   'js/theme-boot.js',
   'js/map-theme.js',
   'js/icons.js',

@@ -7,17 +7,27 @@
 }
 .rt-head { display: flex; gap: 6px; align-items: stretch; }
 .rt-toggle {
-  flex: 1; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
-  font-size: 1rem; cursor: pointer; padding: 0 6px; font-variant-numeric: tabular-nums;
+  flex: 1; min-width: 0; min-height: var(--touch); text-align: left; border: none; background: transparent; color: inherit;
+  font-size: 1rem; cursor: pointer; padding: 2px 6px; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 4px;
 }
-.rt-toggle::after { content: ' ▴'; color: var(--muted); }
-.rt-toggle[aria-expanded="false"]::after { content: ' ▾'; }
+/* title wraps instead of cutting off ("Route 24.7 nm li..."): name and length on top, stops under it */
+.rt-title { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.rt-title small { font-size: .82rem; color: var(--muted); font-weight: var(--weight-body); }
+.rt-replan {
+  display: block; width: calc(100% - 12px); margin: 2px 6px 6px; min-height: var(--touch); padding: 0 14px;
+  border: var(--border-w) solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-fg);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.rt-replan:focus-visible { outline: none; box-shadow: var(--focus); }
+.rt-toggle::after { content: '▴'; color: var(--muted); flex: none; margin-left: auto; }
+.rt-toggle[aria-expanded="false"]::after { content: '▾'; }
 .rt-gpx {
-  min-height: var(--touch); min-width: 84px; border-radius: var(--radius); border: 2px solid var(--route-line);
+  flex: none; min-height: var(--touch); min-width: 76px; padding: 0 8px; border-radius: var(--radius); border: 2px solid var(--route-line);
   background: var(--route-bg); color: var(--route-fg); /* route cyan, same as the line on the map */ font-weight: 700; cursor: pointer;
 }
 .rt-gear {
-  position: relative; min-height: var(--touch); min-width: var(--touch); border-radius: var(--radius);
+  position: relative; flex: none; min-height: var(--touch); min-width: var(--touch); border-radius: var(--radius);
   border: var(--border-w) solid var(--border-strong); background: transparent; color: inherit; font-size: 1.4rem; cursor: pointer;
 }
 .rt-gear[aria-expanded="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
@@ -61,4 +71,4 @@
 .rt-hint2 { margin: 0 0 6px; }
 .rt-reset { margin-top: 6px; min-height: var(--touch-sm); width: 100%; font: inherit; font-weight: 600; border-radius: 8px; border: var(--border-w) solid var(--border); background: transparent; color: inherit; cursor: pointer; }
 .rt-gpx:disabled { background: var(--surface-2); color: var(--text-3); border-color: var(--border); opacity: 1; }
-.rt-toggle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-toggle { white-space: normal; } /* never cut the title off; it wraps (see .rt-title) */

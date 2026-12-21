@@ -15,6 +15,7 @@ import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML } from './closed-seasons.js';
 import { rulesBlock } from './fishrules.js';
+import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
@@ -30,7 +31,8 @@ const GROUP_LABELS = {
 const TROLLED = new Set(['king_mackerel', 'spanish_mackerel', 'cero', 'bluefish', 'little_tunny', 'great_barracuda']);
 const NOT_TROLLED = new Set(['swordfish']);
 
-export const HEAT_STOPS = [[0, '#2f4bff'], [0.25, '#00c8ff'], [0.5, '#3ddc4a'], [0.7, '#ffe600'], [0.85, '#ff8a00'], [1, '#ff1a00']];
+// heat colors live with the other map colors (js/map-theme.js); re-exported for topspots.js and inshore.js
+export { HEAT_STOPS };
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -94,7 +96,7 @@ export async function initHotspots(map, opts = {}) {
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
 
   // ---- drawing ----
-  // heat map: cool blue (just made the cut) through green and yellow to red (best water)
+  // heat map: pale yellow (just made the cut) through orange to deep red (best water)
   const lut = makeLUT(HEAT_STOPS, 255);
   const gridDef = { north: GRID.north, south: GRID.south, west: GRID.west, east: GRID.east, width: GRID.width, height: GRID.height };
   // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
