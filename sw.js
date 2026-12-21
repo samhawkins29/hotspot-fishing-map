@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v51-gaps-1';
+const VERSION = 'v51-gaps-2';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -197,7 +197,8 @@ async function networkFirst(req, cacheName) {
     if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
     return res;
   } catch (e) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    // data/sat files precached at install sit in DATA, not SAT: look in every cache
+    const hit = await cache.match(req, { ignoreSearch: true }) || await caches.match(req, { ignoreSearch: true });
     if (hit) return hit;
     throw e;
   }

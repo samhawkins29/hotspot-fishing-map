@@ -44,7 +44,7 @@ function buoyNow(wind, lat, lon, now = Date.now()) {
   return { windKt: w?.wspd_kt ?? null, gustKt: w?.gst_kt ?? null, seasFt: v?.wvht_ft ?? null };
 }
 
-export function initToday({ map, getManifest = () => null }) {
+export function initToday({ map, getManifest = () => null, getMyPosition = () => null, gpsOn = () => false }) {
   const sheet = document.createElement('section');
   sheet.id = 'today-sheet';
   sheet.className = 'sheet onw-sheet today-sheet';
@@ -55,8 +55,11 @@ export function initToday({ map, getManifest = () => null }) {
   const userLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
 
   async function render() {
+    // use your GPS spot when GPS is on and fresh, else the map center (and say so)
+    const me = gpsOn() ? getMyPosition() : null;
+    const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
     const c = map.getCenter();
-    const lat = c.lat, lon = c.lng;
+    const lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
     const [fc, wind, tides] = await Promise.all([load('forecast_latest.json'), load('wind_latest.json'), load('tides_latest.json')]);
     let manifest = getManifest();
     if (!manifest) manifest = await load('manifest.json');
@@ -66,15 +69,17 @@ export function initToday({ map, getManifest = () => null }) {
     const zone = hit?.zone;
     const alerts = zone ? alertsFor(fc, zone.id) : [];
     const buoy = buoyNow(wind, lat, lon);
-    const call = goCall({ periods: zone?.periods || [], alerts, buoy, user: userLimits() });
     // age from when NWS issued this zone's forecast (falls back to when the data job ran)
     const issued = zone?.updated || fc?.generated || null;
     const fcAgeH = issued ? (Date.now() - Date.parse(issued)) / 3600e3 : null;
+    const call = goCall({ periods: zone?.periods || [], alerts, buoy, user: userLimits(),
+      ageH: Number.isFinite(fcAgeH) ? fcAgeH : 0, alertsKnown: !zone || fc?.alerts != null });
 
     let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Today</h2>`;
+    h += `<p class="small muted td-where">${useMe ? 'For the water where you are (GPS).' : 'For the water at the map center. Turn on GPS to use where you are.'}</p>`;
     // the call
     const lvl = call.level || 'none';
-    h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}${!zone && call.level ? ' (from the buoy only)' : ''}</span></div>`;
+    h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;
     h += `<p class="small muted td-rough">Rough small-boat guide: go at seas ${L.goSeas} ft or less and wind ${L.goWind} kt or less; stay in at ${L.staySeas} ft, ${L.stayWind} kt or any small craft advisory. You're the captain: check the full NWS forecast and look at the water.</p>`;
     // alerts
     if (alerts.length) h += alerts.map((a) => `<p class="td-alert">⚠ <b>${esc(a.event)}</b>${a.ends ? ` until ${esc(new Date(a.ends).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}` : ''}</p>`).join('');

@@ -1068,7 +1068,10 @@ rail = initRail({
   },
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
   showingFish: () => (hotspots?.item.on ? hotspots.selected : []),
-  fishName: (id) => hotspots?.speciesName(id) || id,
+  fishName: (id) => { // local name where the map is (e.g. "White trout" in NE), else the common name
+    try { const c = map.getCenter(); const n = hotspots?.seasonAt(c.lng, c.lat)?.names?.[id]; if (n) return n; } catch { /* not ready */ }
+    return hotspots?.speciesName(id) || id;
+  },
   switchFish: async (id) => {
     if (!hotspots) return;
     await hotspots.setSelected([id]);
@@ -1155,9 +1158,10 @@ async function applyWakeLock() {
 }
 function holdWake(tag) { wakeHolds.add(tag); applyWakeLock(); }
 function releaseWake(tag) { if (wakeHolds.delete(tag)) applyWakeLock(); }
-// tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good
+// tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good.
+// Go To and the anchor alarm keep their holds: a dark screen there would hide a steer-back or a dragging anchor.
 wakeBtn.addEventListener('click', () => {
-  if (wakeWanted()) { settings.wake = false; wakeHolds.clear(); } else settings.wake = true;
+  if (wakeWanted()) { settings.wake = false; wakeHolds.delete('gps'); wakeHolds.delete('follow'); } else settings.wake = true;
   saveSettings(); applyWakeLock();
 });
 

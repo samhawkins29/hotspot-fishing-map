@@ -173,7 +173,7 @@ export function initShare(ctx) {
     const legs = P.slice(1).map((p, i) => { const nm = distanceNM(P[i], p); total += nm; return `<li><span>→ ${esc(p.name || `Point ${i + 2}`)}</span><b>${nm.toFixed(1)} nm ${brg3(bearingDeg(P[i], p))}</b></li>`; });
     card.innerHTML = `<button class="close-btn" data-act="close" aria-label="Close">✕</button>
       <h2>🔗 ${route ? 'Shared route' : 'Shared spot'}${shown.title ? `: ${esc(shown.title)}` : ''}</h2>
-      <p>${route ? `${P.length} points, ${total.toFixed(1)} nm.` : esc(formatLatLon(P[0].lat, P[0].lon))}${P[0].name && !route ? ` ${esc(P[0].name)}` : ''}</p>
+      <p>${route ? `${P.length} points, ${total.toFixed(1)} nm.` : esc(formatLatLon(P[0].lat, P[0].lon))}${P[0].name && !route && P[0].name !== shown.title ? ` ${esc(P[0].name)}` : ''}</p>
       ${route ? `<ol class="onw-legs"><li><span>Start: ${esc(P[0].name || 'Point 1')}</span><b>${esc(formatLatLon(P[0].lat, P[0].lon))}</b></li>${legs.join('')}</ol>` : ''}
       <div class="onw-btns">
         <button type="button" class="wide-btn" data-act="gpx">⬇ Save as GPX</button>

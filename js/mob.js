@@ -127,7 +127,7 @@ export function initMOB(ctx, goTo) {
           <output id="anchor-r">${radius} ft</output>
           <button type="button" class="onw-stepbtn" data-act="r+" aria-label="Bigger circle">+</button>
         </div>
-        <p class="small muted">Radius: about your anchor line out plus a boat length. GPS wanders 15 to 30 ft, so don't go much under 100 ft.</p>
+        <p class="small muted">Radius: about twice your anchor line out. You set the spot where the boat sits, and the boat can swing all the way round to the other side of the anchor. GPS wanders 15 to 30 ft, so don't go much under 100 ft.</p>
         <button type="button" class="wide-btn onw-go-btn" data-act="anchor-set" ${me ? '' : 'disabled'}>⚓ Set anchor here</button>
         ${me ? '' : '<p class="small">Waiting for GPS… (GPS turns on when you open this.)</p>'}`}
       <p class="warn">Keep the screen on and the app open: a web app loses GPS when the screen sleeps or you switch apps. The screen stays on while the alarm runs. Plug in the tablet; this uses battery.</p>
@@ -139,10 +139,26 @@ export function initMOB(ctx, goTo) {
     const ft = distanceNM(anchor, me) * FT_PER_NM;
     return `${Math.round(ft)} ft from the anchor spot${me.acc ? ` (GPS ±${Math.round(me.acc * 3.28)} ft)` : ''}.`;
   }
+  // GPS-lost watchdog: a web app gets no fixes when the screen sleeps or GPS drops, so say so instead of staying quiet
+  const GPS_LOST_MS = 60000;
+  let lastAnchorFix = 0, gpsLostWarned = 0, watchdog = null, silencedFt = 0;
+  function checkGpsLost() {
+    if (!anchor) return;
+    const now = Date.now();
+    if (now - lastAnchorFix > GPS_LOST_MS && now - gpsLostWarned > GPS_LOST_MS) {
+      gpsLostWarned = now;
+      toast(`<b>⚓ No GPS for ${Math.round((now - lastAnchorFix) / 60000) || 1} min</b><span>The anchor alarm can't tell if you're dragging. Keep the screen on and the app open.</span>` +
+        `<button type="button" data-act="hide">OK</button><button type="button" data-act="anchor-stop">Stop alarm</button>`, 'is-anchor');
+      beep({ n: 2 });
+    }
+  }
   function onAnchorFix() {
     const me = ctx.getMyPosition();
     if (!anchor || !me) return;
+    lastAnchorFix = Date.now(); gpsLostWarned = 0;
     const r = anchorCheck(anchor, me, anchor.r, aState);
+    // silenced, but the boat has dragged another full radius: alarm again
+    if (silenced && r.alarm && r.ft > silencedFt + anchor.r) silenced = false;
     const now = sheet.querySelector('#anchor-now');
     if (now) now.textContent = anchorNowText();
     if (r.alarm) {
@@ -160,6 +176,8 @@ export function initMOB(ctx, goTo) {
     aState.outCount = 0;
     try { localStorage.setItem(ANCHOR_KEY, JSON.stringify(anchor)); } catch { /* storage blocked */ }
     if (!anchorOff) anchorOff = ctx.onFix(onAnchorFix);
+    lastAnchorFix = Date.now(); gpsLostWarned = 0;
+    if (!watchdog) watchdog = setInterval(checkGpsLost, 15000);
     ctx.holdWake('anchor');
     drawMarks();
     sync();
@@ -168,6 +186,7 @@ export function initMOB(ctx, goTo) {
     anchor = null;
     try { localStorage.removeItem(ANCHOR_KEY); } catch { /* ignore */ }
     anchorOff?.(); anchorOff = null;
+    clearInterval(watchdog); watchdog = null;
     clearInterval(alarmTimer); alarmTimer = null; silenced = false;
     if (banner.classList.contains('is-anchor')) banner.hidden = true;
     ctx.releaseGPS('anchor');
@@ -209,7 +228,7 @@ export function initMOB(ctx, goTo) {
   banner.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'hide') banner.hidden = true;
-    else if (act === 'silence') { silenced = true; clearInterval(alarmTimer); alarmTimer = null; const b = e.target.closest('button'); b.textContent = 'Silenced'; }
+    else if (act === 'silence') { silenced = true; const me = ctx.getMyPosition(); silencedFt = anchor && me ? distanceNM(anchor, me) * FT_PER_NM : 0; clearInterval(alarmTimer); alarmTimer = null; const b = e.target.closest('button'); b.textContent = 'Silenced'; }
     else if (act === 'anchor-stop') stopAnchor();
   });
 

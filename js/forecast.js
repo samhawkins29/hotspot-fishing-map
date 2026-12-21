@@ -51,7 +51,8 @@ export function pickZone(data, lat, lon) {
 
 const num = (s) => Number(s);
 // "10 to 15 kt", "around 10 kt", "less than 5 kt", "5 kt or less", "10 kt"
-const SPEED = /(\d+)\s*(?:to\s*(\d+)\s*)?kt|less than\s*(\d+)\s*kt/gi;
+const KT = '(?:kts?|knots?)\\b';
+const SPEED = new RegExp(`(\\d+)\\s*(?:to\\s*(\\d+)\\s*)?${KT}|less than\\s*(\\d+)\\s*${KT}`, 'gi');
 
 /**
  * Read one NWS marine period text into numbers.
@@ -65,13 +66,15 @@ export function parsePeriod(text) {
   out.gale = /gale warning|storm warning|hurricane (force wind )?warning|tropical storm warning/i.test(t);
   out.caution = /exercise caution/i.test(t);
   // gusts first, then take them out so they don't count as wind
-  const g = [...t.matchAll(/gusts? (?:up )?to (\d+)\s*kt/gi)].map((m) => num(m[1]));
+  const GUST = /gusts? (?:up )?to (?:around |near )?(\d+)\s*(?:kts?|knots?)\b/gi;
+  const g = [...t.matchAll(GUST)].map((m) => num(m[1]));
   if (g.length) out.gust = Math.max(...g);
-  const noGust = t.replace(/gusts? (?:up )?to \d+\s*kt/gi, '');
+  const noGust = t.replace(GUST, '');
   // wind: every speed in a sentence that talks about winds (before "Seas")
   const windTxt = noGust.split(/(?<=\.)\s/).filter((s) => /wind/i.test(s)).join(' ');
-  const d = windTxt.match(/\b(N|NE|E|SE|S|SW|W|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|Variable)\b\s+winds?/i);
-  if (d) out.dir = d[1];
+  const d = windTxt.match(/\b(N|NE|E|SE|S|SW|W|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|Variable|North(?:east|west)?|South(?:east|west)?|East|West)\b\s+winds?/i);
+  const ABBR = { north: 'N', northeast: 'NE', east: 'E', southeast: 'SE', south: 'S', southwest: 'SW', west: 'W', northwest: 'NW' };
+  if (d) out.dir = ABBR[d[1].toLowerCase()] || (d[1].length <= 3 ? d[1].toUpperCase() : d[1]);
   const lows = [], highs = [];
   for (const m of windTxt.matchAll(SPEED)) {
     if (m[3]) { lows.push(0); highs.push(num(m[3])); continue; }
@@ -84,6 +87,12 @@ export function parsePeriod(text) {
     const lo = m[1] ? 0 : num(m[2]), hi = num(m[3] ?? m[2]);
     out.seasLo = out.seasLo == null ? lo : Math.min(out.seasLo, lo);
     out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
+  }
+  // "Seas 3 to 5 ft, building to 6 to 8 ft" / "subsiding to" (the high side is what matters for the call)
+  for (const m of noGust.matchAll(/(?:building|increasing|becoming|rising) to (\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet)/gi)) {
+    const hi = num(m[2] ?? m[1]);
+    out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
+    if (out.seasLo == null) out.seasLo = num(m[1]);
   }
   const occ = [...noGust.matchAll(/occasionally to (\d+)\s*(?:ft|feet)/gi)].map((m) => num(m[1]));
   if (occ.length) out.seasOcc = Math.max(...occ);
@@ -126,20 +135,20 @@ export function limits(user = {}) {
  * The rough call from the first `n` forecast periods (today and tonight by default), alerts and the buoy now.
  * buoy: { windKt, gustKt, seasFt } or null. -> { level: 'go'|'think'|'stay'|null, label, reason }
  */
-export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2 } = {}) {
+export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 2, ageH = 0, alertsKnown = true } = {}) {
   const L = limits(user);
   const ps = periods.slice(0, n).map((x) => ({ name: x.name, ...parsePeriod(x.text) }));
   const stayAlert = alerts.find((a) => STAY_EVENTS.test(a.event || ''));
   if (stayAlert) return { level: 'stay', label: 'Stay in', reason: `${stayAlert.event} in effect.` };
   const sca = ps.find((p) => p.sca || p.gale);
-  if (sca) return { level: 'stay', label: 'Stay in', reason: `${sca.gale ? 'Gale or storm warning' : 'Small craft advisory'} in the forecast (${sca.name.toLowerCase()}).` };
+  if (sca) return { level: 'stay', label: 'Stay in', reason: `${sca.gale ? 'Gale or storm warning' : 'Small craft advisory'} in the forecast (${(sca.name || 'today').toLowerCase()}).` };
   // worst wind and seas over the periods (gusts count as wind for the stay-in line), plus the buoy now
   let wind = null, windFrom = '', seas = null, seasFrom = '', gust = null;
   for (const p of ps) {
-    if (p.windHi != null && (wind == null || p.windHi > wind)) { wind = p.windHi; windFrom = p.name.toLowerCase(); }
+    if (p.windHi != null && (wind == null || p.windHi > wind)) { wind = p.windHi; windFrom = (p.name || '').toLowerCase(); }
     if (p.gust != null && (gust == null || p.gust > gust)) gust = p.gust;
     const s = p.seasOcc ?? p.seasHi;
-    if (s != null && (seas == null || s > seas)) { seas = s; seasFrom = p.name.toLowerCase(); }
+    if (s != null && (seas == null || s > seas)) { seas = s; seasFrom = (p.name || '').toLowerCase(); }
   }
   if (buoy) {
     if (buoy.windKt != null && (wind == null || buoy.windKt > wind)) { wind = Math.round(buoy.windKt); windFrom = 'at the buoy now'; }
@@ -159,6 +168,12 @@ export function goCall({ periods = [], alerts = [], buoy = null, user = {}, n = 
   if (over.length) return { level: 'think', label: 'Think twice', reason: cap(`${over.join(' and ')}. Over your ${L.goSeas} ft / ${L.goWind} kt line.`) };
   if (otherAlert) return { level: 'think', label: 'Think twice', reason: `${otherAlert.event} in effect.` };
   if (ps.some((p) => p.caution)) return { level: 'think', label: 'Think twice', reason: 'NWS says small craft should exercise caution.' };
+  // "Go" only when the forecast itself was read in full, is fresh and the alert check worked; otherwise
+  // the best the card says is "Think twice", with the reason.
+  if (!ps.length) return { level: 'think', label: 'Think twice', reason: 'No NWS forecast here, only the buoy reading, and no advisory check. Check the marine forecast before you go.' };
+  if (ps.some((p) => p.text && (p.windHi == null || p.seasHi == null))) return { level: 'think', label: 'Think twice', reason: 'Part of the forecast could not be read. Read the full NWS text below.' };
+  if (!alertsKnown) return { level: 'think', label: 'Think twice', reason: 'Could not check for marine warnings. Check NWS before you go.' };
+  if (ageH > FORECAST_OLD_H) return { level: 'think', label: 'Think twice', reason: `The forecast is ${Math.round(ageH)} h old. Get a fresh one before you go.` };
   const parts = [seas != null ? `seas ${seas} ft or less` : '', wind != null ? `wind ${wind} kt or less` : ''].filter(Boolean);
   return { level: 'go', label: 'Go', reason: cap(`${parts.join(', ')}.${seas == null ? ' No seas number here.' : ''}${wind == null ? ' No wind number here.' : ''}`) };
 }

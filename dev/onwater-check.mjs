@@ -39,6 +39,10 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   ok(p.windHi === 10 && p.seasHi === 2, 'around 10 kt, seas 2 ft or less');
   const q = parsePeriod('SW winds 15 kt. Seas less than 1 foot.');
   ok(q.windHi === 15 && q.seasLo === 0 && q.seasHi === 1, 'seas less than 1 foot');
+  const k = parsePeriod('Northeast winds 15 to 20 knots with gusts to around 25 knots. Seas 4 to 6 feet.');
+  ok(k.windHi === 20 && k.gust === 25 && k.seasHi === 6 && k.dir === 'NE', `"knots", spelled-out direction, "gusts to around" (${k.dir} ${k.windHi} g${k.gust}, ${k.seasHi} ft)`);
+  const b = parsePeriod('E winds 10 to 15 kt. Seas 2 to 3 ft, building to 4 to 5 ft in the afternoon.');
+  ok(b.seasHi === 5, `"building to 4 to 5 ft" raises the top seas (${b.seasHi})`);
   const c = parsePeriod('SMALL CRAFT SHOULD EXERCISE CAUTION. N winds 15 to 20 kt. Seas 3 to 5 ft.');
   ok(c.caution && !c.sca, 'exercise caution seen, not an advisory');
 }
@@ -86,7 +90,10 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Gale Warning' }] }).level === 'stay', 'Gale Warning: Stay in');
   ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alerts: [{ event: 'Marine Dense Fog Advisory' }] }).level === 'think', 'fog advisory: Think twice');
   ok(goCall({}).level === null, 'no data: no call');
-  ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'go', 'buoy only still makes a call');
+  ok(goCall({ buoy: { windKt: 8, seasFt: 1.5 } }).level === 'think', 'buoy only makes a call, but never Go without a forecast');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), alertsKnown: false }).level === 'think', 'alerts could not be checked: Think twice, not Go');
+  ok(goCall({ periods: P('E winds 10 kt. Seas 2 ft.'), ageH: 20 }).level === 'think', 'forecast 20 h old: Think twice, not Go');
+  ok(goCall({ periods: P('Winds light and variable. A chance of showers.') }).level === 'think', 'text with no wind or seas numbers: Think twice, not Go');
   const L = limits({ goSeas: 5, goWind: 22 });
   ok(L.staySeas === 7 && L.stayWind === 27, 'stay-in numbers move up with a bigger boat');
   ok(limits({ goSeas: 99, goWind: -3 }).goSeas === 10 && limits({ goWind: -3 }).goWind === 5, 'limits clamp to sane values');

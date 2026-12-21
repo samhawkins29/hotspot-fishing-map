@@ -49,7 +49,7 @@ export function initOnWater(ctx) {
   const goTo = initGoTo({ ...ctx, onStop: (t, kind) => { if (kind === 'mob') mob?.mobStopped(); } });
   mob = initMOB({ ...ctx, getFreshPosition }, goTo);
   const share = initShare({ map: ctx.map, goTo, toast });
-  const today = initToday({ map: ctx.map, getManifest: ctx.getManifest });
+  const today = initToday({ map: ctx.map, getManifest: ctx.getManifest, getMyPosition: ctx.getMyPosition, gpsOn: ctx.gpsOn });
 
   // ---- Tools rows and Settings ----
   $('#tm-today')?.addEventListener('click', () => { ctx.closeAll(); today.open(); });
@@ -71,12 +71,14 @@ export function initOnWater(ctx) {
   }
 
   // ---- shared link in the address, first-run tips, then the daily Today card ----
-  const sharedOnOpen = share.openFromHash();
+  // Opened from a shared link: show what was shared once the start screen is closed, and leave the
+  // first-run tips for the next open, so cards never stack on top of each other.
+  const sharedOnOpen = /share=/.test(location.hash);
   const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
   afterSafety(async () => {
+    if (sharedOnOpen) { share.openFromHash(); return; }
     await showTour();
-    // a shared link opens straight to what was shared; the Today card waits for the next open
-    if (!sharedOnOpen && !goTo.active) today.maybeShowDaily();
+    if (!goTo.active) today.maybeShowDaily();
   });
 
   return { goTo, mob, share, today, toast, cardButtonsHTML, wireCardButtons };

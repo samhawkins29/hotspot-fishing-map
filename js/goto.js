@@ -121,9 +121,15 @@ export function initGoTo(ctx) {
 
   function start(t, opts = {}) {
     if (!t || !Number.isFinite(t.lon) || !Number.isFinite(t.lat)) return;
+    const newKind = opts.kind || 'spot';
+    // A man overboard steer-back is never replaced by one stray tap on another card's "Go to".
+    if (target && kind === 'mob' && newKind !== 'mob' && !opts.restore &&
+        !confirm('Man overboard steer-back is running. Stop it and go to this spot instead?')) return false;
     const was = !!target;
+    // the old target is being replaced: let its owner clean up (e.g. take the man overboard mark off)
+    if (was && !opts.restore && !(kind === 'mob' && newKind === 'mob')) { const oldT = target, oldK = kind; setTimeout(() => ctx.onStop?.(oldT, oldK), 0); }
     target = { lon: t.lon, lat: t.lat, name: t.name || '' };
-    kind = opts.kind || 'spot';
+    kind = newKind;
     arrived = false; armed = false;
     const me = ctx.getMyPosition();
     startPos = opts.startPos || (me ? { lon: me.lon, lat: me.lat } : null);
@@ -135,6 +141,7 @@ export function initGoTo(ctx) {
     save();
     bar.hidden = false;
     render();
+    return true;
   }
   function stop() {
     if (!target) return;
@@ -152,7 +159,7 @@ export function initGoTo(ctx) {
   // came back after a reload in the middle of a Go To: carry on
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s?.target) setTimeout(() => start(s.target, { kind: s.kind, startPos: s.startPos }), 0);
+    if (s?.target) setTimeout(() => start(s.target, { kind: s.kind, startPos: s.startPos, restore: true }), 0);
   } catch { /* nothing saved */ }
 
   return { start, stop, get active() { return !!target; }, get kind() { return kind; }, get target() { return target; } };
