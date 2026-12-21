@@ -77,8 +77,9 @@ Tools > Before you go > **Trip prep**: pick the day (tomorrow by default), the a
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
 gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
 PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Each fish
-also shows up to 3 rigs from Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) with the rig drawing, parts
-and knots, and a button to step through it in the Rig Book. Works offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
+also shows up to 3 rigs from Samuel's [Rig Book](https://samhawkins29.github.io/Rig-Book/) and a button to step through
+it in the Rig Book. Every rig is a drawing you can tap: tap a hook, leader, swivel, sinker, crimp or knot to see what it
+is and why it's used. Rigs with size options have a Size drop-down that redraws the whole matched set. Works offline. Details: [docs/TRIP-PREP.md](docs/TRIP-PREP.md).
 
 ## Water outline
 
@@ -169,7 +170,8 @@ Display only; none of these change a score.
 | `data/regulations.json` | Rules reminder text and links |
 | `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |
 | `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
-| `data/rigbook.json`, `js/rigbook-diagram.js` | Florida rigs and the rig drawing code copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
+| `data/rigbook.json`, `data/rig-sizing.json` | Florida rigs and the swivel/crimp sizing charts copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
+| `js/rig-art.js`, `css/rig-art.css`, `data/rig-parts.json` | Tappable rig drawings and the "what is it, why it's used" text for every part and knot. Checked by `node dev/rig-art-check.mjs` |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
