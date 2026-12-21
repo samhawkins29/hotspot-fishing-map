@@ -1231,17 +1231,20 @@ function onFix(pos) {
   const now = pos.timestamp || Date.now();
   let kn = typeof speed === 'number' && !Number.isNaN(speed) ? speed * MS_TO_KN : null;
   let hdg = typeof heading === 'number' && !Number.isNaN(heading) ? heading : null;
-  // Some devices report no speed/heading: derive from the previous fix.
+  // Some devices report no speed/heading (often when slow or stopped): derive them from the last real
+  // movement, ignoring GPS jitter (a 10 m wobble in 1 s would otherwise read as ~19 kn).
+  let moved = true;
   if (lastFix) {
-    const dtH = (now - lastFix.t) / 3600000;
-    const dNm = distanceNM(lastFix, { lat, lon });
-    if (kn === null && dtH > 0) kn = dNm / dtH;
-    if (hdg === null && dNm > 0.005) hdg = bearingDeg(lastFix, { lat, lon });
+    const dtS = (now - lastFix.t) / 1000;
+    const dM = distanceNM(lastFix, { lat, lon }) * 1852;
+    moved = dtS >= 3 && dM > Math.max(15, 2 * (accuracy || 0));
+    if (kn === null) kn = moved ? (dM / 1852) / (dtS / 3600) : 0;
+    if (hdg === null && moved) hdg = bearingDeg(lastFix, { lat, lon });
   }
   if (kn !== null && kn < 0.8) hdg = null; // drifting: heading is noise
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
-  lastFix = { lon, lat, t: now };
+  if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
   myPosition = { lon, lat, acc: accuracy, t: now };
 
   const props = showHdg !== null ? { heading: showHdg } : {};
@@ -1255,7 +1258,7 @@ function onFix(pos) {
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
-    `<span class="ro-nav">${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
+    `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
 }
 if (settings.gps) startGPS();
@@ -1311,7 +1314,9 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${v.sstAgeH != null ? `, ${fmtAgeH(v.sstAgeH)}` : ''})</span>`
-    : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
+    : map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
+      ? '<span class="muted">No satellite reading for this spot (clouds, land or data not loaded)</span>'
+      : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   let html = `<dl class="kv big">
@@ -1416,6 +1421,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     document.body.appendChild(b);
   });
 }
+
+// Ask the browser to keep saved maps and data when storage runs low (offline use).
+navigator.storage?.persist?.().catch(() => {});
 
 // expose for debugging and later steps
 window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep };

@@ -46,3 +46,7 @@ export function circlePolygon(lon, lat, meters, steps = 48) {
 }
 
 export const MS_TO_KN = 1.943844;
+
+// iPhone / iPad (iPadOS reports itself as a Mac with touch).
+export const IS_IOS = typeof navigator !== 'undefined' &&
+  (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
