@@ -27,7 +27,7 @@ The NOAA chart is drawn from 256 px tiles on MapLibre's 512 px grid, so the map 
 `{bbox-epsg-3857}` text MapLibre builds (`tileBBox()`, checked to the digit in `dev/offline-check.mjs`), so the
 service worker finds a downloaded tile with a plain `caches.match()`.
 
-Size: about 19 KB per chart tile (measured Dec 2026). A 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB)
+Size: about 13 KB per chart tile (measured Dec 2026). A 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB)
 at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
 
 ## Weak signal

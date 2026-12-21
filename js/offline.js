@@ -25,7 +25,7 @@ const AREA_ZMIN = 6;
 const DETAIL = { normal: 12, high: 13 };
 const tileZ = (d) => DETAIL[d] + 1;
 const MAX_TILES = 8000;
-const TILE_KB = 19;           // measured average NOAA chart tile (Dec 2026)
+const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
 const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
@@ -346,42 +346,42 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     drawing = { start: null };
     sheet.hidden = true;
     hint.hidden = false;
-    map.dragPan.disable();
-    map.boxZoom?.disable();
     map.getCanvas().style.cursor = 'crosshair';
   }
   function endDraw(keep) {
     if (!drawing) return;
     drawing = null;
     hint.hidden = true;
-    map.dragPan.enable();
-    map.boxZoom?.enable();
     map.getCanvas().style.cursor = '';
     if (!keep) { box = boxFromScreen ? screenBox() : box; drawBox(box); }
     sheet.hidden = false;
     render();
   }
   hint.querySelector('[data-off-cancel]').addEventListener('click', () => endDraw(false));
+  // While drawing, the map itself must not see the finger (no panning, no tap card): listen in the capture
+  // phase on the map's outer element and stop every pointer, mouse, touch and click event there.
   const canvas = map.getCanvasContainer();
+  const outer = map.getContainer();
+  let swallowUntil = 0;
   const lngLatOf = (ev) => {
     const r = canvas.getBoundingClientRect();
-    return map.unproject([ev.clientX - r.left, ev.clientY - r.top]);
+    const pt = ev.touches?.[0] || ev.changedTouches?.[0] || ev;
+    return map.unproject([pt.clientX - r.left, pt.clientY - r.top]);
   };
-  canvas.addEventListener('pointerdown', (ev) => {
-    if (!drawing) return;
+  function onDown(ev) {
     drawing.start = lngLatOf(ev);
-    canvas.setPointerCapture?.(ev.pointerId);
-    ev.preventDefault();
-  });
-  canvas.addEventListener('pointermove', (ev) => {
-    if (!drawing?.start) return;
-    const p = lngLatOf(ev), s = drawing.start;
-    drawing.box = [Math.min(s.lng, p.lng), Math.min(s.lat, p.lat), Math.max(s.lng, p.lng), Math.max(s.lat, p.lat)];
+    drawing.box = null;
+  }
+  function onMove(ev) {
+    if (!drawing.start) return;
+    const p = lngLatOf(ev), st = drawing.start;
+    drawing.box = [Math.min(st.lng, p.lng), Math.min(st.lat, p.lat), Math.max(st.lng, p.lng), Math.max(st.lat, p.lat)];
     drawBox(drawing.box);
-  });
-  canvas.addEventListener('pointerup', () => {
-    if (!drawing?.start) return;
+  }
+  function onUp() {
+    if (!drawing.start) return;
     const b = drawing.box;
+    swallowUntil = Date.now() + 500; // the click that follows the finger lifting
     // a tap or a sliver is not a box
     if (b && b[2] - b[0] > 0.01 && b[3] - b[1] > 0.01) {
       box = b.map((v) => Math.round(v * 1000) / 1000);
@@ -391,7 +391,23 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     } else {
       drawing.start = null;
     }
-  });
+  }
+  const DRAW_EVENTS = ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'click', 'dblclick', 'contextmenu'];
+  for (const type of DRAW_EVENTS) {
+    outer.addEventListener(type, (ev) => {
+      const onMap = canvas.contains(ev.target);
+      if (!drawing) {
+        if (onMap && Date.now() < swallowUntil && (type === 'click' || type === 'dblclick' || type === 'mouseup' || type === 'touchend')) { ev.stopPropagation(); ev.preventDefault(); }
+        return;
+      }
+      if (!onMap) return;
+      ev.stopPropagation();
+      if (ev.cancelable) ev.preventDefault();
+      if (type === 'pointerdown') onDown(ev);
+      else if (type === 'pointermove') onMove(ev);
+      else if (type === 'pointerup') onUp(ev);
+    }, { capture: true, passive: false });
+  }
 
   // ---------- download ----------
   async function download() {
