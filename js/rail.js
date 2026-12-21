@@ -4,7 +4,7 @@
 // actions (all supplied by js/app.js):
 //   items()            -> [{ id, label, keywords, on, group }]  fish and layer rows from the Layers panel
 //   toggleItem(id)     -> turn a fish / layer row on or off
-//   tools()            -> [{ id, label, icon, on }]  rows from the Tools and Settings menus
+//   tools()            -> [{ id, label, icon, on, keywords }]  rows from the Tools and Settings menus (keywords: data-kw)
 //   viewOn(kind, id)   -> whether a map view is on (its pin lights up; tapping it again turns it off)
 //   runTool(id)        -> press that row
 //   presets()          -> [{ id, title, why }]
@@ -15,6 +15,9 @@
 //   waypoints()        -> [{ name, lon, lat }]
 //   goTo(hit)          -> fly to a place / reef / waypoint and show what's there
 //   closeAll()         -> close the rail menus and panels
+//   showingFish()      -> ids of the fish showing on the map now ([] when none)
+//   fishName(id)       -> common name of a fish
+//   switchFish(id)     -> show only this fish (Search: "Switch to ...")
 import { queryWords, textMatches } from './panel.js';
 import { PRESET_ICONS as VIEW_ICONS, PRESET_SHORT } from './views.js';
 
@@ -131,7 +134,7 @@ export function initRail(actions) {
       .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'fish', id: it.id, label: it.label, icon: '🐟' } })));
     add('layer', items.filter((it) => it.group !== 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
       .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'layer', id: it.id, label: it.label, icon: '◧' } })));
-    add('tool', actions.tools().filter((t) => textMatches(`${t.label} tool`, words))
+    add('tool', actions.tools().filter((t) => textMatches(`${t.label} ${t.keywords || ''} tool`, words))
       .map((t) => ({ id: t.id, label: t.label, icon: t.icon, on: t.on, pin: { kind: 'tool', id: t.id, label: t.label, icon: t.icon } })));
     add('view', [
       ...actions.saved().filter((v) => textMatches(`${v.name} view saved my`, words))
@@ -180,15 +183,45 @@ export function initRail(actions) {
     }
     results.innerHTML = html || `<p class="srch-empty">Nothing matches “${esc(input.value)}”.</p>`;
   }
-  input.addEventListener('input', renderResults);
+  input.addEventListener('input', () => { askHit = null; renderResults(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') results.querySelector('.srch-go')?.click(); });
+  // Picking a second fish from Search asks first: "Show both" or "Switch to <fish>" (Switch is the default).
+  let askHit = null;
+  function askFish(h) {
+    askHit = h;
+    const now = (actions.showingFish?.() || []).map((id) => actions.fishName?.(id) || id);
+    results.innerHTML = `<div class="srch-ask" role="group" aria-labelledby="srch-ask-q">
+      <p id="srch-ask-q" class="srch-ask-q">${esc(now.join(', '))} ${now.length === 1 ? 'is' : 'are'} on the map. Add <b>${esc(h.label)}</b> or switch to it?</p>
+      <div class="srch-ask-btns">
+        <button type="button" class="srch-ask-btn" data-ask="both">Show both</button>
+        <button type="button" class="srch-ask-btn is-primary" data-ask="switch">Switch to ${esc(h.label)}</button>
+      </div>
+      <button type="button" class="srch-ask-back" data-ask="back">Back to results</button>
+    </div>`;
+    results.querySelector('[data-ask="switch"]').focus();
+  }
   results.addEventListener('click', (e) => {
+    const ask = e.target.closest('[data-ask]');
+    if (ask) {
+      const h = askHit;
+      askHit = null;
+      if (ask.dataset.ask === 'back' || !h) { renderResults(); return; }
+      if (ask.dataset.ask === 'switch') actions.switchFish?.(h.id); else actions.toggleItem(h.id);
+      actions.closeAll(); renderPins();
+      return;
+    }
     const pb = e.target.closest('[data-pinhit]');
     if (pb) { const h = hits[Number(pb.dataset.pinhit)]; if (h?.pin) togglePin(h.pin); return; }
     const b = e.target.closest('[data-hit]');
     const h = b && hits[Number(b.dataset.hit)];
     if (!h) return;
-    if (h.g === 'fish' || h.g === 'layer') { actions.toggleItem(h.id); renderResults(); renderPins(); return; }
+    if (h.g === 'fish') {
+      const showing = actions.showingFish?.() || [];
+      if (!h.on && showing.length && !showing.includes(h.id)) { askFish(h); return; }
+      // picking a fish is the end of the search: close it so the map shows
+      actions.toggleItem(h.id); actions.closeAll(); renderPins(); return;
+    }
+    if (h.g === 'layer') { actions.toggleItem(h.id); renderResults(); renderPins(); return; }
     if (h.g === 'tool') { actions.closeAll(); actions.runTool(h.id); renderPins(); return; }
     if (h.g === 'view') { actions.closeAll(); actions.useView(h.kind, h.id); return; }
     actions.closeAll();

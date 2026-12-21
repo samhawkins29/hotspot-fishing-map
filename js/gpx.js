@@ -168,11 +168,16 @@ export function initGPX(map, { onChange } = {}) {
     onChange?.(data);
   }
 
+  let slotEl = null;
   function updateStatus() {
-    if (!statusEl) return;
     const n = data.features.length;
+    const rm = slotEl?.querySelector('.gpx-remove');
+    if (rm) rm.hidden = !n;
+    if (!n) slotEl?.querySelector('.gpx-confirm')?.setAttribute('hidden', '');
+    if (!statusEl) return;
+    const files = data.meta?.files || (data.meta?.file ? [data.meta.file] : []);
     statusEl.textContent = n
-      ? `${n} waypoint${n === 1 ? '' : 's'}${data.meta?.file ? ` from ${data.meta.file}` : ''}`
+      ? `${n} waypoint${n === 1 ? '' : 's'}${files.length === 1 ? ` from ${files[0]}` : files.length > 1 ? ` from ${files.length} files` : ''}`
       : 'No waypoints yet. Export a GPX file from ActiveCaptain or your Garmin, then import it here.';
   }
 
@@ -180,11 +185,19 @@ export function initGPX(map, { onChange } = {}) {
 
   const ready = dbGet().then((saved) => { if (saved?.features?.length) setData(saved); }).catch(() => {});
 
+  // A second file ADDS to the saved waypoints; the same name at the same spot (to about 1 m) is skipped.
+  const wkey = (f) => `${String(f.properties?.name || '').trim().toLowerCase()}|${f.geometry.coordinates[0].toFixed(5)}|${f.geometry.coordinates[1].toFixed(5)}`;
   async function importFile(file) {
     const text = await file.text();
-    const fc = parseGPX(text, file.name);
-    setData(fc);
-    try { await dbPut(fc); } catch { /* storage blocked: keep in memory */ }
+    const got = parseGPX(text, file.name);
+    const seen = new Set(data.features.map(wkey));
+    const add = got.features.filter((f) => { const k = wkey(f); if (seen.has(k)) return false; seen.add(k); return true; });
+    const files = [...new Set([...(data.meta?.files || (data.meta?.file ? [data.meta.file] : [])), file.name])];
+    const features = [...data.features, ...add].map((f, i) => ({ ...f, id: i + 1 }));
+    const merged = { type: 'FeatureCollection', features, meta: { file: files.length === 1 ? files[0] : '', files, imported: got.meta.imported } };
+    setData(merged);
+    try { await dbPut(merged); } catch { /* storage blocked: keep in memory */ }
+    const fc = add.length ? { features: add } : got; // fit to what was added (or the file, if all were already saved)
     visible = true; apply();
     api.item.on = true;
     // fit to the imported points
@@ -192,7 +205,7 @@ export function initGPX(map, { onChange } = {}) {
     const ys = fc.features.map((f) => f.geometry.coordinates[1]);
     if (xs.length === 1) map.easeTo({ center: [xs[0], ys[0]], zoom: Math.max(map.getZoom(), 11) });
     else map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 80, maxZoom: 12, duration: 600 });
-    return fc.features.length;
+    return { added: add.length, skipped: got.features.length - add.length, total: features.length };
   }
 
   async function clear() {
@@ -204,18 +217,41 @@ export function initGPX(map, { onChange } = {}) {
     el.innerHTML = `
       <button type="button" class="tool-btn gpx-import">⇪ Import waypoints (GPX)</button>
       <input type="file"${IS_IOS ? '' : ' accept=".gpx,application/gpx+xml,application/xml,text/xml"'} hidden>
+      <button type="button" class="tool-btn gpx-remove" hidden>🗑 Remove waypoints</button>
+      <div class="gpx-confirm" role="group" aria-label="Remove waypoints?" hidden>
+        <p class="gpx-confirm-q"></p>
+        <div class="gpx-confirm-btns">
+          <button type="button" class="gpx-keep">Keep them</button>
+          <button type="button" class="gpx-yes">Remove all</button>
+        </div>
+      </div>
       <div class="gpx-status"></div>`;
+    slotEl = el;
     const btn = el.querySelector('.gpx-import');
     const input = el.querySelector('input[type=file]');
     statusEl = el.querySelector('.gpx-status');
     updateStatus();
     btn.addEventListener('click', () => input.click());
+    // Remove waypoints: confirm right here in the menu (no browser pop-up)
+    const confirmEl = el.querySelector('.gpx-confirm');
+    el.querySelector('.gpx-remove').addEventListener('click', () => {
+      const n = data.features.length;
+      confirmEl.querySelector('.gpx-confirm-q').textContent = `Remove all ${n} waypoint${n === 1 ? '' : 's'} from this device? Your GPX files are not touched.`;
+      confirmEl.hidden = false;
+      confirmEl.querySelector('.gpx-keep').focus();
+    });
+    el.querySelector('.gpx-keep').addEventListener('click', () => { confirmEl.hidden = true; });
+    el.querySelector('.gpx-yes').addEventListener('click', async () => {
+      confirmEl.hidden = true;
+      await clear();
+      statusEl.textContent = 'Waypoints removed from this device.';
+    });
     input.addEventListener('change', async () => {
       const f = input.files?.[0];
       if (!f) return;
       try {
-        const n = await importFile(f);
-        statusEl.textContent = `Imported ${n} waypoint${n === 1 ? '' : 's'} from ${f.name}.`;
+        const r = await importFile(f);
+        statusEl.textContent = `Added ${r.added} waypoint${r.added === 1 ? '' : 's'} from ${f.name}${r.skipped ? ` (${r.skipped} already saved)` : ''}. ${r.total} saved in all.`;
       } catch (e) {
         statusEl.textContent = e.message || 'Could not read that file.';
       }
