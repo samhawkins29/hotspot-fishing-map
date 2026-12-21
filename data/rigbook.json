@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "450a79b",
+  "commit": "40fb0ce",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book by tools/import_rigbook.py. Edit rigs in the Rig Book, then re-run the import.",
@@ -219,6 +219,18 @@
     "blackfin_snapper",
     "queen_triggerfish",
     "african_pompano",
+    "bank_sea_bass",
+    "bluestriped_grunt",
+    "french_grunt",
+    "graysby",
+    "jolthead_porgy",
+    "knobbed_porgy",
+    "margate",
+    "sand_perch",
+    "schoolmaster",
+    "spottail_pinfish",
+    "tomtate",
+    "whitebone_porgy",
     "king_mackerel",
     "blackfin_tuna",
     "cobia",
@@ -681,7 +693,7 @@
      "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932"
     }
    ],
-   "verified": "Miller's numbers confirmed; FS confirms swivel is haywired at the leader top. Lacoss (FS): No. 3-5 wire, 18 in leader, 30 lb swivel, 3/0 nose hook, No. 4 4X treble. FishTrack: #3-#5 wire, 2/0-4/0 hook, haywire twists. Consistent."
+   "verified": "Miller's numbers confirmed; FS confirms swivel is haywired at the leader top. Lacoss (FS): No. 3-5 wire, 18 in leader, 30 lb swivel, 3/0 nose hook, No. 4 4X treble."
   },
   {
    "id": "cedar-plug-tuna-circle-hook",
@@ -994,7 +1006,7 @@
    ],
    "differ": [
     "Primary source text says 300-550 lb, its caption 300-500 lb; Toney uses 750 lb.",
-    "650 lb (400 lb small baits) per Whitaker; Toney 900 lb; FishTrack 600 lb minimum, 900 lb preferred.",
+    "650 lb (400 lb small baits) per Whitaker; Toney 900 lb.",
     "Thimble/stiff-rig detail comes from Capt. Randy Baker's Marlin Mag article, not Whitaker; not re-fetched in this check."
    ],
    "sources": [
@@ -1011,7 +1023,7 @@
      "url": "https://www.marlinmag.com/rigging-lures-blue-marlin/"
     }
    ],
-   "verified": "Whitaker numbers confirmed. Toney (Kona) runs heavier: 750 lb Momoi leader, 900 lb cable, 10/0-11/0 Dozer needle-eye, double crimps, ball-bearing swivel. FishTrack: 600-900 lb cable, heat shrink and chafe tube at the cable joint. The Baker thimble detail was not re-checked.",
+   "verified": "Whitaker numbers confirmed. Toney (Kona) runs heavier: 750 lb Momoi leader, 900 lb cable, 10/0-11/0 Dozer needle-eye, double crimps, ball-bearing swivel. The Baker thimble detail was not re-checked.",
    "sizes": [
     {
      "id": "all",
@@ -3209,14 +3221,16 @@
      "label": "Single assist hook on Kevlar/braid cord",
      "size": "5/0-10/0",
      "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags.",
-     "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail."
+     "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail.",
+     "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
     },
     {
      "type": "jig",
      "label": "Speed/diamond/knife metal jig",
      "size": "3-14 oz (about 85-400 g)",
      "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring.",
-     "notes": "Tackle Room: 200-300 g (7-10 oz) to start, up to 400 g (14 oz) in strong current. JYG Pro: 200-400 g for AJ. Florida Sportsman: 3-4 oz on 180 ft wrecks, 6-9 oz on current-swept seamounts."
+     "notes": "Tackle Room: 200-300 g (7-10 oz) to start, up to 400 g (14 oz) in strong current. JYG Pro: 200-400 g for AJ. Florida Sportsman: 3-4 oz on 180 ft wrecks, 6-9 oz on current-swept seamounts.",
+     "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
     }
    ],
    "connections": [
@@ -3241,7 +3255,7 @@
     "Drafted 50-100 lb; JYG's 50 lb is general, not AJ. Changed to 60-100 lb (JYG 60-80/80 for big AJ, Tackle Room 80-100, Florida Sportsman 60 lb mono).",
     "FG/PR is most common (2 sources). Tackle Room jigging guide crimps; Florida Sportsman uses Bimini + back-to-back uni.",
     "Tackle Room uses a ball-bearing snap swivel between leader and jig; JYG says use a solid ring and no snap swivel.",
-    "Florida Sportsman and FishTrack were not re-opened (fetch budget). FishTrack gives only the solid ring/split ring layout, no numbers."
+    "Florida Sportsman was not re-opened (fetch budget)."
    ],
    "sources": [
     {
@@ -3292,14 +3306,16 @@
        "label": "Single assist hook on Kevlar/braid cord",
        "size": "5/0-10/0",
        "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags.",
-       "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail."
+       "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       },
       {
        "type": "jig",
        "label": "Speed/diamond/knife metal jig",
        "size": "3-14 oz (about 85-400 g)",
        "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring.",
-       "notes": "Tackle Room: 200-300 g (7-10 oz) to start, up to 400 g (14 oz) in strong current. JYG Pro: 200-400 g for AJ. Florida Sportsman: 3-4 oz on 180 ft wrecks, 6-9 oz on current-swept seamounts."
+       "notes": "Tackle Room: 200-300 g (7-10 oz) to start, up to 400 g (14 oz) in strong current. JYG Pro: 200-400 g for AJ. Florida Sportsman: 3-4 oz on 180 ft wrecks, 6-9 oz on current-swept seamounts.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       }
      ],
      "connections": [
@@ -3343,13 +3359,15 @@
        "type": "assist-hook",
        "label": "Single assist hook on Kevlar/braid cord",
        "size": "5/0-7/0",
-       "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags."
+       "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       },
       {
        "type": "jig",
        "label": "Speed/diamond/knife metal jig",
        "size": "200-400 g",
-       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring."
+       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       }
      ],
      "connections": [
@@ -3392,13 +3410,15 @@
        "type": "assist-hook",
        "label": "Single assist hook on Kevlar/braid cord",
        "size": "9/0-10/0",
-       "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags."
+       "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       },
       {
        "type": "jig",
        "label": "Speed/diamond/knife metal jig",
        "size": "200-400 g",
-       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring."
+       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       }
      ],
      "connections": [
@@ -3443,13 +3463,15 @@
        "label": "Single assist hook on Kevlar/braid cord",
        "size": "5/0-10/0",
        "why": "Single top assist hook hooks well and tangles less than a double; skip bottom hooks around structure to avoid snags.",
-       "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail."
+       "notes": "Disputed: JYG Pro 5/0-7/0 single Kevlar assist (300 g+ jigs; gap must not exceed jig width); Tackle Room 9/0-10/0 heavy-gauge. Hook loops onto the solid ring at the head of the jig. No trebles on the tail.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       },
       {
        "type": "jig",
        "label": "Speed/diamond/knife metal jig",
        "size": "3-9 oz",
-       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring."
+       "why": "Metal jig flutters on the drop and darts on the lift; the split ring lets it swing freely off the solid ring.",
+       "whySource": "https://jygprofishing.com/pages/how-to-rig-your-jig"
       }
      ],
      "connections": [
