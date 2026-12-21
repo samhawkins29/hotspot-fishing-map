@@ -1,15 +1,64 @@
 {
+  "id": "/hotspot-fishing-map/",
   "name": "Hotspot Fishing Map",
   "short_name": "Hotspot",
-  "description": "Offline offshore fishing map for Florida. Fishing aid only. Not for navigation.",
+  "description": "Offline fishing map for Florida: hot spots by fish, water temperature, reefs and wrecks. Fishing aid only. Not for navigation.",
+  "lang": "en-US",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
+  "categories": [
+    "sports",
+    "weather",
+    "travel"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://samhawkins29.github.io/hotspot-fishing-map/manifest.webmanifest",
+      "id": "https://samhawkins29.github.io/hotspot-fishing-map/"
+    },
+    {
+      "platform": "play",
+      "id": "io.github.samhawkins29.hotspot",
+      "url": "https://play.google.com/store/apps/details?id=io.github.samhawkins29.hotspot"
+    }
+  ],
+  "prefer_related_applications": false
 }

@@ -6,6 +6,12 @@ Offline-capable offshore fishing map for Florida, built as a Progressive Web App
 
 Live app: https://samhawkins29.github.io/hotspot-fishing-map/
 
+## Install it
+
+- **Android tablet or phone, Windows PC, Chromebook:** open the live app in Chrome or Edge and tap the install icon in the address bar (or the browser menu > Install / Add to Home screen). It gets its own icon and window and works offline.
+- **iPhone:** Safari > Share > Add to Home Screen.
+- **Google Play and Microsoft Store:** in progress, see [docs/STORE.md](docs/STORE.md).
+
 Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md), [docs/](docs/), [fish index](docs/species/INDEX.md).
 
 ## What's in it (step 2: core map)
@@ -173,7 +179,7 @@ Display only; none of these change a score.
 | `data/regulations.json` | Rules reminder text and links |
 | `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |
 | `data/tackle.json` | Trip prep tackle knowledge base: rods, rigs, bait and focus for every fish, each with sources (FWC, FWRI, UF/IFAS, Florida Sportsman, In The Spread, project research). Edit by hand; check with `node dev/tackle-check.mjs` |
-| `data/rigbook.json`, `data/rig-sizing.json` | Florida rigs and the swivel/crimp sizing charts copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
+| `data/rigbook.json`, `data/rig-sizing.json`, `data/rig-knots.json` | Florida rigs, the swivel/crimp sizing charts and the how-to-tie knot drawings copied from Samuel's Rig Book (github.com/samhawkins29/Rig-Book) by `python3 -I tools/import_rigbook.py /path/to/Rig-Book`. Edit rigs in the Rig Book, then re-run the import |
 | `js/rig-art.js`, `css/rig-art.css`, `data/rig-parts.json` | Tappable rig drawings and the "what is it, why it's used" text for every part and knot. Checked by `node dev/rig-art-check.mjs` |
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |

@@ -661,7 +661,7 @@
        {
         "type": "swivel",
         "label": "Swivel",
-        "size": "Rated at least 80 lb, e.g. SPRO Power Swivel #6 (80 lb)",
+        "size": "Rated above 80 lb, e.g. SPRO Power Swivel #5 (120 lb)",
         "sizeFrom": "chart"
        },
        {
@@ -3674,7 +3674,7 @@
      {
       "type": "swivel",
       "label": "Swivel",
-      "size": "Rated at least 130 lb, e.g. SPRO Power Swivel #4 (130 lb)",
+      "size": "Rated above 130 lb, e.g. SPRO Power Swivel #2 (230 lb)",
       "sizeFrom": "chart"
      },
      {

@@ -113,6 +113,16 @@ smaller with the size, and line gets thicker with its pound test, so changing th
 - **Size drop-down:** rigs with size options show "Size [Light ▾]" above the drawing. Each option is a whole matched
   set (`sizes[n].art`): main line, sinker, swivel, leader, hook and crimp together, in the order they sit on the line.
   Picking one saves it for that fish (as before) and redraws the rig.
+- **Rig Book size sets:** a Rig Book rig can list `sizes` (in the Rig Book's rigs.json): each is a matched set
+  named for its source ("combined" when it fills gaps from other sources), written as changes to the rig's parts and
+  connections by index, with a `for` line saying whose setup it is. A changed part drops the rig's notes unless the
+  set gives its own. `tools/import_rigbook.py` expands each into whole parts and connections in `data/rigbook.json`, with the rig
+  as written first ("Full range (all sources)"). `bookRigSized()` in `js/tripprep-engine.js` picks the set (saved as
+  `book:<rig id>` in `hotspot.tripprep.sizes.v1`, shared by every fish; Guides keep it for the visit). The check
+  fails a size set whose numbers (with their unit) aren't in that rig's own Rig Book text, whose swivel has no
+  rating or a chart example not rated above its line, whose crimp sleeve isn't charted for its leader, or whose parts
+  are out of order. Everywhere, a chart example swivel must be rated above the line ("Rated above 80 lb, e.g. SPRO
+  Power Swivel #5 (120 lb)"), per the sizing chart's rule.
 - **Trip prep rigs' drawings** (`art` on each rig, or on each size) were added by
   `tools/rig_art_2026_12/add_rig_art.py` (applied once; edit `data/tackle.json` directly from now on). Every number
   in a drawing must appear in that rig's sourced parts text. Swivels with no rating in the source get the smallest
@@ -126,6 +136,21 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   down in hook or leader, or limit text. Rig Book rigs are Samuel's curated copy, so a mismatch there is printed as
   "RIG BOOK ..." to fix in the Rig Book, not a failure. Dev page: `dev/rig-art.html` shows every drawing with a theme
   switch.
+- **How to tie:** the card for a knot or crimp has a fold-out with the Rig Book's step-by-step knot drawings
+  (`data/rig-knots.json`, 19 knots, copied from the Rig Book's `data/knots.json` by `tools/import_rigbook.py`; each
+  knot lists its sources: Animated Knots, NetKnots, Take Me Fishing, AFTCO, Salt Water Sportsman...). The guide is
+  picked the way the Rig Book picks it (`knotFor` in `js/rig-art.js`): a named knot (or its earliest match word, so
+  "FG knot (or PR knot)" opens the FG knot), "tied in line" next to a dropper loop, and an unnamed crimp opens the
+  crimp guide. Clips, snaps and split rings never get one. Where the rig doesn't name the knot, the card offers one
+  that works there and says so. Single-strand wire to a hook, swivel, lure or jig eye gets a haywire twist, and cable
+  (seven-strand, 49-strand, coated) gets a crimp. Line to an eye gets a uni knot, or a crimp on mono or fluorocarbon
+  from 100 lb and any line from 150 lb (an unsized line takes the test of the same kind of line above it). Braid to a
+  mono or fluoro leader gets an FG knot. Two lines get a uni-to-uni only up to 60 lb and no more than 2.5 times apart.
+  Mono or fluoro to single-strand wire gets an Albright. Nothing is suggested at a dropper loop (the loop is the knot),
+  for braid to wire, anything to cable, or across a big size jump (swivel, wind-on or Bimini territory). On cable the crimp card
+  adds "brass or copper sleeves, never aluminum". Drawing colors
+  use the `--ra-*` theme tokens (main line = mono color, tag end or leader = braid color). The check makes sure every
+  step draws, every knot has https sources, clips never get a guide and no suggestion lands somewhere it doesn't fit.
 
 ## How-to guides
 
