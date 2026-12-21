@@ -416,7 +416,7 @@ export function initSatellite(map, opts = {}) {
   let badgeInfoOpen = false;
   // Phone-width label: "SST 8 h · gaps 3d" instead of a cut-off "SST: Latest ..."
   function shortBadge(t) {
-    return t.replace('SST: Latest hourly · ', 'SST ').replace(/ old/g, '').replace(/ days?/g, 'd')
+    return t.replace('SST: Latest hourly · ', 'SST ').replace(/ old/g, '').replace(/ h\b/g, 'h').replace(/ days?/g, 'd')
       .replace('Chlorophyll: ', 'Chl ').replace('Weedlines: ', 'Weed: ').replace(/ {3}\| {3}/g, ' | ');
   }
   function renderBadges() {

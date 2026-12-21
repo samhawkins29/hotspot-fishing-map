@@ -179,6 +179,7 @@ body.tap-beside #info-sheet {
 .vw-toast {
   position: absolute; z-index: 8; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); bottom: calc(var(--bottom-h) + 12px);
   display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; max-width: calc(100% - var(--rail-w) - 16px);
+  width: max-content; /* centered with translateX: without this it shrinks to half the screen and wraps word by word */
   background: var(--toast-bg); color: var(--toast-fg); border-radius: var(--radius); box-shadow: var(--shadow-2); font-weight: 600;
 }
 .vw-toast[hidden] { display: none; }
@@ -216,3 +217,4 @@ body.tap-beside #info-sheet {
 .rp-busy, .rp-none { padding: 8px 0; font-weight: var(--weight-strong); }
 .rp-foot { margin-top: 12px; }
 .rp-banner span { flex: 1; }
+body.sheet-open .rp-banner { display: none; }

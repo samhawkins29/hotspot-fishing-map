@@ -18,6 +18,8 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 | Top spots | bottom left | Best spots list for the fish on the map (folds to its title line, X closes it to a chip) |
 | Route card | bottom right | Trolling route (folds to its one-line header) |
 
+The ramp banner (after Best ramp > Show on map) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open.
+
 Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
 the age badge isn't a card, so neither is part of these rules.
 
@@ -46,6 +48,15 @@ card that covered it closes. A card you folded or closed yourself stays that way
 
 The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
 (or the top spot you jumped to), the map slides up so the spot sits above the card. This is checked again when the card grows as the fish text loads in, and after rotating.
+
+## Tap card contents
+
+The fish part of the tap card leads with the score, "Why here" and "Holding it back". Warnings (cold stress, red tide,
+closed area, closed season when planning another month) stay in view. Everything else folds:
+**Season, food and how to fish** (nearest structure, season story, notes, forage, method, release, caveats, and what the
+confidence level means) and **Rules: size, bag, season**, whose title still shows *Open now* or *Closed now: release only*.
+The FWC/NOAA confirm line stays at the bottom of the card. Under clouds the water temp line says "cloudy here, reading from
+29 h ago" so it doesn't look like it disagrees with the top label.
 
 ## Water temp legend
 

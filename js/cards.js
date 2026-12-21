@@ -179,6 +179,8 @@ export function initCards(opts) {
       last.set(id, now);
       now ? onShown(id) : onHidden(id);
     }
+    // the ramp banner steps aside while a side sheet is open (it would cover the sheet's bottom rows)
+    document.body.classList.toggle('sheet-open', SIDE.some(visible));
     requestAnimationFrame(stack); // top/route cards show and hide as fish and routes change
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
