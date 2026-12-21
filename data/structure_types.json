@@ -83,5 +83,13 @@
   "survey_hardbottom_station": {
     "label": "Survey-confirmed hard bottom",
     "about": "A NOAA/SEAMAP reef fish survey trap site on confirmed hard bottom. The published position is rounded to about 1 km, so search the area for ledges and live bottom. These sites are chosen because they hold reef fish."
+  },
+  "mapped_hardbottom": {
+    "label": "Mapped hard bottom / live bottom",
+    "about": "Rock, pavement or hard bottom mapped by FWC-FWRI and partners from surveys or satellite images. Usually low relief: fish the edges, holes and any ledge you find on the sounder. Reef fish such as gag, red grouper, snapper, sea bass, grunts and hogfish use it."
+  },
+  "mapped_coral_reef": {
+    "label": "Mapped coral reef",
+    "about": "Coral reef or coral and hard bottom mapped by FWC-FWRI and partners. Holds snapper, grouper, grunts and hogfish. Check closed zones and sanctuary rules before fishing reef areas."
   }
 }

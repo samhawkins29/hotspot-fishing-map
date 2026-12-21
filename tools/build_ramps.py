@@ -318,6 +318,12 @@ def main():
                 if len(exits) >= MAX_EXITS: break
         if not near and not exits: dropped['no_water'] += 1; continue
         e = ext_by_id.get(p['RampID'], {})
+        # ramp-extras overrides for water the charts can't see (for example a dam): "no_sea_route" drops
+        # every exit, "near_box" [west, south, east, north] keeps only the nearby cells inside that box
+        if e.get('no_sea_route'): exits = []
+        if e.get('near_box'):
+            w_, s_, e_, n_ = e['near_box']
+            near = [c for c in near if w_ <= WEST + (grx + c[0]) * CELL <= e_ and s_ <= NORTH - (gry + c[1]) * CELL <= n_]
         for k_, v_ in (e.get('fix') or {}).items(): p[k_] = v_
         fee = clean(p['isFeeRequired'])
         rec = {
@@ -331,7 +337,7 @@ def main():
             'hours': clean(p['Hours']) or None, 'marina': p['RampType'] == 'Boat Ramp Within Marina',
             'closed': p['Status'] != 'Open for Business', 'status': clean(p['Status']),
             'statusNote': clean(p['RampStatusComments'] or p['OperationalComments'])[:200] or None,
-            'small': small_boats_only(p), 'approx': round(gap, 1) or None, 'url': clean(p['URL']) or None,
+            'small': small_boats_only(p) or bool(e.get('small_boats')), 'approx': round(gap, 1) or None, 'url': clean(p['URL']) or None,
             'closedUntil': e.get('closed_until'), 'note2': e.get('status_note'),
             'keysBay': clean(p['County']).upper() == 'MONROE' and bool(re.search(r'florida bay|gulf|bay ?side|buttonwood|blackwater sound|barnes sound|card sound', clean(p['WaterBodyName']).lower()))
                        and not re.search(r'hawk channel|atlantic|ocean', clean(p['WaterBodyName']).lower()),
