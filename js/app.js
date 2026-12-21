@@ -291,7 +291,7 @@ const map = new maplibregl.Map({
       },
       {
         id: 'structures-label', type: 'symbol', source: 'structures', minzoom: 11.5,
-        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'hide'], 1]],
+        filter: ['all', ['has', 'name'], ['!=', ['get', 'name'], 'Charted wreck'], ['!=', ['get', 'name'], 'Obstruction'], ['!=', ['get', 'name'], 'Mapped live bottom'], ['!=', ['get', 'hide'], 1]],
         layout: {
           'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13,
           'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true,
@@ -1378,7 +1378,10 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   }
   if (hard && !structure) {
     const p = hard.properties;
-    html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(p.area_km2)} km²` : ''}. Source: FWC-FWRI.</p>`;
+    const wfs = p.dataset === 'WFS';
+    const src = wfs ? 'FWC-FWRI / NSU West Florida Shelf Benthic Habitats (satellite images, checked by divers)' : 'FWC-FWRI';
+    html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(areaText(Number(p.area_km2)))}` : ''}${p.high ? ', high-cover pavement' : ''}. Source: ${src}.</p>`;
+    if (wfs) html += `<p class="small">Flat live-bottom rock: low relief, so look for ledges, holes and bait on the sounder along its edges. A long straight edge is usually where the satellite image ended, not where the rock ends.</p>`;
   }
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
@@ -1396,6 +1399,14 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
+}
+
+/** Patch size in words anglers use: acres under 1 km² (about 250 acres), km² above. */
+function areaText(km2) {
+  if (!(km2 > 0)) return '';
+  if (km2 >= 1) return `${km2.toFixed(1)} km²`;
+  const ac = km2 * 247.105;
+  return ac < 10 ? `${ac.toFixed(1)} acres` : `${Math.round(ac)} acres`;
 }
 
 function structureHTML(p) {

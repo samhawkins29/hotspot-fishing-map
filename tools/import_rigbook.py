@@ -7,6 +7,8 @@ Writes:
   data/rigbook.json        Florida rigs from the Rig Book, each tied to the fish ids in data/hotspot-rules.json
   data/rig-sizing.json     the Rig Book's sourced swivel and crimp-sleeve charts and matching rules (data/sizing.json),
                            used to match swivels and crimps to the line in trip prep size sets (dev/rig-art-check.mjs)
+  data/rig-knots.json      the Rig Book's knot guides (data/knots.json): step-by-step drawings and sources, shown as
+                           "How to tie" in the tap card of a knot or crimp (js/rig-art.js)
 Rig drawings are drawn by js/rig-art.js (tap a part to see what it is and why it's used), not the Rig Book's code.
 
 Safe to re-run whenever the Rig Book changes: the Rig Book is the source of truth for these rigs, this file is a copy.
@@ -213,6 +215,37 @@ def main():
                 dropped.append(f'{w}: blocked source {s.get("url")}')
         if len(rigs[-1]['parts']) - 1 != len(rigs[-1]['connections']):
             sys.exit(f'{w}: connections must be one fewer than parts')
+        # Sizes people run: each Rig Book size is one source's matched set, written as changes by index. Expand
+        # each into a whole rig (parts + connections) for the drawing's size drop-down; the rig as written in the
+        # Rig Book comes first as "Full range".
+        if r.get('sizes'):
+            sets = [{'id': 'all', 'label': 'Full range (all sources)',
+                     'for': 'Every source\'s range, as written in the Rig Book.',
+                     'parts': rigs[-1]['parts'], 'connections': rigs[-1]['connections']}]
+            for sz in r['sizes']:
+                ps = [dict(x) for x in r.get('parts') or []]
+                cs = [dict(x) for x in r.get('connections') or []]
+                for k, o in (sz.get('parts') or {}).items():
+                    i, _, j = k.partition('b')   # "4" = part 4, "4b0" = first part of part 4's branch
+                    i = int(i)
+                    if i >= len(ps):
+                        sys.exit(f'{w} size {sz["id"]}: no part {i}')
+                    if j:
+                        br = json.loads(json.dumps(ps[i].get('branch') or {}))
+                        if int(j) >= len(br.get('parts') or []):
+                            sys.exit(f'{w} size {sz["id"]}: no branch part {k}')
+                        br['parts'][int(j)].update(o)
+                        ps[i]['branch'] = br
+                    else:
+                        ps[i].update(o)
+                for k, o in (sz.get('connections') or {}).items():
+                    i = int(k)
+                    if i >= len(cs):
+                        sys.exit(f'{w} size {sz["id"]}: no connection {i}')
+                    cs[i].update(o)
+                sets.append({'id': sz['id'], 'label': clean(sz['label'], w + '.sizes'), 'for': clean(sz.get('for'), w + '.sizes'),
+                             'parts': [part(x, w) for x in ps], 'connections': [conn(x, w) for x in cs]})
+            rigs[-1]['sizes'] = sets
 
     out = {
         'version': 1,
@@ -230,6 +263,27 @@ def main():
         'note': 'Copied from the Rig Book (data/sizing.json) by tools/import_rigbook.py. Pick hardware by lb rating, not size number.',
         'swivels': sizing.get('swivels', []), 'crimps': sizing.get('crimps', []), 'rules': sizing.get('rules', []),
     }, indent=1, ensure_ascii=False) + '\n')
+
+    # Knot guides: each knot has steps (a sentence + drawing pieces in a 200 x 200 box) and source links
+    kb = json.loads((src / 'data/knots.json').read_text())
+    keep = ('id', 'name', 'aka', 'kind', 'use', 'match', 'note', 'sources', 'steps')
+    knots = []
+    for k in kb.get('knots', []):
+        if not k.get('steps') or not k.get('sources'):
+            sys.exit(f'knot {k.get("id")}: needs steps and sources')
+        k2 = {key: k[key] for key in keep if key in k}
+        for key in ('use', 'note'):
+            if key in k2:
+                k2[key] = clean(k2[key], 'knot ' + k['id'])
+        k2['steps'] = [{'text': clean(st.get('text'), f'knot {k["id"]} step'), 'art': st.get('art') or []} for st in k['steps']]
+        knots.append(k2)
+    (ROOT / 'data/rig-knots.json').write_text(json.dumps({
+        'version': 1, 'source': out['source'],
+        'note': 'Copied from the Rig Book (data/knots.json) by tools/import_rigbook.py. Drawings: 200 x 200 box, rod end at top; '
+                'colors a = main line, b = tag end or leader, w = wire.',
+        'kinds': kb.get('kinds', []), 'knots': knots,
+    }, indent=1, ensure_ascii=False) + '\n')
+    print(f'{len(knots)} knot guides imported')
 
     print(f'{len(rigs)} Florida rigs imported (Rig Book {commit}), {len(skipped)} skipped')
     print('skipped:', ', '.join(skipped))

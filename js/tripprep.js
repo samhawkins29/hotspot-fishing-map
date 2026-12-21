@@ -80,7 +80,8 @@ function art(rig, opts) {
 /** Rig Book rigs for one fish (diagram, parts, knots, who it's from, link to step through it). */
 function bookRigsHTML(rigs, printing) {
   if (!rigs?.length) return '';
-  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
+  // Rig Book rigs with size sets come already drawn with the picked set (tripprep-engine bookRigSized)
+  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
   const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
   const cards = rigs.map((r) => {
     const k = knots(r);
@@ -93,7 +94,7 @@ function bookRigsHTML(rigs, printing) {
     return `<div class="tp-book">
         <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
         ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
-        ${art(r, { key: `book|${r.id}` })}
+        ${art(r, { key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
         ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
         ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
         ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
@@ -165,7 +166,7 @@ export function rundownHTML(r, { printing = false } = {}) {
   const moon = moonPhase(new Date(r.dateObj.getFullYear(), r.dateObj.getMonth(), r.dateObj.getDate(), 12));
   const p = r.pack;
   const packRods = p.rods.map((s) => `<li><b>${esc(s.name)}</b> (${esc(s.for.join(', '))}): ${printing ? `${esc(s.rod)}; ${esc(s.reel)}; ` : ''}${esc(s.line)}, leader ${esc(s.leader)}</li>`).join('');
-  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel.toLowerCase())}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
+  const packRigs = [...p.rigs, ...(p.bookRigs || [])].map((x) => `<li><b>${esc(x.name)}</b>${x.sizeLabel ? `, ${esc(x.sizeLabel)}` : ''} (${esc(x.for.join(', '))})</li>`).join('');
   const checklist = document.getElementById('tm-checklist') ? '<button type="button" class="tp-btn" data-tp-checklist>Open the boat checklist</button>' : '';
   return `<div class="tp-doc">
     <header class="tp-head">
@@ -314,7 +315,7 @@ export function initTripPrep({ map, hotspots }) {
   bindRigArt(sheet, {
     onSize(key, sizeId) {
       const [fishId, rigId] = key.split('|');
-      if (!fishId || fishId === 'book') return;
+      if (!fishId || !rigId) return;
       trip.sizes = { ...(trip.sizes || {}), [`${fishId}:${rigId}`]: sizeId }; save(); render();
     },
   });
