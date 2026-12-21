@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/tripprep.css">
   <link rel="stylesheet" href="css/guides.css">
   <link rel="stylesheet" href="css/rig-art.css">
+  <link rel="stylesheet" href="css/onwater.css">
 </head>
 <body>
   <div id="map" aria-label="Map"></div>
@@ -63,6 +64,7 @@
   <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
     <p class="tm-head" id="tools-plan-head">Plan</p>
     <div id="tools-plan" class="tm-group" role="group" aria-labelledby="tools-plan-head">
+      <button id="tm-today" class="tm-item"><span class="tm-ico">☀</span><span class="tm-txt">Today<small>Marine forecast, buoy, tide and a go / no-go guide</small></span></button>
       <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<small>Rods, rigs, bait and what to focus on</small></span></button>
       <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<small>Live bait, rigs and how-to</small></span></button>
       <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
@@ -71,12 +73,14 @@
     </div>
     <p class="tm-head" id="tools-water-head">On the water</p>
     <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
+      <button id="tm-mob" class="tm-item tm-mob"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
       <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
       <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
       <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
       <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
       <span id="measure-slot"></span>
       <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
+      <button id="tm-anchor" class="tm-item" aria-pressed="false"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<small>Beeps if the anchor drags</small></span></button>
       <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
     </div>
   </div>
@@ -87,6 +91,7 @@
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
     <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
+    <button id="btn-tips" class="tm-item"><span class="tm-ico">💬</span>Show tips again</button>
     <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
   </div>
 

@@ -1,0 +1,125 @@
+# On the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips
+
+Tools for the day on the boat. All of them are display and math on the device; nothing here changes a hot spot
+score. **Fishing aid only. Not for navigation.** The Go To bar, the shared route card and every shared link and
+GPX file carry that line.
+
+| Tool | Where | Works offline? |
+|---|---|---|
+| Today card | Tools > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
+| Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
+| Anchor alarm | Tools > Anchor alarm | Yes |
+| Share by link | "Share link" on tap cards and on the trolling route card | Making a link: yes (it is built on the device). Sending it needs a signal for the text or email app. Opening a link: yes once the app is installed and cached. |
+| First-run tips | After "I agree" on the very first run; Settings (gear) > Show tips again | Yes |
+
+Code: `js/onwater.js` (glue), `js/forecast.js` (forecast parsing and the call), `js/today.js`, `js/goto.js`,
+`js/mob.js` (man overboard + anchor), `js/share.js`, `js/tour.js`, `js/beep.js`, `css/onwater.css`.
+Checks: `node dev/onwater-check.mjs`.
+
+## Today card
+
+- **The call**: "Go", "Think twice" or "Stay in" with the reason, from the first two forecast periods (today and
+  tonight), active marine alerts and the nearest buoy right now (whichever is worst wins). It is labeled a rough
+  small-boat guide, not a safety decision.
+  - **Go**: seas 3 ft or less and wind 15 kt or less (both numbers can be changed under "Adjust the go numbers for
+    your boat"; kept on the device).
+  - **Stay in**: seas 6 ft or more, wind 25 kt or more (gusts 30+), or a Small Craft Advisory, Gale, Storm, Tropical
+    Storm or Hurricane Warning, Special Marine Warning or Hazardous Seas Warning in effect or written in the forecast.
+    If you raise the go numbers for a bigger boat, the stay-in numbers stay at least 2 ft / 5 kt above them.
+  - **Think twice**: anything in between, any other marine alert (for example dense fog), or "small craft should
+    exercise caution" in the forecast.
+  - Seas use the highest number the period gives, including "occasionally to N ft". Bay zones give "light chop",
+    "choppy" and so on instead of feet; those count as about 1, 3 ft and so on for the call.
+- **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm.
+  The next three periods as one line each (wind, gusts, seas, wave period), and the full NWS text in a fold.
+- **Buoy now**, **Tide** (next high and low) and **Moon**: same data as the tap cards (`js/conditions.js`, `js/moon.js`).
+- **Water temp**: how old the newest satellite reading is (from `data/sat/manifest.json`).
+- Moves with the map: pan to the water you plan to fish and the card updates.
+- Shown once a day: after the start screen ("I agree") on the first open of the day, after the first-run tips on
+  the very first run. Not shown when the app was opened from a shared link or a Go To was running.
+
+### Data: `data/sat/forecast_latest.json`
+
+`tools/fetch_forecast.py` runs in the 2-hour data job (one step in `.github/workflows/pages.yml`, after the buoy and
+tide steps, `continue-on-error`, 5 minute limit). It asks api.weather.gov for:
+
+- `GET /zones/forecast/{zoneId}/forecast` (falls back to `/zones/coastal/{zoneId}/forecast`) for every Florida
+  coastal and offshore zone: Jacksonville AMZ450-474, Melbourne AMZ550-575, Miami AMZ630-671 and GMZ656/657/676,
+  Key West GMZ031-075, Tampa Bay GMZ830-876, Tallahassee GMZ730-775, Mobile GMZ634-675. The seed list is in the script;
+  any AM/GM coastal zone whose NWS name says FL is added from `/zones?type=coastal&area=AM|GM`, so renamed or new
+  zones are picked up.
+- `GET /zones/coastal/{zoneId}` once for each zone's outline (simplified to 60 points, kept from the previous file),
+  so the app can pick the zone offline.
+- `GET /alerts/active?zone=...` for active marine alerts (event, headline, zones, onset, ends).
+
+Generic User-Agent (no personal contact). Fail soft: zones that fail keep their previous forecast (marked `stale`,
+age shown from its own issue time); if NWS can't be reached at all the last good file is kept (from `data/sat`,
+the build cache, then the live site) and the step only warns. api.weather.gov can't be reached from the Claude
+cloud sandbox, so the parser was built against saved replies in the documented format in
+`dev/samples/forecast/` (`python3 -I tools/fetch_forecast.py --out /tmp/x --from-dir dev/samples/forecast`); the
+result is `dev/samples/forecast_latest.json`. **Check the first live Actions run** for zones that 404 (the log
+lists them) and fix the seed ids if any are wrong.
+
+The service worker caches `forecast_latest.json` like the other `data/sat` files (network first, cached copy when
+offline) and pre-caches it at install.
+
+## Go To
+
+A big bar across the top (under the position box on upright screens): **distance** (nm), **bearing** (°T),
+**ETA** at your current speed over ground, and **off line**: how far you are right (R) or left (L) of the straight
+line from where you started to the spot. Within 0.1 nm it beeps and turns green ("Arrived"); the alarm arms only
+after you've been more than 0.2 nm away, and re-arms if you leave again. Big red **Stop**.
+
+While it runs it keeps the screen on and turns GPS on if it was off; Stop puts both back the way they were (GPS
+goes back off only if Go To turned it on). A Go To in progress survives a reload. Math: great-circle distance and
+initial bearing from `js/geo.js` (same as Measure), cross-track from the standard spherical formula.
+
+## Man overboard
+
+One tap on the red Tools row (pinnable to the bar): beeps, saves your position and the time on the device (last 20
+kept), drops a red mark and starts Go To back to it (no off-line number: just steer back). If GPS was off it waits
+up to 10 s for a new fix and never uses an old one; with no fix it says so and tells you to note the time, throw a
+flotation device and call on VHF 16. Stopping asks first.
+
+## Anchor alarm
+
+Tools > Anchor alarm opens a sheet (GPS turns on). Set the radius (150 ft unless you change it, 50-1000 ft in 25 ft
+steps, remembered) and tap **Set anchor here**. Two GPS fixes in a row outside the circle sound the alarm (one jumpy
+fix doesn't): beeps every 2.5 s, vibration and a flashing red banner with **Silence** and **Stop alarm**. Back inside,
+it goes quiet and re-arms. The screen is kept on while it runs; the sheet says plainly that a web app loses GPS when
+the screen sleeps or you switch apps, so keep the app open and the tablet plugged in. The anchor spot survives a reload.
+
+## Share by link
+
+"Share link" on a tap card shares that one spot; on the trolling route card it shares the route's waypoints. The
+points are packed into the link after `#` (1/100000 degree, about 1 m; names and a title as UTF-8), so there is no
+server and nothing is uploaded: the link holds only what you chose to share, never your GPS track. Android's share
+sheet opens when the browser has one (`navigator.share`); otherwise the link is copied ("Link copied"). The shared
+text carries "Fishing aid only. Not for navigation."
+
+Opening a link shows the points as their own magenta layer with a **Shared route** (or Shared spot) card: legs with
+distance and bearing, **Save as GPX** (route or waypoints, with the not-for-navigation line), **Go to the first
+point** and **Remove from map** (which also clears the link from the address bar). Up to 250 points per link.
+
+## Keep screen on with GPS
+
+While GPS (or Follow me, which turns GPS on) is on, the screen is kept on automatically, because a web app loses GPS
+when the screen sleeps. When GPS stops it goes back to what Settings > Keep screen on says. Tapping Keep screen on
+while it is lit turns it off for now (even if GPS lit it); tapping it while off turns it on for good.
+
+## First-run tips
+
+Three short cards after "I agree" on the very first run: the left rail, pick a fish, tap the map. Next / Skip; never
+shown again (`hotspot.tour.v1` in local storage). Settings (gear) > **Show tips again** brings them back.
+
+## Stored on the device
+
+`hotspot.today.seen`, `hotspot.today.limits.v1`, `hotspot.goto.v1`, `hotspot.mob.v1`, `hotspot.anchor.v1`,
+`hotspot.anchor.radius`, `hotspot.tour.v1` (local storage). Nothing is sent anywhere.
+
+## Not done / ideas
+
+- Background alarms: a web app can't keep GPS or sound alarms with the screen off. A native wrapper would be needed.
+- Forecast for the whole route (zones along the trolling line), and hourly wind from the NWS gridpoint forecast.
+- MOB history list (the last 20 are saved but not shown).

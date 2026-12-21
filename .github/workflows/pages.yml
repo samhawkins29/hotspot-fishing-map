@@ -62,6 +62,11 @@ jobs:
         continue-on-error: true
         run: python tools/fetch_tides.py --out data/sat --site https://samhawkins29.github.io/hotspot-fishing-map/
 
+      - name: Fetch marine forecast and alerts (NWS api.weather.gov)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/fetch_forecast.py --out data/sat --cache .sat_cache --site https://samhawkins29.github.io/hotspot-fishing-map/
+
       - name: Restore any product that failed from the live site
         continue-on-error: true
         run: python tools/pull_previous_sat.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --out data/sat --cache .sat_cache

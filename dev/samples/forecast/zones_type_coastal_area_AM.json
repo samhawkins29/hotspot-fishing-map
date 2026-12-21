@@ -1,0 +1,25 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/zones/coastal/AMZ452",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "AMZ452",
+    "type": "coastal",
+    "name": "Coastal waters from Fernandina Beach to St. Augustine FL out 20 NM"
+   }
+  },
+  {
+   "id": "https://api.weather.gov/zones/coastal/AMZ330",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "id": "AMZ330",
+    "type": "coastal",
+    "name": "Charleston Harbor"
+   }
+  }
+ ]
+}

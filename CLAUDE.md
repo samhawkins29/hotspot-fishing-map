@@ -45,6 +45,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
 | [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
+| [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md) | Today card (NWS marine forecast, go / no-go guide), Go To, man overboard, anchor alarm, share by link, first-run tips |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
@@ -63,13 +64,14 @@ index.html, terms.html, manifest.webmanifest, sw.js   app shell, terms, PWA mani
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides)
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides),
+           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-sizing.json (swivel/crimp charts from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -89,6 +91,7 @@ node dev/tackle-check.mjs                       # trip prep tackle knowledge bas
 node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
 node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
+node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # re-grade all tips (if either tips file changed)
 ```

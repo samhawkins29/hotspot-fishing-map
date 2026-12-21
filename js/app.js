@@ -33,9 +33,11 @@ import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { restoreState } from './restore.js';
+import { initOnWater } from './onwater.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
-showSafetyNote();
+let onWater = null; // js/onwater.js, set up after GPS below
+const safetyShown = showSafetyNote(); // true when the start screen is up (first-run tips and Today wait for it)
 
 // ---------------------------------------------------------------------------
 // Config
@@ -445,6 +447,7 @@ function initBreaksAndRoute() {
     getMyPosition: () => myPosition,
     getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
     onState: () => syncQuick(),
+    onShareLink: (plan) => onWater?.share.shareRoute(plan.points, `Trolling route ${plan.totalNm.toFixed(1)} nm`),
   });
   route.renderCard($('#route-card'));
   syncQuick();
@@ -602,7 +605,7 @@ function syncQuick() {
   }
   $('#btn-savegpx').disabled = !routeShows;
   const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
-  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn'].some(isOn));
+  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn', '#tm-anchor'].some(isOn));
   $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
   rail?.renderPins();
 }
@@ -1131,23 +1134,32 @@ function appMapTheme() {
   };
 }
 
-// Keep screen on (Screen Wake Lock API)
+// Keep screen on (Screen Wake Lock API). GPS, Follow me, Go To and the anchor alarm also keep it on while they
+// run ("holds"); when they stop it goes back to what the Keep screen on switch says.
 let wakeLock = null;
 const wakeBtn = $('#btn-wake');
+const wakeHolds = new Set();
+const wakeWanted = () => !!settings.wake || wakeHolds.size > 0;
 async function applyWakeLock() {
-  wakeBtn.setAttribute('aria-pressed', String(!!settings.wake));
+  wakeBtn.setAttribute('aria-pressed', String(wakeWanted()));
   syncQuick();
   if (!('wakeLock' in navigator)) { wakeBtn.disabled = true; return; }
   try {
-    if (settings.wake && !wakeLock && document.visibilityState === 'visible') {
+    if (wakeWanted() && !wakeLock && document.visibilityState === 'visible') {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
-    } else if (!settings.wake && wakeLock) {
+    } else if (!wakeWanted() && wakeLock) {
       await wakeLock.release(); wakeLock = null;
     }
   } catch { /* denied, e.g. battery saver */ }
 }
-wakeBtn.addEventListener('click', () => { settings.wake = !settings.wake; saveSettings(); applyWakeLock(); });
+function holdWake(tag) { wakeHolds.add(tag); applyWakeLock(); }
+function releaseWake(tag) { if (wakeHolds.delete(tag)) applyWakeLock(); }
+// tapping it while it is on (by you or by GPS) turns it off for now; tapping it while off turns it on for good
+wakeBtn.addEventListener('click', () => {
+  if (wakeWanted()) { settings.wake = false; wakeHolds.clear(); } else settings.wake = true;
+  saveSettings(); applyWakeLock();
+});
 
 // Settings > Safety note: the start screen again (safety list, "Not for navigation", Terms link)
 $('#btn-safety').addEventListener('click', () => { closeMenus(); showSafetyNote({ force: true }); });
@@ -1219,7 +1231,21 @@ let lastFix = null;      // {lon, lat, t}
 let lastHeading = null;
 export let myPosition = null; // {lon, lat} for later tools (measure to waypoint)
 
-$('#btn-gps').addEventListener('click', () => { followStartedGPS = false; return watchId === null ? startGPS() : stopGPS(); });
+$('#btn-gps').addEventListener('click', () => { followStartedGPS = false; gpsByTools = false; return watchId === null ? startGPS() : stopGPS(); });
+// Tools that need GPS (Go To, man overboard, anchor alarm) turn it on if it was off and back off when the last one stops
+const gpsHolds = new Set();
+let gpsByTools = false;
+function holdGPS(tag) {
+  gpsHolds.add(tag);
+  if (watchId === null) { startGPS(); gpsByTools = true; }
+}
+function releaseGPS(tag) {
+  if (!gpsHolds.delete(tag) || gpsHolds.size) return;
+  if (gpsByTools && !followStartedGPS && watchId !== null) stopGPS();
+  gpsByTools = false;
+}
+const fixListeners = new Set();
+let lastMotion = { kn: null, hdg: null };
 // tapping the position box while GPS is off turns it on
 $('#gps-readout').addEventListener('click', () => { if (watchId === null) startGPS(); });
 $('#btn-follow').addEventListener('click', () => {
@@ -1239,6 +1265,7 @@ function startGPS() {
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
+  holdWake('gps'); // web apps lose GPS when the screen sleeps
 }
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
@@ -1248,6 +1275,8 @@ function stopGPS() {
   map.getSource('me')?.setData(emptyFC);
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
+  gpsByTools = false;
+  releaseWake('gps');
 }
 function onGpsError(err) {
   const msg = err.code === 1 ? 'GPS permission denied. Allow location for this site.' : err.code === 3 ? 'Waiting for GPS…' : 'GPS unavailable';
@@ -1288,8 +1317,21 @@ function onFix(pos) {
     `<span class="ro-pos">${esc(latTxt)}</span><span class="ro-pos">${esc(lonTxt ?? '')}</span>` +
     `<span class="ro-nav">${accuracy > 500 ? 'Approx. · ' : ''}${sog} kn · ${cog}°T${d ? ` · ~${d} ft` : ''}</span>`;
   if (follow) map.easeTo({ center: [lon, lat], duration: 600 });
+  lastMotion = { kn, hdg: showHdg };
+  for (const fn of fixListeners) { try { fn(myPosition); } catch (err) { console.error(err); } }
 }
 if (settings.gps) startGPS();
+
+// On the water (js/onwater.js): Today card, Go To, man overboard, anchor alarm, share by link, first-run tips
+onWater = initOnWater({
+  map, getMyPosition: () => myPosition, getMotion: () => lastMotion,
+  onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
+  holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
+  getManifest: () => sat?.manifest || null,
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); togglePanel('info-sheet', false); },
+  onChange: syncQuick,
+  safetyShown,
+});
 
 function makeArrowImage() {
   const size = 72; // drawn at 2x
@@ -1354,6 +1396,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       ${chlTxt}
     </dl>`;
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
+  html += onWater?.cardButtonsHTML() || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   if (wpt) {
@@ -1377,6 +1420,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
+  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '' });
   $('#btn-catch-here')?.addEventListener('click', () => {
     const mark = structure?.properties?.name || wpt?.properties?.name || null;
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
