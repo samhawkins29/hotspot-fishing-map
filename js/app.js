@@ -20,7 +20,7 @@ import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
 import { initCatchLog } from './catchlog.js';
-import { conditionsFor, distNM } from './conditions.js';
+import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
 import { INLETS } from './inlets.js';
@@ -1427,6 +1427,9 @@ map.on('click', (e) => {
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
+// Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
+const SHALLOW_SST_FT = 6;
+
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
@@ -1445,6 +1448,12 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
     </dl>`;
+  // a note where satellite temps are known to be off (same depth rule as the Depth row)
+  const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+  if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
+    html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
+  }
+  html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
   html += onWater?.cardButtonsHTML() || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
@@ -1479,6 +1488,13 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
   });
   togglePanel('info-sheet', true);
+  const buoySlot = $('#info-body .buoy-wtmp');
+  if (buoySlot) {
+    const openFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+    buoyTempHTML(at.lon, at.lat, v?.sstF ?? null, openFt)
+      .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
+      .catch(() => {});
+  }
   if (hotspots) {
     try {
       const ins = inshore ? await inshore.explainAt(at.lon, at.lat).catch(() => null) : null;

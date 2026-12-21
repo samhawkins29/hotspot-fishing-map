@@ -9,6 +9,7 @@
 .hs-badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-fg); font-size: .8rem; font-weight: var(--weight-strong); vertical-align: middle; }
 .hs-conf { font-size: .8rem; color: var(--text-2); font-weight: var(--weight-body); }
 .hs-small { font-size: .85rem; color: var(--text-2); }
+.hs-small.sst-warn { color: var(--warn-fg); background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: 4px 8px; border-radius: 0 6px 6px 0; }
 .hs-warn { background: var(--info-bg); border-left: 4px solid var(--info-line); padding: 6px 10px; border-radius: 0 6px 6px 0; }
 .hs-reg { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); padding: 6px 10px; font-size: .9rem; border-radius: 0 6px 6px 0; }
 .hs-rules { font-size: .85rem; border-top: var(--border-w) solid var(--border); padding-top: 6px; }

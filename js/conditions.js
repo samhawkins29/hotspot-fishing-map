@@ -1,7 +1,7 @@
 // Notes for the tap cards: nearest buoy wind and seas, tide stage, moon, and a few per-fish hints.
 // Display only: nothing here changes a hot spot score.
 //
-// Data (written every 2 hours by the GitHub Actions job, cached by the service worker so the
+// Data (written by the GitHub Actions job, scheduled hourly, cached by the service worker so the
 // last copy works offline):
 //   data/sat/wind_latest.json   tools/fetch_wind.py   (NOAA NDBC buoys and C-MAN stations)
 //   data/sat/tides_latest.json  tools/fetch_tides.py  (NOAA CO-OPS high/low predictions, ~15 days)
@@ -98,6 +98,45 @@ export function windText(data, lat, lon, now = Date.now()) {
     parts[1] += ` (${label(v.station)}, ${fmtAge(ageH(v.station.t_wave))})`;
   }
   return `${head}: ${parts.join(', ')}.`;
+}
+
+// ---- buoy water temperature (a real thermometer, to check the satellite map against) ----
+export const WTMP_MAX_NM = 30;     // nearest water-temp buoy must be this close
+export const WTMP_DIFF_F = 2;      // map vs buoy gap worth a warning
+
+/**
+ * Nearest fresh buoy water temperature and how the map compares, or null.
+ * mapF: the satellite temp at the tap (°F) or null. Returns { text, warn } (plain text).
+ */
+export const WTMP_CLOSE_NM = 10;   // closer than this, compare even in shallow water
+export const WTMP_OPEN_FT = 40;    // deeper than this counts as open water like the buoy's
+
+export function buoyTempText(data, lat, lon, mapF = null, now = Date.now(), depthFt = null) {
+  if (!data?.stations?.length) return null;
+  const ageH = (t) => (t ? (now - Date.parse(t)) / 3600000 : Infinity);
+  const n = nearest(data.stations, lat, lon, WTMP_MAX_NM,
+    (s) => s.wtmp_f != null && ageH(s.t_wtmp) <= WIND_MAX_AGE_H && ageH(s.t_wtmp) > -1);
+  if (!n) return null;
+  const s = n.station;
+  const text = `Buoy ${s.name} (${s.id}, ${Math.round(n.nm)} nm away): ${s.wtmp_f.toFixed(1)} °F, ${fmtAge(ageH(s.t_wtmp))}.`;
+  let warn = '';
+  // Bays and rivers run colder than the ocean in winter: only compare in open water or right by the buoy
+  const comparable = n.nm <= WTMP_CLOSE_NM || (depthFt != null && depthFt >= WTMP_OPEN_FT);
+  if (comparable && mapF != null && Number.isFinite(mapF)) {
+    const d = mapF - s.wtmp_f;
+    if (Math.abs(d) >= WTMP_DIFF_F) {
+      warn = `The satellite map reads ${Math.round(Math.abs(d))} °F ${d > 0 ? 'warmer' : 'colder'} than this buoy. `
+        + 'Clouds can hide newer water for days, and readings near shore are less exact; trust your temp gauge.';
+    }
+  }
+  return { text, warn };
+}
+
+/** Buoy water temp lines for the tap card, as HTML ('' if no fresh buoy near). */
+export async function buoyTempHTML(lon, lat, mapF, depthFt = null) {
+  const r = buoyTempText(await load('wind_latest.json'), lat, lon, mapF, Date.now(), depthFt);
+  if (!r) return '';
+  return `<p class="hs-small hs-wx">🌡 ${esc(r.text)}</p>${r.warn ? `<p class="hs-small sst-warn">${esc(r.warn)}</p>` : ''}`;
 }
 
 // ---- tides ----
