@@ -1,0 +1,66 @@
+/* Offline: Download this area sheet, draw-a-box hint, Offline badge, unsaved date chips. Colors only from css/theme.css tokens. */
+#offline-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(34em, calc(100% - var(--rail-w) - 16px));
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #offline-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+#offline-sheet h4 { margin: 14px 0 4px; font-size: 1rem; }
+.off-status { margin: 6px 0; padding-left: 1.1em; }
+.off-status li { margin: 3px 0; }
+.off-box { margin: 4px 0 8px; font-weight: var(--weight-strong); }
+.off-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.off-btn, .off-seg, .off-area-del {
+  min-height: var(--touch); padding: 0 16px; border: 2px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer;
+}
+.off-btn:disabled, .off-seg:disabled { opacity: .5; cursor: default; }
+.off-seg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.off-btn-go { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-size: 1.1rem; min-height: var(--touch-lg); }
+.off-est { margin: 10px 0 6px; }
+.off-progress { height: 14px; margin: 12px 0 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border-strong); overflow: hidden; }
+.off-progress > div { height: 100%; background: var(--accent); transition: width .2s; }
+.off-areas { display: flex; flex-direction: column; gap: 8px; }
+.off-area { display: flex; gap: 8px; align-items: stretch; }
+.off-area-go {
+  flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: var(--touch); padding: 6px 12px; text-align: left;
+  border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+.off-area-go small { color: var(--text-2); }
+.off-more { margin-top: 14px; }
+.off-more > summary { min-height: var(--touch-sm); display: flex; align-items: center; cursor: pointer; font-weight: var(--weight-strong); }
+
+.offline-draw-hint {
+  position: absolute; z-index: 9; left: calc(var(--rail-w) + (100% - var(--rail-w)) / 2); transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-fg); font-weight: var(--weight-strong); box-shadow: var(--shadow-2);
+}
+.offline-draw-hint button {
+  min-height: var(--touch-sm); padding: 0 14px; border: 2px solid var(--accent-fg); border-radius: var(--radius);
+  background: transparent; color: var(--accent-fg); font: inherit; cursor: pointer;
+}
+
+.offline-pill {
+  flex: none; min-height: var(--touch); padding: 0 14px; border-radius: var(--radius); cursor: pointer;
+  border: 2px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-fg); font: inherit; font-weight: var(--weight-strong);
+  box-shadow: var(--shadow-1, 0 2px 8px rgba(0, 0, 0, .35));
+}
+.offline-pill[hidden], .offline-draw-hint[hidden] { display: none; }
+
+.sat-chip.sat-chip-off { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+.fp-offline { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); padding: 6px 10px; }
+.off-done { background: var(--accent-soft); color: var(--accent-soft-fg); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 6px 10px; margin: 8px 0; font-weight: var(--weight-strong); }
+/* Install the app sheet (Me > Install the app) */
+#install-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(34em, calc(100% - var(--rail-w) - 16px));
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #install-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+#install-sheet h4 { margin: 14px 0 4px; font-size: 1rem; }
+.inst-steps { margin: 4px 0 8px; padding-left: 1.4em; }
+.inst-steps li { margin: 5px 0; line-height: 1.4; }
+.off-link { border: none; background: none; padding: 0; color: var(--link); font: inherit; text-decoration: underline; cursor: pointer; min-height: 0; }
+#me-install[hidden] { display: none; }

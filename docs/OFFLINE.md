@@ -1,0 +1,100 @@
+# Offline
+
+How the app keeps working with no signal or weak signal offshore, what is saved, what still needs internet,
+and how to test it. Code: `sw.js` (service worker) and `js/offline.js` (Download this area, offline pack,
+Offline badge). Checks: `node dev/offline-check.mjs`.
+
+## What is saved, and when
+
+| What | When it's saved | Where |
+|---|---|---|
+| App code, styles, fonts, icons (`SHELL_FILES`) | On install and every app update | `shell-<VERSION>` cache |
+| Core data (`CORE_DATA`: contours, land, reefs and wrecks, depth grid, rules, hot spot rules, ramps, tackle, Rig Book rigs, tips, guides, cobia band, satellite manifest, wind, tides) and the water outline | On install | `data-v1` |
+| **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json` | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
+| Newest satellite files: latest SST + age + cloud-fill outline, fronts, breaks, Gulf Stream, chlorophyll edge, newest chlorophyll, weedlines, last 4 daily SST blends (hot spots use them), red tide, wind, tides | Same time, again only when the data job has made new ones (`manifest.generated` changed) | `sat-v1` |
+| **Download this area**: NOAA chart tiles for the box, map zoom 5 to 12 (Normal) or 13 (Close-in) | When you press Download | `area-<id>` (one per area) |
+| All 7 days of every satellite product | When you press Download | `sat-v1` |
+| Chart tiles and photo tiles you look at | As you look | `charts-v1` (4,000 max), `imagery-v1` (3,000 max), oldest dropped first |
+
+Satellite days the data job no longer lists (older than about a week) are deleted from `sat-v1` after each pack run.
+The app asks the browser to keep its storage (`navigator.storage.persist()`), so Chrome doesn't clear it when the
+tablet runs low on space (Chrome grants this to installed apps without a prompt).
+
+### Chart zoom vs tile zoom
+
+The NOAA chart is drawn from 256 px tiles on MapLibre's 512 px grid, so the map at zoom 12 shows tile zoom 13.
+`DETAIL` in `js/offline.js` is in map zoom; tiles are saved to `DETAIL + 1`. Tile addresses use the exact
+`{bbox-epsg-3857}` text MapLibre builds (`tileBBox()`, checked to the digit in `dev/offline-check.mjs`), so the
+service worker finds a downloaded tile with a plain `caches.match()`.
+
+Size: about 13 KB per chart tile (measured Dec 2026). A 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB)
+at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
+
+## Weak signal
+
+`networkFirst()` in `sw.js` waits up to `NET_WAIT_MS` (3.5 s) for the network. If it hasn't answered and a saved
+copy exists, the saved copy is used and the download carries on in the background to refresh it. After one slow
+answer, the next 30 seconds of requests use saved copies right away (still refreshing in the background), so a
+screen that needs 20 files doesn't wait 3.5 s for each. A fast answer ends that.
+
+Measured (Dec 21, headless Chrome, server that accepts connections but never answers): reefs, contours and depth
+show in about 5 s and water temp in about 6.5 s. Before: nothing but the chart after 90 s.
+
+Chart and photo tiles that aren't saved give up after `TILE_WAIT_MS` (5 s). After one tile times out, tiles that
+aren't saved answer "not here" at once for 30 s, with one tile per wave still trying the network: MapLibre asks for
+tiles 16 at a time and waits for its first view before the app draws its layers, so waiting 5 s per wave kept the
+whole map empty for 15 s or more. A data file with no saved copy gives up after `NET_GIVE_UP_MS` (20 s) so the app can
+say it isn't saved. The background refresh after serving a saved copy is kept alive with `event.waitUntil`.
+
+Measured again after the back-check (Dec 21, no start-view tiles saved, nothing answering): map up in 5.7 s, reefs,
+contours and depth at 6.5 s, water temp at 7.2 s.
+
+The base map server check (`basemap.js` `firstThatLoads`) gives up after 5 s.
+
+### Download on weak signal
+
+Each tile or file gets 10 s; Stop aborts everything at once. The download stops by itself and says "the signal is
+too weak" after 12 failures in a row, or if nothing at all came down in 30 s. It checks free space first, keeps only
+real pictures (the chart server can answer 200 with an error page), and if the sheet is closed when it ends, a
+short note pops up with the result. The box and detail are fixed when you press Download, so closing the sheet and
+panning away doesn't change what is saved.
+
+## What needs internet
+
+Shown in the Download sheet ("What needs internet") and where each is used:
+
+- Satellite photo and Today base maps: only places viewed with signal. The Maps menu says so when offline.
+- New water temp, water color, weed and Gulf Stream pictures. The last saved ones keep working; the badge shows their age.
+- Sending the float plan or catch log: the float plan and Fish on! sheets say the email or text app sends it when signal comes back.
+- Source links to websites.
+- A layer whose file isn't saved yet (offline before the first pack run) says so and how to fix it.
+- Water temp days that aren't saved are greyed out in the date picker when offline. If a day fails to load on weak
+  signal, the app goes back to Latest and says why.
+
+## Offline badge
+
+`#offline-pill` (top right, warning colors) shows while the browser reports no connection (`navigator.onLine`).
+Tap it to open the Download sheet, which lists what's saved. Weak signal still counts as online; the timeout above
+covers it.
+
+## Testing offline
+
+Playwright's `setOffline()` / `offline: true` does not reliably stop the service worker's own requests. Use:
+
+- **No signal:** stop the local server and launch with a dead proxy (`proxy: { server: 'http://127.0.0.1:9' }`)
+  on a persistent profile, plus `setOffline(true)` so `navigator.onLine` is false.
+- **Weak signal:** a proxy, and a local server, that accept connections and never answer.
+- The service worker registers on `https:` and on `localhost` (for testing). Copy `data/sat/` from the live site
+  for a local run (it's built in CI and gitignored).
+
+## Install
+
+**Me > Install the app** (`js/install.js`, hidden once the app runs installed: display-mode standalone, `navigator.standalone` on iOS, an `android-app://` referrer from the Google Play app, remembered in sessionStorage, or `navigator.getInstalledRelatedApps()` returning an entry, which uses the manifest's `related_applications` and works in Chrome/Edge 140+ on desktop). On Android and Windows/Mac Chrome or
+Edge it is one tap: the app keeps the browser's `beforeinstallprompt` event and its button calls `prompt()`. Where the
+browser offers no prompt (iPhone and iPad, Firefox, in-app browsers) the sheet shows the steps for the device it
+detects first (iPadOS reports "Mac" with touch, so it counts as iPhone/iPad; Chrome on the Galaxy Tab in desktop-site mode reports "X11; Linux" with no "Android", so Linux with touch or an ARM chip counts as Android), other devices folded below, and says when
+the browser can't install at all. After installing, storage is marked persistent. Tools > Download this area links to
+it while the app isn't installed. The manifest is not touched here (the Google Play launch work owns it).
+
+iPhone: Safari clears site data after 7 days unused unless the app is on the Home Screen, so the steps say to always
+open it from the icon.

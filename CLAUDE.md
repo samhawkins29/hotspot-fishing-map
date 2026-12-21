@@ -49,6 +49,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
+| [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
 | [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip |
@@ -67,7 +68,7 @@ store/     Play store icon, files for the samhawkins29.github.io repo (Android a
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), guides.js (Tools > Guides),
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night)
 css/       app.css, panel.css, route.css, satellite.css
 data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
@@ -93,6 +94,7 @@ node dev/trip-check.mjs                         # float plan message and boat ch
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
 node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
 node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
+node dev/offline-check.mjs                      # every data file saved for offline, area download tile addresses
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files
@@ -102,6 +104,7 @@ python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # r
 
 - Smoke-test in headless Chrome (Playwright) with no console errors; screenshot at tablet size.
 - Bump `VERSION` in `sw.js` when shell files change, and add new shell files to `SHELL_FILES`, or the tablet keeps old code.
+  A new data file the app loads goes in `CORE_DATA` (sw.js) or `PACK_STATIC` (js/offline.js), or it won't work offline.
 - If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 - If GPS or data handling changes, update the privacy section of `terms.html` and the same list in `privacy.html` (store listings link it), and the Data safety answers in docs/STORE.md.
 - If you changed a fish's rules, run `python3 -I tools/build_species_docs.py` and commit `docs/species/`. Put what you

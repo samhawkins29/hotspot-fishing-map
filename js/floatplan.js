@@ -183,6 +183,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
           <button type="button" class="cl-small" data-act="preview" aria-expanded="false">Preview</button>
         </div>
         ${haveTo ? '' : '<p id="fp-need" class="small muted">Add their email or mobile number above, or use Share.</p>'}
+        ${typeof navigator !== 'undefined' && navigator.onLine === false ? '<p class="small fp-offline" role="note">You\'re offline. Sending needs signal: your email or text app keeps the message and sends it when you get signal. Send it at the dock if you can.</p>' : ''}
         <pre class="fp-preview" hidden></pre>
         ${note ? `<p class="fp-note" role="status">${esc(note)}</p>` : ''}`;
   }

@@ -2,7 +2,7 @@
 // Samuel (Dec 21): "Don't allow cards to pile up. Only ones that are useful together should open together."
 // The full table with reasons is in docs/CARDS.md. In short:
 //
-//   Side sheets (Layers, Search, Views, Trip prep, Guides, Boat checklist, Float plan, Best ramp),
+//   Side sheets (Layers, Search, Views, Trip prep, Guides, Boat checklist, Float plan, Best ramp, Download this area, Install),
 //   the rules sheet and the Fish on! sheet: one at a time. Opening one closes the tap card and folds
 //   Top spots and the route card to their title lines; they come back when the sheet closes.
 //   Tap card + Layers or Search: useful together (switch a layer, tap again to read it), so the tap card
@@ -14,7 +14,7 @@
 //
 // initCards({ map, topSpots: () => api, route: () => api, closeSheetsExcept(id), closeTap() })
 
-const SIDE = ['layers-panel', 'search-panel', 'views-sheet', 'ramps-sheet', 'trip-sheet', 'guides-sheet', 'checklist-sheet', 'floatplan-sheet'];
+const SIDE = ['layers-panel', 'search-panel', 'views-sheet', 'ramps-sheet', 'trip-sheet', 'guides-sheet', 'checklist-sheet', 'floatplan-sheet', 'offline-sheet', 'install-sheet'];
 const BOTTOM = ['rules-sheet', 'catch-sheet'];
 const SHEETS = new Set([...SIDE, ...BOTTOM]);
 const BESIDE_OK = new Set(['layers-panel', 'search-panel']); // may stay open beside the tap card

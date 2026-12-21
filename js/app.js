@@ -29,6 +29,8 @@ import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
+import { initOffline } from './offline.js';
+import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
@@ -354,7 +356,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: () => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); },
+    onChange: (why) => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
   });
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -499,6 +501,11 @@ async function fetchJSON(url) {
   return res.json();
 }
 
+// A layer file that isn't saved on this device yet (offline or weak signal) says how to fix it.
+function lazyFailText(l) {
+  if (navigator.onLine === false) return `${l.label} isn't saved on this device yet, and it needs signal to load. Open the app once with signal and it saves itself for next time.`;
+  return `Could not load ${l.label}. Check your signal and try again.`;
+}
 const lazyLoaded = new Set();
 async function loadLazy(layer) {
   if (lazyLoaded.has(layer.id)) return;
@@ -568,7 +575,7 @@ function renderMapsMenu() {
   $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
     `<button type="button" class="tm-item" role="menuitemradio" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}" aria-checked="${c.id === mode}">` +
     `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.id === 'chart' ? 'NOAA chart' : c.label)}` +
-    `<small>${esc(c.id === 'today' && mode === 'today' && basemap ? basemap.hint() : MAP_HELP[c.id] || '')}</small></span></button>`).join('');
+    `<small>${esc(c.id !== 'chart' && navigator.onLine === false ? 'Needs internet: only places you looked at with signal show' : c.id === 'today' && mode === 'today' && basemap ? basemap.hint() : MAP_HELP[c.id] || '')}</small></span></button>`).join('');
   const extra = [];
   if (mode !== 'chart') {
     extra.push(`<label class="tm-slider">Chart on top <input type="range" id="maps-overlay" min="0" max="1" step="0.05" value="${settings.basemap.overlay}"></label>`);
@@ -578,8 +585,12 @@ function renderMapsMenu() {
     if (l) extra.push(`<button type="button" class="tm-item" data-layer="${esc(l.id)}" aria-pressed="${!!l.on}"><span class="tm-ico">🛣</span>${esc(l.label)}</button>`);
   }
   $('#maps-extra').innerHTML = extra.join('');
-  $('#maps-hint').textContent = mode !== 'chart' ? 'Depth lines, reefs, water temp and hot spots stay on top. Photos are cached as you view them.' : '';
+  $('#maps-hint').textContent = navigator.onLine === false
+    ? 'Offline: the NOAA chart shows where you looked or downloaded (Tools > Download this area). Photo maps need internet.'
+    : mode !== 'chart' ? 'Depth lines, reefs, water temp and hot spots stay on top. Photos are cached as you view them.' : '';
 }
+window.addEventListener('online', renderMapsMenu);
+window.addEventListener('offline', renderMapsMenu);
 $('#maps-menu').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -588,7 +599,7 @@ $('#maps-menu').addEventListener('click', (e) => {
     const l = LAYERS.find((x) => x.id === b.dataset.layer);
     if (!l) return;
     l.on = !l.on;
-    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
     applyLayer(l); persistLayer(l); renderMapsMenu();
   }
 });
@@ -709,7 +720,7 @@ function buildPanel() {
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
       l.on = on;
-      if (on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+      if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
       applyLayer(l); persistLayer(l);
     },
     onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
@@ -825,7 +836,7 @@ async function applyViewState(v, { camera = false, restore = false } = {}) {
     if (l.id === 'chart' || !s) continue;
     if ('on' in s) l.on = !!s.on;
     if (typeof s.opacity === 'number') l.opacity = s.opacity;
-    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(`Could not load ${l.label}.`));
+    if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
     applyLayer(l); persistLayer(l);
   }
   // fish first, so the trolling route plans for the right fish
@@ -896,7 +907,11 @@ const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
 const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
 // Guides (Tools > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
-tripSheets = [floatPlan, checklist, tripPrep, guides];
+// Download this area (Tools) + the offline pack saved in the background + the Offline badge (js/offline.js)
+const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
+// Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
+const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
+tripSheets = [floatPlan, checklist, tripPrep, guides, offline, install];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -910,6 +925,8 @@ $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
+$('#tm-offline')?.addEventListener('click', () => offline.open());
+$('#me-install')?.addEventListener('click', () => install.open());
 
 // ---------------------------------------------------------------------------
 // Left rail, its panels and menus
@@ -1021,6 +1038,7 @@ document.addEventListener('keydown', (e) => {
   closeMenus();
   for (const p of Object.keys(PANELS)) togglePanel(p, false);
   views.close();
+  closeTrip();
 });
 // Rail pins and search-everything (js/rail.js)
 const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
@@ -1060,7 +1078,7 @@ function railToggleItem(id) {
 }
 function railTools() {
   return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
-    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins')
+    .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && !(b.id === 'me-install' && install?.installed()))
     .map((b) => {
       const icoEl = b.querySelector('.tm-ico');
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
@@ -1124,6 +1142,8 @@ initCards({
     shut('guides-sheet', () => guides.close());
     shut('checklist-sheet', () => checklist.close());
     shut('floatplan-sheet', () => floatPlan.close());
+    shut('offline-sheet', () => offline.close());
+    shut('install-sheet', () => install.close());
     shut('rules-sheet', () => togglePanel('rules-sheet', false));
     shut('catch-sheet', () => catchLog?.close());
   },
@@ -1564,9 +1584,9 @@ function structureHTML(p) {
 }
 
 // ---------------------------------------------------------------------------
-// Service worker (offline app shell; area downloads come in step 4)
+// Service worker (offline app shell and data; area downloads in js/offline.js)
 // ---------------------------------------------------------------------------
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   const hadController = !!navigator.serviceWorker.controller;
   const openedAt = Date.now();
   navigator.serviceWorker.register('sw.js').then((reg) => reg.update?.()).catch(() => {});

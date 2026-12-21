@@ -1,0 +1,559 @@
+// Offline: Tools > Download this area, the background "offline pack", and the Offline badge.
+//
+// initOffline({ map, getManifest, beforeOpen }) -> { open(), close(), toggle(), warm(), isOpen() }
+//   getManifest() -> data/sat/manifest.json (from the satellite layer) or null
+//   beforeOpen()  -> closes the other panels and sheets (app.js)
+//
+// 1. Offline pack (no button): after the app opens with signal it quietly saves what the app needs with
+//    no signal but only loads on demand: hard bottom, fish havens, ramp barriers, every guide, every inshore
+//    hot spot tile and the newest satellite files. It goes through the service worker (sw.js networkFirst),
+//    which keeps the saved copies. Big files that rarely change are only fetched once; the newest satellite
+//    files again only when the data job has made new ones. Old satellite days are dropped to save space.
+// 2. Download this area: pick a box (the map on screen by default, or draw one), pick the detail, see the
+//    size, save it. Chart tiles go in their own cache (area-<id>), which sw.js reads first; all 7 days of
+//    water temp and water color are saved too. Saved areas are listed with date and size, and can be deleted.
+// 3. Offline badge (top right) when the tablet has no connection; tap it for what works offline.
+//
+// See docs/OFFLINE.md.
+import { placeName } from './ramps.js';
+import { isInstalled } from './install.js';
+
+const AREAS_KEY = 'hotspot.areas.v1';
+const WARM_KEY = 'hotspot.offlinePack.v1';
+// Detail = the closest map zoom that stays sharp. The chart is 256 px tiles on MapLibre's 512 px grid, so
+// map zoom 12 shows tile zoom 13: tiles are saved to detail + 1.
+const AREA_ZMIN = 6;
+const DETAIL = { normal: 12, high: 13 };
+const tileZ = (d) => DETAIL[d] + 1;
+const MAX_TILES = 8000;
+const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
+const PARALLEL = 4;
+// Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
+const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
+// Satellite files with fixed names that are not in the manifest
+const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json'];
+const SAT_BASE = 'data/sat/';
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const abs = (u) => new URL(u, document.baseURI).href;
+const mb = (bytes) => (bytes >= 1e6 ? `${(bytes / 1e6).toFixed(bytes >= 1e7 ? 0 : 1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`);
+const online = () => navigator.onLine !== false;
+const hasCaches = () => typeof caches !== 'undefined';
+
+// ---------------------------------------------------------------------------
+// Tile math (Web Mercator, same tiles and bbox text as MapLibre asks the NOAA chart server for)
+// ---------------------------------------------------------------------------
+const R = 6378137, ORIGIN_X = -Math.PI * R, EXTENT = 2 * Math.PI * R, ORIGIN_Y = Math.PI * R - EXTENT;
+/** Same text as MapLibre's {bbox-epsg-3857} for tile x, y, z (so the saved tile is the one the map asks for). */
+export function tileBBox(x, y, z) {
+  const n = 2 ** z, a = EXTENT / n, l = n - y - 1;
+  return `${ORIGIN_X + x * a},${ORIGIN_Y + l * a},${ORIGIN_X + (x + 1) * a},${ORIGIN_Y + (l + 1) * a}`;
+}
+const lonToX = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
+const latToY = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
+/** Tiles covering bbox [west, south, east, north] from zmin to zmax. */
+export function tilesFor(bbox, zmin, zmax) {
+  const out = [];
+  const [w, s, e, n] = bbox;
+  for (let z = zmin; z <= zmax; z++) {
+    const max = 2 ** z - 1;
+    const x0 = Math.max(0, lonToX(w, z)), x1 = Math.min(max, lonToX(e, z));
+    const y0 = Math.max(0, latToY(n, z)), y1 = Math.min(max, latToY(s, z));
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push({ x, y, z });
+  }
+  return out;
+}
+export function countTiles(bbox, zmin, zmax) {
+  let c = 0;
+  const [w, s, e, n] = bbox;
+  for (let z = zmin; z <= zmax; z++) c += (lonToX(e, z) - lonToX(w, z) + 1) * (latToY(s, z) - latToY(n, z) + 1);
+  return c;
+}
+export function tileURL(template, t) {
+  return template.replace('{bbox-epsg-3857}', tileBBox(t.x, t.y, t.z)).replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y);
+}
+
+/** Every satellite file the manifest lists (all days, all products). */
+export function satFiles(manifest, { latestOnly = false } = {}) {
+  const out = new Set();
+  for (const [id, p] of Object.entries(manifest?.products || {})) {
+    let items = p.items || [];
+    if (latestOnly) items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1); // hot spots use the last 4 blends
+    for (const it of items) for (const v of Object.values(it)) if (typeof v === 'string' && /\.(bin|json|png)$/.test(v)) out.add(v);
+  }
+  return [...out];
+}
+/** Bytes a satellite file takes (from the grid size; json files guessed small). */
+function satBytes(manifest, f) {
+  const g = manifest?.grids || {};
+  const grid = /^(chl|sarg|chledge)/.test(f) ? g.chl : g.sst;
+  if (!grid || !f.endsWith('.bin')) return 30e3;
+  const cells = grid.width * grid.height;
+  return /_age\.bin$|^sarg|^front|^chledge/.test(f) ? cells : cells * 2;
+}
+
+async function poolRun(items, worker, { parallel = PARALLEL, stop = () => false } = {}) {
+  let i = 0;
+  const run = async () => { while (i < items.length && !stop()) { const it = items[i++]; await worker(it); } };
+  await Promise.all(Array.from({ length: Math.min(parallel, items.length) }, run));
+}
+
+function loadAreas() { try { return JSON.parse(localStorage.getItem(AREAS_KEY)) || []; } catch { return []; } }
+function saveAreas(a) { try { localStorage.setItem(AREAS_KEY, JSON.stringify(a)); } catch { /* storage blocked */ } }
+function loadWarm() { try { return JSON.parse(localStorage.getItem(WARM_KEY)) || {}; } catch { return {}; } }
+function saveWarm(w) { try { localStorage.setItem(WARM_KEY, JSON.stringify(w)); } catch { /* storage blocked */ } }
+
+function nmBetween(lat1, lon1, lat2, lon2) {
+  const toR = Math.PI / 180, dLat = (lat2 - lat1) * toR, dLon = (lon2 - lon1) * toR;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * toR) * Math.cos(lat2 * toR) * Math.sin(dLon / 2) ** 2;
+  return 3440.065 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+const boxSize = ([w, s, e, n]) => {
+  const mid = (s + n) / 2;
+  return `${Math.round(nmBetween(mid, w, mid, e))} × ${Math.round(nmBetween(s, w, n, w))} nm`;
+};
+const fmtDate = (t) => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+// What needs internet, said once in the sheet and the Offline badge.
+export const ONLINE_ONLY = [
+  'Satellite photo and Today base maps: only places you looked at with signal are kept',
+  'New water temp, water color, weed and Gulf Stream pictures (the last saved ones keep working)',
+  'Sending the float plan or catch log: your email or text app sends it when you get signal',
+  'Source links to FWC, NOAA and other websites',
+];
+
+export function initOffline({ map, getManifest = () => null, beforeOpen = () => {} } = {}) {
+  // ---------- keep saved data from being cleared ----------
+  navigator.storage?.persist?.().catch(() => {});
+
+  // ---------- offline pack ----------
+  let warming = null, warmAgain = false;
+  async function warm({ force = false } = {}) {
+    if (warming) { warmAgain = true; return warming; } // e.g. the satellite list arrived mid-way: run once more after
+    if (!hasCaches() || !online() || !navigator.serviceWorker?.controller) return null;
+    warming = (async () => {
+      const state = loadWarm();
+      const manifest = getManifest();
+      const missing = async (u) => !(await caches.match(abs(u), { ignoreSearch: true }).catch(() => null));
+      const fetchOK = async (u) => { try { const r = await fetch(u); if (r.ok) await r.arrayBuffer(); return r.ok; } catch { return false; } };
+      // index files tell us which guides and inshore tiles exist
+      const list = [...PACK_STATIC];
+      const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
+      await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
+      await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
+      const todo = [];
+      for (const u of new Set(list)) if (force || await missing(u)) todo.push(u);
+      // newest satellite files: again only when the data job has made new ones
+      if (manifest && (force || state.generated !== manifest.generated)) {
+        for (const f of [...satFiles(manifest, { latestOnly: true }), ...PACK_SAT_FIXED]) todo.push(SAT_BASE + f);
+      }
+      let ok = 0;
+      await poolRun(todo, async (u) => { if (await fetchOK(u)) ok++; }, { parallel: 3 });
+      if (manifest && ok === todo.length) saveWarm({ ...state, generated: manifest.generated, at: Date.now() });
+      else if (manifest) saveWarm({ ...state, at: Date.now() });
+      await pruneSat(manifest);
+      return { tried: todo.length, ok };
+    })().finally(() => {
+      warming = null;
+      render();
+      if (warmAgain) { warmAgain = false; setTimeout(() => warm(), 0); }
+    });
+    return warming;
+  }
+  // drop satellite days the data job no longer lists (older than about a week)
+  async function pruneSat(manifest) {
+    if (!manifest || !hasCaches()) return;
+    const keep = new Set([...satFiles(manifest), ...PACK_SAT_FIXED, 'manifest.json']);
+    try {
+      const c = await caches.open('sat-v1');
+      for (const req of await c.keys()) {
+        const name = new URL(req.url).pathname.split('/').pop();
+        if (!keep.has(name)) await c.delete(req);
+      }
+    } catch { /* nothing saved yet */ }
+  }
+  const warmSoon = () => setTimeout(() => warm(), 4000);
+  if (navigator.serviceWorker) {
+    if (navigator.serviceWorker.controller) warmSoon();
+    // first visit: the service worker takes over a moment after the page loads
+    else navigator.serviceWorker.addEventListener('controllerchange', warmSoon, { once: true });
+  }
+  window.addEventListener('online', warmSoon);
+
+  // ---------- Offline badge ----------
+  const pill = document.createElement('button');
+  pill.type = 'button';
+  pill.id = 'offline-pill';
+  pill.className = 'offline-pill';
+  pill.hidden = online();
+  pill.innerHTML = '<span aria-hidden="true">⦸</span> Offline · saved maps';
+  pill.setAttribute('aria-label', 'Offline. Using maps and data saved on this device. Tap for what works offline.');
+  pill.addEventListener('click', () => toggle());
+  (document.getElementById('top-right') || document.body).prepend(pill);
+  const syncPill = () => { pill.hidden = online(); if (isOpen()) render(); };
+  window.addEventListener('online', syncPill);
+  window.addEventListener('offline', syncPill);
+
+  // ---------- Download this area sheet ----------
+  const sheet = document.createElement('section');
+  sheet.id = 'offline-sheet';
+  sheet.className = 'sheet views-sheet offline-sheet';
+  sheet.hidden = true;
+  sheet.setAttribute('aria-label', 'Download this area');
+  document.body.appendChild(sheet);
+
+  const hint = document.createElement('div');
+  hint.className = 'offline-draw-hint';
+  hint.hidden = true;
+  hint.innerHTML = '<span>Drag on the map to draw the box you want saved.</span><button type="button" data-off-cancel>Cancel</button>';
+  document.body.appendChild(hint);
+
+  let box = null;          // [w, s, e, n]
+  let boxFromScreen = true;
+  let detail = 'normal';
+  let job = null;          // { id, done, total, bytes, failed, stop }
+  let storage = null;
+
+  // The part of the map you can see: right of this sheet when it sits beside the rail, so the box is what's in view.
+  function screenBox() {
+    const c = map.getCanvas().getBoundingClientRect();
+    let left = 0;
+    if (!sheet.hidden) {
+      const r = sheet.getBoundingClientRect();
+      if (r.right < c.left + c.width * 0.7 && r.bottom > c.top + c.height * 0.5) left = r.right - c.left + 12;
+    }
+    const pad = 12;
+    const nw = map.unproject([left + pad, pad]), se = map.unproject([c.width - pad, c.height - pad]);
+    return [nw.lng, se.lat, se.lng, nw.lat].map((v) => Math.round(v * 1000) / 1000);
+  }
+  function ensureLayers() {
+    if (map.getSource('offline-box')) return;
+    map.addSource('offline-box', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({ id: 'offline-box-fill', type: 'fill', source: 'offline-box', paint: { 'fill-color': '#0a62c9', 'fill-opacity': 0.08 } });
+    map.addLayer({ id: 'offline-box-line', type: 'line', source: 'offline-box', paint: { 'line-color': '#0a62c9', 'line-width': 3, 'line-dasharray': [2, 1.5] } });
+  }
+  function drawBox(b) {
+    ensureLayers();
+    const data = b ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]]] } }
+      : { type: 'FeatureCollection', features: [] };
+    map.getSource('offline-box').setData(data);
+  }
+  function moved() { if (isOpen() && boxFromScreen && !job) { box = screenBox(); drawBox(box); render(); } }
+
+  function estimate() {
+    if (!box) return null;
+    const tiles = countTiles(box, AREA_ZMIN, tileZ(detail));
+    const m = getManifest();
+    const sat = m ? satFiles(m).reduce((s, f) => s + satBytes(m, f), 0) : 0;
+    return { tiles, chartBytes: tiles * TILE_KB * 1e3, satBytes: sat, bytes: tiles * TILE_KB * 1e3 + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: tiles > MAX_TILES };
+  }
+
+  async function refreshStorage() {
+    try {
+      const est = await navigator.storage?.estimate?.();
+      const persisted = await navigator.storage?.persisted?.();
+      storage = est ? { usage: est.usage, quota: est.quota, persisted } : null;
+    } catch { storage = null; }
+    if (isOpen()) render();
+  }
+
+  function statusHTML() {
+    const w = loadWarm();
+    const areas = loadAreas();
+    const lines = [];
+    lines.push(`<li>✓ The app, reefs and wrecks, depth, hot spots, guides, rigs, trip prep and ramps</li>`);
+    lines.push(w.at
+      ? `<li>✓ Hard bottom, fish havens, inshore spots and the newest satellite pictures (saved ${esc(fmtDate(w.at))})</li>`
+      : `<li>… Hard bottom, fish havens, inshore spots and satellite pictures save by themselves the next time the app is open with signal</li>`);
+    lines.push(areas.length
+      ? `<li>✓ ${areas.length} chart area${areas.length > 1 ? 's' : ''} downloaded (below)</li>`
+      : `<li>Charts: only places you've looked at. Download an area below to be sure.</li>`);
+    const notInstalled = !isInstalled();
+    if (notInstalled) lines.push('<li>Tip: <button type="button" class="off-link" data-off-install>install the app</button> so the tablet keeps these saved maps.</li>');
+    return `<ul class="off-status">${lines.join('')}</ul>${storage ? `<p class="small muted">Using ${esc(mb(storage.usage || 0))} on this device${storage.persisted ? ', kept safe from clean-up' : ''}.</p>` : ''}`;
+  }
+
+  const sameArea = (b, z) => loadAreas().find((a) => a.zmax >= z && a.bbox[0] <= b[0] + 1e-3 && a.bbox[1] <= b[1] + 1e-3 && a.bbox[2] >= b[2] - 1e-3 && a.bbox[3] >= b[3] - 1e-3);
+  function areasHTML() {
+    const areas = loadAreas();
+    if (!areas.length) return '';
+    return `<h4>Downloaded areas</h4><div class="off-areas">${areas.map((a) => `
+      <div class="off-area">
+        <button type="button" class="off-area-go" data-off-go="${esc(a.id)}"><b>${esc(a.name)}</b>
+          <small>${esc(boxSize(a.bbox))} · to zoom ${a.zmax} · ${esc(mb(a.bytes))} · ${esc(fmtDate(a.at))}${a.missing ? ` · ${a.missing} tiles missing` : ''}</small></button>
+        <button type="button" class="off-area-del" data-off-del="${esc(a.id)}" aria-label="Delete ${esc(a.name)}">Delete</button>
+      </div>`).join('')}</div>`;
+  }
+
+  function render() {
+    if (!isOpen()) return;
+    const est = estimate();
+    const off = !online();
+    let action;
+    if (job) {
+      const pct = job.total ? Math.round(job.done / job.total * 100) : 0;
+      action = `<div class="off-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+        <p class="small off-prog-text">${esc(progressText())}</p>
+        <button type="button" class="off-btn" data-off-stop>Stop</button>`;
+    } else if (off) {
+      action = '<p class="warn">You\'re offline. Downloading needs signal: do it at the dock or at home.</p>';
+    } else if (!box) {
+      action = '';
+    } else if (est.tooBig) {
+      action = `<p class="warn">That box is too big at this detail (${est.tiles.toLocaleString()} chart pieces). Zoom in, draw a smaller box, or pick Normal detail.</p>`;
+    } else {
+      action = `<p class="off-est">Chart: about <b>${esc(mb(est.chartBytes))}</b> (${est.tiles.toLocaleString()} pieces, sharp to zoom ${DETAIL[detail]}). Water temp and water color for ${est.satDays} days: up to ${esc(mb(est.satBytes))} (less if already saved).</p>
+        <button type="button" class="off-btn off-btn-go" data-off-go-dl>Download</button>`;
+    }
+    sheet.innerHTML = `<button type="button" class="close-btn" data-off-close aria-label="Close">✕</button>
+      <h3>Download this area</h3>
+      <p class="small muted">Save the chart and satellite pictures for where you'll fish, so the map works with no signal.</p>
+      ${statusHTML()}
+      <h4>Area</h4>
+      <p class="off-box">${box ? `${boxFromScreen ? 'The map on screen' : 'Your box'}: ${esc(boxSize(box))}, ${esc(placeName({ lat: (box[1] + box[3]) / 2, lon: (box[0] + box[2]) / 2 }))}` : 'No area picked'}</p>
+      <div class="off-row">
+        <button type="button" class="off-btn" data-off-draw ${job ? 'disabled' : ''}>✎ Draw a box</button>
+        <button type="button" class="off-btn" data-off-screen ${job || boxFromScreen ? 'disabled' : ''}>▢ Use the map on screen</button>
+      </div>
+      <div class="off-row" role="group" aria-label="Detail">
+        <button type="button" class="off-seg" data-off-detail="normal" aria-pressed="${detail === 'normal'}" ${job ? 'disabled' : ''}>Normal detail</button>
+        <button type="button" class="off-seg" data-off-detail="high" aria-pressed="${detail === 'high'}" ${job ? 'disabled' : ''}>Close-in detail (bigger)</button>
+      </div>
+      ${lastResult && !job ? `<p class="${/^Saved: /.test(lastResult) ? 'off-done' : 'warn'}" role="status">${esc(lastResult)}</p>` : ''}
+      ${!job && box && sameArea(box, DETAIL[detail]) ? `<p class="small muted">This box is already downloaded (${esc(sameArea(box, DETAIL[detail]).name)}). Download again to refresh it.</p>` : ''}
+      ${action}
+      ${areasHTML()}
+      <details class="off-more"><summary>What needs internet</summary>
+        <p class="small">Everything else works offline. These need signal, and the app says so when you use them:</p>
+        <ul class="small">${ONLINE_ONLY.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="small muted">With weak signal the app uses saved copies after a few seconds instead of waiting. Fishing aid only. Not for navigation.</p>
+      </details>`;
+  }
+
+  sheet.addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.matches('[data-off-close]')) { close(); return; }
+    if (b.matches('[data-off-install]')) { document.getElementById('me-install')?.click(); return; }
+    if (b.matches('[data-off-draw]')) { startDraw(); return; }
+    if (b.matches('[data-off-screen]')) { boxFromScreen = true; box = screenBox(); drawBox(box); render(); return; }
+    if (b.dataset.offDetail) { detail = b.dataset.offDetail; render(); return; }
+    if (b.matches('[data-off-go-dl]')) { download(); return; }
+    if (b.matches('[data-off-stop]')) { if (job) { job.stop = true; job.ctrl.abort(); renderProgress(); } return; }
+    if (b.dataset.offDel) { await deleteArea(b.dataset.offDel); return; }
+    if (b.dataset.offGo) {
+      const a = loadAreas().find((x) => x.id === b.dataset.offGo);
+      if (a) { boxFromScreen = false; box = a.bbox; drawBox(box); map.fitBounds([[a.bbox[0], a.bbox[1]], [a.bbox[2], a.bbox[3]]], { padding: 40, duration: 800 }); render(); }
+    }
+  });
+
+  // ---------- draw a box ----------
+  let drawing = null;
+  function startDraw() {
+    drawing = { start: null };
+    sheet.hidden = true;
+    hint.hidden = false;
+    map.getCanvas().style.cursor = 'crosshair';
+  }
+  function endDraw(keep) {
+    if (!drawing) return;
+    drawing = null;
+    hint.hidden = true;
+    map.getCanvas().style.cursor = '';
+    if (!keep) { box = boxFromScreen ? screenBox() : box; drawBox(box); }
+    sheet.hidden = false;
+    render();
+  }
+  hint.querySelector('[data-off-cancel]').addEventListener('click', () => endDraw(false));
+  // While drawing, the map itself must not see the finger (no panning, no tap card): listen in the capture
+  // phase on the map's outer element and stop every pointer, mouse, touch and click event there.
+  const canvas = map.getCanvasContainer();
+  const outer = map.getContainer();
+  let swallowUntil = 0;
+  const lngLatOf = (ev) => {
+    const r = canvas.getBoundingClientRect();
+    const pt = ev.touches?.[0] || ev.changedTouches?.[0] || ev;
+    return map.unproject([pt.clientX - r.left, pt.clientY - r.top]);
+  };
+  function onDown(ev) {
+    drawing.start = lngLatOf(ev);
+    drawing.box = null;
+  }
+  function onMove(ev) {
+    if (!drawing.start) return;
+    const p = lngLatOf(ev), st = drawing.start;
+    drawing.box = [Math.min(st.lng, p.lng), Math.min(st.lat, p.lat), Math.max(st.lng, p.lng), Math.max(st.lat, p.lat)];
+    drawBox(drawing.box);
+  }
+  function onUp() {
+    if (!drawing.start) return;
+    const b = drawing.box;
+    swallowUntil = Date.now() + 500; // the click that follows the finger lifting
+    // a tap or a sliver is not a box
+    if (b && b[2] - b[0] > 0.01 && b[3] - b[1] > 0.01) {
+      box = b.map((v) => Math.round(v * 1000) / 1000);
+      boxFromScreen = false;
+      drawBox(box);
+      endDraw(true);
+    } else {
+      drawing.start = null;
+    }
+  }
+  const DRAW_EVENTS = ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'click', 'dblclick', 'contextmenu'];
+  for (const type of DRAW_EVENTS) {
+    outer.addEventListener(type, (ev) => {
+      const onMap = canvas.contains(ev.target);
+      if (!drawing) {
+        if (onMap && Date.now() < swallowUntil && (type === 'click' || type === 'dblclick' || type === 'mouseup' || type === 'touchend')) { ev.stopPropagation(); ev.preventDefault(); }
+        return;
+      }
+      if (!onMap) return;
+      ev.stopPropagation();
+      if (ev.cancelable) ev.preventDefault();
+      if (type === 'pointerdown') onDown(ev);
+      else if (type === 'pointermove') onMove(ev);
+      else if (type === 'pointerup') onUp(ev);
+    }, { capture: true, passive: false });
+  }
+
+  // ---------- download ----------
+  const FETCH_WAIT_MS = 10000;   // one tile or file that doesn't answer in this long counts as failed
+  const GIVE_UP_AFTER = 12;      // this many failures in a row: the signal is too weak, stop and say so
+  let lastResult = '';           // shown once after a download ends
+  function toast(text) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'update-toast off-toast'; b.textContent = text;
+    b.addEventListener('click', () => { b.remove(); open(); });
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 8000);
+  }
+  async function download() {
+    if (job || !box || !online()) return;
+    const est = estimate();
+    if (!est || est.tooBig) return;
+    const template = map.getSource('chart')?.tiles?.[0];
+    if (!template || !hasCaches()) return;
+    // room on the device?
+    try {
+      const q = await navigator.storage?.estimate?.();
+      if (q?.quota && q.quota - (q.usage || 0) < est.bytes * 1.2) {
+        lastResult = `Not enough room on this device: this area needs about ${mb(est.bytes)} and about ${mb(Math.max(0, q.quota - (q.usage || 0)))} is free. Delete an area or pick a smaller box.`;
+        render(); return;
+      }
+    } catch { /* no estimate: go ahead */ }
+    const jobBox = [...box], jobDetail = detail; // the sheet can move on while this runs
+    const id = String(Date.now());
+    const cacheName = `area-${id}`;
+    const tiles = tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
+    const m = getManifest();
+    const sat = m ? satFiles(m) : [];
+    const ctrl = new AbortController();
+    job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
+    lastResult = '';
+    const signal = () => (AbortSignal.any && AbortSignal.timeout ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(FETCH_WAIT_MS)]) : ctrl.signal);
+    // too many failures in a row, or nothing downloaded at all after 30 s: the signal is too weak
+    const giveUp = () => { job.weak = true; job.stop = true; ctrl.abort(); renderProgress(); };
+    const failed = () => { job.failed++; if (++job.inARow >= GIVE_UP_AFTER) giveUp(); };
+    const watchdog = setTimeout(() => { if (job && job.id === id && !job.netOK) giveUp(); }, 30000);
+    const wake = await navigator.wakeLock?.request?.('screen').catch(() => null);
+    render();
+    const cache = await caches.open(cacheName);
+    await poolRun(tiles, async (t) => {
+      const url = tileURL(template, t);
+      try {
+        // a tile another area already saved: copy it, no download
+        let res = await caches.match(url);
+        const isImage = (r) => r.ok && (r.headers.get('Content-Type') || '').startsWith('image/');
+        const fromNet = !res;
+        if (!res) {
+          res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() });
+          if (!isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() }); // one retry
+        }
+        // the chart server sometimes answers 200 with an error page: only keep real pictures
+        if (isImage(res)) {
+          const blob = await res.blob();
+          await cache.put(url, new Response(blob, { headers: { 'Content-Type': res.headers.get('Content-Type') } }));
+          job.bytes += blob.size;
+          if (fromNet) { job.netOK = true; job.inARow = 0; }
+        } else failed();
+      } catch (e) {
+        if (e?.name === 'QuotaExceededError') { job.full = true; job.stop = true; ctrl.abort(); }
+        else if (!job.stop) failed();
+      }
+      job.done++;
+      if (job.done % 4 === 0 || job.done === job.total) renderProgress();
+    }, { stop: () => job.stop });
+    const tileBytes = job.bytes, missing = job.total - job.done + job.failed;
+    // all days of water temp and water color (go through sw.js, which keeps them)
+    if (!job.stop && sat.length) {
+      Object.assign(job, { stage: 'Satellite:', done: 0, total: sat.length, failed: 0, inARow: 0 });
+      render();
+      await poolRun(sat, async (f) => {
+        try { const r = await fetch(SAT_BASE + f, { signal: signal() }); if (r.ok) { job.bytes += (await r.arrayBuffer()).byteLength; job.netOK = true; job.inARow = 0; } else failed(); } catch { if (!job.stop) failed(); }
+        job.done++; renderProgress();
+      }, { stop: () => job.stop, parallel: 3 });
+    }
+    clearTimeout(watchdog);
+    const savedTiles = tiles.length - missing;
+    const name = placeName({ lat: (jobBox[1] + jobBox[3]) / 2, lon: (jobBox[0] + jobBox[2]) / 2 });
+    const Name = name.charAt(0).toUpperCase() + name.slice(1);
+    if (savedTiles < 20) {
+      await caches.delete(cacheName);
+    } else {
+      const areas = loadAreas();
+      areas.unshift({ id, name: Name, bbox: jobBox, zmax: DETAIL[jobDetail], tiles: tiles.length, bytes: tileBytes, missing, at: Date.now() });
+      saveAreas(areas);
+    }
+    lastResult = job.full ? 'The device ran out of room. Delete an area or free up space, then try again.'
+      : job.weak ? `The signal is too weak to download right now${savedTiles >= 20 ? ' (what loaded is kept)' : ''}. Try again at the dock or at home.`
+        : job.stop ? (savedTiles >= 20 ? 'Stopped. What loaded is kept.' : 'Stopped.')
+          : job.failed || missing ? `Saved, but ${missing.toLocaleString()} chart pieces didn't load. Download again with better signal to fill them in.`
+            : `Saved: ${Name}.`;
+    job = null;
+    wake?.release?.().catch(() => {});
+    warm(); // and make sure the rest of the offline pack is there too
+    refreshStorage();
+    if (isOpen()) render(); else toast(`Download: ${lastResult}`);
+  }
+  // progress without redrawing the sheet (keeps "What needs internet" open and the scroll where it is)
+  function renderProgress() {
+    if (!isOpen() || !job) return;
+    const bar = sheet.querySelector('.off-progress'), txt = sheet.querySelector('.off-prog-text');
+    if (!bar || !txt) { render(); return; }
+    const pct = job.total ? Math.round(job.done / job.total * 100) : 0;
+    bar.setAttribute('aria-valuenow', String(pct));
+    bar.firstElementChild.style.width = `${pct}%`;
+    txt.textContent = progressText();
+  }
+  const progressText = () => `${job.stage} ${job.done.toLocaleString()} of ${job.total.toLocaleString()} · ${mb(job.bytes)}${job.failed ? ` · ${job.failed} didn't load` : ''}${job.stop ? ' · stopping…' : ''}`;
+
+  async function deleteArea(id) {
+    try { await caches.delete(`area-${id}`); } catch { /* gone */ }
+    saveAreas(loadAreas().filter((a) => a.id !== id));
+    refreshStorage();
+    render();
+  }
+
+  // ---------- open / close ----------
+  function isOpen() { return !sheet.hidden || !!drawing; }
+  function open() {
+    beforeOpen();
+    sheet.hidden = false;
+    if (!job && (boxFromScreen || !box)) { boxFromScreen = true; box = screenBox(); }
+    drawBox(box);
+    map.on('moveend', moved);
+    refreshStorage();
+    render();
+  }
+  function close() {
+    if (drawing) endDraw(false);
+    if (!job) lastResult = '';
+    sheet.hidden = true;
+    map.off('moveend', moved);
+    // the box is only on the map while the sheet is open
+    if (map.getSource('offline-box')) drawBox(null);
+  }
+  function toggle() { if (isOpen()) close(); else open(); }
+
+  return { open, close, toggle, warm, isOpen, get downloading() { return !!job; } };
+}

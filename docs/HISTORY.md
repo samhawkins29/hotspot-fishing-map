@@ -32,7 +32,8 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
   the water temp legend, and offline (area download, saving everything on install). A combined PR brings in the region fish
   lists (old PR #29), small UI fixes, on-the-water tools (Today forecast card, Go To, man overboard, anchor alarm, share by
   link, first-run tips) and content clean-up.
-- **Step 4, offline area download**: being built in the offline fix PR (Dec 21).
+- **Step 4, offline area download**: built 2026-12-21 (Tools > Download this area, offline pack, weak-signal
+  timeout; see [OFFLINE.md](OFFLINE.md)), and Me > Install the app with steps for Android, iPhone and Windows.
 - Open PRs still waiting on the owner: Jax scamp/red snapper depths (#22), modern chart test page (#26).
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 
