@@ -1,0 +1,104 @@
+/* Tappable rig drawings (js/rig-art.js). Colors: --ra-* tokens in css/theme.css (Day, Night, Sunlight). */
+.ra { margin: 8px 0 4px; container-type: inline-size; }
+.ra-size { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; font-weight: var(--weight-strong); }
+.ra-size span { color: var(--text-2); }
+.ra-size select {
+  min-height: var(--touch, 52px); min-width: 12em; padding: 0 36px 0 12px; border: 2px solid var(--border-strong); border-radius: var(--radius, 10px);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23808a94' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--text); font: inherit; font-size: 1rem; font-weight: var(--weight-strong); appearance: none; -webkit-appearance: none; cursor: pointer;
+}
+.ra-size select:focus-visible { outline: none; box-shadow: var(--focus); }
+.ra-size-for { margin: 0 0 6px; color: var(--text-2); font-size: .88rem; }
+.ra-hint { margin: 2px 0 6px; color: var(--text-3); font-size: .82rem; }
+
+.ra-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+@container (min-width: 620px) {
+  .ra-wrap { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+  .ra-card { position: sticky; top: 8px; }
+}
+.ra-svg { display: block; width: 100%; max-width: 460px; height: auto; background: var(--ra-bg); border: var(--border-w) solid var(--border);
+  border-radius: var(--radius, 10px); touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+/* strokes */
+.ra-svg .ra-body * { stroke-linecap: round; stroke-linejoin: round; }
+.ra-line { stroke: var(--ra-line); stroke-width: 2.2; }
+.ra-braid { stroke: var(--ra-braid); }
+.ra-mono { stroke: var(--ra-mono); }
+.ra-fluoro { stroke: var(--ra-fluoro); }
+.ra-fluoro-halo { stroke: var(--ra-fluoro-halo); }
+.ra-wire { stroke: var(--ra-wire); stroke-width: 1.8; }
+.ra-metal { stroke: var(--ra-metal); stroke-width: 2.2; }
+.ra-metal-fill { fill: var(--ra-metal-fill); stroke: var(--ra-metal); stroke-width: 2; }
+.ra-metal-dark { fill: var(--ra-metal-dark); stroke: var(--ra-metal); stroke-width: 2; }
+.ra-lead { fill: var(--ra-lead); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-lead-line { stroke: var(--ra-lead-line); stroke-width: 1.4; }
+.ra-tie { stroke: var(--ra-line); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.ra-hook { stroke: var(--ra-hook); stroke-width: 2.2; fill: none; }
+.ra-hook * { stroke: inherit; }
+.ra-bead { fill: var(--ra-bead); stroke: var(--ra-stroke); stroke-width: 1; }
+.ra-glow { fill: var(--ra-glow); stroke: var(--ra-stroke); stroke-width: 1; }
+.ra-cord { stroke: var(--ra-cord); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.ra-jig { fill: var(--ra-jig); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-jig-shine { stroke: rgba(255, 255, 255, .7); stroke-width: 1.6; }
+.ra-spoon { fill: var(--ra-metal-fill); stroke: var(--ra-metal); stroke-width: 1.8; }
+.ra-hair { stroke: var(--ra-jig); stroke-width: 1.6; opacity: .85; }
+.ra-lure { fill: var(--ra-lure); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-lure-head { fill: var(--ra-metal-fill); stroke: var(--ra-metal); stroke-width: 1.8; }
+.ra-lure-lip { fill: var(--ra-fluoro-halo); stroke: var(--ra-metal); stroke-width: 1.4; }
+.ra-skirt { stroke: var(--ra-skirt); stroke-width: 2.2; fill: var(--ra-skirt); }
+path.ra-skirt[fill="none"] { fill: none; }
+.ra-plastic { fill: var(--ra-fluoro); stroke: var(--ra-stroke); stroke-width: 1.2; opacity: .9; }
+.ra-wood { fill: var(--ra-wood); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-bait { fill: var(--ra-bait); stroke: var(--ra-stroke); stroke-width: 1.4; }
+path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
+.ra-bait-line { stroke: var(--ra-bait-line); stroke-width: 1.6; }
+.ra-bait-eye { fill: var(--ra-label); }
+.ra-float { fill: var(--ra-float); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-float-band { stroke: #fff; stroke-width: 3; }
+.ra-light { fill: var(--ra-light); stroke: var(--ra-stroke); stroke-width: 1.4; }
+.ra-light-ray { stroke: var(--ra-light); stroke-width: 2; }
+.ra-knot { stroke: var(--ra-knot); stroke-width: 1.5; }
+.ra-knot-fill { fill: var(--ra-bg); stroke: var(--ra-knot); stroke-width: 1.5; }
+.ra-leadline { stroke: var(--ra-line); stroke-width: 1; stroke-dasharray: 1.5 3; opacity: .6; }
+.ra-knot-soft { stroke: var(--ra-knot); stroke-width: 1.8; }
+.ra-q { fill: var(--ra-label); font-size: 16px; font-weight: 700; }
+
+/* labels */
+.ra-lt { fill: var(--ra-label); font-size: 13.5px; font-weight: var(--weight-strong, 600); }
+.ra-ls { fill: var(--ra-sub); font-size: 12px; font-weight: var(--weight-body, 400); }
+.ra-jt { fill: var(--ra-sub); font-size: 11px; font-style: italic; }
+
+/* taps */
+.ra-hit { fill: transparent; cursor: pointer; outline: none; }
+.ra-hit:focus-visible { stroke: var(--ra-sel-line); stroke-width: 2; stroke-dasharray: 4 3; }
+.ra-sel { fill: transparent; }
+.ra-sel.on { fill: var(--ra-sel); stroke: var(--ra-sel-line); stroke-width: 1.5; }
+.ra-picked .ra-p, .ra-picked .ra-j { opacity: .38; transition: opacity .15s; }
+.ra-picked .ra-p.on, .ra-picked .ra-j.on { opacity: 1; }
+.ra-j.on .ra-knot, .ra-j.on .ra-metal, .ra-j.on .ra-knot-soft { stroke: var(--ra-sel-line); stroke-width: 3; }
+
+/* card */
+.ra-card { scroll-margin: 64px 0 16px; background: var(--surface); border: 2px solid var(--ra-sel-line); border-radius: var(--radius, 10px); padding: 10px 12px; box-shadow: var(--shadow-1); }
+.ra-card p { margin: 6px 0; line-height: 1.4; }
+.ra-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 1.05rem; }
+.ra-x { flex: none; min-width: var(--touch-sm, 44px); min-height: var(--touch-sm, 44px); margin: -6px -6px 0 0; border: none; border-radius: var(--radius, 10px);
+  background: transparent; color: var(--text-2); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.ra-this { color: var(--text-2); }
+.ra-here { background: var(--accent-soft); color: var(--accent-soft-fg); border-radius: 8px; padding: 6px 8px; }
+.ra-here a, .ra-src a { color: var(--link); }
+.ra-tip { background: var(--info-bg); border-left: 3px solid var(--info-line); padding: 4px 8px; }
+.ra-note { color: var(--text-2); font-size: .85rem; }
+.ra-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px;
+  border-radius: 99px; background: var(--surface-3); color: var(--text-2); vertical-align: middle; }
+.ra-src { font-size: .78rem; color: var(--text-2); }
+.ra-more summary { min-height: var(--touch-sm, 44px); display: flex; align-items: center; cursor: pointer; color: var(--link); font-weight: var(--weight-strong); }
+.ra-link { border: none; background: none; padding: 0; min-height: 32px; color: var(--link); font: inherit; font-weight: var(--weight-strong); text-decoration: underline; cursor: pointer; }
+.ra-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.ra-btn { min-height: var(--touch-sm, 44px); padding: 0 14px; border: 2px solid var(--border-strong); border-radius: var(--radius, 10px);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+.ra-btn:focus-visible, .ra-x:focus-visible, .ra-link:focus-visible { outline: none; box-shadow: var(--focus); }
+
+@media print {
+  .ra-hint, .ra-card, .ra-size select { display: none !important; }
+  .ra-svg { max-width: 60mm; border: none; background: none; }
+}

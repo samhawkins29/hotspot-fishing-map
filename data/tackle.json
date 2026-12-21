@@ -266,7 +266,42 @@
    "basis": "sourced",
    "sources": [
     "fs_grouper_pros"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel at the top of the sabiki"
+     },
+     {
+      "type": "sabiki",
+      "label": "Sabiki bait rig (sized to the bait)"
+     },
+     {
+      "type": "sinker",
+      "label": "Bank or bell sinker",
+      "size": "1-3 oz"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Bottom loop"
+     }
+    ]
+   }
   },
   "fishfinder": {
    "name": "Fish-finder (Carolina) rig",
@@ -311,7 +346,55 @@
       "fs_flounder_rigs",
       "proj_sheepshead_ne",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "15-20 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "1/2-1 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Barrel swivel",
+        "size": "about 35 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "15-25 lb",
+        "length": "12-18 in"
+       },
+       {
+        "type": "hook",
+        "label": "Short-shank hook (circle for reef fish)",
+        "size": "1/0-2/0"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       }
+      ]
+     }
     },
     {
      "id": "mid",
@@ -333,7 +416,55 @@
      "sources": [
       "fs_redfish",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "30-50 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "2-4 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Barrel swivel",
+        "size": "about 50 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "30-40 lb",
+        "length": "3-4 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "3/0-7/0"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       }
+      ]
+     }
     },
     {
      "id": "deep",
@@ -354,7 +485,55 @@
      "sources": [
       "fs_top10rigs",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "30 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "4-8 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Barrel swivel",
+        "size": "150 lb class"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "40-50 lb",
+        "length": "30 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Octopus or circle hook",
+        "size": "2/0 (4/0-6/0 for bigger baits)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       }
+      ]
+     }
     }
    ],
    "default_size": "mid"
@@ -398,7 +577,55 @@
      "basis": "sourced",
      "sources": [
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "Rated at least 30 lb, e.g. SPRO Power Swivel #10 (35 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "20-30 lb",
+        "length": "4-15 ft"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding on the leader)",
+        "size": "1/2-2 oz"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "4/0-5/0"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": "Knot (the sinker rests on the hook eye)"
+       }
+      ]
+     }
     },
     {
      "id": "heavy",
@@ -424,7 +651,55 @@
      "sources": [
       "fs_top10rigs",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "Rated at least 80 lb, e.g. SPRO Power Swivel #6 (80 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "60-80 lb",
+        "length": "20-30 ft"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding on the leader)",
+        "size": "4-8 oz"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "6/0-9/0"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": "Knot (the sinker rests on the hook eye)"
+       }
+      ]
+     }
     }
    ],
    "default_size": "heavy"
@@ -446,7 +721,45 @@
    "sources": [
     "fs_trigger",
     "proj_sheepshead_ne"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20-30 lb",
+      "length": "10-18 in"
+     },
+     {
+      "type": "sinker",
+      "label": "Small egg sinker (sliding on the leader)",
+      "size": "1/2-2 oz"
+     },
+     {
+      "type": "hook",
+      "label": "Short strong hook (circle for reef fish)",
+      "size": "1/0-2/0"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded (sinker slides on the line)"
+     },
+     {
+      "type": "knot",
+      "name": "Knot (the sinker rests on the hook eye)"
+     }
+    ]
+   }
   },
   "chicken": {
    "name": "Chicken (two-hook dropper) rig",
@@ -495,7 +808,92 @@
      "sources": [
       "fs_trigger",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line and backbone",
+        "size": "30-40 lb"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "1/0-2/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between droppers",
+        "length": "16-18 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "1/0-2/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone"
+       },
+       {
+        "type": "sinker",
+        "label": "Bank sinker",
+        "size": "2-4 oz (up to about 8 oz on deeper reefs)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Loop"
+       }
+      ]
+     }
     },
     {
      "id": "standard",
@@ -511,7 +909,102 @@
      "basis": "sourced",
      "sources": [
       "fs_top10rigs"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line and backbone",
+        "size": "60 lb"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "size": "100 lb+",
+        "branch": {
+         "parts": [
+          {
+           "type": "mono",
+           "label": "Dropper",
+           "length": "18 in"
+          },
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "4/0-5/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between swivels",
+        "length": "36 in"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "size": "100 lb+",
+        "branch": {
+         "parts": [
+          {
+           "type": "mono",
+           "label": "Dropper",
+           "length": "18 in"
+          },
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "4/0-5/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "sinker",
+        "label": "Bank or teardrop sinker",
+        "size": "6-12 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Loop"
+       }
+      ]
+     }
     },
     {
      "id": "heavy",
@@ -528,7 +1021,102 @@
      "sources": [
       "fs_top10rigs",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line and backbone",
+        "size": "80 lb"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "size": "100 lb+",
+        "branch": {
+         "parts": [
+          {
+           "type": "mono",
+           "label": "Dropper",
+           "length": "18 in"
+          },
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "6/0-8/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between swivels",
+        "length": "36 in"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "size": "100 lb+",
+        "branch": {
+         "parts": [
+          {
+           "type": "mono",
+           "label": "Dropper",
+           "length": "18 in"
+          },
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "6/0-8/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "sinker",
+        "label": "Sinker (enough to hold bottom)",
+        "size": "12-24 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Loop"
+       }
+      ]
+     }
     }
    ],
    "default_size": "standard"
@@ -569,7 +1157,65 @@
      "sources": [
       "fs_grouper_pros",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "100 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "8 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "400 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "100 lb",
+        "length": "5-6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "5/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live pilchard, threadfin or herring"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size J aluminum sleeve for 100 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the nose or back"
+       }
+      ]
+     }
     },
     {
      "id": "big_bait",
@@ -596,7 +1242,65 @@
      "sources": [
       "fs_grouper_pros",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "100 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "10-12 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "400 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "100 lb",
+        "length": "5-6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "9/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live pinfish, goggle-eye or blue runner (bridled)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size J aluminum sleeve for 100 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Bridled with Dacron or a tie-wrap"
+       }
+      ]
+     }
     },
     {
      "id": "amberjack",
@@ -616,7 +1320,65 @@
      "sources": [
       "fs_amberjack",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "150-200 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)",
+        "size": "8 oz (heavier in current)"
+       },
+       {
+        "type": "swivel",
+        "label": "Ball-bearing swivel",
+        "size": "200 lb+"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "200 lb",
+        "length": "4-12 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "7/0-9/0 (12/0-14/0 for big baits)"
+       },
+       {
+        "type": "bait",
+        "label": "Big live bait"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded (sinker slides on the line)"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size SG (short) aluminum sleeve for 200 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Bridled or hooked through the back"
+       }
+      ]
+     }
     }
    ],
    "default_size": "big_bait"
@@ -640,7 +1402,68 @@
    "sources": [
     "fs_mangrove",
     "fs_top10rigs"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "three-way-swivel",
+      "label": "Three-way swivel (or a big snap swivel)",
+      "branch": {
+       "parts": [
+        {
+         "type": "fluoro",
+         "label": "Leader",
+         "size": "40 lb",
+         "length": "10-30 ft"
+        },
+        {
+         "type": "hook",
+         "label": "Short-shank J or circle hook (circle where required)",
+         "size": "6/0"
+        }
+       ],
+       "connections": [
+        {
+         "type": "knot",
+         "name": null
+        },
+        {
+         "type": "knot",
+         "name": null
+        }
+       ]
+      },
+      "size": "Rated at least 40 lb (no three-way chart: match the heaviest line on it)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "mono",
+      "label": "Short sinker arm"
+     },
+     {
+      "type": "sinker",
+      "label": "Bank or teardrop sinker"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": null
+     }
+    ]
+   }
   },
   "chum_freeline": {
    "name": "Free-line in the chum slick",
@@ -659,7 +1482,36 @@
    "basis": "sourced",
    "sources": [
     "fs_yellowtail"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader (or none for finicky fish)",
+      "size": "15-20 lb",
+      "length": "up to 10 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait hook (or a small jig head)",
+      "size": "No. 1-2 (or a 1/16-1/4 oz jig head)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     }
+    ]
+   }
   },
   "popping_cork": {
    "name": "Popping cork rig",
@@ -680,7 +1532,61 @@
    "sources": [
     "fs_top10rigs",
     "proj_seatrout_ne"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "float",
+      "label": "Popping cork"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20 lb",
+      "length": "2-4 ft"
+     },
+     {
+      "type": "sinker",
+      "label": "Split shot, about 8 in above the hook",
+      "size": "1/16-1/4 oz"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait hook (or a jig head and soft plastic)",
+      "size": "3/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live shrimp"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Pinched on"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked under the horn"
+     }
+    ]
+   }
   },
   "jig_soft": {
    "name": "Jig head and soft plastic",
@@ -702,7 +1608,44 @@
     "fs_flounder_rigs",
     "proj_seatrout_ne",
     "proj_flounder_ne"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20-25 lb"
+     },
+     {
+      "type": "jig",
+      "label": "Jig head",
+      "size": "1/8-3/8 oz (up to 1 oz in current)"
+     },
+     {
+      "type": "lure",
+      "label": "Soft plastic (paddle tail, shrimp or curly tail)",
+      "size": "3-5 in"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Loop knot"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
   },
   "weedless_spoon": {
    "name": "Weedless gold spoon",
@@ -720,7 +1663,45 @@
    "basis": "sourced",
    "sources": [
     "fs_redfish"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20 lb"
+     },
+     {
+      "type": "snap-swivel",
+      "label": "Quality snap swivel",
+      "size": "Rated at least 20 lb, e.g. Mustad DLT08 #1 (30 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "jig",
+      "label": "Weedless spoon",
+      "size": "1/8-1/4 oz"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     }
+    ]
+   }
   },
   "jupiter": {
    "name": "Jupiter (current) rig",
@@ -739,7 +1720,74 @@
    "basis": "sourced",
    "sources": [
     "fs_snook_rigs"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Upper swivel"
+     },
+     {
+      "type": "mono",
+      "label": "Short piece of line"
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker (held between two swivels)"
+     },
+     {
+      "type": "swivel",
+      "label": "Lower swivel"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "length": "18 in"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait, nose-hooked"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded (sinker slides on the line)"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Nose-hooked"
+     }
+    ]
+   }
   },
   "float_live": {
    "name": "Live bait under a small float",
@@ -758,7 +1806,50 @@
    "sources": [
     "fs_snook_rigs",
     "fs_tripletail"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "float",
+      "label": "Small streamlined float"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "length": "about 3 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the nose or back"
+     }
+    ]
+   }
   },
   "surf_dropper": {
    "name": "Two-hook surf (pompano) rig",
@@ -801,7 +1892,93 @@
      "sources": [
       "fs_surf_rigs",
       "fs_top10rigs"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Rig body",
+        "size": "20 lb",
+        "length": "34-40 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Snood",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "1/0-2/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Rig body between snoods",
+        "length": "18-20 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Snood",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "1/0-2/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Rig body"
+       },
+       {
+        "type": "sinker",
+        "label": "Pyramid sinker",
+        "size": "3 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       }
+      ]
+     }
     },
     {
      "id": "rough",
@@ -819,7 +1996,93 @@
      "sources": [
       "fs_surf_rigs",
       "fs_top10rigs"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Rig body",
+        "size": "20 lb",
+        "length": "34-40 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Snood",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "3/0-5/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Rig body between snoods",
+        "length": "18-20 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Snood",
+        "length": "4-6 in",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "3/0-5/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Rig body"
+       },
+       {
+        "type": "sinker",
+        "label": "Sputnik sinker",
+        "size": "5-6 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       }
+      ]
+     }
     }
    ],
    "default_size": "calm"
@@ -840,7 +2103,36 @@
    "basis": "sourced",
    "sources": [
     "fs_pompano_jigs"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "8-10 lb"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "no heavier than 20 lb"
+     },
+     {
+      "type": "jig",
+      "label": "Pompano jig",
+      "size": "1/4 oz"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Loop knot"
+     }
+    ]
+   }
   },
   "kingfish_stinger": {
    "name": "Kingfish stinger rig",
@@ -861,7 +2153,70 @@
    "sources": [
     "fs_stinger",
     "fs_top10rigs"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Small black barrel swivel"
+     },
+     {
+      "type": "wire",
+      "label": "Single-strand wire leader (coffee or brown)",
+      "size": "No. 3-4",
+      "length": "about 3 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait nose hook",
+      "size": "2/0 (or a 3/0 single)"
+     },
+     {
+      "type": "wire",
+      "label": "Stinger wire",
+      "length": "4-5 in"
+     },
+     {
+      "type": "hook",
+      "label": "Treble stinger",
+      "size": "No. 4 4X"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait (stinger just behind the dorsal fin)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "loop",
+      "name": "Stinger in the back"
+     }
+    ]
+   }
   },
   "drift_wire": {
    "name": "Short wire drift rig",
@@ -880,7 +2235,62 @@
    "sources": [
     "fs_top10rigs",
     "fs_rig_baitfish"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker if you need depth (none for kings)",
+      "size": "1/4-1/2 oz"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel (stops the sinker)",
+      "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "wire",
+      "label": "Short light wire trace",
+      "size": "about 40 lb"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait hook",
+      "size": "2/0-5/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait"
+     }
+    ],
+    "connections": [
+     {
+      "type": "loop",
+      "name": "Threaded (sinker slides on the line)"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "loop",
+      "name": "Nose-hooked"
+     }
+    ]
+   }
   },
   "ballyhoo_troll": {
    "name": "Rigged ballyhoo (trolling)",
@@ -901,7 +2311,73 @@
    "sources": [
     "ist_mahi",
     "fs_top10rigs"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel",
+      "size": "Rated at least 100 lb, e.g. SPRO Power Swivel #5 (120 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "60-100 lb",
+      "length": "6 ft"
+     },
+     {
+      "type": "lure",
+      "label": "Sea witch or skirt (optional)"
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker under the chin",
+      "size": "1/2 oz"
+     },
+     {
+      "type": "hook",
+      "label": "J-hook with a copper-wire pin (or a circle hook on 60 lb for sailfish)",
+      "size": "6/0-8/0"
+     },
+     {
+      "type": "bait",
+      "label": "Medium ballyhoo"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size J aluminum sleeve for 100 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Rigged in the bait"
+     }
+    ]
+   }
   },
   "troll_lures": {
    "name": "Small trolling lures and feathers",
@@ -920,7 +2396,52 @@
    "sources": [
     "fs_blackfin",
     "ist_mahi"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "lure",
+      "label": "Bird teaser ahead of the lure"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "60-100 lb"
+     },
+     {
+      "type": "lure",
+      "label": "Feather, small chugger or skirt"
+     },
+     {
+      "type": "hook",
+      "label": "Hook"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size J aluminum sleeve for 100 lb mono/fluoro",
+      "sizeFrom": "chart"
+     }
+    ]
+   }
   },
   "hst_wahoo": {
    "name": "High-speed wahoo rig",
@@ -942,7 +2463,79 @@
    "sources": [
     "fs_hs_wahoo",
     "proj_trolling"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "snap-swivel",
+      "label": "Ball-bearing snap swivel",
+      "size": "300 lb"
+     },
+     {
+      "type": "mono",
+      "label": "Shock leader",
+      "size": "300 lb",
+      "length": "24 ft"
+     },
+     {
+      "type": "trolling-lead",
+      "label": "In-line weight",
+      "size": "32-64 oz"
+     },
+     {
+      "type": "wire",
+      "label": "Cable leader",
+      "size": "275 lb",
+      "length": "6 ft"
+     },
+     {
+      "type": "lure",
+      "label": "Chrome-head skirted lure"
+     },
+     {
+      "type": "hook",
+      "label": "Two hooks on 900 lb cable, taped in line",
+      "size": "10/0",
+      "count": 2
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size F / SF (short) aluminum sleeve for 300 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "7F8 (1.73 mm) double barrel, black oxide sleeve for 275 lb cable",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded through the lure"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "14F8 (2.94 mm) double barrel, black oxide sleeve for 900 lb cable",
+      "sizeFrom": "chart"
+     }
+    ]
+   }
   },
   "kite_bait": {
    "name": "Kite live-bait rig",
@@ -963,7 +2556,71 @@
    "sources": [
     "fs_kite",
     "fs_rig_baitfish"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "release-clip",
+      "label": "Kite release clip"
+     },
+     {
+      "type": "sinker",
+      "label": "Weight above the leader (by bait position)",
+      "size": "1/2-1 oz"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel",
+      "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "40 lb",
+      "length": "15 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook, bridled with a small rubber band",
+      "size": "6/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Bridled"
+     }
+    ]
+   }
   },
   "live_flatline": {
    "name": "Live bait flat line",
@@ -1001,7 +2658,44 @@
      "sources": [
       "fs_blackfin",
       "ist_mahi"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "30 lb",
+        "length": "3-6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Short-shank J or small circle hook",
+        "size": "2/0-4/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live pilchard or sardine"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the nose"
+       }
+      ]
+     }
     },
     {
      "id": "big",
@@ -1019,7 +2713,44 @@
      "sources": [
       "fs_blackfin",
       "ist_mahi"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "50 lb",
+        "length": "3-6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Live-bait or circle hook",
+        "size": "5/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live goggle-eye, runner or big sardine"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the nose or back"
+       }
+      ]
+     }
     }
    ],
    "default_size": "small"
@@ -1041,7 +2772,45 @@
    "sources": [
     "ist_mahi",
     "fs_blackfin"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "mono",
+      "label": "Leader (or lighter fluorocarbon for blackfin)",
+      "size": "80-130 lb",
+      "length": "3-4 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Hook (long shank for toothy fish)",
+      "size": "4/0-6/0"
+     },
+     {
+      "type": "bait",
+      "label": "Chunk of bonito, sardine or ballyhoo",
+      "size": "2-3 in"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the chunk"
+     }
+    ]
+   }
   },
   "vertical_jig": {
    "name": "Vertical (metal) jig",
@@ -1060,7 +2829,43 @@
    "sources": [
     "fs_blackfin",
     "fs_amberjack"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "40-80 lb"
+     },
+     {
+      "type": "assist-hook",
+      "label": "Assist hooks on the top"
+     },
+     {
+      "type": "jig",
+      "label": "Metal jig (butterfly or slow-pitch jig for amberjack)",
+      "size": "2-6 oz"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": "Split ring"
+     },
+     {
+      "type": "clip",
+      "name": "Split ring"
+     }
+    ]
+   }
   },
   "bucktail": {
    "name": "Bucktail jig",
@@ -1078,7 +2883,43 @@
    "sources": [
     "fs_cobia_jig",
     "fs_amberjack"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "50-80 lb"
+     },
+     {
+      "type": "jig",
+      "label": "Bucktail jig",
+      "size": "2-4 oz"
+     },
+     {
+      "type": "lure",
+      "label": "Soft tail (adds action)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Loop knot"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
   },
   "live_eel": {
    "name": "Live eel on a circle hook",
@@ -1096,7 +2937,42 @@
    "basis": "sourced",
    "sources": [
     "fs_cobia_jig"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "50-80 lb"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook"
+     },
+     {
+      "type": "bait",
+      "label": "Live eel"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the lips"
+     }
+    ]
+   }
   },
   "spoon_spanish": {
    "name": "Spoon on light wire (Spanish)",
@@ -1116,7 +2992,46 @@
    "basis": "sourced",
    "sources": [
     "fs_spanish"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "10 lb"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "30-40 lb",
+      "length": "14-20 in"
+     },
+     {
+      "type": "wire",
+      "label": "Lightest single-strand wire",
+      "length": "short piece"
+     },
+     {
+      "type": "jig",
+      "label": "Spoon (Kastmaster, Krocodile or Clarkspoon)",
+      "size": "5/8 oz, or a size 0-1 Clarkspoon"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": "Knot (no swivels)"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     }
+    ]
+   }
   },
   "deep_drop_tandem": {
    "name": "Deep-drop dropper rig",
@@ -1155,7 +3070,99 @@
      "sources": [
       "sws_blueline",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "50-80 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Leader with two dropper loops",
+        "size": "80-100 lb",
+        "length": "10-12 ft"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook with a glow squid skirt",
+           "size": "8/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Leader"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook with a glow squid skirt",
+           "size": "8/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Leader"
+       },
+       {
+        "type": "sinker",
+        "label": "Ball or bank sinker",
+        "size": "16-36 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Surgeon's loop"
+       }
+      ]
+     }
     },
     {
      "id": "electric",
@@ -1179,7 +3186,139 @@
      "sources": [
       "fs_tilefish",
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "80-130 lb"
+       },
+       {
+        "type": "light",
+        "label": "Deep-drop light"
+       },
+       {
+        "type": "mono",
+        "label": "Backbone",
+        "size": "130-200 lb"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "8/0-9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between droppers",
+        "length": "18-24 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "8/0-9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between droppers",
+        "length": "18-24 in"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Dropper loop",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "8/0-9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone"
+       },
+       {
+        "type": "sinker",
+        "label": "Drop weight",
+        "size": "2-6 lb"
+       }
+      ],
+      "connections": [
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Dropper loop"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": null
+       }
+      ]
+     }
     },
     {
      "id": "heavy",
@@ -1195,7 +3334,174 @@
      "basis": "sourced",
      "sources": [
       "rigbook"
-     ]
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Hollow-core braid main line",
+        "size": "80 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Wind-on leader",
+        "size": "150 lb"
+       },
+       {
+        "type": "light",
+        "label": "Flashing light"
+       },
+       {
+        "type": "mono",
+        "label": "Backbone",
+        "size": "300 lb"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        },
+        "size": "Rated at least 300 lb (no three-way chart: match the heaviest line on it)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between swivels",
+        "length": "20 in"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between swivels",
+        "length": "20 in"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Backbone between swivels",
+        "length": "20 in"
+       },
+       {
+        "type": "three-way-swivel",
+        "label": "Three-way swivel",
+        "branch": {
+         "parts": [
+          {
+           "type": "hook",
+           "label": "Circle hook",
+           "size": "9/0"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "sinker",
+        "label": "Drop weight",
+        "size": "3-8 lb"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Spliced wind-on"
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": null
+       }
+      ]
+     }
     }
    ],
    "default_size": "electric"
@@ -1219,7 +3525,65 @@
    "basis": "sourced",
    "sources": [
     "fs_sword_day"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "sinker",
+      "label": "Breakaway sinker (sled or lead tied on with 12 lb mono)"
+     },
+     {
+      "type": "light",
+      "label": "Strobe light",
+      "length": "5 ft above the hook"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "250 lb",
+      "length": "15 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook",
+      "size": "18/0"
+     },
+     {
+      "type": "bait",
+      "label": "Big rigged squid (or a belly strip)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": "Breaks off on the bite"
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Rigged in the bait"
+     }
+    ]
+   }
   },
   "shark_circle": {
    "name": "Shark cut-bait rig",
@@ -1239,7 +3603,49 @@
    "basis": "sourced",
    "sources": [
     "fwc_sharks"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel"
+     },
+     {
+      "type": "wire",
+      "label": "Cable or wire leader"
+     },
+     {
+      "type": "hook",
+      "label": "Non-offset, non-stainless circle hook"
+     },
+     {
+      "type": "bait",
+      "label": "Fresh cut bait (mullet, ladyfish, bonito)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp"
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the chunk"
+     }
+    ]
+   }
   },
   "tarpon_live": {
    "name": "Tarpon live-bait rig",
@@ -1258,7 +3664,53 @@
    "sources": [
     "fwc_tarpon_gear",
     "fwc_snook_release"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "braid",
+      "label": "Braided or Dacron main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel",
+      "size": "Rated at least 130 lb, e.g. SPRO Power Swivel #4 (130 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "100-130 lb",
+      "length": "about 11 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Strong forged hook (circle hooks hurt fish less)"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the nose or back"
+     }
+    ]
+   }
   },
   "crab_freeline": {
    "name": "Free-lined crab",
@@ -1277,7 +3729,42 @@
    "sources": [
     "fs_redfish",
     "rules_techniques"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "sinker",
+      "label": "Split shot (only if needed to get down)"
+     },
+     {
+      "type": "hook",
+      "label": "Strong short-shank hook or circle hook",
+      "size": "1/0-3/0"
+     },
+     {
+      "type": "bait",
+      "label": "Small live crab"
+     }
+    ],
+    "connections": [
+     {
+      "type": "loop",
+      "name": "Pinched on"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the corner of the shell"
+     }
+    ]
+   }
   },
   "jighead_shrimp": {
    "name": "Jig head and shrimp (reef)",
@@ -1297,7 +3784,45 @@
    "basis": "sourced",
    "sources": [
     "fs_hogfish"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line (spinning gear)",
+      "size": "12 lb"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20 lb",
+      "length": "18 in"
+     },
+     {
+      "type": "jig",
+      "label": "Jig head",
+      "size": "1/2 oz"
+     },
+     {
+      "type": "bait",
+      "label": "Fresh shrimp tail or live shrimp"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
   },
   "shrimp_float": {
    "name": "Shrimp under a float (tripletail)",
@@ -1316,7 +3841,52 @@
    "basis": "sourced",
    "sources": [
     "fs_tripletail"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "12 lb mono or 20 lb braid"
+     },
+     {
+      "type": "float",
+      "label": "Float"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "length": "at least 3 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook, slightly bent out",
+      "size": "2/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live shrimp"
+     }
+    ],
+    "connections": [
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked under the horn"
+     }
+    ]
+   }
   },
   "topwater": {
    "name": "Topwater plug",
@@ -1335,7 +3905,34 @@
    "sources": [
     "fs_redfish",
     "fs_amberjack"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader (heavier for jacks and big fish)",
+      "size": "30-40 lb"
+     },
+     {
+      "type": "lure",
+      "label": "Walk-the-dog plug or popper"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Loop knot"
+     }
+    ]
+   }
   },
   "tube_lure": {
    "name": "Tube lure or spoon on wire",
@@ -1351,7 +3948,41 @@
    "basis": "estimate",
    "sources": [
     "rules_techniques"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel"
+     },
+     {
+      "type": "wire",
+      "label": "Single-strand wire leader"
+     },
+     {
+      "type": "lure",
+      "label": "Surgical tube lure (or a big spoon)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     }
+    ]
+   }
   },
   "cut_bait_bottom": {
    "name": "Cut bait on the bottom (drum)",
@@ -1369,7 +4000,57 @@
    "basis": "sourced",
    "sources": [
     "fs_black_drum"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker (sliding)"
+     },
+     {
+      "type": "swivel",
+      "label": "Swivel"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook"
+     },
+     {
+      "type": "bait",
+      "label": "Halved or quartered blue crab, clipped shrimp or clams"
+     }
+    ],
+    "connections": [
+     {
+      "type": "loop",
+      "name": "Threaded (sinker slides on the line)"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the bait"
+     }
+    ]
+   }
   },
   "big_game_troll": {
    "name": "Big lures and rigged baits (billfish)",
@@ -1387,7 +4068,44 @@
    "basis": "estimate",
    "sources": [
     "rules_techniques"
-   ]
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "mono",
+      "label": "Wind-on leader",
+      "size": "200-400 lb"
+     },
+     {
+      "type": "lure",
+      "label": "Large skirted lure (or a rigged ballyhoo)"
+     },
+     {
+      "type": "hook",
+      "label": "Hook (circle hooks on natural baits)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "loop",
+      "name": "Spliced wind-on"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded through the lure"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size E aluminum sleeve for 400 lb mono/fluoro",
+      "sizeFrom": "chart"
+     }
+    ]
+   }
   }
  },
  "profiles": {

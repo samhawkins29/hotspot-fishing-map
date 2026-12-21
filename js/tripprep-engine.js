@@ -180,7 +180,7 @@ export function pickSize(rig, fishId, chosen = {}) {
 export function sizedRig(rig, fishId, chosen = {}) {
   const size = pickSize(rig, fishId, chosen);
   if (!size) return rig;
-  return { ...rig, parts: size.parts, size: size.id, sizeLabel: size.label, sizeFor: size.for || '', basis: size.basis || rig.basis,
+  return { ...rig, parts: size.parts, art: size.art || rig.art, size: size.id, sizeLabel: size.label, sizeFor: size.for || '', basis: size.basis || rig.basis,
     sources: [...new Set([...(rig.sources || []), ...(size.sources || [])])] };
 }
 

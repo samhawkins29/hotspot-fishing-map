@@ -4,8 +4,9 @@
 //
 // Knowledge base: data/tackle.json (sources listed per rig, setup and fish). Fish seasons, water temps,
 // depths and technique notes come from data/hotspot-rules.json. Limits come only from the daily
-// FWC/NOAA copy (js/fishrules.js). Rig Book rigs (drawings, parts, knots) come from data/rigbook.json, copied
-// from Samuel's Rig Book by tools/import_rigbook.py. Everything works offline once the files are cached.
+// FWC/NOAA copy (js/fishrules.js). Rig Book rigs (parts, knots, why notes) come from data/rigbook.json, copied
+// from Samuel's Rig Book by tools/import_rigbook.py. Every rig is drawn by js/rig-art.js: tap a part to see what it is
+// and why it's used; rigs with size options get a Size drop-down that redraws the whole matched set. Everything works offline once the files are cached.
 //
 // initTripPrep({ map, hotspots }) -> { open(), close(), toggle() }
 // The planned trip is saved in localStorage 'hotspot.tripprep.v1' and announced with a 'tripprep'
@@ -13,7 +14,7 @@
 import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady } from './fishrules.js';
 import { moonPhase } from './moon.js';
-import { RigDiagram } from './rigbook-diagram.js';
+import { rigArtHTML, bindRigArt } from './rig-art.js';
 import { openGuide } from './guides.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
@@ -72,8 +73,8 @@ const partLine = (p, short = false) => {
 };
 const knots = (r) => [...new Set([...(r.connections || []), ...(r.parts || []).flatMap((p) => p.branch?.connections || [])]
   .map((c) => c.name).filter((n) => n && !/not specified/i.test(n)))];
-function bookDiagram(r) {
-  try { return RigDiagram.overviewSvg(r); } catch (e) { console.warn('rig drawing', r.id, e); return ''; }
+function art(rig, opts) {
+  try { return rigArtHTML(rig, opts); } catch (e) { console.warn('rig drawing', rig?.name, e); return ''; }
 }
 
 /** Rig Book rigs for one fish (diagram, parts, knots, who it's from, link to step through it). */
@@ -90,20 +91,17 @@ function bookRigsHTML(rigs, printing) {
       sourcesHTML(r.sources || []),
     ].join('');
     return `<div class="tp-book">
-      <div class="tp-book-art">${bookDiagram(r)}</div>
-      <div class="tp-book-text">
         <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
         ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
-        <ol class="tp-list tp-book-parts">${r.parts.map((p) => `<li>${esc(partLine(p))}</li>`).join('')}</ol>
+        ${art(r, { key: `book|${r.id}` })}
         ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
         ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
         ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
         <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
-      </div>
     </div>`;
   }).join('');
   const capt = rigs.some((r) => r.captain && r.origin !== 'samuel') ? ' Captains are credited for the rig they published; they have not reviewed or endorsed this app.' : '';
-  return `<h4>From the Rig Book</h4>${cards}<p class="tp-muted">Rig drawings from Samuel's Rig Book. "Not set" means the size isn't pinned down yet.${capt}</p>`;
+  return `<h4>From the Rig Book</h4>${cards}<p class="tp-muted">Rigs from Samuel's Rig Book. A part with no size shown isn't pinned down yet.${capt}</p>`;
 }
 
 function anglersHTML(tips, printing) {
@@ -128,10 +126,11 @@ function fishHTML(f, region, printing) {
   const rods = printing
     ? inline('Rod and reel', f.setups.map((s) => s.name))
     : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
-  const sizeChips = (r) => (r.sizes?.length > 1 ? `<div class="tp-sizes" role="group" aria-label="Rig size for ${esc(r.name)}">${r.sizes.map((s) => `<button type="button" class="tp-size" data-tp-size="${esc(f.id)}|${esc(r.id)}|${esc(s.id)}" aria-pressed="${s.id === r.size}">${esc(s.label)}</button>`).join('')}</div>${r.sizeFor ? `<p class="tp-muted tp-size-for">${esc(r.sizeFor)}</p>` : ''}` : '');
+  // the drawing carries the size drop-down; picking a size redraws the whole matched set (hook, leader, line, weight, hardware)
+  const drawing = (r) => (r.art ? art({ ...r.art, name: r.name }, { key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
   const rigs = f.rigs.map((r) => `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${printing
       ? `: ${esc(r.parts.join('; '))}`
-      : `${sizeChips(r)}${list(r.parts, 'tp-parts')}<details class="tp-how"><summary>How to tie and fish it</summary>${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
+      : `${drawing(r)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${list(r.parts, 'tp-parts')}${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
@@ -306,12 +305,18 @@ export function initTripPrep({ map, hotspots }) {
       return;
     }
     if (e.target.closest('[data-tp-print]')) { print(); return; }
-    const sz = e.target.closest('[data-tp-size]');
-    if (sz) { const [fishId, rigId, sizeId] = sz.dataset.tpSize.split('|'); trip.sizes = { ...(trip.sizes || {}), [`${fishId}:${rigId}`]: sizeId }; save(); render(); return; }
     const gd = e.target.closest('[data-tp-guide]');
     if (gd) { openGuide(gd.dataset.tpGuide); return; }
     if (e.target.closest('[data-tp-clear]')) { trip = { date: tomorrow(), region: defaultRegion(), fish: [], kind: trip.kind, sizes: trip.sizes }; save(); render(); return; }
     if (e.target.closest('[data-tp-checklist]')) { close(); document.getElementById('tm-checklist')?.click(); }
+  });
+  // rig drawings: tap a part for its card; the Size drop-down saves the pick for this fish and redraws
+  bindRigArt(sheet, {
+    onSize(key, sizeId) {
+      const [fishId, rigId] = key.split('|');
+      if (!fishId || fishId === 'book') return;
+      trip.sizes = { ...(trip.sizes || {}), [`${fishId}:${rigId}`]: sizeId }; save(); render();
+    },
   });
   sheet.addEventListener('change', (e) => {
     if (e.target.classList.contains('tp-date')) { trip.date = e.target.value || tomorrow(); save(); render(); }

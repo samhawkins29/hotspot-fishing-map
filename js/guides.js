@@ -8,7 +8,7 @@
 // initGuides({ beforeOpen }) -> { open(id?), close(), toggle() }
 // openGuide(id) opens one guide from anywhere (trip prep rundowns link here).
 import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
-import { RigDiagram } from './rigbook-diagram.js';
+import { rigArtHTML, bindRigArt } from './rig-art.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // **bold** is the only markup allowed in guide text (escaped first, so data can't inject HTML)
@@ -39,18 +39,31 @@ function loadBook() {
   return bookP;
 }
 const RIG_BOOK = 'https://samhawkins29.github.io/Rig-Book/';
+function drawing(rig, key, opts = {}) {
+  try { return rigArtHTML(rig, { key, ...opts }); } catch (e) { console.warn('rig drawing', rig?.name, e); return ''; }
+}
+// size picked per rig in guides (no fish to tie it to): kept for this visit only
+const guideSizes = {};
+/** A trip prep rig (data/tackle.json) as a tappable drawing; rigs with size options get the Size drop-down. */
+function tackleRigHTML(id, t) {
+  let art = t.art, sz = null;
+  if (t.sizes?.length) {
+    sz = t.sizes.find((s) => s.id === guideSizes[id]) || t.sizes.find((s) => s.id === t.default_size) || t.sizes[0];
+    art = sz.art || art;
+  }
+  const parts = sz?.parts || t.parts;
+  return `<div class="gd-rig"><b>${esc(t.name)}</b>
+    ${art ? drawing({ ...art, name: t.name }, `gtk|${id}`, { sizes: t.sizes, size: sz?.id, sizeFor: sz?.for }) : ''}
+    ${parts?.length ? `<details class="tp-how"><summary>Parts list</summary><p class="gd-parts">${parts.map(esc).join('; ')}</p></details>` : ''}
+    ${t.when ? `<p class="gd-muted">${esc(t.when)}</p>` : ''}</div>`;
+}
 function bookRigHTML(r) {
-  let art = '';
-  try { art = RigDiagram.overviewSvg(r); } catch (e) { console.warn('rig drawing', r.id, e); }
-  const part = (p) => `${p.label}${[p.size, p.length].filter(Boolean).length ? `: ${[p.size, p.length].filter(Boolean).join(', ')}` : ''}`;
   return `<div class="tp-book gd-book">
-    ${art ? `<div class="tp-book-art">${art}</div>` : ''}
-    <div class="tp-book-text">
       <p class="tp-book-name"><b>${esc(r.name)}</b>${r.origin === 'samuel' ? ' <span class="tp-book-who">Samuel\'s rig</span>' : r.captain ? ` <span class="tp-book-who">${esc(r.captain)}</span>` : ''}</p>
       ${r.summary ? `<p class="gd-muted">${esc(r.summary)}</p>` : ''}
-      <ol class="gd-list">${(r.parts || []).map((p) => `<li>${esc(part(p))}</li>`).join('')}</ol>
+      ${drawing(r, `gbook|${r.id}`)}
       <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
-    </div></div>`;
+    </div>`;
 }
 
 function savedPicks() { try { return JSON.parse(localStorage.getItem(PICK_KEY)) || {}; } catch { return {}; } }
@@ -94,7 +107,7 @@ function blockHTML(b, ctx) {
     // ids from data/tackle.json rigs or from Samuel's Rig Book (data/rigbook.json)
     h += b.rigs.map((id) => {
       const t = ctx.tackle?.rigs?.[id];
-      if (t) return `<div class="gd-rig"><b>${esc(t.name)}</b>${t.parts?.length ? `<p class="gd-parts">${t.parts.map(esc).join('; ')}</p>` : ''}${t.when ? `<p class="gd-muted">${esc(t.when)}</p>` : ''}</div>`;
+      if (t) return tackleRigHTML(id, t);
       const r = ctx.book?.rigs?.find((x) => x.id === id);
       return r ? bookRigHTML(r) : '';
     }).join('');
@@ -182,6 +195,15 @@ export function initGuides({ beforeOpen } = {}) {
       const d = sheet.querySelector(`[data-gd-sec="${CSS.escape(t.dataset.gdJump)}"]`);
       if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     }
+  });
+  // rig drawings: tap a part for its card; the Size drop-down redraws the rig with that matched set
+  bindRigArt(sheet, {
+    onSize(key, sizeId) {
+      const [kind, id] = key.split('|');
+      if (kind !== 'gtk') return;
+      guideSizes[id] = sizeId;
+      if (current) renderGuide(current, true);
+    },
   });
   sheet.addEventListener('toggle', (e) => {
     const s = e.target.dataset?.gdSec;
