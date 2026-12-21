@@ -4,7 +4,7 @@
   "title": "Rig Book",
   "repo": "https://github.com/samhawkins29/Rig-Book",
   "app": "https://samhawkins29.github.io/Rig-Book/",
-  "commit": "5df1fdd",
+  "commit": "c9bfcb4",
   "owner": "Samuel (owner-curated)"
  },
  "note": "Copied from the Rig Book (data/sizing.json) by tools/import_rigbook.py. Pick hardware by lb rating, not size number.",
