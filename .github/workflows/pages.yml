@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours: fresh hourly SST, daily SST and chlorophyll
+    # Asked for hourly: GitHub skips many scheduled runs when it is busy (Dec 20-21 2026: 5 of 16
+    # two-hourly runs started, ~6 h apart), so asking every hour gets an update about every 2-3 h.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:

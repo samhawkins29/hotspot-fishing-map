@@ -259,8 +259,22 @@ def main():
                     if ok.any():
                         log(f"  {t[:10]} AFAI p50 {np.nanpercentile(afai, 50):.2e} p99 {np.nanpercentile(afai, 99):.2e}, "
                             f"{100 * ok.mean():.0f}% clear")
-                    cache[t] = density_index(afai, shallow_mask(dhdr, dgrid, lat_, lon_))
+                    try:
+                        cache[t] = density_index(afai, shallow_mask(dhdr, dgrid, lat_, lon_))
+                    except ValueError as e:
+                        # one noisy day (e.g. haze) is skipped; before Dec 21 2026 it ended the whole
+                        # 1-day attempt and the app fell back to the noisier 3-day composite
+                        log("  skip", t[:10], e)
+                        cache[t] = None
                 return cache[t]
+
+            # share of open water (not land or shallows) that could be seen: what the app's
+            # "only X% of the water could be seen" means (before Dec 21 2026 land counted as cloud)
+            cl_lat, cl_lon = grid(CHL_STEP)
+            water = depth_on(dhdr, dgrid, cl_lat, cl_lon) >= SHALLOW_FT
+
+            def clear_pct(enc):
+                return round(100 * float(((enc != 255) & water).sum()) / max(1, int(water.sum())), 1)
 
             first = None
             newest_seen = None   # (date, clear_pct) of the newest day we could read
@@ -279,7 +293,7 @@ def main():
                     if (gap & np.isfinite(x)).any():
                         oldest = tt
                     gap &= ~np.isfinite(x)
-                clear = round(100 * float((enc != 255).mean()), 1)
+                clear = clear_pct(enc)
                 if newest_seen is None:
                     newest_seen = (t, clear)
                     first = (t, enc, oldest)
@@ -301,7 +315,7 @@ def main():
                 "source": f"USF Alternative Floating Algae Index, {label} (NOAA AOML ERDDAP {ds}); "
                           f"weed = AFAI anomaly > {AFAI_THRESHOLD:g} (Wang & Hu 2016)",
                 "items": [{"date": t_use[:10], "time": t_use, "file": fname, "cells": seen,
-                           "clear_pct": round(100 * float((enc != 255).mean()), 1)}]}
+                           "clear_pct": clear_pct(enc)}]}
             if t_oldest != t_use:
                 manifest["products"]["sargassum"]["items"][0]["from_date"] = t_oldest[:10]  # cloud gaps filled from here on
             if newest_seen[0] != t_use:

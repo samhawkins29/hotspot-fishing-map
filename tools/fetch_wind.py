@@ -25,6 +25,7 @@ MAX_AGE_H = 12   # rows older than this are not kept at all (the app hides > 6 h
 
 # Short names and positions (activestations.xml updates the position when it loads).
 # Stations marked "?" may be out of service; a missing file is just skipped.
+# Dropped Dec 21 2026 after 404 on every run: FWYF1, MLRF1, PLSF1, 42097, NPSF1, 42003, SHPF1.
 STATIONS = [
     # Atlantic, north to south
     ("41008", "Grays Reef", 31.400, -80.868),
@@ -39,30 +40,25 @@ STATIONS = [
     ("41010", "Canaveral East", 28.878, -78.485),
     ("41114", "Fort Pierce", 27.552, -80.216),                 # CDIP, waves only
     ("LKWF1", "Lake Worth", 26.612, -80.034),                  # C-MAN, wind only
+    ("41122", "Hollywood Beach", 26.001, -80.096),             # CDIP, waves + water temp
     ("VAKF1", "Virginia Key", 25.731, -80.162),                # NOS, wind only
-    ("FWYF1", "Fowey Rocks", 25.591, -80.097),                 # ? C-MAN, damaged in past storms
     # Keys
-    ("MLRF1", "Molasses Reef", 25.012, -80.376),               # C-MAN, wind only
     ("LONF1", "Long Key", 24.843, -80.862),                    # ? C-MAN
     ("SMKF1", "Sombrero Key", 24.628, -81.111),                # ? C-MAN, damaged in Irma (2017)
     ("KYWF1", "Key West", 24.556, -81.808),                    # NOS, wind only
     ("SANF1", "Sand Key", 24.456, -81.877),                    # ? C-MAN
     ("42095", "Satan Shoal", 24.407, -81.967),                 # CDIP, waves only
-    ("PLSF1", "Pulaski Shoal", 24.693, -82.773),               # ? C-MAN
     # Gulf, south to north
-    ("42097", "Pulley Ridge", 25.702, -83.650),                # CDIP, waves only
-    ("NPSF1", "Naples", 26.130, -81.807),                      # NOS, wind only
     ("42023", "C13 West Florida South", 26.010, -83.086),      # USF COMPS
     ("42013", "C10 West Florida Central", 27.173, -82.924),    # USF COMPS
     ("42022", "C12 West Florida Central", 27.505, -83.741),    # USF COMPS
     ("42099", "Offshore St. Petersburg", 27.349, -84.275),     # CDIP, waves only
+    ("42098", "Egmont Channel Entrance", 27.590, -82.931),     # CDIP, waves + water temp
     ("VENF1", "Venice", 27.072, -82.453),                      # C-MAN, wind only
     ("CWBF1", "Clearwater Beach", 27.978, -82.832),            # NOS, wind only
-    ("42003", "East Gulf", 25.925, -85.615),
     ("42036", "West Tampa", 28.501, -84.508),
     ("CDRF1", "Cedar Key", 29.136, -83.029),                   # NOS, wind only
     ("KTNF1", "Keaton Beach", 29.819, -83.594),                # ? C-MAN
-    ("SHPF1", "Shell Point", 30.059, -84.291),                 # ? C-MAN
     ("APCF1", "Apalachicola", 29.724, -84.981),                # NOS, wind only
     ("42039", "Pensacola", 28.788, -86.008),
     ("PACF1", "Panama City Beach", 30.152, -85.667),           # NOS, wind only
@@ -97,8 +93,8 @@ def iso(t):
 def parse_realtime(text, now=None, max_age_h=MAX_AGE_H):
     """Parse an NDBC realtime2 standard meteorological file (newest row first).
 
-    Returns {"t", "wdir", "wspd_kt", "gst_kt", "t_wave", "wvht_ft"} with the newest valid
-    wind row and the newest valid wave row (either part may be missing), or None.
+    Returns {"t", "wdir", "wspd_kt", "gst_kt", "t_wave", "wvht_ft", "t_wtmp", "wtmp_f"} with the
+    newest valid wind row, wave row and water temperature row (any part may be missing), or None.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
     lines = [ln for ln in text.splitlines() if ln.strip()]
@@ -142,7 +138,12 @@ def parse_realtime(text, now=None, max_age_h=MAX_AGE_H):
             if wvht is not None and 0 <= wvht < 30:
                 out["t_wave"] = iso(t)
                 out["wvht_ft"] = round(wvht * M_TO_FT, 1)
-        if "t" in out and "t_wave" in out:
+        if "t_wtmp" not in out:
+            wt = g("WTMP")
+            if wt is not None and -2 < wt < 40:
+                out["t_wtmp"] = iso(t)
+                out["wtmp_f"] = round(wt * 9 / 5 + 32, 1)
+        if "t" in out and "t_wave" in out and "t_wtmp" in out:
             break
     return out or None
 

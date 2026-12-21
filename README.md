@@ -153,6 +153,7 @@ Display only; none of these change a score.
 
 - **Moon** (swordfish, mutton snapper, cubera snapper, goliath grouper): moon phase worked out on the device (`js/moon.js`, mean synodic month, good to about a day) with a one-line note. For a month other than this one, the card lists that month's full or new moons.
 - **Wind and seas** (offshore and coastal cards, once per card): latest reading from the nearest NOAA buoy or C-MAN station within 60 nm, with its age; hidden when older than 6 h. Yellowfin and sailfish get a one-line wind hint. Data: `tools/fetch_wind.py` (NDBC realtime2) writes `data/sat/wind_latest.json` every 2 hours.
+- **Buoy water temp** (every tap card with a water temp): the nearest NOAA buoy's own thermometer within 30 nm (under 6 h old), with a warning when the satellite map differs from it by 2 °F or more, plus a note in water under about 6 ft that satellite temps can be well off there.
 - **Tide** (inshore card): rising or falling, next high and low in the phone's local time, at the nearest NOAA tide station within 25 nm. Data: `tools/fetch_tides.py` (NOAA CO-OPS high/low predictions, ~80 Florida stations, 15 days ahead, refreshed about daily) writes `data/sat/tides_latest.json`, so tides keep working offline for a two-week trip.
 - `node dev/notes-check.mjs` checks moon dates, buoy parsing and tide stage against the samples in `dev/samples/`.
 
