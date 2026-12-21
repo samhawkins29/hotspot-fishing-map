@@ -66,10 +66,23 @@ function lines(label, arr) {
   return v.length ? `<div class="fr-row"><span class="fr-k">${label}</span> <span>${v.map(esc).join('<br>')}</span></div>` : '';
 }
 
+// Size rows: the rules file says "None" when there is no minimum (wahoo, for example). Say it in plain
+// words ("No minimum size") instead of "Size: None". Wording only: the value itself still comes from the file.
+const NONE_RE = /^none\b[.:;,\s]*/i;
+function sizeLines(arr) {
+  const v = (arr || []).filter(Boolean).map(String);
+  if (!v.length) return '';
+  if (v.every((x) => NONE_RE.test(x.trim()))) {
+    const rest = v.map((x) => x.trim().replace(NONE_RE, '')).filter(Boolean);
+    return `<div class="fr-row fr-nomin"><span class="fr-k">No minimum size</span>${rest.length ? ` <span>${rest.map(esc).join('<br>')}</span>` : ''}</div>`;
+  }
+  return lines('Size', v.map((x) => (NONE_RE.test(x.trim()) ? x.trim().replace(NONE_RE, 'No minimum size. ').trim() : x)));
+}
+
 function placeHTML(p, showLabel) {
   let h = '';
   if (showLabel && p.label) h += `<div class="fr-place">${esc(p.label)}</div>`;
-  h += lines('Size', p.size) + lines('Bag', p.bag) + lines('Season', p.season);
+  h += sizeLines(p.size) + lines('Bag', p.bag) + lines('Season', p.season);
   return h;
 }
 
@@ -142,7 +155,7 @@ export function rulesBlock(id, region) {
   h += '</div>';
   if (!fresh && main[0]) h += '<p class="fr-stale">These rules have not been re-checked for a few days, so open or closed may have changed.</p>';
   for (const p of main) h += placeHTML(p, main.length > 1 || rec.regional);
-  if (rec.hms) h += `<div class="fr-place">Federal HMS rules (NOAA)</div>` + lines('Size', [rec.hms.size]) + lines('Bag', [rec.hms.bag]);
+  if (rec.hms) h += `<div class="fr-place">Federal HMS rules (NOAA)</div>` + sizeLines([rec.hms.size]) + lines('Bag', [rec.hms.bag]);
   const notes = [...new Set(main.flatMap((p) => p.notes || []))].slice(0, 2);
   if (notes.length) h += `<p class="hs-small">${notes.map(esc).join(' ')}</p>`;
   const other = coast === 'gulf' ? /atlantic/i : coast === 'atlantic' ? /gulf/i : null;

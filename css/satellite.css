@@ -46,6 +46,15 @@
 }
 .sat-badge[hidden] { display: none; }
 .sat-badge-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+/* long form on tablets, short form ("SST 8 h") on phones and short screens (js/satellite.js badgeShort) */
+.sat-short { display: none; }
+@media (max-width: 640px), (max-height: 500px) {
+  .sat-long { display: none; }
+  .sat-short { display: inline; }
+}
+@media (max-height: 500px) {
+  .sat-badge { padding: 3px 10px; font-size: .82rem; top: calc(4px + env(safe-area-inset-top)); }
+}
 .sat-badge-more {
   pointer-events: auto; flex: none; min-height: 40px; padding: 0 12px; border-radius: 16px;
   border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--link);

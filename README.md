@@ -36,10 +36,10 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - One searchable panel for every layer and species
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
-## Trolling breaks and route
+## Temperature breaks and trolling route
 
-- **Trolling breaks**: lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
-- **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns sit in each fish's core depth band (wahoo 120–300 ft, preferring 150–250 ft along the ledge; other fish use depth_ft.opt_min–opt_max from the rules) and the runs between them never go under a safety floor (wahoo 110 ft). Lone deep pixels in shallow water are skipped and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
+- **Temperature breaks** (also called trolling breaks): lines where the water temperature changes 3 °F or more within about 5 nm, built every 2 hours from the latest SST by `tools/sst_breaks.py` (`data/sat/breaks_latest.json`). Every whole degree is drawn, so a tight break shows as bunched lines; the 77 °F line is dashed white. Tap a line for details.
+- **Trolling route (wahoo line)**: an automatic trolling line through the best hot spots and breaks on screen. It starts at the end nearest your inlet (Mayport when it is in view, your GPS position, or the nearest inlet); the run out to it is drawn dashed and is not in the GPX. It only shows for trolled fish (wahoo, mahi, tunas, marlin, sailfish, kingfish, Spanish mackerel and similar) and hides for bottom, reef and inshore fish. Waypoints and S-turns sit in each fish's core depth band (wahoo 120–300 ft, preferring 150–250 ft along the ledge; other fish use depth_ft.opt_min–opt_max from the rules) and the runs between them never go under a safety floor (wahoo 110 ft). Lone deep pixels in shallow water are skipped and within 60 nm of the nearest inlet (stretching to 100 nm only when nothing good is closer). The line stays put while you pan; tap **Re-plan for this view** on the card for a new one (a new fish or a settings change re-plans by itself). Card title: start and length, e.g. "From Mayport · 24.2 nm". Card controls: run out from, max from port, line length, S-turns (about 20° each side). Save or share the line as a GPX route for a Garmin chartplotter. Fishing aid only, not for navigation.
 - **Gulf Stream**: today's Gulf Stream (and the Loop Current in the Gulf) as a light blue band with edge lines and flow arrows, built every 2 hours by `tools/gulf_stream.py` (`data/sat/gulfstream_latest.json`). The band comes from NOAA satellite-altimetry currents (about 1 kt or faster); where the latest SST shows a warm wall, the edge snaps to it and is drawn bold, otherwise it is dashed. Zoom in for speed in knots; tap for speed and direction. Display only: it does not change hot spot scores.
 - `node dev/route-check.mjs` checks the planner (line only, wahoo 120–300 ft waypoints, 110 ft legs and S-turns, length budget, mixed fish).
 
@@ -140,6 +140,16 @@ Coming next: draw-a-box offline download and install steps (step 4).
 - **Tools > Boat checklist**: a Quick list (15 main items) or a Step by step sequence (32 steps, home to ramp to running out and back). Tap to tick; edit either list (add, take off, reorder). Gear the USCG or FWC require is marked. Saved on the device.
 - **Tools > Float plan**: fill in your contact, boat and crew once; the trip fills from the trolling route or the map. Email it or Text it opens your own mail or messages app with the plan written out, including what to do if you're late. "We're back safe" sends the all-clear. Nothing is sent by the app itself. Details: [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md). Checks: `node dev/trip-check.mjs`.
 
+## On the water: Today, Go To, man overboard, anchor alarm, share by link
+
+- **Tools > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, next 3 periods), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
+- **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
+- **Anchor alarm**: set anchor here with a radius (150 ft default); beeps, buzzes and flashes red if GPS puts you outside it. Keeps the screen on.
+- **Share link** on tap cards and the trolling route card: the points ride in the link itself (no server). Opening one shows a Shared route card with Save as GPX and Go to.
+- GPS on keeps the screen on automatically. First-run tips after "I agree" (Settings > Show tips again).
+- Details: [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md). Checks: `node dev/onwater-check.mjs`. Fishing aid only. Not for navigation.
+
 ## Catch log ("Fish on!")
 
 - **Tools > Fish on! Log a catch**, or **Log a catch here** on any tap card (a reef, wreck or waypoint you tapped). One tap on the fish saves it: species, time, position, and the conditions at that moment fill in by themselves (depth, water temp, chlorophyll, moon, tide, wind, nearest reef or wreck within 1 nm, and the hot spot score the map gave that fish there). Kept or released, how many, length and notes are optional.
@@ -174,6 +184,7 @@ Display only; none of these change a score.
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
+| `data/sat/forecast_latest.json` (built in CI) | NWS marine zone forecasts, zone outlines and active marine alerts for Florida from api.weather.gov, by `tools/fetch_forecast.py` every 2 hours (Today card) |
 
 Chart tiles come live from NOAA and are cached as you view them.
 

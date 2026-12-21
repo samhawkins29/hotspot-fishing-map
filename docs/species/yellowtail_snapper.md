@@ -57,6 +57,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 33 / 40-150 / 230; confidence high |
+| Depth in KEYS | 12 / 20-120 / 230 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, front 0.05, depth 0.4, struct 0.4 |
 | Structure | prefers coral_reef, patch_reef, ledge, hardbottom_polygon, survey_hardbottom_station; reach 1 nm; relief none |
@@ -64,6 +65,16 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Spawning | all year |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Free-line in the chum slick; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | hidden (rare) | common | common | hidden (rare) | hidden (rare) | hidden (rare) |
+
+Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
@@ -97,14 +108,15 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 
 **Release tip:** Use circle hooks and a dehooker, keep the fish in the water or handle it with wet hands, and release it quickly. Carry a descending device for fish from deeper water.
 
-**Caveats:** Depth is documented (about 33-230 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
+**Caveats:** Depth is documented (about 33-230 ft); in the Keys the floor is lowered to 12 ft (best 20-120 ft) because Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman forecasts, Dec 2026 back-check; estimate). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
 
-**Rules-file sources:** [noaa_yellowtail](https://www.fisheries.noaa.gov/species/yellowtail-snapper)
+**Rules-file sources:** [noaa_yellowtail](https://www.fisheries.noaa.gov/species/yellowtail-snapper); [keysweekly_brandenburg_yellowtail](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/); [fs_keys_forecast_hawk_channel](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.4, 'struct': 0.4}
+- 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Keys depth floor 33 -> 12 ft, best 20-120 ft (depth_ft_by_region.KEYS). Why: Keys captains fish yellowtail on Hawk Channel patch reefs and ledges in 15-35 ft and on reefs from 20 ft (Keys Weekly, Florida Sportsman); the map gave zero on much of the real water. Estimate.
 
 ## Where the data lives
 

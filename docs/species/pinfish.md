@@ -1,0 +1,146 @@
+# Pinfish (*Lagodon rhomboides*)
+
+[All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
+
+## What we've learned
+
+Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/pinfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
+
+**Bottom line for finding them:** INFO ONLY (bait fish). Pinfish are everywhere inshore: seagrass flats, docks, pilings, jetties and nearshore reefs, all year statewide. Anglers mostly catch them for bait. In north Florida they thin out in the shallows in winter when adults go offshore to spawn.
+
+### Habitat and depth
+- Juveniles live on vegetated shallow estuaries and mangroves; adults use vegetated deeper channels, jetties and offshore reefs [srac7210].
+- Enters tidal rivers, ditches, canals and lakes; found on all Florida coasts [flmnh_pinfish].
+- No depth figures were found; the app range (opt 2-15 ft, max about 100 ft) is an estimate.
+
+### Water temperature
+- Tolerate 50-95 °F (10-35 °C) [srac7210]. The optimum range in the app (64-86 °F) is an estimate.
+- Salinity tolerance 0-75 ppt [srac7210].
+
+### Structure and bottom type
+- Seagrass, mangroves, jetties and reefs [srac7210]. Seagrass and docks are not in the app's structure layer.
+
+### Fronts, water color, current
+- No evidence found.
+
+### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+- Common in every region (FLMNH range; regional research tiers). Highest in spring to fall; lower in winter inshore in NE, BIGBEND and PAN (estimate tied to offshore winter spawning [srac7210]).
+
+### Spawning
+- Adults move offshore to spawn from late fall to early winter [srac7210]. Captive spawns at 68-77 °F [srac7210].
+
+### Forage
+- Post-larvae eat copepods; juveniles eat shrimp, mysids and amphipods; adults add fish eggs, crabs and plants [srac7210].
+
+### Fishing implications
+- A top live bait on Atlantic and Gulf coasts; baits of about 1.5-6 in are used [srac7210].
+- Catch them with small hooks and shrimp bits or traps over grass and around docks (general angler practice; [ifas_charlotte_bait], not verified this round).
+- Info only: the app does not rank spots for pinfish.
+
+### What the app uses (new entry this round)
+- Group: inshore. Zones: inshore, nearshore.
+- SST °F: min 50 / opt 64-86 / max 95 (medium confidence).
+- Depth ft: min 1 / opt 2-15 / max 100 (low; estimate).
+- Structure: concrete, rock, reef_modules, other (weight 0.05).
+- Spawning months 10-2.
+- Season weights (Jan-Dec; mixed):
+  - NE 0.6,0.6,0.7,0.9,1,1,1,1,1,0.9,0.7,0.6
+  - ECF 0.8,0.8,0.9,1,1,1,1,1,1,1,0.9,0.8
+  - SE 0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8
+  - KEYS 0.8,0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.8
+  - SW 0.8,0.8,0.9,1,1,1,1,1,1,1,0.9,0.8
+  - BIGBEND 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.5
+  - PAN 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.5
+- Info only: info_label "bait fish".
+- Regulatory: not a prohibited species (status only).
+
+### Sources
+- [srac7210] Southern Regional Aquaculture Center. Species Profile: Pinfish, Lagodon rhomboides. SRAC Publication 7210. https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf (academic_other; verified this round: yes)
+- [flmnh_pinfish] Florida Museum of Natural History. Florida Fishes Gallery: Pinfish (Lagodon rhomboides). https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/pinfish (academic_other; verified this round: yes)
+- [ifas_charlotte_bait] UF/IFAS Charlotte County Extension. 2016. Southwest Florida Baitfish - Species Profiles. https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles (academic_other; verified this round: no)
+
+## Notes
+
+Hand-kept: forum and on-the-water notes, open questions.
+
+- None yet.
+
+<!-- live:start -->
+## Live values in the app
+
+Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`. Do not edit this section by hand; change the rules and re-run the script.
+
+| | Value |
+|---|---|
+| Group | Inshore and flats (zones: inshore, nearshore) |
+| Overall confidence | medium; season basis: mixed |
+| Depth ft (min / core / max) | 1 / 2-15 / 100; confidence low |
+| Water temp °F (min / best / max) | 50 / 64-86 / 95; cold kill -; confidence medium |
+| Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
+| Structure | prefers concrete, rock, reef_modules, other; reach 0.5 nm |
+| Temperature breaks | weight 0.05, any side |
+| Spawning | Jan, Feb, Oct, Nov, Dec |
+| Trolling route | no (route hides for this fish) |
+| Trip prep tackle | Sabiki (catch your own bait); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| common | common | common | common | common | common | common |
+
+### Season by region (0-1, biology not legal season; under 0.5 is hidden)
+
+| Region | J | F | M | A | M | J | J | A | S | O | N | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NE | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+| ECF | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| SE | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 |
+| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| BIGBEND | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
+| PAN | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
+
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
+
+### What the card says (why)
+
+- **sst:** Comfortable in about 64-86°F and tolerate 50-95°F, so they stay in most Florida shallows all year.
+- **front:** Temperature breaks matter little for this fish.
+- **chlorophyll:** Water color is not used for this fish.
+- **depth:** Most often in about 2-15 ft over grass and around docks; bigger fish also on reefs out to about 100 ft.
+- **structure:** Seagrass, docks and pilings are the key spots, and most are not in this map.
+- **season:** Common statewide all year; thinner in the shallows of north Florida in winter when adults move offshore to spawn.
+
+**Forage:**
+- all year: shrimp and mysids, amphipods, small crabs, fish eggs, seagrass and algae (larger fish)
+
+### Techniques in the app
+
+- all year, all regions (medium): For bait: small hooks with bits of shrimp or squid over grass flats, docks and pilings, or a pinfish trap baited with crushed crab or fish. Keep them lively in a well-aerated bait well.
+
+**Release tip:** Wet your hands, support the fish horizontally under the belly, keep it in or near the water, and release it quickly. If the hook is deep, cut the line close to the hook.
+
+**Caveats:** Shown for information only as a bait fish. Depth numbers are an estimate; FLMNH page confirms Florida-wide range but gives little biology.
+
+**Info only:** Pinfish are the most common inshore catch in Florida and the top live bait for snook, redfish, trout, grouper and more. The map shows this fish for information only and does not rank spots for it. Look for them over seagrass, around docks and pilings, and on near-shore reefs.
+
+**Rules-file sources:** [srac7210](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf); [flmnh_pinfish](https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/pinfish); [ifas_charlotte_bait](https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles)
+
+## Changes made to this fish
+
+- No fish-specific changes since the first rule set (2026-12-17).
+
+## Where the data lives
+
+- Scoring rules: `data/hotspot-rules.json` → `species[]` entry with `"id": "pinfish"` (source of truth)
+- Science summary (project files): `hotspots/science/species/pinfish.md`
+- Evidence and reviews that mention this fish (project files):
+  - `hotspots/science/evidence/new_reef_offshore.md`
+  - `hotspots/science/evidence/reef_grouper_deep.md`
+  - `hotspots/audit-2026-12-18/findings/reef_text.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/angler_techniques_and_hotspots.md`
+  - `hotspots/research_notes/Florida fish hot spot habitat rules/regional_calendar_and_forage.md`
+<!-- live:end -->

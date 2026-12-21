@@ -1,0 +1,85 @@
+// Glue for the on-the-water tools (docs/ON-THE-WATER.md): Today card, Go To, man overboard, anchor alarm,
+// share by link and the first-run tips. js/app.js calls initOnWater(ctx) once, after GPS is set up.
+//
+// ctx: { map, getMyPosition, getMotion, onFix(fn) -> off, holdGPS(tag), releaseGPS(tag), holdWake(tag),
+//        releaseWake(tag), gpsOn(), getManifest(), closeAll(), onChange(), safetyShown }
+import { initGoTo } from './goto.js';
+import { initMOB } from './mob.js';
+import { initShare } from './share.js';
+import { initToday } from './today.js';
+import { showTour } from './tour.js';
+
+export function initOnWater(ctx) {
+  const $ = (s) => document.querySelector(s);
+
+  let toastEl = null, toastTimer = null;
+  function toast(text) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'onw-toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = text;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 4000);
+  }
+
+  // A position right now for man overboard. If GPS was already on, a fix from the last few seconds will do;
+  // if it was just turned on, only a new fix counts (an old one could be miles back). Waits up to ms.
+  function getFreshPosition(ms = 10000, { gpsWasOn = true } = {}) {
+    const asked = Date.now();
+    const minT = gpsWasOn ? asked - 5000 : asked - 500;
+    const me = ctx.getMyPosition();
+    if (me && (me.t || 0) >= minT) return Promise.resolve(me);
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = (p) => { if (done) return; done = true; off(); clearTimeout(timer); resolve(p); };
+      const off = ctx.onFix((p) => { if ((p.t || Date.now()) >= minT) finish(p); });
+      const timer = setTimeout(() => {
+        const last = ctx.getMyPosition();
+        finish(last && gpsWasOn && asked - (last.t || 0) < 60000 ? last : null);
+      }, ms);
+      try {
+        navigator.geolocation?.getCurrentPosition(
+          (pos) => finish({ lon: pos.coords.longitude, lat: pos.coords.latitude, acc: pos.coords.accuracy, t: pos.timestamp || Date.now() }),
+          () => { /* wait for the watch or the timer */ },
+          { enableHighAccuracy: true, timeout: ms, maximumAge: gpsWasOn ? 5000 : 0 });
+      } catch { /* no geolocation: the timer answers */ }
+    });
+  }
+
+  let mob = null;
+  const goTo = initGoTo({ ...ctx, onStop: (t, kind) => { if (kind === 'mob') mob?.mobStopped(); } });
+  mob = initMOB({ ...ctx, getFreshPosition }, goTo);
+  const share = initShare({ map: ctx.map, goTo, toast });
+  const today = initToday({ map: ctx.map, getManifest: ctx.getManifest, getMyPosition: ctx.getMyPosition, gpsOn: ctx.gpsOn });
+
+  // ---- Tools rows and Settings ----
+  $('#tm-today')?.addEventListener('click', () => { ctx.closeAll(); today.open(); });
+  $('#tm-mob')?.addEventListener('click', () => mob.mob());
+  $('#tm-anchor')?.addEventListener('click', () => mob.openAnchor());
+  $('#btn-tips')?.addEventListener('click', () => { ctx.closeAll(); showTour({ force: true }); });
+
+  // ---- tap card buttons ----
+  function cardButtonsHTML() {
+    return '<div class="onw-card-btns"><button type="button" class="wide-btn" data-onw="goto">➜ Go to</button>' +
+      '<button type="button" class="wide-btn" data-onw="share">🔗 Share link</button></div>';
+  }
+  function wireCardButtons(root, spot) {
+    root?.querySelector('[data-onw="goto"]')?.addEventListener('click', () => {
+      ctx.closeAll();
+      goTo.start({ ...spot, name: spot.name || 'Map spot' });
+    });
+    root?.querySelector('[data-onw="share"]')?.addEventListener('click', () => share.shareSpot(spot));
+  }
+
+  // ---- shared link in the address, first-run tips, then the daily Today card ----
+  // Opened from a shared link: show what was shared once the start screen is closed, and leave the
+  // first-run tips for the next open, so cards never stack on top of each other.
+  const sharedOnOpen = /share=/.test(location.hash);
+  const afterSafety = (fn) => (ctx.safetyShown ? document.addEventListener('safetyclosed', fn, { once: true }) : fn());
+  afterSafety(async () => {
+    if (sharedOnOpen) { share.openFromHash(); return; }
+    await showTour();
+    if (!goTo.active) today.maybeShowDaily();
+  });
+
+  return { goTo, mob, share, today, toast, cardButtonsHTML, wireCardButtons };
+}

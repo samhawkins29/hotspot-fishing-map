@@ -67,7 +67,7 @@ It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now c
 ## UI
 
 - **Very simple and seamless.** Few knobs, good defaults, advanced options folded under "⋯" or "Adjust".
-- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
+- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). **Auto Night** (on by default, Samuel's Dec 21 list): with Day picked, Night after sunset and Day after sunrise at the map center; never replaces Sunlight; a manual pick holds until the next sunrise or sunset. Hot spot heat uses its own warm ramp (pale yellow to deep red); the blue-to-red rainbow is for water temperature only. Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
   screen: tablet landscape biggest (60 px buttons, 19 px text), tablet portrait next, phone smallest. All sizes are CSS
   variables (`--touch`, `--touch-sm`, `--touch-lg`, `--check`, `--rail-btn`, `--fs`) set at the end of `css/rail.css`;
   use them instead of fixed px for anything tappable.

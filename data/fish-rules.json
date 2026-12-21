@@ -4833,6 +4833,745 @@
    ],
    "checked": "2026-12-20",
    "changed": "2026-12-19"
+  },
+  "bank_sea_bass": {
+   "id": "bank_sea_bass",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper limits can apply offshore in the Atlantic. Black sea bass rules apply to black sea bass only, so check ID."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "bar_jack": {
+   "id": "bar_jack",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper jack limits can apply offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "bluestriped_grunt": {
+   "id": "bluestriped_grunt",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "french_grunt": {
+   "id": "french_grunt",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "gafftopsail_catfish": {
+   "id": "gafftopsail_catfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "graysby": {
+   "id": "graysby",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/groupers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 4 per person within the 4 grouper aggregate"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Up to 3 per person within 3 grouper aggregate"
+     ],
+     "season": [
+      "Open May 1-Dec. 31"
+     ],
+     "notes": [
+      "Special regulations apply for these species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21",
+   "federal": {
+    "atlantic": [
+     {
+      "species": "Shallow Water Grouper",
+      "also": "Red hind Rock hind Coney Graysby Yellowfin grouper Yellowmouth grouper",
+      "recreational": "January 1 - April 30",
+      "url": "https://www.fisheries.noaa.gov/southeast/rules-regulations/south-atlantic-fishing-seasonal-closures",
+      "status": "open",
+      "status_why": "outside closed dates"
+     }
+    ]
+   }
+  },
+  "hardhead_catfish": {
+   "id": "hardhead_catfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "horse_eye_jack": {
+   "id": "horse_eye_jack",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "jolthead_porgy": {
+   "id": "jolthead_porgy",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper limits can apply to porgies offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "knobbed_porgy": {
+   "id": "knobbed_porgy",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper limits can apply to porgies offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "margate": {
+   "id": "margate",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "nurse_shark": {
+   "id": "nurse_shark",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "shark",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "A 54 inch (fork length) minimum size limit"
+     ],
+     "bag": [
+      "1 shark per person per day.",
+      "Vessel limit: 2 sharks per vessel"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "pigfish": {
+   "id": "pigfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "pinfish": {
+   "id": "pinfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "sand_perch": {
+   "id": "sand_perch",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "schoolmaster": {
+   "id": "schoolmaster",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/snappers/",
+   "kind": "species",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "10\" TL"
+     ],
+     "bag": [
+      "10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    },
+    {
+     "coasts": [
+      "atlantic"
+     ],
+     "label": "",
+     "size": [
+      "10\" TL"
+     ],
+     "bag": [
+      "10 per person within the 10 snapper aggregate bag limit"
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "Special regulations apply for this species when fishing in Biscayne National Park.",
+      "Special regulations apply for this species when fishing in Biscayne National Park."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "silver_perch": {
+   "id": "silver_perch",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "spottail_pinfish": {
+   "id": "spottail_pinfish",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "tomtate": {
+   "id": "tomtate",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper aggregate limits can apply to grunts offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
+  },
+  "whitebone_porgy": {
+   "id": "whitebone_porgy",
+   "source": "FWC",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/unregulated/",
+   "kind": "unregulated",
+   "regional": false,
+   "places": [
+    {
+     "coasts": [
+      "atlantic",
+      "gulf"
+     ],
+     "label": "",
+     "size": [
+      "None"
+     ],
+     "bag": [
+      "Two fish or 100 pounds per person, per day - whichever is more."
+     ],
+     "season": [
+      "Open year-round"
+     ],
+     "notes": [
+      "FWC lists this as an \"unregulated species\": the default Florida bag limit applies.",
+      "Federal snapper-grouper limits can apply to porgies offshore in the Atlantic."
+     ],
+     "status_state": "open",
+     "status_state_why": "inside open dates",
+     "status_federal": "open",
+     "status_federal_why": "inside open dates"
+    }
+   ],
+   "checked": "2026-12-21",
+   "changed": "2026-12-21"
   }
  },
  "notices": {

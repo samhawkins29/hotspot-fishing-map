@@ -83,6 +83,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | yes: listed for the trolling route |
 | Trip prep tackle | Small trolling lures and feathers, Chunk bait; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -115,7 +123,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 
 **Release tip:** Use circle hooks with bait and fight the fish quickly. To release, keep it in the water and hold it headfirst while the boat idles forward so water flows over the gills until it kicks away.
 
-**Caveats:** The only verified data are archival tags from Hawaii (deep by day, near the surface at night). Florida occurrence and seasons are from memory and very rough. Small bigeye are easily mistaken for yellowfin.
+**Caveats:** The only verified data are archival tags from Hawaii (deep by day, near the surface at night). Florida occurrence and seasons are estimates not yet tied to a source and very rough. Small bigeye are easily mistaken for yellowfin.
 
 **Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one. Small bigeye and yellowfin look alike.
 

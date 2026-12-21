@@ -79,6 +79,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Deep-drop dropper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| occasional | occasional | occasional | occasional | occasional | hidden (rare) | occasional |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -112,7 +120,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 
 **Release tip:** Fish from this depth rarely survive release. Plan to keep only what you may legally keep and stop when you reach it. If you must release one, a descending device gives it the best chance.
 
-**Caveats:** Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are from memory. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.
+**Caveats:** Depth comes from the FAO snapper catalogue (not re-checked); Florida patterns are estimates not yet tied to a source. Surface temperature is not used. Seasons reflect range, not migration. Structure at 300-650 ft is poorly mapped.
 
 **Rules-file sources:** `allen1985`; [williams2024](https://doi.org/10.3389/fmars.2024.1409336)
 

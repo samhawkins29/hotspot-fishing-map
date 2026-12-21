@@ -82,6 +82,14 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Shark cut-bait rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
+### Where it's caught (fish list)
+
+From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish show in that region's fish list and get hot spots; rare ones are hidden there.
+
+| NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
+|---|---|---|---|---|---|---|
+| hidden (rare) | hidden (rare) | occasional | hidden (rare) | hidden (rare) | hidden (rare) | hidden (rare) |
+
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
@@ -110,7 +118,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 
 **Release tip:** Prohibited species: keep the shark in the water with its gills submerged, do not drag it onto the beach or lift it into the boat, cut the leader as close to the hook as you safely can, and let it go without delay. Use non-offset, non-stainless circle hooks and heavy enough tackle to keep the fight short.
 
-**Caveats:** Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is from memory. Shown for information only, never scored.
+**Caveats:** Temperature use is from tags in the western North Atlantic and from Texas-tagged Gulf sharks; Florida timing (winter-spring) is an estimate not yet tied to a source. Shown for information only, never scored.
 
 **Rules note:** Highly migratory species; check current NOAA HMS and FWC shark rules.
 

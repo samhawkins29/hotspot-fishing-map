@@ -3,7 +3,8 @@
 // your inlet (or your position); the run out to it is drawn dashed and is not part
 // of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
 // preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
-// Redrawn as you pan and zoom. "Line settings" (the ⚙ button on the card) lets you turn the home port
+// Stays put once drawn: panning doesn't re-plan it; "Re-plan for this view" on the card does (and a new fish
+// pick or a settings change re-plans for the view on screen). "Line settings" (the ⚙ button on the card) lets you turn the home port
 // off (then the line is simply the best water on screen, with no run out: you run to it yourself),
 // pick straight runs or S-turns (and their size), set one waypoint depth band for the whole line,
 // the start point, max distance from port, line length and number of stops; Reset puts the defaults back.
@@ -15,6 +16,7 @@
 //   route.schedule()    replan soon (call when inputs change)
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { viewMoved } from './geo.js';
 
 const SRC = 'route';
 const STORE = 'hotspot.route.v2';
@@ -77,6 +79,9 @@ export function initRoute(map, opts) {
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...Object.fromEntries(['on', 'opacity', ...KEYS].map((k) => [k, s[k]])), sv: 2 })); } catch { /* full */ } };
   const changed = () => KEYS.some((k) => s[k] !== DEFAULTS[k]);
   let plan = null, lastInfo = null, sst = null, cardEl = null, timer = null, lastGpsPlan = null, note = '';
+  // the view the line was planned for: new data (breaks, SST, GPS) re-plans inside it, panning doesn't
+  let planBox = null, fishKey = null;
+  const replanHere = () => { planBox = null; };
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
   const isWater = deeper(MIN_WATER_FT);
@@ -140,7 +145,7 @@ export function initRoute(map, opts) {
     // a fish that is out of season here does not set the line depth (an out-of-season kingfish
     // used to drag every wahoo stop up to 50-107 ft)
     let ids = trolled().ids;
-    const hs = getHotspots(), c = map.getCenter();
+    const hs = getHotspots(), c = planBox ? { lng: (planBox.w + planBox.e) / 2, lat: (planBox.s + planBox.n) / 2 } : map.getCenter();
     if (hs?.fishSeasonAt && ids.length > 1) {
       const inSeason = ids.filter((id) => (hs.fishSeasonAt(id, c.lng, c.lat)?.season ?? 1) >= 0.5);
       if (inSeason.length) ids = inSeason;
@@ -201,6 +206,7 @@ export function initRoute(map, opts) {
       map.setPaintProperty(id, prop, s.opacity * f);
     }
     if (cardEl) cardEl.hidden = !s.on || hiddenForFish;
+    opts.onState?.();
   }
 
   // ---------- inputs ----------
@@ -300,8 +306,11 @@ export function initRoute(map, opts) {
     const tr = trolled();
     if (hiddenForFish !== !tr.ok) { hiddenForFish = !tr.ok; apply(); }
     if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
+    // a different set of trolled fish: plan for the view on screen
+    const key = tr.ids.slice().sort().join(',');
+    if (key !== fishKey) { fishKey = key; planBox = null; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
-    const bx = viewBox();
+    const bx = planBox || (planBox = viewBox());
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || autoLen(diag);
     const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
@@ -416,7 +425,7 @@ export function initRoute(map, opts) {
  <metadata><name>Hotspot route ${day}</name><desc>Fishing aid only. Not for navigation. Check the chart for shoals, traffic and closed areas before running this route on autopilot.</desc><time>${now.toISOString()}</time></metadata>
  <rte>
   <name>HOTSPOT ${day.slice(5)}</name>
-  <desc>Trolling line, ${plan.stops} stops, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
+  <desc>Trolling line, ${plan.stops} stop${plan.stops === 1 ? '' : 's'}, ${plan.totalNm.toFixed(1)} nm${s.sturns ? ', with S-turns' : ''}, ${lastInfo ? `waypoints in ${x(lastInfo.floor.label)} water` : ''}.${s.runout && plan.runIn && Number.isFinite(plan.runIn.nm) ? ` Run out from ${x(plan.runIn.from)}: ${plan.runIn.nm.toFixed(1)} nm at ${brg3(plan.runIn.brg)} (not in this route).` : ''}</desc>
 ${pts}
  </rte>
 </gpx>
@@ -487,9 +496,13 @@ ${pts}
     if (!force && busy()) { pendingRender = true; return; }
     pendingRender = false;
     cardEl.hidden = !s.on || hiddenForFish;
+    // title: where it starts and how long, e.g. "From Mayport · 24.7 nm", with the stops under it
+    const from = !s.runout ? 'Trolling line' : !plan ? 'Trolling route'
+      : plan.startName === 'My position' ? 'From you' : `From ${String(plan.startName || 'port').replace(/\s*\(.*\)\s*$/, '')}`;
     const summary = plan && plan.stops > 1
-      ? `<strong>${plan.totalNm.toFixed(1)} nm</strong> line · ${plan.stops} stops`
-      : plan && plan.stops === 1 ? '1 spot, no line' : '<span class="muted">No route</span>';
+      ? `<span class="rt-title"><strong>${esc(from)} · ${plan.totalNm.toFixed(1)} nm</strong><small>${plan.stops} stops${s.sturns ? ', S-turns' : ''}</small></span>`
+      : `<span class="rt-title"><strong>Trolling route</strong><small>${plan && plan.stops === 1 ? '1 spot, no line' : 'No route'}</small></span>`;
+    const movedAway = plan && plan.stops > 1 && planBox && viewMoved(planBox, viewBox());
     const ri = s.runout ? plan?.runIn : null;
     const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
@@ -500,11 +513,12 @@ ${pts}
     const top = cardEl.scrollTop;
     cardEl.innerHTML = `
       <div class="rt-head">
-        <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">〰 Route  ${summary}</button>
+        <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">${summary}</button>
         <button class="rt-gear" data-act="gear" aria-expanded="${s.open && s.setOpen}" aria-label="Line settings" title="Line settings">⚙${changed() ? '<span class="rt-gear-dot" aria-hidden="true"></span>' : ''}</button>
         <button class="rt-gpx" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>⬇ GPX</button>
       </div>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
+      ${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
         ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet${s.runout ? '' : '. Home port off: best water on screen, no run out'}</p>` : ''}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
@@ -514,13 +528,14 @@ ${pts}
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>Save GPX route</button>
           ${canShareFiles() ? `<button class="wide-btn" data-act="share" ${plan && plan.stops > 1 ? '' : 'disabled'}>Share to Garmin app…</button>` : ''}
+          ${opts.onShareLink ? `<button class="wide-btn" data-act="sharelink" ${plan && plan.stops > 1 ? '' : 'disabled'}>🔗 Share link</button>` : ''}
         </div>
         ${many ? '<p class="small muted">Over 50 points: some older Garmin units take only 50 per route. Switch to Straight or shorten the line under Line settings.</p>' : ''}
         <p class="rt-warn">Fishing aid only. Not for navigation. The route follows estimated depths and does not know about shoals, buoys, traffic or closed areas. Check it on the chart before using autopilot.</p>
       </div>`;
     cardEl.scrollTop = top;
   }
-  function setAndReplan(k, v) { s[k] = v; save(); renderCard(null, true); replan(); }
+  function setAndReplan(k, v) { s[k] = v; save(); replanHere(); renderCard(null, true); replan(); }
   function onCardClick(e) {
     const btn = e.target.closest('[data-act]');
     const act = btn?.dataset.act;
@@ -530,9 +545,11 @@ ${pts}
     else if (act === 'port') { const v = btn.dataset.v === 'on'; if (v !== s.runout) setAndReplan('runout', v); }
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
-    else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); renderCard(null, true); replan(); }
+    else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); replanHere(); renderCard(null, true); replan(); }
+    else if (act === 'replan') { replanHere(); replan(); }
     else if (act === 'gpx') download();
     else if (act === 'share') share();
+    else if (act === 'sharelink' && plan) opts.onShareLink?.(plan);
   }
   function onCardInput(e) {
     const k = e.target.dataset.k, i = +e.target.value;
@@ -549,12 +566,17 @@ ${pts}
     if (k === 'len' || k === 'reach' || k === 'stops' || k === 'depth') s[k] = +e.target.value;
     else s[k] = e.target.value;
     save();
+    replanHere();
     renderCard(null, true);
     replan();
   }
 
   // ---------- wiring ----------
-  map.on('moveend', () => schedule());
+  // panning keeps the line; with no line yet, try again for the new view
+  map.on('moveend', () => {
+    if (!s.on || hiddenForFish) return;
+    if (!plan || plan.stops < 2) { replanHere(); schedule(); } else renderCard();
+  });
   breaks?.onChange?.(() => schedule(100));
   setInterval(() => {
     // follow the boat when the route starts from it
@@ -567,13 +589,15 @@ ${pts}
     id: 'route', label: 'Trolling route (wahoo line)',
     get on() { return s.on; },
     get opacity() { return s.opacity; },
-    setOn(v) { s.on = !!v; save(); ensureLayers(); apply(); if (s.on) schedule(0); renderCard(); },
+    setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) replanHere(); apply(); if (s.on) schedule(0); renderCard(); },
     setOpacity(v) { s.opacity = clamp(v, 0, 1); save(); apply(); },
   };
   if (map.isStyleLoaded()) { ensureLayers(); schedule(300); } else map.once('load', () => { ensureLayers(); schedule(300); });
 
   return {
     item, renderCard, schedule,
+    /** True when the line can show (on, and a trolled fish is picked). The Tools row reads ON only then. */
+    get showing() { return s.on && !hiddenForFish && trolled().ok; },
     // fold to the one-line header or open again (used by js/cards.js so cards don't pile up)
     get isOpen() { return !!cardEl && !cardEl.hidden && !!s.open; },
     fold() { if (s.open) { s.open = false; renderCard(null, true); } },
