@@ -223,7 +223,7 @@ def erddap_grid(ds, var, t, stride, workdir, has_alt=False, lat_desc=False, extr
 # NOAA STAR THREDDS (same NOAA-20 VIIRS chlorophyll as CoastWatch ERDDAP, read over OPeNDAP)
 THREDDS_CHL = "https://coastwatch.noaa.gov/thredds/dodsC/CoastWatch/VIIRS/n20/chloci/DailyGlobal/WW00"
 THREDDS_CHL_VAR = "chl_oci"
-THREDDS_CHL_LABEL = "NOAA-20 VIIRS chlorophyll 4 km (NOAA STAR THREDDS, CoastWatch ERDDAP unavailable)"
+THREDDS_CHL_LABEL = "NOAA-20 VIIRS chlorophyll 4 km (NOAA STAR THREDDS, newer than CoastWatch ERDDAP)"
 
 
 THREDDS_HOST = "https://coastwatch.noaa.gov/erddap"  # same machine as the main ERDDAP: share its "down" flag
@@ -875,7 +875,8 @@ def main():
             if erddap_behind:  # only touch THREDDS when ERDDAP has nothing recent
                 try:
                     th = thredds_chl_open()
-                    if times is None or time_key(th["times"][-1]).timestamp() > time_key(times[-1]).timestamp() + 86400:
+                    # newest wins: THREDDS serves the same NOAA-20 product, so any newer day is better
+                    if times is None or th["times"][-1][:10] > times[-1][:10]:  # compare days, not stamps
                         ds, label, times = "thredds", THREDDS_CHL_LABEL, th["times"]
                 except Exception as e:  # noqa: BLE001
                     err("chl_thredds", e)
