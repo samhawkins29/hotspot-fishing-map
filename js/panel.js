@@ -136,6 +136,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
       </div>
       ${inline}
       ${extra}
+      ${it.attach ? `<div class="sp-attach" data-attach="${esc(it.id)}"></div>` : ''}
     </div>`;
   }
 
@@ -180,6 +181,8 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     }
     if (qWords.length && !total) html = `<p class="sp-empty">Nothing matches “${esc(query)}”.</p>`;
     body.innerHTML = html;
+    // it.attach: a live element kept under its row (e.g. the water temp legend), put back after each redraw
+    body.querySelectorAll('.sp-attach').forEach((ph) => { const it = findItem(ph.dataset.attach); if (it?.attach) ph.replaceWith(it.attach); });
   }
 
   body.addEventListener('click', (e) => {

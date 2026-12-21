@@ -1,6 +1,6 @@
 // Service worker: keeps the app and its data working offline.
 // Step 4 adds "download this area" for charts and satellite layers.
-const VERSION = 'v57-algo-fix-2';
+const VERSION = 'v60-algo-fix-3';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -69,6 +69,7 @@ const SHELL_FILES = [
   'js/rig-art.js',
   'css/tripprep.css',
   'js/guides.js',
+  'js/cards.js',
   'css/guides.css',
   'css/rig-art.css',
   'js/watermask.js',

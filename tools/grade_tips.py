@@ -122,10 +122,13 @@ def independent(a, b, posters, sources):
 
 
 def norm_url(u):
-    """Compare pages, not spellings: drop scheme, www., query, fragment and trailing slash."""
+    """Compare pages, not spellings: drop scheme, www., query (except a YouTube v= id), fragment and trailing slash."""
     u = re.sub(r"^https?://", "", str(u or "").strip().lower())
     u = re.sub(r"^www\.", "", u)
+    vid = re.search(r"[?&]v=([\w-]+)", u) if u.startswith(("youtube.com/watch", "m.youtube.com/watch")) else None
     u = re.split(r"[?#]", u)[0]
+    if vid:  # every YouTube video shares one path; the v= id is what tells them apart
+        u += "?v=" + vid.group(1)
     return u.rstrip("/")
 
 

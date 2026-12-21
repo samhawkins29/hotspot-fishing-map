@@ -18,6 +18,7 @@ The store apps are thin wrappers around the live site, so there is still one app
 ## Done in the repo (Dec 21)
 
 - `manifest.webmanifest`: fixed `id`, `lang`, `categories` (not "navigation"), separate `any` and `maskable` icons, 1024 px icon for Windows tiles.
+- `related_applications` in the manifest (Dec 21 follow-up): lets the Install button ask the browser "is this app already installed?" with `navigator.getInstalledRelatedApps()` (Android Chrome 84+, Windows/Mac Chrome and Edge 140+). Has the web app itself and the Play app id; `prefer_related_applications` stays false so the browser's own install prompt still works.
 - `icons/`: redrawn sharp at 192, 512, 1024 plus maskable 192/512 (same bullseye; rings sit inside the 80% safe circle). Built by `tools/build_store_assets.py`.
 - `store/play-icon-512.png`: Play's 512 x 512 store icon.
 - `privacy.html`: stand-alone privacy policy for the store listings, the same list as terms section 7 plus Android/Windows notes. `node dev/store-check.mjs` fails if the two lists drift.
