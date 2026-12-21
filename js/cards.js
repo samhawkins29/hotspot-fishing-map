@@ -37,8 +37,17 @@ export function initCards(opts) {
   }
   function foldBoth() { fold('top'); fold('route'); }
   // Nothing that covers them is open any more: open again what we folded.
+  const banner = () => document.querySelector('.rp-banner');
+  const bannerUp = () => { const b = banner(); return !!b && !b.hidden && b.isConnected; };
+  // Best ramp banner in the same column as Top spots (phone, upright tablet): Top spots folds while it shows
+  function bannerCovers() {
+    const b = banner(), a = el('top-card');
+    if (!bannerUp() || !a || a.hidden || window.innerWidth >= 1000) return false; // tablet held sideways: room for both
+    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    return r1.left < r2.right && r2.left < r1.right;
+  }
   function restore() {
-    if (visible(TAP) || [...SHEETS].some(visible)) return;
+    if (visible(TAP) || [...SHEETS].some(visible) || (folded.has('top') && bannerCovers())) return;
     if (folded.has('top')) topSpots()?.setOpen(true);
     if (folded.has('route')) route()?.unfold();
     folded.clear();
@@ -171,6 +180,10 @@ export function initCards(opts) {
   new MutationObserver((recs) => {
     const seen = new Set();
     for (const r of recs) {
+      if (r.target.classList?.contains('rp-banner')) {
+        if (!r.target.hidden && bannerCovers()) fold('top'); else if (r.target.hidden) restore();
+        continue;
+      }
       const id = r.target.id;
       if (!id || seen.has(id) || !(id === TAP || SHEETS.has(id))) continue;
       seen.add(id);

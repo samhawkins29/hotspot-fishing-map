@@ -18,7 +18,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 | Top spots | bottom left | Best spots list for the fish on the map (folds to its title line, X closes it to a chip) |
 | Route card | bottom right | Trolling route (folds to its one-line header) |
 
-The ramp banner (after Best ramp > Show on map) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open.
+The ramp banner (after Best ramp > Show on map) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open. On a phone or upright tablet, where the banner shares a column with Top spots, Top spots folds while the banner shows and opens again when you Clear it.
 
 Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
 the age badge isn't a card, so neither is part of these rules.
