@@ -2146,7 +2146,8 @@
    "steps": [
     "Haywire twist the nose hook to the wire.",
     "Add the stinger trace so the treble rides at the back of the bait.",
-    "Pin the nose hook through the bait's nose and the treble in its back."
+    "Pin the nose hook through the bait's nose and the treble in its back.",
+    "For bigger baits, add a second treble on another short wire so it rides in the back third, near the tail."
    ],
    "when": "Slow-trolling or drifting live pogies, blue runners and threadfins for kings.",
    "basis": "sourced",
@@ -2154,69 +2155,191 @@
     "fs_stinger",
     "fs_top10rigs"
    ],
-   "art": {
-    "parts": [
-     {
-      "type": "mono",
-      "label": "Main line"
-     },
-     {
-      "type": "swivel",
-      "label": "Small black barrel swivel"
-     },
-     {
-      "type": "wire",
-      "label": "Single-strand wire leader (coffee or brown)",
-      "size": "No. 3-4",
-      "length": "about 3 ft"
-     },
-     {
-      "type": "hook",
-      "label": "Live-bait nose hook",
-      "size": "2/0 (or a 3/0 single)"
-     },
-     {
-      "type": "wire",
-      "label": "Stinger wire",
-      "length": "4-5 in"
-     },
-     {
-      "type": "hook",
-      "label": "Treble stinger",
-      "size": "No. 4 4X"
-     },
-     {
-      "type": "bait",
-      "label": "Live bait (stinger just behind the dorsal fin)"
+   "sizes": [
+    {
+     "id": "one",
+     "label": "One stinger",
+     "for": "Pogies, threadfins, pilchards and smaller runners",
+     "fish": [
+      "king_mackerel"
+     ],
+     "parts": [
+      "About 3 ft of No. 3-4 coffee or brown single-strand wire (or 36 in of 40 lb Surfstrand cable)",
+      "2/0 live-bait nose hook or 3/0 single",
+      "No. 4 4X treble stinger on 4-5 in of wire, sitting just behind the dorsal fin",
+      "Small black barrel swivel"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_stinger",
+      "fs_top10rigs"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "swivel",
+        "label": "Small black barrel swivel"
+       },
+       {
+        "type": "wire",
+        "label": "Single-strand wire leader (coffee or brown)",
+        "size": "No. 3-4",
+        "length": "about 3 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Live-bait nose hook",
+        "size": "2/0 (or a 3/0 single)"
+       },
+       {
+        "type": "wire",
+        "label": "Stinger wire",
+        "length": "4-5 in"
+       },
+       {
+        "type": "hook",
+        "label": "Treble stinger",
+        "size": "No. 4 4X"
+       },
+       {
+        "type": "bait",
+        "label": "Live bait (stinger just behind the dorsal fin)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "loop",
+        "name": "Stinger in the back"
+       }
+      ]
      }
-    ],
-    "connections": [
-     {
-      "type": "knot",
-      "name": null
-     },
-     {
-      "type": "knot",
-      "name": "Haywire twist"
-     },
-     {
-      "type": "knot",
-      "name": "Haywire twist"
-     },
-     {
-      "type": "knot",
-      "name": "Haywire twist"
-     },
-     {
-      "type": "knot",
-      "name": "Haywire twist"
-     },
-     {
-      "type": "loop",
-      "name": "Stinger in the back"
+    },
+    {
+     "id": "two",
+     "label": "Two stingers (bigger bait)",
+     "for": "Bigger baits, when kings bite the tails off (one or more stingers: Salt Water Sportsman, Florida Sportsman)",
+     "fish": [],
+     "parts": [
+      "About 3 ft of No. 3-4 coffee or brown single-strand wire",
+      "Nose hook: 2/0 for a pilchard, up to 6/0 for a big blue runner",
+      "First No. 4 4X treble on a short wire, its length set by the bait so it rides just behind the dorsal fin",
+      "Second No. 4 4X treble on another piece of wire, set by the bait's length so it rides in the back third near the tail",
+      "Small black barrel swivel"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sws_kings_live",
+      "tackleroom_kings",
+      "fs_kings_lacoss"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "swivel",
+        "label": "Small black barrel swivel"
+       },
+       {
+        "type": "wire",
+        "label": "Single-strand wire leader (coffee or brown)",
+        "size": "No. 3-4",
+        "length": "about 3 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Live-bait nose hook",
+        "size": "2/0 (up to 6/0 for a big blue runner)"
+       },
+       {
+        "type": "wire",
+        "label": "First stinger wire",
+        "length": "set by the bait's length"
+       },
+       {
+        "type": "hook",
+        "label": "First treble stinger (just behind the dorsal fin)",
+        "size": "No. 4 4X"
+       },
+       {
+        "type": "wire",
+        "label": "Second stinger wire",
+        "length": "set by the bait's length"
+       },
+       {
+        "type": "hook",
+        "label": "Second treble stinger (back third, near the tail)",
+        "size": "No. 4 4X"
+       },
+       {
+        "type": "bait",
+        "label": "Bigger live bait (big pogy or blue runner)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "knot",
+        "name": "Haywire twist"
+       },
+       {
+        "type": "loop",
+        "name": "Stingers in the back"
+       }
+      ]
      }
-    ]
-   }
+    }
+   ],
+   "default_size": "one"
   },
   "drift_wire": {
    "name": "Short wire drift rig",
@@ -7714,6 +7837,24 @@
    "type": "magazine",
    "title": "Salt Water Sportsman: How to catch blueline tilefish",
    "url": "https://www.saltwatersportsman.com/how-to-catch-blueline-tilefish/"
+  },
+  {
+   "id": "sws_kings_live",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: How to catch kingfish on live bait (multiple stingers, back third of the bait)",
+   "url": "https://www.saltwatersportsman.com/howto/catch-kingfish-live-bait/"
+  },
+  {
+   "id": "tackleroom_kings",
+   "type": "store",
+   "title": "The Tackle Room: Kingfish live bait rigging (lead hook in the nose, stinger near the tail)",
+   "url": "https://thetackleroom.com/blogs/news/kingfish-king-mackerel-live-bait-rigging-everything-you-need-to-know"
+  },
+  {
+   "id": "fs_kings_lacoss",
+   "type": "magazine",
+   "title": "Florida Sportsman: Rig baits for kingfish (one or more stingers)",
+   "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932"
   }
  ]
 }
