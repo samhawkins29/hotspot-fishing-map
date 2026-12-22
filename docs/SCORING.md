@@ -87,6 +87,23 @@ slow month (season < 0.6): score capped at 74, just under "very good"
   depth near the middle of the core band, nearness to steep bottom, distinct reefs within 0.25 nm). The shown score stays
   0–100. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
 
+## Fish to target now
+
+Tools > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank()` in `js/hotspot-worker.js`) orders every
+fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
+areas as the map.
+
+- **Best trip per fish:** the highest `score - run / k` over the cells in reach. `k` (nm of run per point) and the longest run
+  come from Best ramp ([RAMPS.md](RAMPS.md)), so the two tools agree. Ties go to the fish more in season.
+- **Run** is measured by water over the depth grid from the inlet (or its `exit`), so it never crosses land.
+- **Inlet:** the one nearest the middle of the map, or the one picked (saved on the device). Month is always today's.
+- **Closed to keeping today** (daily FWC/NOAA rules, else the closed-season notes) goes in its own fold, not the main list.
+- **Sharks, bait and small fish** go in a fold too. The list (`SIDE_FISH` in `js/fishrank.js`) is a judgment call.
+- **Limits:** scores say how well the water suits each fish. They are not catch rates, so comparing two different fish is a
+  rough guide. Wind and seas are not in it. With no satellite data, offshore fish can come out of order (sailfish lean on
+  temperature breaks), and the sheet says so.
+- Check: `node dev/fishrank-check.mjs [--sat DIR] [--show mayport --month 12]`.
+
 ## Inshore species
 
 `js/inshore.js` scores ~200 m cells (`data/inshore/` tiles, about 750k cells) at zoom 9+ on mapped habitat (seagrass, oysters,

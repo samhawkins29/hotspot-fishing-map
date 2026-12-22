@@ -438,6 +438,12 @@ export async function initHotspots(map, opts = {}) {
       const res = await call({ type: 'score', ids: ok, month });
       return { score: res.score, ids: res.ids };
     },
+    /** Fish to target now: each fish's best trip from a start point { lat, lon } (js/fishrank.js), unordered. */
+    async rankFish(start, month) {
+      if (!inputsLoaded) await pushInputs();
+      const ids = C.species.filter((sp) => !sp.infoOnly).map((sp) => sp.id);
+      return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon } })).rows;
+    },
     /** Fish group id (offshore_pelagic, coastal_pelagic, reef_bottom, inshore). */
     groupOf(id) { return C.byId[id]?.group || null; },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },

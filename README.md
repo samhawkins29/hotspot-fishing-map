@@ -70,6 +70,10 @@ ramp to launch from (closest to that water, plus the best trips weighing run by 
 the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
+**Fish to target now** (Tools): every fish in reach of your inlet, best bets first, from the season, today's water and the
+length of the run. Fish closed to keeping are listed apart. Tap one to see its spot. How it works:
+[docs/SCORING.md](docs/SCORING.md).
+
 ## Guides
 
 Tools > Before you go > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really

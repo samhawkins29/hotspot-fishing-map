@@ -1,0 +1,67 @@
+// "Fish to target now" ranking: pure functions (no DOM). Used by js/hotspot-worker.js, js/fishrank.js and
+// dev/fishrank-check.mjs. How it works and why: docs/SCORING.md, "Fish to target now".
+//
+// Every fish is already scored on every cell of the hot spot grid. Here each fish gets the best trip from
+// one inlet: the score of a spot minus a charge for the run there by water. The run charge and the longest
+// run are the Best ramp ones (js/ramps-engine.js), so the two tools agree.
+import { GRID } from './hotspot-engine.js';
+import { GROUP_PARAMS } from './ramps-engine.js';
+
+export const runParams = (group) => GROUP_PARAMS[group] || GROUP_PARAMS.coastal_pelagic;
+export const MAX_RUN = Math.max(...Object.values(GROUP_PARAMS).map((p) => p.maxRun));
+
+/**
+ * Run in nm by water from a start point to every grid cell within capNm (Infinity elsewhere).
+ * depth: feet per GRID cell, NaN = land. Goes around land, so a boat out of Mayport never "reaches" the Gulf.
+ */
+export function waterRun(depth, start, capNm = MAX_RUN) {
+  const W = GRID.width, H = GRID.height, D = new Float32Array(W * H).fill(Infinity);
+  const dy = GRID.step * 60;
+  const x0 = Math.round((start.lon - GRID.west) / GRID.step), y0 = Math.round((GRID.north - start.lat) / GRID.step);
+  // the inlet point can round onto a land cell: start from the nearest water within 3 cells
+  let s = -1, sd = Infinity;
+  for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
+    const x = x0 + i, y = y0 + j;
+    if (x < 0 || y < 0 || x >= W || y >= H || !(depth[y * W + x] > 0)) continue;
+    const d = Math.hypot(i, j);
+    if (d < sd) { sd = d; s = y * W + x; }
+  }
+  if (s < 0) return D;
+  // buckets of 0.1 nm (distances only grow, so this is Dijkstra without a heap)
+  const B = 0.1, buckets = [[s]], done = new Uint8Array(W * H);
+  D[s] = 0;
+  for (let b = 0; b < buckets.length; b++) {
+    const q = buckets[b];
+    if (!q) continue;
+    for (let n = 0; n < q.length; n++) {
+      const c = q[n], f = D[c];
+      if (done[c]) continue;
+      done[c] = 1;
+      const x = c % W, y = (c / W) | 0;
+      const dx = dy * Math.cos((GRID.north - y * GRID.step) * Math.PI / 180), dd = Math.hypot(dx, dy);
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        const xx = x + i, yy = y + j;
+        if ((!i && !j) || xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        const e = yy * W + xx;
+        if (!(depth[e] > 0)) continue;
+        const v = Math.fround(f + (i && j ? dd : i ? dx : dy)); // same rounding as D, or ties would requeue for ever
+        if (v >= D[e] || v > capNm) continue;
+        D[e] = v;
+        const k = Math.max(b, Math.floor(v / B));
+        (buckets[k] ||= []).push(e);
+      }
+    }
+    buckets[b] = null;
+  }
+  return D;
+}
+
+/**
+ * Order the fish. rows: [{ id, total, score, season, ... }] from the worker; closed(id) -> true when keeping
+ * that fish is closed today. Returns { open, closed }, best trip first; ties go to the fish more in season.
+ */
+export function orderFish(rows, closed = () => false) {
+  const by = (a, b) => b.total - a.total || b.season - a.season || b.score - a.score || (a.id < b.id ? -1 : 1);
+  const s = rows.slice().sort(by);
+  return { open: s.filter((r) => !closed(r.id)), closed: s.filter((r) => closed(r.id)) };
+}

@@ -231,4 +231,15 @@ body.tap-beside #info-sheet {
 .rp-busy, .rp-none { padding: 8px 0; font-weight: var(--weight-strong); }
 .rp-foot { margin-top: 12px; }
 .rp-banner span { flex: 1; }
+/* Fish to target now (js/fishrank.js) */
+.fk-from { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-weight: var(--weight-strong); }
+.fk-from span { flex: none; }
+.fk-from select { flex: 1; min-width: 0; min-height: var(--touch); padding: 0 10px; border-radius: var(--radius); font: inherit; }
+.fk-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fk-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--touch); padding: 8px 12px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--text); background: var(--surface); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); }
+.fk-main { flex: 1; min-width: 0; }
+.fk-main small { display: block; color: var(--text-2); }
+.fk-score { flex: none; font-weight: 700; font-size: 1.2rem; }
+.fk-score small { font-size: .8rem; font-weight: var(--weight-body); color: var(--text-2); }
 body.sheet-open .rp-banner { display: none; }

@@ -3,6 +3,7 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
+import { waterRun, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 
 let C = null;          // compiled rules
@@ -439,6 +440,39 @@ function explain(msg) {
   postMessage({ type: 'explained', reqId: msg.reqId, results, closed, region: env.region >= 0 ? C.regions[env.region].id : null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
 }
 
+// Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
+// and closed areas as the map. Only fish that make the map's cut (minScore) come back.
+let run = null; // { key, D } run by water from the last inlet asked about
+function rank(msg) {
+  const t0 = performance.now();
+  const key = `${msg.start.lat},${msg.start.lon}`;
+  if (run?.key !== key) run = { key, D: waterRun(depthCell, msg.start, MAX_RUN) };
+  const D = run.D, env = {};
+  const sps = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly).map((sp) => ({
+    sp, p: runParams(sp.group), idx: structIdx(sp, msg.month),
+    closed: CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [], best: null,
+  }));
+  for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
+    const i = y * GRID.width + x, d = D[i];
+    if (!(d <= MAX_RUN) || regionCell[i] < 0) continue;
+    envAt(i, x, y, env);
+    const k = areaCell[i];
+    for (const s of sps) {
+      if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
+      // even a perfect spot this far out can't beat what we have
+      if (s.best && 100 - d / s.p.k < s.best.total) continue;
+      const r = evalCell(C, s.sp, env, msg.month, s.idx, S);
+      if (!r || !(r.score >= C.minScore)) continue;
+      const score = Math.min(100, r.score), total = score - d / s.p.k;
+      if (!s.best || total > s.best.total) {
+        s.best = { id: s.sp.id, group: s.sp.group, score, total, run: d, conf: r.conf, lon: lonCol[x], lat: latRow[y],
+          season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id };
+      }
+    }
+  }
+  postMessage({ type: 'ranked', reqId: msg.reqId, rows: sps.map((s) => s.best).filter(Boolean), ms: Math.round(performance.now() - t0) });
+}
+
 onmessage = (e) => {
   const m = e.data;
   try {
@@ -447,6 +481,7 @@ onmessage = (e) => {
     else if (m.type === 'score') score(m);
     else if (m.type === 'explain') explain(m);
     else if (m.type === 'snap') snap(m);
+    else if (m.type === 'rank') rank(m);
   } catch (err) {
     postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
   }

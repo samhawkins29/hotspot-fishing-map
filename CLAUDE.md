@@ -67,7 +67,7 @@ index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, t
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
 js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js,
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
-           cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
+           cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night)
 css/       app.css, panel.css, route.css, satellite.css
@@ -98,6 +98,7 @@ node dev/offline-check.mjs                      # every data file saved for offl
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
 node dev/rig-premium-check.mjs                  # premium version of every rig: brands make the size, matched ratings, titanium knots, wording
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
+node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # re-grade all tips (if either tips file changed)
