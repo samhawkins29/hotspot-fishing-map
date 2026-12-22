@@ -18,7 +18,7 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | Key | What it holds |
 |---|---|
 | `setups` | Rod and reel outfits (15): rod, reel, line, leader, use, basis, sources |
-| `rigs` | Rigs (38): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
+| `rigs` | Rigs (39): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
 | `species` | One entry per fish in the hot spot rules (85). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
@@ -204,3 +204,25 @@ trip date. A saved trip older than today is ignored and the planner starts on to
 - Tackle is not yet split by region beyond the trolling library and technique notes (for example Panhandle vs Keys
   grouper leaders). Add `regions` notes on a fish when a source shows a real difference.
 - Fish added later to the hot spot rules need a tackle entry (the check fails until they have one).
+
+## Everyday and premium rigs (`data/rig-premium.json`)
+
+Every rig drawing has an **Everyday / Premium** switch above it. One choice covers every rig and is kept on the device
+(`hotspot.rigbuild.v1`). Premium is an overlay, not a second copy: `js/rig-premium.js` swaps parts by position on the
+everyday drawing, so a fix to a rig reaches both. The tapped part says why it is a little better and which brands make
+that size; the list under the drawing is the shopping list. The print sheet adds a "Premium:" line per rig.
+
+- **Wording rule (Samuel, Dec 22, 2026):** premium is only "a little better". Never call the everyday rig cheap, basic,
+  low grade or budget. The check fails on those words.
+- **`upgrades`**: one entry per kind of better part: `better`, `tip`, `brands` (with the size range each makes) and
+  `src`. A brand is only shown when it makes the size on the rig.
+- **`rigs`**: `tackle:<id>` or `book:<id>`. `swap` lists parts (`"2"` = third part, `"1b0"` = first part of the second
+  part's branch), `joints` lists knots and crimps, `sizes` overrides both for one size set. `same` = we found no sourced
+  upgrade, with the reason shown to the angler. Adding, removing or reordering a rig's parts means updating its entry.
+- **Titanium** (live-bait kingfish and wahoo): 4-turn clinch knot, Albright, or a small crimp with three strands in the sleeve, never a haywire twist
+  (Florida Sport Fishing, Salt Water Sportsman, AFW). Trolled wahoo rigs stay on 49-strand cable or stiff steel wire.
+- **Fluorocarbon is about stealth, not toughness**: On The Water's rub test had same-strength mono lasting as long or longer.
+- Swivel makers disagree on black or shiny: many wahoo and kingfish rigs use black; Poveromo trolls
+  shiny ones because black ones have broken on him.
+
+After any change run `node dev/rig-premium-check.mjs`.

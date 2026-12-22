@@ -9,6 +9,7 @@
 // openGuide(id) opens one guide from anywhere (trip prep rundowns link here).
 import { disclaimerHTML, rulesBlock, fishRulesReady } from './fishrules.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
+import { loadPremium, buildView } from './rig-premium.js';
 import { bookRigSized } from './tripprep-engine.js';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,17 +54,19 @@ function tackleRigHTML(id, t) {
     art = sz.art || art;
   }
   const parts = sz?.parts || t.parts;
+  const v = buildView(`tackle:${id}`, art, sz?.id);
   return `<div class="gd-rig"><b>${esc(t.name)}</b>
-    ${art ? drawing({ ...art, name: t.name }, `gtk|${id}`, { sizes: t.sizes, size: sz?.id, sizeFor: sz?.for }) : ''}
+    ${art ? drawing({ ...v.art, name: t.name }, `gtk|${id}`, { build: v.build, sizes: t.sizes, size: sz?.id, sizeFor: sz?.for }) : ''}
     ${parts?.length ? `<details class="tp-how"><summary>Parts list</summary><p class="gd-parts">${parts.map(esc).join('; ')}</p></details>` : ''}
     ${t.when ? `<p class="gd-muted">${esc(t.when)}</p>` : ''}</div>`;
 }
 function bookRigHTML(r0) {
   const r = bookRigSized(r0, guideSizes[`book:${r0.id}`]);
+  const v = buildView(`book:${r.id}`, r, r.sizeId);
   return `<div class="tp-book gd-book">
       <p class="tp-book-name"><b>${esc(r.name)}</b>${r.origin === 'samuel' ? ' <span class="tp-book-who">Samuel\'s rig</span>' : r.captain ? ` <span class="tp-book-who">${esc(r.captain)}</span>` : ''}</p>
       ${r.summary ? `<p class="gd-muted">${esc(r.summary)}</p>` : ''}
-      ${drawing(r, `gbook|${r.id}`, { sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
+      ${drawing(v.art, `gbook|${r.id}`, { build: v.build, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
       <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
     </div>`;
 }
@@ -175,7 +178,7 @@ export function initGuides({ beforeOpen } = {}) {
     const scroll = sheet.scrollTop;
     if (!keepScroll) sheet.innerHTML = `${close}<button type="button" class="gd-back" data-gd-back>‹ All guides</button><p>Loading…</p>`;
     try {
-      const [g, tackle, book, idx] = await Promise.all([loadGuide(id), loadTackle(), loadBook(), loadIndex().catch(() => null), fishRulesReady]);
+      const [g, tackle, book, idx] = await Promise.all([loadGuide(id), loadTackle(), loadBook(), loadIndex().catch(() => null), fishRulesReady, loadPremium()]);
       if (current !== id) return;
       // links to guides that aren't in this build are hidden
       const index = idx ? new Set(idx.guides.map((x) => x.id)) : null;
@@ -200,6 +203,7 @@ export function initGuides({ beforeOpen } = {}) {
   });
   // rig drawings: tap a part for its card; the Size drop-down redraws the rig with that matched set
   bindRigArt(sheet, {
+    onBuild: () => (current ? renderGuide(current, true) : null),
     onSize(key, sizeId) {
       const [kind, id] = key.split('|');
       if (kind === 'gbook') guideSizes[`book:${id}`] = sizeId;

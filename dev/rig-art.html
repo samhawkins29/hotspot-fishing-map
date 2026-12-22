@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="day"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev: every rig drawing (tap a part)</title>
-<link rel="stylesheet" href="../css/theme.css">
-<link rel="stylesheet" href="../css/app.css">
-<link rel="stylesheet" href="../css/tripprep.css">
-<link rel="stylesheet" href="../css/rig-art.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/tripprep.css">
+<link rel="stylesheet" href="css/rig-art.css">
 <style>
   body { overflow: auto; height: auto; background: var(--surface); color: var(--text); padding: 12px; font-family: system-ui, sans-serif; }
   .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--surface); padding: 6px 0; }
@@ -20,9 +20,11 @@
 <div id="out">Loading…</div>
 <script type="module">
 import { rigArtHTML, bindRigArt, setRigParts, setRigKnots } from '../js/rig-art.js';
+import { loadPremium, buildView, setBuild } from '../js/rig-premium.js';
 import { bookRigSized } from '../js/tripprep-engine.js';
 const get = (u) => fetch(u).then((r) => r.json());
-const [tackle, book, parts, knots] = await Promise.all([get('../data/tackle.json'), get('../data/rigbook.json'), get('../data/rig-parts.json'), get('../data/rig-knots.json')]);
+const [tackle, book, parts, knots] = await Promise.all([get('data/tackle.json'), get('data/rigbook.json'), get('data/rig-parts.json'), get('data/rig-knots.json')]);
+await loadPremium();
 setRigParts(parts);
 setRigKnots(knots);
 const sizes = {};
@@ -34,19 +36,21 @@ const pick = document.getElementById('pick');
 pick.innerHTML += all.map((r) => `<option value="${r.id}">${r.name}</option>`).join('');
 const out = document.getElementById('out');
 function html(r) {
-  if (r.rb) { const v = bookRigSized(r.rb, sizes[r.id]); return rigArtHTML(v, { key: r.id, sizes: v.sizeSets, size: v.sizeId, sizeFor: v.sizeFor }); }
+  if (r.rb) { const v = bookRigSized(r.rb, sizes[r.id]); const w = buildView('book:' + v.id, v, v.sizeId); return rigArtHTML(w.art, { build: w.build, key: r.id, sizes: v.sizeSets, size: v.sizeId, sizeFor: v.sizeFor }); }
   const t = r.tk;
   const s = t.sizes?.length ? (t.sizes.find((x) => x.id === sizes[r.id]) || t.sizes.find((x) => x.id === t.default_size) || t.sizes[0]) : null;
-  return rigArtHTML({ ...(s?.art || t.art), name: t.name }, { key: r.id, sizes: t.sizes, size: s?.id, sizeFor: s?.for });
+  const w = buildView('tackle:' + r.id.slice(3), s?.art || t.art, s?.id);
+  return rigArtHTML({ ...w.art, name: t.name }, { build: w.build, key: r.id, sizes: t.sizes, size: s?.id, sizeFor: s?.for });
 }
 function render() {
   const list = pick.value ? all.filter((r) => r.id === pick.value) : all;
   out.innerHTML = list.map((r) => `<section class="rig" id="${r.id}"><h3>${r.name}</h3>${html(r)}</section>`).join('');
 }
-bindRigArt(out, { onSize(key, id) { sizes[key] = id; const sec = document.getElementById(key); const r = all.find((x) => x.id === key); sec.innerHTML = `<h3>${r.name}</h3>${html(r)}`; } });
+bindRigArt(out, { onBuild: render, onSize(key, id) { sizes[key] = id; const sec = document.getElementById(key); const r = all.find((x) => x.id === key); sec.innerHTML = `<h3>${r.name}</h3>${html(r)}`; } });
 pick.addEventListener('change', render);
 document.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => { document.documentElement.dataset.theme = b.dataset.theme; }));
 const q = new URLSearchParams(location.search);
+if (q.get('build')) setBuild(q.get('build'));
 if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
 if (q.get('rig')) pick.value = q.get('rig');
 render();

@@ -8,6 +8,9 @@
   "fwc_handling": { "title": "FWC: Fish handling and release", "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/" },
   "fwc_tarpon_gear": { "title": "FWRI: Gear used in Boca Grande Pass (tarpon study)", "url": "https://myfwc.com/research/saltwater/tarpon/catch-release/gear/" },
   "rig_sizing": { "title": "Rig Book sizing charts: swivel ratings, crimp sleeves and matching rules (data/rig-sizing.json, each row sourced)", "url": "https://github.com/samhawkins29/Rig-Book/blob/main/data/sizing.json" },
+  "fsf_kings_ti": { "title": "Florida Sport Fishing: Snakes to smokers (titanium kingfish rig)", "url": "https://floridasportfishing.com/snakes-smokers/" },
+  "sws_wire_ti": { "title": "Salt Water Sportsman: Wire leaders for fishing", "url": "https://www.saltwatersportsman.com/?p=53336" },
+  "sws_niti": { "title": "Salt Water Sportsman: Knots for nickel-titanium leaders", "url": "https://www.saltwatersportsman.com/techniques/rigs-and-tips/knots-nickel-titanium-leaders/" },
   "fs_top10rigs": { "title": "Florida Sportsman: Top 10 best rigs for Florida fishing", "url": "https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753" },
   "fs_hs_wahoo": { "title": "Florida Sportsman: High-speed wahoo tactics (NE Florida)", "url": "https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950" },
   "fs_kite": { "title": "Florida Sportsman: Beginner's guide to kite fishing", "url": "https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546" },
@@ -66,15 +69,16 @@
    "tip": "Wire costs bites from line-shy fish, so keep it as short and light as the fish allow. Single-strand wire is joined with a haywire twist; cable is crimped.",
    "src": ["fwc_basics", "rig_sizing", "fs_stinger"],
    "variants": [
+    { "match": "titanium", "name": "Titanium wire",
+      "what": "Wire made of a nickel-titanium alloy that springs back straight.",
+      "why": "It resists kinks and rust, so one leader lasts many bites, and it lets a live bait swim more freely than stiff steel wire. Used for kingfish and wahoo on live bait.",
+      "tip": "Join it with a 4-turn clinch knot, or a small crimp with the tag end run back through (three strands in the sleeve). A haywire twist does not hold in titanium.",
+      "src": ["fsf_kings_ti", "sws_wire_ti", "sws_niti"] },
     { "match": "cable|multi|strand cable|surfstrand", "name": "Cable leader",
       "what": "Multi-strand steel cable, flexible and very strong for its size.",
       "why": "Cable doesn't kink the way single-strand wire does, so it survives big toothy fish and high-speed trolling.",
       "tip": "Crimp cable with zinc-plated brass sleeves, not aluminum, to avoid corrosion between metals.",
-      "src": ["rig_sizing", "fs_hs_wahoo"] },
-    { "match": "titanium", "name": "Titanium wire",
-      "what": "Wire made of a nickel-titanium alloy that springs back straight.",
-      "why": "It doesn't kink after a fish, so one leader lasts many bites. Used for kingfish and wahoo drifts and stingers.",
-      "src": ["fwc_basics"] }
+      "src": ["rig_sizing", "fs_hs_wahoo"] }
    ]
   },
   "lead-core": {
