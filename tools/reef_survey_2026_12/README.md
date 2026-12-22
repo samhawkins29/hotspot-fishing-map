@@ -5,7 +5,7 @@ real survey sites with the app's own engine and asked: do sites where the fish w
 it wasn't?
 
 - `apply.py` sets the new depth ranges (safe to re-run), `sources.json` holds the sources it adds.
-- `build_data.py` packs the survey sites into `dev/reef-survey/`.
+- `build_data.py` and `build_gulf.py` pack the survey sites into `dev/reef-survey/`.
 - `node dev/reef-survey-check.mjs` runs the test (`--all` for every reef fish, `--rules FILE` for another rules file).
 
 ## Data
@@ -14,6 +14,7 @@ it wasn't?
 |---|---|---|---|
 | SERFS chevron traps (SCDNR MARMAP, NOAA SEFIS), served by FWC | NE and east-central Florida, 50-300 ft, April-September | 2016, 2017, 2019 | 2021, 2022 |
 | Reef Visual Census divers, good-sized fish only | Keys and Dry Tortugas, to about 108 ft | before 2010 | 2010-2018 |
+| SEAMAP Gulf camera drops 1995-2017 (NOAA Gulf Data Atlas), average count per 10-minute square | Gulf side of Florida | no | all of it |
 | MARMAP traps 1978-2000 (restricted license, so not in this repo) | NE and east-central Florida | only to loosen two east-central ranges (vermilion, bank sea bass) | second check |
 
 SERFS counts fish of any size, and its positions are rounded to about half a mile. "Good-sized" is a fixed fork length per fish so juveniles don't count (examples: mutton 40 cm, lane 20 cm, gray triggerfish 28 cm; not legal limits).
@@ -47,6 +48,27 @@ sand perch NE (0.68 to 0.75); no real change for bank sea bass (0.58 to 0.60) an
 catch rate fell from 19% to 13%) east-central, scamp NE (0.84 to 0.85), black sea bass NE (0.47), red porgy NE (0.45) and tomtate NE (0.59); a little
 **worse** for vermilion snapper east-central (0.66 to 0.61). Those trips covered fewer shallow sites.
 
+## Gulf
+
+Gulf red grouper was changed from a published survey model (SEDAR42-DW-04): adults most often at 66-197 ft, fewer at 262-328 ft,
+very few past 328 ft. The app had 150-330 ft as best in February-June. The new 100-260 ft spring range is an estimate between
+that and the spawning depth (about 230 ft).
+
+The change was made first and then tested against NOAA's Gulf camera survey (3,710 drops, 1995-2017, in 57 squares off Florida;
+`build_gulf.py`). "Match" is the rank correlation between the app's score and the fish count: 0 is no match, 1 is the same order.
+
+| Fish | Squares with fish | Match before | Match after |
+|---|---|---|---|
+| Red grouper, May | 50 | 0.23 | 0.33 |
+| Red grouper, August | 50 | 0.31 | 0.34 |
+| Gag | 39 | 0.34 | 0.34 |
+| Vermilion snapper | 47 | 0.34 | 0.34 |
+| Red snapper | 43 | 0.26 | 0.26 |
+| Gray triggerfish | 44 | 0.49 | 0.47 |
+| Lane snapper | 13 | 0.18 | 0.15 |
+
+Triggerfish and lane slipped a little because some squares near the Dry Tortugas use the new Keys ranges. No range was changed after seeing these numbers.
+
 ## What this does not show
 
 - **The held-back years were looked at once before the ranges were final.** A first set of 27 ranges was tested. Then
@@ -66,6 +88,7 @@ catch rate fell from 19% to 13%) east-central, scamp NE (0.84 to 0.85), black se
 - No real test for gag, black grouper off the Atlantic, goliath grouper or amberjack: traps rarely catch them.
 - Keys gains are small. The app's depth grid (about 0.5 nm) matches diver depths poorly on the steep reef (correlation
   about 0.3). Averaging NOAA's finer coastal relief grid to the same cells did not help; a finer grid would be needed.
-- **Gulf and southeast Florida: not tested.** Gulf red grouper was changed from a published survey model only
-  (SEDAR42-DW-04): adults most often at 66-197 ft, fewer at 262-328 ft, very few past 328 ft. The app had 150-330 ft as
-  best in February-June. The new 100-260 ft spring range is an estimate between that and the spawning depth (about 230 ft).
+- **Gulf: a coarser test.** NOAA publishes its camera counts only as averages per 10-minute square, so this shows whether the app
+  likes the right part of the shelf, not the right spot. The published model behind the red grouper change may have used some of
+  the same camera drops, so the two are not fully independent. No size, season or year is given, and few squares are shallower than 80 ft.
+- **Southeast Florida: not tested.**

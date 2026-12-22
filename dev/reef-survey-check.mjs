@@ -4,7 +4,7 @@
 //   rank    chance that a site where the fish was caught outscores one where it wasn't (0.50 = coin flip)
 //   top 5th catch rate in the app's best fifth of sites, next to the average
 //   hidden  share of catch sites the app scores 0
-// Only years held back when the depth ranges were set (SERFS 2021-22, Keys divers 2010-18).
+// Only years held back when the depth ranges were set (SERFS 2021-22, Keys divers 2010-18). Gulf camera counts are at the end.
 // No satellite images are used. What this can and can't tell: tools/reef_survey_2026_12/README.md
 //
 // Run: node dev/reef-survey-check.mjs [--rules other-rules.json] [--all]
@@ -89,6 +89,36 @@ for (const [file, from, regions] of [['serfs', 2021, ['NE', 'ECF']], ['rvc', 201
       console.log(`  ${low ? 'LOW' : 'ok '} ${id.padEnd(20)} caught at ${String(hits.length).padStart(4)}  rank ${v.toFixed(2)}  top 5th ${pct(topFifth(open))} vs ${pct(hits.length / open.length)}  hidden ${pct(hidden)}`);
     }
   }
+}
+// Gulf: NOAA camera drops, 1995-2017, published only as a mean count per 10-minute square. Match = rank correlation
+// between a square's mean app score and its fish count: 0 = no match, 1 = same order. Never used to set a range.
+const MATCH_FLOOR = { red_grouper: [0.29, 0.31] }; // May, August; 0.23 and 0.31 with the old 150-330 ft spring range
+const GULF_MONTHS = [5, 8];
+const squares = JSON.parse(gunzipSync(readFileSync(new URL('dev/reef-survey/gulf.json.gz', root))));
+/** Average ranks, ties sharing the middle. */
+function ranks(a) {
+  const order = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), out = [];
+  for (let i = 0; i < order.length;) {
+    let j = i;
+    while (j < order.length && order[j][0] === order[i][0]) j++;
+    for (let k = i; k < j; k++) out[order[k][1]] = (i + j - 1) / 2;
+    i = j;
+  }
+  return out;
+}
+function match(a, b) {
+  const x = ranks(a), y = ranks(b), m = (a.length - 1) / 2;
+  const dot = (p, q) => p.reduce((t, v, i) => t + (v - m) * (q[i] - m), 0);
+  return dot(x, y) / Math.sqrt(dot(x, x) * dot(y, y));
+}
+console.log(`\nGulf: ${squares.length} squares of NOAA camera drops`);
+for (const id of Object.keys(squares[0].count)) {
+  const v = GULF_MONTHS.map((month) => match(
+    squares.map((q) => q.at.reduce((t, [lon, lat]) => t + (explain(lon, lat, month).score[id] ?? 0), 0) / q.at.length),
+    squares.map((q) => q.count[id])));
+  const low = MATCH_FLOOR[id]?.some((f, i) => v[i] < f);
+  if (low) bad++;
+  console.log(`  ${low ? 'LOW' : 'ok '} ${id.padEnd(20)} seen in ${String(squares.filter((q) => q.count[id] > 0).length).padStart(3)}  match ${v.map((x) => x.toFixed(2)).join(' May, ')} Aug`);
 }
 console.log(bad ? `\n${bad} below the floor or hiding too many catch sites` : '\nAll at or above the floor');
 process.exit(bad ? 1 : 0);

@@ -112,7 +112,7 @@ _REEF = {
     "mutton_snapper": "Keys best 30-120 -> 60-120 ft. Why: diver counts of fish over 40 cm; held-back rank 0.46 -> 0.52.",
     "lane_snapper": "Keys best 20-130 -> 60-130 ft. Why: diver counts of fish over 20 cm; held-back rank 0.54 -> 0.60.",
     "rock_hind": "Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.",
-    "red_grouper": "Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Not tested against Gulf catches.",
+    "red_grouper": "Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Tested afterwards on NOAA Gulf camera counts per 10-minute square: match 0.23 -> 0.33 in May, 0.31 -> 0.34 in August.",
     "red_snapper": "No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip).",
 }
 for _sid, _txt in _REEF.items():

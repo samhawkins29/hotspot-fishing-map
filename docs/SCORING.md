@@ -140,7 +140,7 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | Species audit: all species, every region and month in season, ideal and real satellite data (PR #14) | `hotspots/audit-2026-12-18/` |
 | 2026-12-18 | December realism check vs charter reports, FWC, MRIP, tagging (PR #15) | `hotspots/realism-2026-12-18/` |
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
-| 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida and the Keys. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
+| 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida, the Keys, and coarsely the Gulf. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run
 
@@ -165,7 +165,7 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
 - Hard bottom polygons and the Jacksonville Ledge in structure scoring.
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
-  Not done for the Gulf, southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
+  Gulf side only coarsely, against camera counts per 10-minute square. Not done for southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
   still rank no better than a coin flip by depth; something other than depth has to separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)

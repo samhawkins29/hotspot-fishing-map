@@ -1,7 +1,7 @@
 {
  "version": "1.1",
  "generated": "2026-12-18",
- "status": "Reef fish depths off NE and east-central Florida and in the Keys checked against survey catches (Dec 2026, dev/reef-survey-check.mjs); the Gulf, southeast Florida, winter and all other fish are not validated against catch data",
+ "status": "Reef fish depths off NE and east-central Florida and in the Keys checked against survey catches (Dec 2026, dev/reef-survey-check.mjs), and Gulf depths against coarse camera counts; southeast Florida, winter and all other fish are not validated against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Predictions show relative habitat suitability, not guaranteed fish.",
  "units": {
   "temperature": "sst_f in degrees F, sst_c in degrees C (sst_f is converted from sst_c)",

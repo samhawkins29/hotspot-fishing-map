@@ -39,7 +39,7 @@ B = [
     ('mutton_snapper', 'KEYS', (0, 60, 120, 300), 'In the Keys good-sized muttons are most common past about 35-60 ft.', [RVC]),
     ('lane_snapper', 'KEYS', (0, 60, 130, 400), 'In the Keys good-sized lanes are most common past about 55 ft.', [RVC]),
     ('rock_hind', 'KEYS', (10, 70, 180, 330), 'In the Keys good-sized rock hind are most common past about 55 ft.', [RVC]),
-    # Gulf: from a published survey model, not tested here (no Gulf catch data was reachable)
+    # Gulf: from a published survey model, tested afterwards on NOAA camera counts per 10-minute square
     ('red_grouper', 'SW', (20, 65, 230, 450), GULF_RG, [RG]),
     ('red_grouper', 'BIGBEND', (20, 65, 230, 450), GULF_RG, [RG]),
     ('red_grouper', 'PAN', (20, 65, 230, 450), GULF_RG, [RG]),
@@ -71,7 +71,7 @@ def main():
             w['note'] = ('Spring spawners use low-relief rocky bottom averaging about 230 ft, but Gulf surveys find most adults '
                          'shallower, so this range is an estimate between the two; some deep areas have seasonal closures, check current rules.')
     r['status'] = ('Reef fish depths off NE and east-central Florida and in the Keys checked against survey catches (Dec 2026, '
-                   'dev/reef-survey-check.mjs); the Gulf, southeast Florida, winter and all other fish are not validated against catch data')
+                   'dev/reef-survey-check.mjs), and Gulf depths against coarse camera counts; southeast Florida, winter and all other fish are not validated against catch data')
     have = {x['id'] for x in r['sources']}
     for x in json.load(open(SRC)):
         if x['id'] not in have:
