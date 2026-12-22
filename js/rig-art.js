@@ -445,7 +445,9 @@ function cutListHTML(rows) {
     const what = `<b>${esc(c.label)}</b>${c.size ? ` · ${esc(c.size)}` : ''}`;
     if (!c.finished) return `<li>${what}<br><span class="ra-cut-none">Length not given by this rig's sources.</span></li>`;
     const extra = c.ends.length ? ` (finished ${esc(c.finished)}, plus ${c.ends.map(endTxt).map(esc).join(' and ')})` : '';
-    const cut = c.cut ? `Cut <b>${esc(c.cut)}</b>${extra}` : `Finished ${esc(c.finished)}${c.ends.length ? `; cut it longer by ${c.ends.map(endTxt).map(esc).join(' and ')}` : ''}`;
+    // crimps and knots with no tag length still use some line: say so before the number
+    const over = c.cut && c.cut === c.finished && c.ends.length ? 'a little longer than ' : '';
+    const cut = c.cut ? `Cut ${over}<b>${esc(c.cut)}</b>${extra}` : `Finished ${esc(c.finished)}${c.ends.length ? `; cut it longer by ${c.ends.map(endTxt).map(esc).join(' and ')}` : ''}`;
     return `<li>${what}<br>${cut}</li>`;
   }).join('');
   return `<details class="ra-cut" open><summary>Cut list: how long to cut each piece</summary><ol>${li}</ol>
@@ -606,7 +608,7 @@ export function knotStepSVG(knot, i) {
   return `<svg class="rk-svg" viewBox="0 0 200 200" role="img" aria-label="${esc(knot.name)}, step ${i + 1}"><defs><marker id="${mk}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="rk-arrow-solid"/></marker></defs>${(st.art || []).map((p) => knotPiece(p, mk)).join('')}</svg>`;
 }
 /** The "How to tie" fold-out for a knot guide. */
-function tieHTML(f, onCable) {
+function tieHTML(f, onCable, onTitanium) {
   const k = f.knot;
   const steps = k.steps.map((st, i) => `<li><div class="rk-pic">${knotStepSVG(k, i)}</div><p><b>${i + 1}.</b> ${esc(st.text)}</p></li>`).join('');
   const src = (k.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ');
@@ -614,6 +616,7 @@ function tieHTML(f, onCable) {
   return `<details class="ra-howto"><summary>How to tie${f.suggested ? ' (one that works here)' : ''}: ${esc(k.name)} <span class="ra-howto-n">(${k.steps.length} steps)</span></summary>
     ${f.suggested ? `<p class="ra-note">The rig doesn't name this knot. The ${esc(k.name.toLowerCase())} is a common, reliable choice for this joint; use the one you trust.</p>` : ''}
     ${k.id === 'crimp' && onCable ? '<p class="ra-tip">On cable, use brass or copper sleeves, never aluminum.</p>' : ''}
+    ${k.id === 'crimp' && onTitanium ? '<p class="ra-tip">On titanium, run the tag end back down into the sleeve so three strands sit in it, then crimp. You need a tiny sleeve and a small crimping tool.</p>' : ''}
     ${wireOnly ? '' : '<p class="rk-key"><span class="rk-key-a">Main line</span><span class="rk-key-b">Tag end or leader</span></p>'}
     <ol class="ra-steps">${steps}</ol>
     ${k.note ? `<p class="ra-tip">${esc(k.note)}</p>` : ''}
@@ -739,7 +742,15 @@ export function rigArtHTML(rig, opts = {}) {
     } else if (!sym.line) {
       // line runs through the row above and below the hardware, unless this is the end of the line
       body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${top}"/>`;
-      if (!r.last || r.p.branch) body += `<line ${C('line')} x1="${x}" y1="${top + symH}" x2="${x}" y2="${y + h}"/>`;
+      const nj = rows[idx + 1];
+      if (r.p.type === 'hook' && nj?.kind === 'joint' && /hook's eye/i.test(nj.c?.name || '')) {
+        // a stinger tied to this hook's eye: its wire starts at the eye and runs down beside the shank
+        const k = hookScale(r.p.size) * S, ey = top + 4 * k, ex = x + 3.4 * k;
+        body += `<path ${C('wire')} fill="none" d="M${ex.toFixed(1)} ${ey.toFixed(1)} C${(ex + 9).toFixed(1)} ${(ey + 12).toFixed(1)} ${(ex + 6).toFixed(1)} ${(y + h - 14).toFixed(1)} ${x} ${y + h}"/>`;
+      } else if ((!r.last || r.p.branch) && !rigged.has(idx + 2)) {
+        // (no line below a hook that is already in the bait)
+        body += `<line ${C('line')} x1="${x}" y1="${top + symH}" x2="${x}" y2="${y + h}"/>`;
+      }
     }
     bg += `<rect class="ra-sel" data-ra-sel="${idx}" x="2" y="${y + 1}" width="${W - 4}" height="${h - 2}" rx="8"/>`;
     const ty = y + (h - textH) / 2 + LH - 1;
@@ -857,7 +868,7 @@ function cardHTML(entry, idx) {
       ${r.c?.notes ? `<p class="ra-note">${esc(r.c.notes)}</p>` : ''}
       ${e.tip && !r.c?.premium ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
       ${linkList(r.c?.premium?.src) || srcLinks(e.src)}
-      ${(() => { const f = knotFor(r.c, r.above, r.below, r.up, r.down); return f ? tieHTML(f, [r.above, r.below].some(isCable)) : ''; })()}`;
+      ${(() => { const f = knotFor(r.c, r.above, r.below, r.up, r.down); return f ? tieHTML(f, [r.above, r.below].some(isCable), [r.above, r.below].some((p) => p?.type === 'wire' && /titanium/i.test(p.label || ''))) : ''; })()}`;
   } else {
     const p = r.p, e = explainPart(p);
     const bits = [p.size, p.length].filter(Boolean);

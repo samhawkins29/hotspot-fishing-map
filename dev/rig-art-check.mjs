@@ -7,7 +7,7 @@
 // - numbers in a drawing's sizes and lengths appear in that rig's (or size option's) sourced parts text, unless the
 //   value was matched from the Rig Book's sourced charts (sizeFrom: "chart")
 // - matched sets: every swivel, snap swivel and three-way is rated at or above the heaviest line tied to it;
-//   every crimp sleeve is charted for its leader; single-strand wire is never crimped
+//   every crimp sleeve is charted for its leader; single-strand steel wire is never crimped, titanium is never haywired
 // - a bait (or a bait the hook's label names, "Circle hook + live crab") is drawn around its hooks, not below them
 // - parts sit in the right order: hooks, baits, lures and bank sinkers end a line; swivels never end a line;
 //   sliding sinkers have something below them; a main line is at the top
@@ -121,11 +121,12 @@ function checkChain(list, cons, at, ctx) {
   });
   cons.forEach((c, i) => {
     const ca = `${at} joint ${i + 1}`;
+    if (/haywire/i.test(c?.name || '') && [list[i], list[i + 1]].some((x) => /titanium/i.test(x?.label || ''))) flag(`${ca}: a haywire twist does not hold in titanium`);
     if (!JOIN_TYPES.has(c?.type ?? null)) fail(`${ca}: unknown joint type ${c?.type}`);
     if (!explainJoint(c).what) fail(`${ca}: card would be empty`);
     const pair = ctx.branch ? [i ? list[i - 1] : ctx.parent, list[i]] : [list[i], list[i + 1]];
     if (c?.type === 'crimp') {
-      if (pair.some((x) => x?.type === 'wire' && !/cable|strand/i.test(x.label))) flag(`${ca}: single-strand wire gets a haywire twist, not a crimp`);
+      if (pair.some((x) => x?.type === 'wire' && !/cable|strand|titanium/i.test(x.label))) flag(`${ca}: single-strand wire gets a haywire twist, not a crimp`);
       const m = c.size && c.sizeFrom === 'chart' && !ctx.bookRig ? c.size.match(/for (\d+) lb (cable|mono)/) : null;
       if (c.size && c.sizeFrom === 'chart' && !ctx.bookRig) {
         const row = m && sizing.crimps.find((r) => r.line === m[2] && c.size.startsWith(`${r.sleeve} ${r.sleeveType}`));

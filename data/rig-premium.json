@@ -946,6 +946,14 @@
     }
    }
   },
+  "tackle:kingfish_titanium": {
+   "same": "Capt. Genoun's rig already has the parts we use in our premium kingfish rig: titanium wire and a 4X treble. Look for Knot 2 Kinky, which comes in 35 and 45 lb, and VMC hooks, which he names. For the same idea with coffee-colored steel wire, use the Kingfish stinger rig.",
+   "src": [
+    "fsftv_genoun",
+    "fsf_kings",
+    "k2k"
+   ]
+  },
   "tackle:wahoo_live": {
    "swap": [
     {
@@ -2498,6 +2506,10 @@
   "fs_surfline": {
    "title": "Florida Sportsman: Best line for surf rigs",
    "url": "https://www.floridasportsman.com/editorial/best-fishing-line-for-surf-fishing-bait-rigs/488625"
+  },
+  "fsftv_genoun": {
+   "title": "Florida Sport Fishing TV: Tournament tackle tips (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=y1yDHxn5QVE"
   }
  }
 }
