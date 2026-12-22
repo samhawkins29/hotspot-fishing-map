@@ -36,6 +36,17 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-22
 
+### pending merge — Water temps stay fresh, with a Refresh button
+- **What:** the app now picks up new water temps by itself soon after signal returns: it asks the live site when it opens,
+  wakes up or gets signal back, then every 10 minutes, and tries again within seconds to minutes after a miss (before, one
+  miss on weak signal meant a 30 minute wait on the old picture). When the hourly picture is 3 hours old or more, the label at the top gets a
+  **Refresh** button that says what it found: updated, nothing newer yet, or no signal. On cloudy days the label is shorter: "69% filled in for clouds, about 42 h old". A new picture only replaces the
+  old one once all of it has arrived, so the age on the label always matches the picture. The site also asks GitHub for an update
+  four times an hour instead of once, and publishes only when NOAA has a new hour. SW v71-freshdata-1.
+- **Why:** Samuel's tablet showed "25 h old" on Dec 22 at 5:12 PM while the site had a picture about 2 hours old. The tablet was still on
+  the Dec 21 5:49 PM update; 8 newer ones had been published since. The site had gaps too: GitHub ran only 4 of the hourly
+  updates in 22 hours, up to 8 hours apart. Samuel asked for more frequent updates and a refresh option.
+
 ### 12:49 PM — Fish to target now ([#86](https://github.com/samhawkins29/hotspot-fishing-map/pull/86))
 
 - **What:** new **Tools > Fish to target now**. It lists the fish in reach of your inlet for today, best bets first, using the same scores as the hot spot map. A long run counts against a fish, at the same rate as Best ramp. It starts from the inlet nearest the map, or pick another. Buttons narrow it to Offshore, Reef / bottom, Nearshore or Inshore. Fish closed to keeping today sit in their own fold, judged by the season where their best spot is (state or federal, Atlantic or Gulf), and so do sharks, bait and small fish. A fish with special federal terms (Atlantic red snapper) says to check its rules first. Tap a fish and the map shows its hot spots with a ring on the best one; Clear puts the map back. Works offline. SW v70-fishrank-1. **Also fixed:** Atlantic golden tilefish, closed in federal waters since March 27, no longer says "Open now" on its card and is marked closed to keeping in the fish list and Top spots.
