@@ -1,5 +1,5 @@
 {
- "about": "Federal fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20) and, for the Florida Keys National Marine Sanctuary no-take zones (Sanctuary Preservation Areas, Ecological Reserves, Conservation, Restoration and Special Use Areas where fishing is not allowed), the official NOAA FKNMS zone outlines (downloaded 2026-12-21, simplified to about 50 m). The Dry Tortugas National Park Research Natural Area (NPS no-take zone, 36 CFR 7.27) uses the outline from the NOAA Marine Protected Areas Inventory 2023 (downloaded 2026-12-21, simplified to about 50 m). French Reef is not listed: the Restoration Blueprint final rule (90 FR, Jan 17, 2025) dropped it from the Sanctuary Preservation Areas and it now sits in the Key Largo Management Area, where fishing is allowed. Wildlife Management Areas (bird and turtle islands) are not included. Not for navigation: check the chart, NOAA Fisheries and floridakeys.noaa.gov before fishing near these lines.",
+ "about": "Federal and state fishing closed areas off Florida that block hot spot scores. Coordinates from 50 CFR 622.183, 622.224 and 622.34 (eCFR, checked 2026-12-20) and, for the Florida Keys National Marine Sanctuary no-take zones (Sanctuary Preservation Areas, Ecological Reserves, Conservation, Restoration and Special Use Areas where fishing is not allowed), the official NOAA FKNMS zone outlines (downloaded 2026-12-21, simplified to about 50 m). The Dry Tortugas National Park Research Natural Area (NPS no-take zone, 36 CFR 7.27) uses the outline from the NOAA Marine Protected Areas Inventory 2023 (downloaded 2026-12-21, simplified to about 50 m). Two Florida (FWC) seasonal closures, Western Dry Rocks (Apr-Jul) and the Biscayne National Park bonefish spawning area (Mar-May), use the corner points on FWC's web pages (read 2026-12-22). French Reef is not listed: the Restoration Blueprint final rule (90 FR, Jan 17, 2025) dropped it from the Sanctuary Preservation Areas and it now sits in the Key Largo Management Area, where fishing is allowed. Wildlife Management Areas (bird and turtle islands) are not included. Not for navigation: check the chart, NOAA Fisheries and floridakeys.noaa.gov before fishing near these lines.",
  "rules": {
   "snapper_grouper": {
    "label": "snapper-grouper species",
@@ -20,6 +20,9 @@
   },
   "all_fish": {
    "label": "all fish (no-take zone)"
+  },
+  "all_fish_seasonal": {
+   "label": "all fishing"
   }
  },
  "hms": [
@@ -295,6 +298,79 @@
    ],
    "text": "Federal seasonal closed area: no fishing at all from January through April, except for tunas, billfish and other highly migratory species (HMS rules).",
    "cite": "50 CFR 622.34"
+  },
+  {
+   "id": "western_dry_rocks",
+   "name": "Western Dry Rocks",
+   "rule": "all_fish_seasonal",
+   "months": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "until": null,
+   "ring": [
+    [
+     -81.950117,
+     24.43695
+    ],
+    [
+     -81.950033,
+     24.427933
+    ],
+    [
+     -81.924817,
+     24.4281
+    ],
+    [
+     -81.924883,
+     24.437117
+    ],
+    [
+     -81.950117,
+     24.43695
+    ]
+   ],
+   "text": "FWC seasonal closed area: no fishing at all from April 1 through July 31, to protect spawning permit and snapper. You may carry fish through only if you keep moving with gear and catch stowed.",
+   "cite": "FWC rule 68B-6.004, F.A.C.; in effect through March 31, 2028 unless FWC renews it; corner points from FWC, read 2026-12-22",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/wdr"
+  },
+  {
+   "id": "biscayne_bonefish",
+   "name": "Biscayne NP bonefish area",
+   "rule": "all_fish_seasonal",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "until": null,
+   "ring": [
+    [
+     -80.146667,
+     25.464917
+    ],
+    [
+     -80.12325,
+     25.4598
+    ],
+    [
+     -80.128117,
+     25.443667
+    ],
+    [
+     -80.151667,
+     25.4487
+    ],
+    [
+     -80.146667,
+     25.464917
+    ]
+   ],
+   "text": "FWC seasonal closed area east of Elliott Key: no fishing at all from March 1 through May 31, to protect bonefish gathering to spawn. You may carry fish through only if you keep moving with gear and fish stowed.",
+   "cite": "FWC rule 68B-7.008, F.A.C.; started March 1, 2026, with a 5-year sunset unless FWC renews it; corner points from FWC, read 2026-12-22",
+   "source": "https://myfwc.com/fishing/saltwater/recreational/bnp/"
   },
   {
    "id": "fknms_alligator_reef_sanctuary_preservation_area",

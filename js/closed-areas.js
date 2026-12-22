@@ -1,5 +1,6 @@
-// Federal fishing closed areas (data/closed-areas.json): North Florida MPA, Oculina Bank,
-// St. Lucie Hump, East Hump, Warsaw Hole, Madison-Swanson, Steamboat Lumps, The Edges, and the
+// Federal and state fishing closed areas (data/closed-areas.json): North Florida MPA, Oculina Bank,
+// St. Lucie Hump, East Hump, Warsaw Hole, Madison-Swanson, Steamboat Lumps, The Edges,
+// two FWC seasonal closures (Western Dry Rocks, Biscayne NP bonefish area), and the
 // Florida Keys sanctuary no-take zones (SPAs, Ecological Reserves, Conservation/Restoration/Special Use Areas).
 // Hot spots score zero inside an area for the fish it closes (the law, not fish behavior),
 // and the map draws the outlines. Pure functions here are shared by the page and the worker.
@@ -11,7 +12,7 @@ export function compileClosedAreas(data, rules) {
   const sets = {};
   for (const [key, r] of Object.entries(data.rules || {})) {
     if (key === 'all_but_hms') { sets[key] = (id) => !hms.has(id); continue; }
-    if (key === 'all_fish') { sets[key] = () => true; continue; } // sanctuary no-take zones
+    if (key === 'all_fish' || key === 'all_fish_seasonal') { sets[key] = () => true; continue; } // no-take zones, FWC seasonal closures
     const ids = new Set(r.also || []);
     for (const sp of rules?.species || []) if ((r.groups || []).includes(sp.group) && !(r.except || []).includes(sp.id)) ids.add(sp.id);
     sets[key] = (id) => ids.has(id);
@@ -41,14 +42,6 @@ export function areaIndexAt(CA, lon, lat) {
     if (lon >= b[0] && lon <= b[2] && lat >= b[1] && lat <= b[3] && inRing(CA.areas[k].ring, lon, lat) && !(CA.areas[k].holes || []).some((h) => inRing(h, lon, lat))) return k;
   }
   return -1;
-}
-
-/** Is fishing for this species closed in area k all year (no month window)? Used to drop the
- *  reefs and wrecks inside it from structure scoring, so a no-take reef never lifts nearby water. */
-export function areaClosesAllYear(CA, k, speciesId, date = new Date()) {
-  const a = CA?.areas[k];
-  if (!a || a.months || !a.closes(speciesId)) return false;
-  return !(a.until && date.toISOString().slice(0, 10) > a.until);
 }
 
 /** Label for the map: the area's name plus its closed months, e.g. "The Edges (Jan-Apr)". */

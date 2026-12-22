@@ -42,10 +42,11 @@ slow month (season < 0.6): score capped at 74, just under "very good"
   lasting cold-stress water on a flat at or under `cold_refuge_depth_ft`), prohibited species, federal closed areas
   (`data/closed-areas.json` via `js/closed-areas.js`: North Florida MPA, Oculina Bank closed area, St. Lucie Hump,
   East Hump, Warsaw Hole close snapper-grouper fish; Madison-Swanson and Steamboat Lumps close every fish but HMS
-  all year (the old May-Oct trolling window ended Aug 20, 2021, 86 FR 38418), The Edges Jan-Apr; 35 Florida Keys
+  all year (the old May-Oct trolling window ended Aug 20, 2021, 86 FR 38418), The Edges Jan-Apr; two FWC seasonal
+  closures close every fish: Western Dry Rocks Apr-Jul and the Biscayne NP bonefish area Mar-May; 35 Florida Keys
   sanctuary no-take zones (SPAs, Western Sambo and Tortugas ecological reserves, conservation, restoration and special
   use areas) close every fish all year; checked by `node dev/closed-areas-check.mjs`). Reefs and wrecks inside an area
-  that closes a fish all year are not structure candidates for it, so they never lift nearby water or get a ring.
+  that closes a fish that month are not structure candidates for it, so they never lift nearby water or get a ring.
   Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
   never scores shallower than 110 ft); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
   only 0.85 × min, so the wall itself isn't cut off.
