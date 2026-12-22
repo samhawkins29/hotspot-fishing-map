@@ -117,7 +117,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}
-- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88) **(PR open, not live yet)**: NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.
 
 ## Where the data lives
 

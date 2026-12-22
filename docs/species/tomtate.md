@@ -136,7 +136,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 ## Changes made to this fish
 
-- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88) **(PR open, not live yet)**: NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
 
 ## Where the data lives
 

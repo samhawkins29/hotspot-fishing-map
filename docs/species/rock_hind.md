@@ -132,7 +132,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
-- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88) **(PR open, not live yet)**: Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
 
 ## Where the data lives
 
