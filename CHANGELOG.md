@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-22
 
-### pending merge — Water temps stay fresh, with a Refresh button
+### pending merge — Water temps stay fresh, with a Refresh button ([#89](https://github.com/samhawkins29/hotspot-fishing-map/pull/89))
 - **What:** the app now picks up new water temps by itself soon after signal returns: it asks the live site when it opens,
   wakes up or gets signal back, then every 10 minutes, and tries again within seconds to minutes after a miss (before, one
   miss on weak signal meant a 30 minute wait on the old picture). When the hourly picture is 3 hours old or more, the label at the top gets a
