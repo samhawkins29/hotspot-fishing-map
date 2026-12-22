@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Triggerfish stay right on natural and artificial reefs deeper than about 33 ft [gsmfc_gtf], and deeper than 80 ft per FWC [fwc_gtf]. Tagged fish stayed within about 150 ft of their reef [herbig2014]. In late spring and summer, they guard nests in the sand at the base of reefs [gsmfc_gtf].
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid. [tools/reef_survey_2026_12/README.md]
 - Adults on natural and artificial shelf reefs deeper than 33 ft (10 m) in the Gulf [gsmfc_gtf]. Hard bottom, reefs and ledges deeper than 80 ft (24 m) [fwc_gtf].
 - SE US video: seen on 31% of videos, "spread across depths". Substrate and depth are both highly significant [bacheler2016].
 - The upper depth bound and the core band are estimates [current_values, reef_depth_review].
@@ -64,6 +65,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 40 / 70-220 / 400; confidence medium |
+| Depth in ECF | 40 / 60-135 / 300 |
+| Depth in KEYS | 5 / 30-220 / 400 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.4, struct 0.55 |
 | Structure | prefers reef_modules, ledge, hardbottom_polygon, survey_hardbottom_station, rock, concrete, vessel, metal, charted_wreck, unverified_reef_site; reach 0.5 nm; relief moderate |
@@ -114,13 +117,14 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 
 **Caveats:** Only the shallow depth limit is documented; the rest are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [fwc_triggerfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/); [gsmfc_gtf](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
+**Rules-file sources:** [fwc_triggerfish](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/); [gsmfc_gtf](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [rvc_keys](https://obis-open-data.s3.amazonaws.com/index.html)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 48/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 40, 'opt_min': 80, 'opt_max': 200, 'max': 350} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 400}
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (Jun-Jul, 160-255 ft). Why: Farmer 2017.
+- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: ECF best 70-220 -> 60-135 ft; Keys from 5 ft, best from 30 ft (was hidden under 40 ft). Why: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid.
 
 ## Where the data lives
 

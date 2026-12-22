@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Scamp are a deeper ledge grouper. Most are caught at 131-262 ft on ledges, high-relief hard bottom and Oculina reefs [gsmfc_scamp]. In spring they spawn on the most complex shelf-edge sites, including the Jacksonville and St. Augustine Scarps and Sebastian Pinnacles off Florida [safmc_spawn].
 
 ### Habitat and depth
+- Survey check, 2026-12-22: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish. [tools/reef_survey_2026_12/README.md]
 - Adults at 39-620 ft (12-189 m), most caught at 131-262 ft (40-80 m) [gsmfc_scamp]. Juveniles at 39-108 ft (12-33 m) on inshore hard bottom.
 - SE US video: deeper, with a strong hard-bottom link. Substrate highly significant and 25% of deviance explained [bacheler2016].
 - Atlantic scamp have declined over decades (bacheler2018scamp, citation confirmed; content not read).
@@ -66,6 +67,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 40 / 130-280 / 620; confidence medium |
+| Depth in NE | 50 / 160-330 / 620 |
+| Depth in ECF | 50 / 160-330 / 620 |
 | Seasonal depth (Mar, Apr, May, Jun, NE/ECF/SE) | core 140-330 ft: Spawning on shelf-edge scarps; Atlantic females average about 170 ft (130-210 ft, SAFMC spawning survey, peak May). |
 | Seasonal depth (Mar, Apr, May, Jun, KEYS/SW/BIGBEND/PAN) | core 190-330 ft: Spawning on complex shelf-edge bottom at about 200-330 ft (60-100 m) in the Gulf. |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
@@ -117,7 +120,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Caveats:** Only spawning depth is documented; other depths and regions are best guesses. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Scamp are scarcer off Florida than farther north: seen on 5% of NOAA reef-survey videos off Florida against 15-19% from Georgia to North Carolina.
 
-**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [gsmfc_scamp](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968)
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [gsmfc_scamp](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [bacheler2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/)
 
 ## Changes made to this fish
 
@@ -125,6 +128,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning Apr-Jun -> Mar-Jun (Gulf late Feb-early Jun, 60-100 m; gsmfc_scamp). SST proposal not adopted: the 14-28C range is bottom temperature, not SST. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45, 'slope': 0.1}; depth {'min': 60, 'opt_min': 130, 'opt_max': 300, 'max': 400} -> {'min': 40, 'opt_min': 130, 'opt_max': 280, 'max': 620}; seasonal_depth set; slope set
 - 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF season 0.8 / 0.7 -> 0.5. Why: NOAA SERFS video saw scamp on 5% of Florida stations vs 15-19% from Georgia to North Carolina (Bacheler 2019).
+- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: NE + ECF best 130-280 -> 160-330 ft (takes over the scamp part of PR 22). Why: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish.
 
 ## Where the data lives
 

@@ -140,6 +140,7 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | Species audit: all species, every region and month in season, ideal and real satellite data (PR #14) | `hotspots/audit-2026-12-18/` |
 | 2026-12-18 | December realism check vs charter reports, FWC, MRIP, tagging (PR #15) | `hotspots/realism-2026-12-18/` |
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
+| 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida and the Keys. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run
 
@@ -147,6 +148,7 @@ reminder (links only), confidence. Text is plain angler language.
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
+node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat
@@ -162,7 +164,9 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
   red grouper, Gulf-side mutton snapper) should be lowered under 0.4 after a back-check, or they light up wide areas.
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
 - Hard bottom polygons and the Jacksonville Ledge in structure scoring.
-- Validation against real catch data.
+- Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
+  Not done for the Gulf, southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
+  still rank no better than a coin flip by depth; something other than depth has to separate them.
 
 ### Dec 21 follow-up (independent back-check of PR 75)
 

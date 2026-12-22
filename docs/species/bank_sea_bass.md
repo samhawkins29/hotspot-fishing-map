@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Fish hard bottom and high-relief ledges in about 60-160 ft, mixed in with black sea bass. Most common off NE Florida.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps; thin evidence (7 held-back sites). [tools/reef_survey_2026_12/README.md]
 - Hard bottom and high-relief areas at 50-500 ft [safmc_banksb].
 - Range Virginia to the Yucatan [safmc_banksb].
 
@@ -70,6 +71,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 30 / 60-160 / 500; confidence medium |
+| Depth in ECF | 30 / 80-180 / 500 |
 | Water temp °F (min / best / max) | 54 / 62-80 / 86; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven; reach 0.5 nm |
@@ -120,11 +122,11 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** Depth and habitat come from the SAFMC species page; SERFS trap catches are fairly even in shallow water but sparse in the far south (serfs_trends2025), and abundance is far below its long-term mean. Spawning months are a guess from 'early spring'. Often mistaken for black sea bass. No temperature data. Seasons are estimates.
 
-**Rules-file sources:** [safmc_banksb](https://safmc.net/species/sea-bass-bank/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf)
+**Rules-file sources:** [safmc_banksb](https://safmc.net/species/sea-bass-bank/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
 
 ## Where the data lives
 

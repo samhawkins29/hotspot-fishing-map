@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Fish sand, shell and grass bottom next to reefs, wrecks and ledges in about 20-120 ft, and in bays. Common in north Florida and along the whole Gulf coast; scarce in SE Florida and the Keys.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps caught none past 180 ft. [tools/reef_survey_2026_12/README.md]
 - Found at 3-262 ft (1-80 m) in bays, seagrass and on the shelf; offshore usually near wrecks, reefs or deep channels [flmnh_sandperch].
 - Juveniles at 30-89 ft (9-27 m) [flmnh_sandperch].
 
@@ -72,6 +73,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 3 / 20-120 / 260; confidence medium |
+| Depth in NE | 3 / 20-105 / 180 |
 | Water temp °F (min / best / max) | 54 / 64-84 / 90; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.55, struct 0.3 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck; reach 1 nm |
@@ -122,11 +124,11 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 **Caveats:** Depth, habitat and spawning come from one museum profile; the deep spawning depth it gives is odd and not checked against the original study. No temperature data. Juveniles move offshore as water cools in winter (flmnh_sandperch). SERFS trap catches are patchy in shallow water (serfs_trends2025). Common bait fish but scored as a catch. Seasons are estimates.
 
-**Rules-file sources:** [flmnh_sandperch](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf)
+**Rules-file sources:** [flmnh_sandperch](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: NE best 20-105 ft, none past 180 ft (was 20-120, 260). Why: SERFS traps caught none past 180 ft.
 
 ## Where the data lives
 

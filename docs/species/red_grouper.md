@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Red grouper are a West Florida Shelf fish of low, flat limestone (karst) bottom. They dig and keep their own holes [oe_pulley]. Calling fish were recorded mostly at 49-305 ft [wall2014], and spawning averages about 230 ft [gcoos_rg]. They don't need tall relief. Wide areas of low hard bottom matter more than single wrecks [bacheler2016].
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Not tested against Gulf catches. [tools/reef_survey_2026_12/README.md]
 - West Florida Shelf passive acoustics: "primarily recorded in waters 15-93 m deep" (49-305 ft) [wall2014].
 - Inner-shelf tagging at 16-121 ft (5-37 m) caught mostly sub-adults and small adults [collins2017].
 - Juveniles and adults over 6 years old are offshore; the species is also on nearshore reefs [fwc_duval].
@@ -73,7 +74,10 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Depth ft (min / core / max) | 20 / 70-300 / 450; confidence medium |
 | Depth in NE | 40 / 90-220 / 400 |
 | Depth in ECF | 40 / 90-220 / 400 |
-| Seasonal depth (Feb, Mar, Apr, May, Jun, SW/BIGBEND/PAN) | core 150-330 ft: Spawning on low-relief rocky bottom averaging about 230 ft; some deep areas have seasonal closures, check current rules. |
+| Depth in SW | 20 / 65-230 / 450 |
+| Depth in BIGBEND | 20 / 65-230 / 450 |
+| Depth in PAN | 20 / 65-230 / 450 |
+| Seasonal depth (Feb, Mar, Apr, May, Jun, SW/BIGBEND/PAN) | core 100-260 ft: Spring spawners use low-relief rocky bottom averaging about 230 ft, but Gulf surveys find most adults shallower, so this range is an estimate between the two; some deep areas have seasonal closures, check current rules. |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.55, struct 0.4 |
 | Structure | prefers hardbottom_polygon, ledge, rock, reef_modules, coral_reef, patch_reef, survey_hardbottom_station; reach 0.75 nm; relief none |
@@ -124,12 +128,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Caveats:** Adults mostly live offshore in about 60-300 ft (a best guess, backed by spawning depths). Red tide hits this fish hard. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom.
 
-**Rules-file sources:** [noaa_redgrouper](https://www.fisheries.noaa.gov/species/red-grouper); [gcoos_redgrouper](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [fwc_redtide2005](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+**Rules-file sources:** [noaa_redgrouper](https://www.fisheries.noaa.gov/species/red-grouper); [gcoos_redgrouper](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/); [fwc_duval_guide](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html); [oe_pulley2014](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [fwc_redtide2005](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [sedar42_dw04](https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.4}; depth {'min': 10, 'opt_min': 60, 'opt_max': 300, 'max': 600} -> {'min': 20, 'opt_min': 70, 'opt_max': 300, 'max': 450}; depth_ft_by_region set; seasonal_depth set
+- 2026-12-22 [#reef-survey-2026-12-22](https://github.com/samhawkins29/hotspot-fishing-map/pull/reef-survey-2026-12-22) **(PR open, not live yet)**: Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Not tested against Gulf catches.
 
 ## Where the data lives
 

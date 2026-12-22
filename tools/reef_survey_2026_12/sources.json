@@ -1,0 +1,26 @@
+[
+ {
+  "id": "bacheler2016",
+  "citation": "Bacheler NM, Schobernd ZH, Berrane DJ, Schobernd CM, Mitchell WA, Teer BZ, Gregalis KC, Glasgow DM. 2016. Spatial Distribution of Reef Fish Species along the Southeast US Atlantic Coast Inferred from Underwater Video Survey Data. PLoS ONE.",
+  "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/",
+  "type": "peer_reviewed"
+ },
+ {
+  "id": "seamapsa_serfs",
+  "citation": "SCDNR-MARMAP and NOAA SEFSC-SEFIS. SEAMAP-SA Reef Fish Survey: chevron trap stations and catches, 2016, 2017, 2019, 2021, 2022 (served by FWC-FWRI).",
+  "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP",
+  "type": "agency"
+ },
+ {
+  "id": "rvc_keys",
+  "citation": "NOAA SEFSC, FWC, NPS, University of Miami and partners. Florida Keys and Dry Tortugas Reef Visual Census, 1994-2018 (public domain, via OBIS open data).",
+  "url": "https://obis-open-data.s3.amazonaws.com/index.html",
+  "type": "agency"
+ },
+ {
+  "id": "sedar42_dw04",
+  "citation": "Sagarese SR, Grüss A, Karnauskas M, Walter JF III. 2014. Ontogenetic spatial distributions of red grouper within the northeastern Gulf of Mexico and spatio-temporal overlap with red tide events. SEDAR42-DW-04.",
+  "url": "https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events",
+  "type": "agency"
+ }
+]
