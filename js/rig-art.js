@@ -240,7 +240,7 @@ function drawPart(p, ctx) {
       }
       if (/spoon/.test(L)) { const h = 40 * s; return { h: h + 22, svg: `${eye(0, 3.5)}<path ${C('spoon')} d="M0 8 C${12 * s} ${8 + h * 0.2} ${10 * s} ${8 + h} 0 ${8 + h} C${-10 * s} ${8 + h} ${-8 * s} ${8 + h * 0.2} 0 8 Z"/><g ${C('hook')} transform="translate(0 ${4 + h})">${hookPath('j', 0.6)}</g>` }; }
       if (/pompano|banana/.test(L)) return { h: 50, svg: `${eye(0, 3)}<g ${C('hook')} transform="translate(3 14)">${hookPath('j', 0.7)}</g><path ${C('jig')} d="M0 6 C9 10 11 22 6 30 L-3 30 C0 22 -2 12 0 6 Z"/><path ${C('hair')} fill="none" d="M2 30 l-4 12 M4 30 l0 12 M6 30 l3 12"/>` };
-      if (/slow[- ]?pitch|flutter|butterfly/.test(L)) { const h = 62 * s; return { h: h + 10, svg: `${eye(0, 4)}<path ${C('jig')} d="M0 8 C${16 * s} ${8 + h * 0.25} ${10 * s} ${8 + h * 0.8} 0 ${8 + h} C${-6 * s} ${8 + h * 0.7} ${-14 * s} ${8 + h * 0.3} 0 8 Z"/><path ${C('jig-shine')} fill="none" d="M2 ${14} C${8 * s} ${8 + h * 0.3} ${6 * s} ${8 + h * 0.6} 1 ${h}"/>` }; }
+      if (/slow[- ]?pitch|flutter|butterfly/.test(L)) { const h = 62 * s; const tailEye = ctx.last ? '' : eye(8 + h - 1, 3.2); return { h: h + (tailEye ? 16 : 10), svg: `${eye(0, 4)}${tailEye}<path ${C('jig')} d="M0 8 C${16 * s} ${8 + h * 0.25} ${10 * s} ${8 + h * 0.8} 0 ${8 + h} C${-6 * s} ${8 + h * 0.7} ${-14 * s} ${8 + h * 0.3} 0 8 Z"/><path ${C('jig-shine')} fill="none" d="M2 ${14} C${8 * s} ${8 + h * 0.3} ${6 * s} ${8 + h * 0.6} 1 ${h}"/>` }; }
       const h = 66 * s; // speed / diamond / metal
       return { h: h + 10, svg: `${eye(0, 4)}<path ${C('jig')} d="M0 8 L${7 * s} ${8 + h * 0.3} L${4 * s} ${8 + h} L${-4 * s} ${8 + h} L${-7 * s} ${8 + h * 0.3} Z"/><line ${C('jig-shine')} x1="0" y1="12" x2="0" y2="${h}"/>` };
     }
@@ -366,11 +366,90 @@ function riggedFish(x, y0, y1, kind, stingerY, bridle) {
 }
 
 function jointSymbol(c, y, x) {
-  const cy = y + JOINT / 2, t = c?.type || 'knot';
+  const t = c?.type || 'knot';
+  // a split ring links the part above to the part below: it spans the whole knot row
+  if (/split ring/i.test(c?.name || '') && !/solid ring/i.test(c?.name || '')) {
+    return `<ellipse ${C('metal')} fill="none" cx="${x - 1.2}" cy="${y + JOINT / 2}" rx="4.6" ry="${JOINT / 2 + 1}"/><ellipse ${C('metal')} fill="none" cx="${x + 1.2}" cy="${y + JOINT / 2}" rx="4.6" ry="${JOINT / 2 + 1}"/>`;
+  }
+  const cy = y + JOINT - 7;
   if (t === 'crimp') return `<rect ${C('metal-fill')} x="${x - 4.5}" y="${cy - 7}" width="9" height="14" rx="1.5"/><line ${C('metal')} x1="${x - 4.5}" y1="${cy - 2}" x2="${x + 4.5}" y2="${cy - 2}"/><line ${C('metal')} x1="${x - 4.5}" y1="${cy + 2}" x2="${x + 4.5}" y2="${cy + 2}"/>`;
   if (t === 'clip') return `<path ${C('metal')} fill="none" d="M${x} ${cy - 8} l-4 4 l0 7 q0 4 4 4 q4 0 4 -4 l0 -6"/>`;
   if (t === 'loop') return `<circle ${C('knot-soft')} cx="${x}" cy="${cy}" r="4" fill="none"/>`;
   return `<rect ${C('knot-fill')} x="${x - 4}" y="${cy - 6}" width="8" height="12" rx="3"/><path ${C('knot')} fill="none" d="M${x - 4} ${cy - 3} L${x + 4} ${cy - 5} M${x - 4} ${cy + 1} L${x + 4} ${cy - 1} M${x - 4} ${cy + 5} L${x + 4} ${cy + 3}"/>`;
+}
+
+
+// ---- Cut list: how long to cut each piece of line or wire ----
+// Finished lengths come from the rig's own sourced text (part.length). The extra each knot uses comes from the knot
+// guides' own words ("Pass about 6 in of wire through the eye"). Nothing here is guessed: no length, no number.
+const IN = (v, u) => (/ft/.test(u) ? v * 12 : v);
+/** "18 in", "4-5 in", "about 3 ft", "10-15 ft", "18 in-2 ft", "~6 in" -> { lo, hi, about } in inches, or null. */
+export function parseLength(t) {
+  const s = String(t || '').toLowerCase();
+  if (/arm'?s length|set by|remainder|rest of/.test(s)) return null; // not one measurable length: show the words
+  const about = /about|~|approx|roughly/.test(s);
+  let m = s.match(/(\d+(?:\.\d+)?)\s*(in|ft)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*(in|ft)\b/);
+  if (m) return { lo: IN(+m[1], m[2]), hi: IN(+m[3], m[4]), about };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*(in|ft)\b/);
+  if (m) return { lo: IN(+m[1], m[3]), hi: IN(+m[2], m[3]), about };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(in|ft)\b/);
+  if (m) return { lo: IN(+m[1], m[2]), hi: IN(+m[1], m[2]), about };
+  return null;
+}
+function fmtIn(lo, hi, about) {
+  const one = (v) => (v >= 36 ? `${Math.round((v / 12) * 2) / 2} ft` : `${Math.round(v)} in`);
+  const ft = hi >= 36;
+  const txt = lo === hi ? one(lo) : ft ? `${Math.round((lo / 12) * 2) / 2}-${Math.round((hi / 12) * 2) / 2} ft` : `${Math.round(lo)}-${Math.round(hi)} in`;
+  return (about ? 'about ' : '') + txt;
+}
+/** The tag one end of a piece uses in this knot, from the knot guide's text: { inches, name } or { inches: null }. */
+function knotTag(f) {
+  if (!f?.knot) return null;
+  const txt = (f.knot.steps || []).slice(0, 3).map((x) => x.text || '').join(' ');
+  const m = txt.match(/(?:pass|double|lay|overlap[^.]*?by|tie a loose overhand knot)\s*(?:about\s*)?(\d+)\s*in\b/i);
+  return { inches: m ? Number(m[1]) : null, name: f.knot.name.replace(/\s*\(.*\)$/, '') };
+}
+const isMainLine = (p, i) => i === 0 && /main|backing|spool/i.test(p.label || '');
+/** Rows of the cut list for a drawn rig: one per piece of line or wire below the main line. */
+export function cutList(rows) {
+  const out = [];
+  rows.forEach((r, idx) => {
+    if (r.kind !== 'part' || !LINE_TYPES.has(r.p.type) || (r.col === 'main' && isMainLine(r.p, idx))) return;
+    const top = rows[idx - 1]?.kind === 'joint' ? rows[idx - 1] : null;
+    const bot = rows[idx + 1]?.kind === 'joint' && rows[idx + 1].col === r.col ? rows[idx + 1] : null;
+    const ends = [];
+    for (const [j, where] of [[top, 'top'], [bot, 'bottom']]) {
+      if (!j || !j.c) continue;
+      const t = j.c.type || 'knot';
+      if (t === 'loop' && !/knot|loop knot|surgeon|bimini/i.test(j.c.name || '')) continue; // threaded, slides: no tie
+      if (t === 'clip') continue;
+      const f = knotFor(j.c, j.above, j.below, j.up, j.down);
+      const tag = knotTag(f);
+      if (f?.knot?.id === 'crimp' || t === 'crimp') ends.push({ where, name: 'crimp', inches: null, note: 'a loop and a short tag' });
+      else if (tag) ends.push({ where, name: /^[A-Z]{2}/.test(tag.name) ? tag.name : tag.name.charAt(0).toLowerCase() + tag.name.slice(1), inches: tag.inches });
+      else ends.push({ where, name: /4-turn clinch/i.test(j.c.name || '') ? '4-turn clinch knot' : 'knot', inches: null });
+    }
+    const len = parseLength(r.p.length);
+    const known = ends.filter((e) => e.inches);
+    const add = known.reduce((a, e) => a + e.inches, 0);
+    out.push({ idx, label: r.p.label || nameOf[r.p.type], size: r.p.size || '', finished: r.p.length || '', len, ends,
+      cut: len ? (/up to|no more than|at most/i.test(r.p.length) ? 'up to ' : /at least|or longer|or more/i.test(r.p.length) ? 'at least ' : '') + fmtIn(len.lo + add, len.hi + add, len.about || add > 0) : null });
+  });
+  return out;
+}
+function cutListHTML(rows) {
+  const list = cutList(rows);
+  if (!list.length) return '';
+  const endTxt = (e) => (e.inches ? `about ${e.inches} in for the ${e.name} at the ${e.where}` : `a little for the ${e.name === 'knot' ? 'knot' : e.name} at the ${e.where}${e.note ? ` (${e.note})` : ''}`);
+  const li = list.map((c) => {
+    const what = `<b>${esc(c.label)}</b>${c.size ? ` · ${esc(c.size)}` : ''}`;
+    if (!c.finished) return `<li>${what}<br><span class="ra-cut-none">Length not given by this rig's sources.</span></li>`;
+    const extra = c.ends.length ? ` (finished ${esc(c.finished)}, plus ${c.ends.map(endTxt).map(esc).join(' and ')})` : '';
+    const cut = c.cut ? `Cut <b>${esc(c.cut)}</b>${extra}` : `Finished ${esc(c.finished)}${c.ends.length ? `; cut it longer by ${c.ends.map(endTxt).map(esc).join(' and ')}` : ''}`;
+    return `<li>${what}<br>${cut}</li>`;
+  }).join('');
+  return `<details class="ra-cut" open><summary>Cut list: how long to cut each piece</summary><ol>${li}</ol>
+    <p class="ra-note">Finished lengths come from the rig's sources. The extra for each knot is the tag its how-to-tie guide uses (tap the knot to see it); trim the tags after tying.</p></details>`;
 }
 
 // ---- Card text ----
@@ -435,6 +514,7 @@ export function knotFor(c, above, below, up = [above], down = [below]) {
   const pick = (id, suggested) => { const k = get(id); return k ? { knot: k, suggested } : null; };
   if (c.knot) return pick(c.knot, false);
   const name = String(c.name || '').toLowerCase();
+  if (/4-turn clinch/.test(name)) return null; // titanium: the improved clinch guide shows 5 wraps and an extra tuck, which is wrong here
   let best = null, at = Infinity;
   if (name) for (const k of KNOTS) for (const m of k.match || []) { const i = name.indexOf(m); if (i >= 0 && i < at) { best = k; at = i; } }
   if (best) return { knot: best, suggested: false };
@@ -627,8 +707,8 @@ export function rigArtHTML(rig, opts = {}) {
         body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${y + JOINT}"/>`;
       }
       // the hook is already in the bait: no line or knot symbol between them, just the words
-      body += `<g class="ra-j" data-ra-row="${idx}">${rigged.has(idx + 1) ? '' : jointSymbol(r.c, y, x)}`;
-      if (named) body += `<text class="ra-jt" x="${x + 12}" y="${y + JOINT / 2 + 4}">${esc(wrap(`${r.c.premium ? '★ ' : ''}${r.c.name}`, Math.floor((LX - x - 14 + LW) / (11 * 0.5)))[0])}</text>`;
+      body += `<g class="ra-j" data-ra-row="${idx}">${rigged.has(idx + 1) || besideJig.has(idx + 1) ? '' : jointSymbol(r.c, y, x)}`;
+      if (named) body += `<text class="ra-jt" x="${x + 12}" y="${y + JOINT / 2 + 4}">${esc(wrap(`${r.c.premium ? '★ ' : ''}${jointWords(r.c)}`, Math.floor((LX - x - 14 + LW) / (11 * 0.5)))[0])}</text>`;
       body += '</g>';
       hits += `<rect class="ra-hit ra-hit-j" data-ra-row="${idx}" x="${r.col === 'main' ? 0 : BX - 22}" y="${y - 7}" width="${r.col === 'main' ? W : W - BX + 22}" height="${JOINT + 14}" tabindex="0" role="button" aria-label="${esc(explainJointName(r.c))}, tap to see what it is"/>`;
       if (r.col === 'branch') branchOpen.push([y, y + JOINT]);
@@ -642,7 +722,8 @@ export function rigArtHTML(rig, opts = {}) {
     const h = inBait ? Math.max(ROW_MIN, textH, 58) : Math.max(ROW_MIN, textH, probe.line ? 0 : probe.h * S + 8);
     const sym = drawPart(r.p, { h: probe.line ? h / S : probe.h, last: r.last });
     const symH = sym.h * S;
-    const top = y + (sym.line ? 0 : (h - symH) / 2);
+    const joined = rows[idx - 1]?.kind === 'joint';
+    const top = y + (sym.line || joined ? 0 : (h - symH) / 2);
     Object.assign(r, { y, h, top, symH });
     r.armY = top + (sym.branchX ? (r.p.type === 'dropper-loop' ? 20 : 23) * S : 0);
     r.branchX = sym.branchX ? sym.branchX * S : 0;
@@ -651,8 +732,10 @@ export function rigArtHTML(rig, opts = {}) {
     } else if (sym.line && symH < h - 1 && (!r.last || r.p.branch)) {
       body += `<line ${C('line')} x1="${x}" y1="${top + symH}" x2="${x}" y2="${y + h}"/>`;
     } else if (besideJig.has(idx)) {
-      // the ring sits here; its cords and hooks are drawn after the loop, hanging beside the jig
-      body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${top}"/><line ${C('line')} x1="${x}" y1="${top + 8 * S}" x2="${x}" y2="${y + h}"/>`;
+      // the solid ring sits at the bottom of the row with the leader knot right on it; the split ring below links it
+      // to the jig's eye. Cords and hooks are drawn after the loop, hanging beside the jig
+      r.ringCy = y + h - 4 * S - 1;
+      body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${r.ringCy - 4 * S - 12}"/>`;
     } else if (!sym.line) {
       // line runs through the row above and below the hardware, unless this is the end of the line
       body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${top}"/>`;
@@ -662,7 +745,7 @@ export function rigArtHTML(rig, opts = {}) {
     const ty = y + (h - textH) / 2 + LH - 1;
     // a faint leader line from the part to its label
     const lead = `<line class="ra-leadline" x1="${x + 18 * S}" y1="${ty - 5}" x2="${LX - 6}" y2="${ty - 5}"/>`;
-    body += `<g class="ra-p" data-ra-row="${idx}">${r.col === 'main' && !r.p.branch ? lead : r.col === 'branch' ? lead : ''}${rigged.has(idx) ? '' : besideJig.has(idx) ? `<circle ${C('metal')} cx="${x}" cy="${top + 4 * S}" r="${4 * S}" fill="none"/>` : `<g transform="translate(${x} ${top}) scale(${S})">${sym.svg}</g>`}`;
+    body += `<g class="ra-p" data-ra-row="${idx}">${r.col === 'main' && !r.p.branch ? lead : r.col === 'branch' ? lead : ''}${rigged.has(idx) ? '' : besideJig.has(idx) ? `${jointSymbol(rows[idx - 1]?.c || { type: 'knot' }, r.ringCy - 4 * S - JOINT + 1, x)}<circle class="ra-solid-ring" cx="${x}" cy="${r.ringCy}" r="${4 * S}" fill="none"/>` : `<g transform="translate(${x} ${top}) scale(${S})">${sym.svg}</g>`}`;
     body += `<text class="ra-lt" x="${LX}" y="${ty}">${lab.main.map((t, i) => `<tspan x="${LX}" dy="${i ? LH : 0}">${esc(t)}</tspan>`).join('')}`
       + `${lab.sub.map((t, i) => `<tspan class="ra-ls" x="${LX}" dy="${i || lab.main.length ? LH - 2 : 0}">${esc(t)}</tspan>`).join('')}</text>`;
     body += '</g>';
@@ -696,7 +779,7 @@ export function rigArtHTML(rig, opts = {}) {
   for (const [ai, ji] of besideJig) {
     const a = rows[ai], j = rows[ji], x = a.col === 'main' ? MX : BX;
     const n = /single/i.test(a.p.label || '') ? 1 : Math.max(1, Math.min(a.p.count || 2, 3));
-    const ry = a.top + 8 * S, hy = j.top + j.symH * 0.12, half = 15 * S;
+    const ry = a.ringCy + 4 * S, hy = j.top + j.symH * 0.14, half = 15 * S;
     let cords = '', hooks = '';
     for (let k = 0; k < n; k++) {
       const side = n === 1 ? -1 : k % 2 ? 1 : -1, dx = side * half;
@@ -719,6 +802,7 @@ export function rigArtHTML(rig, opts = {}) {
       </svg>
       <div class="ra-card" aria-live="polite" hidden></div>
     </div>
+    ${KNOTS ? cutListHTML(rows) : `<div class="ra-cut-wait" data-ra-cut="${esc(key)}"></div>`}
     ${swapsHTML(opts.build)}
   </figure>`;
 }
@@ -744,6 +828,17 @@ function swapsHTML(b) {
 function premiumHTML(p) {
   if (!p) return '';
   return `<div class="ra-here"><p><b>★ Why it's a little better:</b> ${esc(p.better)}</p><p><b>Brands to look for:</b> ${esc(p.brands.map((b) => `${b.name}${b.range ? ` (made in ${b.range})` : ''}`).join('; '))}</p></div>${p.tip ? `<p class="ra-tip">${esc(p.tip)}</p>` : ''}`;
+}
+/** How a joint reads beside the drawing: "attached with haywire twist", "crimped", or the rig's own words. */
+export function jointWords(c) {
+  const n = String(c?.name || '').trim();
+  if (!n) return '';
+  if (!/^(knot|crimp)$/.test(c?.type || 'knot')) return n;
+  if (/^crimp$/i.test(n)) return 'crimped';
+  if (/^crimp(ed)?\s|^dropper loop$/i.test(n)) return n;
+  // descriptive names already say how ("Crimp hook to bite leader", "Knot (sinker rests on the hook eye)") stay as written
+  if (/^\(|^knot\b|\b(to|on|onto|through|into|in|at|with|tied|attached|slid|clipped|threaded|wrapped|held|looped|joined)\b/i.test(n)) return n;
+  return `attached with ${/^[A-Z]{2}/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)}`;
 }
 function explainJointName(c) { return c?.name || ({ crimp: 'Crimp', loop: 'Loop', clip: 'Clip' }[c?.type] || 'Knot'); }
 
@@ -807,7 +902,9 @@ export function bindRigArt(root, { onSize, onBuild } = {}) {
   if (!root || root.dataset.raBound) return;
   root.dataset.raBound = '1';
   loadRigParts().catch(() => {});
-  loadRigKnots().catch(() => {});
+  loadRigKnots().then(() => {
+    document.querySelectorAll('[data-ra-cut]').forEach((n) => { const e = REG.get(n.dataset.raCut); if (e) n.outerHTML = cutListHTML(e.rows); });
+  }).catch(() => {});
   root.addEventListener('click', async (e) => {
     const bld = e.target.closest('[data-ra-build]');
     if (bld && onBuild) {

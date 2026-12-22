@@ -97,6 +97,7 @@ for (const [key, art, sid] of all) {
     if (pair.some((p) => p.type === 'wire' && /titanium/i.test(p.label)) && !pair.some((p) => p.type === 'release-clip')) {
       if (!/clinch|albright|own wire/i.test(c.name || '')) fail(`${at} joint ${i}: titanium needs a clinch or Albright, has "${c.name}"`);
       if (knotFor(c, ...pair)?.knot.id === 'haywire-twist') fail(`${at} joint ${i}: haywire guide on titanium`);
+      if (/4-turn/.test(c.name) && knotFor(c, ...pair)) fail(`${at} joint ${i}: a 4-turn clinch must not open the 5-wrap improved clinch guide`);
     }
     if (c.premium && c.size && data.upgrades.rings.name === c.premium.name) {
       const leader = lineSide(r.art.parts.slice(0, i + 1).reverse());
@@ -110,6 +111,7 @@ for (const [key, art, sid] of all) {
     }
   });
   const html = rigArtHTML({ ...r.art, name: art.name || key }, {});
+  for (const [li] of html.matchAll(/<li>.*?<\/li>/gs)) if (/titanium/i.test(li) && /haywire/i.test(li)) fail(`${at}: the cut list allows for a haywire twist on titanium`);
   if (!/<svg[^>]*>.*<\/svg>/s.test(html) || /undefined|NaN/.test(html)) fail(`${at}: did not draw cleanly`);
 }
 for (const id of Object.keys(data.upgrades)) if (!usedUp.has(id)) fail(`upgrade ${id} is never used`);

@@ -1594,7 +1594,8 @@
    "parts": [
     "1/8-3/8 oz jig head (up to 1 oz in current)",
     "3-5 in paddle tail, shrimp or curly tail",
-    "20-25 lb fluorocarbon leader, loop knot"
+    "20-25 lb fluorocarbon leader, loop knot",
+    "Leader 3-6 ft long (Florida Sportsman, for reds and trout)"
    ],
    "steps": [
     "Tie the jig with a loop knot so it swims free.",
@@ -1607,7 +1608,8 @@
     "fs_redfish",
     "fs_flounder_rigs",
     "proj_seatrout_ne",
-    "proj_flounder_ne"
+    "proj_flounder_ne",
+    "fs_leaders"
    ],
    "art": {
     "parts": [
@@ -1618,7 +1620,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "20-25 lb"
+      "size": "20-25 lb",
+      "length": "3-6 ft"
      },
      {
       "type": "jig",
@@ -1653,7 +1656,8 @@
    "parts": [
     "1/8-1/4 oz weedless spoon (gold, or black Johnson Silver Minnow)",
     "Quality snap swivel",
-    "20 lb fluorocarbon"
+    "20 lb fluorocarbon",
+    "Leader 3-6 ft long (Florida Sportsman, for reds and trout)"
    ],
    "steps": [
     "Use a snap swivel to stop line twist.",
@@ -1662,7 +1666,8 @@
    "when": "Redfish on shallow grass flats.",
    "basis": "sourced",
    "sources": [
-    "fs_redfish"
+    "fs_redfish",
+    "fs_leaders"
    ],
    "art": {
     "parts": [
@@ -1673,7 +1678,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "20 lb"
+      "size": "20 lb",
+      "length": "3-6 ft"
      },
      {
       "type": "snap-swivel",
@@ -2093,7 +2099,8 @@
    "parts": [
     "1/4 oz banana-style pompano jig (yellow or yellow/white; pink in dirty water)",
     "Leader no heavier than 20 lb",
-    "8-10 lb line"
+    "8-10 lb line",
+    "A 3 ft strand of leader (Florida Sportsman, for pompano)"
    ],
    "steps": [
     "Bump the jig on the bottom in short hops to kick up sand.",
@@ -2102,7 +2109,8 @@
    "when": "Pompano in passes, along beaches and on sand flats.",
    "basis": "sourced",
    "sources": [
-    "fs_pompano_jigs"
+    "fs_pompano_jigs",
+    "fs_leaders"
    ],
    "art": {
     "parts": [
@@ -2114,7 +2122,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "no heavier than 20 lb"
+      "size": "no heavier than 20 lb",
+      "length": "3 ft"
      },
      {
       "type": "jig",
@@ -2494,7 +2503,8 @@
      {
       "type": "wire",
       "label": "Short light wire trace",
-      "size": "about 40 lb"
+      "size": "about 40 lb",
+      "length": "6 in (No. 4 wire)"
      },
      {
       "type": "hook",
@@ -2623,7 +2633,8 @@
    "parts": [
     "Feathers (pink, green), small chuggers and skirts",
     "Bird teaser ahead of the lure",
-    "60-100 lb mono leader"
+    "60-100 lb mono leader",
+    "6 ft leaders of 60-100 lb mono on trolling rigs (In The Spread)"
    ],
    "steps": [
     "Run the small lures long behind the boat, teasers ahead.",
@@ -2648,7 +2659,8 @@
      {
       "type": "mono",
       "label": "Leader",
-      "size": "60-100 lb"
+      "size": "60-100 lb",
+      "length": "6 ft"
      },
      {
       "type": "lure",
@@ -3165,7 +3177,8 @@
    "parts": [
     "Live freshwater eel",
     "Circle hook",
-    "50-80 lb fluorocarbon"
+    "50-80 lb fluorocarbon",
+    "A 2.5 ft leader of 60-80 lb fluorocarbon for live baits (The Tackle Room, cobia)"
    ],
    "steps": [
     "Hook the eel through the lips or chin.",
@@ -3174,7 +3187,8 @@
    "when": "Panhandle spring cobia run: the top bait out of Destin.",
    "basis": "sourced",
    "sources": [
-    "fs_cobia_jig"
+    "fs_cobia_jig",
+    "tackleroom_cobia"
    ],
    "art": {
     "parts": [
@@ -3185,7 +3199,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "50-80 lb"
+      "size": "50-80 lb",
+      "length": "2.5 ft"
      },
      {
       "type": "hook",
@@ -3830,7 +3845,8 @@
     "Non-offset, non-stainless circle hook (required by FWC with natural bait)",
     "Cable or wire leader",
     "Fresh cut bait (mullet, ladyfish, bonito)",
-    "Bolt cutters or a long dehooker: FWC requires a tool that can cut the leader or hook"
+    "Bolt cutters or a long dehooker: FWC requires a tool that can cut the leader or hook",
+    "About 3 ft of wire leader (Salt Strong, Capt. Johnson)"
    ],
    "steps": [
     "Crimp the circle hook to the cable.",
@@ -3840,7 +3856,8 @@
    "when": "Blacktips, spinners and bulls along the beach, inlets and passes.",
    "basis": "sourced",
    "sources": [
-    "fwc_sharks"
+    "fwc_sharks",
+    "saltstrong_shark"
    ],
    "art": {
     "parts": [
@@ -3854,7 +3871,8 @@
      },
      {
       "type": "wire",
-      "label": "Cable or wire leader"
+      "label": "Cable or wire leader",
+      "length": "about 3 ft"
      },
      {
       "type": "hook",
@@ -4177,7 +4195,8 @@
    "kind": "lure",
    "parts": [
     "Surgical tube lure (green, red, chartreuse) or a big spoon",
-    "Single-strand wire leader"
+    "Single-strand wire leader",
+    "12-18 in of wire when casting a tube (The Tackle Room)"
    ],
    "steps": [
     "Cast and reel fast; a barracuda chases speed."
@@ -4185,7 +4204,8 @@
    "when": "Barracuda on flats, reef edge and wrecks.",
    "basis": "estimate",
    "sources": [
-    "rules_techniques"
+    "rules_techniques",
+    "tackleroom_cuda"
    ],
    "art": {
     "parts": [
@@ -4199,7 +4219,8 @@
      },
      {
       "type": "wire",
-      "label": "Single-strand wire leader"
+      "label": "Single-strand wire leader",
+      "length": "12-18 in"
      },
      {
       "type": "lure",
@@ -4296,7 +4317,8 @@
    "parts": [
     "Large skirted lures for blue marlin; small lures and rigged ballyhoo for white marlin and sailfish",
     "Wind-on leaders, 200-400 lb for marlin",
-    "Circle hooks on natural baits (required in billfish tournaments)"
+    "Circle hooks on natural baits (required in billfish tournaments)",
+    "Leader no longer than 30 ft (IGFA rule for line classes over 20 lb, via Marlin Magazine)"
    ],
    "steps": [
     "Troll the 100-fathom curve, canyon edges and color changes.",
@@ -4305,7 +4327,8 @@
    "when": "Blue and white marlin and sailfish offshore.",
    "basis": "estimate",
    "sources": [
-    "rules_techniques"
+    "rules_techniques",
+    "marlinmag_leaders"
    ],
    "art": {
     "parts": [
@@ -4316,7 +4339,8 @@
      {
       "type": "mono",
       "label": "Wind-on leader",
-      "size": "200-400 lb"
+      "size": "200-400 lb",
+      "length": "up to 30 ft"
      },
      {
       "type": "lure",
@@ -7978,6 +8002,36 @@
    "type": "magazine",
    "title": "Florida Sport Fishing: Live baiting for wahoo (Tim Altman)",
    "url": "https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html"
+   },
+   {
+   "id": "fs_leaders",
+   "type": "magazine",
+   "title": "Florida Sportsman: Best leaders for inshore fishing (leader lengths by species)",
+   "url": "https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824"
+  },
+  {
+   "id": "tackleroom_cuda",
+   "type": "store",
+   "title": "The Tackle Room: Barracuda fishing guide (wire leader lengths)",
+   "url": "https://thetackleroom.com/blogs/news/barracuda-fishing-guide"
+  },
+  {
+   "id": "saltstrong_shark",
+   "type": "store",
+   "title": "Salt Strong: Inshore shark fishing rig (Capt. Johnson: 3 ft of single-strand wire)",
+   "url": "https://saltstrong.com/articles/inshore-shark-fishing-tips"
+  },
+  {
+   "id": "tackleroom_cobia",
+   "type": "store",
+   "title": "The Tackle Room: Cobia fishing guide (leaders for live bait and jigs)",
+   "url": "https://thetackleroom.com/blogs/news/cobia-fishing-guide-how-to-sight-cast-chum-and-jig-for-ling"
+  },
+  {
+   "id": "marlinmag_leaders",
+   "type": "magazine",
+   "title": "Marlin Magazine: Leader tips for offshore fishing (Capt. Ricky Wheeler; IGFA 30 ft leader rule)",
+   "url": "https://www.marlinmag.com/?p=51194"
   }
  ]
 }
