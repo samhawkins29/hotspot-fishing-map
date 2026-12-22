@@ -36,6 +36,12 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 
+## 2026-12-22
+
+### 9:22 AM — Two missing seasonal closures: Western Dry Rocks and Biscayne ([#83](https://github.com/samhawkins29/hotspot-fishing-map/pull/83))
+
+- Two missing seasonal closures ([#83](https://github.com/samhawkins29/hotspot-fishing-map/pull/83), 2026-12-22): **Western Dry Rocks** off Key West (no fishing April 1 to July 31) and the **Biscayne National Park bonefish area** east of Elliott Key (no fishing March 1 to May 31) are now on the map with a red dashed outline and their closed months. In those months no fish gets a hot spot, ring or route stop inside, and a tap says it's closed and why. The rest of the year they score as before. Reefs inside any seasonal closure (The Edges too) no longer lift the water next to it while it is closed. The Western Dry Rocks mooring reef sits about half a mile north of the closed box, so it can still show, and its card now warns about the closure. Boundaries and dates are FWC's. SW v66-closures-1. Why: comparing our closed-area list with an open source Florida map (Bottom Truth) showed both were missing, so the app could have pointed someone to closed water.
+
 ## 2026-12-21
 
 ### 2:13 PM — Works offline, even on weak signal ([#73](https://github.com/samhawkins29/hotspot-fishing-map/pull/73))
