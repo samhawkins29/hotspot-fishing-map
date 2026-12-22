@@ -2353,14 +2353,15 @@
    ],
    "steps": [
     "Twist the wire to the swivel and to the nose hook with haywire twists.",
-    "Add a wire to each treble. Chain them (nose hook to middle treble to tail treble), or run two separate wires from the nose hook so one break does not lose both.",
+    "Run two separate wires from the nose hook, one to each treble, cut to different lengths. If one breaks you still have the other. A chain (nose hook to middle treble to tail treble) is the traditional way.",
     "Pin the nose hook through the nose and the trebles lightly in the back. Wahoo usually hit the middle of the bait.",
     "Join the 50 lb fluorocarbon to 60 lb main line. Mono is a good choice for its stretch."
    ],
    "when": "Slow-trolling or drifting live blue runners, goggle-eyes and small bonito along the ledge.",
    "basis": "sourced",
    "sources": [
-    "fsf_altman_wahoo"
+    "fsf_altman_wahoo",
+    "fs_stinger"
    ],
    "art": {
     "parts": [
@@ -2392,7 +2393,7 @@
      },
      {
       "type": "wire",
-      "label": "First stinger wire",
+      "label": "First stinger wire, from the nose hook",
       "length": "set by the bait's length"
      },
      {
@@ -2402,7 +2403,7 @@
      },
      {
       "type": "wire",
-      "label": "Second stinger wire",
+      "label": "Second stinger wire, also from the nose hook",
       "length": "set by the bait's length"
      },
      {
@@ -2441,8 +2442,8 @@
       "name": "Haywire twist"
      },
      {
-      "type": "knot",
-      "name": "Haywire twist"
+      "type": "loop",
+      "name": "Its own wire, up to the nose hook"
      },
      {
       "type": "knot",

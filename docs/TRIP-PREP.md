@@ -211,10 +211,10 @@ that size; the list under the drawing is the shopping list. The print sheet adds
 - **`rigs`**: `tackle:<id>` or `book:<id>`. `swap` lists parts (`"2"` = third part, `"1b0"` = first part of the second
   part's branch), `joints` lists knots and crimps, `sizes` overrides both for one size set. `same` = we found no sourced
   upgrade, with the reason shown to the angler. Adding, removing or reordering a rig's parts means updating its entry.
-- **Titanium** (live-bait kingfish and wahoo): 4-turn clinch knot, Albright or a small crimp, never a haywire twist
+- **Titanium** (live-bait kingfish and wahoo): 4-turn clinch knot, Albright, or a small crimp with three strands in the sleeve, never a haywire twist
   (Florida Sport Fishing, Salt Water Sportsman, AFW). Trolled wahoo rigs stay on 49-strand cable or stiff steel wire.
 - **Fluorocarbon is about stealth, not toughness**: On The Water's rub test had same-strength mono lasting as long or longer.
-- Swivel makers disagree on black or shiny: Altman and others want small black ones for wahoo and kings; Poveromo trolls
+- Swivel makers disagree on black or shiny: many wahoo and kingfish rigs use black; Poveromo trolls
   shiny ones because black ones have broken on him.
 
 After any change run `node dev/rig-premium-check.mjs`.

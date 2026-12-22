@@ -95,7 +95,7 @@ for (const [key, art, sid] of all) {
   r.art.connections.forEach((c, i) => {
     const pair = [r.art.parts[i], r.art.parts[i + 1]];
     if (pair.some((p) => p.type === 'wire' && /titanium/i.test(p.label)) && !pair.some((p) => p.type === 'release-clip')) {
-      if (!/clinch|albright/i.test(c.name || '')) fail(`${at} joint ${i}: titanium needs a clinch or Albright, has "${c.name}"`);
+      if (!/clinch|albright|own wire/i.test(c.name || '')) fail(`${at} joint ${i}: titanium needs a clinch or Albright, has "${c.name}"`);
       if (knotFor(c, ...pair)?.knot.id === 'haywire-twist') fail(`${at} joint ${i}: haywire guide on titanium`);
     }
     if (c.premium && c.size && data.upgrades.rings.name === c.premium.name) {

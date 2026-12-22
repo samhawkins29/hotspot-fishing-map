@@ -16,7 +16,7 @@
   "titanium": {
    "name": "Titanium wire",
    "better": "Titanium springs back straight after a fish, so one leader lasts many bites, and it lets a live bait swim more freely than stiff steel wire.",
-   "tip": "Never haywire twist titanium. Tie a clinch knot with 4 turns, or use a small crimp. The knot won't snug down tight like mono; that's normal. Retire a piece that has a sharp kink.",
+   "tip": "Never haywire twist titanium. Tie a clinch knot with 4 turns. If you crimp instead, run the tag end back through so three strands sit in the sleeve. Use hooks with a welded or tightly closed eye so the thin wire can't slip out. The knot won't snug down tight like mono; that's normal. Retire a piece that has a sharp kink.",
    "brands": [
     {
      "name": "AFW Titanium Tooth Proof",
@@ -27,11 +27,11 @@
      "src": "afw_ti"
     },
     {
-     "name": "Knot 2 Kinky (Aquateko)",
+     "name": "Knot 2 Kinky (nearest size)",
      "lo": 6,
      "hi": 100,
      "unit": "lb",
-     "range": "6-100 lb",
+     "range": "6, 12, 18, 25, 35, 45, 55, 65, 75 and 100 lb",
      "src": "k2k"
     }
    ],
@@ -68,16 +68,13 @@
    "brands": [
     {
      "name": "AFW 49-strand stainless"
-    },
-    {
-     "name": "Epic (The Tackle Room)",
-     "src": "tr_weights"
     }
    ],
    "src": [
     "its_wahoo",
     "tf_wahoo",
-    "tr_weights"
+    "tr_weights",
+    "fs_wahoorigs"
    ]
   },
   "sharkcable": {
@@ -137,7 +134,7 @@
   },
   "swivelsmall": {
    "name": "Compact power swivel",
-   "better": "Very small for its strength, so there is less hardware for a fish to see or bite at.",
+   "better": "Very small for its strength, and rated above the leader.",
    "brands": [
     {
      "name": "SPRO Power Swivel"
@@ -170,8 +167,8 @@
    ]
   },
   "circle": {
-   "name": "Sharper in-line circle hook",
-   "better": "Sharper out of the pack and built from stronger wire, so it sets easier and doesn't bend out on a big fish.",
+   "name": "Needle-point in-line circle hook",
+   "better": "A very sharp point and strong wire, so it sets easily and is harder to bend.",
    "tip": "Keep the same size as the everyday rig. Check the pack says in-line (non-offset) and not stainless: FWC requires that for reef fish in many waters.",
    "brands": [
     {
@@ -207,9 +204,9 @@
    ]
   },
   "circlelight": {
-   "name": "Sharper light-wire circle hook",
+   "name": "Needle-point light-wire circle hook",
    "better": "A very sharp, light hook that lets a small live bait swim naturally.",
-   "tip": "Made for lighter line. Step up to a heavier hook around heavy structure. FWC requires in-line (non-offset) hooks for reef fish in many waters, so check the pack.",
+   "tip": "Made for line up to about 25 lb. Step up to a heavier hook around heavy structure. FWC requires in-line (non-offset) hooks for reef fish in many waters, so check the pack.",
    "brands": [
     {
      "name": "Owner Mutu Light Circle",
@@ -225,8 +222,9 @@
    ]
   },
   "livebait": {
-   "name": "Sharper live-bait hook",
+   "name": "Needle-point live-bait hook",
    "better": "Forged, extra-strong wire with a needle point: it goes in easily and holds its shape on a big fish.",
+   "tip": "For reef fish on natural bait, FWC calls for a circle hook in many waters.",
    "brands": [
     {
      "name": "Mustad Hoodlum 4X",
@@ -247,12 +245,14 @@
    ],
    "src": [
     "hoodlum",
-    "offshore"
+    "offshore",
+    "fwc_gear"
    ]
   },
   "shortbait": {
-   "name": "Sharper short-shank bait hook",
+   "name": "Needle-point short-shank bait hook",
    "better": "A small forged hook with a needle point: easy to hide in a bait and hard to bend.",
+   "tip": "For reef fish on natural bait, FWC calls for a circle hook in many waters.",
    "brands": [
     {
      "name": "Owner Gorilla Light",
@@ -264,7 +264,8 @@
     }
    ],
    "src": [
-    "gorilla"
+    "gorilla",
+    "fwc_gear"
    ]
   },
   "treble4x": {
@@ -288,7 +289,7 @@
    ]
   },
   "biggame": {
-   "name": "Sharper big-game lure hook",
+   "name": "Needle-point big-game lure hook",
    "better": "A heavy forged shank with a cutting point, so it goes in with less pull on a hard-mouthed fish.",
    "brands": [
     {
@@ -355,7 +356,7 @@
   },
   "hardmono": {
    "name": "Hard mono leader",
-   "better": "Harder and tougher than regular mono, so it takes more rubbing from bills, gill plates and rocks.",
+   "better": "The hard-finish mono that marlin captains and deep-drop rig makers name for heavy leaders.",
    "brands": [
     {
      "name": "Momoi Extra Hard",
@@ -496,7 +497,7 @@
    "better": "A sharper point and a better hook shape, which matters more than steel strength for inshore fish.",
    "brands": [
     {
-     "name": "Z-Man Trout Eye (Mustad UltraPoint hook)",
+     "name": "Z-Man Trout Eye, up to 1/4 oz (Mustad UltraPoint hook)",
      "src": "trouteye"
     },
     {
@@ -720,8 +721,8 @@
      "at": [
       "2"
      ],
-     "use": "shortbait",
-     "label": "Live-bait hook (or a small jig head)"
+     "use": "circlelight",
+     "label": "Small circle hook (or a small jig head)"
     }
    ]
   },
@@ -808,7 +809,7 @@
    ]
   },
   "tackle:surf_dropper": {
-   "same": "Florida Sportsman's surf writer picks plain 20 lb mono for this rig, even over fluorocarbon. Fresh bait and a sharp hook matter more than pricier parts here.",
+   "same": "Florida Sportsman's surf writer picks plain 20 lb mono for this rig, even over fluorocarbon.",
    "src": [
     "fs_surfline"
    ]
@@ -873,7 +874,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ],
    "sizes": {
@@ -939,7 +940,7 @@
        ],
        "type": "knot",
        "name": "4-turn clinch knot",
-       "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+       "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
       }
      ]
     }
@@ -980,7 +981,7 @@
       "5"
      ],
      "use": "titanium",
-     "label": "First titanium stinger wire",
+     "label": "First titanium stinger wire, from the nose hook",
      "size": "50 lb"
     },
     {
@@ -988,7 +989,7 @@
       "7"
      ],
      "use": "titanium",
-     "label": "Second titanium stinger wire",
+     "label": "Second titanium stinger wire, also from the nose hook",
      "size": "50 lb"
     },
     {
@@ -1009,15 +1010,14 @@
       "3",
       "4",
       "5",
-      "6",
       "7"
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ],
-   "note": "Altman puts a high-end titanium rig at up to $25 and a steel-wire one at about $8. Titanium is his pick because you can use it again."
+   "note": "Altman puts a high-end titanium rig at up to $25 and an everyday one at about $8. Titanium is his pick because you can use it again."
   },
   "tackle:drift_wire": {
    "swap": [
@@ -1052,7 +1052,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ]
   },
@@ -1286,7 +1286,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ]
   },
@@ -1378,7 +1378,7 @@
      "name": "Crimp with chafe tubing"
     }
    ],
-   "note": "Many top South Florida daytime crews use a 10/0-12/0 J or southern tuna hook here instead of the circle. The circle is easier on fish you let go."
+   "note": "Many top South Florida daytime crews use a 7/0-12/0 southern tuna hook here instead of the circle. The circle is easier on fish you let go."
   },
   "tackle:shark_circle": {
    "swap": [
@@ -1491,7 +1491,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ],
    "note": "A tube lure spins as it moves, so the better swivel is the part you will notice most."
@@ -1658,7 +1658,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ]
   },
@@ -1683,7 +1683,7 @@
    ]
   },
   "book:gagliardini-grabber-wahoo-ballyhoo": {
-   "same": "Stiff single-strand steel wire with haywire twists is what wahoo mates choose for rigged ballyhoo. It holds the hooks straight. Titanium is for live bait.",
+   "same": "No. 9 to 11 single-strand steel wire with haywire twists is what the wahoo crews we read use for rigged ballyhoo, and this rig already has it.",
    "src": [
     "its_wahoo"
    ]
@@ -2052,7 +2052,26 @@
      ],
      "use": "jighead"
     }
-   ]
+   ],
+   "sizes": {
+    "bull": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "corkti"
+      },
+      {
+       "at": [
+        "1",
+        "3"
+       ],
+       "use": "fluoro"
+      }
+     ]
+    }
+   }
   },
   "book:redfish-carolina-crab-rig": {
    "swap": [
@@ -2098,7 +2117,8 @@
      "at": [
       "6"
      ],
-     "use": "circlelight"
+     "use": "circle",
+     "label": "Circle hook + live bait"
     }
    ]
   },
@@ -2241,7 +2261,7 @@
      ],
      "type": "knot",
      "name": "4-turn clinch knot",
-     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. Crimping works too if the tag end goes back through, three strands in the sleeve."
     }
    ]
   },
@@ -2370,6 +2390,10 @@
   "tf_wahoo": {
    "title": "The Fisherman: A wahoo leader system",
    "url": "https://www.thefisherman.com/article/offshore-a-wahoo-leader-system/"
+  },
+  "fs_wahoorigs": {
+   "title": "Florida Sportsman: Expert advice on wahoo rigs (copper crimps on cable)",
+   "url": "https://floridasportsman.com/editorial/xtra_fs_wahoorigs_0907/396205"
   },
   "tr_weights": {
    "title": "The Tackle Room: High-speed trolling weights (480 lb cable)",

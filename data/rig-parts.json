@@ -72,7 +72,7 @@
     { "match": "titanium", "name": "Titanium wire",
       "what": "Wire made of a nickel-titanium alloy that springs back straight.",
       "why": "It resists kinks and rust, so one leader lasts many bites, and it lets a live bait swim more freely than stiff steel wire. Used for kingfish and wahoo on live bait.",
-      "tip": "Join it with a 4-turn clinch knot or a small crimp. A haywire twist does not hold in titanium.",
+      "tip": "Join it with a 4-turn clinch knot, or a small crimp with the tag end run back through (three strands in the sleeve). A haywire twist does not hold in titanium.",
       "src": ["fsf_kings_ti", "sws_wire_ti", "sws_niti"] },
     { "match": "cable|multi|strand cable|surfstrand", "name": "Cable leader",
       "what": "Multi-strand steel cable, flexible and very strong for its size.",
