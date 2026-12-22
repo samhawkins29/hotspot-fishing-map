@@ -2241,12 +2241,12 @@
     {
      "id": "two",
      "label": "Two stingers (bigger bait)",
-     "for": "Bigger baits, when kings are biting the tails off",
+     "for": "Bigger baits, when kings bite the tails off (one or more stingers: Salt Water Sportsman, Florida Sportsman)",
      "fish": [],
      "parts": [
       "About 3 ft of No. 3-4 coffee or brown single-strand wire",
       "Nose hook: 2/0 for a pilchard, up to 6/0 for a big blue runner",
-      "First No. 4 4X treble on 4-5 in of wire, just behind the dorsal fin",
+      "First No. 4 4X treble on a short wire, its length set by the bait so it rides just behind the dorsal fin",
       "Second No. 4 4X treble on another piece of wire, set by the bait's length so it rides in the back third near the tail",
       "Small black barrel swivel"
      ],
@@ -2280,7 +2280,7 @@
        {
         "type": "wire",
         "label": "First stinger wire",
-        "length": "4-5 in"
+        "length": "set by the bait's length"
        },
        {
         "type": "hook",

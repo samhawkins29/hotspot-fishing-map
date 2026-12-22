@@ -209,6 +209,10 @@ function drawPart(p, ctx) {
       const n = Math.max(1, Math.min(p.count || 1, 2));
       const one = hookPath(kind, s);
       const h = 40 * s + 2;
+      if (/skirt/.test(L)) {
+        let sk = ''; for (let i = -3; i <= 3; i++) sk += `<path ${C('skirt')} fill="none" d="M${i * 1.3} ${10 * s} q${i * 1.4} ${12 * s} ${i * 2.4} ${24 * s}"/>`;
+        return { h: Math.max(h, 38 * s), svg: `<g ${C('hook')}>${one}</g><path ${C('lure-head')} d="M0 ${7 * s} C${4 * s} ${7 * s} ${4.5 * s} ${11 * s} ${3.5 * s} ${12 * s} L${-3.5 * s} ${12 * s} C${-4.5 * s} ${11 * s} ${-4 * s} ${7 * s} 0 ${7 * s} Z"/>${sk}` };
+      }
       if (n === 1) return { h, svg: `<g ${C('hook')}>${one}</g>` };
       return { h: h * 1.75, svg: `<g ${C('hook')}>${one}</g>${stem(28 * s, h * 0.75, 'wire')}<g ${C('hook')} transform="translate(0 ${h * 0.75})">${one}</g>` };
     }
@@ -255,6 +259,8 @@ function drawPart(p, ctx) {
       return { h: hookIn ? 74 : 70, line: /witch|skirt \(optional\)|optional/.test(L), svg: `${/witch|optional/.test(L) ? stem(0, 70) : eye(0, 3)}${hookIn}<path ${C('lure-head')} d="M0 6 C8 6 9 16 7 24 L-7 24 C-9 16 -8 6 0 6 Z"/>${sk}` };
     }
     case 'bait': {
+      if (/halved|quartered|cut|chunk|clipped/.test(L)) return { h: 40, svg: `${stem(0, 8)}<path ${C('bait')} d="M-12 10 L11 8 L14 30 L-10 34 Z"/><path ${C('bait-line')} fill="none" d="M-6 12 L-3 31 M4 10 L6 31"/>` };
+      if (/fiddler/.test(L)) return { h: 46, svg: `${stem(0, 8)}<ellipse ${C('bait')} cx="0" cy="26" rx="11" ry="8"/><path ${C('bait')} d="M9 20 C18 10 28 12 26 20 C24 26 16 24 11 24 Z"/><path ${C('bait-line')} fill="none" d="M-9 22 l-8 -5 M-10 27 l-9 0 M-9 31 l-8 5 M8 30 l8 5"/>` };
       if (/crab/.test(L)) return { h: 46, svg: `${stem(0, 8)}<ellipse ${C('bait')} cx="0" cy="26" rx="15" ry="11"/><path ${C('bait-line')} fill="none" d="M-13 20 l-9 -6 M-14 26 l-10 0 M-13 32 l-9 6 M13 20 l9 -6 M14 26 l10 0 M13 32 l9 6"/>` };
       if (/shrimp/.test(L)) return { h: 56, svg: `${stem(0, 6)}<path ${C('bait')} d="M0 6 C14 10 16 36 4 48 L-2 54 L-6 48 C4 38 4 16 -6 10 Z"/><path ${C('bait-line')} fill="none" d="M-2 8 l-10 -8 M0 7 l-6 -10"/>` };
       if (/eel/.test(L)) return { h: 92, svg: `${stem(0, 6)}<path ${C('bait')} d="M-4 8 C-6 4 6 4 5 9 C16 26 -6 44 10 62 C17 72 4 82 4 91 L1 91 C0 82 11 73 4 64 C-12 46 8 28 -4 8 Z"/><circle ${C('bait-eye')} cx="1.5" cy="8" r="1.4"/>` };
@@ -321,7 +327,7 @@ function baitChain(rows, bi) {
     const ok = /^(hook|assist-hook)$/.test(p.type) || (p.type === 'jig' && /head|bucktail/.test(L))
       || (LINE_TYPES.has(p.type) && /stinger|trailer/.test(L))
       || (/^(swivel|crimp)$/.test(p.type) && /stinger|trailer/.test(B))
-      || (p.type === 'sinker' && /chin/.test(L))
+      || (p.type === 'sinker' && (/chin/.test(L) || (kind === 'ballyhoo' && /optional|not used/.test(L))))
       || (kind === 'ballyhoo' && p.type === 'lure' && chain.length > 0);
     if (!ok) break;
     chain.unshift(i);
@@ -333,11 +339,14 @@ function baitChain(rows, bi) {
 /** Half-width of the bait body (0-1) a fraction f of the way from nose to tail. */
 function bodyW(f) { return f <= 0.36 ? Math.sin((f / 0.36) * Math.PI / 2) : Math.max(0.22, 1 - ((f - 0.36) / 0.5) * 0.78); }
 /** A baitfish seen from the side, nose up at y0, tail at y1, with its dorsal fin ending just ahead of the first stinger. */
-function riggedFish(x, y0, y1, kind, stingerY) {
+function riggedFish(x, y0, y1, kind, stingerY, bridle) {
   const len = y1 - y0;
   const bh = kind === 'ballyhoo';
-  const w = bh ? clamp(len * 0.065, 8, 15) : clamp(len * 0.14, 15, 30);
-  const P = (fx, fy) => `${(x + fx * w).toFixed(1)} ${(y0 + fy * len).toFixed(1)}`;
+  // (the belly leans left of the line, so a fish stays inside the drawing: x - 1.72 w >= 4)
+  const w = bh ? clamp(len * 0.065, 8, 15) : clamp(len * 0.14, 15, Math.min(30, (x - 4) / 1.72));
+  // the line, stinger wire and trebles run just inside the bait's back (right side); the belly hangs to the left
+  const lean = bh ? 0 : 0.72;
+  const P = (fx, fy) => `${(x + (fx - lean * bodyW(clamp(fy, 0, 0.86))) * w).toFixed(1)} ${(y0 + fy * len).toFixed(1)}`;
   const body = `M${P(0, 0)} C${P(0.75, 0.02)} ${P(1, 0.18)} ${P(1, 0.36)} C${P(1, 0.58)} ${P(0.55, 0.78)} ${P(0.22, 0.86)} L${P(-0.22, 0.86)} C${P(-0.55, 0.78)} ${P(-1, 0.58)} ${P(-1, 0.36)} C${P(-1, 0.18)} ${P(-0.75, 0.02)} ${P(0, 0)} Z`;
   const tail = `M${P(0.2, 0.85)} L${P(1.05, 1)} L${P(0, 0.93)} L${P(-1.05, 1)} L${P(-0.2, 0.85)} Z`;
   let fe = stingerY != null ? (stingerY - y0) / len - 0.03 : (bh ? 0.78 : 0.5);
@@ -346,10 +355,12 @@ function riggedFish(x, y0, y1, kind, stingerY) {
   const fin = `M${P(bodyW(fs), fs)} L${P(bodyW(fs) + 0.75, fs + (fe - fs) * 0.6)} L${P(bodyW(fe), fe)} Z`;
   const af = bh ? 0.66 : 0.6;
   const anal = `M${P(-bodyW(af), af)} L${P(-bodyW(af) - 0.5, af + 0.08)} L${P(-bodyW(af + 0.12), af + 0.12)} Z`;
+  // a bridle: a small floss loop through the nose, the hook riding on top of it
+  const loop = bridle ? `<ellipse ${C('cord')} fill="none" stroke-width="1.6" cx="${x}" cy="${(y0 + Math.min(10, len * 0.05)).toFixed(1)}" rx="${(w * 0.35).toFixed(1)}" ry="3.2"/>` : '';
   const beak = bh ? `<line ${C('bait-line')} x1="${x}" y1="${y0}" x2="${x}" y2="${(y0 - Math.min(26, len * 0.12)).toFixed(1)}" stroke-width="2.4"/>` : '';
   return `<g class="ra-rigged">${beak}<path ${C('bait')} d="${fin}"/><path ${C('bait')} d="${anal}"/><path ${C('bait')} d="${tail}"/><path ${C('bait')} d="${body}"/>
     <path ${C('bait-line')} fill="none" d="M${P(0.72, 0.12)} Q${P(0, 0.17)} ${P(-0.72, 0.12)}"/>
-    <circle ${C('bait-eye')} cx="${(x + w * 0.38).toFixed(1)}" cy="${(y0 + len * 0.055).toFixed(1)}" r="${clamp(w * 0.13, 1.8, 3.4).toFixed(1)}"/></g>`;
+    <circle ${C('bait-eye')} cx="${(x + (0.38 - lean * bodyW(0.055)) * w).toFixed(1)}" cy="${(y0 + len * 0.055).toFixed(1)}" r="${clamp(w * 0.13, 1.8, 3.4).toFixed(1)}"/>${loop}</g>`;
 }
 
 function jointSymbol(c, y, x) {
@@ -578,7 +589,7 @@ export function rigArtHTML(rig, opts = {}) {
     const cons = Array.from({ length: n - 1 }, (_, i) => (rig.connections || [])[i] || null);
     rig = { ...rig, parts: [...rig.parts, { type: 'bait', label: ib, implied: true,
       notes: 'The rig names this bait with the hook above. It is drawn so you can see where the hooks go.' }],
-    connections: [...cons, { type: 'loop', name: 'Hooks set in the bait' }] };
+    connections: [...cons, { type: 'loop', name: rig.parts.some((p) => /stinger|series/i.test(p.label || '') || (p.type === 'hook' && p.count > 1)) ? 'Hooks set in the bait' : 'Hook set in the bait' }] };
   }
   const rows = rowsOf(rig);
   const besideJig = new Map(); // assist-hook row -> the jig row its hooks hang beside
@@ -635,6 +646,8 @@ export function rigArtHTML(rig, opts = {}) {
     r.branchX = sym.branchX ? sym.branchX * S : 0;
     if (rigged.has(idx)) {
       // drawn after the loop, around the hooks that hold it
+    } else if (sym.line && symH < h - 1 && (!r.last || r.p.branch)) {
+      body += `<line ${C('line')} x1="${x}" y1="${top + symH}" x2="${x}" y2="${y + h}"/>`;
     } else if (besideJig.has(idx)) {
       // the ring sits here; its cords and hooks are drawn after the loop, hanging beside the jig
       body += `<line ${C('line')} x1="${x}" y1="${y}" x2="${x}" y2="${top}"/><line ${C('line')} x1="${x}" y1="${top + 8 * S}" x2="${x}" y2="${y + h}"/>`;
@@ -672,7 +685,8 @@ export function rigArtHTML(rig, opts = {}) {
       const y0 = first.p.type === 'lure' ? first.top + first.symH * 0.5 : first.p.type === 'sinker' ? first.top + 2 : first.top + first.symH * 0.45;
       const sting = hooks.slice(1).map((i) => rows[i]);
       const sy = sting.length ? sting[0].top + sting[0].symH * 0.4 : null;
-      under += `<g class="ra-p" data-ra-row="${bi}">${riggedFish(MX, y0, b.y + b.h - 4, kind, sy)}</g>`;
+      const bridle = [b.p, ...hooks.map((i) => rows[i].p)].some((q) => /bridle/i.test(q.label || ''));
+      under += `<g class="ra-p" data-ra-row="${bi}">${riggedFish(MX, y0, b.y + b.h - 4, kind, sy, bridle)}</g>`;
     }
   }
   // head assist hooks: cords from the ring down past the split ring, hooks hanging beside the top of the jig
