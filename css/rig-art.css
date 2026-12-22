@@ -66,7 +66,9 @@ path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
 /* labels */
 .ra-lt { fill: var(--ra-label); font-size: 13.5px; font-weight: var(--weight-strong, 600); }
 .ra-ls { fill: var(--ra-sub); font-size: 12px; font-weight: var(--weight-body, 400); }
-.ra-jt { fill: var(--ra-sub); font-size: 11px; font-style: italic; }
+.ra-jt { fill: var(--ra-sub); font-size: 11px; font-style: italic; paint-order: stroke; stroke: var(--ra-bg); stroke-width: 3px; stroke-linejoin: round; }
+.ra-under * { stroke-linejoin: round; }
+.ra-ghost { fill: none; stroke: var(--ra-sub); stroke-width: 1.4; stroke-dasharray: 3 3; }
 
 /* taps */
 .ra-hit { fill: transparent; cursor: pointer; outline: none; }

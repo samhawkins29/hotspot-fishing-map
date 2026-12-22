@@ -175,7 +175,7 @@
   --ra-braid: #f6c453; --ra-mono: #7ab8ff; --ra-fluoro: #6ee7a8; --ra-fluoro-halo: rgba(110, 231, 168, .16); --ra-wire: #c9d1d9;
   --ra-metal: #c9d1d9; --ra-metal-fill: #59626c; --ra-metal-dark: #0b0d10; --ra-lead: #a3adb7; --ra-lead-line: #3b4148;
   --ra-hook: #ff9e5e; --ra-bead: #ff7eb6; --ra-glow: #7cf0a4; --ra-cord: #f2c98a; --ra-jig: #d49bff; --ra-lure: #ffa463;
-  --ra-skirt: #7ab8ff; --ra-bait: #9aa7b3; --ra-bait-line: #d0d6dc; --ra-wood: #c9a27a; --ra-float: #ff7b72; --ra-light: #ffe066;
+  --ra-skirt: #7ab8ff; --ra-bait: #5d6873; --ra-bait-line: #d0d6dc; --ra-wood: #c9a27a; --ra-float: #ff7b72; --ra-light: #ffe066;
   --ra-knot: #e4e6e9; --ra-stroke: rgba(0, 0, 0, .6);
 }
 :root[data-theme="sun"] {

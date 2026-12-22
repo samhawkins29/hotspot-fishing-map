@@ -8,6 +8,7 @@
 //   value was matched from the Rig Book's sourced charts (sizeFrom: "chart")
 // - matched sets: every swivel, snap swivel and three-way is rated at or above the heaviest line tied to it;
 //   every crimp sleeve is charted for its leader; single-strand wire is never crimped
+// - a bait (or a bait the hook's label names, "Circle hook + live crab") is drawn around its hooks, not below them
 // - parts sit in the right order: hooks, baits, lures and bank sinkers end a line; swivels never end a line;
 //   sliding sinkers have something below them; a main line is at the top
 // - size ladders (light -> heavy) never step down in hook size or leader strength
@@ -16,7 +17,7 @@
 //   every step draws; named knots/crimps in the rigs open the right guide; clips never get one; a suggested guide for
 //   an unnamed knot fits the joint: no haywire on cable, no uni on heavy mono (crimp), no uni-to-uni across a big jump
 import { readFileSync } from 'node:fs';
-import { rigArtHTML, setRigParts, setRigKnots, knotFor, knotStepSVG, lineLb, explainPart, explainJoint, hookScale } from '../js/rig-art.js';
+import { rigArtHTML, setRigParts, setRigKnots, knotFor, knotStepSVG, lineLb, explainPart, explainJoint, hookScale, impliedBait } from '../js/rig-art.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const tackle = read('data/tackle.json');
@@ -154,7 +155,11 @@ function drawOk(rig, at) {
   if (!/<svg[^>]*>.*<\/svg>/s.test(html)) fail(`${at}: drawing did not build`);
   if (/undefined|NaN/.test(html)) fail(`${at}: drawing has undefined or NaN`);
   const count = (list) => list.reduce((a, p) => a + 1 + (p.branch ? count(p.branch.parts || []) + (p.branch.parts || []).length : 0), 0);
-  const want = count(rig.parts) + rig.parts.length - 1;
+  const implied = impliedBait(rig);
+  const want = count(rig.parts) + rig.parts.length - 1 + (implied ? 2 : 0);
+  // the bait is drawn on its hooks, never hanging below them on its own
+  const hasBait = implied || rig.parts.some((p) => p.type === 'bait');
+  if (hasBait && /<g class="ra-under"><\/g>/.test(html)) fail(`${at}: bait is not drawn on its hook`);
   const got = (html.match(/class="ra-hit[ "]/g) || []).length;
   if (got !== want) fail(`${at}: ${got} tap targets, expected ${want}`);
 }

@@ -105,6 +105,12 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   the tablet) says what it is, why it's used, a tip, how it's joined to the part above, and its sources. Rig Book
   parts also show the Rig Book's own "why it's on this rig" note with its source. Part above / Part below step
   through the rig; tap the part again or the X to close. Keyboard: Tab to a part, Enter.
+- **Baits sit on their hooks.** A bait is drawn around the hooks that hold it, not below them: a baitfish runs from
+  its nose hook down past each stinger (dorsal fin just ahead of the first stinger, tail below the last), a ballyhoo
+  starts at its skirt or chin weight, and crabs, shrimp, chunks, squid, eels and soft plastics sit on the bend of the
+  last hook or jig. A Rig Book rig that names its bait only in a hook's label ("Circle hook + live crab", or a
+  live-bait stinger rig) gets that bait drawn too (`impliedBait()` in js/rig-art.js). Head assist hooks hang beside
+  the jig below them. `dev/rig-art-check.mjs` fails if a bait isn't drawn on its hook.
 - **The text** lives in `data/rig-parts.json`: one entry per part type with variants picked from the part's label
   (an egg sinker, pyramid or bank sinker; a circle, J, treble or stinger hook; a jig head, bucktail or slow pitch jig;
   skirted lure, plug, tube...), plus knots, crimps, loops and clips and named knots (Bimini, FG, uni, Palomar,
