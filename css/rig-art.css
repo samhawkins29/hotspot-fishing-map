@@ -134,3 +134,14 @@ path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
   .ra-hint, .ra-card, .ra-size select { display: none !important; }
   .ra-svg { max-width: 60mm; border: none; background: none; }
 }
+
+/* Everyday or premium switch (js/rig-premium.js) */
+.ra-build { display: flex; gap: 0; margin: 0 0 4px; max-width: 460px; border: 2px solid var(--border-strong); border-radius: var(--radius, 10px); overflow: hidden; }
+.ra-build button { flex: 1; min-height: var(--touch, 52px); border: none; background: var(--surface); color: var(--text); font: inherit; font-weight: var(--weight-strong); cursor: pointer; }
+.ra-build button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.ra-build button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--accent-soft-fg); }
+.ra-swaps { max-width: 620px; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius, 10px); }
+.ra-swaps ul { margin: 6px 0; padding: 0; list-style: none; }
+.ra-swaps li { padding: 5px 0; border-top: 1px solid var(--border); }
+.ra-swaps li span { color: var(--text-2); }
+.ra-here p { margin: 0 0 4px; }

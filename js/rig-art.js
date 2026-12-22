@@ -18,6 +18,8 @@
 // tools/import_rigbook.py). knotFor() picks the guide the way the Rig Book does (named knot, earliest match word,
 // "tied in line" dropper loop, clips never); a knot the rig doesn't name gets one knot that works there, labeled so.
 
+import { setBuild } from './rig-premium.js';
+
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 let partsP = null, PARTS = null;
@@ -568,7 +570,7 @@ function rowsOf(rig) {
 }
 
 function labelLines(p) {
-  const main = wrap(p.label || nameOf[p.type] || p.type, CHARS);
+  const main = wrap(`${p.premium ? '★ ' : ''}${p.label || nameOf[p.type] || p.type}`, CHARS);
   // chart-matched sizes are long ("Rated at least 80 lb, e.g. SPRO Power Swivel #6 (80 lb)"): the drawing shows the
   // rating, the card shows the rest
   const sz = p.sizeFrom === 'chart' && p.size ? p.size.split(/,|\s\(/)[0] : p.size;
@@ -626,7 +628,7 @@ export function rigArtHTML(rig, opts = {}) {
       }
       // the hook is already in the bait: no line or knot symbol between them, just the words
       body += `<g class="ra-j" data-ra-row="${idx}">${rigged.has(idx + 1) ? '' : jointSymbol(r.c, y, x)}`;
-      if (named) body += `<text class="ra-jt" x="${x + 12}" y="${y + JOINT / 2 + 4}">${esc(wrap(r.c.name, Math.floor((LX - x - 14 + LW) / (11 * 0.5)))[0])}</text>`;
+      if (named) body += `<text class="ra-jt" x="${x + 12}" y="${y + JOINT / 2 + 4}">${esc(wrap(`${r.c.premium ? '★ ' : ''}${r.c.name}`, Math.floor((LX - x - 14 + LW) / (11 * 0.5)))[0])}</text>`;
       body += '</g>';
       hits += `<rect class="ra-hit ra-hit-j" data-ra-row="${idx}" x="${r.col === 'main' ? 0 : BX - 22}" y="${y - 7}" width="${r.col === 'main' ? W : W - BX + 22}" height="${JOINT + 14}" tabindex="0" role="button" aria-label="${esc(explainJointName(r.c))}, tap to see what it is"/>`;
       if (r.col === 'branch') branchOpen.push([y, y + JOINT]);
@@ -708,8 +710,8 @@ export function rigArtHTML(rig, opts = {}) {
   const sizeSel = opts.sizes?.length > 1
     ? `<label class="ra-size"><span>Size</span><select data-ra-size="${esc(key)}" aria-label="Size of ${esc(rig.name || 'this rig')}">${opts.sizes.map((s) => `<option value="${esc(s.id)}"${s.id === opts.size ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>${opts.sizeFor ? `<p class="ra-size-for">${esc(opts.sizeFor)}</p>` : ''}`
     : '';
-  return `<figure class="ra${hasBranch ? ' ra-has-branch' : ''}" data-ra="${esc(key)}">
-    ${sizeSel}
+  return `<figure class="ra${opts.build?.on === 'premium' ? ' ra-premium' : ''}${hasBranch ? ' ra-has-branch' : ''}" data-ra="${esc(key)}">
+    ${buildHTML(opts.build)}${sizeSel}
     <p class="ra-hint">Tap any part to see what it is and why it's used.</p>
     <div class="ra-wrap">
       <svg class="ra-svg" viewBox="0 0 ${W} ${height}" role="group" aria-label="Diagram of ${esc(rig.name || 'rig')}, top (rod end) to bottom">
@@ -717,7 +719,31 @@ export function rigArtHTML(rig, opts = {}) {
       </svg>
       <div class="ra-card" aria-live="polite" hidden></div>
     </div>
+    ${swapsHTML(opts.build)}
   </figure>`;
+}
+// ---- Everyday or premium (js/rig-premium.js, data/rig-premium.json) ----
+const linkList = (src) => (src?.length ? `<p class="ra-src">Sources: ${src.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(' · ')}</p>` : '');
+/** The switch above a drawing, or one line when both versions are the same. */
+function buildHTML(b) {
+  if (!b) return '';
+  if (b.same) return `<details class="ra-more ra-same"><summary>Everyday and premium are the same for this rig</summary><p>${esc(b.same)}</p>${linkList(b.src)}</details>`;
+  return `<div class="ra-build" role="group" aria-label="Which version of the rig">${['everyday', 'premium'].map((k) => `<button type="button" data-ra-build="${k}" aria-pressed="${b.on === k}">${esc(b.names[k].label)}</button>`).join('')}</div>
+    <p class="ra-size-for">${esc(b.names[b.on].line)}</p>`;
+}
+/** Under a premium drawing: each better part with its size and the brands to look for. */
+function swapsHTML(b) {
+  if (!b?.swaps?.length) return '';
+  const size = (s) => [s.size, s.length].filter(Boolean).join(' · ');
+  return `<div class="ra-swaps"><b>★ What's a little better, and what to look for</b>
+    <ul>${b.swaps.map((s) => `<li><b>${esc(s.name)}</b>${size(s) ? ` <span>${esc(size(s))}</span>` : ''}<br>${esc(s.brands.map((x) => x.name).join(' or '))}</li>`).join('')}</ul>
+    ${b.note ? `<p class="ra-note">${esc(b.note)}</p>` : ''}
+    <p class="ra-note">Everything else stays the same. Brands are examples that make the right size; nobody paid to be listed.</p>${linkList(b.src)}</div>`;
+}
+/** In a part or joint card: why this one is a little better and which brands make it. */
+function premiumHTML(p) {
+  if (!p) return '';
+  return `<div class="ra-here"><p><b>★ Why it's a little better:</b> ${esc(p.better)}</p><p><b>Brands to look for:</b> ${esc(p.brands.map((b) => `${b.name}${b.range ? ` (made in ${b.range})` : ''}`).join('; '))}</p></div>${p.tip ? `<p class="ra-tip">${esc(p.tip)}</p>` : ''}`;
 }
 function explainJointName(c) { return c?.name || ({ crimp: 'Crimp', loop: 'Loop', clip: 'Clip' }[c?.type] || 'Knot'); }
 
@@ -731,11 +757,11 @@ function cardHTML(entry, idx) {
     const between = `Joins ${esc(r.above?.label || 'the part above')} to ${esc(r.below?.label || 'the part below')}.`;
     h = `<div class="ra-card-head"><b>${esc(e.name)}</b><button type="button" class="ra-x" data-ra-close aria-label="Close">✕</button></div>
       <p class="ra-this">${between}${r.c?.size ? ` <b>${esc(r.c.size)}</b>${r.c.sizeFrom === 'chart' ? ' <span class="ra-badge">matched from chart</span>' : ''}` : ''}</p>
-      ${e.what ? `<p><b>What it is:</b> ${esc(e.what)}</p>` : ''}
+      ${premiumHTML(r.c?.premium)}${e.what ? `<p><b>What it is:</b> ${esc(e.what)}</p>` : ''}
       ${e.why ? `<p><b>Why:</b> ${esc(e.why)}</p>` : ''}
       ${r.c?.notes ? `<p class="ra-note">${esc(r.c.notes)}</p>` : ''}
-      ${e.tip ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
-      ${srcLinks(e.src)}
+      ${e.tip && !r.c?.premium ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
+      ${linkList(r.c?.premium?.src) || srcLinks(e.src)}
       ${(() => { const f = knotFor(r.c, r.above, r.below, r.up, r.down); return f ? tieHTML(f, [r.above, r.below].some(isCable)) : ''; })()}`;
   } else {
     const p = r.p, e = explainPart(p);
@@ -744,14 +770,14 @@ function cardHTML(entry, idx) {
     const joinTxt = above && (above.name || above.type) ? explainJointName(above) : '';
     h = `<div class="ra-card-head"><b>${esc(p.label || e.name)}</b><button type="button" class="ra-x" data-ra-close aria-label="Close">✕</button></div>
       <p class="ra-this">${esc(e.name)}${bits.length ? ` · <b>${esc(bits.join(' · '))}</b>` : ''}${p.sizeFrom === 'chart' ? ' <span class="ra-badge">matched from chart</span>' : ''}</p>
-      ${p.why ? `<p class="ra-here"><b>Why it's on this rig:</b> ${esc(p.why)}${p.whySource ? ` <a href="${esc(p.whySource)}" target="_blank" rel="noopener">source</a>` : ''}</p>` : ''}
+      ${premiumHTML(p.premium)}${p.why ? `<p class="ra-here"><b>Why it's on this rig:</b> ${esc(p.why)}${p.whySource ? ` <a href="${esc(p.whySource)}" target="_blank" rel="noopener">source</a>` : ''}</p>` : ''}
       ${e.what ? `<p><b>What it is:</b> ${esc(e.what)}</p>` : ''}
       ${e.why ? `<p><b>Why it's used:</b> ${esc(e.why)}</p>` : ''}
-      ${e.tip ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
+      ${e.tip && !p.premium?.tip ? `<p class="ra-tip">${esc(e.tip)}</p>` : ''}
       ${p.notes ? `<details class="ra-more"><summary>Rig Book notes</summary><p>${esc(p.notes)}</p></details>` : ''}
       ${joinTxt ? `<p class="ra-join">Joined to the part above with: <button type="button" class="ra-link" data-ra-go="${idx - 1}">${esc(joinTxt)}</button></p>` : ''}
       ${p.sizeFrom === 'chart' ? '<p class="ra-note">Matched to the heaviest line tied to it from the Rig Book\'s sourced swivel and crimp charts. Pick hardware by its lb rating; size numbers differ between brands.</p>' : ''}
-      ${srcLinks(e.src)}`;
+      ${linkList(p.premium?.src) || srcLinks(e.src)}`;
   }
   const prev = parts[pos - 1], next = parts[pos + 1];
   const navPrev = r.kind === 'part' ? prev : parts.filter((i) => i < idx).pop();
@@ -777,12 +803,23 @@ function select(fig, idx) {
 }
 
 /** Wire up taps, keys and size changes inside a container (once). */
-export function bindRigArt(root, { onSize } = {}) {
+export function bindRigArt(root, { onSize, onBuild } = {}) {
   if (!root || root.dataset.raBound) return;
   root.dataset.raBound = '1';
   loadRigParts().catch(() => {});
   loadRigKnots().catch(() => {});
-  root.addEventListener('click', (e) => {
+  root.addEventListener('click', async (e) => {
+    const bld = e.target.closest('[data-ra-build]');
+    if (bld && onBuild) {
+      // one choice for every rig: redraw, and keep the rig that was tapped where it is on the screen
+      const all = () => [...root.querySelectorAll('[data-ra-build]')];
+      const i = all().indexOf(bld), y = bld.getBoundingClientRect().top;
+      setBuild(bld.dataset.raBuild);
+      await onBuild();
+      const now = all()[i];
+      if (now) { root.scrollTop += now.getBoundingClientRect().top - y; now.focus({ preventScroll: true }); }
+      return;
+    }
     const fig = e.target.closest('.ra');
     if (!fig || !root.contains(fig)) return;
     if (e.target.closest('[data-ra-close]')) { select(fig, null); return; }

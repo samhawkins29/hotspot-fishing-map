@@ -15,6 +15,7 @@ import { buildRundown, fishForKind, MAX_FISH } from './tripprep-engine.js';
 import { rulesBlock, fishRulesReady } from './fishrules.js';
 import { moonPhase } from './moon.js';
 import { rigArtHTML, bindRigArt } from './rig-art.js';
+import { loadPremium, buildView, swapLine } from './rig-premium.js';
 import { openGuide } from './guides.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
@@ -37,7 +38,7 @@ function loadData() {
     .then(([e, community, grades]) => (e || community ? { ...(e || {}), community, grades } : null));
   // Rig Book rigs (Samuel's rig diagrams) are optional too
   if (!bookP) bookP = opt('data/rigbook.json');
-  return Promise.all([kbP, rulesP, tipsP, bookP, fishRulesReady]);
+  return Promise.all([kbP, rulesP, tipsP, bookP, fishRulesReady, loadPremium()]);
 }
 
 function loadTrip() {
@@ -73,6 +74,9 @@ const partLine = (p, short = false) => {
 };
 const knots = (r) => [...new Set([...(r.connections || []), ...(r.parts || []).flatMap((p) => p.branch?.connections || [])]
   .map((c) => c.name).filter((n) => n && !/not specified/i.test(n)))];
+// the everyday or premium version of a rig (one choice for every rig, js/rig-premium.js)
+const view = (r) => (r.connections ? buildView(`book:${r.id}`, r, r.sizeId) : buildView(`tackle:${r.id}`, r.art, r.size));
+const swapText = (r) => { const s = view(r).build?.swaps; return s ? ` <b>Premium:</b> ${esc(s.map(swapLine).join('; '))}.` : ''; };
 function art(rig, opts) {
   try { return rigArtHTML(rig, opts); } catch (e) { console.warn('rig drawing', rig?.name, e); return ''; }
 }
@@ -81,10 +85,11 @@ function art(rig, opts) {
 function bookRigsHTML(rigs, printing) {
   if (!rigs?.length) return '';
   // Rig Book rigs with size sets come already drawn with the picked set (tripprep-engine bookRigSized)
-  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})`).join(' · ')}</p>`;
+  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})${swapText(r)}`).join(' · ')}</p>`;
   const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
   const cards = rigs.map((r) => {
-    const k = knots(r);
+    const v = view(r);
+    const k = knots(v.art);
     const more = [
       r.notes ? `<p>${esc(r.notes)}</p>` : '',
       r.differ?.length ? `<p><b>Sources differ:</b></p>${list(r.differ)}` : '',
@@ -94,7 +99,7 @@ function bookRigsHTML(rigs, printing) {
     return `<div class="tp-book">
         <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
         ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
-        ${art(r, { key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
+        ${art(v.art, { build: v.build, key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
         ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
         ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
         ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
@@ -128,10 +133,10 @@ function fishHTML(f, region, printing) {
     ? inline('Rod and reel', f.setups.map((s) => s.name))
     : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
   // the drawing carries the size drop-down; picking a size redraws the whole matched set (hook, leader, line, weight, hardware)
-  const drawing = (r) => (r.art ? art({ ...r.art, name: r.name }, { key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
-  const rigs = f.rigs.map((r) => `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${printing
-      ? `: ${esc(r.parts.join('; '))}`
-      : `${drawing(r)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${list(r.parts, 'tp-parts')}${list(r.steps)}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`).join('');
+  const drawing = (r, v) => (r.art ? art({ ...v.art, name: r.name }, { build: v.build, key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
+  const rigs = f.rigs.map((r) => { const v = view(r); return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${printing
+      ? `: ${esc(r.parts.join('; '))}.${swapText(r)}`
+      : `${drawing(r, v)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`; }).join('');
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
@@ -313,6 +318,7 @@ export function initTripPrep({ map, hotspots }) {
   });
   // rig drawings: tap a part for its card; the Size drop-down saves the pick for this fish and redraws
   bindRigArt(sheet, {
+    onBuild: render,
     onSize(key, sizeId) {
       const [fishId, rigId] = key.split('|');
       if (!fishId || !rigId) return;

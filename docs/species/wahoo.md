@@ -57,6 +57,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
+- Live-bait rig (2026-12-22): Tim Altman (NE Florida, Florida Sport Fishing) runs at least 50 lb wire, titanium because it can be reused, 36 in or more from nose hook to swivel, a 4/0 nose hook and at least two No. 1 trebles, under 30-50 ft of fluorocarbon. Salt Water Sportsman reports an 85 lb wahoo on a live goggle-eye with 30 lb titanium. In the app as `wahoo_live`.
 - Captain tips (2026-12-20, [EXPERT-TIPS.md](../EXPERT-TIPS.md)): Jacksonville wahoo anglers run 16.5 kn straight lines (Maire) and keep to water no warmer than 75 F on small breaks (Lacovara), which fits the app. George Poveromo prefers 10-15 kn, slower than the app's "14-18 kn" text; a wording change to about 12-18 kn is proposed, not made. Harry Vernon trolls 80-400 ft off Miami, wider than the Jax-tuned 120-300 ft route band.
 
 <!-- live:start -->

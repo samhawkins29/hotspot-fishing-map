@@ -2341,6 +2341,120 @@
    ],
    "default_size": "one"
   },
+  "wahoo_live": {
+   "name": "Live-bait wahoo rig",
+   "kind": "live",
+   "parts": [
+    "30-50 ft of 50 lb fluorocarbon leader",
+    "The smallest 60-80 lb swivel you can buy",
+    "At least 36 in of single-strand wire, 50 lb or heavier",
+    "4/0 live-bait J hook for the nose",
+    "Two No. 1 treble hooks on their own wires, one mid-bait and one near the tail"
+   ],
+   "steps": [
+    "Twist the wire to the swivel and to the nose hook with haywire twists.",
+    "Add a wire to each treble. Chain them (nose hook to middle treble to tail treble), or run two separate wires from the nose hook so one break does not lose both.",
+    "Pin the nose hook through the nose and the trebles lightly in the back. Wahoo usually hit the middle of the bait.",
+    "Join the 50 lb fluorocarbon to 60 lb main line. Mono is a good choice for its stretch."
+   ],
+   "when": "Slow-trolling or drifting live blue runners, goggle-eyes and small bonito along the ledge.",
+   "basis": "sourced",
+   "sources": [
+    "fsf_altman_wahoo"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "50 lb",
+      "length": "30-50 ft"
+     },
+     {
+      "type": "swivel",
+      "label": "Small swivel",
+      "size": "60-80 lb"
+     },
+     {
+      "type": "wire",
+      "label": "Single-strand wire leader",
+      "size": "50 lb or heavier",
+      "length": "at least 36 in"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait nose hook",
+      "size": "4/0"
+     },
+     {
+      "type": "wire",
+      "label": "First stinger wire",
+      "length": "set by the bait's length"
+     },
+     {
+      "type": "hook",
+      "label": "First treble stinger (middle of the bait)",
+      "size": "No. 1"
+     },
+     {
+      "type": "wire",
+      "label": "Second stinger wire",
+      "length": "set by the bait's length"
+     },
+     {
+      "type": "hook",
+      "label": "Second treble stinger (near the tail)",
+      "size": "No. 1"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait (blue runner or goggle-eye)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "knot",
+      "name": "Haywire twist"
+     },
+     {
+      "type": "loop",
+      "name": "Stingers in the back"
+     }
+    ]
+   }
+  },
   "drift_wire": {
    "name": "Short wire drift rig",
    "kind": "live",
@@ -4479,6 +4593,7 @@
    ],
    "rigs": [
     "hst_wahoo",
+    "wahoo_live",
     "ballyhoo_troll",
     "drift_wire"
    ],
@@ -4503,7 +4618,8 @@
    "sources": [
     "fs_hs_wahoo",
     "proj_trolling",
-    "fs_rig_baitfish"
+    "fs_rig_baitfish",
+    "fsf_altman_wahoo"
    ]
   },
   "sailfish": {
@@ -7855,6 +7971,12 @@
    "type": "magazine",
    "title": "Florida Sportsman: Rig baits for kingfish (one or more stingers)",
    "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932"
+  },
+  {
+   "id": "fsf_altman_wahoo",
+   "type": "magazine",
+   "title": "Florida Sport Fishing: Live baiting for wahoo (Tim Altman)",
+   "url": "https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html"
   }
  ]
 }

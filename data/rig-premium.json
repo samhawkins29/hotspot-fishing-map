@@ -1,0 +1,2479 @@
+{
+ "version": 1,
+ "checked": "2026-12-22",
+ "note": "The premium version of each rig: same rig, better parts. Each swap names a part by its place in the drawing ('2' = third part, '1b0' = first part of the second part's branch) and an upgrade below; sizes stay as in the everyday rig unless given. A rig with 'same' has no sourced upgrade. Wording rule (Samuel, Dec 22): premium is only 'a little better'; never call the everyday rig cheap, basic or low grade. Checked by dev/rig-premium-check.mjs. See docs/TRIP-PREP.md.",
+ "names": {
+  "everyday": {
+   "label": "Everyday",
+   "line": "The proven rig. It catches fish."
+  },
+  "premium": {
+   "label": "Premium",
+   "line": "Same rig, just a little bit better."
+  }
+ },
+ "upgrades": {
+  "titanium": {
+   "name": "Titanium wire",
+   "better": "Titanium springs back straight after a fish, so one leader lasts many bites, and it lets a live bait swim more freely than stiff steel wire.",
+   "tip": "Never haywire twist titanium. Tie a clinch knot with 4 turns, or use a small crimp. The knot won't snug down tight like mono; that's normal. Retire a piece that has a sharp kink.",
+   "brands": [
+    {
+     "name": "AFW Titanium Tooth Proof",
+     "lo": 20,
+     "hi": 100,
+     "unit": "lb",
+     "range": "20-100 lb",
+     "src": "afw_ti"
+    },
+    {
+     "name": "Knot 2 Kinky (Aquateko)",
+     "lo": 6,
+     "hi": 100,
+     "unit": "lb",
+     "range": "6-100 lb",
+     "src": "k2k"
+    }
+   ],
+   "src": [
+    "fsf_kings",
+    "sws_wire",
+    "sws_niti",
+    "afw_ti_join"
+   ]
+  },
+  "titanium7": {
+   "name": "7-strand titanium wire",
+   "better": "Stretches a little on the strike and resists kinks, and its knots snug down better than single-strand titanium.",
+   "tip": "Tie it with a clinch knot or use a small crimp, not a haywire twist.",
+   "brands": [
+    {
+     "name": "AFW Titanium Surfstrand 1x7",
+     "lo": 30,
+     "hi": 75,
+     "unit": "lb",
+     "range": "30, 50 and 75 lb",
+     "src": "afw_ti7"
+    }
+   ],
+   "src": [
+    "afw_ti7",
+    "fs_tippets"
+   ]
+  },
+  "cable480": {
+   "name": "480 lb 49-strand cable",
+   "better": "A step up from 275 lb cable. In The Spread's captains call 480 lb the number one strength for wahoo bite leaders, and it leaves more margin after a few chewed-up fish.",
+   "tip": "Crimp it with double-barrel copper or brass sleeves, never aluminum, and put chafe gear in every loop.",
+   "brands": [
+    {
+     "name": "AFW 49-strand stainless"
+    },
+    {
+     "name": "Epic (The Tackle Room)",
+     "src": "tr_weights"
+    }
+   ],
+   "src": [
+    "its_wahoo",
+    "tf_wahoo",
+    "tr_weights"
+   ]
+  },
+  "sharkcable": {
+   "name": "Coated 49-strand cable",
+   "better": "The coating and many fine strands resist kinks and rust, so it holds up for more than one shark.",
+   "tip": "Replace the cable once it has been cut back short. Crimp it and pull-test every crimp.",
+   "brands": [
+    {
+     "name": "AFW 49-strand"
+    },
+    {
+     "name": "Coastal Worldwide shark leader",
+     "src": "cww_shark"
+    }
+   ],
+   "src": [
+    "cww_shark"
+   ]
+  },
+  "swivelbb": {
+   "name": "Ball-bearing swivel, welded rings",
+   "better": "It keeps turning under a heavy load, where a plain barrel swivel slows down, so there is less line twist.",
+   "tip": "Pick it by its lb rating, above the heaviest line tied to it. Welded rings are much stronger than split rings.",
+   "brands": [
+    {
+     "name": "SPRO"
+    },
+    {
+     "name": "Sampo"
+    },
+    {
+     "name": "AFW Hi-Seas"
+    }
+   ],
+   "src": [
+    "gp_swivel",
+    "ss_swivel",
+    "chart"
+   ]
+  },
+  "snapbb": {
+   "name": "Ball-bearing snap swivel",
+   "better": "It spins freely with a spoon or lure behind it, so there is less line twist.",
+   "brands": [
+    {
+     "name": "SPRO"
+    },
+    {
+     "name": "Mustad"
+    }
+   ],
+   "src": [
+    "gp_swivel",
+    "ss_swivel",
+    "chart"
+   ]
+  },
+  "swivelsmall": {
+   "name": "Compact power swivel",
+   "better": "Very small for its strength, so there is less hardware for a fish to see or bite at.",
+   "brands": [
+    {
+     "name": "SPRO Power Swivel"
+    }
+   ],
+   "src": [
+    "altman",
+    "sws_wire",
+    "gp_swivel",
+    "chart"
+   ]
+  },
+  "threeway": {
+   "name": "Three-way power swivel",
+   "better": "A small, strong three-way that turns, so droppers don't wrap the main leader. Black hardware gets bitten less.",
+   "tip": "It comes in 80, 130, 230 and 330 lb. Pick one rated for the heaviest line on it.",
+   "brands": [
+    {
+     "name": "SPRO Power Swivel Combo",
+     "lo": 80,
+     "hi": 330,
+     "unit": "lb",
+     "range": "80-330 lb",
+     "src": "spro_combo"
+    }
+   ],
+   "src": [
+    "dd_custom",
+    "spro_combo"
+   ]
+  },
+  "circle": {
+   "name": "Sharper in-line circle hook",
+   "better": "Sharper out of the pack and built from stronger wire, so it sets easier and doesn't bend out on a big fish.",
+   "tip": "Keep the same size as the everyday rig. Check the pack says in-line (non-offset) and not stainless: FWC requires that for reef fish in many waters.",
+   "brands": [
+    {
+     "name": "Owner SSW In-Line Circle",
+     "lo": 1,
+     "hi": 9,
+     "unit": "hook",
+     "range": "1/0-9/0",
+     "src": "ssw"
+    },
+    {
+     "name": "Gamakatsu Octopus Circle 4X, inline point",
+     "lo": 4,
+     "hi": 9,
+     "unit": "hook",
+     "range": "4/0-9/0",
+     "src": "gama_4x"
+    },
+    {
+     "name": "Mustad Demon Perfect Inline 3X",
+     "lo": 1,
+     "hi": 16,
+     "unit": "hook",
+     "range": "1/0-16/0",
+     "src": "must_demon"
+    }
+   ],
+   "src": [
+    "ssw",
+    "gama_4x",
+    "must_demon",
+    "fwc_gear"
+   ]
+  },
+  "circlelight": {
+   "name": "Sharper light-wire circle hook",
+   "better": "A very sharp, light hook that lets a small live bait swim naturally.",
+   "tip": "Made for lighter line. Step up to a heavier hook around heavy structure. FWC requires in-line (non-offset) hooks for reef fish in many waters, so check the pack.",
+   "brands": [
+    {
+     "name": "Owner Mutu Light Circle",
+     "lo": -7,
+     "hi": 7,
+     "unit": "hook",
+     "range": "No. 8-7/0",
+     "src": "mutu"
+    }
+   ],
+   "src": [
+    "mutu"
+   ]
+  },
+  "livebait": {
+   "name": "Sharper live-bait hook",
+   "better": "Forged, extra-strong wire with a needle point: it goes in easily and holds its shape on a big fish.",
+   "brands": [
+    {
+     "name": "Mustad Hoodlum 4X",
+     "lo": 1,
+     "hi": 9,
+     "unit": "hook",
+     "range": "1/0-9/0",
+     "src": "hoodlum"
+    },
+    {
+     "name": "Owner Offshore",
+     "lo": -1,
+     "hi": 6,
+     "unit": "hook",
+     "range": "No. 2-6/0",
+     "src": "offshore"
+    }
+   ],
+   "src": [
+    "hoodlum",
+    "offshore"
+   ]
+  },
+  "shortbait": {
+   "name": "Sharper short-shank bait hook",
+   "better": "A small forged hook with a needle point: easy to hide in a bait and hard to bend.",
+   "brands": [
+    {
+     "name": "Owner Gorilla Light",
+     "lo": -1,
+     "hi": 4,
+     "unit": "hook",
+     "range": "No. 2-4/0",
+     "src": "gorilla"
+    }
+   ],
+   "src": [
+    "gorilla"
+   ]
+  },
+  "treble4x": {
+   "name": "4X strong treble",
+   "better": "Extra-strong wire that is hard to bend open, with a short shank and a rust-resistant finish.",
+   "tip": "It is heavier than a light treble, so go no bigger than the bait can carry.",
+   "brands": [
+    {
+     "name": "Owner Stinger ST-66 4X",
+     "lo": -3,
+     "hi": 3,
+     "unit": "hook",
+     "range": "No. 4-3/0",
+     "src": "st66"
+    }
+   ],
+   "src": [
+    "st66",
+    "sf_hooks",
+    "fsf_kings"
+   ]
+  },
+  "biggame": {
+   "name": "Sharper big-game lure hook",
+   "better": "A heavy forged shank with a cutting point, so it goes in with less pull on a hard-mouthed fish.",
+   "brands": [
+    {
+     "name": "Owner Jobu",
+     "lo": 7,
+     "hi": 12,
+     "unit": "hook",
+     "range": "7/0-12/0",
+     "src": "jobu"
+    }
+   ],
+   "src": [
+    "jobu",
+    "sf_leaders",
+    "its_sword"
+   ]
+  },
+  "wahoohook": {
+   "name": "Wahoo J hook",
+   "better": "The J hooks wahoo captains name for high-speed rigs: heavy, strong and proven.",
+   "tip": "Rig two in line, crimp the hook twice and cover it with clear heat shrink so you can see rust.",
+   "brands": [
+    {
+     "name": "Mustad 7732",
+     "src": "its_wahoo"
+    },
+    {
+     "name": "Mustad 7691S (stainless)",
+     "src": "its_wahoo"
+    }
+   ],
+   "src": [
+    "its_wahoo",
+    "tf_wahoo"
+   ]
+  },
+  "fluoro": {
+   "name": "Top-quality fluorocarbon leader",
+   "better": "Hard to see and very even from spool to spool, with strong knots. It helps most in clear water with picky fish.",
+   "tip": "Fluorocarbon is about stealth. Same-strength mono held up as well or better in a rub test, so change either one when it feels rough.",
+   "brands": [
+    {
+     "name": "Seaguar Blue Label",
+     "lo": 6,
+     "hi": 60,
+     "unit": "lb",
+     "range": "6-60 lb",
+     "src": "blue"
+    },
+    {
+     "name": "Grand Slam Bluewater",
+     "lo": 80,
+     "hi": 175,
+     "unit": "lb",
+     "range": "80-175 lb",
+     "src": "bluewater"
+    }
+   ],
+   "src": [
+    "fs_multi",
+    "otw_fluoro"
+   ],
+   "on": "fluoro"
+  },
+  "hardmono": {
+   "name": "Hard mono leader",
+   "better": "Harder and tougher than regular mono, so it takes more rubbing from bills, gill plates and rocks.",
+   "brands": [
+    {
+     "name": "Momoi Extra Hard",
+     "src": "sf_leaders"
+    }
+   ],
+   "src": [
+    "sf_leaders",
+    "dd_custom"
+   ],
+   "on": "mono"
+  },
+  "chafecrimp": {
+   "name": "Crimp with chafe tubing",
+   "better": "A short piece of tubing in the loop stops the hook or swivel from wearing through the leader in a long fight.",
+   "tip": "Size the sleeve to the leader and don't press the very ends of the sleeve: sharp edges cut line.",
+   "brands": [
+    {
+     "name": "Diamond"
+    },
+    {
+     "name": "Fathom Offshore"
+    }
+   ],
+   "src": [
+    "tf_tuna",
+    "tf_wahoo"
+   ]
+  },
+  "assist": {
+   "name": "Rated assist hooks",
+   "better": "A strong cord and a very sharp hook, already rigged to a known strength.",
+   "brands": [
+    {
+     "name": "Owner Dancing Stinger",
+     "lo": 2,
+     "hi": 7,
+     "unit": "hook",
+     "range": "2/0-7/0, cord 110-240 lb",
+     "src": "dancing"
+    },
+    {
+     "name": "Owner Monster Dancing Stinger",
+     "lo": 9,
+     "hi": 9,
+     "unit": "hook",
+     "range": "9/0, cord 240 lb",
+     "src": "monster"
+    },
+    {
+     "name": "Gamakatsu Assist 520 Ringed",
+     "lo": 3,
+     "hi": 6,
+     "unit": "hook",
+     "range": "3/0-6/0, cord 160-220 lb",
+     "src": "gama520"
+    }
+   ],
+   "src": [
+    "dancing",
+    "gama520"
+   ]
+  },
+  "rings": {
+   "name": "Rated solid ring and split ring",
+   "better": "Stainless rings with a printed rating. Tie or crimp to the solid ring so the leader never sits in a split ring's gap.",
+   "tip": "Rate both rings above the leader.",
+   "brands": [
+    {
+     "name": "Owner Unbreakable Solid Ring",
+     "src": "solid"
+    },
+    {
+     "name": "Owner Hyper Wire split ring",
+     "src": "hyper"
+    }
+   ],
+   "src": [
+    "cs_rings",
+    "solid",
+    "hyper"
+   ]
+  },
+  "kitering": {
+   "name": "Ring for the kite clip",
+   "better": "The line runs through a smooth ring instead of the clip itself, so the clip can't wear it.",
+   "brands": [
+    {
+     "name": "Owner Solid Ring",
+     "src": "mm_kite"
+    },
+    {
+     "name": "Ceramic kite ring",
+     "src": "mm_kite"
+    }
+   ],
+   "src": [
+    "mm_kite"
+   ]
+  },
+  "corkti": {
+   "name": "Titanium-wire popping cork",
+   "better": "The titanium wire springs back instead of staying bent, and brass beads give it a loud click.",
+   "brands": [
+    {
+     "name": "Bomber Paradise Popper X-Treme",
+     "src": "bomber"
+    }
+   ],
+   "src": [
+    "bomber"
+   ]
+  },
+  "sabiki": {
+   "name": "Fish-skin sabiki",
+   "better": "Real-looking fish skin on gold hooks is what many Southeast Florida bait catchers prefer.",
+   "tip": "Match the hook size to the bait. The thin hooks rust fast, so start each trip with a fresh one.",
+   "brands": [
+    {
+     "name": "Hayabusa Hage-Aurora (green head, gold hook)",
+     "lo": -7,
+     "hi": -3,
+     "unit": "hook",
+     "range": "No. 8, 6 and 4",
+     "src": "fs_sabiki"
+    },
+    {
+     "name": "R&R",
+     "src": "fs_sabiki"
+    }
+   ],
+   "src": [
+    "fs_sabiki"
+   ]
+  },
+  "jighead": {
+   "name": "Jig head with a name-brand hook",
+   "better": "A sharper point and a better hook shape, which matters more than steel strength for inshore fish.",
+   "brands": [
+    {
+     "name": "Z-Man Trout Eye (Mustad UltraPoint hook)",
+     "src": "trouteye"
+    },
+    {
+     "name": "Owner",
+     "src": "fs_jigs"
+    },
+    {
+     "name": "DOA",
+     "src": "fs_jigs"
+    }
+   ],
+   "src": [
+    "sf_jigheads",
+    "fs_jigs"
+   ]
+  },
+  "bucktail": {
+   "name": "Bucktail with a premium hook",
+   "better": "Hand-tied hair on a very sharp hook.",
+   "brands": [
+    {
+     "name": "SPRO Prime Bucktail (Gamakatsu hook)",
+     "src": "spro_buck"
+    }
+   ],
+   "src": [
+    "spro_buck"
+   ]
+  },
+  "plughooks": {
+   "name": "Plug with upgraded hooks and rings",
+   "better": "Swapping the factory trebles and rings for stronger ones keeps a big fish from bending them. In-line singles are stronger still and easier to take out.",
+   "tip": "Match the weight of the old hooks so the plug still floats and walks right.",
+   "brands": [
+    {
+     "name": "Owner"
+    },
+    {
+     "name": "VMC"
+    },
+    {
+     "name": "Mustad"
+    }
+   ],
+   "src": [
+    "sf_hooks"
+   ]
+  }
+ },
+ "rigs": {
+  "tackle:sabiki": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "sabiki",
+     "size": "No. 4, 6 or 8"
+    }
+   ]
+  },
+  "tackle:fishfinder": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle",
+     "label": "In-line circle hook"
+    }
+   ]
+  },
+  "tackle:knocker_heavy": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ],
+   "note": "Same leader and lead as the everyday rig: heavy mono is already the right choice around rocks."
+  },
+  "tackle:knocker_light": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle",
+     "label": "In-line circle hook"
+    }
+   ]
+  },
+  "tackle:chicken": {
+   "swap": [
+    {
+     "at": [
+      "1b0",
+      "3b0"
+     ],
+     "use": "circle"
+    }
+   ],
+   "sizes": {
+    "standard": {
+     "swap": [
+      {
+       "at": [
+        "1",
+        "3"
+       ],
+       "use": "threeway",
+       "size": "130 lb"
+      },
+      {
+       "at": [
+        "1b1",
+        "3b1"
+       ],
+       "use": "circle"
+      }
+     ]
+    },
+    "heavy": {
+     "swap": [
+      {
+       "at": [
+        "1",
+        "3"
+       ],
+       "use": "threeway",
+       "size": "130 lb"
+      },
+      {
+       "at": [
+        "1b1",
+        "3b1"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:grouper_slider": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ],
+   "sizes": {
+    "amberjack": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "swivelbb",
+       "size": "Rated above 200 lb, e.g. SPRO #6 ball-bearing (300 lb)"
+      },
+      {
+       "at": [
+        "4"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:long_leader_3way": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "threeway",
+     "label": "Three-way swivel",
+     "size": "80 lb"
+    },
+    {
+     "at": [
+      "1b0"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "1b1"
+     ],
+     "use": "circle",
+     "label": "In-line circle hook"
+    }
+   ]
+  },
+  "tackle:chum_freeline": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "shortbait",
+     "label": "Live-bait hook (or a small jig head)"
+    }
+   ]
+  },
+  "tackle:popping_cork": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "corkti"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:jig_soft": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "jighead"
+    }
+   ]
+  },
+  "tackle:weedless_spoon": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "snapbb",
+     "label": "Ball-bearing snap swivel",
+     "size": "Rated above 20 lb, e.g. SPRO #2 snap swivel (45 lb)"
+    }
+   ]
+  },
+  "tackle:jupiter": {
+   "swap": [
+    {
+     "at": [
+      "5"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "6"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:float_live": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:surf_dropper": {
+   "same": "Florida Sportsman's surf writer picks plain 20 lb mono for this rig, even over fluorocarbon. Fresh bait and a sharp hook matter more than pricier parts here.",
+   "src": [
+    "fs_surfline"
+   ]
+  },
+  "tackle:pompano_jig": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:kingfish_stinger": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "swivelsmall",
+     "label": "Small black power swivel",
+     "size": "80 lb, e.g. SPRO Power Swivel #6 (80 lb)"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "titanium",
+     "label": "Titanium single-strand wire leader",
+     "size": "30-40 lb",
+     "length": "2-3 ft"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "shortbait"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "titanium",
+     "label": "Titanium stinger wire",
+     "size": "30-40 lb"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "treble4x"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ],
+   "sizes": {
+    "two": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "swivelsmall",
+       "label": "Small black power swivel",
+       "size": "80 lb, e.g. SPRO Power Swivel #6 (80 lb)"
+      },
+      {
+       "at": [
+        "2"
+       ],
+       "use": "titanium",
+       "label": "Titanium single-strand wire leader",
+       "size": "30-40 lb",
+       "length": "2-3 ft"
+      },
+      {
+       "at": [
+        "3"
+       ],
+       "use": "livebait"
+      },
+      {
+       "at": [
+        "4"
+       ],
+       "use": "titanium",
+       "label": "First titanium stinger wire",
+       "size": "30-40 lb",
+       "length": "3-6 in, set by the bait"
+      },
+      {
+       "at": [
+        "6"
+       ],
+       "use": "titanium",
+       "label": "Second titanium stinger wire",
+       "size": "30-40 lb"
+      },
+      {
+       "at": [
+        "5",
+        "7"
+       ],
+       "use": "treble4x"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "type": "knot",
+       "name": "4-turn clinch knot",
+       "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+      }
+     ]
+    }
+   }
+  },
+  "tackle:wahoo_live": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "swivelsmall",
+     "label": "Smallest black swivel rated 60-80 lb",
+     "size": "80 lb, e.g. SPRO Power Swivel #6 (80 lb)"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "titanium",
+     "label": "Titanium single-strand wire leader",
+     "size": "50 lb"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "livebait"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "titanium",
+     "label": "First titanium stinger wire",
+     "size": "50 lb"
+    },
+    {
+     "at": [
+      "7"
+     ],
+     "use": "titanium",
+     "label": "Second titanium stinger wire",
+     "size": "50 lb"
+    },
+    {
+     "at": [
+      "6",
+      "8"
+     ],
+     "use": "treble4x"
+    }
+   ],
+   "src": [
+    "altman"
+   ],
+   "joints": [
+    {
+     "at": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ],
+   "note": "Altman puts a high-end titanium rig at up to $25 and a steel-wire one at about $8. Titanium is his pick because you can use it again."
+  },
+  "tackle:drift_wire": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "swivelsmall",
+     "size": "80 lb, e.g. SPRO Power Swivel #6 (80 lb)"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "titanium",
+     "label": "Titanium single-strand wire trace",
+     "size": "40 lb",
+     "length": "about 3 ft"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "livebait"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "2",
+      "3"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ]
+  },
+  "tackle:ballyhoo_troll": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 100 lb, e.g. SPRO #4 ball-bearing (150 lb)"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:troll_lures": {
+   "swap": [],
+   "joints": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:hst_wahoo": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "cable480",
+     "label": "49-strand cable leader",
+     "size": "480 lb"
+    },
+    {
+     "at": [
+      "6"
+     ],
+     "use": "wahoohook"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing",
+     "size": "10F8 (2.44 mm) double barrel, black oxide sleeve for 480 lb cable",
+     "sizeFrom": "chart"
+    }
+   ]
+  },
+  "tackle:kite_bait": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "kitering",
+     "label": "Kite release clip, with a ring for the line"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 40 lb, e.g. SPRO #2 ball-bearing (65 lb)"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "circle"
+    }
+   ],
+   "src": [
+    "bh_kite"
+   ],
+   "note": "When kings or wahoo keep cutting you off, BlacktipH adds a piece of 50 lb titanium between the swivel and the hook."
+  },
+  "tackle:live_flatline": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "shortbait"
+    }
+   ],
+   "sizes": {
+    "big": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "2"
+       ],
+       "use": "livebait"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:chunk": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "livebait"
+    }
+   ]
+  },
+  "tackle:vertical_jig": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "assist"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1",
+      "2"
+     ],
+     "use": "rings",
+     "type": "loop",
+     "name": "Solid ring and split ring",
+     "size": "Both rated above 80 lb: solid ring 5 (150 lb), split ring 8 (120 lb)"
+    }
+   ]
+  },
+  "tackle:bucktail": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "bucktail"
+    }
+   ]
+  },
+  "tackle:live_eel": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:spoon_spanish": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "titanium",
+     "label": "Light titanium single-strand wire",
+     "size": "20 lb"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1"
+     ],
+     "type": "knot",
+     "name": "Albright knot",
+     "notes": "Titanium: Albright or clinch knot, no haywire twist."
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ]
+  },
+  "tackle:deep_drop_tandem": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "2b0",
+      "4b0"
+     ],
+     "use": "circle"
+    }
+   ],
+   "sizes": {
+    "electric": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "hardmono"
+      },
+      {
+       "at": [
+        "3b0",
+        "5b0",
+        "7b0"
+       ],
+       "use": "circle"
+      }
+     ]
+    },
+    "heavy": {
+     "swap": [
+      {
+       "at": [
+        "3"
+       ],
+       "use": "hardmono"
+      },
+      {
+       "at": [
+        "4",
+        "6",
+        "8",
+        "10"
+       ],
+       "use": "threeway",
+       "size": "330 lb"
+      },
+      {
+       "at": [
+        "4b0",
+        "6b0",
+        "8b0",
+        "10b0"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:sword_rig": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "hardmono"
+    }
+   ],
+   "src": [
+    "its_sword"
+   ],
+   "joints": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ],
+   "note": "Many top South Florida daytime crews use a 10/0-12/0 J or southern tuna hook here instead of the circle. The circle is easier on fish you let go."
+  },
+  "tackle:shark_circle": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "sharkcable",
+     "label": "Coated 49-strand cable",
+     "length": "8-10 ft"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:tarpon_live": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle",
+     "size": "7/0-8/0"
+    }
+   ],
+   "src": [
+    "tr_tarpon"
+   ]
+  },
+  "tackle:crab_freeline": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle",
+     "label": "In-line circle hook"
+    }
+   ]
+  },
+  "tackle:jighead_shrimp": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:shrimp_float": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:topwater": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "plughooks"
+    }
+   ]
+  },
+  "tackle:tube_lure": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "titanium",
+     "label": "Titanium single-strand wire leader"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1",
+      "2"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ],
+   "note": "A tube lure spins as it moves, so the better swivel is the part you will notice most."
+  },
+  "tackle:cut_bait_bottom": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:big_game_troll": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "biggame",
+     "label": "Big-game J hook (circle hooks on natural baits)"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "book:high-speed-wahoo": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "swivelbb",
+     "label": "Black ball-bearing swivel",
+     "size": "500 lb"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "cable480",
+     "label": "49-strand cable leader",
+     "size": "480 lb"
+    }
+   ]
+  },
+  "book:nomad-dtx-trolling": {
+   "swap": [
+    {
+     "at": [
+      "1",
+      "3"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 130 lb, e.g. SPRO #4 ball-bearing (150 lb)"
+    }
+   ]
+  },
+  "book:slow-pitch-jig": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2",
+      "4"
+     ],
+     "use": "assist",
+     "size": "6/0-7/0"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "rings",
+     "type": "loop",
+     "name": "Solid ring and split ring"
+    }
+   ]
+  },
+  "book:skirted-ballyhoo-circle-hook-mono": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:kingfish-single-treble-stinger-miller": {
+   "swap": [
+    {
+     "at": [
+      "0"
+     ],
+     "use": "swivelsmall",
+     "size": "80 lb, e.g. SPRO Power Swivel #6 (80 lb)"
+    },
+    {
+     "at": [
+      "1"
+     ],
+     "use": "titanium",
+     "label": "Titanium single-strand wire leader",
+     "size": "30-40 lb"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "shortbait"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "titanium",
+     "label": "Titanium stinger wire",
+     "size": "30-40 lb"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "treble4x"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "0",
+      "1",
+      "3",
+      "4"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ]
+  },
+  "book:cedar-plug-tuna-circle-hook": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "book:gagliardini-grabber-wahoo-ballyhoo": {
+   "same": "Stiff single-strand steel wire with haywire twists is what wahoo mates choose for rigged ballyhoo. It holds the hooks straight. Titanium is for live bait.",
+   "src": [
+    "its_wahoo"
+   ]
+  },
+  "book:marlin-lure-single-hook-whitaker": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "biggame"
+    }
+   ]
+  },
+  "book:vermilion-chicken-rig": {
+   "swap": [
+    {
+     "at": [
+      "2b0",
+      "4b0",
+      "6b0"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:red-snapper-130ft-sliding-sinker": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:knocker-rig-gulf": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:goodwin-grouper-sliding-sinker-livebait": {
+   "same": "Capt. Goodwin's rig already names its hook (Daiichi D84) and a 400 lb swivel. We found nothing sourced that would improve it."
+  },
+  "book:maisano-two-hook-triggerfish-chicken-rig": {
+   "swap": [
+    {
+     "at": [
+      "1",
+      "3",
+      "5"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2b0",
+      "4b0"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:amberjack-heavy-carolina-livebait": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 200 lb, e.g. SPRO #6 ball-bearing (300 lb)"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ],
+   "sizes": {
+    "big": {
+     "swap": [
+      {
+       "at": [
+        "4"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "book:speed-jig-amberjack": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "assist",
+     "size": "5/0-7/0 or 9/0"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1",
+      "2"
+     ],
+     "use": "rings",
+     "type": "loop",
+     "name": "Solid ring and split ring",
+     "size": "Both rated above 100 lb: solid ring 5 (150 lb), split ring 8 (120 lb)"
+    }
+   ],
+   "sizes": {
+    "jyg": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "2"
+       ],
+       "use": "assist"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "1",
+        "2"
+       ],
+       "use": "rings",
+       "type": "loop",
+       "name": "Solid ring and split ring",
+       "size": "Both rated above 100 lb: solid ring 5 (150 lb), split ring 8 (120 lb)"
+      }
+     ]
+    },
+    "tackleroom": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "2"
+       ],
+       "use": "assist",
+       "size": "9/0"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "1",
+        "2"
+       ],
+       "use": "rings",
+       "type": "loop",
+       "name": "Solid ring and split ring",
+       "size": "Both rated above 100 lb: solid ring 5 (150 lb), split ring 8 (120 lb)"
+      }
+     ]
+    }
+   }
+  },
+  "book:blackfin-diamond-jig-shock-leader": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "assist"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "3",
+      "4"
+     ],
+     "use": "rings",
+     "type": "loop",
+     "name": "Solid ring and split ring",
+     "size": "Both rated above 130 lb: solid ring 5 (150 lb), split ring 9 (170 lb)"
+    }
+   ]
+  },
+  "book:flutter-jig-gulf-bottom": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "swivelbb",
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 80 lb, e.g. SPRO #3 ball-bearing (100 lb)"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "book:florida-daytime-swordfish-breakaway": {
+   "swap": [
+    {
+     "at": [
+      "8"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "9"
+     ],
+     "use": "biggame"
+    }
+   ]
+  },
+  "book:deep-drop-dropper-loop-chicken-rig": {
+   "swap": [
+    {
+     "at": [
+      "3",
+      "5",
+      "7",
+      "9"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "4b0",
+      "6b0",
+      "8b0"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:night-drift-swordfish-panos": {
+   "swap": [
+    {
+     "at": [
+      "10"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "11"
+     ],
+     "use": "biggame"
+    }
+   ]
+  },
+  "book:golden-tilefish-three-way-handcrank": {
+   "swap": [
+    {
+     "at": [
+      "5",
+      "7"
+     ],
+     "use": "threeway",
+     "size": "230 lb"
+    },
+    {
+     "at": [
+      "5b1",
+      "7b1"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:gulf-chicken-rig-capt-billy-wells": {
+   "swap": [
+    {
+     "at": [
+      "5",
+      "7",
+      "9",
+      "11"
+     ],
+     "use": "threeway",
+     "size": "330 lb"
+    }
+   ]
+  },
+  "book:tarpon-live-crab-float-circle-leader": {
+   "swap": [
+    {
+     "at": [
+      "2",
+      "4"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:popping-cork-trout-redfish": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "corkti"
+    },
+    {
+     "at": [
+      "1",
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "jighead"
+    }
+   ]
+  },
+  "book:redfish-carolina-crab-rig": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:sheepshead-fiddler-carolina-rig": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "4"
+     ],
+     "use": "shortbait"
+    }
+   ]
+  },
+  "book:snook-jupiter-rig": {
+   "swap": [
+    {
+     "at": [
+      "5"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "6"
+     ],
+     "use": "circlelight"
+    }
+   ]
+  },
+  "book:cobia-live-eel-rig": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:keys-kite-sailfish-giliberti": {
+   "swap": [
+    {
+     "at": [
+      "7"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "8"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:keys-yellowtail-chumline-jighead": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "book:keys-mutton-long-leader-rowley": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro",
+     "type": "fluoro",
+     "label": "Long fluorocarbon leader"
+    }
+   ]
+  },
+  "book:keys-bonefish-shrimp-stanczyk": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "fluoro",
+     "type": "fluoro",
+     "label": "Short fluorocarbon leader"
+    }
+   ],
+   "src": [
+    "fs_inleader"
+   ]
+  },
+  "book:permit-live-crab-wreck-geraghty": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:grand-isle-croaker-trout-freeline": {
+   "same": "This rig is one plain hook tied to the line. That simplicity is why it works, and we found nothing sourced that would improve it."
+  },
+  "book:hatteras-drum-fishfinder-chunk-rig": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "book:bull-red-short-leader-three-way-circle": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "threeway",
+     "size": "130 lb"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "book:carolina-pier-king-trolley-rig": {
+   "swap": [
+    {
+     "at": [
+      "4"
+     ],
+     "use": "titanium7",
+     "label": "7-strand titanium cable",
+     "size": "75 lb"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "treble4x"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "4"
+     ],
+     "type": "knot",
+     "name": "4-turn clinch knot",
+     "notes": "Titanium: no haywire twist. The clinch looks a little loose and still holds. A small crimp works too."
+    }
+   ]
+  },
+  "book:mid-atlantic-cobia-bucktail-sight-cast": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "bucktail"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "altman": {
+   "title": "Florida Sport Fishing: Live baiting for wahoo (Tim Altman)",
+   "url": "https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html"
+  },
+  "fsf_kings": {
+   "title": "Florida Sport Fishing: Snakes to smokers (35 lb titanium kingfish rig)",
+   "url": "https://floridasportfishing.com/snakes-smokers/"
+  },
+  "sws_wire": {
+   "title": "Salt Water Sportsman: Wire leaders for fishing",
+   "url": "https://www.saltwatersportsman.com/?p=53336"
+  },
+  "sws_niti": {
+   "title": "Salt Water Sportsman: Knots for nickel-titanium leaders",
+   "url": "https://www.saltwatersportsman.com/techniques/rigs-and-tips/knots-nickel-titanium-leaders/"
+  },
+  "fs_tippets": {
+   "title": "Florida Sportsman: Prevent break-offs with wire tippets",
+   "url": "https://floridasportsman.com/editorial/prevent-breakoffs-wire-tippets/401120"
+  },
+  "afw_ti": {
+   "title": "AFW Titanium Tooth Proof, sizes",
+   "url": "https://www.cabelas.com/shop/en/american-fishing-wire-titanium-tooth-proof-leader-wire-75-lb-2445728"
+  },
+  "afw_ti_join": {
+   "title": "AFW Titanium Tooth Proof, how to join it",
+   "url": "https://fishermansheadquarters.com/products/afw-titanium-tooth-proof-single-strand-leader-wire-black-oxide"
+  },
+  "k2k": {
+   "title": "Knot 2 Kinky nickel-titanium wire, sizes",
+   "url": "https://tackleexpress.com/products/knot2kinky-nickel-titanium-knottable-leader-wire"
+  },
+  "afw_ti7": {
+   "title": "Sport Fishing: AFW Titanium Surfstrand 1x7",
+   "url": "https://www.sportfishingmag.com/?p=48366"
+  },
+  "bh_kite": {
+   "title": "BlacktipH: Kite fishing for sailfish (50 lb titanium below the swivel)",
+   "url": "https://www.youtube.com/watch?v=tqTH8mNmRWU"
+  },
+  "gp_swivel": {
+   "title": "George Poveromo: Choose the right swivel",
+   "url": "https://georgepoveromo.com/article_2006_choose_the_right_swivel.html"
+  },
+  "ss_swivel": {
+   "title": "Salt Strong: Ball-bearing swivel line twist test",
+   "url": "https://saltstrong.com/articles/ball-bearing-swivel-line-twist-test"
+  },
+  "chart": {
+   "title": "Rig Book sizing charts (swivel and sleeve ratings)",
+   "url": "https://github.com/samhawkins29/Rig-Book/blob/main/data/sizing.json"
+  },
+  "ssw": {
+   "title": "Owner SSW In-Line Circle, sizes",
+   "url": "https://www.fishusa.com/Owner-SSW-In-Line-Circle-Hook/"
+  },
+  "must_demon": {
+   "title": "Mustad Demon Perfect Inline Circle 3X (39950NP), sizes",
+   "url": "https://mustad-fishing.com/products/39950np"
+  },
+  "gama_4x": {
+   "title": "Gamakatsu Octopus Circle 4X inline point, sizes",
+   "url": "https://www.sportsmans.com/fishing-gear-supplies/fishing-terminal-tackle-supplies/hooks/gamakatsu-octopus-circle-4x-straight-eye-inline-point-hook/p/p305079"
+  },
+  "fwc_gear": {
+   "title": "FWC: Recreational gear rules",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/"
+  },
+  "mutu": {
+   "title": "Owner Mutu Light Circle, sizes",
+   "url": "https://www.fishusa.com/Owner-Mutu-Light-Circle-Hook/"
+  },
+  "hoodlum": {
+   "title": "Mustad Hoodlum 4X live bait hook, sizes",
+   "url": "https://mustad-fishing.com/us/products/10827np"
+  },
+  "offshore": {
+   "title": "Owner Offshore Hook, sizes",
+   "url": "https://www.fishusa.com/Owner-Offshore-Hook/"
+  },
+  "gorilla": {
+   "title": "Owner Gorilla Light, sizes",
+   "url": "https://www.fishusa.com/Owner-Gorilla-Light-Hook/"
+  },
+  "st66": {
+   "title": "Owner ST-66 Stinger Treble 4X, sizes",
+   "url": "https://www.tacklewarehouse.com/Owner_Stinger_Treble_Hook_4X_ST-66/descpage-OST4X.html"
+  },
+  "jobu": {
+   "title": "Owner Jobu Big Game Hook, sizes",
+   "url": "https://defender.com/en_us/owner-jobu-big-game-hooks"
+  },
+  "sf_leaders": {
+   "title": "Sport Fishing: How to rig popular offshore leaders",
+   "url": "https://www.sportfishingmag.com/?p=48567"
+  },
+  "its_sword": {
+   "title": "In The Spread: Hooks for swordfish",
+   "url": "https://inthespread.com/blog/hooks-for-swordfish-313"
+  },
+  "its_wahoo": {
+   "title": "In The Spread: Wahoo leader systems",
+   "url": "https://inthespread.com/blog/building-wahoo-leader-systems-for-trolling-and-bait-410"
+  },
+  "tf_wahoo": {
+   "title": "The Fisherman: A wahoo leader system",
+   "url": "https://www.thefisherman.com/article/offshore-a-wahoo-leader-system/"
+  },
+  "tr_weights": {
+   "title": "The Tackle Room: High-speed trolling weights (480 lb cable)",
+   "url": "https://www.thetackleroom.com/products/high-speed-trolling-weights"
+  },
+  "blue": {
+   "title": "Seaguar Blue Label, sizes",
+   "url": "https://www.tacklewarehouse.com/Seaguar_Blue_Label_Fluorocarbon_Leader_Line/descpage-SEAB.html?from=bblst"
+  },
+  "bluewater": {
+   "title": "Grand Slam Bluewater Fluorocarbon, sizes",
+   "url": "https://thetackleroom.com/products/grand-slam-bluewater-fluorocarbon-leader"
+  },
+  "fs_multi": {
+   "title": "Florida Sportsman: Multi-stage leaders",
+   "url": "https://www.floridasportsman.com/editorial/multi-stage-leaders/397136"
+  },
+  "otw_fluoro": {
+   "title": "On The Water: Is fluorocarbon really tougher than mono?",
+   "url": "https://onthewater.com/is-fluorocarbon-leader-really-tougher-than-monofilament"
+  },
+  "fs_inleader": {
+   "title": "Florida Sportsman: Best leaders for inshore fishing",
+   "url": "https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824"
+  },
+  "dd_custom": {
+   "title": "Gulfstream Customs: Deep drop rigs, what to know",
+   "url": "https://endive-arugula-jm36.squarespace.com/blog/deep-drop-rigs-what-you-need-to-know-before-buying"
+  },
+  "spro_combo": {
+   "title": "SPRO Power Swivel Combo (three-way), ratings",
+   "url": "https://www.fishusa.com/SPRO-Power-Swivels-Combo/"
+  },
+  "dancing": {
+   "title": "Owner Dancing Stinger assist hooks, sizes",
+   "url": "https://www.jandh.com/products/owner-dancing-stinger-hooks.html"
+  },
+  "gama520": {
+   "title": "Gamakatsu Assist 520 Ringed, sizes",
+   "url": "https://gamakatsu.com/product/assist-520-ringed/"
+  },
+  "monster": {
+   "title": "Owner Monster Dancing Stinger, sizes",
+   "url": "https://www.campsaver.com/owner-hooks-monster-dancing-stinger-short.html"
+  },
+  "hyper": {
+   "title": "Owner Hyper Wire split rings, ratings",
+   "url": "https://defender.com/en_us/owner-hyper-wire-split-rings"
+  },
+  "solid": {
+   "title": "Owner Unbreakable Solid Rings, ratings",
+   "url": "https://www.tacklewarehouse.com/Owner_Unbreakable_Solid_Rings/descpage-OSR.html"
+  },
+  "cs_rings": {
+   "title": "Carolina Sportsman: Jigging rigs need the best solid rings",
+   "url": "https://www.carolinasportsman.com/?p=117350"
+  },
+  "mm_kite": {
+   "title": "Marlin: Rigging for kite-fishing sailfish",
+   "url": "https://www.marlinmag.com/rig-kite-fishing-sailfish-how-to/"
+  },
+  "bomber": {
+   "title": "Bomber Paradise Popper X-Treme (titanium wire)",
+   "url": "https://www.sportsmans.com/bobbers/bomber-paradise-popper-x-treme-popper/p/p50035"
+  },
+  "fs_sabiki": {
+   "title": "Florida Sportsman: Sabiki sense",
+   "url": "https://www.floridasportsman.com/editorial/sabiki-sense/401301"
+  },
+  "sf_jigheads": {
+   "title": "Sport Fishing: Best saltwater jig heads",
+   "url": "https://www.sportfishingmag.com/top-saltwater-jig-heads/"
+  },
+  "fs_jigs": {
+   "title": "Florida Sportsman: The right jig for inshore fishing",
+   "url": "https://www.floridasportsman.com/editorial/right-jig-inshore-fishing/545815"
+  },
+  "trouteye": {
+   "title": "Z-Man Trout Eye jig head, weights and hook",
+   "url": "https://www.dickssportinggoods.com/p/z-man-trout-eye-jig-head-18zmautrtyjg14zrdlur/18zmautrtyjg14zrdlur"
+  },
+  "spro_buck": {
+   "title": "SPRO Prime Bucktail, weights and hook",
+   "url": "https://www.tackledirect.com/spro-sbtj-3-prime-bucktail-jig.html"
+  },
+  "sf_hooks": {
+   "title": "Sport Fishing: Top hook modifications for lures",
+   "url": "https://www.sportfishingmag.com/top-hook-modifications-for-lures-0/"
+  },
+  "cww_shark": {
+   "title": "Coastal Worldwide: Land-based shark rig",
+   "url": "https://coastal-worldwide.com/blogs/news/shark-fishing-tackle-setup-the-land-based-rig"
+  },
+  "tr_tarpon": {
+   "title": "The Tackle Room: Tarpon fishing guide",
+   "url": "https://thetackleroom.com/blogs/news/tarpon-fishing-guide-how-to-catch-the-silver-king"
+  },
+  "tf_tuna": {
+   "title": "The Fisherman: Offshore rigging perfection (crimps, chafe tubing)",
+   "url": "https://www.thefisherman.com/article/tuna-terminal-offshore-rigging-perfection/"
+  },
+  "fs_surfline": {
+   "title": "Florida Sportsman: Best line for surf rigs",
+   "url": "https://www.floridasportsman.com/editorial/best-fishing-line-for-surf-fishing-bait-rigs/488625"
+  }
+ }
+}
