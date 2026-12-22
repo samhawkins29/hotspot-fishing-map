@@ -1,7 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
-import { fishRulesReady, rulesSheetHTML, closedNow } from './fishrules.js';
+import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initWaterMask } from './watermask.js';
@@ -900,7 +900,9 @@ $('#tm-ramps')?.addEventListener('click', () => {
 // Fish to target now (Tools): every fish in reach of one inlet, best trip first (js/fishrank.js)
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,
-  isClosed: (id, region, month) => closedToKeep(id, region, month),
+  // today's rules for the water the spot is in; when they are too old, the closed-season notes
+  keep: (id, region, inState) => keepAt(id, region, inState) ?? (closureFor(id, region, new Date()) ? 'closed' : 'open'),
+  stale: rulesStale,
   imageLine() {
     const p = sat?.manifest?.products, day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
     const sst = p?.sst_latest?.items?.[0] || p?.sst_blend?.items?.at(-1), chl = p?.chl?.items?.at(-1);

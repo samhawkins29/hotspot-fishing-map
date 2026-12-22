@@ -3,7 +3,7 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
-import { waterRun, runParams, MAX_RUN } from './fishrank-engine.js';
+import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 
 let C = null;          // compiled rules
@@ -465,11 +465,13 @@ function rank(msg) {
       if (!r || !(r.score >= C.minScore)) continue;
       const score = Math.min(100, r.score), total = score - d / s.p.k;
       if (!s.best || total > s.best.total) {
-        s.best = { id: s.sp.id, group: s.sp.group, score, total, run: d, conf: r.conf, lon: lonCol[x], lat: latRow[y],
+        if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+        s.best = { id: s.sp.id, group: s.sp.group, score, total, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
           season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id };
       }
     }
   }
+  for (const { best: b } of sps) if (b) b.shore = shoreNm(depthCell, b.x, b.y);
   postMessage({ type: 'ranked', reqId: msg.reqId, rows: sps.map((s) => s.best).filter(Boolean), ms: Math.round(performance.now() - t0) });
 }
 

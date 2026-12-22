@@ -2,11 +2,14 @@
 //
 // Run: node dev/fishrank-check.mjs [--sat DIR] [--show mayport --month 12]
 //   --sat DIR   folder with manifest.json + .bin files from data/sat/; without it only season, depth and structure count
-//   --show ID   also print the top 20 from that inlet
+//   --show ID   also print the full list, with whose waters each spot is in and whether the fish is open there, from that inlet
 import { readFileSync } from 'node:fs';
 import { GRID, compileRules, packStructures, SEASON_GATE } from '../js/hotspot-engine.js';
-import { waterRun, orderFish, runParams, MAX_RUN } from '../js/fishrank-engine.js';
+import { waterRun, orderFish, watersOf, runParams, MAX_RUN } from '../js/fishrank-engine.js';
 import { INLETS } from '../js/inlets.js';
+// js/fishrules.js loads its file on import; hand it the local copy, dated today so the open/closed values count
+globalThis.fetch = async () => ({ ok: false });
+const { keepAt, closedNow, rulesStatus, setFishRules } = await import('../js/fishrules.js');
 
 const root = new URL('../', import.meta.url);
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
@@ -90,8 +93,31 @@ const xs = wdr.ring.map((p) => p[0]), ys = wdr.ring.map((p) => p[1]);
 const inBox = rank('keywest', 5).filter((r) => r.lon >= Math.min(...xs) && r.lon <= Math.max(...xs) && r.lat >= Math.min(...ys) && r.lat <= Math.max(...ys));
 ok(!inBox.length, 'Key West in May: no pick inside Western Dry Rocks');
 
+const reds = INLETS.map((i) => rank(i.id, 12).find((r) => r.id === 'red_drum')).filter(Boolean);
+ok(reds.length > 20 && reds.every((r) => watersOf(r).inState), `red drum picks are all in state waters (${reds.length} inlets)`);
+
+// open or closed goes by the water the spot is in. A made-up rules file, so real season changes don't break this.
+const place = (coasts, st, fed, label = '') => ({ coasts, label, status_state: st, status_federal: fed });
+const now = new Date(), iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+setFishRules({ checked_date: iso, region_coast: json('data/fish-rules.json').region_coast, species: {
+  split: { places: [place(['atlantic'], 'open', 'open', 'Atlantic State'), place(['atlantic'], 'closed', 'closed', 'Federal')] },
+  fedrow: { places: [place(['gulf'], 'open', 'open')], federal: { gulf: [{ status: 'closed', recreational: 'x' }] } },
+  terms: { places: [place(['atlantic'], 'open', 'open')], federal: { atlantic: [{ status: 'unknown', recreational: 'See (d)' }] } },
+  state: { places: [place(['atlantic'], 'closed', 'open')] },
+  gulfonly: { places: [place(['atlantic'], 'open', 'open'), place(['gulf'], 'closed', 'closed')] },
+} });
+const k = (id, r) => { const w = watersOf(r); return keepAt(id, w.region, w.inState); };
+const ne = (shore) => ({ region: 'NE', lon: -81.2, lat: 30.4, shore }), pan = (shore) => ({ region: 'PAN', lon: -86.5, lat: 30.2, shore });
+ok(k('split', ne(9)) === 'closed' && k('split', ne(2.5)) === 'closed' && k('split', ne(1)) === 'open', 'Atlantic: federal closure counts 9 nm out and near the 3 nm line, not 1 nm out');
+ok(k('fedrow', pan(12)) === 'closed' && k('fedrow', pan(6)) === 'open', 'Gulf: the line is 9 nm');
+ok(k('terms', ne(9)) === 'check' && k('state', ne(12)) === 'closed', 'special federal terms are flagged; a state closure counts offshore too');
+const keys = (lon, lat) => ({ region: 'KEYS', lon, lat, shore: 12 });
+ok(k('gulfonly', keys(-81.8, 24.9)) === 'closed' && k('gulfonly', keys(-81.8, 24.35)) === 'open' && k('gulfonly', keys(-83.1, 24.4)) === 'closed', 'Keys: Gulf rules north of the islands and west of Dry Tortugas, Atlantic rules south');
+ok(closedNow('split', 'NE') === true && rulesStatus('split', 'NE') === 'mixed', 'a separate federal closure shows on the fish card, fish list and Top spots');
+
 const o = orderFish([{ id: 'a', total: 5, season: 1, score: 9 }, { id: 'b', total: 9, season: 0.5, score: 9 }, { id: 'c', total: 9, season: 0.9, score: 9 }], (id) => id === 'c');
 ok(o.open.map((r) => r.id).join() === 'b,a' && o.closed.map((r) => r.id).join() === 'c', 'closed fish are kept out of the main list');
 
-if (args.show) for (const r of rank(args.show, Number(args.month) || new Date().getMonth() + 1).slice(0, 20)) console.log(r.id.padEnd(24), r.group.padEnd(17), String(r.score).padStart(3), `${r.run.toFixed(1)} nm`.padStart(8), r.total.toFixed(1), `season ${r.season}`);
+if (args.show) setFishRules(json('data/fish-rules.json'));
+if (args.show) for (const r of rank(args.show, Number(args.month) || new Date().getMonth() + 1)) console.log(r.id.padEnd(24), r.group.padEnd(17), String(r.score).padStart(3), `${r.run.toFixed(1)} nm`.padStart(8), r.total.toFixed(1), `season ${r.season}`, `${r.shore.toFixed(1)} nm off`, watersOf(r).inState ? 'state' : 'federal', k(r.id, r));
 process.exit(fails ? 1 : 0);

@@ -97,7 +97,11 @@ areas as the map.
   come from Best ramp ([RAMPS.md](RAMPS.md)), so the two tools agree. Ties go to the fish more in season.
 - **Run** is measured by water over the depth grid from the inlet (or its `exit`), so it never crosses land.
 - **Inlet:** the one nearest the middle of the map, or the one picked (saved on the device). Month is always today's.
-- **Closed to keeping today** (daily FWC/NOAA rules, else the closed-season notes) goes in its own fold, not the main list.
+- **Closed to keeping today** goes in its own fold. It is judged for the water the fish's best spot is in (`watersOf`, then
+  `keepAt` in `js/fishrules.js`): state waters end 3 nm out on the Atlantic and 9 nm on the Gulf side. Clearly inside, the
+  state season counts; anywhere else a state or a federal closure closes it. Gulf-side federal water off the Keys goes by
+  Gulf rules. Red drum may never be kept from federal waters, so only state-water spots count for it. When NOAA gives special terms instead of dates (Atlantic red snapper in 2026: declared trips only), the fish
+  stays in the list with a "special rules" warning. Rules more than 3 days old: the sheet says closed fish may be listed.
 - **Sharks, bait and small fish** go in a fold too. The list (`SIDE_FISH` in `js/fishrank.js`) is a judgment call.
 - **Limits:** scores say how well the water suits each fish. They are not catch rates, so comparing two different fish is a
   rough guide. Wind and seas are not in it. With no satellite data, offshore fish can come out of order (sailfish lean on

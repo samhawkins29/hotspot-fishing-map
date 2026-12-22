@@ -56,6 +56,45 @@ export function waterRun(depth, start, capNm = MAX_RUN) {
   return D;
 }
 
+/** Distance in nm from a cell to the nearest land cell, looking out to capNm (returns capNm when none is closer). */
+export function shoreNm(depth, x, y, capNm = 12) {
+  const W = GRID.width, H = GRID.height, dy = GRID.step * 60, dx = dy * Math.cos((GRID.north - y * GRID.step) * Math.PI / 180);
+  const rx = Math.ceil(capNm / dx), ry = Math.ceil(capNm / dy);
+  let best = capNm;
+  for (let j = Math.max(0, y - ry); j <= Math.min(H - 1, y + ry); j++) for (let i = Math.max(0, x - rx); i <= Math.min(W - 1, x + rx); i++) {
+    if (!(depth[j * W + i] > 0)) best = Math.min(best, Math.hypot((i - x) * dx, (j - y) * dy));
+  }
+  return best;
+}
+
+// Line between the Atlantic and Gulf councils' waters along the Keys (US 1, the Marquesas, Dry Tortugas; 50 CFR
+// 600.105), simplified. West of Dry Tortugas is Gulf.
+const KEYS_LINE = [[-80.40, 25.20], [-80.65, 24.90], [-81.10, 24.72], [-81.80, 24.56], [-82.92, 24.61], [-83.0, 24.58]];
+export function keysGulfSide(lon, lat) {
+  if (lon < -83) return true;
+  for (let k = 1; k < KEYS_LINE.length; k++) {
+    const [x1, y1] = KEYS_LINE[k - 1], [x2, y2] = KEYS_LINE[k];
+    if (lon <= x1 && lon >= x2) return lat > y1 + (y2 - y1) * (lon - x1) / (x2 - x1);
+  }
+  return false; // east of Key Largo
+}
+
+const GULF = new Set(['SW', 'BIGBEND', 'PAN']);
+/**
+ * Whose rules a pick falls under: { region, inState }. State waters end 3 nm out on the Atlantic and 9 nm on the
+ * Gulf side. The land edge here is good to about half a mile, so inState is only true a mile or more inside the line.
+ * Gulf-side federal water off the Keys goes by Gulf rules ('SW'); Keys state waters keep the Keys' own.
+ */
+export function watersOf({ region, lon, lat, shore }) {
+  const gulf = GULF.has(region) || (region === 'KEYS' && keysGulfSide(lon, lat));
+  const inState = shore < (gulf ? 9 : 3) - 1;
+  return { region: region === 'KEYS' && gulf && !inState ? 'SW' : region, inState };
+}
+
+// Never kept from federal waters, whatever the season, though FWC's page only gives the state season: red drum
+// (Gulf 50 CFR 622.92, Atlantic 50 CFR 697.7). Only spots clearly in state waters count for them.
+export const STATE_WATERS_ONLY = new Set(['red_drum']);
+
 /**
  * Order the fish. rows: [{ id, total, score, season, ... }] from the worker; closed(id) -> true when keeping
  * that fish is closed today. Returns { open, closed }, best trip first; ties go to the fish more in season.

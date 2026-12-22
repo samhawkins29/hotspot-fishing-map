@@ -13,6 +13,9 @@ export const fishRulesReady = fetch('data/fish-rules.json')
   .catch(() => null);
 
 export function fishRulesData() { return data; }
+export function setFishRules(d) { data = d; } // dev checks
+/** Days since the rules were checked when that is too old to say open or closed (Infinity = none saved), else 0. */
+export function rulesStale() { const a = ageDays(); return a > STALE_DAYS ? a : 0; }
 
 function ageDays() {
   if (!data?.checked_date) return Infinity;
@@ -101,7 +104,30 @@ export function closedNow(id, region) {
   if (!rec) return null;
   const p = placesFor(rec, region).main[0];
   if (!p) return null;
-  return p.status_state === 'closed' || p.status_federal === 'closed';
+  // a separate federal block (the tilefish) counts too: those fish live far outside state waters
+  return p.status_state === 'closed' || p.status_federal === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed');
+}
+
+const isFed = (p) => /^federal/i.test(p.label);
+const fedBlocks = (rec, region) => { const c = data.region_coast?.[region]?.coast; return c ? (rec.places || []).filter((p) => isFed(p) && p.coasts.includes(c)) : []; };
+
+/**
+ * May this fish be kept at one spot today? 'closed' | 'check' (NOAA has special terms: read them first) | 'open' |
+ * null (stale or no rules). inState = the spot is clearly inside state waters. Anywhere else a closure on either
+ * side counts, because a boat in federal waters comes home through state waters.
+ */
+export function keepAt(id, region, inState) {
+  if (!data || ageDays() > STALE_DAYS) return null;
+  const rec = data.species?.[id];
+  if (!rec) return null;
+  const { main, coast } = placesFor(rec, region);
+  const p = main[0];
+  if (p?.status_state === 'closed') return 'closed';
+  const noaa = coast ? rec.federal?.[coast] || [] : [];
+  if (!inState && (p?.status_federal === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed') || noaa.some((n) => n.status === 'closed'))) return 'closed';
+  // NOAA's table gives words instead of dates (red snapper: declared trips only), or a quota can shut it any day (bluefin)
+  if ((!inState && noaa.some((n) => n.status === 'unknown' && n.recreational)) || /closes when/i.test(rec.hms?.bag || '')) return 'check';
+  return 'open';
 }
 
 // Today's open/closed in one word, using the same badges as rulesBlock: 'open', 'closed', 'mixed'
@@ -115,7 +141,7 @@ export function rulesStatus(id, region) {
   if (!p) return null;
   const st = [p.status_state, p.status_federal];
   const fed = coast ? (rec.federal?.[coast] || [])[0] : null;
-  if (fed?.status === 'closed') st[1] = 'closed';
+  if (fed?.status === 'closed' || fedBlocks(rec, region).some((b) => b.status_federal === 'closed')) st[1] = 'closed';
   if (st.every((x) => x === 'closed')) return 'closed';
   if (st.every((x) => x === 'open')) return 'open';
   return st.some((x) => x === 'closed' || x === 'open') ? 'mixed' : null;

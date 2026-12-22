@@ -1,15 +1,16 @@
 // Fish to target now (Tools > Fish to target now): every fish in reach of one inlet, best trip first,
 // using the same scores as the hot spot map. Works offline (all data is already on the device).
 //
-// initFishRank({ map, hotspots, ready, isClosed(id, region, month), imageLine(), onShow(pick) }) -> { open(), close() }
+// initFishRank({ map, hotspots, ready, keep(id, region, inState), stale(), imageLine(), onShow(pick) }) -> { open(), close() }
 //   ready: promise that settles when today's fishing rules have loaded
-//   isClosed -> true when keeping that fish is closed (app.js closedToKeep: daily rules, then the season notes)
+//   keep -> 'closed' | 'check' | 'open' for the water the fish's best spot is in (state or federal, Atlantic or Gulf)
+//   stale -> days since the rules on this device were checked, when too old to trust, else 0
 //   imageLine -> "Water temp from Dec 22, water color from Dec 20." or ''
 //   onShow -> put the fish and the spot on the map (js/ramps.js showTrip)
 //
 // Scoring: rank() in js/hotspot-worker.js and js/fishrank-engine.js. See docs/SCORING.md.
 import { INLETS } from './inlets.js';
-import { orderFish } from './fishrank-engine.js';
+import { orderFish, watersOf } from './fishrank-engine.js';
 import { seasonPillHTML } from './hotspots.js';
 import { placeName } from './ramps.js';
 import { distanceNM } from './geo.js';
@@ -32,7 +33,7 @@ export function nearestInlet(lat, lon) {
   return best;
 }
 
-export function initFishRank({ map, hotspots, ready, isClosed, imageLine = () => '', onShow }) {
+export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imageLine = () => '', onShow }) {
   let from = (() => { try { return localStorage.getItem(FROM_KEY) || ''; } catch { return ''; } })(); // '' = nearest to the map
   let kind = 'all', more = false, busy = false, err = '', result = null, seq = 0;
 
@@ -51,7 +52,7 @@ export function initFishRank({ map, hotspots, ready, isClosed, imageLine = () =>
     const runTxt = r.run < 1 ? 'right by the inlet' : `${Math.round(r.run)} nm run`;
     return `<li><button type="button" class="fk-row" data-fish="${esc(r.id)}"><b class="rp-rank">${n}</b>
       <span class="fk-main"><b>${esc(hs.speciesName(r.id).replace(/\s*\(.*\)$/, ''))}</b> ${seasonPillHTML(r.season, hs.peakOf(r.id, r.lon, r.lat))}
-      <small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small></span>
+      ${result.keep.get(r.id) === 'check' ? '<span class="fk-check">⚠ Special rules: check FWC and NOAA before you keep one</span>' : ''}<small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small></span>
       <span class="fk-score">${r.score}<small>/100</small></span></button></li>`;
   }
   const list = (rows, start = 1) => `<ol class="fk-list" start="${start}">${rows.map((r, i) => row(r, start + i)).join('')}</ol>`;
@@ -63,13 +64,15 @@ export function initFishRank({ map, hotspots, ready, isClosed, imageLine = () =>
     if (err) return `<p class="warn">${esc(err)}</p>`;
     if (!result) return '';
     const rows = result.rows.filter((r) => kind === 'all' || r.group === kind);
-    const { open: openFish, closed } = orderFish(rows, (id) => result.closed.has(id));
+    const { open: openFish, closed } = orderFish(rows, (id) => result.keep.get(id) === 'closed');
     const main = openFish.filter((r) => !SIDE_FISH.has(r.id)), side = openFish.filter((r) => SIDE_FISH.has(r.id));
     const cut = more ? main : main.slice(0, FIRST);
-    let h = main.length ? list(cut)
-      : `<p class="rp-none">No ${kind === 'all' ? '' : `${esc(KINDS.find((k) => k[0] === kind)[1].toLowerCase())} `}fish scores in reach of ${esc(short(result.from))} today. Try another kind or another inlet.</p>`;
+    const old = stale();
+    const warn = old ? `<p class="warn">${Number.isFinite(old) ? `The fishing rules on this device are ${old} days old` : 'No fishing rules are saved on this device'}, so fish that are closed may be in this list. Check the FWC Fish Rules app.</p>` : '';
+    let h = warn + (main.length ? list(cut)
+      : `<p class="rp-none">No ${kind === 'all' ? '' : `${esc(KINDS.find((k) => k[0] === kind)[1].toLowerCase())} `}fish scores in reach of ${esc(short(result.from))} today. Try another kind or another inlet.</p>`);
     if (main.length > cut.length) h += `<button type="button" class="rp-btn fk-more">Show ${main.length - cut.length} more</button>`;
-    h += fold('Closed to keeping now: release only', 'Good water for them, but harvest is closed today.', closed.filter((r) => !SIDE_FISH.has(r.id)));
+    h += fold('Closed to keeping now: release only', 'Good water for them, but harvest is closed today where their best spot is.', closed.filter((r) => !SIDE_FISH.has(r.id)));
     h += fold('Sharks, bait and small fish', 'Around too, but few people plan a trip for them.', side);
     return h;
   }
@@ -100,7 +103,7 @@ export function initFishRank({ map, hotspots, ready, isClosed, imageLine = () =>
       if (!hs) throw new Error('hot spots not loaded');
       const [rows] = await Promise.all([hs.rankFish(start.exit || start, month), ready]);
       if (my !== seq) return;
-      result = { from: start, rows, closed: new Set(rows.filter((r) => isClosed(r.id, r.region, month)).map((r) => r.id)) };
+      result = { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, w.region, w.inState)]; })) };
     } catch (e) {
       if (my !== seq) return;
       console.warn('fish ranking', e);
