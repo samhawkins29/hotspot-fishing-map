@@ -252,7 +252,7 @@ export async function initHotspots(map, opts = {}) {
     const shown = res.results.filter((r) => r.score >= C.minScore || r.gateLethal < 1 || r.coldStress).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
     const closedNote = res.closed?.ids.length
-      ? `<p class="hs-warn"><strong>Closed area: ${esc(res.closed.name)}.</strong> ${esc(res.closed.text)} Closed here for: ${esc(res.closed.ids.map((id) => C.byId[id]?.common || id).join(', '))}. <span class="hs-small">(${esc(res.closed.cite)}; check NOAA Fisheries before fishing near the line.)</span></p>`
+      ? `<p class="hs-warn"><strong>Closed area: ${esc(res.closed.name)}.</strong> ${esc(res.closed.text)} Closed here for: ${esc(res.closed.ids.map((id) => C.byId[id]?.common || id).join(', '))}. <span class="hs-small">(${esc(res.closed.cite)}; check ${/^FWC/.test(res.closed.cite) ? 'FWC' : 'NOAA Fisheries'} before fishing near the line.)</span></p>`
       : '';
     if (!shown.length && !info.length && !closedNote) return null;
     let h = '<div class="hs">' + closedNote;

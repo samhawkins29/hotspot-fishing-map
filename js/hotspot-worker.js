@@ -3,7 +3,7 @@ import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
-import { compileClosedAreas, areaIndexAt, areaCloses, areaClosesAllYear } from './closed-areas.js';
+import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
@@ -329,14 +329,15 @@ function envAt(i, x, y, env) {
   return env;
 }
 
-// reefs inside a closed area that closes this fish all year (e.g. a Keys sanctuary
-// preservation area) are not candidates, so they neither lift nearby water nor get a ring
-function structIdx(sp) {
-  if (!structCache.has(sp.id)) {
-    const skip = areaStruct ? (i) => areaStruct[i] >= 0 && areaClosesAllYear(CA, areaStruct[i], sp.id) : null;
-    structCache.set(sp.id, buildStructIndex(C, sp, S, skip));
-  }
-  return structCache.get(sp.id);
+// reefs inside a closed area that closes this fish this month (a Keys sanctuary preservation area
+// all year, Western Dry Rocks Apr-Jul) are not candidates, so they neither lift nearby water nor get
+// a ring. Cached per fish and set of areas shut, so a month change only rebuilds what differs.
+function structIdx(sp, month) {
+  const shut = new Set();
+  if (CA) CA.areas.forEach((_, k) => { if (areaCloses(CA, k, sp.id, month)) shut.add(k); });
+  const key = `${sp.id}|${[...shut].join(',')}`;
+  if (!structCache.has(key)) structCache.set(key, buildStructIndex(C, sp, S, areaStruct ? (i) => shut.has(areaStruct[i]) : null));
+  return structCache.get(key);
 }
 
 function score(msg) {
@@ -346,7 +347,7 @@ function score(msg) {
   const out = new Uint8Array(n), conf = new Uint8Array(n), best = new Uint8Array(n).fill(255);
   const fine = new Uint16Array(n); // unrounded score x100 (+ tie-break) for ordering Top spots
   const env = {};
-  const idxs = sps.map(structIdx);
+  const idxs = sps.map((sp) => structIdx(sp, msg.month));
   // closedBy[s][k]: species s may not be fished in closed area k this month -> score stays 0
   const closedBy = sps.map((sp) => (CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : []));
   for (let y = 0; y < GRID.height; y++) {
@@ -398,7 +399,7 @@ function snap(msg) {
       if (!sp || sp.infoOnly || !(sp.w.struct > 0)) continue;
       const k = areaCell[i];
       if (k >= 0 && areaCloses(CA, k, id, msg.month)) continue;
-      const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
+      const r = evalCell(C, sp, env, msg.month, structIdx(sp, msg.month), S, true);
       if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM) continue;
       // the reef itself must be open to this fish this month (seasonal closures included)
       const kr = areaStruct[r.structBest];
@@ -431,7 +432,7 @@ function explain(msg) {
     const sp = C.byId[id];
     if (!sp) continue;
     if (closed && areaCloses(CA, k, id, msg.month)) { closed.ids.push(id); continue; }
-    const r = evalCell(C, sp, env, msg.month, structIdx(sp), S, true);
+    const r = evalCell(C, sp, env, msg.month, structIdx(sp, msg.month), S, true);
     if (r) results.push({ id, ...r, structName: r.structBest >= 0 ? S.names?.[r.structBest] || '' : '' });
   }
   results.sort((a, b) => b.score - a.score);

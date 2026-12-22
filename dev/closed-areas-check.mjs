@@ -126,5 +126,35 @@ check('closed-area map labels come from each area\'s months', areaLabel(areas.ar
 // Madison-Swanson / Steamboat Lumps: no trolling window since Aug 20, 2021 (86 FR 38418)
 check('king mackerel inside Steamboat Lumps = 0 in July too (no summer trolling exception)', maxIn('steamboat_lumps', 'king_mackerel', 7) === 0, maxIn('steamboat_lumps', 'king_mackerel', 7));
 
+// ---- FWC seasonal closures: every fish, only in the closed months; corner points as FWC lists them
+const FWC = [
+  ['western_dry_rocks', [4, 5, 6, 7], [[24, 26.217, 81, 57.007], [24, 25.676, 81, 57.002], [24, 25.686, 81, 55.489], [24, 26.227, 81, 55.493]]],
+  ['biscayne_bonefish', [3, 4, 5], [[25, 27.895, 80, 8.8], [25, 27.588, 80, 7.395], [25, 26.62, 80, 7.687], [25, 26.922, 80, 9.1]]],
+];
+const allIds = rules.species.filter((s) => !s.infoOnly && !s.info_only).map((s) => s.id);
+for (const [id, months, pts] of FWC) {
+  const a = areas.areas.find((x) => x.id === id), k = kIdx(id);
+  check(`${id}: corners match FWC, cites the rule and its FWC page`, a && a.ring.length === 5 && pts.every(([d1, m1, d2, m2], i) => Math.abs(a.ring[i][1] - d1 - m1 / 60) < 2e-6 && Math.abs(-a.ring[i][0] - d2 - m2 / 60) < 2e-6) && /68B-/.test(a.cite) && /myfwc\.com/.test(a.source), a?.cite);
+  const lon = a.ring.slice(0, 4).reduce((t, p) => t + p[0], 0) / 4, lat = a.ring.slice(0, 4).reduce((t, p) => t + p[1], 0) / 4;
+  const by = {};
+  let ringed = 0, openMax = 0, shutMax = 0;
+  for (let m = 1; m <= 12; m++) {
+    const r = send({ type: 'explain', lon, lat, ids: allIds, month: m });
+    by[m] = r.closed?.ids.length || 0;
+    if (months.includes(m)) by[m] = by[m] > 50 && r.results.length === 0 ? 'shut' : 'LEAK';
+    const s = send({ type: 'score', ids: ['mutton_snapper', 'gray_snapper', 'permit', 'bonefish', 'yellowtail_snapper'].filter((x) => allIds.includes(x)), month: m });
+    let mx = 0;
+    const [w, so, e, n] = CA.areas[k].bbox;
+    for (let y = Math.floor((GRID.north - n) / GRID.step); y <= Math.ceil((GRID.north - so) / GRID.step); y++)
+      for (let x = Math.floor((w - GRID.west) / GRID.step); x <= Math.ceil((e - GRID.west) / GRID.step); x++)
+        if (areaIndexAt(CA, GRID.west + x * GRID.step, GRID.north - y * GRID.step) === k) mx = Math.max(mx, s.score[y * W + x]);
+    if (months.includes(m)) { shutMax = Math.max(shutMax, mx); for (let j = 0; j < S.n; j++) if (s.ring[j] > 0 && areaIndexAt(CA, S.lon[j], S.lat[j]) === k) ringed++; } else openMax = Math.max(openMax, mx);
+  }
+  check(`${id}: a tap closes every fish in months ${months.join(',')} and none in the others`, Object.entries(by).every(([m, v]) => v === (months.includes(+m) ? 'shut' : 0)), JSON.stringify(by));
+  check(`${id}: no score or ring inside while closed`, shutMax === 0 && ringed === 0, `max ${shutMax}, ${ringed} rings`);
+  check(`${id}: still scores in the open months`, openMax > 0, openMax);
+}
+check('map labels show the closed months', areaLabel(areas.areas.find((a) => a.id === 'western_dry_rocks')) === 'Western Dry Rocks (Apr-Jul)' && areaLabel(areas.areas.find((a) => a.id === 'biscayne_bonefish')) === 'Biscayne NP bonefish area (Mar-May)', '');
+
 if (fail) { console.log(`${fail} failed`); process.exit(1); }
 console.log('all closed-area checks passed');
