@@ -253,6 +253,24 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     banner.innerHTML = `<span>Launch at ${esc(r.name)}${c.spot ? `, ${Math.round(c.run)} nm to ${c.score}/100 water. Tap the ring for why.` : ''}</span><button type="button" class="vw-undo rp-clear">Clear</button>`;
     banner.hidden = false;
   }
+  // Fish to target now (js/fishrank.js): the same markers and Clear banner, from an inlet instead of a ramp
+  async function showTrip({ id, from, lon, lat, score, run: nm }) {
+    const hs = hotspots();
+    close();
+    await showFish(id);
+    ensureLayers();
+    // put the ring on the reef or wreck behind the score, as Top spots does
+    const reef = (await hs.snapSpots([{ lon, lat, fishId: id }]).catch(() => []))[0];
+    const at = reef ? [reef.lon, reef.lat] : [lon, lat];
+    const name = hs.speciesName(id).replace(/\s*\(.*\)$/, ''), port = from.name.replace(/\s*\(.*\)$/, '');
+    map.getSource(SRC).setData({ type: 'FeatureCollection', features: [
+      { type: 'Feature', properties: { k: 'ramp', label: port }, geometry: { type: 'Point', coordinates: [from.lon, from.lat] } },
+      { type: 'Feature', properties: { k: 'spot', label: `${name} ${score}/100` }, geometry: { type: 'Point', coordinates: at } },
+    ] });
+    map.fitBounds([[Math.min(from.lon, at[0]), Math.min(from.lat, at[1])], [Math.max(from.lon, at[0]), Math.max(from.lat, at[1])]], { padding: 90, maxZoom: 12, duration: 800 });
+    banner.innerHTML = `<span>${esc(name)}: ${score}/100 water, ${nm < 1 ? 'right by' : `${Math.round(nm)} nm from`} ${esc(port)}${reef?.name ? ` at ${esc(reef.name)}` : ''}. Tap the ring for why.</span><button type="button" class="vw-undo rp-clear">Clear</button>`;
+    banner.hidden = false;
+  }
   banner.addEventListener('click', (e) => { if (e.target.closest('.rp-clear')) clearMap(); });
 
   sheet.addEventListener('click', (e) => {
@@ -287,5 +305,5 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
 
   function open() { banner.hidden = true; render(); sheet.hidden = false; load().catch(() => {}); }
   function close() { sheet.hidden = true; }
-  return { open, close, toggle() { sheet.hidden ? open() : close(); }, clearMap, get result() { return result; } };
+  return { open, close, toggle() { sheet.hidden ? open() : close(); }, showTrip, clearMap, get result() { return result; } };
 }
