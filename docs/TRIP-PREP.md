@@ -111,6 +111,14 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   last hook or jig. A Rig Book rig that names its bait only in a hook's label ("Circle hook + live crab", or a
   live-bait stinger rig) gets that bait drawn too (`impliedBait()` in js/rig-art.js). Head assist hooks hang beside
   the jig below them. `dev/rig-art-check.mjs` fails if a bait isn't drawn on its hook.
+- **Joints read as joins.** A knot or crimp row is labeled by `jointWords()` ("attached with haywire twist",
+  "crimped"); names that already say how the pieces join ("Hooked through the nose", "Threaded on") stay as written.
+  The knot symbol sits at the bottom of its joint row and the part below is pulled up to touch it.
+- **Cut list.** Under each drawing, `cutList()` lists every piece of line or wire below the main line: cut length =
+  the finished `length` from the sources (data holds finished lengths only, as the source words them) plus the tag
+  each end's knot guide gives (haywire, uni, palomar, non-slip loop, uni-to-uni, no-name 6 in; Albright, PR 10 in).
+  Crimps, clinch, snell and others with no number say "a little". Threaded, sliding and clip joints add nothing.
+  No source length: "Length not given by this rig's sources". Never fill a length without a source.
 - **The text** lives in `data/rig-parts.json`: one entry per part type with variants picked from the part's label
   (an egg sinker, pyramid or bank sinker; a circle, J, treble or stinger hook; a jig head, bucktail or slow pitch jig;
   skirted lure, plug, tube...), plus knots, crimps, loops and clips and named knots (Bimini, FG, uni, Palomar,

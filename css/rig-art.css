@@ -68,6 +68,7 @@ path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
 .ra-ls { fill: var(--ra-sub); font-size: 12px; font-weight: var(--weight-body, 400); }
 .ra-jt { fill: var(--ra-sub); font-size: 11px; font-style: italic; paint-order: stroke; stroke: var(--ra-bg); stroke-width: 3px; stroke-linejoin: round; }
 .ra-under * { stroke-linejoin: round; }
+.ra-solid-ring { stroke: var(--ra-metal); stroke-width: 3; }
 .ra-ghost { fill: none; stroke: var(--ra-sub); stroke-width: 1.4; stroke-dasharray: 3 3; }
 
 /* taps */
@@ -134,3 +135,10 @@ path.ra-bait[fill="none"] { fill: none; stroke: var(--ra-bait); }
   .ra-hint, .ra-card, .ra-size select { display: none !important; }
   .ra-svg { max-width: 60mm; border: none; background: none; }
 }
+
+/* Cut list under each drawing */
+.ra-cut { margin-top: 10px; max-width: 460px; background: var(--ra-bg); border: var(--border-w, 1px) solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.ra-cut summary { font-weight: 600; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.ra-cut ol { margin: 4px 0 6px; padding-left: 22px; }
+.ra-cut li { margin: 6px 0; line-height: 1.4; }
+.ra-cut-none { color: var(--ra-sub); font-style: italic; }

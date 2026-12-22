@@ -160,11 +160,17 @@ function drawOk(rig, at) {
   // the bait is drawn on its hooks, never hanging below them on its own
   const hasBait = implied || rig.parts.some((p) => p.type === 'bait');
   if (hasBait && /<g class="ra-under"><\/g>/.test(html)) fail(`${at}: bait is not drawn on its hook`);
+  // a cut list: every piece below the main line gets a line, with a length from the sources or a plain "not given"
+  const pieces = rig.parts.filter((p, i) => ['braid', 'mono', 'fluoro', 'wire', 'lead-core'].includes(p.type) && !(i === 0 && /main|backing|spool/i.test(p.label || ''))).length;
+  if (pieces && !/class="ra-cut"/.test(html)) fail(`${at}: no cut list`);
+  if (/NaN|undefined/.test((html.match(/<details class="ra-cut"[\s\S]*?<\/details>/) || [''])[0])) fail(`${at}: cut list has a bad number`);
+  noLength += (html.match(/Length not given/g) || []).length;
+  pieceCount += (html.match(/<li><b>/g) || []).length;
   const got = (html.match(/class="ra-hit[ "]/g) || []).length;
   if (got !== want) fail(`${at}: ${got} tap targets, expected ${want}`);
 }
 
-let drawn = 0;
+let drawn = 0, noLength = 0, pieceCount = 0;
 for (const [id, r] of Object.entries(tackle.rigs)) {
   const sets = r.sizes?.length ? r.sizes.map((s) => [s.id, s.art, s.parts]) : [[null, r.art, r.parts]];
   for (const [sid, art, text] of sets) {
@@ -287,6 +293,7 @@ console.log(`knots: ${knotsData.knots.length} guides; ${joints} joints, ${tieNam
 
 const types = new Set([...Object.values(tackle.rigs).flatMap((r) => (r.sizes?.length ? r.sizes.map((s) => s.art) : [r.art])), ...book.rigs].flatMap((a) => allParts(a).map((p) => p.type)));
 console.log(`rig art: ${drawn} drawings checked (${Object.keys(tackle.rigs).length} trip prep rigs incl. size sets, ${book.rigs.length} Rig Book rigs, ${bookSets} Rig Book size sets), ${types.size} part types, ${Object.keys(parts.types).length} explained`);
+console.log(`cut lists: ${pieceCount} pieces of line or wire, ${noLength} with no length in their sources`);
 if (warns) console.log(`${warns} Rig Book mismatch(es) to fix in the Rig Book (shown as drawn; not failures here)`);
 if (fails) { console.log(`${fails} problem(s)`); process.exit(1); }
 console.log('rig art: all checks passed');
