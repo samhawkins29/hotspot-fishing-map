@@ -31,6 +31,7 @@ import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
 import { initFishRank } from './fishrank.js';
+import { initTideTable } from './tidetable.js';
 import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
@@ -969,6 +970,10 @@ const fishRank = initFishRank({
 });
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
+// Tides and solunar (Tools): tide table, tide curve, moon and feeding times, two weeks ahead (js/tidetable.js)
+const tideTable = initTideTable({ map, getMyPosition: () => myPosition, gpsOn: () => watchId !== null });
+$('#tm-tides')?.addEventListener('click', () => openTrip(tideTable));
+
 // Before you go (Tools): boat checklist and float plan. Both are sheets beside the rail, saved on the device.
 const floatPlan = initFloatPlan({
   map,
@@ -984,7 +989,7 @@ const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of O
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-tripSheets = [fishRank, floatPlan, checklist, tripPrep, guides, offline, install];
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, guides, offline, install];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1213,6 +1218,7 @@ initCards({
     shut('views-sheet', () => views.close());
     shut('ramps-sheet', () => ramps.close());
     shut('fishrank-sheet', () => fishRank.close());
+    shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
     shut('guides-sheet', () => guides.close());
     shut('checklist-sheet', () => checklist.close());
@@ -1478,6 +1484,7 @@ onWater = initOnWater({
   holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
   getManifest: () => sat?.manifest || null,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); togglePanel('info-sheet', false); },
+  openTides: () => openTrip(tideTable),
   onChange: syncQuick,
   safetyShown,
 });
