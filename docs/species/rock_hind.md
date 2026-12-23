@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** A small grouper of rocky and coral reef and hard bottom, mostly shallower than about 200 ft, found on both Florida coasts. Fish rock piles, ledges and reef edges. There is almost no Florida-specific science on it.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: diver counts of good-sized fish; held-back rank 0.65 -> 0.67. [tools/reef_survey_2026_12/README.md]
 - Rocky reef, coral reef and hard bottom at about 7-330 ft (2-100 m), mostly shallower than about 200 ft (60 m) [heemstra1993, not verified this round].
 - Common on Gulf banks such as the Flower Garden Banks [heemstra1993, not verified].
 
@@ -73,6 +74,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 10 / 30-180 / 330; confidence low |
+| Depth in KEYS | 10 / 70-180 / 330 |
 | Water temp °F (min / best / max) | 62.1 / 70-84.9 / 89.1; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers rock, ledge, hardbottom_polygon, coral_reef, patch_reef, reef_modules; reach 0.5 nm |
@@ -125,11 +127,12 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 
 **Rules note:** Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one.
 
-**Rules-file sources:** `heemstra1993`; [fwc_regs](https://myfwc.com/fishing/saltwater/recreational/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md)
+**Rules-file sources:** `heemstra1993`; [fwc_regs](https://myfwc.com/fishing/saltwater/recreational/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md); [rvc_keys](https://obis-open-data.s3.amazonaws.com/index.html)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
 
 ## Where the data lives
 

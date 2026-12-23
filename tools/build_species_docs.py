@@ -98,6 +98,25 @@ for _sid, _txt in _UNI.items():
 # "Uncommon here" review, 2026-12-21 (PR 75): raised only where a public source backs a regular catch.
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-21", 75, "open", "SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate."))
 MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-21", 75, "open", "ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate."))
+# Reef survey round, 2026-12-22: tools/reef_survey_2026_12/ (method, results, limits in its README).
+_REEF = {
+    "black_sea_bass": "NE best depth 45-160 -> 45-70 ft (15-300). Why: SERFS traps caught them on most sets at 60-75 ft but under 10% of sets at 135-180 ft; on held-back 2021-22 sites the rank went 0.57 -> 0.87.",
+    "red_porgy": "NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.",
+    "tomtate": "NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.",
+    "sand_perch": "NE best 20-105 ft, none past 180 ft (was 20-120, 260). Why: SERFS traps caught none past 180 ft.",
+    "vermilion_snapper": "ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).",
+    "gray_triggerfish": "ECF best 70-220 -> 60-135 ft; Keys from 5 ft, best from 30 ft (was hidden under 40 ft). Why: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid.",
+    "bank_sea_bass": "ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).",
+    "scamp": "NE + ECF best 130-280 -> 160-330 ft (takes over the scamp part of PR 22). Why: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish.",
+    "snowy_grouper": "NE shown from 230 ft (was 300). Why: SERFS traps catch some at 235-300 ft on the shelf edge. Best depth unchanged.",
+    "mutton_snapper": "Keys best 30-120 -> 60-120 ft. Why: diver counts of fish over 40 cm; held-back rank 0.46 -> 0.52.",
+    "lane_snapper": "Keys best 20-130 -> 60-130 ft. Why: diver counts of fish over 20 cm; held-back rank 0.54 -> 0.60.",
+    "rock_hind": "Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.",
+    "red_grouper": "Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Tested afterwards on NOAA Gulf camera counts per 10-minute square: match 0.23 -> 0.33 in May, 0.31 -> 0.34 in August.",
+    "red_snapper": "No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip).",
+}
+for _sid, _txt in _REEF.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 
@@ -502,7 +521,7 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
         evs = re.search(r"evidence_strength: (\w+)", open(os.path.join(sum_dir, sid + ".md")).read()) if ctx["has_summary"](sid) else None
-        open_prs = sorted({c[1] for c in MANUAL_CHANGES.get(sid, []) if c[2] == "open"})
+        open_prs = sorted({c[1] for c in MANUAL_CHANGES.get(sid, []) if c[2] == "open"}, key=str)
         index_rows.append((GROUP_LABEL.get(sp.get("group"), sp.get("group")), sp.get("common_name", sid), sid,
                            sp.get("overall_confidence", "-"), evs.group(1) if evs else "-",
                            "yes" if sid in inshore else "", "yes" if is_trolled(sp) else "",

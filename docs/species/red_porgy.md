@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Red porgy live on live bottom, rocky outcrops and ledges on the Atlantic shelf. On SE US video they are one of the most common reef fish (41% of videos), and they lean deeper [bacheler2016]. They range from about 59 to 919 ft [safmc2018rp]. The best mid-shelf band is an estimate.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish. [tools/reef_survey_2026_12/README.md]
 - Atlantic: 59-919 ft (18-280 m), on live bottom (rocky outcrops, ledges) [safmc2018rp, citing Manooch & Hassler 1978].
 - SE US video: "mainly deeper". Substrate highly significant and 36% of deviance explained [bacheler2016].
 - Sampled from Cape Fear NC to Cape Canaveral (Roumillat & Waltz 1993, via safmc2018rp).
@@ -61,6 +62,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 60 / 100-300 / 500; confidence low |
+| Depth in NE | 100 / 150-300 / 500 |
+| Depth in ECF | 100 / 165-300 / 500 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.45, struct 0.5 |
 | Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, concrete, vessel, charted_wreck, unverified_reef_site; reach 0.75 nm; relief none |
@@ -108,12 +111,13 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** No good source for depth or habitat; these are best guesses.
 
-**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [safmc2018rp](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf)
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [safmc2018rp](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [bacheler2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.
 
 ## Where the data lives
 
