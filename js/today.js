@@ -44,7 +44,7 @@ function buoyNow(wind, lat, lon, now = Date.now()) {
   return { windKt: w?.wspd_kt ?? null, gustKt: w?.gst_kt ?? null, seasFt: v?.wvht_ft ?? null };
 }
 
-export function initToday({ map, getManifest = () => null, getMyPosition = () => null, gpsOn = () => false }) {
+export function initToday({ map, getManifest = () => null, getMyPosition = () => null, gpsOn = () => false, openTides = null }) {
   const sheet = document.createElement('section');
   sheet.id = 'today-sheet';
   sheet.className = 'sheet onw-sheet today-sheet';
@@ -115,6 +115,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
       rows.push(['Water temp', `Newest satellite reading ${hrs < 48 ? `${Math.round(hrs)} h` : `${Math.round(hrs / 24)} days`} old.`]);
     } else rows.push(['Water temp', online ? 'No satellite reading yet.' : `No satellite reading saved. ${NO_SIGNAL}`]);
     h += `<dl class="kv td-kv">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    if (openTides) h += '<button type="button" class="td-fold" data-act="tides">▸ Tide table and solunar times</button>';
     // adjust
     h += `<button type="button" class="td-fold" data-act="adjust" aria-expanded="${adjustOpen}">${adjustOpen ? '▾' : '▸'} Adjust the go numbers for your boat</button>`;
     if (adjustOpen) {
@@ -146,6 +147,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
     if (act === 'close') close();
+    else if (act === 'tides') { close(); openTides(); }
     else if (act === 'adjust') { adjustOpen = !adjustOpen; render(); }
     else if (act === 'text') { textOpen = !textOpen; render(); }
     else if (act === 'seas-') setLimit('goSeas', -1);
