@@ -118,7 +118,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.0} -> {'sst': 0, 'front': 0, 'chl': 0, 'depth': 0.72, 'struct': 0, 'slope': 0.28}; depth {'min': 400, 'opt_min': 575, 'opt_max': 730, 'max': 1000} -> {'min': 300, 'opt_min': 450, 'opt_max': 800, 'max': 1000}; slope set
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE shown from 230 ft (was 300). Why: SERFS traps catch some at 235-300 ft on the shelf edge. Best depth unchanged.
-- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 6-8 -> 4-9, mostly May to August, 615-990 ft. Why: Sedberry 2006.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 6-8 -> 4-9, mostly May to August, 615-990 ft. Why: Sedberry 2006.
 
 ## Where the data lives
 

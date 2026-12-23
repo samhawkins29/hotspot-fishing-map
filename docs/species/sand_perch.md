@@ -130,7 +130,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 20-105 ft, none past 180 ft (was 20-120, 260). Why: SERFS traps caught none past 180 ft.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
 
 ## Where the data lives
 

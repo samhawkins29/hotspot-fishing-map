@@ -134,7 +134,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Apr-Aug and Florida lunar timing. Why: Feeley 2018 Riley's Hump telemetry.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-120 -> 60-120 ft. Why: diver counts of fish over 40 cm; held-back rank 0.46 -> 0.52.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.50 -> 0.71. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.
 
 ## Where the data lives
 

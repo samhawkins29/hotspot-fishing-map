@@ -136,7 +136,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.52 -> 0.69. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Southeast 0.53 -> 0.64, better than with survey catches, so it no longer uses them there. Spawning months 1-4 (a placeholder) -> March, May, June, from 5 fish (Sedberry 2006).
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Southeast 0.53 -> 0.64, better than with survey catches, so it no longer uses them there. Spawning months 1-4 (a placeholder) -> March, May, June, from 5 fish (Sedberry 2006).
 
 ## Where the data lives
 

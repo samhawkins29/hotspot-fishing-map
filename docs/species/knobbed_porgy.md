@@ -126,7 +126,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 ## Changes made to this fish
 
-- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
 
 ## Where the data lives
 
