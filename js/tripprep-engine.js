@@ -239,7 +239,10 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[coastOf(region)];
   if (isShark) gearRule = kb.gear_rules.shark;
   const sst = rs.sst_f && rs.uses_sst_for_scoring !== false ? { min: rs.sst_f.opt_min, max: rs.sst_f.opt_max } : null;
-  const depth = rs.depth_ft ? { min: rs.depth_ft.opt_min ?? rs.depth_ft.min, max: rs.depth_ft.opt_max ?? rs.depth_ft.max } : null;
+  // same order as the hot spot engine: this month's depth band, then this region's, then the general one
+  const band = rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
+    || rs.depth_ft_by_region?.[region] || rs.depth_ft;
+  const depth = band ? { min: band.opt_min ?? band.min, max: band.opt_max ?? band.max } : null;
   return {
     id, name: rs.common_name, group, kind: kindOfGroup(group),
     season, seasonWord: seasonWord(season), best: bestMonths(rs, region),

@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Beeliners school over hard bottom, rock and gravel on the mid and outer shelf. They are most common shallower than about 180 ft [noaa_vs]. On SE US video they show up across a wide range of depths, and the amount of hard bottom matters more than the exact depth [bacheler2016].
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61). [tools/reef_survey_2026_12/README.md]
 - 60-400 ft (18-122 m), most abundant shallower than 180 ft (55 m). Found over rock, gravel or sand near the shelf edge. Schools and doesn't travel far [noaa_vs].
 - SE US video: seen on 27.7% of videos and "spread across depths". Substrate and depth were both highly significant, but the model explains only 17% of deviance [bacheler2016].
 - Gulf: mostly 25-100 m. This comes from memory, not a source read this round [reef_depth_review, unverified].
@@ -61,6 +62,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 50 / 90-250 / 450; confidence high |
+| Depth in ECF | 50 / 75-180 / 450 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.45, struct 0.5 |
 | Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, charted_wreck, concrete, vessel, metal, unverified_reef_site; reach 0.5 nm; relief moderate |
@@ -111,13 +113,14 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 **Caveats:** Depth is documented (most common shallower than about 180 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
 
-**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521)
+**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
 
 ## Where the data lives
 

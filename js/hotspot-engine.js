@@ -517,7 +517,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.seasonalDepth) {
     const rid = C.regions[env.region]?.id;
     const sd = sp.seasonalDepth.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(rid)));
-    if (sd) opt = { min: D.min, opt_min: sd.opt_min, opt_max: sd.opt_max, max: D.max };
+    if (sd) opt = { min: D.min, opt_min: sd.opt_min, opt_max: sd.opt_max, max: D.max, seasonal: true };
   }
   if (sp.w.depth > 0) S_.depth = depth > D.max ? 0.2 : trap(depth, opt, 0.2);
   if (sp.w.slope > 0) {
@@ -583,7 +583,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, season, seasonW, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
@@ -631,6 +631,12 @@ const MIN_W = 0.1;        // factors lighter than this never lead the card
 const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually good here
 const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
 
+/** Why factor k is good here. The depth reason follows the band that was scored: this month's, then this region's. */
+function whyText(raw, r, k) {
+  if (k === 'depth' && r.opt?.seasonal) return `This time of year they are most often in about ${r.opt.opt_min}-${r.opt.opt_max} ft here.`;
+  return raw.why_by_region?.[r.region]?.[WHY_KEY[k]] ?? raw.why?.[WHY_KEY[k]];
+}
+
 /** Plain-language pieces for one evaluated species (no HTML). */
 export function explainParts(C, sp, r) {
   const raw = sp.raw;
@@ -657,7 +663,7 @@ export function explainParts(C, sp, r) {
       ...(onLedgeBreak ? [ledgeText(raw, r)] : []),
       ...(r.weedLift ? [weedText(r.weedDate)] : []),
       // a front score lifted by weed is not a temperature break: don't give the break reason
-      ...top.filter((k) => !((onLedgeBreak || r.weedLift) && k === 'front')).map((k) => raw.why?.[WHY_KEY[k]]),
+      ...top.filter((k) => !((onLedgeBreak || r.weedLift) && k === 'front')).map((k) => whyText(raw, r, k)),
     ].filter(Boolean),
     weed: !!r.weedLift,
     ledgeBoost: onLedgeBreak ? Math.round(100 * (sp.ledgeBreak?.bonus || 0) * r.ledgeK) : 0,

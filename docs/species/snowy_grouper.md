@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Snowy grouper are an upper-slope fish of rocky, high-relief bottom. Spawning females were found at 574-732 ft on the upper slope in the South Atlantic [safmc_spawn]. Little else is confirmed. Wider adult depths and habitat are from unread literature.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps catch some at 235-300 ft on the shelf edge. Best depth unchanged. [tools/reef_survey_2026_12/README.md]
 - Spawning females at 574-732 ft (175-223 m) on the upper slope off the South Atlantic [safmc_spawn].
 - Adults at roughly 330-1,300 ft on rock, ledges and high relief, with juveniles shallower. This comes from memory of wyanski2000 and was not read. The evidence file notes the app's 400 ft minimum may be too deep [grouper_evidence].
 
@@ -60,6 +61,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 300 / 450-800 / 1000; confidence low |
+| Depth in NE | 230 / 450-800 / 1000 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 0.72, slope 0.28 |
 | Drop-off term | steep weight 0.28 |
@@ -107,12 +109,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Caveats:** Only spawning depth is documented; other depths and seasons are best guesses. There is almost no mapped structure this deep, so the map scores depth only.
 
-**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf)
+**Rules-file sources:** [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.0} -> {'sst': 0, 'front': 0, 'chl': 0, 'depth': 0.72, 'struct': 0, 'slope': 0.28}; depth {'min': 400, 'opt_min': 575, 'opt_max': 730, 'max': 1000} -> {'min': 300, 'opt_min': 450, 'opt_max': 800, 'max': 1000}; slope set
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE shown from 230 ft (was 300). Why: SERFS traps catch some at 235-300 ft on the shelf edge. Best depth unchanged.
 
 ## Where the data lives
 

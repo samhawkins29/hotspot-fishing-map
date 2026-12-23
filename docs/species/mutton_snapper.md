@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Mutton snapper roam reef edges, sand and grass. They gather in late spring and summer at shelf-edge reef points in the Keys and Tortugas to spawn around the full moon [gcoos_ms, heidmann2024]. Outside spawning season, look along reef margins rather than reef tops (estimate).
 
 ### Habitat and depth
+- Survey check, 2026-12-22: diver counts of fish over 40 cm; held-back rank 0.46 -> 0.52. [tools/reef_survey_2026_12/README.md]
 - Adults and juveniles use vegetated and sand bottom, mangroves and reef edges [gcoos_ms]. Inshore over grass and in canals; larger adults on offshore reefs [fwc_keys].
 - Spawning aggregations form on shelf-edge reef promontories at 33-98 ft (10-30 m) [gcoos_ms].
 - At a USVI spawning site, mean tag depth was 66 ft (20 m), with under 0.5% of detections deeper than 98 ft (30 m) [heidmann2024]. The backcheck could not see these depth numbers in the abstract; they may be in the full text (partial).
@@ -69,6 +70,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
 | Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 30-120 / 300; confidence low |
+| Depth in KEYS | 0 / 60-120 / 300 |
 | Seasonal depth (May, Jun, Jul, SE/KEYS/SW) | core 50-110 ft: Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules. |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.15, depth 0.45, struct 0.4 |
@@ -121,13 +123,14 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 
 **Moon:** Spawning aggregations May-Jul around the full moon. Display only; aggregation sites are protected.
 
-**Rules-file sources:** [gcoos_mutton](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [heidmann2024](https://int-res.com/articles/meps_oa/m739p207.pdf); [feeley2018](https://repository.library.noaa.gov/view/noaa/62684)
+**Rules-file sources:** [gcoos_mutton](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/); [fwc_keys_guide](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html); [fwc_wdr](https://myfwc.com/research/saltwater/wdr/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [heidmann2024](https://int-res.com/articles/meps_oa/m739p207.pdf); [feeley2018](https://repository.library.noaa.gov/view/noaa/62684); [rvc_keys](https://obis-open-data.s3.amazonaws.com/index.html)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning May-Jul -> Apr-Jul with lunar window (arrive FM-2, peak FM+5) (heidmann2024 timing confirmed in BACKCHECK; fwc_wdr). Season KEYS/SE/ECF proposals rejected (spawning-only or unverified). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.4}; seasonal_depth set
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Apr-Aug and Florida lunar timing. Why: Feeley 2018 Riley's Hump telemetry.
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-120 -> 60-120 ft. Why: diver counts of fish over 40 cm; held-back rank 0.46 -> 0.52.
 
 ## Where the data lives
 

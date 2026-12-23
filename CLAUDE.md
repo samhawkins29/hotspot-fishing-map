@@ -75,7 +75,7 @@ data/      hotspot-rules.json, inshore-rules.json, structures.json, hardbottom.j
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-premium.json (premium parts, sizes, brands) + rig-sizing.json (swivel/crimp charts from the Rig Book) + rig-knots.json (how-to-tie drawings from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), reef_survey_2026_12/ (reef fish depths checked against survey catches, re-runnable), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -87,6 +87,7 @@ vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 
 ```
 node dev/hotspot-checks.mjs                     # engine sanity numbers
+node dev/reef-survey-check.mjs                  # reef fish spots vs held-back survey catches (if reef fish rules changed)
 node dev/route-check.mjs                        # route planner rules (wahoo band, floors, length)
 node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it's in season
 node dev/catchlog-check.mjs                     # catch log exports and merge tool

@@ -1,7 +1,7 @@
 {
  "version": "1.1",
  "generated": "2026-12-18",
- "status": "research draft — not validated against catch data",
+ "status": "Reef fish depths off NE and east-central Florida and in the Keys checked against survey catches (Dec 2026, dev/reef-survey-check.mjs), and Gulf depths against coarse camera counts; southeast Florida, winter and all other fish are not validated against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Predictions show relative habitat suitability, not guaranteed fish.",
  "units": {
   "temperature": "sst_f in degrees F, sst_c in degrees C (sst_f is converted from sst_c)",
@@ -7160,8 +7160,22 @@
    "sources": [
     "noaa_vermilion",
     "farmer2017",
-    "bacheler2019_biodiv"
-   ]
+    "bacheler2019_biodiv",
+    "seamapsa_serfs"
+   ],
+   "depth_ft_by_region": {
+    "ECF": {
+     "min": 50,
+     "opt_min": 75,
+     "opt_max": 180,
+     "max": 450
+    }
+   },
+   "why_by_region": {
+    "ECF": {
+     "depth": "Off east-central Florida survey traps catch them from about 75 ft out to about 180 ft."
+    }
+   }
   },
   {
    "id": "gray_snapper",
@@ -7661,7 +7675,8 @@
     "fwc_wdr",
     "crosscheck_r1",
     "heidmann2024",
-    "feeley2018"
+    "feeley2018",
+    "rvc_keys"
    ],
    "lunar_note": "Spawning aggregations May-Jul around the full moon. Display only; aggregation sites are protected.",
    "seasonal_depth": [
@@ -7680,7 +7695,20 @@
      "opt_max": 110,
      "note": "Spawning aggregations on shelf-edge reefs (e.g., Riley's Hump), mostly 60-100 ft; protected areas apply, check current rules."
     }
-   ]
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 0,
+     "opt_min": 60,
+     "opt_max": 120,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys good-sized muttons are most common past about 35-60 ft."
+    }
+   }
   },
   {
    "id": "yellowtail_snapper",
@@ -8172,8 +8200,22 @@
     "fwc_keys_guide",
     "trejo2021",
     "gmfmc_lane_2023",
-    "fwc_lane_profile"
-   ]
+    "fwc_lane_profile",
+    "rvc_keys"
+   ],
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 0,
+     "opt_min": 60,
+     "opt_max": 130,
+     "max": 400
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys good-sized lanes are most common past about 55 ft."
+    }
+   }
   },
   {
    "id": "cubera_snapper",
@@ -8990,7 +9032,8 @@
     "oe_pulley2014",
     "usgs_groupers_edge",
     "fwc_redtide2005",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "sedar42_dw04"
    ],
    "seasonal_depth": [
     {
@@ -9006,9 +9049,9 @@
       "BIGBEND",
       "PAN"
      ],
-     "opt_min": 150,
-     "opt_max": 330,
-     "note": "Spawning on low-relief rocky bottom averaging about 230 ft; some deep areas have seasonal closures, check current rules."
+     "opt_min": 100,
+     "opt_max": 260,
+     "note": "Spring spawners use low-relief rocky bottom averaging about 230 ft, but Gulf surveys find most adults shallower, so this range is an estimate between the two; some deep areas have seasonal closures, check current rules."
     }
    ],
    "depth_ft_by_region": {
@@ -9023,6 +9066,35 @@
      "opt_min": 90,
      "opt_max": 220,
      "max": 400
+    },
+    "SW": {
+     "min": 20,
+     "opt_min": 65,
+     "opt_max": 230,
+     "max": 450
+    },
+    "BIGBEND": {
+     "min": 20,
+     "opt_min": 65,
+     "opt_max": 230,
+     "max": 450
+    },
+    "PAN": {
+     "min": 20,
+     "opt_min": 65,
+     "opt_max": 230,
+     "max": 450
+    }
+   },
+   "why_by_region": {
+    "SW": {
+     "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
+    },
+    "BIGBEND": {
+     "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
+    },
+    "PAN": {
+     "depth": "Gulf surveys find adults most often in about 65-200 ft, fewer past about 260 ft."
     }
    }
   },
@@ -9524,7 +9596,9 @@
     "usgs_groupers_edge",
     "gsmfc_scamp",
     "bacheler2019_biodiv",
-    "farmer2017"
+    "farmer2017",
+    "seamapsa_serfs",
+    "bacheler2016"
    ],
    "seasonal_depth": [
     {
@@ -9568,6 +9642,28 @@
     "decay_nm": 1.5,
     "max_distance_nm": 5,
     "floor": 0.4
+   },
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 50,
+     "opt_min": 160,
+     "opt_max": 330,
+     "max": 620
+    },
+    "ECF": {
+     "min": 50,
+     "opt_min": 160,
+     "opt_max": 330,
+     "max": 620
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "Off NE Florida scamp live on the outer shelf and shelf edge, about 160 ft and deeper."
+    },
+    "ECF": {
+     "depth": "Off east-central Florida scamp are mostly on the outer shelf and shelf edge, about 160 ft and deeper."
+    }
    }
   },
   {
@@ -10588,8 +10684,32 @@
     "fwc_triggerfish",
     "gsmfc_gtf",
     "farmer2017",
-    "bacheler2019_biodiv"
-   ]
+    "bacheler2019_biodiv",
+    "seamapsa_serfs",
+    "rvc_keys"
+   ],
+   "depth_ft_by_region": {
+    "ECF": {
+     "min": 40,
+     "opt_min": 60,
+     "opt_max": 135,
+     "max": 300
+    },
+    "KEYS": {
+     "min": 5,
+     "opt_min": 30,
+     "opt_max": 220,
+     "max": 400
+    }
+   },
+   "why_by_region": {
+    "ECF": {
+     "depth": "Off east-central Florida survey traps caught the most in about 60-135 ft."
+    },
+    "KEYS": {
+     "depth": "In the Keys divers see them from shallow patch reefs out to the deep reef."
+    }
+   }
   },
   {
    "id": "hogfish",
@@ -10932,6 +11052,12 @@
      "opt_min": 20,
      "opt_max": 120,
      "max": 250
+    },
+    "NE": {
+     "min": 15,
+     "opt_min": 45,
+     "opt_max": 70,
+     "max": 300
     }
    },
    "depth_confidence": "low",
@@ -11132,8 +11258,15 @@
     "safmc_spawning",
     "vecchio2025",
     "fs_bigbend_forecast_seabass",
-    "fs_westcentral_forecast_seabass"
-   ]
+    "fs_westcentral_forecast_seabass",
+    "seamapsa_serfs",
+    "bacheler2016"
+   ],
+   "why_by_region": {
+    "NE": {
+     "depth": "Off NE Florida survey traps caught them far more often in under about 100 ft than deeper."
+    }
+   }
   },
   {
    "id": "red_porgy",
@@ -11356,8 +11489,32 @@
    "caveats": "No good source for depth or habitat; these are best guesses.",
    "sources": [
     "crosscheck_r1",
-    "safmc2018rp"
-   ]
+    "safmc2018rp",
+    "seamapsa_serfs",
+    "bacheler2016"
+   ],
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 100,
+     "opt_min": 150,
+     "opt_max": 300,
+     "max": 500
+    },
+    "ECF": {
+     "min": 100,
+     "opt_min": 165,
+     "opt_max": 300,
+     "max": 500
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "A deeper fish: off NE Florida survey traps caught almost none shallower than about 110 ft and the most past 180 ft."
+    },
+    "ECF": {
+     "depth": "A deeper fish: off east-central Florida survey traps caught them only past about 135 ft."
+    }
+   }
   },
   {
    "id": "golden_tilefish",
@@ -12106,7 +12263,8 @@
    "overall_confidence": "low",
    "caveats": "Only spawning depth is documented; other depths and seasons are best guesses. There is almost no mapped structure this deep, so the map scores depth only.",
    "sources": [
-    "safmc_spawning"
+    "safmc_spawning",
+    "seamapsa_serfs"
    ],
    "slope": {
     "weight": 0.28,
@@ -12115,6 +12273,19 @@
     "decay_nm": 1.5,
     "max_distance_nm": 5,
     "floor": 0.4
+   },
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 230,
+     "opt_min": 450,
+     "opt_max": 800,
+     "max": 1000
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "Best past about 450 ft; surveys also catch some from about 235 ft at the shelf edge."
+    }
    }
   },
   {
@@ -16922,9 +17093,23 @@
    "sources": [
     "heemstra1993",
     "fwc_regs",
-    "backcheck2026"
+    "backcheck2026",
+    "rvc_keys"
    ],
-   "regulatory_note": "Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one."
+   "regulatory_note": "Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one.",
+   "depth_ft_by_region": {
+    "KEYS": {
+     "min": 10,
+     "opt_min": 70,
+     "opt_max": 180,
+     "max": 330
+    }
+   },
+   "why_by_region": {
+    "KEYS": {
+     "depth": "In the Keys good-sized rock hind are most common past about 55 ft."
+    }
+   }
   },
   {
    "id": "yellowfin_grouper",
@@ -22602,8 +22787,22 @@
    "caveats": "Depth and habitat come from the SAFMC species page; SERFS trap catches are fairly even in shallow water but sparse in the far south (serfs_trends2025), and abundance is far below its long-term mean. Spawning months are a guess from 'early spring'. Often mistaken for black sea bass. No temperature data. Seasons are estimates.",
    "sources": [
     "safmc_banksb",
-    "serfs_trends2025"
-   ]
+    "serfs_trends2025",
+    "seamapsa_serfs"
+   ],
+   "depth_ft_by_region": {
+    "ECF": {
+     "min": 30,
+     "opt_min": 80,
+     "opt_max": 180,
+     "max": 500
+    }
+   },
+   "why_by_region": {
+    "ECF": {
+     "depth": "Off east-central Florida survey traps caught most of them in about 80-180 ft."
+    }
+   }
   },
   {
    "id": "bar_jack",
@@ -26057,8 +26256,22 @@
    "caveats": "Depth, habitat and spawning come from one museum profile; the deep spawning depth it gives is odd and not checked against the original study. No temperature data. Juveniles move offshore as water cools in winter (flmnh_sandperch). SERFS trap catches are patchy in shallow water (serfs_trends2025). Common bait fish but scored as a catch. Seasons are estimates.",
    "sources": [
     "flmnh_sandperch",
-    "serfs_trends2025"
-   ]
+    "serfs_trends2025",
+    "seamapsa_serfs"
+   ],
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 3,
+     "opt_min": 20,
+     "opt_max": 105,
+     "max": 180
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "Mostly shallower than about 105 ft off NE Florida; survey traps caught none past 180 ft."
+    }
+   }
   },
   {
    "id": "schoolmaster",
@@ -27080,8 +27293,31 @@
     "manooch1982",
     "fishbase_tomtate",
     "serfs_trends2025",
-    "darcy1983"
-   ]
+    "darcy1983",
+    "seamapsa_serfs"
+   ],
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 10,
+     "opt_min": 30,
+     "opt_max": 70,
+     "max": 300
+    },
+    "ECF": {
+     "min": 10,
+     "opt_min": 30,
+     "opt_max": 70,
+     "max": 300
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "Most common in under about 100 ft off NE Florida, thinning out deeper."
+    },
+    "ECF": {
+     "depth": "Most common in under about 90 ft off east-central Florida, thinning out deeper."
+    }
+   }
   },
   {
    "id": "whitebone_porgy",
@@ -30970,6 +31206,30 @@
    "citation": "Waltz CW, Roumillat WA, Wenner CA. 1982. Biology of the whitebone porgy, Calamus leucosteus, in the South Atlantic Bight. Fishery Bulletin 80(4):863-874.",
    "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf",
    "type": "peer_reviewed"
+  },
+  {
+   "id": "bacheler2016",
+   "citation": "Bacheler NM, Schobernd ZH, Berrane DJ, Schobernd CM, Mitchell WA, Teer BZ, Gregalis KC, Glasgow DM. 2016. Spatial Distribution of Reef Fish Species along the Southeast US Atlantic Coast Inferred from Underwater Video Survey Data. PLoS ONE.",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "seamapsa_serfs",
+   "citation": "SCDNR-MARMAP and NOAA SEFSC-SEFIS. SEAMAP-SA Reef Fish Survey: chevron trap stations and catches, 2016, 2017, 2019, 2021, 2022 (served by FWC-FWRI).",
+   "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP",
+   "type": "agency"
+  },
+  {
+   "id": "rvc_keys",
+   "citation": "NOAA SEFSC, FWC, NPS, University of Miami and partners. Florida Keys and Dry Tortugas Reef Visual Census, 1994-2018 (public domain, via OBIS open data).",
+   "url": "https://obis-open-data.s3.amazonaws.com/index.html",
+   "type": "agency"
+  },
+  {
+   "id": "sedar42_dw04",
+   "citation": "Sagarese SR, Grüss A, Karnauskas M, Walter JF III. 2014. Ontogenetic spatial distributions of red grouper within the northeastern Gulf of Mexico and spatio-temporal overlap with red tide events. SEDAR42-DW-04.",
+   "url": "https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events",
+   "type": "agency"
   }
  ],
  "science_round": "2026-12-18",
@@ -31010,5 +31270,9 @@
    "summary": "NE Florida winter tune-up: sheepshead (jetties, nearshore reef depth Feb-Mar, Dec season), southern flounder (Atlantic run timing, Jan-Feb 50-120 ft), Gulf flounder (NE visible near inlets), spotted seatrout (NE marsh/oyster habitat, local techniques).",
    "evidence": "project files hotspots/jax-inshore-2026-12-19/"
   }
- ]
+ ],
+ "reef_survey_round": {
+  "date": "2026-12-22",
+  "what": "Reef fish depth bands off NE and east-central Florida and in the Keys set from survey catches and tested on later survey years. Applied by tools/reef_survey_2026_12/apply.py."
+ }
 }
