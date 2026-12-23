@@ -2,12 +2,12 @@
 // map center, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call
 // ("Go", "Think twice", "Stay in") with the reason. The call is a rough guide, not a safety decision.
 //
-// Offline: the service worker keeps the last forecast_latest.json, wind_latest.json and tides_latest.json, so the
+// Offline: the service worker keeps the last forecast_latest.json, outlook_latest.json, wind_latest.json and tides_latest.json, so the
 // card shows the cached copy with its age ("Forecast from 6 h ago, no signal"). With no cached forecast at
 // all it says plainly that the forecast needs a signal.
 //
 // const today = initToday({ map, getManifest });  today.open(); today.maybeShowDaily(); today.close()
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine, FORECAST_OLD_H, DEFAULT_LIMITS } from './forecast.js';
 import { windText, tideText, distNM } from './conditions.js';
 import { moonPhase, nextMoon } from './moon.js';
 
@@ -51,7 +51,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   sheet.hidden = true;
   sheet.setAttribute('aria-label', 'Today');
   document.body.appendChild(sheet);
-  let adjustOpen = false, textOpen = false;
+  let adjustOpen = false, textOpen = false, moreOpen = false;
   const userLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
 
   async function render() {
@@ -60,7 +60,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
     const c = map.getCenter();
     const lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
-    const [fc, wind, tides] = await Promise.all([load('forecast_latest.json'), load('wind_latest.json'), load('tides_latest.json')]);
+    const [fc, wind, tides, outlook] = await Promise.all([load('forecast_latest.json'), load('wind_latest.json'), load('tides_latest.json'), load('outlook_latest.json')]);
     let manifest = getManifest();
     if (!manifest) manifest = await load('manifest.json');
     const online = navigator.onLine !== false;
@@ -72,7 +72,8 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     // age from when NWS issued this zone's forecast (falls back to when the data job ran)
     const issued = zone?.updated || fc?.generated || null;
     const fcAgeH = issued ? (Date.now() - Date.parse(issued)) / 3600e3 : null;
-    const call = goCall({ periods: zone?.periods || [], alerts, buoy, user: userLimits(),
+    const periods = datePeriods(zone?.periods, issued); // the ones not over yet
+    const call = goCall({ periods, alerts, buoy, user: userLimits(),
       ageH: Number.isFinite(fcAgeH) ? fcAgeH : 0, alertsKnown: !zone || fc?.alerts != null });
 
     let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Today</h2>`;
@@ -88,11 +89,24 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     if (zone) {
       const name = String(zone.name || zone.id).replace(/\s+/g, ' ');
       h += `<h3>Marine forecast <span class="small muted">${esc(name)}${hit.inside ? '' : `, nearest zone (${Math.round(hit.nm)} nm)`}</span></h3>`;
-      h += '<ul class="td-periods">' + (zone.periods || []).slice(0, 3).map((p) => `<li><b>${esc(p.name)}</b><span>${esc(periodLine(parsePeriod(p.text)))}</span></li>`).join('') + '</ul>';
-      h += `<button type="button" class="td-fold" data-act="text" aria-expanded="${textOpen}">${textOpen ? '▾' : '▸'} Full forecast text</button>`;
-      if (textOpen) h += (zone.periods || []).map((p) => `<p class="small"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') + `<p class="small muted">NWS zone ${esc(zone.id)}.</p>`;
+      const row = (name, date, line) => `<li><b>${esc(name)}${date ? ` <span class="td-date">${esc(date)}</span>` : ''}</b><span>${esc(line)}</span></li>`;
+      if (periods.length) {
+        h += '<ul class="td-periods">' + periods.map((p) => row(p.name, p.date && dayLabel(p.date).slice(5), periodLine(parsePeriod(p.text)))).join('') + '</ul>';
+        h += `<button type="button" class="td-fold" data-act="text" aria-expanded="${textOpen}">${textOpen ? '▾' : '▸'} Full forecast text</button>`;
+        if (textOpen) h += periods.map((p) => `<p class="small"><b>${esc(p.name)}:</b> ${esc(p.text)}</p>`).join('') + `<p class="small muted">Word for word from NWS, zone ${esc(zone.id)}.</p>`;
+      } else h += '<p class="warn">Every day in the saved NWS forecast is over. Get a fresh one when you have a signal.</p>';
       const age = ageLine(issued, online);
       h += `<p class="small ${fcAgeH > FORECAST_OLD_H ? 'warn' : 'muted'}">${esc(age)}${fcAgeH > FORECAST_OLD_H ? ' This is old: check again when you have a signal.' : ''}</p>`;
+      // the days after NWS forecasters stop: NOAA's own model, kept apart and folded
+      const later = outlookDays(outlook, zone.id, periods.at(-1)?.date);
+      if (later.length) {
+        h += `<button type="button" class="td-fold" data-act="more" aria-expanded="${moreOpen}">${moreOpen ? '▾' : '▸'} More days, to ${esc(dayLabel(later.at(-1).d))} (computer model)</button>`;
+        if (moreOpen) {
+          h += '<p class="small warn">NWS forecasters stop at about 5 days. These days come straight from NOAA\'s wave model with no forecaster checking them. Use them to spot a likely good stretch, then wait for the NWS forecast. They change a lot from day to day, and the model often reads lower than NWS.</p>';
+          h += '<ul class="td-periods td-model">' + later.map((x) => row(dayLabel(x.d), '', outlookLine(x))).join('') + '</ul>';
+          h += `<p class="small muted">6 am to 6 pm each day, at one spot in this zone.${outlook.zones[zone.id].wind_only ? ' Wind only: the model can\'t see seas in sheltered water.' : ''} NOAA GFS-Wave, run ${esc(new Date(outlook.cycle).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric' }))}.</p>`;
+        }
+      }
     } else if (!fc) {
       h += `<p class="warn">No marine forecast saved on this device yet. ${online ? 'It loads with the next data update.' : NO_SIGNAL}</p>`;
     } else {
@@ -148,6 +162,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
     if (act === 'close') close();
     else if (act === 'adjust') { adjustOpen = !adjustOpen; render(); }
     else if (act === 'text') { textOpen = !textOpen; render(); }
+    else if (act === 'more') { moreOpen = !moreOpen; render(); }
     else if (act === 'seas-') setLimit('goSeas', -1);
     else if (act === 'seas+') setLimit('goSeas', 1);
     else if (act === 'wind-') setLimit('goWind', -5);
@@ -172,6 +187,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   }
   // warm the offline copy
   load('forecast_latest.json');
+  load('outlook_latest.json');
 
   return { open, close, maybeShowDaily, get isOpen() { return !sheet.hidden; }, buoyNow };
 }
