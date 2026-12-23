@@ -33,6 +33,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud-filled areas" outline layer
 - The app checks for newer data every time it opens or comes back online
 - Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
+- Reef cards: tap a reef for the fish survey crews caught there, bait for each this month, and bait schools usually around ([docs/FOOD-WEB.md](docs/FOOD-WEB.md))
 - One searchable panel for every layer and species
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
