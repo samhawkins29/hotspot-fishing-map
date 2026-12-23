@@ -83,7 +83,7 @@ export function parsePeriod(text) {
   if (highs.length) { out.windLo = Math.min(...lows); out.windHi = Math.max(...highs); }
   else if (/winds? (?:light|calm)|light winds/i.test(windTxt)) { out.windLo = 0; out.windHi = 5; }
   // seas: "Seas 4 to 6 ft", "Seas around 3 ft", "Seas 2 ft or less", "Seas less than 1 foot", "occasionally to 10 ft"
-  for (const m of noGust.matchAll(/seas\s+(?:(?:around|near)\s+)?(?:(less than)\s+)?(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)/gi)) {
+  for (const m of noGust.matchAll(/(?:seas|\bwaves)\s+(?:(?:around|near)\s+)?(?:(less than)\s+)?(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)/gi)) {
     const lo = m[1] ? 0 : num(m[2]), hi = num(m[3] ?? m[2]);
     out.seasLo = out.seasLo == null ? lo : Math.min(out.seasLo, lo);
     out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
@@ -113,7 +113,7 @@ export function periodLine(p) {
       : `${p.dir ? p.dir + ' ' : ''}${p.windLo === p.windHi ? p.windHi : `${p.windLo}-${p.windHi}`} kt`;
     parts.push(p.gust ? `${w}, gusts ${p.gust}` : w);
   }
-  if (p.bay && !/seas/i.test(p.text)) parts.push(`bay ${p.bay}`);
+  if (p.bay && !/\b(?:seas|waves)\b/i.test(p.text)) parts.push(`bay ${p.bay}`);
   else if (p.seasHi != null) parts.push(`seas ${p.seasLo === p.seasHi ? p.seasHi : `${p.seasLo ?? 0}-${p.seasHi}`} ft${p.seasOcc ? ` (at times ${p.seasOcc})` : ''}`);
   if (p.periodS) parts.push(`${p.periodS} s apart`);
   return parts.join(' · ') || 'see the forecast text';
@@ -196,3 +196,52 @@ export function sstTime(manifest) {
   }
   return best;
 }
+
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const dayMs = 86400e3;
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+/** "Fri, Dec 25" from "2026-12-25" (calendar date, no time zone shift). */
+export const dayLabel = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+/**
+ * NWS periods with their calendar dates, without the ones already over (a forecast saved at the dock says "Today"
+ * for two days later too). updated: when NWS issued it, with the zone's own UTC offset.
+ * -> [{ name, text, date: 'YYYY-MM-DD' (last day the period covers), end: ms }]; date is null when it can't be told.
+ */
+export function datePeriods(periods = [], updated = null, now = Date.now()) {
+  const at = Date.parse(updated);
+  if (!Number.isFinite(at)) return periods.map((p) => ({ ...p, date: null, end: null }));
+  const m = String(updated).match(/([+-])(\d\d):?(\d\d)$/);
+  const off = m ? (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) * 60e3 : 0;
+  const local = at + off; // local wall clock, read with UTC functions
+  const issueDay = Math.floor(local / dayMs) * dayMs;
+  let day = issueDay, prevNight = false;
+  return periods.map((p, i) => {
+    const name = String(p.name || '');
+    // "Christmas Day": no weekday to read, so it is the day after the night before it
+    if (i > 0 && prevNight && !/\b(?:sun|mon|tue|wed|thu|fri|sat)|today|tonight|night|morning|afternoon|evening/i.test(name)) day += dayMs;
+    // "Saturday Through Sunday Night" ends on the last day it names
+    for (const w of name.matchAll(/\b(sun|mon|tue|wed|thu|fri|sat)(?:s|r|rs|nes|ur)?(?:day)?\b/gi)) {
+      day += ((DAYS.indexOf(w[1].toLowerCase()) - new Date(day).getUTCDay() + 7) % 7) * dayMs;
+    }
+    const night = /night|overnight|evening/i.test(name);
+    prevNight = night;
+    // issued before 6 am: that "tonight" ends this morning
+    const early = night && day === issueDay && !/day|\b(?:sun|mon|tue|wed|thu|fri|sat)\b/i.test(name) && local - issueDay < 6 * 3600e3;
+    // days 4 and 5 can be one 24-hour period, so a plain day name ends at 6 pm only when its night follows (below)
+    return { ...p, date: isoDay(day), night, end: day + (night ? (early ? 6 : 30) : 18) * 3600e3 - off };
+  }).map((p, i, all) => (!p.night && i > 0 && all[i + 1]?.date !== p.date ? { ...p, end: p.end + 12 * 3600e3 } : p))
+    .filter((p) => p.end > now);
+}
+
+/**
+ * Days after the NWS forecast ends, from NOAA's wave model (data/sat/outlook_latest.json, tools/fetch_outlook.py).
+ * after: last date the NWS forecast covers; with none, every day from today on. -> [{ d, w, dir, s?, p? }]
+ */
+export function outlookDays(outlook, zoneId, after = null, now = Date.now()) {
+  const today = new Date(now).toLocaleDateString('en-CA');
+  return (outlook?.zones?.[zoneId]?.days || []).filter((x) => x.d >= today && (!after || x.d > after));
+}
+
+/** A model day in the same shape as a parsed NWS period, for periodLine(). */
+export const outlookLine = (x) => periodLine({ dir: x.dir, windLo: x.w[0], windHi: x.w[1], seasLo: x.s?.[0] ?? null, seasHi: x.s?.[1] ?? null, periodS: x.p ?? null, text: '' });
