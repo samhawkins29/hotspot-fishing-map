@@ -78,7 +78,8 @@ export function satFiles(manifest, { latestOnly = false } = {}) {
   const out = new Set();
   for (const [id, p] of Object.entries(manifest?.products || {})) {
     let items = p.items || [];
-    if (latestOnly) items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1); // hot spots use the last 4 blends
+    // hot spots use the last 4 blends; currents and sea height are forecasts, so every day is wanted
+    if (latestOnly && id !== 'currents' && id !== 'height') items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1);
     // the cloud-fill outline isn't drawn any more: the gaps come from the age grid (js/gapmap.js)
     for (const it of items) for (const [k, v] of Object.entries(it)) if (k !== 'outline' && typeof v === 'string' && /\.(bin|json|png)$/.test(v)) out.add(v);
   }
@@ -88,6 +89,7 @@ export function satFiles(manifest, { latestOnly = false } = {}) {
 function satBytes(manifest, f) {
   const g = manifest?.grids || {};
   const grid = /^(chl|sarg|chledge)/.test(f) ? g.chl : g.sst;
+  if (/^(currents|height)_/.test(f)) return 95e3;
   if (!grid || !f.endsWith('.bin')) return 30e3;
   const cells = grid.width * grid.height;
   return /_age\.bin$|^sarg|^front|^chledge/.test(f) ? cells : cells * 2;
@@ -309,7 +311,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     }
     sheet.innerHTML = `<button type="button" class="close-btn" data-off-close aria-label="Close">✕</button>
       <h3>Download this area</h3>
-      <p class="small muted">Save the chart and satellite pictures for where you'll fish, so the map works with no signal.</p>
+      <help-note class="small muted">Save the chart and satellite pictures for where you'll fish, so the map works with no signal.</help-note>
       ${statusHTML()}
       <h4>Area</h4>
       <p class="off-box">${box ? `${boxFromScreen ? 'The map on screen' : 'Your box'}: ${esc(boxSize(box))}, ${esc(placeName({ lat: (box[1] + box[3]) / 2, lon: (box[0] + box[2]) / 2 }))}` : 'No area picked'}</p>
@@ -328,7 +330,8 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       <details class="off-more"><summary>What needs internet</summary>
         <p class="small">Everything else works offline. These need signal, and the app says so when you use them:</p>
         <ul class="small">${ONLINE_ONLY.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="small muted">With weak signal the app uses saved copies after a few seconds instead of waiting. Fishing aid only. Not for navigation.</p>
+        <help-note class="small muted">With weak signal the app uses saved copies after a few seconds instead of waiting.</help-note>
+        <p class="small muted">Fishing aid only. Not for navigation.</p>
       </details>`;
   }
 

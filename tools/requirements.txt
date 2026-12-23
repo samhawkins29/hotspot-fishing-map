@@ -4,3 +4,5 @@ scipy
 contourpy
 pillow
 scikit-image
+eccodes
+h5py

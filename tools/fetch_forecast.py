@@ -30,7 +30,7 @@ import argparse, datetime as dt, json, math, os, re, sys, time, urllib.error, ur
 API = "https://api.weather.gov"
 UA = {"User-Agent": "hotspot-fishing-map data job (github actions)", "Accept": "application/geo+json"}
 OUT_NAME = "forecast_latest.json"
-MAX_PERIODS = 6
+MAX_PERIODS = 14  # NWS writes through day 5 (about 10 periods); keep every one
 MAX_RING_PTS = 60
 TIME_BUDGET_S = 210  # the workflow step stops at 5 min; past this, zones keep their last forecast
 # Florida waters box: zones whose point falls outside are dropped (Georgia, Alabama, Bahamas side)
@@ -85,7 +85,6 @@ SEED = [
     ("GMZ876", "Suwannee River to Tarpon Springs, 20 to 60 nm", 28.60, -83.60),
     # Tallahassee (TAE)
     ("GMZ730", "Apalachee Bay, Keaton Beach to Ochlockonee River", 29.85, -84.10),
-    ("GMZ750", "Suwannee River to Keaton Beach, out 20 nm", 29.50, -83.50),
     ("GMZ752", "Ochlockonee River to Apalachicola, out 20 nm", 29.60, -84.75),
     ("GMZ755", "Apalachicola to Mexico Beach, out 20 nm", 29.70, -85.25),
     ("GMZ765", "Mexico Beach to Okaloosa-Walton line, out 20 nm", 30.00, -85.90),

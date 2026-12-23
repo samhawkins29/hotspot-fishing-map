@@ -14,6 +14,7 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
+import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
@@ -29,6 +30,7 @@ import { INLETS } from './inlets.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
+import { mountNotesSwitch } from './notes.js'; // the "!" notes and their switch
 import { initRamps } from './ramps.js';
 import { initFishRank } from './fishrank.js';
 import { initTideTable } from './tidetable.js';
@@ -134,12 +136,12 @@ const groundColorExpr = () => ['match', ['get', 'kind'], 'party', GROUND_COLORS.
 const LAYERS = [
   {
     id: 'chart', label: 'NOAA nautical chart', on: true, opacity: 1,
-    note: 'NOAA Chart Display Service. Soundings in feet.',
+    hint: 'Depths in feet, channels, buoys, wrecks and hazards',
     parts: [['chart', 'raster-opacity', 1]],
   },
   {
     id: 'land', label: 'Roads and towns', on: true, opacity: 1,
-    note: 'Interstates, US highways, state roads and city names on land, so you can see where you are. FDOT roads and cities, USGS place names. Smaller places show as you zoom in.',
+    hint: 'Highways and city names, to see where you are',
     get swatches() { const c = { day: ROAD_COLORS, night: ROAD_COLORS_NIGHT, sun: ROAD_COLORS_HC }[getTheme()];
       return [{ label: 'Interstate, toll road', color: c.i, line: true }, { label: 'US highway', color: c.u, line: true }, { label: 'State road', color: c.s, line: true }]; },
     parts: [['land-road-casing', 'line-opacity', 0.9], ['land-road', 'line-opacity', 1],
@@ -147,41 +149,45 @@ const LAYERS = [
   },
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
-    hint: 'Lines of equal depth, like the ones on a chart',
-    note: 'Each line joins spots of the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in. Lines close together mean a steep drop, which holds bait and fish. Bends and points in a line are worth a look too. Charts carry these lines so boats know how deep the water is and can follow an edge.',
+    hint: 'Find ledges and drop-offs',
+    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1],
       ['contours-minor', 'line-opacity', 0.9], ['contours-minor-label', 'text-opacity', 1]],
   },
   {
     id: 'depthshade', label: 'Bottom depth (bathymetry)', on: false, opacity: 0.7,
-    hint: 'The shape of the bottom: colors for depth, shading for slopes',
-    note: 'Bathymetry is a map of the sea floor, like hills and valleys under water. Red and yellow are shallow, green is around 100 to 200 ft, blue and purple are deep, and shading shows the slopes. Use it to find ledges, humps, holes and drop-offs: fish and bait gather where the bottom changes, and the edge of the shelf is where many offshore trips troll. Marine charts show depth first of all so boats do not run aground. Built from NOAA sonar, laser and chart surveys in squares about 200 yards wide out to 1,200 ft, and half a mile wide past that, so a small ledge or a single wreck will not show.',
+    hint: 'The shape of the bottom, in color',
+    note: 'Bathymetry is a map of the sea floor, like the hills and valleys on land. Red and yellow are shallow, green is around 100-200 ft, blue and purple are deep, and the shading shows slopes. Use it to spot ledges, humps, holes and the edge of the shelf at a glance. Marine charts show depth so boats do not run aground; they only tint the shallow water blue. This one is made for reading the bottom, not for judging safe water. It comes from NOAA surveys in squares about 200 yards wide out to 1,200 ft and half a mile wide past that, so a small ledge or a single wreck will not show.',
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
-    note: 'FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
+    hint: 'Things on the bottom that hold fish',
+    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
   {
     id: 'hardbottom', label: 'Hard bottom and coral (mapped areas)', on: false, opacity: 0.8,
-    note: 'FWC-FWRI statewide map. Large file, loads when switched on.',
+    hint: 'Natural rock and coral, where reef fish live',
+    note: 'Shaded areas are natural rock, live bottom and coral, where many snapper and grouper live. Marine charts mark the bottom type too, with short letters such as S for sand or Co for coral, because captains need to know it when they pick a place to anchor. Please anchor in sand, not on coral. From FWC-FWRI maps of all Florida. Large file, loads when switched on.',
     lazy: 'data/hardbottom.json',
     parts: [['hardbottom-fill', 'fill-opacity', 0.45], ['hardbottom-line', 'line-opacity', 1]],
   },
   {
     id: 'reefzones', label: 'Fish havens and permitted reef areas', on: false, opacity: 0.8,
-    note: 'Charted reef zones from NOAA charts.',
+    hint: 'Zones where artificial reefs may be built',
+    note: 'A fish haven is a place where rock, concrete, old boats and the like are put down as shelter for fish. Look for the material on your sounder. Marine charts outline these areas because it sticks up off the bottom and can get in the way of boats; some list a minimum depth. From NOAA charts.',
     lazy: 'data/reef_zones.json',
     parts: [['reefzones-fill', 'fill-opacity', 0.25], ['reefzones-line', 'line-opacity', 1]],
   },
   {
     id: 'oldgrounds', label: 'Old fishing grounds (1963)', on: false, opacity: 1,
-    note: '187 grounds that party, charter and commercial captains named in a 1963 Florida state survey. Tap one for the fish, depth, bottom and best season back then. The boxes are rough areas, not exact spots.',
+    hint: 'Where captains fished in 1963',
+    note: 'A history layer for ideas on where to look, taken from a survey, not from marine charts. 187 grounds that party, charter and commercial captains named in a 1963 Florida state survey. Tap one for the fish, depth, bottom and best season back then. The boxes are rough areas, not exact spots.',
     get swatches() { return Object.entries(GROUND_KINDS).map(([k, label]) => ({ label, color: GROUND_COLORS[k], line: true })); },
     lazy: 'data/old-grounds.json',
     parts: [['oldgrounds-fill', 'fill-opacity', 0.12], ['oldgrounds-line', 'line-opacity', 1], ['oldgrounds-label', 'text-opacity', 1]],
@@ -375,7 +381,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 map.once('idle', () => {
@@ -494,6 +500,8 @@ map.on('load', async () => {
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
   gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
+  // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
+  ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -509,11 +517,11 @@ function initBreaksAndRoute() {
   // reload breaks whenever the satellite job publishes new data
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); route.refreshSST(); }
+    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); ocean.refresh(m); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -602,7 +610,7 @@ function setBasemap(mode) {
 // Maps menu (top bar): which picture sits under everything, plus land context layers.
 // ---------------------------------------------------------------------------
 const MAP_HELP = {
-  chart: 'Nautical chart, soundings in feet',
+  chart: 'Depths in feet, channels, buoys, wrecks and hazards',
   photo: 'Cloud-free photo; reefs and sand show in clear water',
   today: 'Latest NASA pass, clouds and all; mud lines and weed',
 };
@@ -614,19 +622,20 @@ function renderMapsMenu() {
   $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
     `<button type="button" class="tm-item" role="menuitemradio" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}" aria-checked="${c.id === mode}">` +
     `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.id === 'chart' ? 'NOAA chart' : c.label)}` +
-    `<small>${esc(c.id !== 'chart' && navigator.onLine === false ? 'Needs internet: only places you looked at with signal show' : c.id === 'today' && mode === 'today' && basemap ? basemap.hint() : MAP_HELP[c.id] || '')}</small></span></button>`).join('');
+    `${c.id !== 'chart' && navigator.onLine === false ? '<small>Needs internet: only places you looked at with signal show</small>'
+      : c.id === 'today' && mode === 'today' && basemap ? `<small>${esc(basemap.hint())}</small>` : `<help-note>${esc(MAP_HELP[c.id] || '')}</help-note>`}</span></button>`).join('');
   const extra = [];
   if (mode !== 'chart') {
     extra.push(`<label class="tm-slider">Chart on top <input type="range" id="maps-overlay" min="0" max="1" step="0.05" value="${settings.basemap.overlay}"></label>`);
   }
   for (const id of MAPS_MENU_LAYERS) {
     const l = LAYERS.find((x) => x.id === id);
-    if (l) extra.push(`<button type="button" class="tm-item" data-layer="${esc(l.id)}" aria-pressed="${!!l.on}"><span class="tm-ico">🛣</span>${esc(l.label)}</button>`);
+    if (l) extra.push(`<button type="button" class="tm-item" data-layer="${esc(l.id)}" aria-pressed="${!!l.on}"><span class="tm-ico">🛣</span><span class="tm-txt">${esc(l.label)}<help-note>${esc(l.hint)}</help-note></span></button>`);
   }
   $('#maps-extra').innerHTML = extra.join('');
-  $('#maps-hint').textContent = navigator.onLine === false
-    ? 'Offline: the NOAA chart shows where you looked or downloaded (Tools > Download this area). Photo maps need internet.'
-    : mode !== 'chart' ? 'Depth lines, reefs, water temp and hot spots stay on top. Photos are cached as you view them.' : '';
+  $('#maps-hint').innerHTML = navigator.onLine === false
+    ? 'Offline: the NOAA chart shows where you looked or downloaded (Tools &gt; Download this area). Photo maps need internet.'
+    : mode !== 'chart' ? '<help-note>Depth lines, reefs, water temp and hot spots stay on top. Photos are saved as you view them.</help-note>' : '';
 }
 window.addEventListener('online', renderMapsMenu);
 window.addEventListener('offline', renderMapsMenu);
@@ -755,7 +764,7 @@ map.on('moveend', () => {
 let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
-    id: l.id, label: l.label, hint: l.hint, note: l.note, swatches: l.swatches, on: l.on, opacity: l.opacity,
+    id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
     onToggle: (on) => {
       l.on = on;
@@ -770,18 +779,32 @@ function buildPanel() {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds cloudy gaps filled outline age old',
     ...(it.id === 'sst' ? { attach: satFold } : {}),
-    ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
-    ...(it.id === 'filled' ? { note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
-    ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
+    ...(it.id === 'sst' ? { hint: 'How warm the surface is, from satellite',
+      note: 'Satellite water temperature at the surface in °F. Anglers use it to find water in the range a fish likes and breaks, where the color changes fast. This comes from satellites; marine charts have no symbol for water temperature. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
+    ...(it.id === 'filled' ? { hint: 'Shows which water temps are older readings', note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
+    ...(it.id === 'chl' ? { hint: 'Blue water or green water, and the edge between',
+      note: 'Chlorophyll is the green in tiny floating plants, which feed the food chain. Low = clearer, bluer water; high = greener water. Many offshore anglers look for clean blue water and work the edge where the color changes. This comes from satellites; marine charts have no symbol for it.' } : {}),
+    ...(it.id === 'sarg' ? { hint: 'Floating weed that mahi gather under', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi and jacks gather under it. This comes from satellites; marine charts have no symbol for it. Only big mats show and clouds leave gaps.' } : {}),
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
-    hint: 'Sharp temperature edges: 3°F+ change within ~5 nm',
-    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
+    hint: 'Sharp temperature edges where bait gathers',
+    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and draws mahi, tuna and wahoo, so crews troll along the line. Breaks can move miles in hours. They come from satellites; marine charts have no symbol for them. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), where wahoo crews like to look. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
-    hint: 'Latest position, edges and current arrows',
-    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
-  const sections = [{ id: 'water', title: 'Water', items: water }];
+    hint: 'The warm, fast current offshore, and its edge',
+    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Wahoo and mahi ride along its edges, so crews troll there. Captains also plan for it because it averages about 2.5 knots, up to about 4.5 off Cape Florida, and wind against it builds steep seas. Some marine charts mark roughly where its middle runs, but NOAA's Coast Pilot warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
+  if (ocean) {
+    const [cur, ssh] = ocean.items;
+    const at = water.findIndex((i) => i.id === 'gulfstream') + 1;
+    water.splice(at, 0,
+      satItem(cur, { attach: cur.attach, keywords: 'current currents drift set knots flow direction speed ocean arrows rtofs',
+        hint: 'Which way the water moves, and how fast',
+        note: "What it shows: arrows point the way the surface water is moving; longer = faster. Zoom in for knots, or tap the map for speed and direction. How anglers use it: to tell which side of a reef or wreck the current pushes against (Marlin Magazine), to anchor up-current and drop back on a reef (Florida Sportsman), and to find the edges of the Gulf Stream and its eddies, where weed, bait and then gamefish gather (Salt Water Sportsman). On marine charts: nautical charts mark strong currents to warn boats away from them, and current forecasts help ships travel safely (NOAA Ocean Service). Limits: this is NOAA's ocean model (Global RTOFS), averaged over each day, so tide flow at inlets and along the beach is not in it, and water under 40 ft is left blank. On four days we checked against shore radar (Oct to Dec 2026) it was typically 0.2 to 0.5 kt off near Cape Canaveral and 0.6 to 1 kt off from the Keys to Miami. Display only: it doesn't change the hot spots." }),
+      satItem(ssh, { attach: ssh.attach, swatches: HEIGHT_SWATCHES, keywords: 'sea surface height ssh altimetry sea level eddy eddies upwelling high low edge rtofs',
+        hint: 'Hills and dips in the ocean that show eddies and edges',
+        note: "What it shows: the ocean has low hills and dips. Lines join spots of equal height, in inches above or below level, like a hiking map. Higher water tends to be warmer (NOAA). How anglers use it: fish where high and low water meet, and use it to back up a temperature or color edge, even when clouds hide the water temp (Marlin Magazine). Lines packed close together = the strongest current (NASA). A LOW spinning counterclockwise brings up cold, food-rich water from the deep; a HIGH spinning clockwise holds warm water in its middle; both can be productive (NOAA Fisheries). On marine charts: NOAA's guide to nautical charts covers depths, tides and currents, not this. You will see it on offshore fishing charts, usually called altimetry. Limits: this is NOAA's ocean model (Global RTOFS), good for big features well offshore, not for one exact spot. Water under 100 ft is left blank. It is not the tide. Display only: it doesn't change the hot spots." }));
+  }
+  const sections = [{ id: 'water', title: 'Water', limit: 10, items: water }];
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
@@ -796,9 +819,9 @@ function buildPanel() {
       .sort((a, b) => ((rank[a.status] ?? 4) - (rank[b.status] ?? 4)) || nameOf(a.it).localeCompare(nameOf(b.it)))
       .map(({ it, status }) => ({ it, status, closed: !it.infoOnly && closedToKeep(it.id, seas.region, seas.month) }))
       .map(({ it, status, closed }) => ({
-        hint: closed ? closedHint(seas.region, seas.month) : undefined,
+        alert: closed ? closedHint(seas.region, seas.month) : undefined,
         id: it.id, label: it.id === 'cobia' && cobiaRun ? 'Cobia (reefs and wrecks)' : nameOf(it), status, keywords: it.keywords + (seas.names?.[it.id] ? ' ' + seas.names[it.id].toLowerCase() : '') + (status === 'peak' ? ' in season peak now hot month' : status === 'fair' ? ' in season' : status === 'slow' ? ' in season slow month' : '') + (closed ? ' closed' : ''), on: it.on, filterKey: it.group,
-        note: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
+        facts: it.infoOnly ? (it.infoNote || 'Protected: shown for information only.') : it.groupLabel,
         onToggle: (on) => {
           it.setOn(on);
           if (on && !hotspots.item.on) { hotspots.item.setOn(true); panel?.updateItem('hotspots', { on: true }); }
@@ -812,7 +835,8 @@ function buildPanel() {
         parent: wi >= 0 ? 'wahoo' : undefined, filterKey: 'offshore_pelagic',
         label: 'Trolling route (wahoo line)', hint: 'Auto trolling line through the best water on screen',
         keywords: 'route wahoo line autopilot gpx garmin trolling run s-turns',
-        note: 'Automatic trolling run through the best hot spots and temperature breaks on screen for the trolled fish you picked (wahoo, mahi, tuna, kings...). Export it as GPX for your plotter. Fishing aid only, not for navigation.',
+        note: 'Automatic trolling run through the best hot spots and temperature breaks on screen for the trolled fish you picked (wahoo, mahi, tuna, kings...). Export it as GPX for your plotter.',
+        facts: 'Fishing aid only. Not for navigation.',
       }));
     }
     if (cobiaRun) {
@@ -820,6 +844,7 @@ function buildPanel() {
       const runItem = satItem(cobiaRun.item, {
         keywords: 'cobia beach run sight fishing sight-fish rays manta cownose turtle spring migration ling lemonfish tower',
         filterKey: 'coastal_pelagic', status: seasonStatus(cobiaRun.statusAt(seas.region, seas.month)),
+        hint: 'Where to look for cobia along the beach',
         note: 'Pink band along the beach: where to look for cobia riding rays and turtles this month (darker = better). The dot is for beach sight-fishing only; "Cobia (reefs and wrecks)" covers structure. Tap the band for depth, water temp and timing.',
       });
       if (ci >= 0) runItem.parent = 'cobia';
@@ -834,7 +859,7 @@ function buildPanel() {
         { id: 'coastal_pelagic', label: 'Nearshore (kings, cobia)' },
         { id: 'inshore', label: 'Inshore and flats' },
       ],
-      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', note: 'Pick the fish you are after below. Tap the map for why.' }),
+      items: [satItem(hotspots.item, { keywords: 'hot spots fish finder where fish are', hint: 'Where your fish should be right now', note: 'Colors the water by how well it suits the fish you pick below: temperature, depth, bottom, water color and season. Darker red is better. It is a guide to where to start, not a promise. Tap the map to see why a spot scores the way it does.' }),
         ...species],
     });
   }
@@ -849,7 +874,7 @@ function buildPanel() {
 // Map views (Views button on the left rail): presets per kind of fishing plus views the user saves
 // ---------------------------------------------------------------------------
 function viewItems() {
-  return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
+  return [...(sat?.items || []), breaks?.item, gulfStream?.item, ...(ocean?.items || []), route?.item, cobiaRun?.item].filter(Boolean);
 }
 function viewState() {
   const layers = {};
@@ -1303,6 +1328,8 @@ wakeBtn.addEventListener('click', () => {
   saveSettings(); applyWakeLock();
 });
 
+mountNotesSwitch($('#btn-notes')); // Settings > Helpful notes
+
 // Settings > Safety note: the start screen again (safety list, "Not for navigation", Terms link)
 $('#btn-safety').addEventListener('click', () => { closeMenus(); showSafetyNote({ force: true }); });
 document.addEventListener('visibilitychange', applyWakeLock);
@@ -1550,6 +1577,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       <dt>Depth</dt><dd>${depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
+      ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
     </dl>`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
@@ -1580,7 +1608,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
     const wfs = p.dataset === 'WFS';
     const src = wfs ? 'FWC-FWRI / NSU West Florida Shelf Benthic Habitats (satellite images, checked by divers)' : 'FWC-FWRI';
     html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(areaText(Number(p.area_km2)))}` : ''}${p.high ? ', high-cover pavement' : ''}. Source: ${src}.</p>`;
-    if (wfs) html += `<p class="small">Flat live-bottom rock: low relief, so look for ledges, holes and bait on the sounder along its edges. A long straight edge is usually where the satellite image ended, not where the rock ends.</p>`;
+    if (wfs) html += `<help-note class="small">Flat live-bottom rock: low relief, so look for ledges, holes and bait on the sounder along its edges. A long straight edge is usually where the satellite image ended, not where the rock ends.</help-note>`;
   }
   if (grounds.length) html += oldGroundsHTML(grounds);
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
