@@ -89,6 +89,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 4/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- **Water temperature:**
+  - Most plentiful at 75-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- **Look for:**
+  - Swift coastal current, temperature edges, upwelling and shoals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- **Where by month:**
+  - Jun, Jul, Aug: SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.4, structure 0.75, front 0.75, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 75-86°F water; below about 68°F they thin out or move on.

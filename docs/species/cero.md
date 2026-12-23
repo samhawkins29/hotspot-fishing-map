@@ -87,6 +87,18 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Mainly herrings and silversides, plus squid and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+- **Where by month:**
+  - Jan, Nov, Dec: KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 75-84°F water; below about 70°F they thin out or move on.

@@ -22,6 +22,7 @@ import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { rulesFold } from './fishrules.js';
+import { loadGuide, lookHTML, guideHTML } from './fishguide.js';
 
 const LAYER_ID = 'inshore';
 export const INSHORE_MIN_ZOOM = 9;
@@ -203,10 +204,11 @@ function buildParams(spRule, m, region) {
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules] = await Promise.all([
+  const [index, R, rules, guide] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
+    loadGuide(base),
   ]);
   const C = compileRules(rules);
   // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
@@ -665,12 +667,13 @@ export async function initInshore(map, opts) {
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       if (lim.length) h += `<p><strong>Holding it back:</strong> ${esc(lim.join('; '))}.</p>`;
+      if (!r.lethal && !r.coldStress) h += lookHTML(guide, id, r.region, hotspots.month);
       // same layout as the offshore card: lead in view, the rest folded (docs/CARDS.md)
       let more = '';
       if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
       more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      more += cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
+      more += guideHTML(guide, id, r.region, hotspots.month) + cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
       h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
       if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
       h += rulesFold(id, r.region);

@@ -104,6 +104,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Shrimp, crabs, amphipods and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Sand and shell near a wreck, reef or channel, not tight on it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep: NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+  - Apr: NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** No temperature study found; surface water of about 64-84°F is a best guess.

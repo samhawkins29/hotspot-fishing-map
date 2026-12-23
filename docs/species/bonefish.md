@@ -97,6 +97,19 @@ Sub-areas: Martin and Palm Beach (SE): hidden (rare); Broward and Miami-Dade (SE
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:**
+  - Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+  - In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A)
+- **Look for:**
+  - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+  - Flats under about 6 ft deep (Bahamas study). ([Lombardo 2020](https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php) A)
+- **Where by month:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.85, depth 1.0, structure 0, front 0.85, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Feeds on flats in about 72-88°F water; leaves the flats when they overheat (above about 95°F) and dies in hard cold snaps.

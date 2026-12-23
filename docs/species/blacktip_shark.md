@@ -91,6 +91,20 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Jan, Feb, Mar; shown 4/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:**
+  - Off Palm Beach, large numbers show only when the water is below 77°F. ([Kajiura](https://sicb.org/?p=15260) B)
+- **Look for:**
+  - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- **Where by month:**
+  - Jan, Feb, Mar: SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
+  - Mar, Apr: ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+  - Jun, Jul, Aug: SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 0.95, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Comfortable in about 66-84°F water. The big SE Florida winter schools form when the surf cools below about 77-79°F and move on as it warms.

@@ -96,6 +96,20 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:**
+  - They spawn once the water is about 75°F and stay out of water above 86°F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- **Look for:**
+  - SW, BIGBEND, PAN: Deep Gulf water off the shelf, in the cooler eddies. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- **Where by month:**
+  - Apr, May, Jun: SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+  - Jan, Feb, Mar: SE, KEYS: Passing through the Straits of Florida into the Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+  - Mar, Apr, May: SW: Offshore longline boats had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.95, structure 0, front 0.9, chlorophyll 0.4, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Spawning bluefin in the Gulf use about 75-81°F water and avoid water warmer than about 86°F.

@@ -93,6 +93,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- **Where by month:**
+  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Survey traps only caught them at about 130-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.9, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

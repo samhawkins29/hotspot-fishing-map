@@ -90,6 +90,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- **Water temperature:**
+  - Surface water of about 68-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- **Look for:**
+  - Where warm and cold water meet, and around floating objects. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- **Where by month:**
+  - Nov, Dec: SW: Offshore longline boats had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0.75, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 70-84°F water; below about 64°F they thin out or move on.

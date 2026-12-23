@@ -109,6 +109,23 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 5/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Cover first, food second. In a Big Bend experiment they picked shelter over food. ([Lindberg 2006](https://marineinfo.org/doc/publication/292474) A)
+  - Mostly fish: sardines, scad and other schooling bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+  - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+  - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+- **Where by month:**
+  - Feb, Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
+  - Jan, Nov, Dec: SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)
+  - Sep, Oct: SW: A captain finds them past 100-120 ft until the water cools. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.85, structure 0.9, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

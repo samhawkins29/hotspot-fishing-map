@@ -54,7 +54,9 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 
 - **`data/hotspot-rules.json` is the source of truth** for species rules. The project-files copy and its `build/*.py`
   scripts are stale; never regenerate over the app copy. `tools/science_2026_12/apply.py` already ran and refuses to re-run.
-- **Every value has a source or is labeled an estimate** (`season_basis`, `*_confidence`, `caveats`). Source types:
+- **Never fill in anything without a cited source** (Samuel, Dec 23, 2026). No new estimates: leave the gap and say it is
+  unknown. Older values marked as estimates (`season_basis`, `*_confidence`, `caveats`) stay until Samuel decides on them.
+- **Every source is rated A to F and the rating counts in the score** ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)). Source types:
   peer reviewed, agency, academic, magazine, forum.
 - **Check against the real world.** Compare output with FWC/NOAA data, tagging studies, MRIP catch where reachable,
   charter reports and forums (The Hull Truth, Florida Sportsman reader reports). Use an independent back-check for

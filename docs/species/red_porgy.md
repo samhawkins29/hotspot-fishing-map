@@ -96,6 +96,20 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Crabs, barnacles and clams. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A)
+- **Water temperature:**
+  - The cool-water reef fish. Survey traps caught them on 21% of sets below 64°F on the bottom and 3% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Look for:**
+  - Deeper live bottom: rocky outcrops and ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [South Atlantic Council](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf) B)
+- **Where by month:**
+  - Jan, Feb, Nov, Dec: NE, ECF: Peak spawning on outer live bottom, about 85-190 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Past 130 ft. Survey traps caught none inside 110 ft and 1 set in 5 at 160-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

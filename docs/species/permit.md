@@ -96,6 +96,20 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+  - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- **Where by month:**
+  - Apr, May, Jun, Jul, Aug, Sep, Oct: SE, KEYS: Prime season, and spawning season, over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+  - Sep, Oct, Nov: SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+  - Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.8, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 72-86°F water; below about 64°F they thin out or move on, and water near 52°F can kill them.

@@ -18,6 +18,7 @@ import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './
 import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
+import { loadGuide, lookHTML, guideHTML } from './fishguide.js';
 import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
@@ -61,7 +62,7 @@ function drawClosedAreas(map, data) {
 export async function initHotspots(map, opts = {}) {
   const getInputs = opts.getInputs || (async () => ({}));
   const base = opts.base || 'data/';
-  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill] = await Promise.all([
+  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill, grades, guide] = await Promise.all([
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
     fetch(base + 'depth.json').then((r) => r.json()),
@@ -74,7 +75,11 @@ export async function initHotspots(map, opts = {}) {
     fetch(base + 'food-web.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // points spread over mapped reef and hard bottom: optional
     fetch(base + 'reef-fill.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    // how good the source behind each rule value is: optional, without it every value counts in full
+    fetch(base + 'source-grades.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    loadGuide(base), // what to look for by month (cards only, never the score)
   ]);
+  if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   const S = packStructures(structFC, fill);
   preloadConditions(base); // wind and tide files, cached for offline use
@@ -223,10 +228,11 @@ export async function initHotspots(map, opts = {}) {
   // The fish card's folded parts: what they eat, how to catch them, release, caveats (info) and the FWC/NOAA rules.
   function speciesCardInfo(sp, region, month, cold = false, depth = null) {
     const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth);
+    const about = guideHTML(guide, sp.id, region, month, !!web1);
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
-    let h = '';
+    let h = about;
     if (web1) h += web1;
     else if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
@@ -242,7 +248,7 @@ export async function initHotspots(map, opts = {}) {
     let h = `<p><strong>Eats:</strong> ${esc(f.diet)} <span class="hs-conf">(${esc(f.diet_basis)})</span></p>`;
     if (now.length) h += `<p><strong>Food around here in ${MONTHS_LONG[month - 1]}:</strong> ${esc(now.slice(0, 5).map((x) => x.name).join(', '))}. <strong>Bait that copies it:</strong> ${esc(baits.join('; '))}.</p>`;
     h += `<p><strong>Does it follow its food?</strong> ${esc(f.follows_food)}</p><p><strong>How it picks a spot:</strong> ${esc(f.finds_its_rock)}</p>`;
-    if (f.bottom_temp) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
+    if (f.bottom_temp && !guide?.fish[id]?.temp) h += `<p><strong>Bottom temperature:</strong> ${esc(f.bottom_temp)}</p>`;
     if (f.feeds) h += `<p><strong>When and where it feeds:</strong> ${esc(f.feeds)}</p>`;
     const src = sourcesOf(web, id).map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.label)}</a>` : esc(s.label)));
     return h + `<p class="hs-small">From: ${src.join('; ')}.</p>`;
@@ -328,6 +334,7 @@ export async function initHotspots(map, opts = {}) {
       } else {
         if (p.why.length) h += `<p><strong>Why here:</strong> ${esc(p.why.join(' '))}</p>`;
         if (p.limiting) h += `<p><strong>Holding it back:</strong> ${esc(p.limiting)}.</p>`;
+        h += lookHTML(guide, r.id, res.region, state.month);
       }
       h += modNotesHTML(p.notes);
       // the FWC rules box shows open/closed for TODAY; planning another month needs the closed-season calendar

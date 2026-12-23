@@ -111,6 +111,19 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Crabs, small fish and mantis shrimp. (Randall 1967 B)
+- **Water temperature:**
+  - In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- **Look for:**
+  - Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 4-6% of dives there and almost none shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.8, front 0.8, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** A tropical reef grouper; surface water of about 74-85°F suits it, but surface temperature says little about the bottom, so it counts only a little.

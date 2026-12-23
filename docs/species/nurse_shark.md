@@ -105,6 +105,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 5/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Fish, stingrays, octopus, squid, clams, crabs and lobsters. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Caves and crevices by day. After dark they move shallower than about 66 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/) B)
+- **Where by month:**
+  - Jun, Jul: KEYS: Mating in shallow channels at the Dry Tortugas. Give them room. ([National Park Service](https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.85, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Usually in about 74-88°F water (estimate).

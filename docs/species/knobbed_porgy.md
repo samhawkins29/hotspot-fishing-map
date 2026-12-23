@@ -102,6 +102,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Mainly bottom animals without backbones. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Hard bottom near the coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
+- **Where by month:**
+  - Apr, May: NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.95, structure 0.8, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** No temperature study found; surface water of about 64-82°F is a best guess.

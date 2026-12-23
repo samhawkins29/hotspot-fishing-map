@@ -111,6 +111,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jun, Jul, Aug; shown 6/12 months; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jun, Jul, Aug; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 5/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- **Where by month:**
+  - Jun, Jul, Aug: SW, BIGBEND, PAN: More are on the shelf in summer. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+  - Jan, Feb, Dec: SW, BIGBEND, PAN: They move offshore in winter. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0.9, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Usually in about 74-86°F water and tracks surface temperature closely (tag data, not Florida).

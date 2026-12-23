@@ -99,6 +99,21 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 10/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
+- **Water temperature:**
+  - Hard cold snaps and red tide kill them. No exact temperature is known. ([FWC](https://www.myfwc.com/Goliath) A)
+- **Look for:**
+  - Tall wrecks, towers, bridges and high ledges. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
+- **Where by month:**
+  - Aug, Sep, Oct: SE, SW: Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A)
+  - Jul, Aug, Sep: NE, ECF: Many leave now for spawning wrecks near Jupiter and come back later. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+  - Jan, Feb, Mar, Apr, May, Jun, Nov, Dec: NE, ECF: Staying put. More than 9 in 10 tag signals came from the same place. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.

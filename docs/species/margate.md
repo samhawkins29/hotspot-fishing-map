@@ -102,6 +102,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Worms, urchins and crabs dug out of the sand. ([FishBase](https://www.fishbase.se/summary/1126) C)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Reefs and wrecks with sand and grass beside them. ([FishBase](https://www.fishbase.se/summary/1126) C)
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 4-6% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.55, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

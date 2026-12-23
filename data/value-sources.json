@@ -1,0 +1,1616 @@
+{
+ "about": "Which sources back each scored value of each fish (ids from source-reviews.json). A value with no entry has no source on file. Hand-kept; tools/grade_sources.py turns this into how much each value counts. See docs/SOURCE-RATINGS.md.",
+ "fish": {
+  "dolphinfish": {
+   "sst": [
+    "schlenker2021",
+    "farrell2014",
+    "noaa_longline_log"
+   ],
+   "depth": [
+    "schlenker2021"
+   ],
+   "season": [
+    "safmc_dw_hapc",
+    "safmc2017_dolphin"
+   ],
+   "structure": [
+    "farrell2014"
+   ],
+   "front": [
+    "farrell2014",
+    "fwri_efh_dw"
+   ],
+   "slope": [
+    "safmc_dw_hapc"
+   ],
+   "chlorophyll": [
+    "farrell2014"
+   ],
+   "spawning": [
+    "schlenker2021"
+   ]
+  },
+  "wahoo": {
+   "sst": [
+    "iccatwah2021",
+    "sepulveda2011",
+    "theisen2012"
+   ],
+   "depth": [
+    "sepulveda2011",
+    "theisen2012"
+   ],
+   "season": [
+    "safmc_dw_hapc"
+   ],
+   "structure": [
+    "iccatwah2021",
+    "sepulveda2011"
+   ],
+   "front": [
+    "iccatwah2021",
+    "theisen2012"
+   ],
+   "slope": [
+    "sepulveda2011",
+    "iccatwah2021",
+    "safmc_dw_hapc"
+   ],
+   "spawning": [
+    "jenkins2009",
+    "brownpeterson2000",
+    "iccatwah2021"
+   ],
+   "forage": [
+    "oxenford2003",
+    "iccatwah2021"
+   ]
+  },
+  "sailfish": {
+   "sst": [
+    "lam2016"
+   ],
+   "depth": [
+    "kerstetter2011"
+   ],
+   "season": [
+    "orbesen2008",
+    "lam2016",
+    "richardson2009"
+   ],
+   "front": [
+    "richardson2009",
+    "rooker2012"
+   ],
+   "spawning": [
+    "richardson2009"
+   ]
+  },
+  "blue_marlin": {
+   "sst": [
+    "rooker2012",
+    "kraus2011"
+   ],
+   "season": [
+    "richardson2009"
+   ],
+   "front": [
+    "rooker2012",
+    "luo2015"
+   ],
+   "slope": [
+    "kraus2011"
+   ],
+   "spawning": [
+    "richardson2009",
+    "rooker2012"
+   ]
+  },
+  "white_marlin": {
+   "sst": [
+    "horodysky2007",
+    "iccatwhm2013",
+    "hoolihan2012"
+   ],
+   "depth": [
+    "iccatwhm2013"
+   ],
+   "season": [
+    "iccatwhm2013"
+   ],
+   "front": [
+    "iccatwhm2013",
+    "rooker2012"
+   ],
+   "slope": [
+    "iccatwhm2013"
+   ],
+   "spawning": [
+    "iccatwhm2013",
+    "rooker2012"
+   ],
+   "forage": [
+    "satoh2004",
+    "iccatwhm2013"
+   ]
+  },
+  "swordfish": {
+   "sst": [
+    "lerner2013",
+    "rooker2012"
+   ],
+   "depth": [
+    "lerner2013"
+   ],
+   "season": [
+    "lerner2013",
+    "hms_closures"
+   ],
+   "front": [
+    "rooker2012"
+   ],
+   "slope": [
+    "lerner2013"
+   ],
+   "spawning": [
+    "rooker2012"
+   ]
+  },
+  "yellowfin_tuna": {
+   "depth": [
+    "teo_block2010",
+    "hoolihan2014"
+   ],
+   "front": [
+    "teo_block2010",
+    "luo2015"
+   ],
+   "slope": [
+    "teo_block2010"
+   ],
+   "sst": [
+    "noaa_longline_log"
+   ]
+  },
+  "blackfin_tuna": {
+   "sst": [
+    "iccat_blf",
+    "noaa_longline_log"
+   ],
+   "depth": [
+    "iccat_blf"
+   ],
+   "season": [
+    "iccat_blf"
+   ],
+   "front": [
+    "iccat_blf",
+    "pruzinsky2020"
+   ],
+   "spawning": [
+    "iccat_blf"
+   ],
+   "forage": [
+    "iccat_blf"
+   ]
+  },
+  "skipjack_tuna": {
+   "sst": [
+    "iccat_skj"
+   ],
+   "depth": [
+    "iccat_skj"
+   ],
+   "structure": [
+    "iccat_skj"
+   ],
+   "front": [
+    "iccat_skj"
+   ],
+   "spawning": [
+    "iccat_skj"
+   ],
+   "forage": [
+    "iccat_skj"
+   ]
+  },
+  "bluefin_tuna": {
+   "sst": [
+    "muhling2011"
+   ],
+   "depth": [
+    "hmsefh2017",
+    "teo_block2010"
+   ],
+   "season": [
+    "muhling2011",
+    "hmsefh2017"
+   ],
+   "front": [
+    "teo_block2010"
+   ],
+   "chlorophyll": [
+    "aoml2016"
+   ],
+   "spawning": [
+    "muhling2011"
+   ]
+  },
+  "king_mackerel": {
+   "sst": [
+    "gsmfc_kgm",
+    "iccat_kgm",
+    "barile2013"
+   ],
+   "depth": [
+    "gsmfc_kgm"
+   ],
+   "season": [
+    "sutherland1980",
+    "noaa_mackerel",
+    "iccat_kgm"
+   ],
+   "front": [
+    "barile2013"
+   ],
+   "forage": [
+    "gsmfc_kgm",
+    "iccat_kgm"
+   ]
+  },
+  "spanish_mackerel": {
+   "sst": [
+    "gsmfc_spm"
+   ],
+   "depth": [
+    "gsmfc_spm"
+   ],
+   "season": [
+    "sutherland1980"
+   ],
+   "spawning": [
+    "gsmfc_spm"
+   ]
+  },
+  "cero": {
+   "depth": [
+    "flmnh_cero"
+   ],
+   "season": [
+    "flmnh_cero"
+   ],
+   "structure": [
+    "flmnh_cero"
+   ],
+   "spawning": [
+    "flmnh_cero"
+   ],
+   "forage": [
+    "flmnh_cero"
+   ]
+  },
+  "cobia": {
+   "sst": [
+    "perkinson2018",
+    "jensen2020",
+    "perkinson2019"
+   ],
+   "depth": [
+    "jensen2020",
+    "perkinson2018"
+   ],
+   "season": [
+    "perkinson2018",
+    "perkinson2019",
+    "friess2021"
+   ],
+   "structure": [
+    "perkinson2018"
+   ],
+   "front": [
+    "perkinson2018"
+   ]
+  },
+  "bluefish": {
+   "sst": [
+    "asmfc_bluefish"
+   ],
+   "season": [
+    "stormer2018"
+   ],
+   "forage": [
+    "stormer2018",
+    "asmfc_bluefish"
+   ]
+  },
+  "crevalle_jack": {
+   "sst": [
+    "flmnh_crevalle"
+   ],
+   "depth": [
+    "flmnh_crevalle"
+   ],
+   "season": [
+    "flmnh_crevalle"
+   ],
+   "front": [
+    "flmnh_crevalle"
+   ],
+   "spawning": [
+    "flmnh_crevalle"
+   ],
+   "forage": [
+    "flmnh_crevalle"
+   ]
+  },
+  "tripletail": {
+   "season": [
+    "fwc_tripletail",
+    "gcfi_tripletail"
+   ],
+   "structure": [
+    "fwc_tripletail"
+   ]
+  },
+  "great_barracuda": {
+   "depth": [
+    "flmnh_barracuda",
+    "hansen2015"
+   ],
+   "season": [
+    "hansen2015"
+   ],
+   "structure": [
+    "flmnh_barracuda"
+   ],
+   "spawning": [
+    "flmnh_barracuda"
+   ],
+   "forage": [
+    "flmnh_barracuda"
+   ]
+  },
+  "little_tunny": {
+   "sst": [
+    "iccat_lta"
+   ],
+   "depth": [
+    "flmnh_littletunny"
+   ],
+   "season": [
+    "iccat_lta"
+   ],
+   "structure": [
+    "iccat_lta"
+   ],
+   "front": [
+    "iccat_lta"
+   ],
+   "spawning": [
+    "iccat_lta",
+    "flmnh_littletunny"
+   ],
+   "forage": [
+    "iccat_lta",
+    "flmnh_littletunny"
+   ]
+  },
+  "blacktip_shark": {
+   "sst": [
+    "kajiura_sicb",
+    "kajiura2016"
+   ],
+   "depth": [
+    "kajiura_sicb",
+    "kajiura2016"
+   ],
+   "season": [
+    "kajiura_sicb",
+    "kajiura2026",
+    "kajiura2016"
+   ],
+   "front": [
+    "kajiura2026"
+   ]
+  },
+  "spinner_shark": {
+   "season": [
+    "fwc_spinner"
+   ],
+   "front": [
+    "fwc_spinner"
+   ],
+   "forage": [
+    "fwc_spinner"
+   ]
+  },
+  "bull_shark": {
+   "sst": [
+    "rider2021",
+    "simpfendorfer2005"
+   ],
+   "depth": [
+    "rider2021",
+    "simpfendorfer2005"
+   ],
+   "season": [
+    "rider2021",
+    "friess2021"
+   ],
+   "spawning": [
+    "simpfendorfer2005"
+   ]
+  },
+  "red_snapper": {
+   "sst": [
+    "bacheler2021",
+    "trotter2025"
+   ],
+   "depth": [
+    "serfs",
+    "noaa_redsnapper",
+    "mitchell2014",
+    "bacheler2016"
+   ],
+   "season": [
+    "bacheler2025",
+    "mitchell2014",
+    "bacheler2021"
+   ],
+   "structure": [
+    "bacheler2025",
+    "karnauskas2017",
+    "piraino2011",
+    "bacheler2021"
+   ],
+   "front": [
+    "bacheler2021"
+   ],
+   "spawning": [
+    "noaa_redsnapper",
+    "safmc_spawning"
+   ],
+   "forage": [
+    "noaa_redsnapper"
+   ]
+  },
+  "vermilion_snapper": {
+   "sst": [
+    "bacheler2020"
+   ],
+   "depth": [
+    "serfs",
+    "noaa_vermilion"
+   ],
+   "structure": [
+    "noaa_vermilion",
+    "bacheler2016"
+   ],
+   "spawning": [
+    "noaa_vermilion"
+   ],
+   "forage": [
+    "noaa_vermilion"
+   ]
+  },
+  "gray_snapper": {
+   "sst": [
+    "hare2012"
+   ],
+   "depth": [
+    "ncrmp",
+    "bacheler2016"
+   ],
+   "season": [
+    "trotter2025",
+    "hare2012",
+    "morley2021"
+   ],
+   "structure": [
+    "bacheler2016",
+    "fwc_graysnapper"
+   ],
+   "forage": [
+    "fwc_graysnapper"
+   ]
+  },
+  "mutton_snapper": {
+   "sst": [
+    "heidmann2024"
+   ],
+   "depth": [
+    "ncrmp",
+    "gcoos_mutton",
+    "heidmann2024"
+   ],
+   "season": [
+    "gcoos_mutton",
+    "morley2021"
+   ],
+   "structure": [
+    "gcoos_mutton"
+   ],
+   "spawning": [
+    "gcoos_mutton",
+    "heidmann2024"
+   ]
+  },
+  "yellowtail_snapper": {
+   "depth": [
+    "ncrmp",
+    "noaa_yellowtail"
+   ],
+   "structure": [
+    "noaa_yellowtail"
+   ],
+   "spawning": [
+    "noaa_yellowtail"
+   ],
+   "forage": [
+    "noaa_yellowtail"
+   ]
+  },
+  "lane_snapper": {
+   "depth": [
+    "serfs",
+    "fwc_keys_guide",
+    "trejo2021"
+   ],
+   "structure": [
+    "fwc_keys_guide"
+   ],
+   "spawning": [
+    "trejo2021"
+   ]
+  },
+  "cubera_snapper": {
+   "depth": [
+    "gcoos_cubera"
+   ],
+   "season": [
+    "gcoos_cubera",
+    "morley2021"
+   ],
+   "structure": [
+    "gcoos_cubera"
+   ],
+   "spawning": [
+    "gcoos_cubera"
+   ]
+  },
+  "gag": {
+   "depth": [
+    "collins2017",
+    "fwc_gag"
+   ],
+   "season": [
+    "alvarez2020",
+    "collins2017"
+   ],
+   "structure": [
+    "collins2017",
+    "alvarez2020",
+    "fwc_gag"
+   ],
+   "spawning": [
+    "usgs_groupers_edge",
+    "alvarez2020",
+    "fwc_gag"
+   ]
+  },
+  "red_grouper": {
+   "depth": [
+    "wall2014",
+    "collins2017"
+   ],
+   "season": [
+    "wall2014",
+    "fwc_redtide2005"
+   ],
+   "structure": [
+    "oe_pulley2014",
+    "wall2014"
+   ],
+   "spawning": [
+    "gcoos_redgrouper"
+   ],
+   "forage": [
+    "noaa_redgrouper"
+   ]
+  },
+  "black_grouper": {
+   "depth": [
+    "ncrmp",
+    "noaa_blackgrouper",
+    "fwc_keys_guide"
+   ],
+   "structure": [
+    "noaa_blackgrouper",
+    "fwc_keys_guide"
+   ],
+   "spawning": [
+    "noaa_blackgrouper"
+   ],
+   "forage": [
+    "noaa_blackgrouper"
+   ]
+  },
+  "scamp": {
+   "sst": [
+    "gsmfc_scamp"
+   ],
+   "depth": [
+    "serfs",
+    "gsmfc_scamp",
+    "bacheler2016"
+   ],
+   "season": [
+    "safmc_spawning",
+    "gsmfc_scamp"
+   ],
+   "structure": [
+    "gsmfc_scamp",
+    "safmc_spawning"
+   ],
+   "slope": [
+    "gsmfc_scamp",
+    "farmer2017"
+   ],
+   "spawning": [
+    "gsmfc_scamp",
+    "safmc_spawning",
+    "usgs_groupers_edge"
+   ]
+  },
+  "goliath_grouper": {
+   "depth": [
+    "ncrmp",
+    "koenig2017",
+    "ellis2023",
+    "fwc_goliath"
+   ],
+   "season": [
+    "ellis2023",
+    "koenig2017",
+    "fwc_goliath"
+   ],
+   "structure": [
+    "koenig2017",
+    "fwc_goliath"
+   ],
+   "spawning": [
+    "koenig2017",
+    "ellis2023"
+   ],
+   "forage": [
+    "fwc_goliath"
+   ]
+  },
+  "greater_amberjack": {
+   "depth": [
+    "noaa_amberjack",
+    "marmap2007_gaj"
+   ],
+   "season": [
+    "marmap2007_gaj"
+   ],
+   "structure": [
+    "boyle2022",
+    "noaa_amberjack"
+   ],
+   "spawning": [
+    "marmap2007_gaj",
+    "noaa_amberjack"
+   ],
+   "forage": [
+    "noaa_amberjack"
+   ]
+  },
+  "almaco_jack": {
+   "depth": [
+    "ncrmp",
+    "serfs",
+    "gcoos_almaco"
+   ],
+   "season": [
+    "gcoos_almaco"
+   ],
+   "structure": [
+    "bacheler2016",
+    "casazza2008"
+   ]
+  },
+  "gray_triggerfish": {
+   "depth": [
+    "ncrmp",
+    "serfs",
+    "gsmfc_gtf",
+    "fwc_triggerfish"
+   ],
+   "structure": [
+    "gsmfc_gtf",
+    "herbig2014"
+   ],
+   "spawning": [
+    "gsmfc_gtf"
+   ],
+   "forage": [
+    "gsmfc_gtf",
+    "fwc_triggerfish"
+   ]
+  },
+  "hogfish": {
+   "depth": [
+    "ncrmp",
+    "fwc_keys_guide",
+    "fwc_hogfish"
+   ],
+   "structure": [
+    "bacheler2016",
+    "fwc_hogfish"
+   ],
+   "spawning": [
+    "fwc_hogfish"
+   ],
+   "forage": [
+    "fwc_hogfish"
+   ]
+  },
+  "black_sea_bass": {
+   "depth": [
+    "serfs",
+    "vecchio2025",
+    "bacheler2016"
+   ],
+   "season": [
+    "vecchio2025",
+    "safmc_spawning"
+   ],
+   "structure": [
+    "vecchio2025",
+    "bacheler2016",
+    "safmc_spawning"
+   ],
+   "spawning": [
+    "vecchio2025",
+    "safmc_spawning"
+   ]
+  },
+  "red_porgy": {
+   "depth": [
+    "serfs",
+    "safmc2018rp",
+    "bacheler2016"
+   ],
+   "season": [
+    "safmc2018rp"
+   ],
+   "structure": [
+    "safmc2018rp",
+    "bacheler2016"
+   ],
+   "spawning": [
+    "safmc2018rp"
+   ]
+  },
+  "golden_tilefish": {
+   "sst": [
+    "able1993"
+   ],
+   "depth": [
+    "able1993",
+    "noaa_goldentile"
+   ],
+   "structure": [
+    "able1993"
+   ],
+   "spawning": [
+    "noaa_goldentile"
+   ],
+   "forage": [
+    "noaa_goldentile"
+   ]
+  },
+  "blueline_tilefish": {
+   "depth": [
+    "serfs",
+    "noaa_bluelinetile",
+    "safmc_spawning",
+    "spanik2025"
+   ],
+   "structure": [
+    "noaa_bluelinetile"
+   ],
+   "slope": [
+    "noaa_bluelinetile"
+   ],
+   "spawning": [
+    "noaa_bluelinetile"
+   ],
+   "forage": [
+    "noaa_bluelinetile"
+   ]
+  },
+  "snowy_grouper": {
+   "sst": [
+    "spanik2025"
+   ],
+   "depth": [
+    "safmc_spawning",
+    "spanik2025"
+   ],
+   "season": [
+    "safmc2021sn"
+   ],
+   "slope": [
+    "sedberry2006"
+   ]
+  },
+  "yellowedge_grouper": {
+   "depth": [
+    "gcoos_yellowedge"
+   ],
+   "season": [
+    "gcoos_yellowedge"
+   ],
+   "structure": [
+    "gcoos_yellowedge"
+   ],
+   "slope": [
+    "gcoos_yellowedge"
+   ],
+   "spawning": [
+    "gcoos_yellowedge"
+   ]
+  },
+  "common_snook": {
+   "sst": [
+    "shafland1983",
+    "blewett2014",
+    "howells1990",
+    "purtlebaugh2020"
+   ],
+   "depth": [
+    "fwc_tampa_guide",
+    "nsf_snook"
+   ],
+   "season": [
+    "blewett2014",
+    "adams2012"
+   ],
+   "structure": [
+    "fwc_tampa_guide"
+   ],
+   "front": [
+    "blewett2014",
+    "btt2026"
+   ]
+  },
+  "red_drum": {
+   "sst": [
+    "asmfc_reddrum"
+   ],
+   "depth": [
+    "fwc_tampa_guide",
+    "asmfc_reddrum"
+   ],
+   "season": [
+    "fwc_reddrum_spawn",
+    "asmfc_reddrum"
+   ],
+   "structure": [
+    "fwc_tampa_guide",
+    "asmfc_reddrum"
+   ],
+   "front": [
+    "asmfc_reddrum"
+   ],
+   "spawning": [
+    "asmfc_reddrum"
+   ]
+  },
+  "spotted_seatrout": {
+   "sst": [
+    "asmfc_trout_habitat2025"
+   ],
+   "depth": [
+    "fwc_tampa_guide",
+    "fwc_sst"
+   ],
+   "spawning": [
+    "asmfc_trout_habitat2025",
+    "fwc_sst"
+   ]
+  },
+  "tarpon": {
+   "sst": [
+    "blewett2014",
+    "btt2026"
+   ],
+   "depth": [
+    "fwc_bocagrande"
+   ],
+   "season": [
+    "luo2019",
+    "fwc_bocagrande"
+   ],
+   "structure": [
+    "fwc_tampa_guide"
+   ],
+   "front": [
+    "luo2019"
+   ],
+   "spawning": [
+    "luo2019"
+   ]
+  },
+  "bonefish": {
+   "sst": [
+    "murchie2011",
+    "btt2026"
+   ],
+   "depth": [
+    "lombardo2020",
+    "murchie2011"
+   ],
+   "front": [
+    "murchie2011",
+    "btt2026"
+   ],
+   "spawning": [
+    "lombardo2020"
+   ]
+  },
+  "permit": {
+   "depth": [
+    "fwc_permit"
+   ],
+   "season": [
+    "fwc_permit",
+    "fwc_wdr"
+   ],
+   "structure": [
+    "fwc_permit"
+   ],
+   "spawning": [
+    "fwc_permit"
+   ]
+  },
+  "florida_pompano": {
+   "sst": [
+    "gilbert1986"
+   ],
+   "depth": [
+    "fwc_tampa_guide",
+    "gilbert1986"
+   ],
+   "season": [
+    "gilbert1986"
+   ],
+   "front": [
+    "fwc_tampa_guide",
+    "gilbert1986"
+   ],
+   "spawning": [
+    "fwc_pomp_res",
+    "gilbert1986"
+   ]
+  },
+  "sheepshead": {
+   "structure": [
+    "fwc_tampa_guide",
+    "fwc_sheepshead"
+   ],
+   "spawning": [
+    "fwc_sheepshead",
+    "fwc_tampa_guide"
+   ],
+   "forage": [
+    "fwc_sheepshead"
+   ]
+  },
+  "black_drum": {
+   "sst": [
+    "asmfc_blackdrum"
+   ],
+   "depth": [
+    "asmfc_blackdrum"
+   ],
+   "season": [
+    "asmfc_blackdrum"
+   ],
+   "structure": [
+    "asmfc_blackdrum"
+   ],
+   "front": [
+    "asmfc_blackdrum"
+   ]
+  },
+  "southern_flounder": {
+   "depth": [
+    "gcoos_flounder"
+   ],
+   "season": [
+    "fwc_tampa_guide"
+   ],
+   "structure": [
+    "gcoos_flounder",
+    "fwc_duval_guide"
+   ],
+   "front": [
+    "gcoos_flounder"
+   ],
+   "spawning": [
+    "gcoos_flounder",
+    "fitzhugh2008"
+   ]
+  },
+  "gulf_flounder": {
+   "season": [
+    "fitzhugh2008"
+   ],
+   "structure": [
+    "fitzhugh2008"
+   ],
+   "spawning": [
+    "fitzhugh2008"
+   ]
+  },
+  "weakfish": {},
+  "southern_kingfish": {
+   "season": [
+    "clardy2014"
+   ]
+  },
+  "ladyfish": {
+   "sst": [
+    "btt2026"
+   ],
+   "season": [
+    "levesque2015",
+    "mcbride2010"
+   ]
+  },
+  "striped_mullet": {
+   "season": [
+    "fwc_mullet2005"
+   ],
+   "forage": [
+    "fwc_mullet"
+   ]
+  },
+  "white_grunt": {
+   "depth": [
+    "ncrmp",
+    "stallings2016"
+   ],
+   "season": [
+    "stallings2016"
+   ],
+   "structure": [
+    "stallings2016"
+   ],
+   "spawning": [
+    "stallings2016"
+   ]
+  },
+  "red_hind": {
+   "sst": [
+    "nemeth2007"
+   ],
+   "depth": [
+    "ncrmp",
+    "nemeth2007"
+   ],
+   "structure": [
+    "nemeth2007"
+   ],
+   "front": [
+    "nemeth2007"
+   ],
+   "spawning": [
+    "nemeth2007"
+   ]
+  },
+  "rock_hind": {
+   "depth": [
+    "ncrmp"
+   ]
+  },
+  "yellowfin_grouper": {
+   "depth": [
+    "gcoos_yfg"
+   ],
+   "structure": [
+    "gcoos_yfg"
+   ],
+   "spawning": [
+    "gcoos_yfg"
+   ]
+  },
+  "silk_snapper": {
+   "depth": [
+    "williams2024"
+   ]
+  },
+  "queen_snapper": {
+   "depth": [
+    "williams2024"
+   ],
+   "structure": [
+    "williams2024"
+   ],
+   "forage": [
+    "williams2024"
+   ]
+  },
+  "blackfin_snapper": {
+   "spawning": [
+    "burton2016"
+   ]
+  },
+  "queen_triggerfish": {
+   "depth": [
+    "ncrmp"
+   ],
+   "spawning": [
+    "rivera2019"
+   ]
+  },
+  "atlantic_spadefish": {
+   "depth": [
+    "ncrmp",
+    "scdnr_spade"
+   ],
+   "season": [
+    "scdnr_spade"
+   ],
+   "structure": [
+    "scdnr_spade"
+   ],
+   "spawning": [
+    "scdnr_spade"
+   ],
+   "forage": [
+    "scdnr_spade"
+   ]
+  },
+  "african_pompano": {},
+  "banded_rudderfish": {
+   "front": [
+    "smithvaniz2002"
+   ]
+  },
+  "lionfish": {
+   "sst": [
+    "kimball2004"
+   ],
+   "depth": [
+    "ncrmp",
+    "kimball2004"
+   ]
+  },
+  "bigeye_tuna": {
+   "sst": [
+    "musyl2003"
+   ],
+   "depth": [
+    "musyl2003"
+   ]
+  },
+  "rainbow_runner": {},
+  "atlantic_sharpnose_shark": {
+   "sst": [
+    "drymon2010"
+   ],
+   "depth": [
+    "drymon2010"
+   ]
+  },
+  "bonnethead": {},
+  "tiger_shark": {
+   "sst": [
+    "vaudo2014"
+   ],
+   "depth": [
+    "drymon2010"
+   ],
+   "season": [
+    "ajemian2020"
+   ],
+   "structure": [
+    "ajemian2020"
+   ]
+  },
+  "shortfin_mako": {
+   "sst": [
+    "vaudo2016",
+    "gibson2021"
+   ],
+   "depth": [
+    "gibson2021"
+   ],
+   "forage": [
+    "gibson2021"
+   ]
+  },
+  "great_hammerhead": {
+   "depth": [
+    "drymon2010"
+   ],
+   "season": [
+    "guttridge2017"
+   ]
+  },
+  "lemon_shark": {
+   "sst": [
+    "reyier2014"
+   ],
+   "season": [
+    "reyier2014"
+   ]
+  },
+  "blue_runner": {},
+  "atlantic_croaker": {},
+  "sand_seatrout": {},
+  "gulf_kingfish": {},
+  "northern_kingfish": {
+   "depth": [
+    "fwc_nkingfish"
+   ],
+   "spawning": [
+    "fwc_nkingfish"
+   ],
+   "forage": [
+    "fwc_nkingfish"
+   ]
+  },
+  "spot": {},
+  "bank_sea_bass": {
+   "depth": [
+    "serfs",
+    "safmc_banksb"
+   ],
+   "season": [
+    "serfs_trends2025"
+   ],
+   "structure": [
+    "safmc_banksb"
+   ],
+   "spawning": [
+    "safmc_banksb"
+   ],
+   "forage": [
+    "safmc_banksb"
+   ]
+  },
+  "bar_jack": {
+   "sst": [
+    "fishbase_barjack"
+   ],
+   "depth": [
+    "flmnh_barjack",
+    "fishbase_barjack"
+   ],
+   "season": [
+    "flmnh_barjack"
+   ],
+   "structure": [
+    "fishbase_barjack",
+    "flmnh_barjack"
+   ],
+   "front": [
+    "flmnh_barjack"
+   ],
+   "spawning": [
+    "flmnh_barjack",
+    "fishbase_barjack"
+   ],
+   "forage": [
+    "flmnh_barjack",
+    "fishbase_barjack"
+   ]
+  },
+  "bluestriped_grunt": {
+   "depth": [
+    "ncrmp",
+    "flmnh_bluestriped"
+   ],
+   "season": [
+    "bnp_creel"
+   ],
+   "structure": [
+    "flmnh_bluestriped"
+   ],
+   "spawning": [
+    "flmnh_bluestriped"
+   ],
+   "forage": [
+    "flmnh_bluestriped"
+   ]
+  },
+  "french_grunt": {
+   "depth": [
+    "ncrmp",
+    "flmnh_frenchgrunt"
+   ],
+   "season": [
+    "flmnh_frenchgrunt",
+    "bnp_creel"
+   ],
+   "structure": [
+    "flmnh_frenchgrunt"
+   ],
+   "spawning": [
+    "flmnh_frenchgrunt"
+   ],
+   "forage": [
+    "flmnh_frenchgrunt"
+   ]
+  },
+  "gafftopsail_catfish": {
+   "structure": [
+    "ldwf_gafftop"
+   ],
+   "spawning": [
+    "tpwd_gafftop",
+    "ldwf_gafftop"
+   ]
+  },
+  "graysby": {
+   "depth": [
+    "ncrmp",
+    "fishbase_graysby",
+    "burton2019_graysby"
+   ],
+   "season": [
+    "burton2019_graysby",
+    "bnp_creel"
+   ],
+   "structure": [
+    "fishbase_graysby",
+    "burton2019_graysby"
+   ],
+   "spawning": [
+    "burton2019_graysby",
+    "fishbase_graysby"
+   ],
+   "forage": [
+    "fishbase_graysby"
+   ]
+  },
+  "hardhead_catfish": {
+   "structure": [
+    "tpwd_hardhead"
+   ],
+   "front": [
+    "flmnh_hardhead"
+   ],
+   "spawning": [
+    "lasg_seacatfish"
+   ],
+   "forage": [
+    "lasg_seacatfish",
+    "tpwd_hardhead"
+   ]
+  },
+  "horse_eye_jack": {
+   "depth": [
+    "fishbase_horseeye"
+   ],
+   "spawning": [
+    "fishbase_horseeye"
+   ],
+   "forage": [
+    "fwc_horseeye",
+    "fishbase_horseeye"
+   ]
+  },
+  "jolthead_porgy": {
+   "depth": [
+    "ncrmp",
+    "fishbase_jolthead"
+   ],
+   "structure": [
+    "fishbase_jolthead"
+   ],
+   "spawning": [
+    "burton2017",
+    "fishbase_jolthead"
+   ],
+   "forage": [
+    "fishbase_jolthead"
+   ]
+  },
+  "knobbed_porgy": {
+   "depth": [
+    "serfs_trends2025"
+   ],
+   "season": [
+    "serfs_trends2025"
+   ],
+   "structure": [
+    "fwc_knobbedporgy"
+   ],
+   "spawning": [
+    "burton2019"
+   ],
+   "forage": [
+    "fwc_knobbedporgy"
+   ]
+  },
+  "margate": {
+   "depth": [
+    "ncrmp"
+   ],
+   "season": [
+    "fishbase_margate",
+    "bnp_creel"
+   ],
+   "structure": [
+    "fishbase_margate"
+   ],
+   "spawning": [
+    "fishbase_margate"
+   ],
+   "forage": [
+    "fishbase_margate"
+   ]
+  },
+  "nurse_shark": {
+   "depth": [
+    "flmnh_nurse",
+    "nps_drto_nurse"
+   ],
+   "season": [
+    "flmnh_nurse",
+    "nps_drto_nurse"
+   ],
+   "structure": [
+    "flmnh_nurse"
+   ],
+   "spawning": [
+    "nps_drto_nurse",
+    "flmnh_nurse"
+   ],
+   "forage": [
+    "flmnh_nurse"
+   ]
+  },
+  "pigfish": {
+   "sst": [
+    "ifas_fa160"
+   ],
+   "depth": [
+    "ifas_fa160"
+   ],
+   "structure": [
+    "ifas_fa160"
+   ],
+   "spawning": [
+    "ifas_fa160"
+   ],
+   "forage": [
+    "ifas_fa160"
+   ]
+  },
+  "pinfish": {
+   "depth": [
+    "srac7210"
+   ],
+   "structure": [
+    "srac7210"
+   ],
+   "spawning": [
+    "srac7210"
+   ],
+   "forage": [
+    "srac7210"
+   ]
+  },
+  "sand_perch": {
+   "depth": [
+    "serfs",
+    "flmnh_sandperch"
+   ],
+   "season": [
+    "flmnh_sandperch",
+    "serfs_trends2025"
+   ],
+   "structure": [
+    "flmnh_sandperch"
+   ],
+   "spawning": [
+    "flmnh_sandperch"
+   ],
+   "forage": [
+    "flmnh_sandperch"
+   ]
+  },
+  "schoolmaster": {
+   "depth": [
+    "ncrmp",
+    "fishbase_schoolmaster",
+    "fwc_schoolmaster",
+    "potts2016_schoolmaster"
+   ],
+   "season": [
+    "potts2016_schoolmaster",
+    "bnp_creel"
+   ],
+   "structure": [
+    "fishbase_schoolmaster",
+    "potts2016_schoolmaster"
+   ],
+   "spawning": [
+    "fwc_schoolmaster",
+    "fishbase_schoolmaster",
+    "potts2016_schoolmaster"
+   ],
+   "forage": [
+    "fishbase_schoolmaster",
+    "fwc_schoolmaster"
+   ]
+  },
+  "silver_perch": {
+   "front": [
+    "scdnr_silverperch"
+   ],
+   "spawning": [
+    "fwc_silverperch"
+   ],
+   "forage": [
+    "fwc_silverperch",
+    "scdnr_silverperch"
+   ]
+  },
+  "spottail_pinfish": {
+   "depth": [
+    "fishbase_spottail"
+   ],
+   "season": [
+    "fishbase_spottail"
+   ],
+   "forage": [
+    "fishbase_spottail",
+    "fwc_spottail"
+   ]
+  },
+  "tomtate": {
+   "sst": [
+    "manooch1982"
+   ],
+   "depth": [
+    "serfs",
+    "manooch1982",
+    "fishbase_tomtate"
+   ],
+   "season": [
+    "serfs_trends2025",
+    "fishbase_tomtate"
+   ],
+   "structure": [
+    "manooch1982",
+    "fishbase_tomtate"
+   ],
+   "spawning": [
+    "manooch1982"
+   ],
+   "forage": [
+    "fishbase_tomtate"
+   ]
+  },
+  "whitebone_porgy": {
+   "depth": [
+    "waltz1982"
+   ],
+   "structure": [
+    "waltz1982"
+   ],
+   "spawning": [
+    "waltz1982"
+   ]
+  }
+ }
+}

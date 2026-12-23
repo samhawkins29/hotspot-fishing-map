@@ -112,6 +112,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Small reef fish. They hunt at night. (Randall 1967 B; [FishBase](https://fishbase.se/summary/12) C)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Coral heads and ledges with holes. They stay close to their hole by day. ([FishBase](https://fishbase.se/summary/12) C)
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 74-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

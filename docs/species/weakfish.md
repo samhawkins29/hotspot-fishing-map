@@ -90,6 +90,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Shrimp and fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Surf, inlets, bays and channels while it is warm. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+- **Where by month:**
+  - Apr, May, Jun, Jul, Aug, Sep, Oct: NE: Spawning, nearshore or in the bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+  - Jan, Feb, Dec: NE: Offshore and south for the cold months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 61-79°F water; below about 54°F they thin out or move on.

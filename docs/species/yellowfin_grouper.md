@@ -108,6 +108,17 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Almost all reef fish. (Randall 1967 B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Coral reef and the shelf edge. Spawning groups form in 16-165 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+- **Where by month:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** A tropical reef grouper; surface water of about 73-86°F suits it, but surface temperature says little about the bottom, so it counts only a little.

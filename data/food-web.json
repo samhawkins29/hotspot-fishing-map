@@ -4,6 +4,8 @@
  "about": "What each fish eats, where that food is and when, by area. Source of truth, edit by hand. Format and method: docs/FOOD-WEB.md.",
  "levels": { "0": "not around", "1": "a few", "2": "around", "3": "peak" },
  "sources": {
+  "gulf_trawl": {"title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)", "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631"},
+  "gcfi_wahoo2007": {"title": "Gulf and Caribbean Fisheries Institute 60: wahoo stomachs, northcentral Gulf of Mexico (127 with food)", "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf"},
   "spanik2021": { "title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf" },
   "dillon2022": { "title": "Dillon et al. 2022, Marine Ecology Progress Series 699: red snapper stomachs off Mississippi (862 fish)", "url": "https://doi.org/10.3354/meps14167" },
   "goldman2016": { "title": "Goldman et al. 2016, Fishery Bulletin 114: red porgy and gray triggerfish stomachs, NC to Florida", "url": "https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf" },
@@ -68,8 +70,8 @@
     }
    ],
    "basis": "paper",
-   "src": ["hales1987", "klima", "guide"],
-   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates."
+   "src": ["hales1987", "klima", "guide", "gulf_trawl"],
+   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates. Measured in Gulf trawls July to October: in about 1 in 4 off the Panhandle and Big Bend, 1 in 5 off southwest Florida."
   },
   "spanish_sardine": {
    "name": "Spanish sardines",
@@ -239,8 +241,8 @@
     }
    ],
    "basis": "measured",
-   "src": ["seamap_trawl", "sedberry1993"],
-   "note": "Measured off NE Florida: in 3 trawls in 10 in April, nearly all by September. Other areas are estimates."
+   "src": ["seamap_trawl", "sedberry1993", "gulf_trawl"],
+   "note": "Measured off NE Florida: in 3 trawls in 10 in April, nearly all by September. Other areas are estimates. Gulf trawls off west Florida had squid in at least 7 of every 10 tows, July to October."
   },
   "octopus": {
    "name": "octopus",
@@ -288,8 +290,8 @@
     }
    ],
    "basis": "paper",
-   "src": ["ifas_bait", "naughton1985", "guide"],
-   "note": "The late fall move offshore is documented for southwest Florida; other areas are estimates."
+   "src": ["ifas_bait", "naughton1985", "guide", "gulf_trawl"],
+   "note": "The late fall move offshore is documented for southwest Florida; other areas are estimates. Gulf trawls caught them offshore too, in 3 to 6 of every 10 tows July to October."
   },
   "small_reef_fish": {
    "name": "small reef fish (wrasses, damselfish, young snappers)",
@@ -331,8 +333,8 @@
     }
    ],
    "basis": "measured",
-   "src": ["seamap_trawl"],
-   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates."
+   "src": ["seamap_trawl", "gulf_trawl"],
+   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates. Gulf trawls had pink shrimp in 3 to 4 of every 10 tows, July to October."
   },
   "rock_shrimp": {
    "name": "rock shrimp",
@@ -346,8 +348,8 @@
     }
    ],
    "basis": "estimate",
-   "src": ["noaa_rock", "spanik2021"],
-   "note": "Depth from NOAA. Months follow when the fishing fleet lands most (July to October)."
+   "src": ["noaa_rock", "spanik2021", "gulf_trawl"],
+   "note": "Depth from NOAA. Months follow when the fishing fleet lands most (July to October). Gulf trawls had them in 2 to 6 of every 10 tows, July to October."
   },
   "mantis_shrimp": {
    "name": "mantis shrimp",
@@ -850,16 +852,16 @@
   "wahoo": {
    "eats": [
     { "prey": "bullet_tuna", "amount": "main" },
-    { "prey": "round_scad", "amount": "some" },
+    { "prey": "blue_runner", "amount": "some" }, { "prey": "round_scad", "amount": "some" },
     { "prey": "flyingfish", "amount": "some" },
     { "prey": "squid", "amount": "some" }
    ],
-   "diet_basis": "North Carolina stomachs (239 fish)",
-   "diet": "Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer.",
+   "diet_basis": "North Carolina stomachs (239 fish) and northern Gulf stomachs (127 fish)",
+   "diet": "Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer. In the northern Gulf, blue runner led (31% by weight), then flyingfish, squid and small mahi.",
    "moves": "follows",
    "follows_food": "Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet.",
    "finds_its_rock": "Not a home-reef fish. Ledges and drop-offs with small tuna.",
-   "src": ["poland2014"]
+   "src": ["poland2014", "gcfi_wahoo2007"]
   }
  }
 }

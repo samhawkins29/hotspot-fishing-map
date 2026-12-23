@@ -100,6 +100,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - High, steep bottom on the deep slope, about 430-1,475 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- **Where by month:**
+  - all year: KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+  - all year: SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.8, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** A deep bottom fish, so surface temperature is not used.

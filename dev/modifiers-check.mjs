@@ -9,6 +9,7 @@ import { sstHistoryFields, redTideMask, maskAt, capExtras, EXTRAS_CAP } from '..
 
 const root = new URL('../', import.meta.url);
 const rules = JSON.parse(readFileSync(new URL('data/hotspot-rules.json', root)));
+rules.trust = JSON.parse(readFileSync(new URL('data/source-grades.json', root))).trust; // as the app loads them
 const C = compileRules(rules);
 const reg = (id) => C.regions.findIndex((r) => r.id === id);
 const F = (c) => c * 9 / 5 + 32;

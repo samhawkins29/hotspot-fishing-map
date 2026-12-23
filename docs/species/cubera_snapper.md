@@ -97,6 +97,20 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: not shown; ECF: not shown; SE: peak none; shown 2/12 months; KEYS: peak Jun, Jul, Aug; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Large reef fish and crabs. (Randall 1967 B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Coral and rocky reef offshore for grown fish. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+- **Where by month:**
+  - Jun, Jul: SE, KEYS: Spawning season. Groups form in the week before the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+  - Aug: SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+  - Aug, Sep, Oct: SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.

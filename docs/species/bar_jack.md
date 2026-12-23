@@ -104,6 +104,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: peak none; shown 8/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Fish and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Clear, shallow reef, mostly inside 72 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B; [FishBase](https://www.fishbase.org/summary/1918) C)
+- **Where by month:**
+  - Feb, Mar, Apr, May, Jun, Jul, Aug: SE, KEYS: Spawning offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.55, depth 0.8, structure 0.8, front 0.75, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** FishBase lists a preferred range of about 74-82°F.

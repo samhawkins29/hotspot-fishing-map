@@ -98,6 +98,30 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 8/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; SW: peak none; shown 2/12 months; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:**
+  - Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+- **Look for:**
+  - The edge of the Florida Current. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+  - Near the top: tagged fish spent 76% of the day in the upper 66 ft. ([Kerstetter 2011](https://doi.org/10.1080/19425120.2011.623990) A)
+  - A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B)
+  - A captain likes cold-front days with a northwest wind. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
+- **Where by month:**
+  - Jan, Feb, Mar: SE: The traditional season. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) A)
+  - Apr, May: SE: A captain says this can be as good as winter. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) A)
+  - Dec: SE: Captains fish kites along the edge now. ([Capt. Mark Lamb](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) B; [Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
+  - Jul, Aug: SE: Spawning. A captain gets a good bite about 6 miles out on calm days off Martin County. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) C; [Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+  - Jan, Feb, Nov, Dec: KEYS: A captain looks in 25-225 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+  - Mar: KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+  - Jul, Aug: KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+  - Sep, Oct: ECF: A captain catches them while trolling weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+  - Apr, May, Jun: PAN: A hot spot for tagged fish. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+  - Mar, Apr, May: NE: A captain lists billfish in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0.85, structure 0, front 1.0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Usually found in about 76-84°F water, and tagged sailfish spent most of their time in that range.

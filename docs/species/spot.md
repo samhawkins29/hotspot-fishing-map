@@ -99,6 +99,16 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 2/12 months; BIGBEND: peak Sep, Oct, Nov; shown 12/12 months; PAN: peak Sep, Oct, Nov; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:** no good source found yet.
+- **Look for:** no good source found yet.
+- **Where by month:**
+  - Feb, Mar, Apr: ECF: In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 59-82°F water; below about 50°F they leave the shallows.

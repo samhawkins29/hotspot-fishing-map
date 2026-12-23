@@ -100,6 +100,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: peak none; shown 5/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Mostly sea urchins, then crabs. (Randall 1967 B)
+- **Water temperature:** no good source found yet.
+- **Look for:** no good source found yet.
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Deeper reef: survey divers saw them on 11% of dives past 80 ft and 1% inside 40 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Scattered: survey divers saw them on 1-2% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** A tropical reef fish; surface water of about 72-86°F suits it, but surface temperature says little about the bottom, so it counts only a little.

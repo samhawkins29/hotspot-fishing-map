@@ -89,6 +89,21 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Crabs, shrimp, snails, worms, urchins and small fish. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- **Water temperature:**
+  - Bottom water of about 59-73°F. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- **Look for:**
+  - Rough bottom with ledges, boulders or rubble. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- **Where by month:**
+  - May: Peak spawning. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+  - Apr, Jun, Jul, Aug, Sep: NE, ECF: Past 200 ft: survey traps caught them on 17% of sets there and none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - all year: KEYS: A captain finds them around 650 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.75.
+
 ### What the card says (why)
 
 - **sst:** A deep bottom fish, so surface temperature is not used.

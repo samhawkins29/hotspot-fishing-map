@@ -104,6 +104,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Crabs, shrimp, brittle stars, scallops and small fish. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Hard bottom and high relief, about 50-500 ft. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+- **Where by month:**
+  - Feb, Mar, Apr: NE, ECF: Peak spawning, about 90-185 ft off South Carolina. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+  - May, Jun, Jul, Aug, Sep: NE, ECF: Past 70 ft: survey traps caught them on 3-12% of sets there and none shallower. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** No temperature study found; surface water of about 62-80°F is a best guess.

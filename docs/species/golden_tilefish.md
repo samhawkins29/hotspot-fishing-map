@@ -88,6 +88,22 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+- **Water temperature:**
+  - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+- **Look for:**
+  - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+  - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- **Where by month:**
+  - Apr, May, Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+  - all year: NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+  - all year: SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Lives on the bottom in cold deep water, so surface temperature is not used.

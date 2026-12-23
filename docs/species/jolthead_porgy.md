@@ -105,6 +105,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 7/12 months; ECF: peak none; shown 9/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Sea urchins, crabs and snails. ([FishBase](https://fishbase.org/summary/1221) C)
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Coral and hard bottom, more than open sand. ([FishBase](https://fishbase.org/summary/1221) C)
+- **Where by month:**
+  - Jan, Feb, Mar, Dec: SE, KEYS: Spawning season, with the peak in March. ([Burton 2017](https://doi.org/10.7717/peerj.3774) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE, KEYS: A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.55, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 70-84°F suits them; surface temperature says little about the bottom, so it counts only a little.

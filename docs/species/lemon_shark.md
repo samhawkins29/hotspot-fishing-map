@@ -107,6 +107,19 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 9/12 months; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:**
+  - Most tag signals from young sharks off Cape Canaveral came at 59-68°F. Below 59°F they moved south. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+- **Look for:** no good source found yet.
+- **Where by month:**
+  - Jan, Feb, Dec: ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+  - Mar, Apr: ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+  - Jan, Feb, Dec: SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Juveniles are mostly in 59-68°F water at Cape Canaveral in winter; below 59°F they head south, and the last leave near 54°F.

@@ -21,6 +21,7 @@ await import('../js/hotspot-worker.js');
 const send = (m) => { lastMsg = null; globalThis.onmessage({ data: m }); if (lastMsg?.type === 'error') throw new Error(lastMsg.message); return lastMsg; };
 
 const rules = JSON.parse(readFileSync(new URL('data/hotspot-rules.json', root)));
+rules.trust = JSON.parse(readFileSync(new URL('data/source-grades.json', root))).trust; // as the app loads them
 const C = compileRules(rules);
 const S = packStructures(JSON.parse(readFileSync(new URL('data/structures.json', root))), JSON.parse(readFileSync(new URL('data/reef-fill.json', root))));
 const dh = JSON.parse(readFileSync(new URL('data/depth.json', root)));

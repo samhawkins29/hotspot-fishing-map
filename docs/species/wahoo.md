@@ -105,6 +105,34 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 9/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:**
+  - Fish first: small tunas, flyingfish, blue runners and squid, by studies off North Carolina and in the northern Gulf. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
+- **Water temperature:**
+  - Water of about 68-86°F. Tagged Pacific fish were mostly in 75-79°F. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A)
+  - A captain looks for about 74-80°F. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C)
+  - In the Gulf, longline boats had them on 36% of sets in surface water above 84°F, 14 to 19% at 72-80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Look for:**
+  - SE, KEYS: Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys. (South Atlantic Council B)
+  - Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A)
+  - NE: A Jacksonville club looks for color changes and weed lines near the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) A)
+- **Where by month:**
+  - Jan, Feb, Dec: NE: Captains' peak months at the Ledge. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A; [Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+  - Mar, Nov: NE: In a captain's high-speed season, which runs from November to the end of March. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A)
+  - Oct: NE: A captain says they start to show in October. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
+  - Apr, May: NE: A captain still lists them in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+  - Jun, Jul, Aug: NE, ECF, SE, KEYS: Spawning season off Florida's Atlantic coast. ([Maki Jenkins 2009](https://doi.org/10.1071/MF08211) A)
+  - Jan, Feb, Sep, Oct, Nov, Dec: SE: A captain says they are there all year, with the best bite in fall and winter. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C)
+  - Jan, Feb, Nov, Dec: KEYS: A captain free-lines a live bonito over wrecks in 90-300 ft, early or late in the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+  - May: PAN: A captain trolls fast for them in May. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+  - Jun, Jul, Aug: PAN: Spawning season in the northern Gulf. (Brown-Peterson 2000 B)
+  - Jun, Jul, Aug: NE, ECF: Offshore longline boats had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - May, Jun, Jul, Aug: SE, KEYS: Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jun, Jul, Aug: SW, PAN: Offshore longline boats had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.9, structure 0.85, front 0.9, chlorophyll 0, slope 0.9.
+
 ### What the card says (why)
 
 - **sst:** Best around 72-80°F; local captains say about 77°F is the sweet spot. NE Florida captains also fish winter breaks around 73-75°F.

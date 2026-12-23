@@ -332,6 +332,27 @@ def caught_lines(sid, ctx):
     return L + [""]
 
 
+def guide_lines(sid, ctx):
+    """The sourced guide (data/fish-guide.json), and which scored values still have no source."""
+    guide, trust = ctx["guide"], ctx["trust"].get(sid, {})
+    fish, names = guide["fish"].get(sid, {}), guide["sources"]
+    cite = lambda e: " (" + "; ".join(f"[{names[s]['label']}]({names[s]['url']}) {names[s]['grade']}" if names[s].get("url") else f"{names[s]['label']} {names[s]['grade']}" for s in e["src"]) + ")"
+    L = ["### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)", ""]
+    for part, label in [("wants", "Wants"), ("temp", "Water temperature"), ("look", "Look for"), ("year", "Where by month")]:
+        rows = fish.get(part)
+        if not rows:
+            L.append(f"- **{label}:** no good source found yet.")
+            continue
+        L.append(f"- **{label}:**")
+        for e in rows:
+            when = f"{months_str(e['months'])}: " if e.get("months") else ""
+            where = f"{', '.join(e['regions'])}: " if e.get("regions") else ""
+            L.append(f"  - {when}{where}{e['text']}{cite(e)}")
+    if trust:
+        L += ["", "**How far each scored value is backed by a source (0 to 1, 0 = none):** " + ", ".join(f"{k} {v}" for k, v in trust.items()) + "."]
+    return L + [""]
+
+
 def live_block(sp, ctx):
     sid = sp["id"]
     L = []
@@ -397,6 +418,7 @@ def live_block(sp, ctx):
         L.append("")
         L.append("; ".join(peak_summary(sp["season"])) + ".")
         L.append("")
+    L += guide_lines(sid, ctx)
     why = sp.get("why") or {}
     if why:
         L.append("### What the card says (why)")
@@ -563,7 +585,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     tackle_path = os.path.join(repo, "data/tackle.json")
     tackle = json.load(open(tackle_path, encoding="utf-8")) if os.path.exists(tackle_path) else None
-    ctx = {"tackle": tackle, "rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
+    ctx = {"guide": load_json(os.path.join(repo, "data/fish-guide.json")),
+           "trust": load_json(os.path.join(repo, "data/source-grades.json"))["trust"],
+           "tackle": tackle, "rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
            "sources": {s["id"]: s for s in rules.get("sources", [])},
            "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
     index_rows = []

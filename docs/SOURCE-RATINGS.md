@@ -1,0 +1,66 @@
+# Source ratings, and how they count in the score
+
+Samuel's rules (Dec 23, 2026): **never fill in anything without a cited source**, and **every source is rated and the
+rating counts in the algorithm**. Where no source says, the app leaves a gap and says it is unknown.
+
+| File | What it is |
+|---|---|
+| `data/source-reviews.json` | Hand-kept. Every source: what kind it is, how much of it we read, where the work was done |
+| `data/value-sources.json` | Hand-kept. Which sources back each scored value (depth, water temperature, structure...) of each fish |
+| `data/source-grades.json` | Built. A grade per source, and how far each value of each fish can be trusted (0 to 1) |
+| `tools/grade_sources.py` | Builds the grades. `--check` says if they are out of date, `--gaps` lists every scored value with no source |
+
+## The grade
+
+The cut-offs are the same as for captain and forum tips ([TIP-TRUST.md](TIP-TRUST.md)): A 80, B 60, C 40, D 20, F under 20.
+**A source under C backs nothing.** Points add up:
+
+| | Points |
+|---|---|
+| Kind | survey counts 55, peer-reviewed paper 50, technical report 45, agency page 35, university page 30, magazine or charter page 10, forum 5 |
+| Did we read it | yes +20, only part (abstract, summary) +10, not checked again -15, never opened -40 |
+| Where | Florida +20, southeast US or Gulf +15, rest of the US Atlantic +5, elsewhere 0 |
+| Has a link | +5 |
+
+So a Florida paper read in full is an A, an agency fact sheet read in full is a B or C, and a paper we only know by
+title backs nothing until someone reads it.
+
+## How it counts
+
+A value's trust is its best usable source, plus 5 points for each further usable one, up to 100. No usable source is 0.
+In `js/hotspot-engine.js` each factor's weight is multiplied by `0.5 + 0.5 × trust`. The weights are averaged, so this
+shifts a fish's score toward its better sourced factors. An unsourced factor still counts, at half weight.
+
+**Why half and not zero:** with zero, fish with no temperature study would lose temperature completely. Floors of 0.75,
+0.5 and 0.25 were tried against the survey catches (`node dev/reef-survey-check.mjs --all`). Average rank of real catches
+(0.5 is a coin flip, higher is better):
+
+| Area | Before | Half (used) |
+|---|---|---|
+| Northeast | 0.602 | 0.603 |
+| East-central | 0.558 | 0.559 |
+| Keys | 0.543 | 0.545 |
+| Gulf | 0.315 | 0.317 |
+
+That is a very small gain and no fish got clearly worse. It is a fairness rule, not a big accuracy gain. The surveys can only
+test depth and structure: they say nothing about water temperature, breaks or color, where most of the missing sources are.
+Inshore scores (`data/inshore-rules.json`) do not use the ratings yet.
+
+## Adding a source or a value
+
+1. Read the source. Add it to `source-reviews.json` with `read: "yes"` only if you did.
+2. List it under the fish and value in `value-sources.json`.
+3. Run `python3 -I tools/grade_sources.py`, `python3 -I tools/build_fish_guide.py` and `node dev/fish-guide-check.mjs`.
+
+## Still no usable source (Dec 23, 2026)
+
+These older values are estimates. They still count, at half weight, until Samuel decides what to do with them. Seasons are
+separate: `season_basis` in the rules file is "estimate" for 68 fish and part sourced for 37. The current list is always
+`python3 -I tools/grade_sources.py --gaps`.
+
+- **Kind of structure** (30): Sailfish, Blackfin tuna, King mackerel (kingfish), Spanish mackerel, Bluefish, Crevalle jack, Bull shark, Spotted seatrout, Florida pompano, Weakfish, Southern kingfish (whiting), Ladyfish, Striped mullet, Rock hind, Silk snapper, Blackfin snapper, Queen triggerfish, African pompano, Banded rudderfish, Lionfish (invasive), Bigeye tuna, Rainbow runner, Lemon shark, Blue runner, Atlantic croaker, Northern kingfish, Spot, Horse-eye jack, Silver perch, Spottail pinfish.
+- **Water color** (13): Sailfish, Blue marlin, White marlin, Swordfish, Yellowfin tuna, Blackfin tuna, Skipjack tuna, King mackerel (kingfish), Spanish mackerel, Cobia, Little tunny (false albacore, 'bonito'), Bigeye tuna, Rainbow runner.
+- **Shelf edge** (6): Sailfish, Blackfin tuna, Skipjack tuna, Silk snapper, Queen snapper, Blackfin snapper.
+- **Depth** (24): Blue marlin, Bluefish, Tripletail, Spinner shark, Sheepshead, Gulf flounder, Weakfish, Southern kingfish (whiting), Ladyfish, Striped mullet, Blackfin snapper, African pompano, Banded rudderfish, Rainbow runner, Bonnethead, Lemon shark, Blue runner, Atlantic croaker, Sand seatrout (white trout), Gulf kingfish (whiting), Spot, Gafftopsail catfish, Hardhead catfish, Silver perch.
+- **Temperature breaks** (56): Spanish mackerel, Cero, Bluefish, Tripletail, Great barracuda, Bull shark, Yellowtail snapper, Goliath grouper, Greater amberjack, Almaco jack, Spotted seatrout, Permit, Sheepshead, Gulf flounder, Weakfish, Southern kingfish (whiting), Ladyfish, Striped mullet, White grunt, Rock hind, Yellowfin grouper, Queen triggerfish, Atlantic spadefish, African pompano, Banded rudderfish, Bigeye tuna, Rainbow runner, Atlantic sharpnose shark, Bonnethead, Tiger shark, Shortfin mako, Great hammerhead, Lemon shark, Blue runner, Atlantic croaker, Sand seatrout (white trout), Gulf kingfish (whiting), Northern kingfish, Spot, Bank sea bass, Bluestriped grunt, French grunt, Gafftopsail catfish, Graysby, Horse-eye jack, Jolthead porgy, Knobbed porgy, White margate, Nurse shark, Pigfish, Pinfish, Sand perch, Schoolmaster, Spottail pinfish, Tomtate, Whitebone porgy.
+- **Water temperature** (57): Cero, Tripletail, Great barracuda, Spinner shark, Yellowtail snapper, Lane snapper, Cubera snapper, Gag grouper, Red grouper, Black grouper, Goliath grouper, Greater amberjack, Almaco jack, Gray triggerfish, Hogfish, Black sea bass, Red porgy, Permit, Sheepshead, Southern flounder, Gulf flounder, Weakfish, Southern kingfish (whiting), Striped mullet, White grunt, Rock hind, Yellowfin grouper, Queen triggerfish, Atlantic spadefish, African pompano, Banded rudderfish, Rainbow runner, Bonnethead, Great hammerhead, Blue runner, Atlantic croaker, Sand seatrout (white trout), Gulf kingfish (whiting), Northern kingfish, Spot, Bank sea bass, Bluestriped grunt, French grunt, Gafftopsail catfish, Graysby, Hardhead catfish, Horse-eye jack, Jolthead porgy, Knobbed porgy, White margate, Nurse shark, Pinfish, Sand perch, Schoolmaster, Silver perch, Spottail pinfish, Whitebone porgy.

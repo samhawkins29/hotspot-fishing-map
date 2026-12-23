@@ -85,6 +85,18 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Wants:** no good source found yet.
+- **Water temperature:** no good source found yet.
+- **Look for:**
+  - Shallow water along sandy beaches. ([FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
+- **Where by month:**
+  - Mar: NE: A club column says they are in the surf. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
+  - Sep, Oct, Nov: ECF: In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 57-81°F water; below about 50°F they thin out or move on.

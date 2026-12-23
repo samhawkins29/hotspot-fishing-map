@@ -14,6 +14,7 @@ import {
 const root = new URL('../', import.meta.url);
 const J = (f) => JSON.parse(readFileSync(new URL(f, root)));
 const rules = J('data/hotspot-rules.json');
+rules.trust = J('data/source-grades.json').trust; // as the app loads them
 const C = compileRules(rules);
 const reg = (id) => C.regions.findIndex((r) => r.id === id);
 let fails = 0;

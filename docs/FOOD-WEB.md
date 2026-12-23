@@ -4,6 +4,10 @@ Two things live here: **what survey crews caught on each reef** (now part of the
 (what each fish eats, where that food is and when; shown on the cards, never scored). Built 2026-12-23 because Samuel
 asked for another reef fish back-check, more science behind the scoring, and a food web by area and season.
 
+**Gulf trawls (Dec 23, 2026).** 297 NOAA tows off west Florida (NCEI 0150631, July, August and October 2008-09) now back the Gulf
+months July to October for round scad, squid, pinfish and shrimp. No tows there cover November to June, so those months are
+still older estimates. Wahoo food now also counts 127 northern Gulf stomachs.
+
 ## Do reef fish follow their food?
 
 Mostly no. A good reef keeps producing, and fish eat what is there.
