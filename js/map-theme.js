@@ -97,6 +97,10 @@ export const MAP_THEME = {
   'gs-fill': { 'fill-color': T('#4d7cff', '#7a9dff', '#4d7cff') },
   'gs-edge-casing': { 'line-color': T('#0a1a40', '#050b1c', '#000000') },
 
+  // sea surface height lines: wider in direct sun
+  'ssh-casing': { 'line-width': T(4.6, 4.6, 6.5) },
+  'ssh-line': { 'line-width': T(2.2, 2.2, 3.4) },
+
   // trolling route: cyan with a dark casing reads on both
   'route-casing': { 'line-color': T('#00222b', '#00151b', '#000000') },
   'route-runin': { 'line-color': T('#00222b', '#7fdcea', '#000000') },
