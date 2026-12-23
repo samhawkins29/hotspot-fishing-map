@@ -64,7 +64,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Mar, Apr, May |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Tube lure or spoon on wire, Short wire drift rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Tube lure on wire (barracuda), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

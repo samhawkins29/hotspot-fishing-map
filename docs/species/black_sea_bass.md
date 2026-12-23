@@ -77,7 +77,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Feb, Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Sea bass dropper rig (Rick Ryals), Sea bass jig and strip, Chicken (two-hook dropper) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

@@ -75,7 +75,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Goliath grouper rig (release), Sliding-sinker grouper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

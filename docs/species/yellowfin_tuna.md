@@ -68,7 +68,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
 | Drop-off term | shelf_break weight 0.1 |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Small trolling lures and feathers, Chunk bait, Live bait flat line, Vertical (metal) jig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

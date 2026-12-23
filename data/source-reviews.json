@@ -65,7 +65,7 @@
    "area": "florida"
   },
   "luo2015": {
-   "title": "Luo et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE (65 of 124 tagged pelagics used discontinuity zones)",
+   "title": "Luo et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE (tagged billfish and tuna, and how much time each spent along water edges)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419",
    "kind": "paper",
    "read": "yes",
@@ -828,10 +828,10 @@
    "area": "florida"
   },
   "lead_destin": {
-   "title": "Marlin Magazine. Destin offshore fishing (lead found by search, NOT read)",
+   "title": "Marlin Magazine. Destin offshore fishing",
    "url": "https://www.marlinmag.com/destin-offshore-fishing/",
    "kind": "magazine",
-   "read": "unread",
+   "read": "yes",
    "area": "florida"
   },
   "fwc_handling": {
@@ -922,7 +922,7 @@
    "title": "Kerstetter DW, Bayse SM, Fenton J, Graves JE. 2011. Sailfish habitat utilization and vertical movements in the southern Gulf of Mexico and Florida Straits. Marine and Coastal Fisheries 3(1):353-365",
    "url": "https://doi.org/10.1080/19425120.2011.623990",
    "kind": "paper",
-   "read": "part",
+   "read": "yes",
    "area": "florida"
   },
   "iccatwhm2013": {
@@ -2412,10 +2412,11 @@
    "area": "elsewhere"
   },
   "orbesen2008": {
-   "title": "Orbesen ES et al. 2008. Sailfish conventional tagging. Mar Fish Rev 70(1), cited in rooker2016.",
+   "title": "Orbesen ES, Hoolihan JP, Serafy JE, Snodgrass D, Peel EM, Prince ED. 2008. Transboundary movement of Atlantic istiophorid billfishes among international and U.S. waters inferred from mark-recapture studies. Marine Fisheries Review 70(1)",
    "kind": "paper",
-   "read": "no",
-   "area": "southeast"
+   "read": "yes",
+   "area": "southeast",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf"
   },
   "bacheler2018scamp": {
    "title": "Bacheler NM, Ballenger JC. 2018. Decadal-scale decline of scamp abundance along the southeast US Atlantic coast. Fisheries Research 204:74-87 (SEDAR68-RD24)",
@@ -2527,10 +2528,11 @@
    "area": "atlantic"
   },
   "satoh2004": {
-   "title": "Satoh et al. 2004. White marlin diet (cited in ICCAT).",
+   "title": "Satoh K et al. 2004. Stomachs of billfish from the open Atlantic (17 blue marlin, 32 white marlin, 42 sailfish)",
    "kind": "paper",
    "read": "part",
-   "area": "atlantic"
+   "area": "atlantic",
+   "url": "https://www.iccat.int/Documents/CVSP/CV056_2004/n_3/CV056031096.pdf"
   },
   "sedar85": {
    "title": "SEDAR 85. Gulf of Mexico yellowedge grouper operational assessment. https://www.fisheries.noaa.gov/inport/item/71731",
@@ -3403,6 +3405,188 @@
    "kind": "magazine",
    "read": "yes",
    "area": "florida"
+  },
+  "noaa_observer_log": {
+   "title": "NOAA SEFSC Pelagic Observer Program, 1992-2005: 1,173 longline sets off Florida watched by trained observers (OBIS). Areas and months worked out in tools/billfish_2026_12",
+   "url": "https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "jolley1977": {
+   "title": "Jolley JW. 1977. The biology and fishery of Atlantic sailfish from southeast Florida. Florida Marine Research Publications 28 (about 1,300 fish, 778 stomachs)",
+   "url": "https://core.ac.uk/download/11016907.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mather1972": {
+   "title": "Mather FJ, Jones AC, Beardsley GL. 1972. Migration and distribution of white marlin and blue marlin in the Atlantic Ocean. Fishery Bulletin 70(2)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "andrzejaczek2023": {
+   "title": "Andrzejaczek S et al. 2023. Blue marlin tracked across the North Atlantic (66 satellite tags)",
+   "url": "https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "iccatbum": {
+   "title": "ICCAT Manual, chapter 2.1.6: description of blue marlin",
+   "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "orbesen2017": {
+   "title": "Orbesen ES et al. 2017. Day and night catch of open-water fish in the Gulf, from longline observer records",
+   "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "scdnr_billfish": {
+   "title": "South Carolina DNR: Billfish (Sea Science)",
+   "url": "https://www.dnr.sc.gov/marine/pub/seascience/billfish.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_hms_release": {
+   "title": "NOAA Fisheries: Careful catch and release brochure for tunas, sharks and billfish",
+   "url": "https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "range"
+  },
+  "mm_david_sails": {
+   "title": "Marlin Magazine: South Florida sailfish tactics (Capt. Jimmy David)",
+   "url": "https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_spring_sails": {
+   "title": "Salt Water Sportsman: Spring sailfish off Miami (George Poveromo)",
+   "url": "https://www.saltwatersportsman.com/?p=54631",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_keys_sails": {
+   "title": "Sport Fishing: Keys sailfish (Capt. Ross Early)",
+   "url": "https://www.sportfishingmag.com/?p=46607",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_fathom_sails": {
+   "title": "Florida Sportsman: 100-Fathom Sails",
+   "url": "https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_sail_north": {
+   "title": "Florida Sportsman: Sailfish North (St. Augustine to Ponce)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-north/399804",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mm_staug": {
+   "title": "Marlin Magazine: St. Augustine's offshore fishing",
+   "url": "https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ol_sail_coast": {
+   "title": "Outdoor Life: Sailfish coast, new hot spots (northeast Florida)",
+   "url": "https://outdoorlife.com/sailfish-coast-new-hot-spots",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_right_blues": {
+   "title": "Florida Sportsman: The Right Kind of Blues (Panhandle blue marlin)",
+   "url": "https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_destin_slam": {
+   "title": "Florida Sportsman: Destin Billfish Slam",
+   "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_out_panhandle": {
+   "title": "Florida Sportsman: Out of the Panhandle, Into the Fire (Dave Lear)",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_gulf_marlin": {
+   "title": "Salt Water Sportsman: Gulf marlin at the Spur and DeSoto Canyon",
+   "url": "https://www.saltwatersportsman.com/?p=55545",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "mm_west_coast": {
+   "title": "Marlin Magazine: Marlin fishing off Florida's west coast",
+   "url": "https://www.marlinmag.com/florida-west-coast-marlin-fishing/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_blue_marlin": {
+   "title": "Florida Sportsman: Blue Marlin",
+   "url": "https://www.floridasportsman.com/editorial/bluemarlin/395345",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_canaveral_offshore": {
+   "title": "Florida Sportsman: Port Canaveral Offshore",
+   "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_black": {
+   "title": "FishBase: Istiompax indica, black marlin",
+   "url": "https://fishbase.se/summary/217",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "andrzejaczek2024": {
+   "title": "Andrzejaczek S et al. 2024. Lunar cycle effects on pelagic predators and fisheries: tuna, billfish, sharks and rays (review)",
+   "url": "https://billfish.org/wp-content/uploads/2025/01/Andrzejaczek-2024-Lunar-cycle-effects-on-pelagic-predators-and-fisheries-insights-into-tuna-billfish-sharks-and-rays.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "range"
+  },
+  "ncsg_moon_tourn": {
+   "title": "NC Sea Grant: does the moon affect offshore tournament catch rates? (145 tournaments, New South Wales)",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/does-the-moon-affect-offshore-tournament-catch-rates",
+   "kind": "university",
+   "read": "yes",
+   "area": "elsewhere"
+  },
+  "marrari2023": {
+   "title": "Marrari M et al. 2023. Sailfish and water temperature off Pacific Costa Rica. Frontiers in Marine Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2023.1088006/full",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
   }
  }
 }

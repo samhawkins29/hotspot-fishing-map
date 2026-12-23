@@ -39,15 +39,15 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Atlantic bluefin tuna](bluefin_tuna.md) | low | moderate |  | yes |  |
 | Offshore blue water | [Bigeye tuna](bigeye_tuna.md) | low | weak |  | yes |  |
 | Offshore blue water | [Blackfin tuna](blackfin_tuna.md) | medium | moderate |  | yes |  |
-| Offshore blue water | [Blue marlin](blue_marlin.md) | medium | moderate |  | yes |  |
+| Offshore blue water | [Blue marlin](blue_marlin.md) | medium | moderate |  | yes | #billfish |
 | Offshore blue water | [Dolphinfish (mahi-mahi)](dolphinfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Rainbow runner](rainbow_runner.md) | low | weak |  | yes |  |
-| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes |  |
+| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes | #billfish |
 | Offshore blue water | [Shortfin mako](shortfin_mako.md) | low | weak |  |  |  |
 | Offshore blue water | [Skipjack tuna](skipjack_tuna.md) | low | weak |  | yes |  |
 | Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  |  |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
-| Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
+| Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes | #billfish |
 | Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |
@@ -147,3 +147,4 @@ Project files are the project's shared folder, outside this repo.
 - **Sandbar shark**: On Florida's prohibited shark list (verify on FWC). Do not show as a target; if caught, keep it in the water and release.
 - **Atlantic bonito**: Rare in Florida and not researched. Locals call little tunny 'bonito'; see little_tunny.
 - **Striped bass**: River fish in Florida (St. Johns, a few Panhandle rivers); outside this saltwater model. Does not tolerate water above 75 F for long (FWC).
+- **Black marlin**: No confirmed Florida record found. It lives in the Pacific and Indian Oceans; the few in the Atlantic are strays from around South Africa, and old Atlantic reports may be other marlin misnamed.

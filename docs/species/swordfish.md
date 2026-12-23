@@ -70,7 +70,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.158 |
 | Spawning | all year |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Daytime swordfish rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Daytime swordfish rig, Night swordfish balloon rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

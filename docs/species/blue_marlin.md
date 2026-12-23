@@ -64,7 +64,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|
 | Group | Offshore blue water (zones: offshore) |
 | Overall confidence | medium; season basis: mixed |
-| Depth ft (min / core / max) | 250 / 400-4000 / 15000 (soft max: deep water tapers); confidence low |
+| Depth ft (min / core / max) | 250 / 400-4000 / 15000 (soft max: deep water tapers); confidence medium |
 | Water temp °F (min / best / max) | 66.2 / 78.8-86 / 89.6; cold kill -; confidence medium |
 | Weights | sst 0.3, front 0.3, chl 0.15, depth 0.15, slope 0.1 |
 | Temperature breaks | weight 0.3, warm side, floor 0.35 |
@@ -72,7 +72,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.1 |
 | Spawning | May, Jun, Jul, Aug, Sep |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Big lures and rigged baits (billfish); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Marlin lure, single hook, Pitch bait for blue marlin, Live tuna for blue marlin, Dredge teaser (no hooks); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -80,73 +80,100 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | NE | ECF | SE | KEYS | SW | BIGBEND | PAN |
 |---|---|---|---|---|---|---|
-| occasional | occasional | occasional | occasional | hidden (rare) | hidden (rare) | common |
+| occasional | occasional | occasional | occasional | occasional | hidden (rare) | common |
 
 ### Season by region (0-1, biology not legal season; under 0.5 is hidden)
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.1 | 0.1 |
-| ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
-| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.3 | 0.3 | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0.3 | 0.3 |
-| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.1 | 0.1 | 0.1 |
+| SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.3 | 0.6 | 1 | 1 | 1 | 1 | 0.6 | 0.1 | 0.1 |
 
-NE: peak none; shown 4/12 months; ECF: peak none; shown 4/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 5/12 months; SW: not shown; BIGBEND: not shown; PAN: peak Jun, Jul, Aug, Sep; shown 6/12 months.
+NE: peak none; shown 4/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 5/12 months; KEYS: peak none; shown 5/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak Jun, Jul, Aug, Sep; shown 6/12 months.
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
+- **Why it's there:**
+  - Edges and food. 24 of 29 tagged blue marlin spent over 60% of their time at breaks and eddy edges. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+  - PAN: The Gulf shelf edge drops off close to shore here, and tagged fish used it all summer. ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A; [Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+  - SE, KEYS: They spawn in the Straits from May to September. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+- **What it's looking for:**
+  - About 85% fish: small tunas and mackerels, and dolphinfish off the Bahamas and in the Gulf. Then squid. ([ICCAT manual](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf) B)
 - **What to look for:**
-  - The outer shelf and shelf edge in summer (northern Gulf tags). ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
-  - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+  - PAN, SW: The outer shelf and shelf edge in summer (northern Gulf tags). ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
+  - PAN, SW, KEYS: Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+  - Weed lines, floating debris and frigatebirds over deep water. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C; [Florida](https://www.floridasportsman.com/editorial/bluemarlin/395345) C)
+  - PAN: Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
+  - SW: Cobalt blue water. One crew found them over 1,400 ft, far out of Longboat Key. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+  - SE: Blue water from 200 to 800 ft, around the 100-fathom curve. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- **How to catch it:**
+  - PAN: Troll big lures at about 7 knots over 400-1,200 ft. ([Florida](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520) C)
+  - Jul, Aug, Sep: PAN: Live skipjack or small tuna on big circle hooks around the Spur and DeSoto Canyon. ([Salt](https://www.saltwatersportsman.com/?p=55545) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
+  - PAN: Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back. ([Florida](https://www.floridasportsman.com/editorial/destin-billfish-slam/399941) C)
+  - May, Jun: SE: Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+  - SW: Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C)
+- **Best time:**
+  - Daytime. On Gulf longlines the catch rate was about six times higher by day than at night. ([Orbesen 2017](https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf) A)
+  - May, Jun: SE: Around the full moon in May and June, a captain says. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+- **Bigger ones:**
+  - The giants are all females. They reach about 1,800 lb, while males seldom pass 300 lb. ([SC DNR](https://www.dnr.sc.gov/marine/pub/seascience/billfish.html) B)
+- **Letting it go:**
+  - Leave it in the water and keep the fight short. If you can't get the hook out safely, cut the leader as short as you can. ([NOAA](https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf) B)
+  - Hold it beside the boat and idle ahead for at least 5 minutes so water runs over its gills. ([NOAA](https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf) B)
 - **Where by month:**
   - May, Jun, Jul, Aug, Sep: SE, KEYS: Spawning in the Straits of Florida, with the peak in mid-July. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
   - Jun, Jul: PAN: Spawning near the Loop Current. Tagged fish used the shelf edge in summer. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A; [Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
   - Mar, Apr: NE: A Jacksonville club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
+  - May, Jun, Jul, Aug, Sep: PAN: The season. Boats run 28 miles or more to the Nipple and past it. ([Florida](https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121) C)
+  - Sep, Oct: PAN: Still here in fall: longline boats offshore had them on 31% of sets from September to November. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
+  - Jun, Jul, Aug: NE: Summer visitors, on about 1 in 3 longline sets off the coast. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
+  - all year: ECF: Out there all year: longline boats off the coast had them on 20 to 31% of sets in every season. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
+  - May, Jun: SE: The best window for a light-tackle try, a captain says, in 200-800 ft. ([Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C)
+  - Aug, Sep: SW: Longline boats far offshore had them on 37% of sets in August and 48% in September. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A)
+  - Jul, Aug, Sep, Oct: SW: Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current. ([Marlin](https://www.marlinmag.com/florida-west-coast-marlin-fishing/) C)
 - **Water temperature:**
+  - Fish tagged across the North Atlantic swam where the surface averaged 80°F, mostly 77-83°F. ([Andrzejaczek 2023](https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf) B)
   - Their young were thickest in 82-86°F water in the northern Gulf. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.8.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 0.95, chlorophyll 0, slope 0.8.
 
 ### What the card says (why)
 
 - **sst:** Likes the warmest water around, about 79°F and up; rarely in water below about 66°F.
 - **front:** Temperature breaks and current edges pile up bait, and this fish hunts along them.
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
-- **depth:** Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.
+- **depth:** Needs open water: best over about 400-4,000 ft. In the Gulf, observed longline sets had them more often in deeper water.
 - **structure:** Not tied to bottom structure in this map.
-- **season:** On the northern Gulf shelf edge (including off the Panhandle) in summer, and in smaller numbers along the Gulf Stream off the Atlantic coast; moves south in fall and winter.
+- **season:** Best off the Panhandle in summer. Off east-central Florida longline boats had them all year; off northeast and southwest Florida mostly in summer.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**
-- all year: small tunas, dolphinfish, squid
+- all year: small tunas and mackerels, dolphinfish, squid
 
 ### Techniques in the app
 
-- May, Jun, Jul, Aug, Sep, Oct, PAN (low): Trolling big lures along the 100-fathom curve and canyon edges off Destin.
-- May, Jun, Jul, Aug, Sep, NE, ECF, SE, KEYS (low): Troll large lures or rigged baits along the Gulf Stream edge and drop-offs in 600 ft or more; often a bonus fish while trolling for dolphin or tuna.
+- May, Jun, Jul, Aug, Sep, Oct, PAN (low): Troll big lures at about 7 knots, or live-bait small tuna, along the 100-fathom curve, the Nipple, the Elbow and the DeSoto Canyon walls.
+- May, Jun, Jul, Aug, Sep, NE, ECF, SE, KEYS (low): Troll large lures or rigged baits along the Gulf Stream edge and drop-offs. Off southeast Florida, 200-800 ft in May and June.
 
 **Release tip:** Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.
 
-**Caveats:** The 66°F lower limit comes from a Gulf tagging study; the best range and the Atlantic-coast months are rough.
+**Caveats:** The Atlantic months come from longline boats far offshore, so they show when the fish are out there, not how often anglers catch one. No study says what water color they like.
 
 **Rules note:** Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.
 
-**Rules-file sources:** [kraus2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419); [lead_destin](https://www.marlinmag.com/destin-offshore-fishing/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [richardson2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x); [rooker2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529)
+**Rules-file sources:** [kraus2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf); [luo2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419); [lead_destin](https://www.marlinmag.com/destin-offshore-fishing/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [richardson2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x); [rooker2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529); [noaa_observer_log](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf); [orbesen2008](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf); [andrzejaczek2023](https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf); [iccatbum](https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf); [fs_right_blues](https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520); [fs_se_marlin](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 4/23 before, 23/23 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Sep, Straits of Florida peak mid-Jul, N Gulf Loop Current (richardson2009, rooker2012). SE/KEYS season proposals rejected (spawning-only evidence). weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'slope': 0.1, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 400, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35
+- 2026-12-23 [#billfish](https://github.com/samhawkins29/hotspot-fishing-map/pull/billfish) **(PR open, not live yet)**: ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.
 
 ## Where the data lives
 

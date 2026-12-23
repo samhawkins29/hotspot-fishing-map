@@ -71,7 +71,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4 |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Free-lined crab; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Flats jig (bonefish, permit); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

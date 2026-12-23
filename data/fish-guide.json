@@ -897,14 +897,49 @@
       ]
     },
     "sailfish": {
+      "why": [
+        {"regions": ["ECF", "SE", "KEYS"], "text": "Food and moving water. The Florida Current runs along the reef edge and piles bait there, and captains fish that edge in 90-250 ft.", "src": ["richardson2009", "mm_david_sails", "sf_winter_sails"]},
+        {"regions": ["SE"], "text": "In summer, to spawn: they move in close to shore off southeast Florida from late May to early September.", "src": ["jolley1977"]},
+        {"regions": ["NE", "ECF"], "text": "Bait on the ledge. Captains find them around cigar minnow schools and flyingfish in 100-300 ft.", "src": ["fs_sail_north"]}
+      ],
+      "wants": [
+        {"text": "Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings (778 southeast Florida stomachs).", "src": ["jolley1977"]}
+      ],
       "temp": [
-        {"text": "Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F.", "src": ["lam2016"]}
+        {"text": "Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F.", "src": ["lam2016"]},
+        {"text": "Fish tagged off Key West in May and June spent 90% of their time in 77-84°F water.", "src": ["kerstetter2011"]}
       ],
       "look": [
         {"text": "The edge of the Florida Current.", "src": ["richardson2009"]},
-        {"text": "Near the top: tagged fish spent 76% of the day in the upper 66 ft.", "src": ["kerstetter2011"]},
-        {"text": "A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish.", "src": ["tip:mark_lamb_sail_edge_search"]},
-        {"text": "A captain likes cold-front days with a northwest wind.", "src": ["tip:mark_lamb_sail_cold_front"]}
+        {"text": "Edges between two kinds of water. All 8 tagged sailfish in one study spent over 60% of their time at breaks and eddy edges.", "src": ["luo2015"]},
+        {"text": "Near the top: tagged fish spent about 75% of their time in the upper 66 ft.", "src": ["kerstetter2011"]},
+        {"regions": ["SE"], "text": "The powder-blue edge. A captain says the fish swim into the current, so get ahead of the ones you see.", "src": ["mm_david_sails"]},
+        {"regions": ["SE"], "text": "A captain searches where green water turns blue, out to about 100-120 ft, and watches for flying fish.", "src": ["tip:mark_lamb_sail_edge_search"]},
+        {"regions": ["KEYS"], "text": "Frigate birds and showering bait along the reef line, a captain says.", "src": ["tip:jamie_connell_reefline_birds_slow_troll"]},
+        {"regions": ["NE"], "text": "The ledge in about 170 ft with bait on the sounder: cigar minnow schools and flyingfish.", "src": ["fs_sail_north"]}
+      ],
+      "catch": [
+        {"regions": ["SE", "KEYS"], "text": "Fly live baits from a kite so they splash on top, on the edge in 100-200 ft of clean blue water, a captain says.", "src": ["tip:mike_genoun_yt_kite_the_edge_in_100_200_ft_of_clean_blu", "tip:george_poveromo_yt_why_kites_work_bait_splashes_leader_stay"]},
+        {"regions": ["SE", "KEYS", "ECF"], "text": "Live goggle-eyes, herring or sardines on 20 lb line, 30-50 lb leader and a 5/0-7/0 circle hook.", "src": ["sf_winter_sails", "tip:mike_genoun_yt_12_15_ft_of_30_50_lb_fluoro_float_egg_si"]},
+        {"months": [7, 8], "regions": ["SE"], "text": "Slow-troll live baits on one engine across the current on calm days, a captain says.", "src": ["tip:scott_fawcett_sail_slow_troll"]},
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Sight-cast live ballyhoo to fish cruising in less than 30 ft when a hard current runs along the reef.", "src": ["sf_keys_sails"]},
+        {"regions": ["NE", "ECF"], "text": "Troll ballyhoo behind a dredge at 3-7 knots along the ledge in 100-300 ft.", "src": ["fs_sail_north"]},
+        {"text": "Troll ballyhoo on 6/0 circle hooks at about 5 knots. On a bite, drop back with light drag, then come tight without jerking.", "src": ["fs_sail_circle"]},
+        {"months": [9, 10], "regions": ["SW"], "text": "Slow-troll live baits as slowly as the boat will go, a captain says.", "src": ["tip:ray_markham_slow_troll_live"]}
+      ],
+      "when": [
+        {"text": "They feed by day.", "src": ["jolley1977"]},
+        {"regions": ["SE"], "text": "A captain likes cold-front days with a northwest wind.", "src": ["tip:mark_lamb_sail_cold_front"]},
+        {"months": [3, 4, 5], "regions": ["SE"], "text": "North-running current is what a captain wants for the spring run off Miami.", "src": ["sws_spring_sails"]}
+      ],
+      "bigger": [
+        {"regions": ["SE", "ECF"], "text": "The biggest ones are females: past about 50 lb there were almost 8 females for every male.", "src": ["jolley1977"]},
+        {"regions": ["SE"], "text": "Spring brings the heavier fish off Miami, 50 to 70 lb, one writer and captain says.", "src": ["sws_spring_sails"]}
+      ],
+      "release": [
+        {"text": "Leave it in the water and keep the fight short. If you can't get the hook out safely, cut the leader as short as you can.", "src": ["noaa_hms_release"]},
+        {"text": "Hold it beside the boat and idle ahead for at least 5 minutes so water runs over its gills.", "src": ["noaa_hms_release", "tip:blair_wiggins_yt_wear_gloves_on_the_bill_revive_in_gear"]},
+        {"text": "Wear gloves. The bill will tear up your hands, two captains say.", "src": ["tip:johnnyjigstv_yt_revive_sailfish_in_the_water_wear_gloves", "tip:blair_wiggins_yt_wear_gloves_on_the_bill_revive_in_gear"]}
       ],
       "year": [
         {"months": [1, 2, 3], "regions": ["SE"], "text": "The traditional season.", "src": ["tip:jimbo_kite_season_bait"]},
@@ -916,24 +951,76 @@
         {"months": [7, 8], "regions": ["KEYS", "SW"], "text": "A hot spot for tagged fish in summer.", "src": ["lam2016"]},
         {"months": [9, 10], "regions": ["ECF"], "text": "A captain catches them while trolling weed lines in 250-300 ft.", "src": ["tip:chris_cameron_fall_mahi_weeds"]},
         {"months": [4, 5, 6], "regions": ["PAN"], "text": "A hot spot for tagged fish.", "src": ["lam2016"]},
-        {"months": [3, 4, 5], "regions": ["NE"], "text": "A captain lists billfish in the spring trolling mix.", "src": ["tip:brian_middleton_spring_troll"]}
+        {"months": [3, 4, 5], "regions": ["NE"], "text": "A captain lists billfish in the spring trolling mix.", "src": ["tip:brian_middleton_spring_troll"]},
+        {"months": [6, 7, 8], "regions": ["NE"], "text": "Longline boats off the coast had them on 67% of sets in these months, against 14% in fall.", "src": ["noaa_observer_log"]},
+        {"months": [9, 10, 11, 12], "regions": ["NE"], "text": "Fishing the ledge in 100-300 ft now holds up through December, a 2014 article says. Some come within 25 miles in fall.", "src": ["fs_sail_north", "mm_staug"]},
+        {"months": [11, 12, 1, 2, 3], "regions": ["ECF"], "text": "The winter run along the edge. Most tagged fish came back to the same stretch of coast.", "src": ["orbesen2008"]},
+        {"months": [4, 5], "regions": ["ECF"], "text": "Reports of sailfish in 90-280 ft off Canaveral.", "src": ["fs_canaveral_offshore"]},
+        {"months": [6, 7, 8], "regions": ["ECF"], "text": "Longline boats off the coast had them on 56% of sets in these months, against 10% in winter.", "src": ["noaa_observer_log"]},
+        {"months": [6, 7, 8], "regions": ["SE"], "text": "Longline boats off the coast had them on 44% of sets in these months, mostly in June.", "src": ["noaa_observer_log"]},
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Fish cruise close along the reef, some in less than 30 ft, when a hard current runs in about 120 ft.", "src": ["sf_keys_sails"]},
+        {"months": [3, 4, 5], "regions": ["SW"], "text": "Longline boats offshore had them on 22% of sets in these months, against 3% in winter.", "src": ["noaa_observer_log"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "Fall run. A captain had steady sailfish from mid-September to mid-October.", "src": ["fs_out_panhandle"]}
       ]
     },
     "blue_marlin": {
+      "why": [
+        {"text": "Edges and food. 24 of 29 tagged blue marlin spent over 60% of their time at breaks and eddy edges.", "src": ["luo2015"]},
+        {"regions": ["PAN"], "text": "The Gulf shelf edge drops off close to shore here, and tagged fish used it all summer.", "src": ["kraus2011", "fs_out_panhandle"]},
+        {"regions": ["SE", "KEYS"], "text": "They spawn in the Straits from May to September.", "src": ["richardson2009"]}
+      ],
+      "wants": [
+        {"text": "About 85% fish: small tunas and mackerels, and dolphinfish off the Bahamas and in the Gulf. Then squid.", "src": ["iccatbum"]}
+      ],
       "temp": [
+        {"text": "Fish tagged across the North Atlantic swam where the surface averaged 80°F, mostly 77-83°F.", "src": ["andrzejaczek2023"]},
         {"text": "Their young were thickest in 82-86°F water in the northern Gulf.", "src": ["rooker2012"]}
       ],
       "look": [
-        {"text": "The outer shelf and shelf edge in summer (northern Gulf tags).", "src": ["kraus2011"]},
-        {"text": "Edges of the Loop Current and its eddies.", "src": ["luo2015"]}
+        {"regions": ["PAN", "SW"], "text": "The outer shelf and shelf edge in summer (northern Gulf tags).", "src": ["kraus2011"]},
+        {"regions": ["PAN", "SW", "KEYS"], "text": "Edges of the Loop Current and its eddies.", "src": ["luo2015"]},
+        {"text": "Weed lines, floating debris and frigatebirds over deep water.", "src": ["fs_out_panhandle", "fs_blue_marlin"]},
+        {"regions": ["PAN"], "text": "Canyon edges and rises: the Nipple in about 600 ft, the Elbow, the Spur and the 131 Hole.", "src": ["fs_right_blues"]},
+        {"regions": ["SW"], "text": "Cobalt blue water. One crew found them over 1,400 ft, far out of Longboat Key.", "src": ["fs_gulf_marlin"]},
+        {"regions": ["SE"], "text": "Blue water from 200 to 800 ft, around the 100-fathom curve.", "src": ["fs_se_marlin"]}
+      ],
+      "catch": [
+        {"regions": ["PAN"], "text": "Troll big lures at about 7 knots over 400-1,200 ft.", "src": ["fs_right_blues"]},
+        {"months": [7, 8, 9], "regions": ["PAN"], "text": "Live skipjack or small tuna on big circle hooks around the Spur and DeSoto Canyon.", "src": ["sws_gulf_marlin", "mm_live_gulf"]},
+        {"regions": ["PAN"], "text": "Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back.", "src": ["fs_destin_slam"]},
+        {"months": [5, 6], "regions": ["SE"], "text": "Troll ballyhoo on non-offset circle hooks with light tackle over 200-800 ft.", "src": ["fs_se_marlin"]},
+        {"regions": ["SW"], "text": "Lures on 80 lb class tackle with 130-200 lb leader, at 8-10 knots.", "src": ["fs_gulf_marlin"]}
+      ],
+      "when": [
+        {"text": "Daytime. On Gulf longlines the catch rate was about six times higher by day than at night.", "src": ["orbesen2017"]},
+        {"months": [5, 6], "regions": ["SE"], "text": "Around the full moon in May and June, a captain says.", "src": ["fs_se_marlin"]}
+      ],
+      "bigger": [
+        {"text": "The giants are all females. They reach about 1,800 lb, while males seldom pass 300 lb.", "src": ["scdnr_billfish"]}
+      ],
+      "release": [
+        {"text": "Leave it in the water and keep the fight short. If you can't get the hook out safely, cut the leader as short as you can.", "src": ["noaa_hms_release"]},
+        {"text": "Hold it beside the boat and idle ahead for at least 5 minutes so water runs over its gills.", "src": ["noaa_hms_release"]}
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "regions": ["SE", "KEYS"], "text": "Spawning in the Straits of Florida, with the peak in mid-July.", "src": ["richardson2009"]},
         {"months": [6, 7], "regions": ["PAN"], "text": "Spawning near the Loop Current. Tagged fish used the shelf edge in summer.", "src": ["rooker2012", "kraus2011"]},
-        {"months": [3, 4], "regions": ["NE"], "text": "A Jacksonville club heads farther out for temperature breaks and weed lines.", "src": ["tip:nefma_club_spring_breaks_weedlines"]}
+        {"months": [3, 4], "regions": ["NE"], "text": "A Jacksonville club heads farther out for temperature breaks and weed lines.", "src": ["tip:nefma_club_spring_breaks_weedlines"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["PAN"], "text": "The season. Boats run 28 miles or more to the Nipple and past it.", "src": ["fs_out_panhandle"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "Still here in fall: longline boats offshore had them on 31% of sets from September to November.", "src": ["noaa_observer_log"]},
+        {"months": [6, 7, 8], "regions": ["NE"], "text": "Summer visitors, on about 1 in 3 longline sets off the coast.", "src": ["noaa_observer_log"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["ECF"], "text": "Out there all year: longline boats off the coast had them on 20 to 31% of sets in every season.", "src": ["noaa_observer_log"]},
+        {"months": [5, 6], "regions": ["SE"], "text": "The best window for a light-tackle try, a captain says, in 200-800 ft.", "src": ["fs_se_marlin"]},
+        {"months": [8, 9], "regions": ["SW"], "text": "Longline boats far offshore had them on 37% of sets in August and 48% in September.", "src": ["noaa_observer_log"]},
+        {"months": [7, 8, 9, 10], "regions": ["SW"], "text": "Trips run far out to the Steps, about 120 miles from Tampa, near the Loop Current.", "src": ["mm_west_coast"]}
       ]
     },
     "white_marlin": {
+      "why": [
+        {"text": "Edges and food. 16 of 28 tagged white marlin spent over 60% of their time at breaks and eddy edges.", "src": ["luo2015"]},
+        {"regions": ["ECF", "SE", "KEYS"], "text": "Spring is the best season for them around here, and they spawn off the east coast and in the Straits.", "src": ["mather1972", "iccatwhm2013"]},
+        {"regions": ["PAN"], "text": "They gather around the DeSoto Canyon in summer, with the peak in August.", "src": ["mather1972"]}
+      ],
       "wants": [
         {"text": "About half fish and half squid.", "src": ["iccatwhm2013"]}
       ],
@@ -941,10 +1028,25 @@
         {"text": "Tagged fish spent most of their time in 75-84°F.", "src": ["iccatwhm2013"]}
       ],
       "look": [
-        {"text": "Deep water past 330 ft, along fronts where bait gathers.", "src": ["iccatwhm2013"]}
+        {"text": "Deep water past 330 ft, along fronts where bait gathers.", "src": ["iccatwhm2013"]},
+        {"text": "Canyons, humps and steep drop-offs.", "src": ["iccatwhm2013"]},
+        {"regions": ["PAN"], "text": "A temperature break near 80°F, weed lines, floating debris and frigatebirds.", "src": ["fs_destin_slam", "fs_out_panhandle"]}
+      ],
+      "catch": [
+        {"regions": ["PAN"], "text": "Small lures, with skirts of 7 to 9 inches, on the long riggers at 120-140 ft back, and plain ballyhoo at 80-100 ft.", "src": ["fs_destin_slam"]},
+        {"text": "Small ballyhoo on light leader and a circle hook.", "src": ["sws_biscuit"]}
+      ],
+      "release": [
+        {"text": "Leave it in the water and keep the fight short. If you can't get the hook out safely, cut the leader as short as you can.", "src": ["noaa_hms_release"]},
+        {"text": "Hold it beside the boat and idle ahead for at least 5 minutes so water runs over its gills.", "src": ["noaa_hms_release"]}
       ],
       "year": [
-        {"months": [4, 5], "regions": ["ECF", "SE", "KEYS"], "text": "Peak spawning off eastern Florida and in the Straits.", "src": ["iccatwhm2013"]}
+        {"months": [4, 5], "regions": ["ECF", "SE", "KEYS"], "text": "Peak spawning off eastern Florida and in the Straits.", "src": ["iccatwhm2013"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "A Destin crew talks of 6 to 10 shots a day in September and October.", "src": ["lead_destin"]},
+        {"months": [6, 7, 8, 9], "regions": ["PAN"], "text": "The Gulf season, with whites best from mid-August to mid-September.", "src": ["fs_out_panhandle", "mather1972"]},
+        {"months": [3, 4, 5, 9, 10, 11], "regions": ["ECF"], "text": "Longline boats off the coast had them on 30% of sets in spring and 27% in fall.", "src": ["noaa_observer_log"]},
+        {"months": [6, 7, 8, 9, 10, 11], "regions": ["SW"], "text": "Longline boats far offshore had them on 22 to 28% of sets from June to November, against 6% in winter.", "src": ["noaa_observer_log"]},
+        {"months": [6], "regions": ["NE"], "text": "A fish tagged in the Bahamas in March was caught in June about 230 miles out, east of St. Augustine.", "src": ["mather1972"]}
       ]
     },
     "swordfish": {
@@ -1569,6 +1671,7 @@
     "able1993": {"label": "Able 1993", "url": "https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus", "grade": "A"},
     "ajemian2020": {"label": "Ajemian 2020", "url": "https://doi.org/10.1371/journal.pone.0234868", "grade": "A"},
     "alvarez2020": {"label": "Alvarez 2020", "url": "https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf", "grade": "B"},
+    "andrzejaczek2023": {"label": "Andrzejaczek 2023", "url": "https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf", "grade": "B"},
     "asmfc_blackdrum": {"label": "ASMFC", "url": "https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf", "grade": "B"},
     "asmfc_bluefish": {"label": "ASMFC", "url": "https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf", "grade": "B"},
     "asmfc_reddrum": {"label": "ASMFC", "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf", "grade": "B"},
@@ -1610,6 +1713,15 @@
     "flmnh_nurse": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/", "grade": "B"},
     "flmnh_sandperch": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/", "grade": "B"},
     "friess2021": {"label": "Friess 2021", "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf", "grade": "A"},
+    "fs_blue_marlin": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/bluemarlin/395345", "grade": "C"},
+    "fs_canaveral_offshore": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166", "grade": "C"},
+    "fs_destin_slam": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941", "grade": "C"},
+    "fs_gulf_marlin": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033", "grade": "C"},
+    "fs_out_panhandle": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121", "grade": "C"},
+    "fs_right_blues": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520", "grade": "C"},
+    "fs_sail_circle": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793", "grade": "C"},
+    "fs_sail_north": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/sailfish-north/399804", "grade": "C"},
+    "fs_se_marlin": {"label": "Florida", "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798", "grade": "C"},
     "fwc_barotrauma": {"label": "FWC", "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/", "grade": "A"},
     "fwc_bocagrande": {"label": "FWC", "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf", "grade": "A"},
     "fwc_bsb": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/", "grade": "A"},
@@ -1661,10 +1773,12 @@
     "iccat_kgm": {"label": "ICCAT manual", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf", "grade": "B"},
     "iccat_lta": {"label": "ICCAT manual", "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf", "grade": "B"},
     "iccat_skj": {"label": "ICCAT manual", "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf", "grade": "B"},
+    "iccatbum": {"label": "ICCAT manual", "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf", "grade": "B"},
     "iccatwah2021": {"label": "Travassos 2021", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf", "grade": "B"},
     "iccatwhm2013": {"label": "Hoolihan 2013", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf", "grade": "B"},
     "ifas_fa160": {"label": "Cassiano 2018", "url": "https://ask.ifas.ufl.edu/publication/FA160/pdf", "grade": "B"},
     "jenkins2009": {"label": "Maki Jenkins 2009", "url": "https://doi.org/10.1071/MF08211", "grade": "A"},
+    "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
     "kajiura2016": {"label": "Kajiura 2016", "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911", "grade": "A"},
     "kajiura2026": {"label": "Kajiura 2026", "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full", "grade": "A"},
     "kajiura_sicb": {"label": "Kajiura", "url": "https://sicb.org/?p=15260", "grade": "B"},
@@ -1677,6 +1791,7 @@
     "lam2016": {"label": "Lam 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301", "grade": "B"},
     "lasg_seacatfish": {"label": "Louisiana Sea Grant", "url": "https://www.laseagrant.org/fisheries/sea-catfish/", "grade": "B"},
     "ldwf_gafftop": {"label": "Louisiana Wildlife and Fisheries", "url": "https://www.wlf.louisiana.gov/species/detail/85", "grade": "B"},
+    "lead_destin": {"label": "Marlin", "url": "https://www.marlinmag.com/destin-offshore-fishing/", "grade": "C"},
     "lerner2013": {"label": "Lerner 2013", "url": "https://doi.org/10.1080/00028487.2012.720629", "grade": "A"},
     "levesque2015": {"label": "Levesque 2015", "url": "https://doi.org/10.7717/peerj.1392", "grade": "A"},
     "lindberg2006": {"label": "Lindberg 2006", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059", "grade": "A"},
@@ -1685,7 +1800,12 @@
     "luo2019": {"label": "Luo 2020", "url": "https://doi.org/10.1111/faf.12430", "grade": "A"},
     "manooch1982": {"label": "Manooch 1982", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf", "grade": "A"},
     "marmap2007_gaj": {"label": "MARMAP 2007", "url": "https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states", "grade": "A"},
+    "mather1972": {"label": "Mather 1972", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf", "grade": "A"},
     "matheson1986": {"label": "Matheson 1986", "grade": "A"},
+    "mm_david_sails": {"label": "Marlin", "url": "https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/", "grade": "C"},
+    "mm_live_gulf": {"label": "Marlin", "url": "https://www.marlinmag.com/live-bait-blue-marlin", "grade": "C"},
+    "mm_staug": {"label": "Marlin", "url": "https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/", "grade": "C"},
+    "mm_west_coast": {"label": "Marlin", "url": "https://www.marlinmag.com/florida-west-coast-marlin-fishing/", "grade": "C"},
     "muhling2011": {"label": "Muhling 2011", "url": "https://doi.org/10.5343/bms.2010.1101", "grade": "A"},
     "murchie2011": {"label": "Murchie 2011", "url": "https://goldberglab.wisc.edu/pdf/P072.pdf", "grade": "B"},
     "musyl2003": {"label": "Musyl 2003", "url": "https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf", "grade": "B"},
@@ -1698,13 +1818,17 @@
     "noaa_bluelinetile": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/blueline-tilefish", "grade": "B"},
     "noaa_bsb": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/black-sea-bass", "grade": "B"},
     "noaa_goldentile": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/golden-tilefish", "grade": "B"},
+    "noaa_hms_release": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf", "grade": "B"},
     "noaa_longline_log": {"label": "Longline logbooks 1992-2005", "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40", "grade": "A"},
     "noaa_mackerel": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel", "grade": "B"},
+    "noaa_observer_log": {"label": "NOAA", "url": "https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf", "grade": "A"},
     "noaa_redgrouper": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/red-grouper", "grade": "B"},
     "noaa_vermilion": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/vermilion-snapper", "grade": "B"},
     "noaa_yellowtail": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/yellowtail-snapper", "grade": "B"},
     "nps_drto_nurse": {"label": "National Park Service", "url": "https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm", "grade": "A"},
     "oe_pulley2014": {"label": "NOAA", "url": "https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html", "grade": "A"},
+    "orbesen2008": {"label": "Orbesen 2008", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf", "grade": "A"},
+    "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
     "perkinson2018": {"label": "Perkinson 2018", "url": "https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics", "grade": "A"},
     "perkinson2019": {"label": "Perkinson 2019", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf", "grade": "A"},
     "piraino2011": {"label": "Piraino 2011", "url": "https://etd.auburn.edu/handle/10415/2840", "grade": "B"},
@@ -1719,6 +1843,7 @@
     "safmc_dw_hapc": {"label": "South Atlantic Council", "grade": "B"},
     "safmc_spawning": {"label": "South Atlantic Council", "url": "https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf", "grade": "B"},
     "saloman1983": {"label": "Saloman 1983", "grade": "A"},
+    "scdnr_billfish": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/pub/seascience/billfish.html", "grade": "B"},
     "scdnr_bsb": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html", "grade": "B"},
     "scdnr_silverperch": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf", "grade": "B"},
     "scdnr_spade": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/atlanticspadefish.html", "grade": "B"},
@@ -1729,6 +1854,8 @@
     "sedberry2006": {"label": "Sedberry 2006", "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/", "grade": "A"},
     "sepulveda2011": {"label": "Sepulveda 2011", "url": "https://doi.org/10.1007/s00227-010-1618-y", "grade": "B"},
     "serfs": {"label": "Trap survey 2016-2022", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP", "grade": "A"},
+    "sf_keys_sails": {"label": "Sport", "url": "https://www.sportfishingmag.com/?p=46607", "grade": "C"},
+    "sf_winter_sails": {"label": "Sport", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
     "simpfendorfer2005": {"label": "Simpfendorfer 2005", "url": "https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf", "grade": "A"},
     "spanik2021": {"label": "Spanik 2021", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf", "grade": "A"},
     "spanik2025": {"label": "Spanik 2025", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf", "grade": "A"},
@@ -1737,9 +1864,13 @@
     "starling2017": {"label": "Capt 2017", "url": "https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm", "grade": "C"},
     "stormer2018": {"label": "Stormer 2018", "url": "https://doi.org/10.1007/s12237-018-0370-2", "grade": "A"},
     "sutherland1980": {"label": "Sutherland 1980", "url": "https://repository.library.noaa.gov/view/noaa/5385", "grade": "B"},
+    "sws_biscuit": {"label": "Salt", "url": "https://www.saltwatersportsman.com/?p=54124", "grade": "C"},
+    "sws_gulf_marlin": {"label": "Salt", "url": "https://www.saltwatersportsman.com/?p=55545", "grade": "C"},
+    "sws_spring_sails": {"label": "Salt", "url": "https://www.saltwatersportsman.com/?p=54631", "grade": "C"},
     "teo_block2010": {"label": "Teo 2010", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/", "grade": "A"},
     "tip:alex_applefield_yt_knocker_rig_4_oz_60_lb_7_0_circle": {"label": "Alex Applefield", "url": "https://www.youtube.com/watch?v=ErqDBcOZalE", "grade": "B"},
     "tip:blair_wiggins_yt_nearshore_wrecks_in_55_60_ft_for_flounde": {"label": "Blair Wiggins", "url": "https://www.youtube.com/watch?v=AAQjsrrBHdw", "grade": "B"},
+    "tip:blair_wiggins_yt_wear_gloves_on_the_bill_revive_in_gear": {"label": "Blair Wiggins", "url": "https://www.youtube.com/watch?v=KZRqX1pkT7c", "grade": "B"},
     "tip:boat_daddy_yt_anchor_up_current_50_ft_off_the_reef": {"label": "Boat Daddy", "url": "https://www.youtube.com/watch?v=4ZOQQRbckSA", "grade": "C"},
     "tip:brian_middleton_spring_troll": {"label": "Capt. Brian Spencer Middleton", "url": "https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html", "grade": "B"},
     "tip:brian_middleton_summer_snapper_fall_triggers": {"label": "Capt. Brian Spencer Middleton", "url": "https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html", "grade": "B"},
@@ -1781,6 +1912,7 @@
     "tip:genoun_ytail_freeline": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html", "grade": "C"},
     "tip:george_mitchell_snapper_baits": {"label": "Capt. George Mitchell", "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell", "grade": "C"},
     "tip:george_poveromo_yt_summer_bonito_run_with_the_kings": {"label": "George Poveromo", "url": "https://www.youtube.com/watch?v=IoHg9IheqLk", "grade": "C"},
+    "tip:george_poveromo_yt_why_kites_work_bait_splashes_leader_stay": {"label": "George Poveromo", "url": "https://www.youtube.com/watch?v=IoHg9IheqLk", "grade": "B"},
     "tip:george_reel_time_yt_leave_slack_for_live_bait_on_thump_reel": {"label": "George (Reel Time Florida Sportsman)", "url": "https://www.youtube.com/watch?v=ErqDBcOZalE", "grade": "C"},
     "tip:glyn_austin_cobia_69": {"label": "Capt. Glyn Austin", "url": "https://www.saltwatersportsman.com/?p=54868", "grade": "A"},
     "tip:glyn_austin_cobia_summer_wrecks": {"label": "Capt. Glyn Austin", "url": "https://www.saltwatersportsman.com/?p=54868", "grade": "C"},
@@ -1828,6 +1960,7 @@
     "tip:joel_brandenburg_winter_mangrove_backcountry": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "C"},
     "tip:joel_brandenburg_yellowtail_flatline_current_speed": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/", "grade": "C"},
     "tip:john_ellis_big_mangroves": {"label": "Capt. John Ellis", "url": "https://floridasportfishing.com/ponce-inlet-snapper", "grade": "B"},
+    "tip:johnnyjigstv_yt_revive_sailfish_in_the_water_wear_gloves": {"label": "JohnnyJigsTV", "url": "https://www.youtube.com/watch?v=SexMn-upHwA", "grade": "B"},
     "tip:jones_cobia_68": {"label": "Scott Jones", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "B"},
     "tip:josfc_club_aug_tarpon_shrimp_boats": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf", "grade": "B"},
     "tip:josfc_club_offshore_sheepshead_45_60ft": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://coastalanglermag.com/?p=147129", "grade": "A"},
@@ -1857,8 +1990,10 @@
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_golden_tile_where": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "B"},
     "tip:mike_genoun_sword_night_depth": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html", "grade": "A"},
+    "tip:mike_genoun_yt_12_15_ft_of_30_50_lb_fluoro_float_egg_si": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kGk1aOIFIck", "grade": "B"},
     "tip:mike_genoun_yt_aj_rig_60_lb_braid_100_lb_fluoro_9_0_cir": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
     "tip:mike_genoun_yt_big_spring_ajs_on_wrecks_200_ft_drift_do": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
+    "tip:mike_genoun_yt_kite_the_edge_in_100_200_ft_of_clean_blu": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kGk1aOIFIck", "grade": "B"},
     "tip:mike_genoun_yt_marathon_dolphin_season_late_apr_oct": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kfEKvLN1ViA", "grade": "C"},
     "tip:mike_genoun_yt_peak_dolphin_season_may_july": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3D7aRHzAkvU", "grade": "C"},
     "tip:mike_genoun_yt_peak_in_fall_winter_74_80_f_water": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
@@ -1872,6 +2007,7 @@
     "tip:ray_markham_night_snook_lights": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "C"},
     "tip:ray_markham_offshore_depth_ladder": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "C"},
     "tip:ray_markham_sea_bass_shallow_shad": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "C"},
+    "tip:ray_markham_slow_troll_live": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "B"},
     "tip:ray_markham_tripletail_crab_traps": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "A"},
     "tip:reel_hazardous_yt_small_rigs_with_2_0_4_0_hooks_for_trigge": {"label": "Reel Hazardous", "url": "https://www.youtube.com/watch?v=JM3TvXGYZMk", "grade": "C"},
     "tip:rich_fishaholic_yt_cast_up_drift_back_down_to_slow_drift": {"label": "Rich (FishAholic Fishing)", "url": "https://www.youtube.com/watch?v=zd8G-IqA890", "grade": "B"},
@@ -1879,6 +2015,7 @@
     "tip:rick_ryals_bsb_season_temp": {"label": "Rick Ryals", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977", "grade": "B"},
     "tip:saltwater_mercs_yt_early_start_limits_by_6_30_7_am_on_opene": {"label": "Saltwater Mercs", "url": "https://www.youtube.com/watch?v=1Pz61kbgW7E", "grade": "C"},
     "tip:saltwater_mercs_yt_live_grunts_and_pinfish_for_big_snapper": {"label": "Saltwater Mercs", "url": "https://www.youtube.com/watch?v=1Pz61kbgW7E", "grade": "C"},
+    "tip:scott_fawcett_sail_slow_troll": {"label": "Capt. Scott Fawcett", "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605", "grade": "C"},
     "tip:scott_fawcett_summer_sails": {"label": "Capt. Scott Fawcett", "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605", "grade": "C"},
     "tip:sea_squatch_fishing_yt_butterfly_jig_gets_instant_bites": {"label": "Sea-Squatch Fishing", "url": "https://www.youtube.com/watch?v=y1XrCWQwLXk", "grade": "C"},
     "tip:sea_squatch_fishing_yt_chicken_rig_with_tiny_squid_bits_for_b_l": {"label": "Sea-Squatch Fishing", "url": "https://www.youtube.com/watch?v=y1XrCWQwLXk", "grade": "C"},

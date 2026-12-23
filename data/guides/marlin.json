@@ -1,0 +1,564 @@
+{
+ "id": "marlin",
+ "title": "Blue and white marlin: where, when and how",
+ "icon": "🌊",
+ "kind": "fish",
+ "summary": "The Panhandle canyons in summer, light-tackle blues off southeast Florida, whites in fall, and why there are no black marlin here",
+ "updated": "2026-12-23",
+ "sources": {
+  "fs_right_blues": {
+   "title": "Florida Sportsman: The Right Kind of Blues (Panhandle blue marlin) (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520",
+   "type": "magazine"
+  },
+  "fs_out_panhandle": {
+   "title": "Florida Sportsman: Out of the Panhandle, Into the Fire (Dave Lear) (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "type": "magazine"
+  },
+  "sws_gulf_marlin": {
+   "title": "Salt Water Sportsman: Gulf marlin at the Spur and DeSoto Canyon (grade C)",
+   "url": "https://www.saltwatersportsman.com/?p=55545",
+   "type": "magazine"
+  },
+  "lead_destin": {
+   "title": "Marlin Magazine. Destin offshore fishing (grade C)",
+   "url": "https://www.marlinmag.com/destin-offshore-fishing/",
+   "type": "magazine"
+  },
+  "fs_destin_slam": {
+   "title": "Florida Sportsman: Destin Billfish Slam (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/destin-billfish-slam/399941",
+   "type": "magazine"
+  },
+  "fishbase_black": {
+   "title": "FishBase: Istiompax indica, black marlin (grade C)",
+   "url": "https://fishbase.se/summary/217",
+   "type": "academic"
+  },
+  "mather1972": {
+   "title": "Mather FJ, Jones AC, Beardsley GL. 1972. Migration and distribution of white marlin and blue marlin in the Atlantic Ocean. Fishery Bulletin 70(2) (grade A)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf",
+   "type": "academic"
+  },
+  "mm_staug": {
+   "title": "Marlin Magazine: St. Augustine's offshore fishing (grade C)",
+   "url": "https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/",
+   "type": "magazine"
+  },
+  "noaa_observer_log": {
+   "title": "NOAA SEFSC Pelagic Observer Program, 1992-2005: 1,173 longline sets off Florida watched by trained observers (OBIS). Areas and months worked out in tools/billfish_2026_12 (grade A)",
+   "url": "https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf",
+   "type": "agency"
+  },
+  "fs_canaveral_offshore": {
+   "title": "Florida Sportsman: Port Canaveral Offshore (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166",
+   "type": "magazine"
+  },
+  "fs_se_marlin": {
+   "title": "Florida Sportsman: Southeast Florida blue marlin how-to (grade C)",
+   "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798",
+   "type": "magazine"
+  },
+  "iccatwhm2013": {
+   "title": "Hoolihan J. 2013. Description of White marlin (WHM). ICCAT Manual, chapter 2.1.7 (grade B)",
+   "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf",
+   "type": "academic"
+  },
+  "richardson2009": {
+   "title": "Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fisheries Oceanography 18(6):402-418 (grade A)",
+   "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x",
+   "type": "academic"
+  },
+  "mm_west_coast": {
+   "title": "Marlin Magazine: Marlin fishing off Florida's west coast (grade C)",
+   "url": "https://www.marlinmag.com/florida-west-coast-marlin-fishing/",
+   "type": "magazine"
+  },
+  "fs_gulf_marlin": {
+   "title": "Florida Sportsman: Gulf blue marlin out of Longboat Key (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033",
+   "type": "magazine"
+  },
+  "luo2015": {
+   "title": "Luo et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE (tagged billfish and tuna, and how much time each spent along water edges) (grade A)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419",
+   "type": "academic"
+  },
+  "kraus2011": {
+   "title": "Kraus, Wells & Rooker 2011. Blue marlin horizontal and vertical movements in the Gulf of Mexico. Marine Biology (grade A)",
+   "url": "https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf",
+   "type": "academic"
+  },
+  "iccatbum": {
+   "title": "ICCAT Manual, chapter 2.1.6: description of blue marlin (grade B)",
+   "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf",
+   "type": "academic"
+  },
+  "andrzejaczek2023": {
+   "title": "Andrzejaczek S et al. 2023. Blue marlin tracked across the North Atlantic (66 satellite tags) (grade B)",
+   "url": "https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf",
+   "type": "academic"
+  },
+  "fs_blue_marlin": {
+   "title": "Florida Sportsman: Blue Marlin (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/bluemarlin/395345",
+   "type": "magazine"
+  },
+  "orbesen2017": {
+   "title": "Orbesen ES et al. 2017. Day and night catch of open-water fish in the Gulf, from longline observer records (grade A)",
+   "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf",
+   "type": "academic"
+  },
+  "mm_live_gulf": {
+   "title": "Marlin Magazine: Live-baiting blue marlin in the Gulf (Destin and Orange Beach captains) (grade C)",
+   "url": "https://www.marlinmag.com/live-bait-blue-marlin",
+   "type": "magazine"
+  },
+  "sws_biscuit": {
+   "title": "Salt Water Sportsman: The biscuit ballyhoo rig for white marlin (Matthew Spivey) (grade C)",
+   "url": "https://www.saltwatersportsman.com/?p=54124",
+   "type": "magazine"
+  },
+  "scdnr_billfish": {
+   "title": "South Carolina DNR: Billfish (Sea Science) (grade B)",
+   "url": "https://www.dnr.sc.gov/marine/pub/seascience/billfish.html",
+   "type": "agency"
+  },
+  "andrzejaczek2024": {
+   "title": "Andrzejaczek S et al. 2024. Lunar cycle effects on pelagic predators and fisheries: tuna, billfish, sharks and rays (review) (grade B)",
+   "url": "https://billfish.org/wp-content/uploads/2025/01/Andrzejaczek-2024-Lunar-cycle-effects-on-pelagic-predators-and-fisheries-insights-into-tuna-billfish-sharks-and-rays.pdf",
+   "type": "academic"
+  },
+  "ncsg_moon_tourn": {
+   "title": "NC Sea Grant: does the moon affect offshore tournament catch rates? (145 tournaments, New South Wales) (grade C)",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/does-the-moon-affect-offshore-tournament-catch-rates",
+   "type": "academic"
+  },
+  "noaa_hms_release": {
+   "title": "NOAA Fisheries: Careful catch and release brochure for tunas, sharks and billfish (grade B)",
+   "url": "https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf",
+   "type": "agency"
+  }
+ },
+ "sections": [
+  {
+   "id": "short",
+   "title": "The short version",
+   "short": "Short version",
+   "blocks": [
+    {
+     "list": [
+      "**Best place:** the Panhandle shelf edge and the DeSoto Canyon, blues from May, whites from June, into October.",
+      "**Blue marlin:** big lures or live tuna over 400 ft and deeper.",
+      "**White marlin:** small lures and ballyhoo in the same water, best August to October.",
+      "**Look for:** blue water, weed lines, floating debris, temperature breaks and frigatebirds."
+     ],
+     "src": [
+      "fs_right_blues",
+      "fs_out_panhandle",
+      "sws_gulf_marlin",
+      "lead_destin",
+      "fs_destin_slam"
+     ]
+    },
+    {
+     "warn": "This is far offshore fishing for big, strong fish. The Panhandle grounds start about 28 miles out. Go with someone who has done it first."
+    },
+    {
+     "verdict": {
+      "title": "Black marlin?",
+      "text": "We found no real record of one off Florida. They live in the Pacific and Indian Oceans, and the few in the Atlantic are strays that come around South Africa. A 1972 US fisheries study could not tell whether Atlantic reports were really black marlin, and lists none off Florida. So the app does not show them."
+     },
+     "src": [
+      "fishbase_black",
+      "mather1972"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Where and when, by area",
+   "short": "Where and when",
+   "blocks": [
+    {
+     "pick": {
+      "key": "region",
+      "label": "Your area",
+      "options": [
+       {
+        "id": "NE",
+        "label": "Northeast (Jacksonville, St. Augustine)",
+        "blocks": [
+         {
+          "p": "**Blue marlin in summer.** Observed longline boats had them on 1 in 3 sets from June to August, and whites on 1 in 6. That is well past the ledge.",
+          "src": [
+           "mm_staug",
+           "noaa_observer_log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ECF",
+        "label": "East-central (Daytona to Stuart)",
+        "blocks": [
+         {
+          "p": "**Blues all year, in small numbers.** Longline boats had them on 20 to 31% of sets in every season. A January report has one in 400 ft off Sebastian.",
+          "src": [
+           "noaa_observer_log",
+           "fs_canaveral_offshore"
+          ]
+         },
+         {
+          "p": "**Whites in spring and fall:** 30% of sets from March to May and 27% from September to November.",
+          "src": [
+           "noaa_observer_log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SE",
+        "label": "Southeast (Stuart to Miami)",
+        "blocks": [
+         {
+          "p": "**Blues in May and June** in 200 to 800 ft, around the 100-fathom curve. A captain likes the days around the full moon. This rests on one article: observed longline boats had none on 41 spring sets here, and blues on 4% in summer.",
+          "src": [
+           "fs_se_marlin"
+          ]
+         },
+         {
+          "p": "**Whites in spring,** the best season for them in this part of Florida. They spawn off the coast in April and May.",
+          "src": [
+           "mather1972",
+           "iccatwhm2013"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "KEYS",
+        "label": "Keys",
+        "blocks": [
+         {
+          "p": "**Blues May to September**, when they spawn in the Straits. **Whites in spring**: tagged fish were caught again in the Straits from April to July.",
+          "src": [
+           "richardson2009",
+           "mather1972"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SW",
+        "label": "Southwest (Tampa Bay to Naples)",
+        "blocks": [
+         {
+          "p": "**July to early October, a very long run.** The west coast Steps are about 120 miles from Tampa. Longline boats out there had blues on 37% of sets in August and 48% in September, and whites on about 1 in 4 from June to November.",
+          "src": [
+           "mm_west_coast",
+           "fs_gulf_marlin",
+           "noaa_observer_log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "BIGBEND",
+        "label": "Big Bend",
+        "blocks": [
+         {
+          "p": "**No good source found.** The deep water is too far out. The map leaves marlin off."
+         }
+        ]
+       },
+       {
+        "id": "PAN",
+        "label": "Panhandle (Destin, Pensacola)",
+        "blocks": [
+         {
+          "p": "**The best marlin water in Florida, May to October.** Blues from May. Whites are best from mid-August, and a Destin crew talks of 6 to 10 shots a day in September and October.",
+          "src": [
+           "fs_out_panhandle",
+           "fs_right_blues",
+           "lead_destin",
+           "mather1972"
+          ]
+         },
+         {
+          "list": [
+           "The Nipple: about 600 ft, 28 miles out",
+           "The Elbow and the Spur: canyon edges",
+           "The 131 Hole and the Panhandle Steps: farther out"
+          ],
+          "src": [
+           "fs_right_blues",
+           "fs_out_panhandle"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Why they are there",
+   "short": "Why",
+   "blocks": [
+    {
+     "p": "**Edges.** In one tagging study 24 of 29 blue marlin and 16 of 28 whites spent over 60% of their time at breaks and eddy edges. In summer tagged Gulf blues used the outer shelf and shelf edge.",
+     "src": [
+      "luo2015",
+      "kraus2011"
+     ]
+    },
+    {
+     "p": "**Food.** Blues eat about 85% fish, mostly small tunas and mackerels, plus mahi. Whites eat about as much squid as fish.",
+     "src": [
+      "iccatbum",
+      "iccatwhm2013"
+     ]
+    },
+    {
+     "p": "**Warm water.** Tagged Atlantic blues swam where the surface was mostly 77 to 83°F. Whites were mostly in 75 to 84°F.",
+     "src": [
+      "andrzejaczek2023",
+      "iccatwhm2013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "What to look for",
+   "short": "Look for",
+   "blocks": [
+    {
+     "list": [
+      "A temperature break near 80°F.",
+      "Weed lines and floating debris, with small tuna or mahi around them.",
+      "Frigatebirds.",
+      "Cobalt blue water.",
+      "Steep bottom under it: canyon edges, humps and drop-offs."
+     ],
+     "src": [
+      "fs_destin_slam",
+      "fs_out_panhandle",
+      "fs_blue_marlin",
+      "fs_gulf_marlin",
+      "iccatwhm2013"
+     ]
+    },
+    {
+     "tip": "Fish by day. In the Gulf, the blue marlin catch rate on longlines was about six times higher by day than at night.",
+     "src": [
+      "orbesen2017"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How to catch them",
+   "short": "How",
+   "blocks": [
+    {
+     "h": "Blue marlin: lures"
+    },
+    {
+     "steps": [
+      "Run along the canyon edge or curve in 400 to 1,200 ft at 7 to 10 knots.",
+      "Set lures at different distances: flatlines at 40 and 60 ft, riggers at 120 and 140 ft, one far back.",
+      "Use 80 lb class tackle and 130 to 200 lb leader or heavier.",
+      "Turn back on any break, weed line or bait you cross."
+     ],
+     "src": [
+      "fs_right_blues",
+      "fs_destin_slam",
+      "fs_gulf_marlin"
+     ]
+    },
+    {
+     "rigs": [
+      "marlin_lure"
+     ]
+    },
+    {
+     "h": "Blue marlin: live bait"
+    },
+    {
+     "p": "Gulf crews catch skipjack and small tuna, bridle one to a big circle hook and slow-troll it where they marked fish or bait.",
+     "src": [
+      "sws_gulf_marlin",
+      "mm_live_gulf"
+     ]
+    },
+    {
+     "rigs": [
+      "marlin_live",
+      "marlin_pitch"
+     ]
+    },
+    {
+     "h": "White marlin"
+    },
+    {
+     "p": "Go small. Lures with 7 to 9 inch skirts on the long riggers, and plain ballyhoo 80 to 100 ft back on circle hooks. The same spread catches sailfish.",
+     "src": [
+      "fs_destin_slam",
+      "sws_biscuit"
+     ]
+    },
+    {
+     "rigs": [
+      "ballyhoo_circle"
+     ]
+    },
+    {
+     "h": "Light tackle off southeast Florida"
+    },
+    {
+     "p": "Ballyhoo on non-offset circle hooks with a wind-on leader over 200 to 800 ft. It is close enough for a day trip, but expect long waits.",
+     "src": [
+      "fs_se_marlin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bigger",
+   "title": "Bigger ones",
+   "short": "Bigger",
+   "blocks": [
+    {
+     "list": [
+      "**Giants are females.** Blue marlin females reach about 1,800 lb. Males seldom pass 300 lb.",
+      "Some Gulf crews pull large live skipjack tuna. We found no test showing that bigger baits get bigger marlin.",
+      "No study we found shows that a certain place or month in Florida gives bigger marlin."
+     ],
+     "src": [
+      "scdnr_billfish",
+      "sws_gulf_marlin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "What the science says, and what we tested",
+   "short": "Science",
+   "blocks": [
+    {
+     "p": "We checked the app against **1,173 longline sets** off Florida watched by NOAA observers from 1992 to 2005. Blues were on 218 and whites on 186.",
+     "src": [
+      "noaa_observer_log"
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Question",
+       "Blue marlin",
+       "White marlin"
+      ],
+      "rows": [
+       [
+        "Bottom depth",
+        "Deeper is better in the Gulf. No clear link on the Atlantic side",
+        "No clear link"
+       ],
+       [
+        "Season",
+        "Longer than we had it off east-central and southwest Florida. Off the southeast they disagree with captains",
+        "Longer than we had it. We added months"
+       ],
+       [
+        "Warm water",
+        "Helps in the Gulf",
+        "No clear link"
+       ],
+       [
+        "Temperature breaks",
+        "No link at this coarse scale",
+        "No link at this coarse scale"
+       ],
+       [
+        "Strong current",
+        "No help",
+        "No help. Fewer in strong Gulf current"
+       ]
+      ]
+     },
+     "src": [
+      "noaa_observer_log"
+     ]
+    },
+    {
+     "p": "**Moon:** captains swear by it. A review found that the most common result for billfish catch was no effect, and 145 Australian tournaments showed none for blue marlin.",
+     "src": [
+      "andrzejaczek2024",
+      "ncsg_moon_tourn"
+     ]
+    },
+    {
+     "h": "Does research from other places apply here?"
+    },
+    {
+     "p": "The 66 blue marlin tagged across the North Atlantic are the same group of fish as ours. They moved north in summer, just as ours show up off northeast Florida, and the water matches our spring to fall. So the score uses their temperatures. We read work from Hawaii and Australia too, but the score does not use it.",
+     "src": [
+      "andrzejaczek2023",
+      "noaa_observer_log"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "title": "How sure we are, and what is missing",
+   "short": "How sure",
+   "blocks": [
+    {
+     "list": [
+      "**Solid:** water temperature, food, spawning, the Panhandle summer season.",
+      "**Fair:** the Atlantic months. They come from longline boats, so they show when marlin are out there, not how often an angler gets one.",
+      "**Thin:** the Keys and southwest Florida.",
+      "**Not known:** what water color they like, and anything for the Big Bend."
+     ]
+    },
+    {
+     "p": "How the grades work: A and B are mostly studies, surveys and agency pages. C is mostly magazines. Captain tips are graded by how well they check out. Anything under C is not used here."
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "title": "Let it go, and the rules",
+   "short": "Release and rules",
+   "blocks": [
+    {
+     "steps": [
+      "Leave it in the water and keep the fight short.",
+      "Cut the leader close to the hook if it will not come out easily.",
+      "Idle ahead for at least 5 minutes with the fish beside the boat, so water runs over its gills."
+     ],
+     "src": [
+      "noaa_hms_release"
+     ]
+    },
+    {
+     "fwc": "Marlin are federal highly migratory species. You need a NOAA permit to fish for them from your own boat.",
+     "rules": [
+      "blue_marlin",
+      "white_marlin"
+     ]
+    }
+   ]
+  }
+ ]
+}

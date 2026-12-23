@@ -158,10 +158,12 @@ export function anglerTipsFor(com, grades, id, region, month, max = 2) {
 export const GUIDE_TITLES = {
   'slow-pitch': 'Slow pitch jigging', 'jigging-styles': 'Jigging styles', 'bottom-fishing': 'Bottom fishing',
   'deep-dropping': 'Deep dropping', trolling: 'Trolling', 'kite-fishing': 'Kite fishing', 'live-bait': 'Live bait',
-  'fishing-styles': 'Ways to fish',
+  'fishing-styles': 'Ways to fish', sailfish: 'Sailfish', marlin: 'Blue and white marlin',
 };
+// Fish with a guide of their own: it goes first.
+const FISH_GUIDES = { sailfish: 'sailfish', blue_marlin: 'marlin', white_marlin: 'marlin' };
 export function guidesFor(f) {
-  const g = new Set();
+  const g = new Set(FISH_GUIDES[f.id] ? [FISH_GUIDES[f.id]] : []);
   const rigIds = new Set([...(f.rigs || []).map((r) => r.id), ...(f.bookRigs || []).map((r) => r.id)]);
   const kinds = new Set((f.rigs || []).map((r) => r.kind));
   const deep = (f.setups || []).some((s) => s.id === 'deep_drop' || s.id === 'sword') || [...rigIds].some((id) => /deep|sword|tilefish/.test(id));
