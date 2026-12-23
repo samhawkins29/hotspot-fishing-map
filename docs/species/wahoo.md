@@ -57,6 +57,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
+- Kingfish rig vs wahoo rig (2026-12-22): Tim Altman (Florida Sport Fishing) builds them the same way with different strength: 30 lb wire and two No. 6 or No. 4 trebles for kings, 50 lb wire at the least and two No. 1 trebles for wahoo, which usually hit the middle of the bait. Capt. Mike Genoun fishes 45 lb titanium for both. Side-by-side table in Trip prep (`compare` in `data/tackle.json`).
 - Live-bait rig (2026-12-22): Tim Altman (NE Florida, Florida Sport Fishing) runs at least 50 lb wire, titanium because it can be reused, 36 in or more from nose hook to swivel, a 4/0 nose hook and at least two No. 1 trebles, under 30-50 ft of fluorocarbon. Salt Water Sportsman reports an 85 lb wahoo on a live goggle-eye with 30 lb titanium. In the app as `wahoo_live`.
 - Captain tips (2026-12-20, [EXPERT-TIPS.md](../EXPERT-TIPS.md)): Jacksonville wahoo anglers run 16.5 kn straight lines (Maire) and keep to water no warmer than 75 F on small breaks (Lacovara), which fits the app. George Poveromo prefers 10-15 kn, slower than the app's "14-18 kn" text; a wording change to about 12-18 kn is proposed, not made. Harry Vernon trolls 80-400 ft off Miami, wider than the Jax-tuned 120-300 ft route band.
 

@@ -81,11 +81,28 @@ function art(rig, opts) {
   try { return rigArtHTML(rig, opts); } catch (e) { console.warn('rig drawing', rig?.name, e); return ''; }
 }
 
+/** Who a rig is for ("Wahoo rig") and what to change for the other fish, when two fish's rigs get mixed up. */
+function whoHTML(cmp, key, printing) {
+  const w = cmp?.rigs?.[key];
+  if (!w) return '';
+  return printing ? ` [${esc(w.tag)}]` : `<p class="tp-who"><span class="tp-who-tag${w.for.length > 1 ? ' tp-who-both' : ''}">${esc(w.tag)}</span> ${esc(w.note)}</p>`;
+}
+/** The side-by-side table (kingfish rig or wahoo rig). */
+function compareHTML(c, printing) {
+  if (!c) return '';
+  if (printing) return `<p class="tp-inline"><b>${esc(c.title)}</b> ${esc(c.short)} ${c.rows.filter((r) => /wire|treble hooks/i.test(r.what)).map((r) => `<b>${esc(r.what)}:</b> ${c.cols.map((n, i) => `${esc(n)} ${esc(r.cells[i])}`).join('; ')}.`).join(' ')}</p>`;
+  return `<details class="tp-cmp" open><summary>${esc(c.title)}</summary>
+    <p>${esc(c.short)}</p>
+    <table><thead><tr><th scope="col"><span class="tp-sr">What</span></th>${c.cols.map((n) => `<th scope="col">${esc(n)}</th>`).join('')}</tr></thead>
+    <tbody>${c.rows.map((r) => `<tr><th scope="row">${esc(r.what)}</th>${r.cells.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <p class="tp-cmp-both">${esc(c.both)}</p>${sourcesHTML(c.sources)}</details>`;
+}
+
 /** Rig Book rigs for one fish (diagram, parts, knots, who it's from, link to step through it). */
-function bookRigsHTML(rigs, printing) {
+function bookRigsHTML(rigs, printing, cmp) {
   if (!rigs?.length) return '';
   // Rig Book rigs with size sets come already drawn with the picked set (tripprep-engine bookRigSized)
-  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})${swapText(r)}`).join(' · ')}</p>`;
+  if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${whoHTML(cmp, `book:${r.id}`, true)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})${swapText(r)}`).join(' · ')}</p>`;
   const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
   const cards = rigs.map((r) => {
     const v = view(r);
@@ -98,6 +115,7 @@ function bookRigsHTML(rigs, printing) {
     ].join('');
     return `<div class="tp-book">
         <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
+        ${whoHTML(cmp, `book:${r.id}`)}
         ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
         ${art(v.art, { build: v.build, key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
         ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
@@ -118,7 +136,7 @@ function anglersHTML(tips, printing) {
 }
 
 /** One fish's section of the rundown. */
-function fishHTML(f, region, printing) {
+function fishHTML(f, region, printing, showCompare = true) {
   const facts = [];
   if (f.best) facts.push(`Best here: ${esc(f.best)}`);
   if (f.sst && f.sst.min != null) facts.push(`Water ${Math.round(f.sst.min)}–${Math.round(f.sst.max)} °F`);
@@ -134,7 +152,7 @@ function fishHTML(f, region, printing) {
     : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
   // the drawing carries the size drop-down; picking a size redraws the whole matched set (hook, leader, line, weight, hardware)
   const drawing = (r, v) => (r.art ? art({ ...v.art, name: r.name }, { build: v.build, key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
-  const rigs = f.rigs.map((r) => { const v = view(r); return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${printing
+  const rigs = f.rigs.map((r) => { const v = view(r); return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${whoHTML(f.compare, `tackle:${r.id}`, printing)}${printing
       ? `: ${esc(r.parts.join('; '))}.${swapText(r)}`
       : `${drawing(r, v)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`; }).join('');
   return `<section class="tp-fish">
@@ -143,8 +161,9 @@ function fishHTML(f, region, printing) {
     ${f.focus.length ? `<h4>Focus on</h4>${list(printing ? f.focus.slice(0, 3) : f.focus)}` : ''}
     ${troll ? `<h4>Trolling plan for this area and month</h4><ul class="tp-list">${troll}</ul>${printing && timing ? `<p class="tp-inline"><b>When:</b> ${esc(timing)}</p>` : ''}` : ''}
     ${rods}
+    ${showCompare ? compareHTML(f.compare, printing) : ''}
     ${rigs ? `<h4>Rigs to tie</h4>${rigs}` : ''}
-    ${bookRigsHTML(f.bookRigs, printing)}
+    ${bookRigsHTML(f.bookRigs, printing, f.compare)}
     ${!printing && f.guides?.length ? `<p class="tp-guides"><b>How-to guides:</b> ${f.guides.map((g) => `<button type="button" class="tp-guide-btn" data-tp-guide="${esc(g.id)}">${esc(g.title)} ›</button>`).join(' ')}</p>` : ''}
     ${block('Bait', f.baits)}
     ${block('Lures', f.lures)}
@@ -179,7 +198,7 @@ export function rundownHTML(r, { printing = false } = {}) {
       <p class="tp-sub">${esc(r.regionName)} · ${esc(r.fish.map((f) => f.name.replace(/\s*\(.*\)$/, '')).join(', '))} · Moon: ${esc(moon.name)}, ${Math.round(moon.lit * 100)}% lit</p>
       <p class="tp-muted">"Peak" and "slow" mean when the fish are around, not legal seasons. Check the rules block for each fish.</p>
     </header>
-    ${r.fish.map((f) => fishHTML(f, r.region, printing)).join('')}
+    ${r.fish.map((f, i) => fishHTML(f, r.region, printing, !r.fish.slice(0, i).some((x) => x.compare && x.compare.id === f.compare?.id))).join('')}
     <section class="tp-pack">
       <h3>Pack list</h3>
       ${packRods ? `<h4>Rods and reels</h4><ul class="tp-list">${packRods}</ul>` : ''}
