@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### Pending merge — Water temp label folds away, and cloud gaps you can see ([#94](https://github.com/samhawkins29/hotspot-fishing-map/pull/94))
+### 1:08 PM — Water temp label folds away, and cloud gaps you can see ([#94](https://github.com/samhawkins29/hotspot-fishing-map/pull/94))
 
 - **What:** The water temperature label at the top of the map now shows for 6 seconds, then slides in to a small button that still says how old the picture is. Tap it and it opens into a box: when the picture was taken, how much of the water was cloudy and how old the fill is, Refresh when the picture is 3 h old or more, and a **Show cloud gaps and their age** switch. X folds it back. The button turns amber when the water temps are a day old or more, and when clouds hid most of the water it gives the age of the older readings. The cloud gaps layer is redrawn: cloudy water is shaded gray, darker the older the reading (under 1 day, 1–2 days, over 2 days), with the age written on each patch, instead of thin dashed lines that ran over land, didn't show which side was the gap and only had ages when zoomed in. Ages now count from now, not from when the picture was taken. It works for chlorophyll too when water temp is off, and offline. SW v77-watertemp-label-1.
 - **Why:** Samuel (voice, Dec 23) asked to see the gaps and their age from a switch in that label, and for the label to show first, slide back, open on a tap and close with an X.
