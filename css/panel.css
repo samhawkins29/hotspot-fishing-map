@@ -37,6 +37,7 @@
   font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer;
 }
 .sp-more[aria-expanded="true"] { background: var(--surface-2); color: var(--text); }
+.sp-bang { display: flex; align-items: center; justify-content: center; min-width: var(--sp-touch); min-height: var(--sp-touch); border: none; background: transparent; cursor: pointer; }
 .sp-extra { padding: 0 0 8px var(--sp-indent); }
 .sp-opacity { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted); }
 .sp-opacity input { flex: 1; height: 30px; accent-color: var(--accent); }
@@ -102,6 +103,7 @@
 /* Sub-items (e.g. the trolling route under Wahoo) and always-visible hints */
 .sp-item.sp-sub { margin-left: 27px; border-left: 3px solid var(--border-strong); padding-left: 10px; }
 .sp-hint { display: block; font-size: .82rem; font-weight: var(--weight-body); color: var(--muted); line-height: 1.25; }
+.sp-alert { color: var(--text); font-weight: 600; }
 
 /* one-of picker (base map) */
 .sp-pick-main { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 5px 0; font-size: 1.08rem; }

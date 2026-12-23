@@ -806,7 +806,7 @@ export function rigArtHTML(rig, opts = {}) {
     : '';
   return `<figure class="ra${opts.build?.on === 'premium' ? ' ra-premium' : ''}${hasBranch ? ' ra-has-branch' : ''}" data-ra="${esc(key)}">
     ${buildHTML(opts.build)}${sizeSel}
-    <p class="ra-hint">Tap any part to see what it is and why it's used.</p>
+    <help-note class="ra-hint">Tap any part to see what it is and why it's used.</help-note>
     <div class="ra-wrap">
       <svg class="ra-svg" viewBox="0 0 ${W} ${height}" role="group" aria-label="Diagram of ${esc(rig.name || 'rig')}, top (rod end) to bottom">
         <g class="ra-bg">${bg}</g><g class="ra-under">${under}</g><g class="ra-body">${body}</g><g class="ra-body ra-over">${over}</g><g class="ra-hits">${hits}</g>

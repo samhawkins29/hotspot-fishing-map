@@ -23,6 +23,8 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
 - 8,823 reefs, wrecks, obstructions and natural bottom sites for all of Florida (FWC artificial reefs, NOAA chart wrecks, sanctuary and park sites)
 - Optional layers: FWC-FWRI mapped hard bottom and coral, charted fish havens, and 187 party, charter and commercial fishing grounds from a 1963 state survey
+- Every layer explains what it is for and why it is (or is not) on marine charts. Settings ⚙ > Helpful notes hides the
+  explanations and leaves a small "!" to tap.
 - Toggle and opacity slider for every layer, Day, Night and Sunlight looks (Settings ⚙ > Look), keep-screen-on option
 - Fishing rules reminder linking to FWC and NOAA Fisheries
 
@@ -179,6 +181,7 @@ Display only; none of these change a score.
 - **Buoy water temp** (every tap card with a water temp): the nearest NOAA buoy's own thermometer within 30 nm (under 6 h old), with a warning (open water or within 10 nm of the buoy) when the satellite map differs from it by 2 °F or more, plus a note in water under about 6 ft that satellite temps can be well off there.
 - **Tide** (inshore card): rising or falling, next high and low in the phone's local time, at the nearest NOAA tide station within 25 nm. Data: `tools/fetch_tides.py` (NOAA CO-OPS high/low predictions, ~80 Florida stations, 15 days ahead, refreshed about daily) writes `data/sat/tides_latest.json`, so tides keep working offline for a two-week trip.
 - `node dev/notes-check.mjs` checks moon dates, buoy parsing and tide stage against the samples in `dev/samples/`.
+- `node dev/help-notes-check.mjs` checks the Helpful notes switch and its "!" buttons in a browser, and that no safety text can be hidden.
 
 ## Satellite data job
 

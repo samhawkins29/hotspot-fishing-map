@@ -678,7 +678,7 @@ export function initSatellite(map, opts = {}) {
     const gaps = !g ? '' : !g.age ? '<p class="sat-pop-note">This picture is a cloud-free blend, so it has no gaps to show.</p>'
       : `<label class="sat-pop-switch"><input type="checkbox" role="switch" ${on ? 'checked' : ''}><span>Show cloud gaps and their age</span></label>${on
         ? `<div class="sat-pop-key">${GAP_BANDS.map((b) => `<span><i style="--veil:${(b.alpha / 255).toFixed(2)}"></i>${b.label}</span>`).join('')}</div>
-        <p class="sat-pop-note">Gray = cloudy, so the color there is an older reading. Tap the map for a spot's exact age.</p>` : ''}`;
+        <help-note class="sat-pop-note">Gray = cloudy, so the color there is an older reading. Tap the map for a spot's exact age.</help-note>` : ''}`;
     return `<div class="sat-pop-head"><strong>${layerState.sst.on ? 'Water temperature' : 'Satellite picture'}</strong>${refreshBtn}<button type="button" class="sat-pop-x" aria-label="Fold water temperature box">✕</button></div>
       ${refreshMsg ? `<p class="sat-pop-msg" role="status">${esc(refreshMsg)}</p>` : ''}
       <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -750,20 +750,21 @@ export function initSatellite(map, opts = {}) {
           <label>Max <input type="number" inputmode="numeric" data-r="max" value="${max}" step="1"></label>
           <button data-r="auto" ${state.range.auto ? 'disabled' : ''}>Auto</button>
         </div>
-        <p class="sat-note">Narrow the range to make temperature breaks stand out.</p>
+        <help-note class="sat-note">Narrow the range to make temperature breaks stand out.</help-note>
       </details>`;
     const chlLegend = layerState.chl.on ? `
       <div class="sat-legend">
         <div class="sat-bar" style="background:${legendGradient(CHL_STOPS)}"></div>
         <div class="sat-ticks"><span>0.01</span><span>0.1</span><span>1</span><span>10 mg/m³</span></div>
-        <p class="sat-note">Blue = clear offshore water, green/brown = greener coastal water.</p>
+        <help-note class="sat-note">Blue = clear offshore water, green/brown = greener coastal water.</help-note>
       </div>` : '';
     const sp = state.sargPick;
-    const sargNote = layerState.sarg.on ? `<p class="sat-note">${!sp
-      ? 'No weedline image yet.'
-      : sp.cloudy || sp.newer || sp.ageDays > 3
-        ? `<strong>${esc(sargBadge(sp).replace(/^Weedlines: /, ''))}.</strong> ${esc(sargInfo(sp))}`
-        : `Yellow-green = floating weed (Sargassum) the satellite saw on ${esc(fmtDays(sp.from_date, sp.date))}. Only big mats in 68°F+ water show (${esc(sp.clear_pct ?? '?')}% of the water was clear). Mostly April to October.`}</p>` : '';
+    const sargOdd = sp && (sp.cloudy || sp.newer || sp.ageDays > 3);
+    const sargNote = !layerState.sarg.on ? ''
+      : !sp ? '<p class="sat-note">No weedline image yet.</p>'
+      : sargOdd ? `<p class="sat-note"><strong>${esc(sargBadge(sp).replace(/^Weedlines: /, ''))}.</strong> ${esc(sargInfo(sp))}</p>`
+      : `<p class="sat-note">Weedlines seen ${esc(fmtDays(sp.from_date, sp.date))}; ${esc(sp.clear_pct ?? '?')}% of the water was clear.</p>
+        <help-note class="sat-note">Yellow-green = floating weed (Sargassum). Only big mats in 68°F+ water show. Mostly April to October.</help-note>`;
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${offNote}

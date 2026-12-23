@@ -193,7 +193,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     sheet.innerHTML = `
       <button class="close-btn" data-close="floatplan-sheet" aria-label="Close">✕</button>
       <h2>Float plan</h2>
-      <p class="small muted">Tell someone ashore where you're going and when you'll be back. If you're late, they know where the Coast Guard should look.</p>
+      <help-note class="small muted">Tell someone ashore where you're going and when you'll be back. If you're late, they know where the Coast Guard should look.</help-note>
 
       <h3 class="fp-h">Who gets it</h3>
       ${FIELDS.contact.map(field).join('')}

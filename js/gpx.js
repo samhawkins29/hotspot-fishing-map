@@ -269,6 +269,7 @@ export function initGPX(map, { onChange } = {}) {
     item: {
       id: 'gpx', label: 'My waypoints (GPX)', keywords: ['waypoints', 'marks', 'gpx', 'garmin', 'activecaptain'],
       on: true, opacity: 1,
+      hint: 'Your own saved spots',
       note: 'Load them from Me (bottom of the left bar). Saved on this device for offline use.',
       onToggle: (on) => { visible = on; apply(); },
       onOpacity: (x) => { opacity = x; apply(); },
