@@ -116,7 +116,7 @@ _REEF = {
     "red_snapper": "No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip).",
 }
 for _sid, _txt in _REEF.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

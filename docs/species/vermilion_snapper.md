@@ -120,7 +120,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/60 before, 60/60 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
-- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88) **(PR open, not live yet)**: ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
 
 ## Where the data lives
 

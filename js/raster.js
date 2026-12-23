@@ -10,13 +10,15 @@ export async function fetchArray(url, Type) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   const buf = await res.arrayBuffer();
-  if (Type === Int8Array || Type === Uint8Array) return new Type(buf);
+  // when the site published this copy (null when unknown), so a leftover saved file can be told from a new one
+  const published = Date.parse(res.headers.get('last-modified') || '') || null;
+  if (Type === Int8Array || Type === Uint8Array) return Object.assign(new Type(buf), { published });
   // binary files are little-endian; copy through DataView to be safe on any CPU
   const n = buf.byteLength / Type.BYTES_PER_ELEMENT;
   const out = new Type(n);
   const dv = new DataView(buf);
   for (let i = 0; i < n; i++) out[i] = Type === Uint16Array ? dv.getUint16(i * 2, true) : dv.getInt16(i * 2, true);
-  return out;
+  return Object.assign(out, { published });
 }
 
 /** Index of the cell nearest lon/lat, or -1 outside the grid. */

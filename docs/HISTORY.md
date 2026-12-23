@@ -34,7 +34,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
   link, first-run tips) and content clean-up.
 - **Step 4, offline area download**: built 2026-12-21 (Tools > Download this area, offline pack, weak-signal
   timeout; see [OFFLINE.md](OFFLINE.md)), and Me > Install the app with steps for Android, iPhone and Windows.
-- Open PRs still waiting on the owner: Jax scamp/red snapper depths (#22; its scamp part is in the Dec 22 reef survey round, its red snapper part is not backed by the survey), modern chart test page (#26).
+- Open PRs still waiting on the owner: Jax scamp/red snapper depths (#22; its scamp part went live in #88, its red snapper part is not backed by the survey), modern chart test page (#26).
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 
 ## Known gaps

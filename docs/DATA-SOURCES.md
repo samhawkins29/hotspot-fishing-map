@@ -44,7 +44,8 @@ can be well off (Florida Bay read 7-12 °F warm in the Dec 21 2026 check). Weedl
 CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` passes many datasets through to it), so the browser can't
 read it directly. Instead of a proxy server:
 
-1. `.github/workflows/pages.yml` is scheduled hourly (GitHub skips many scheduled runs, so updates land about every 2-3 hours) and runs on every push to `main`.
+1. `.github/workflows/pages.yml` asks for a run at :07, :22, :37 and :52 every hour and runs on every push to `main`. GitHub skips most scheduled runs (Dec 22, 2026: asked hourly, 4 ran in 22 hours, up to 8 hours apart), so asking more often raises the odds but guarantees nothing. `tools/needs_update.py` ends a scheduled run early unless NOAA has a newer satellite hour than the live site, the live data is over 100 minutes old, or the live `build.txt` is not the current commit.
+   The app asks the live site for a newer manifest when it opens, wakes up or gets signal back, then every 10 minutes (sooner after a miss). See `checkLive` in `js/satellite.js` and [OFFLINE.md](OFFLINE.md).
 2. `tools/fetch_satellite.py --out data/sat` downloads the raw grids, fills cloud gaps from the newest older clear reading
    (earlier hours, then earlier days) with a per-pixel age, writes `manifest.json`.
 3. The same script (using `tools/sst_breaks.py`) writes `data/sat/breaks_latest.json` (trolling breaks), and (using

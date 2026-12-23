@@ -73,9 +73,9 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [African pompano](african_pompano.md) | low | weak |  |  |  |
 | Reef / bottom | [Almaco jack](almaco_jack.md) | low | weak |  |  |  |
 | Reef / bottom | [Atlantic spadefish](atlantic_spadefish.md) | low | weak |  |  |  |
-| Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  | #88 |
+| Reef / bottom | [Bank sea bass](bank_sea_bass.md) | low | limited |  |  |  |
 | Reef / bottom | [Black grouper](black_grouper.md) | medium | weak |  |  | #33 |
-| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #88, #gaps-2026-12-21 |
+| Reef / bottom | [Black sea bass](black_sea_bass.md) | low | moderate |  |  | #gaps-2026-12-21 |
 | Reef / bottom | [Blackfin snapper](blackfin_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Blueline tilefish](blueline_tilefish.md) | medium | weak |  |  |  |
 | Reef / bottom | [Bluestriped grunt](bluestriped_grunt.md) | low | moderate |  |  |  |
@@ -85,30 +85,30 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Golden tilefish](golden_tilefish.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Goliath grouper](goliath_grouper.md) | low | strong |  |  |  |
 | Reef / bottom | [Gray (mangrove) snapper](gray_snapper.md) | low | moderate | yes |  |  |
-| Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #33, #88 |
+| Reef / bottom | [Gray triggerfish](gray_triggerfish.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Graysby](graysby.md) | low | weak |  |  |  |
 | Reef / bottom | [Greater amberjack](greater_amberjack.md) | medium | moderate |  |  | #33 |
 | Reef / bottom | [Hogfish](hogfish.md) | low | moderate |  |  |  |
 | Reef / bottom | [Jolthead porgy](jolthead_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Knobbed porgy](knobbed_porgy.md) | low | limited |  |  |  |
-| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75, #88 |
+| Reef / bottom | [Lane snapper](lane_snapper.md) | low | weak |  |  | #75 |
 | Reef / bottom | [Lionfish (invasive)](lionfish.md) | medium | moderate |  |  |  |
-| Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33, #88 |
+| Reef / bottom | [Mutton snapper](mutton_snapper.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [Queen snapper](queen_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Queen triggerfish](queen_triggerfish.md) | low | weak |  |  |  |
-| Reef / bottom | [Red grouper](red_grouper.md) | medium | moderate |  |  | #88 |
+| Reef / bottom | [Red grouper](red_grouper.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Red hind](red_hind.md) | low | weak |  |  |  |
-| Reef / bottom | [Red porgy](red_porgy.md) | low | moderate |  |  | #88 |
-| Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #22, #33, #88 |
-| Reef / bottom | [Rock hind](rock_hind.md) | low | weak |  |  | #88 |
-| Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  | #88 |
-| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33, #88 |
+| Reef / bottom | [Red porgy](red_porgy.md) | low | moderate |  |  |  |
+| Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #22, #33 |
+| Reef / bottom | [Rock hind](rock_hind.md) | low | weak |  |  |  |
+| Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  |  |
+| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33 |
 | Reef / bottom | [Schoolmaster](schoolmaster.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Silk snapper](silk_snapper.md) | low | weak |  |  |  |
-| Reef / bottom | [Snowy grouper](snowy_grouper.md) | low | weak |  |  | #88 |
+| Reef / bottom | [Snowy grouper](snowy_grouper.md) | low | weak |  |  |  |
 | Reef / bottom | [Spottail pinfish](spottail_pinfish.md) | low | limited |  |  |  |
-| Reef / bottom | [Tomtate](tomtate.md) | medium | moderate |  |  | #88 |
-| Reef / bottom | [Vermilion snapper (beeliner)](vermilion_snapper.md) | medium | moderate |  |  | #33, #88 |
+| Reef / bottom | [Tomtate](tomtate.md) | medium | moderate |  |  |  |
+| Reef / bottom | [Vermilion snapper (beeliner)](vermilion_snapper.md) | medium | moderate |  |  | #33 |
 | Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #33 |
 | Reef / bottom | [White margate](margate.md) | low | weak |  |  |  |
 | Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |

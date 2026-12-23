@@ -126,7 +126,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 ## Changes made to this fish
 
-- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88) **(PR open, not live yet)**: ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
 
 ## Where the data lives
 

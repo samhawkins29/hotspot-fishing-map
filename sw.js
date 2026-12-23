@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v71-reef-survey-1';
+const VERSION = 'v72-reef-survey-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -201,6 +201,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.includes('/data/sat/')) {
+    // cache: 'no-store' = js/satellite.js asking "is there anything newer?": only a live answer will do,
+    // never the saved copy. The page saves the files itself once it has the whole set.
+    if (req.cache === 'no-store') { event.respondWith(fetch(req.url, { cache: 'no-cache', signal: req.signal })); return; }
     event.respondWith(networkFirst(req, SAT, event));
     return;
   }
