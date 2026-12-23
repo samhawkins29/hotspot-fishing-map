@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: African pompano cut-bait jig, Live bait flat line, Vertical (metal) jig. Rods: Heavy bottom conventional. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- Live baits near deep wrecks and ledges, sometimes at night. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/permit/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/african_pompano.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +103,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE (Palm Beach area) and ECF wrecks, plus Gulf wrecks, rigs and ledges (unsourced, from the research agent's memory).
 - In SE and KEYS they are around year-round; elsewhere mostly in warm months (estimate).
 
@@ -33,22 +115,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Live bait on deep wrecks, often at night or fished deep, is the reported Florida pattern (unsourced).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: offshore.
-- SST °F: min 66 / opt 72-86 / max 90 (estimate, low).
-- Depth ft: min 50 / opt 100-300 / max 400 (low; [smithvaniz2002]).
-- Structure: vessel, charted_wreck, metal, ledge, reef_modules, wellhead, rock.
-- Spawning months: none (unknown).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.1,0.1,0.1,0.2,0.4,0.5,0.6,0.6,0.5,0.3,0.1,0.1
-  - ECF 0.3,0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.6,0.5,0.4,0.3
-  - SE 0.7,0.7,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.7,0.7
-  - KEYS 0.6 all months
-  - SW 0.2,0.2,0.2,0.3,0.4,0.4,0.4,0.4,0.4,0.3,0.2,0.2
-  - BIGBEND 0.1,0.1,0.1,0.2,0.3,0.3,0.3,0.3,0.3,0.2,0.1,0.1
-  - PAN 0.1,0.1,0.1,0.2,0.3,0.4,0.4,0.4,0.3,0.2,0.1,0.1
-- Regulatory: no status flag. FWC has a state rule for this species, so show "check current rules".
 
 ### Sources
 - [smithvaniz2002] Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) The Living Marine Resources of the Western Central Atlantic, Vol 3. FAO, Rome. No URL. (agency; verified this round: no)
@@ -97,18 +163,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 | 0.1 |
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -293,6 +293,100 @@
      "here_src": "noaa_observer_log"
     }
    }
+  },
+  {
+   "source": "abecassis2012",
+   "fish": "swordfish",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS",
+    "PAN"
+   ],
+   "stock": "Same species, Pacific fish",
+   "conditions": {
+    "bottom_temp_f": {
+     "there": [
+      43,
+      48
+     ],
+     "here": [
+      46,
+      57
+     ],
+     "how": "Water at 1,300 to 1,800 ft, where they spend the day: 43-48°F off California and Hawaii, 46-57°F off Florida.",
+     "here_src": "woa23"
+    },
+    "surface_temp_f": {
+     "there": [
+      62,
+      78
+     ],
+     "how": "Average surface water off southern California and Hawaii (World Ocean Atlas 2023)."
+    }
+   }
+  },
+  {
+   "source": "demartini2000",
+   "fish": "swordfish",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS",
+    "PAN"
+   ],
+   "stock": "Same species, Pacific fish",
+   "conditions": {
+    "bottom_temp_f": {
+     "there": [
+      44,
+      49
+     ],
+     "here": [
+      46,
+      57
+     ],
+     "how": "Water at 1,300 to 1,800 ft on the Hawaii boats' grounds and here.",
+     "here_src": "woa23"
+    },
+    "season": {
+     "there": "Fished all year",
+     "here": "Here all year",
+     "match": "yes",
+     "how": "Both are year-round fisheries.",
+     "here_src": "noaa_longline_log"
+    }
+   }
+  },
+  {
+   "source": "sepulveda2024",
+   "fish": "swordfish",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS",
+    "PAN"
+   ],
+   "stock": "Same species, southeast Pacific fish",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      61,
+      66
+     ],
+     "how": "Average surface water off northern Chile is about 63°F, give or take. Only our coldest winter water is like it."
+    },
+    "bottom": {
+     "there": "Water with almost no oxygen from about 400 ft down",
+     "here": "Plenty of oxygen all the way down",
+     "match": "no",
+     "how": "Oxygen at 1,300 ft: about 35 there, 119 to 182 here. So their shallow days (about 250 ft) don't apply to Florida.",
+     "here_src": "woa23"
+    }
+   }
   }
  ]
 }

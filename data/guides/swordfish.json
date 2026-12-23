@@ -1,0 +1,833 @@
+{
+ "id": "swordfish",
+ "title": "Swordfish: where, when, why and how",
+ "icon": "🗡️",
+ "kind": "fish",
+ "summary": "Everything we could check about swordfish off Florida: hot spots by area with Jacksonville first, why they are there, day and night fishing, bigger fish, and how sure we are",
+ "updated": "2026-12-23",
+ "sources": {
+  "log": {
+   "title": "NOAA longline logbooks 1992-2005, about 35,000 sets, worked out for this app (grade A)",
+   "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+   "type": "agency"
+  },
+  "lerner": {
+   "title": "Lerner et al. 2013: ten swordfish tagged off southeast Florida (grade A)",
+   "url": "https://doi.org/10.1080/00028487.2012.720629",
+   "type": "academic"
+  },
+  "davis": {
+   "title": "Davis et al. 2017: the south Florida recreational swordfish fishery (grade A)",
+   "url": "https://repository.library.noaa.gov/view/noaa/27171",
+   "type": "academic"
+  },
+  "taylor": {
+   "title": "Taylor and Murphy 1992: swordfish spawning and size off Florida (grade A)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf",
+   "type": "academic"
+  },
+  "heem": {
+   "title": "Heemsoth 2009: 131 swordfish stomachs, Straits of Florida (grade A)",
+   "url": "https://nsuworks.nova.edu/occ_stuetd/132",
+   "type": "academic"
+  },
+  "dewar": {
+   "title": "Dewar et al. 2011: satellite tags, Pacific next to Florida and the Caribbean (grade B)",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/Dewar_et_al_2011_FOG.pdf",
+   "type": "academic"
+  },
+  "abec": {
+   "title": "Abecassis et al. 2012: what sets how deep they go, North Pacific (grade B)",
+   "url": "https://int-res.com/abstracts/meps/v452/p219-236",
+   "type": "academic"
+  },
+  "chile": {
+   "title": "Sepulveda et al. 2024: tagged swordfish off northern Chile (grade B)",
+   "url": "https://lajar.cl/index.php/rlajar/article/download/vol52-issue1-fulltext-3090/1804",
+   "type": "academic"
+  },
+  "braun": {
+   "title": "Braun et al. 2023: tagged fish and the deep layer of squid and small fish (abstract and summary read)",
+   "url": "https://repository.library.noaa.gov/view/noaa/61175",
+   "type": "academic"
+  },
+  "uw": {
+   "title": "University of Washington 2019: swordfish tagged off Miami (grade C)",
+   "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+   "type": "academic"
+  },
+  "demart": {
+   "title": "DeMartini et al. 2000: size and sex of Hawaii swordfish (grade B)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/04_0.pdf",
+   "type": "academic"
+  },
+  "woa": {
+   "title": "NOAA World Ocean Atlas 2023: temperature and oxygen by depth (grade A)",
+   "url": "https://www.ncei.noaa.gov/products/world-ocean-atlas",
+   "type": "agency"
+  },
+  "panos": {
+   "title": "Sport Fishing: Capt. Dean Panos, South Florida day and night rigs",
+   "url": "https://www.sportfishingmag.com/?p=45971",
+   "type": "magazine"
+  },
+  "giants": {
+   "title": "Sport Fishing: how to catch giant swordfish (Boyle, Bouncer Smith and others)",
+   "url": "https://sportfishingmag.com/?p=46823",
+   "type": "magazine"
+  },
+  "innov": {
+   "title": "Sport Fishing: swordfish tactics from around the world",
+   "url": "https://www.sportfishingmag.com/swordfishings-most-innovative-tactics-from-around-world/",
+   "type": "magazine"
+  },
+  "funt": {
+   "title": "Florida Sportsman: Capt. Seth Funt on winter swordfish",
+   "url": "https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922",
+   "type": "magazine"
+  },
+  "genoun": {
+   "title": "Florida Sport Fishing: Midnight Mules, night drifting",
+   "url": "https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html",
+   "type": "magazine"
+  },
+  "stan": {
+   "title": "Marlin: Capt. Nick Stanczyk's daytime baits",
+   "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/",
+   "type": "magazine"
+  },
+  "itb": {
+   "title": "InTheBite: swordfishing around the United States (Stanczyk)",
+   "url": "https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/",
+   "type": "magazine"
+  },
+  "gulf": {
+   "title": "Salt Water Sportsman: the Gulf's swordfishing (Capt. Adam Peeples, Destin)",
+   "url": "https://www.saltwatersportsman.com/?p=69333",
+   "type": "magazine"
+  },
+  "pcola": {
+   "title": "Florida Sportsman 2011: Capt. Jeremy Williams, Pensacola",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594",
+   "type": "magazine"
+  },
+  "pipe": {
+   "title": "Pipe Dream Charters, Fernandina Beach (their own page)",
+   "url": "https://pipedreamchartersfl.com/deep-sea-fishing-charters-amelia-island/",
+   "type": "guide"
+  },
+  "nfsc": {
+   "title": "North Florida Swordfish Challenge",
+   "url": "https://northfloridaswordfish.com",
+   "type": "guide"
+  },
+  "nauti": {
+   "title": "Nauti Girl Sportfishing, Sebastian (charter listing)",
+   "url": "https://fishingbooker.com/charters/view/47110",
+   "type": "guide"
+  },
+  "hms": {
+   "title": "NOAA Fisheries: Atlantic HMS Angling permit",
+   "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit",
+   "type": "agency"
+  },
+  "hmsrep": {
+   "title": "NOAA Fisheries: Atlantic HMS reporting",
+   "url": "https://fisheries.noaa.gov/atlantic-highly-migratory-species/atlantic-highly-migratory-species-reporting",
+   "type": "agency"
+  },
+  "depth": {
+   "title": "Depth grid used in this app (SRTM15+ from NOAA CoastWatch, with NOAA chart soundings)",
+   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus.html",
+   "type": "project"
+  }
+ },
+ "sections": [
+  {
+   "id": "short",
+   "title": "The short version",
+   "short": "Start here",
+   "blocks": [
+    {
+     "verdict": {
+      "title": "What to do",
+      "text": "By day, drop one tough bait to the bottom in about **1,200 to 1,800 ft**, wind it up 50 to 100 ft, and drift it past a hump, hole or wall. At night, drift the same water with baits spread from 100 to 400 ft down, deeper when the moon is bright."
+     }
+    },
+    {
+     "p": "Swordfish are here all year. **August to December** is best off north Florida. The Keys and southeast get a smaller fall bump. East-central Florida and the Gulf show no clear best month."
+    },
+    {
+     "p": "This is far from land and very deep. If it is new to you, go with a captain once before you spend money on gear."
+    },
+    {
+     "fwc": "Size and bag rules change. The block at the bottom of this guide comes from FWC and NOAA."
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Hot spots: where and when, by area",
+   "short": "Where",
+   "blocks": [
+    {
+     "pick": {
+      "key": "region",
+      "label": "Your area",
+      "options": [
+       {
+        "id": "NE",
+        "label": "Northeast Florida (Jacksonville, St. Augustine)",
+        "blocks": [
+         {
+          "p": "**Where:** 1,000 to 2,600 ft of water, starting about 70 nautical miles off the Mayport jetties. Longline boats caught about the same all across that band, so pick your spot by the bottom: any hump, hole or steep edge inside it."
+         },
+         {
+          "table": {
+           "head": [
+            "Latitude, and where from",
+            "1,200 ft starts",
+            "1,800 ft"
+           ],
+           "rows": [
+            [
+             "30.7° N, from Mayport",
+             "81 nm",
+             "88 nm"
+            ],
+            [
+             "30.4° N, from Mayport",
+             "71 nm",
+             "81 nm"
+            ],
+            [
+             "30.1° N, from Mayport",
+             "70 nm",
+             "78 nm"
+            ],
+            [
+             "30.1° N, from St. Augustine Inlet",
+             "64 nm",
+             "72 nm"
+            ],
+            [
+             "29.9° N, from St. Augustine Inlet",
+             "60 nm",
+             "69 nm"
+            ],
+            [
+             "29.7° N, from St. Augustine Inlet",
+             "61 nm",
+             "70 nm"
+            ]
+           ]
+          },
+          "src": [
+           "depth"
+          ]
+         },
+         {
+          "p": "Straight-line distances read off the app's depth grid. They can be off by a few miles."
+         },
+         {
+          "p": "**When:** August to December is best, with October and November on top. Longline boats off here and Georgia then caught about twice as many per hook as in spring. That held in both halves of the record. Most of those sets were off Georgia. Going farther than 70 nm did not raise the catch off Jacksonville.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "p": "**Who fishes it:** a Fernandina captain runs 12-hour day trips to 1,000 ft and deeper, all year, best in fall and winter. The North Florida Swordfish Challenge runs June to mid August out of St. Augustine and Jacksonville, with day and night prizes, so summer fish are there too.",
+          "src": [
+           "pipe",
+           "nfsc"
+          ]
+         },
+         {
+          "warn": "No captain or paper we found names exact humps here, so we left them out. In our test the map did not pick one patch of this band over another any better than guessing. Trust the band and the months, and pick the spot from your chart."
+         }
+        ]
+       },
+       {
+        "id": "ECF",
+        "label": "East-central (Ponce Inlet, Canaveral, Sebastian, Fort Pierce)",
+        "blocks": [
+         {
+          "p": "**Where:** the upper slope, about 900 to 1,800 ft. Longline catch per hook dropped as the water got deeper.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "p": "**When:** steady all year. No month stood out in both halves of the record.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "p": "A Sebastian charter sells a 12-hour swordfish trip.",
+          "src": [
+           "nauti"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SE",
+        "label": "Southeast (Stuart to Miami)",
+        "blocks": [
+         {
+          "p": "**Where:** 900 to 2,100 ft, one of the best areas in Florida for longline catch. Captains fish 1,200 to 1,800 ft by day and 1,000 to 1,800 ft at night.",
+          "src": [
+           "log",
+           "panos",
+           "genoun"
+          ]
+         },
+         {
+          "p": "**When:** all year. September to November is a little better by day. Night reports peak in January.",
+          "src": [
+           "log",
+           "davis"
+          ]
+         },
+         {
+          "p": "About 9 in 10 swordfish that Florida anglers reported landing came from southeast Florida.",
+          "src": [
+           "davis"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "KEYS",
+        "label": "Keys",
+        "blocks": [
+         {
+          "p": "**Where:** 900 to 1,900 ft. A well-known Islamorada captain works 1,400 to 1,800 ft along steep canyon walls and the flats next to them.",
+          "src": [
+           "log",
+           "itb"
+          ]
+         },
+         {
+          "p": "**When:** all year, a little better September to November.",
+          "src": [
+           "log",
+           "davis"
+          ]
+         },
+         {
+          "p": "**Temperature breaks count here.** Longline boats did about 1.4 times better on the strongest breaks. Turn on the Water temp layer.",
+          "src": [
+           "log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SW",
+        "label": "Southwest (Naples to Tampa Bay)",
+        "blocks": [
+         {
+          "p": "**Where:** the edge of the Gulf shelf in 1,000 to 1,800 ft. In the 1990s longline boats did about as well there as off Miami (31 fish per 1,000 hooks against 33). There are almost no later records. It is more than 100 miles from most ports.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "p": "**When:** no clear best month.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "warn": "We found no captain who fishes for them here, so this rests on old boat records alone. It would be an overnight trip on a boat made for it."
+         }
+        ]
+       },
+       {
+        "id": "BIGBEND",
+        "label": "Big Bend",
+        "blocks": [
+         {
+          "p": "No swordfish water close by. The nearest is the edge of the shelf off the Panhandle or southwest Florida.",
+          "src": [
+           "log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "PAN",
+        "label": "Panhandle (Pensacola, Destin, Panama City)",
+        "blocks": [
+         {
+          "p": "**Where:** 1,000 to 1,800 ft around DeSoto Canyon. Longline catch was highest over 900 to 1,500 ft and fell off past 1,800 ft.",
+          "src": [
+           "log"
+          ]
+         },
+         {
+          "p": "A Destin captain fishes structure in 1,400 to 1,600 ft, 60 to 80 nm out. Five bites is a good day. A Pensacola captain names the Spur, the Elbow and the Steps.",
+          "src": [
+           "gulf",
+           "pcola"
+          ]
+         },
+         {
+          "p": "**When:** no clear best month. February is mostly lost to weather.",
+          "src": [
+           "log",
+           "pcola"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "tip": "Pick Swordfish in the Hot spots layer to see this band on the map. The map shows the right water, not the exact hump. Use the Bottom shape layers and your chart to pick that."
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "title": "Before you go this far",
+   "short": "Safety",
+   "blocks": [
+    {
+     "warn": "This water can be 70 miles or more from land. VHF radio will not reach shore from there."
+    },
+    {
+     "list": [
+      "Leave a float plan with someone. Tools > Before you go has one.",
+      "Carry an EPIRB or a satellite messenger, and life jackets people will wear.",
+      "Plan fuel for the run out, the drifts, the run back and a good reserve.",
+      "Check the offshore marine forecast. Wind against the Gulf Stream makes steep seas. If in doubt, stay in.",
+      "Drifting at night: lights on, and one person always watching for ships.",
+      "The bill is a weapon. Keep hands and faces clear at the boat, and never lift a lively fish aboard.",
+      "Keep clear of the line while 10 lb of lead is going down or coming up."
+     ]
+    },
+    {
+     "p": "These are plain good sense, not from the studies in this guide."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Why they're there",
+   "short": "Why",
+   "blocks": [
+    {
+     "p": "**They follow the dark.** Squid and small deep-water fish hide from light in a thick layer far down. They rise after sunset and sink at dawn. Swordfish move with them.",
+     "src": [
+      "braun",
+      "dewar"
+     ]
+    },
+    {
+     "list": [
+      "Off southeast Florida, tagged fish spent 87% of the day between 1,300 and 2,600 ft.",
+      "At night they spent 71% of the time in the top 330 ft.",
+      "By day they sat in 46 to 61°F water. At night, 75 to 86°F."
+     ],
+     "src": [
+      "lerner"
+     ]
+    },
+    {
+     "p": "**Why the slope.** Where that layer meets the bottom, food is squeezed against it. That is the best explanation for why the 1,000 to 1,800 ft band fishes well, and captains say the same about humps and holes. Nobody has tested it off Florida.",
+     "src": [
+      "panos"
+     ]
+    },
+    {
+     "p": "**Why Florida.** They spawn here. Some spawn in most months, with the peak April to July from the Keys to Cape Canaveral.",
+     "src": [
+      "taylor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "want",
+   "title": "What they're looking for",
+   "short": "Food",
+   "blocks": [
+    {
+     "p": "Squid. In 131 stomachs from the Straits of Florida, squid and their kin were 72% of the food by weight. Shortfin squid came first, then chub mackerel, pomfret and royal red shrimp. They eat what is around.",
+     "src": [
+      "heem"
+     ]
+    },
+    {
+     "p": "So squid and strip baits make sense. In winter one captain switches to tinker mackerel, mullet, horse ballyhoo and ribbonfish.",
+     "src": [
+      "funt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "What to look for on the water",
+   "short": "Look for",
+   "blocks": [
+    {
+     "list": [
+      "**Bottom shape first.** Humps, holes, canyon walls, any sharp rise. One captain says about 90% of his bites come within a quarter mile of one.",
+      "**Rock or gravel turning to mud.** A captain known for giants looks for this. It is one captain's word, not checked.",
+      "**A fuzzy layer on the sounder.** That is the squid and small fish. Try a bait at that depth.",
+      "**Straight line.** If you can't keep the line close to straight down, you are not fishing near the bottom."
+     ],
+     "src": [
+      "funt",
+      "giants",
+      "braun"
+     ]
+    },
+    {
+     "p": "**Current.** When it runs over 2.5 mph, one captain starts his drift 1 to 1.5 miles upcurrent of the hump. The app's Currents layer shows the forecast speed. No study shows that current changes how many fish are there, so it is not in the hot spot score.",
+     "src": [
+      "funt"
+     ]
+    },
+    {
+     "p": "**Water color** is not in the score. Nothing we found shows it matters for swordfish here."
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "title": "How to catch them by day",
+   "short": "Day",
+   "blocks": [
+    {
+     "steps": [
+      "Find a hump, hole or wall in 1,200 to 1,800 ft. Start well upcurrent.",
+      "Bow into the current. Let the bait down slowly so it doesn't tangle.",
+      "Touch bottom, then wind up 50 to 100 ft.",
+      "Keep the line straight up and down. One rod is plenty to start.",
+      "Watch the rod tip the whole time. A bite is often one small tap.",
+      "Let the fish load the rod before you wind tight. If it lets go, drop back 50 to 100 ft and wait.",
+      "Half a mile past the hump with no bite? Wind up and run back."
+     ],
+     "src": [
+      "panos",
+      "funt"
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Part",
+       "South Florida day rig"
+      ],
+      "rows": [
+       [
+        "Line",
+        "65 to 80 lb braid. An electric reel helps."
+       ],
+       [
+        "Leader",
+        "100 to 150 ft of 200 to 300 lb wind-on, then a short 300 lb bait leader"
+       ],
+       [
+        "Hook",
+        "9/0 to 11/0 J hook. Some use an 18/0 circle hook, which is easier on fish you let go."
+       ],
+       [
+        "Weight",
+        "10 to 12 lb in the Gulf Stream. 4 to 6 lb in light current."
+       ],
+       [
+        "Lights",
+        "One or two strobes, 12 to 25 ft above the bait"
+       ]
+      ]
+     },
+     "src": [
+      "panos",
+      "funt",
+      "stan"
+     ]
+    },
+    {
+     "p": "**In the Gulf** the current is easier. A Destin captain needs about 12 lb to get down to 1,400 ft, breaks it off, then fishes a 2 to 3 lb weight.",
+     "src": [
+      "gulf"
+     ]
+    },
+    {
+     "p": "**Baits:** bonito belly, mahi belly or a big squid, sewn tough, often under an octopus skirt. A bait that spins won't get bit.",
+     "src": [
+      "stan",
+      "funt"
+     ]
+    },
+    {
+     "p": "**Best hours:** most day bites came from 10 am to 3 pm.",
+     "src": [
+      "davis"
+     ]
+    },
+    {
+     "rigs": [
+      "sword_rig",
+      "florida-daytime-swordfish-breakaway"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "title": "How to catch them at night",
+   "short": "Night",
+   "blocks": [
+    {
+     "steps": [
+      "Drift over 1,000 to 1,800 ft.",
+      "Put baits at different depths: about 100, 200, 300 and 400 ft. Tie loops in the line at those marks for floats.",
+      "Hang a light a few feet above each bait.",
+      "Set the far baits first so lines stay apart.",
+      "New moon: keep baits in the top 250 ft or so. Full moon: put some much deeper. One captain goes to 900 ft."
+     ],
+     "src": [
+      "genoun",
+      "panos",
+      "lerner",
+      "innov"
+     ]
+    },
+    {
+     "p": "**Moon.** Tagged fish here spent 82% of the night above 250 ft on a new moon. On a full moon they spent 64% of it between 330 and 1,640 ft.",
+     "src": [
+      "lerner"
+     ]
+    },
+    {
+     "p": "**Does a full moon mean more fish?** It depends who you ask. Longline boats caught about 1.5 times as many on bright nights off the Panhandle, and 1.1 to 1.2 times off north Florida and the Keys. Off southeast and east-central Florida it made no difference, and a study of anglers' reports there found no clear moon pattern.",
+     "src": [
+      "log",
+      "davis"
+     ]
+    },
+    {
+     "p": "**Best hours:** most night bites came from 9 to 11 pm.",
+     "src": [
+      "davis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "big",
+   "title": "How to catch bigger ones",
+   "short": "Bigger",
+   "blocks": [
+    {
+     "list": [
+      "**The giants are females.** Past about 93 inches, every fish checked off Florida was one.",
+      "**Fish by day.** One captain landed nine over 500 lb by day and none over 400 lb in 16 years of nights.",
+      "**But not only by day.** Capt. Bouncer Smith's biggest came at night. A study found day fish only about 4 inches longer on average, and wasn't sure of it.",
+      "**Go in winter.** A Florida Sportsman writer says many of the biggest fish of the year are caught then. We found no catch record that tests it.",
+      "**Look for rock or gravel next to mud.** One captain's method for giants."
+     ],
+     "src": [
+      "taylor",
+      "giants",
+      "davis",
+      "funt"
+     ]
+    },
+    {
+     "p": "Off Hawaii, fish over about 87 inches were nearly all female too, and big ones were more common in the cooler north.",
+     "src": [
+      "demart"
+     ]
+    },
+    {
+     "p": "Big females are the ones that spawn. Letting one go is a real help to the fishery."
+    }
+   ]
+  },
+  {
+   "id": "away",
+   "title": "Does research from elsewhere fit Florida?",
+   "short": "Elsewhere",
+   "blocks": [
+    {
+     "p": "Most swordfish studies were done in other oceans. We compared their water with ours before using them.",
+     "src": [
+      "woa"
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Place",
+       "At 1,300 ft",
+       "Oxygen at 1,300 ft",
+       "Does it fit here?"
+      ],
+      "rows": [
+       [
+        "Straits of Florida",
+        "57°F",
+        "150",
+        ""
+       ],
+       [
+        "Off Jacksonville",
+        "61°F",
+        "182",
+        ""
+       ],
+       [
+        "Panhandle slope",
+        "50°F",
+        "119",
+        ""
+       ],
+       [
+        "Hawaii",
+        "48°F",
+        "132",
+        "Mostly. They go deep by day like ours."
+       ],
+       [
+        "Southern California",
+        "45°F",
+        "31",
+        "Not for depth. They stay shallower."
+       ],
+       [
+        "Northern Chile",
+        "47°F",
+        "35",
+        "Not for depth. Low oxygen keeps them near 250 ft by day."
+       ],
+       [
+        "Tasmania",
+        "50°F",
+        "222",
+        "Water is close, but colder on top."
+       ]
+      ]
+     },
+     "src": [
+      "woa",
+      "chile",
+      "abec"
+     ]
+    },
+    {
+     "p": "Oxygen is in micromoles per kilogram. All numbers are long-term averages."
+    },
+    {
+     "list": [
+      "**Fits:** deep by day, up at night, deeper under a bright moon. Seen in every ocean.",
+      "**Doesn't fit:** how deep. Elsewhere low oxygen or murkier water brings them up. Here they go deeper.",
+      "**Doesn't fit:** looking for fins on top. It is common off California. Florida fish come up by day too, but not often enough to plan a trip on."
+     ],
+     "src": [
+      "dewar",
+      "abec",
+      "lerner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "title": "How sure are we?",
+   "short": "How sure",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "What",
+       "How sure",
+       "Why"
+      ],
+      "rows": [
+       [
+        "Deep by day, shallow at night",
+        "Very",
+        "Tags off Miami and southeast Florida"
+       ],
+       [
+        "Best months, north Florida",
+        "Fairly",
+        "About 6,900 commercial sets off here and south Georgia, 1992 to 2005. Only 758 were off Florida itself."
+       ],
+       [
+        "Best months, Keys and southeast",
+        "Somewhat",
+        "Clear in the 1990s, weaker after"
+       ],
+       [
+        "Best depth, Gulf",
+        "Fairly",
+        "Strong pattern, but most deep sets were after tuna"
+       ],
+       [
+        "Best depth, Atlantic",
+        "Only a little",
+        "Catch hardly changed with depth. Captains agree on 1,200 to 1,800 ft."
+       ],
+       [
+        "Humps and holes",
+        "Captains say so",
+        "Steep bottom showed no clear gain in the boat records, but their positions are rough"
+       ],
+       [
+        "Exact spots off Jacksonville",
+        "We don't know",
+        "No public record names them"
+       ]
+      ]
+     },
+     "src": [
+      "log",
+      "lerner",
+      "uw"
+     ]
+    },
+    {
+     "p": "**We tested the map.** We set it on catches from 1992 to 1998, then checked it on 1999 to 2005. The old swordfish layer did no better than guessing. The new one keeps you out of the deep Gulf and has the right months off north Florida. At picking one patch over another inside the good band it is still little better than guessing, in the Gulf and the Atlantic. Temperature breaks could not be tested this way.",
+     "src": [
+      "log"
+     ]
+    },
+    {
+     "p": "The test used commercial night lines, not rod and reel by day."
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "Rules",
+   "short": "Rules",
+   "blocks": [
+    {
+     "p": "Your boat needs a federal HMS permit to fish for swordfish. Report every one you land to NOAA within 24 hours of getting back.",
+     "src": [
+      "hms",
+      "hmsrep"
+     ]
+    },
+    {
+     "rules": [
+      "swordfish"
+     ]
+    },
+    {
+     "fwc": "Check the rules before you go."
+    }
+   ]
+  }
+ ]
+}

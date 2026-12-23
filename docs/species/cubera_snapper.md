@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Deep wrecks and ledges. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- The app: Sticks close to bottom structure such as sunken ships, ledges, coral reef and concrete rubble and bridge spans; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+
+### Depth
+
+- The app: best in 30-180 ft, found in 0-400 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Jun-Jul. SE, KEYS: Spawning season. Groups form in the week before the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+- Aug. SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+- Aug-Oct. SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
+- **Still missing:** SE Nov-May; KEYS Sep-May.
+
+### Spawning
+
+- The app: Jun-Oct. Deep shelf-edge reef: about 200 ft off Homestead in August-October (confirmed by survey, Binder 2021) and Riley's Hump in the Tortugas South no-take reserve (Munoz 2026); spawning 4-8 days after the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+
+## What it's looking for
+
+### Food
+
+- Fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+### Stays put or follows
+
+- Little tracking data. Gathers at spawning sites in summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+## What to look for
+
+### Signs to look for
+
+- Coral and rocky reef offshore for grown fish. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Cubera snapper lobster rig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Large live baits (lobster where legal, mullet, jacks). Lures: Vertical jigs, Bucktails. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- Heavy tackle near wrecks, ledges and bridges, mostly at night. Spawning sites are info only. ([Salt](https://www.saltwatersportsman.com/how-to-catch-cuber-snapper) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cubera_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -25,7 +112,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **KEYS / SE:** the core, with a summer bump. Weights are estimates [current_values].
 - **SW:** occasional. **NE / ECF / BIGBEND / PAN:** rare.
 - Recreational landings peak in Jul-Aug [gcoos_cub].
@@ -39,7 +126,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Around the June-July full moons, work Keys and SE reef-edge drop-offs and deep wrecks [gcoos_cub]. The depth is uncertain.
-
 
 ### Sources
 - [gcoos_cub] GCOOS RESTORE species profile: Cubera snapper. Exact URL not recorded; GCOOS profiles are under https://geo.gcoos.org/restore/species_profiles/ (academic_other; verified this round: no, round 1; its regulation text is unreliable)
@@ -96,24 +182,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 2/12 months; KEYS: peak Jun, Jul, Aug; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Fish: nothing else was in the 11 stomachs looked at (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- **What to look for:**
-  - Coral and rocky reef offshore for grown fish. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Jun, Jul: SE, KEYS: Spawning season. Groups form in the week before the full moon. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
-  - Aug: SE, KEYS: Anglers land the most in July and August. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)
-  - Aug, Sep, Oct: SE: A survey found a spawning gathering at about 200 ft off Homestead. ([Binder 2021](https://doi.org/10.3389/fmars.2021.671477) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 

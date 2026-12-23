@@ -2,6 +2,109 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+
+### Depth
+
+- The app: best in 5-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
+- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
+
+### Water temperature
+
+- They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
+- The app: surface water best at 62.6-86 °F, found at 57.2-91.4 °F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Jun-Aug. NE, ECF: Spawning. Captains find the bite best on the days around the July and August full moons. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+- Jun-Aug: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+- Dec-Jan. KEYS: A captain finds many in the shallow backcountry. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
+- Sep. BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- May, Sep-Nov. KEYS: On reefs at every depth: survey divers saw them on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
+- Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+- **Still missing:** NE Sep-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Sep-May; BIGBEND Oct-May; PAN Sep-May.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Crabs, small fish and shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Crabs, shrimp and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
+
+### Stays put or follows
+
+- The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+
+### Bait and lures
+
+- Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+
+### How to fish it
+
+- NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
+- Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+
+### Best light, tide and moon
+
+- SW: At night, after about an hour of chum, for the big ones. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- ECF: Around the July and August full moons, during the summer spawn. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
+
+### Bigger fish
+
+- ECF: Fish the June to August spawn. Off Daytona, grown ones still top 10 lb. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
+- NE: Big ones show in June and July. In December and January, look around 130 ft. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B; [Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gray_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,7 +130,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence. Unsourced.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **KEYS / SE / SW:** year-round core (estimate [current_values]).
 - **NE / BIGBEND / PAN:** range edge, with a strong winter drop. That fits the Gulf coast being more cold-stressed [trotter2025] and adults being rare north of Florida [hare2012].
 - **KEYS:** Western Dry Rocks, about 10 mi SW of Key West, is a tagged spawning site for gray snapper, along with mutton snapper and permit [morley2021].
@@ -41,7 +144,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - After a hard freeze, check deeper water and the Atlantic side before shallow Gulf flats [trotter2025].
 - In summer, big adults are on offshore reefs and wrecks. Western Dry Rocks has a seasonal closure (check FWC) [morley2021].
-
 
 ### Sources
 - [hare2012] Hare JA, Wuenschel MJ, Kimball ME. 2012. Projecting range limits with coupled thermal tolerance-climate change models: gray snapper along the U.S. East Coast. PLoS ONE 7(12):e52294. https://doi.org/10.1371/journal.pone.0052294 (peer_reviewed; verified this round: yes)
@@ -99,35 +201,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 | 0.2 |
 
 NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Crabs, shrimp and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
-- **What to look for:**
-  - Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- **How to catch it:**
-  - NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
-  - BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C; [Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-  - Jan, Dec: KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
-- **Best time:**
-  - SW: At night, after about an hour of chum, for the big ones. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-  - ECF: Around the July and August full moons, during the summer spawn. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
-- **Bigger ones:**
-  - ECF: Fish the June to August spawn. Off Daytona, grown ones still top 10 lb. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
-  - NE: Big ones show in June and July. In December and January, look around 130 ft. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B; [Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Jun, Jul, Aug: NE, ECF: Spawning. Captains find the bite best on the days around the July and August full moons. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
-  - Jun, Jul, Aug: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
-  - Jan, Dec: KEYS: A captain finds many in the shallow backcountry. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
-  - Sep: BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-  - May, Sep, Oct, Nov: KEYS: On reefs at every depth: survey divers saw them on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:**
-  - They stop growing below about 63°F. ([Hare 2012](https://doi.org/10.1371/journal.pone.0052294) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

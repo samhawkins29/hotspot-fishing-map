@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Schools tight to coral heads, ledges and rocky reef by day; spots near mapped reef score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+
+### Depth
+
+- The app: best in 10-60 ft, found in 3-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. KEYS: Reefs at every depth: survey divers saw them on 30-51% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Inside 40 ft: survey divers saw them on 46% of dives there and under 10% past 60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Not known. Little is known about reproduction; eggs are pelagic and the larval stage lasts about 15 days (flmnh_frenchgrunt). ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+
+## What it's looking for
+
+### Food
+
+- Small crabs, shrimp, worms and clams, taken at night on sand and grass. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Schools under ledges and around coral by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Small pieces of shrimp, Squid strips. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+
+### How to fish it
+
+- Small hooks on shallow reefs and ledges; mostly caught while fishing for snapper. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/french_grunt.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +105,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Range reaches South Carolina and the northern Gulf [flmnh_frenchgrunt], but in Florida it is mainly a Keys reef fish.
 - Listed in Biscayne creel angler preferences but not counted separately; unidentified grunts were 7.3% of landings [bnp_creel].
 - Frequently seen on FKNMS reef surveys [noaa_fknms_reeffish, not verified this round].
@@ -37,22 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Expect them on almost any shallow Keys reef. Small hooks and small baits are needed.
 - Night feeding means the sand and grass edges of reefs are worth fishing at dusk (inference from [flmnh_frenchgrunt]).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 64 / opt 74-86 / max 90 (estimate, low confidence).
-- Depth ft: min 3 / opt 10-60 / max 200 (medium).
-- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck.
-- Spawning months: unknown.
-- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
-  - NE 0,0,0,0,0,0,0,0,0,0,0,0
-  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
-  - SE 0.5,0.5,0.5,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.5
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
-  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
-- Regulatory: not prohibited (status only).
 
 ### Sources
 - [flmnh_frenchgrunt] Florida Museum of Natural History, Discover Fishes: French grunt (Haemulon flavolineatum) species profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum (academic_other; verified this round: yes)
@@ -103,22 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Small crabs, shrimp, worms and clams, taken at night on sand and grass. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
-- **What to look for:**
-  - Schools under ledges and around coral by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Reefs at every depth: survey divers saw them on 30-51% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Inside 40 ft: survey divers saw them on 46% of dives there and under 10% past 60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

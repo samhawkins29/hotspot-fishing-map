@@ -170,19 +170,20 @@
     "rooker2012"
    ],
    "depth": [
-    "lerner2013"
+    "noaa_longline_log"
    ],
    "season": [
-    "lerner2013",
-    "hms_closures"
+    "noaa_longline_log",
+    "davis2017"
    ],
    "front": [
-    "rooker2012"
+    "noaa_longline_log"
    ],
    "slope": [
-    "lerner2013"
+    "hms_closures"
    ],
    "spawning": [
+    "taylor1992",
     "rooker2012"
    ]
   },

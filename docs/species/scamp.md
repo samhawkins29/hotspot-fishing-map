@@ -2,6 +2,97 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Shelf-edge ledges and high relief, most in about 130-260 ft. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- The app: Sticks close to ledges, hard bottom, rock piles, wrecks and deep artificial reefs; spots near mapped structure score higher. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+
+### Depth
+
+- The app: best in 130-280 ft, found in 40-620 ft; NE best in 160-330 ft, found in 50-620 ft; ECF best in 160-330 ft, found in 50-620 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+
+### Water temperature
+
+- Grown fish are recorded in bottom water of about 57-82°F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+- The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
+
+### Where it is by month and area
+
+- May. NE, ECF, SE: Peak spawning, about 130-215 ft, at the base of steep ledges. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+- Mar-May. SW, BIGBEND, PAN: Spawning, about 200-330 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+- Apr, Jun-Sep. NE, ECF: The shelf edge. Survey traps caught almost none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Jun-Apr; KEYS all year; SW Jun-Feb; BIGBEND Jun-Feb; PAN Jun-Feb.
+
+### Spawning
+
+- The app: Mar-Jun. Peak May at ~52 +/- 13 m at Sebastian Pinnacles, Jacksonville Scarp and St. Augustine Scarp (Atlantic season Apr-Aug); Gulf late Feb-early Jun on complex shelf-edge bottom at 60-100 m (NE Gulf shelf edge 50-120 m). Atlantic peak in May on high-relief shelf-edge ridges at 48-51 m (Farmer 2017). ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [USGS](https://pubs.usgs.gov/publication/70034342) B)
+
+## What it's looking for
+
+### Food
+
+- Mostly fish, some squid and crabs. Seen hunting tomtates and scad under jacks. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- Mostly fish. (Matheson 1986 A)
+- Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+
+### Stays put or follows
+
+- Lives on its ledge, but takes bait that jacks drive down to it. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+
+## What to look for
+
+### Signs to look for
+
+- Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Shelf-edge ledges and deep wrecks; vertical jigs work. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/scamp.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -26,7 +117,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence for surface fronts.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **NE / ECF:** shelf-edge scarps and pinnacles are known spawning sites [safmc_spawn].
 - **PAN / BIGBEND / SW:** widely distributed on the Gulf shelf, especially off Florida [gsmfc_scamp]. Pensacola winter scamp at 450-700 ft is an angler report, not evidence [grouper_evidence].
 - **SE / KEYS:** fewer fish (estimate [current_values]).
@@ -42,7 +133,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Target ledges and high relief at about 130-260 ft. In spring, the shelf-edge scarps hold spawners [gsmfc_scamp, safmc_spawn]. Check protected-area rules.
-
 
 ### Sources
 - [gsmfc_scamp] GSMFC. Gulf of Mexico habitat tables: Scamp. https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf (agency; verified this round: yes)
@@ -103,27 +193,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Mostly fish. (Matheson 1986 A)
-  - Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
-- **What to look for:**
-  - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- **How to catch it:**
-  - Sep, Oct, Nov: PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - May: NE, ECF, SE: Peak spawning, about 130-215 ft, at the base of steep ledges. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
-  - Mar, Apr, May: SW, BIGBEND, PAN: Spawning, about 200-330 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
-  - Apr, Jun, Jul, Aug, Sep: NE, ECF: The shelf edge. Survey traps caught almost none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Water temperature:**
-  - Grown fish are recorded in bottom water of about 57-82°F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 1.0, structure 0.8, front 0, chlorophyll 0, slope 1.0.
 

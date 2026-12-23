@@ -2,6 +2,106 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Often feeds around concrete rubble and bridge spans and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+
+### Depth
+
+- The app: best in 3-25 ft, found in 0-120 ft. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
+
+### Water temperature
+
+- They follow 79°F water north in spring and south in fall. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+- The app: surface water best at 71.6-87.8 °F, found at 60.8-95 °F. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+
+### Where it is by month and area
+
+- Jan-Mar. SE, KEYS: Winter home, from Fort Lauderdale to the Keys and Everglades. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+- Apr. KEYS: Gathering in Florida Bay and the Keys. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+- May. KEYS: A captain uses pinfish at Key West and blue crabs at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- May. SW: A captain finds them from Boca Grande to Sanibel in 10-30 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Apr, Jun-Jul. SW: Boca Grande Pass. FWC crews saw countless fish from April to July. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
+- Sep. SW: A captain catches them at the Tampa Bay bridges on cut crab. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Jul-Aug. NE: A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B; [Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
+- Sep. NE: Still prime, a captain says. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
+- Jun-Jul. PAN: A captain says they come through now. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
+- **Still missing:** NE Oct-Jun; ECF all year; SE Apr-Dec; KEYS Jun-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+
+### Spawning
+
+- The app: Apr-Jul. Continental slope at about 330-650 ft (100-200 m) south of the Keys in the Straits of Florida and about 125 mi (200 km) west of Boca Grande; at night around new and full moons. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
+
+## What it's looking for
+
+### Food
+
+- In passes they school thick: small fish near the top, big fish near the bottom. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Tarpon live-bait rig, Bucktail jig. Rods: Heavy spinning, Fly rod (optional). ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, Feb. KEYS: Big tarpon on 10-in soft plastics, 20-30 braid, 40-50 fluoro. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, SW: 8000 spinner, 40 lb braid, 7 ft MH. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
+
+### Bait and lures
+
+- Bait: Live crabs, mullet, pinfish, threadfins. Lures: Jigs, Swimbaits. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### How to fish it
+
+- Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
+- Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### Best light, tide and moon
+
+- Tip, Jun-Aug. SW: Summer juvenile tarpon: before 10 a.m. or at night. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, SW: Revive tarpon by moving water over gills. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/tarpon/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tarpon.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -13,7 +113,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - No depth-use figures were found in the part of the tagging paper that was read [luo2019]. The app's 0-120 ft band (best 3-25 ft) is an estimate.
 - Boca Grande Pass, 2004: schools over 30 ft thick on the sounder, small fish near the surface and big fish near the bottom [fwc_bg2004].
 
-### Water temperature (luo2019 unless noted; 292 satellite tags, 2001-2018)
+### Water temperature
+Luo2019 unless noted; 292 satellite tags, 2001-2018.
+
 - Nov-Apr: most fish in 68-79°F (20-26°C). May-Oct: mostly above 79°F.
 - Monthly means 72.5°F (22.5°C) in Dec-Jan to 85.1°F (29.5°C) in Aug. Overall 58.8-95°F (14.9-35°C); 99% of records above 68°F.
 - 29% (Dec) and 36% (Jan) of time at 61-68°F (16-20°C).
@@ -42,7 +144,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Track water temperature: in the north, fish show up once nearshore water passes about 79°F [luo2019].
 - Sharks killed 27.8% of tagged fish after release [luo2019]; at Boca Grande all confirmed release deaths were sharks, inside the pass, within 20 min [fwc_bg2004]. Keep fights short and move away from sharks.
 - Release status: tarpon are catch-and-release in Florida except with a special harvest tag (not re-verified this round; check FWC).
-
 
 ### Sources
 - [luo2019] Luo J, Ault JS, Ungar BT, et al. 2019 (issue 2020). Migrations and movements of Atlantic tarpon revealed by two decades of satellite tagging. Fish and Fisheries 21(2):290-318. https://repository.library.noaa.gov/view/noaa/53934 (peer_reviewed; verified this round: yes)
@@ -96,30 +197,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0 | 0 |
 
 NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: peak Apr, May, Jun, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun; shown 12/12 months; SW: peak Apr, May, Jun, Jul; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - In passes they school thick: small fish near the top, big fish near the bottom. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
-- **What to look for:**
-  - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jan, Feb, Mar: SE, KEYS: Winter home, from Fort Lauderdale to the Keys and Everglades. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
-  - Apr: KEYS: Gathering in Florida Bay and the Keys. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
-  - May: KEYS: A captain uses pinfish at Key West and blue crabs at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-  - May: SW: A captain finds them from Boca Grande to Sanibel in 10-30 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-  - Apr, Jun, Jul: SW: Boca Grande Pass. FWC crews saw countless fish from April to July. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
-  - Sep: SW: A captain catches them at the Tampa Bay bridges on cut crab. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Jul, Aug: NE: A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B; [Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
-  - Sep: NE: Still prime, a captain says. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
-  - Jun, Jul: PAN: A captain says they come through now. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
-- **Water temperature:**
-  - They follow 79°F water north in spring and south in fall. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.9, chlorophyll 0, slope 0.
 

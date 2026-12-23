@@ -2,6 +2,95 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 600-6000 ft, found in 300-25000 ft. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+
+### Water temperature
+
+- In the Gulf, longline boats had them on 70 to 79% of sets when and where the surface averaged above 80°F, 57 to 64% at 72-80°F and 32% below that. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- The app: Gathers on the edges of warm eddies and current edges (Loop Current, Gulf Stream), where bait gets trapped. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A; [Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- Sep-Oct. ECF: Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jul-Sep. PAN: Longline boats far out in the Gulf had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Aug-Nov. SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Still missing:** NE all year; ECF Nov-Aug; SE all year; KEYS all year; PAN Oct-Jun.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+
+### Bait and lures
+
+- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+
+### How to fish it
+
+- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowfin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +113,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Yellowfin rode Loop Current and eddy edges [luo2015].
 - Every term changed catch by less than 10% per standard deviation: yellowfin are broadly spread and hard to predict from the surface [teo_block2010].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - PAN: the app gives a spring bump (Mar-May 0.6); the Gulf model data are from Mar-Jun [teo_block2010]. No Florida monthly data.
 - All other regions: flat low weights (0.2-0.35), estimates.
 
@@ -38,7 +127,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Deep water off the shelf is the one consistent signal [teo_block2010]. Eddies and Loop Current edges help [luo2015].
 - Do not rely on a surface temperature break alone.
 - Fish stay in the upper ~330 ft, so trolling and chunking depths need not go deep [hoolihan2014].
-
 
 ### Sources
 - [teo_block2010] Teo SLH, Block BA. 2010. Comparative influence of ocean conditions on yellowfin and Atlantic bluefin tuna catch from longlines in the Gulf of Mexico. PLoS ONE 5(5):e10756. doi:10.1371/journal.pone.0010756; https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/ (peer_reviewed; verified this round: yes, with back-check corrections)
@@ -91,24 +179,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.6 | 0.6 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.3 |
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
-  - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Sep, Oct: ECF: Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jul, Aug, Sep: PAN: Longline boats far out in the Gulf had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Aug, Sep, Oct, Nov: SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Water temperature:**
-  - In the Gulf, longline boats had them on 70 to 79% of sets when and where the surface averaged above 80°F, 57 to 64% at 72-80°F and 32% below that. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0.95, chlorophyll 0, slope 0.9.
 

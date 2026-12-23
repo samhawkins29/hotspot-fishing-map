@@ -2,6 +2,97 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 5-40 ft, found in 0-150 ft. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+
+### Water temperature
+
+- Usually caught in about 70-81°F water. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+- The app: surface water best at 70-84.2 °F, found at 64.4-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Dec-Feb. SE, KEYS: Winter grounds off south Florida. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
+- Nov-Jan. KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Jun-Aug. PAN, BIGBEND: Summer grounds along the northern Gulf coast. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
+- May-Sep. SW, BIGBEND, PAN: Spawning season on the shallow shelf, in water above 77°F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+- **Still missing:** NE all year; ECF all year; SE Mar-Nov; KEYS Mar-Oct; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+
+### Spawning
+
+- The app: Apr-Sep. Shallow inner shelf (< 50 m) in the eastern Gulf, above 25 C. Atlantic: inner shelf off Florida July-September (starts in April off the Carolinas). ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+- Tip, Mar-Apr. PAN: Spanish: Coho Killer spoon with 1/4-1/2 oz ahead, 20-lb fluoro. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+- Tip, Aug. PAN: Kastmaster spoon in the Navarre surf for Spanish and hardtails in August. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
+- Tip, Aug-Oct. SW: Spanish: troll small Drone or Clark spoons on 40-lb mono or wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+
+### Bait and lures
+
+- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+
+### How to fish it
+
+- Tip: With a charter captain he flatlined live baits and slow-trolled three more behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/spanish-mackerel/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/spanish_mackerel.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +113,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No front study. Bait schools are the practical cue [coastal_prior].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE/KEYS: wintering grounds off south Florida [sutherland1980] (745 tagged, 44 recaptured; the authors call the evidence "fragmentary").
 - PAN/BIGBEND: summer grounds along the northern Gulf coast, with a return south in fall [sutherland1980].
 - ECF: spring and fall runs in the app (Mar-Apr, Nov-Dec 1.0). SA-wide MRIP data suggest December is slightly too high [coastal_prior].
@@ -37,7 +128,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Track the ~70 °F line in spring and fall; fish move with it [sutherland1980, gsmfc_ssm].
 - Look for bait at beaches, piers and inlets rather than a set depth.
-
 
 ### Sources
 - [sutherland1980] Sutherland DF, Fable WA. 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Tech Memo NMFS-SEFC-12. https://repository.library.noaa.gov/view/noaa/5385 (agency; verified this round: yes)
@@ -91,23 +181,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.3 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 12/12 months; SW: peak Mar, Apr, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jan, Feb, Dec: SE, KEYS: Winter grounds off south Florida. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
-  - Jan, Nov, Dec: KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-  - Jun, Jul, Aug: PAN, BIGBEND: Summer grounds along the northern Gulf coast. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
-  - May, Jun, Jul, Aug, Sep: SW, BIGBEND, PAN: Spawning season on the shallow shelf, in water above 77°F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
-- **Water temperature:**
-  - Usually caught in about 70-81°F water. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 

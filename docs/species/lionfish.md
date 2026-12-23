@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 40-300 ft, found in 3-1000 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Kimball 2004](https://doi.org/10.3354/meps283269) A)
+
+### Water temperature
+
+- They stop eating at about 61°F and die near 50°F. ([Kimball 2004](https://doi.org/10.3354/meps283269) A)
+- The app: surface water best at 72-86 °F, found at 61-90 °F. ([Kimball 2004](https://doi.org/10.3354/meps283269) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. SE, KEYS: Past 60 ft: survey divers saw them on 15-24% of dives there and 2% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Small reef fish on natural reef. On artificial reefs, also small bottom fish, jacks, scads, shrimp and crabs. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Artificial reefs. In the northern Gulf they held about 30 times more lionfish than natural reef. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/lionfish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/lionfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +108,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Year-round in all regions [kimball2004]. Slightly lower winter weights in NE, BIGBEND and PAN, where inshore bottom water can approach the 61 °F feeding limit (estimate).
 - Occasionally inshore in SE and KEYS canals and bays (estimate).
 
@@ -37,22 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Artificial reefs and wrecks are the best bet for numbers [dahl2014]. Spearing is a common removal method.
 - Venomous spines: handle with care. Ciguatera risk is reported as low but not zero (unsourced).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore (occasionally inshore in SE/KEYS).
-- SST °F: lethal_min 50.0 / min 61.0 [kimball2004] / opt 72-86 / max 90 (upper values are estimates). Lower bound: high confidence.
-- Depth ft: min 3 / opt 40-300 / max 1,000 (medium).
-- Structure: reef_modules, concrete, vessel, metal, charted_wreck, wellhead, ledge, rock, hardbottom_polygon, coral_reef, patch_reef, obstruction.
-- Spawning months 1-12.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.6,0.6,0.6,0.7,0.8,0.9,0.9,0.9,0.9,0.8,0.7,0.6
-  - ECF 0.8,0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.8
-  - SE 0.9 all months
-  - KEYS 0.9 all months
-  - SW 0.8,0.8,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.8
-  - BIGBEND 0.6,0.6,0.6,0.7,0.8,0.8,0.8,0.8,0.8,0.8,0.7,0.6
-  - PAN 0.7,0.7,0.7,0.8,0.9,0.9,0.9,0.9,0.9,0.9,0.8,0.7
-- Regulatory: invasive, harvest encouraged (FWC promotes removal). Not re-checked this round [backcheck2026].
 
 ### Sources
 - [kimball2004] Kimball ME, Miller JM, Whitfield PE, Hare JA. 2004. Thermal tolerance and potential distribution of invasive lionfish (Pterois volitans/miles complex) on the east coast of the United States. Mar Ecol Prog Ser 283:269-278. https://doi.org/10.3354/meps283269. (peer_reviewed; verified this round: yes)
@@ -104,22 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.7 | 0.7 | 0.7 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.7 |
 
 NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Small reef fish on natural reef. On artificial reefs, also small bottom fish, jacks, scads, shrimp and crabs. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
-- **What to look for:**
-  - Artificial reefs. In the northern Gulf they held about 30 times more lionfish than natural reef. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE, KEYS: Past 60 ft: survey divers saw them on 15-24% of dives there and 2% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:**
-  - They stop eating at about 61°F and die near 50°F. ([Kimball 2004](https://doi.org/10.3354/meps283269) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
 

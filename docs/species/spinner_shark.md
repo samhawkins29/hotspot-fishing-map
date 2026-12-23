@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Mainly bait fish, plus rays, squid and octopus. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Saltier water, inshore and offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Shark cut-bait rig. Rods: Shark outfit. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Bait and lures
+
+- Bait: Fresh cut mullet, ladyfish, bonito or jack. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### How to fish it
+
+- FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/spinner_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +103,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Higher-salinity (clearer) water preferred [fwc_spinner].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Highly migratory in the northern Gulf and along the Atlantic coast from Florida to North Carolina [fwc_spinner].
 - SE/ECF: winter presence alongside blacktips is from memory only (unverified); the Kajiura blacktip abstract does not mention spinners [coastal_evidence].
 - SW, BIGBEND, PAN, NE: Apr-Oct in the app (estimate). KEYS: low, flat (estimate).
@@ -35,7 +117,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Treat the SE winter surf-zone pattern as a guess borrowed from blacktips.
 - Regulatory: spinners are not among the prohibited sharks named in this round's files; check FWC shark rules.
-
 
 ### Sources
 - [fwc_spinner] FWC spinner shark profile. https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/ (agency; verified this round: no, read 2026-12-17)
@@ -84,20 +165,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 
 NE: peak none; shown 7/12 months; ECF: peak none; shown 5/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Mainly bait fish, plus rays, squid and octopus. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
-- **What to look for:**
-  - Saltier water, inshore and offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0.8, chlorophyll 0, slope 0.
 

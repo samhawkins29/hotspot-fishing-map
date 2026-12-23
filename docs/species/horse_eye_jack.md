@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 10-120 ft, found in 3-460 ft. ([FishBase](https://fishbase.net.br/summary/1935) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- The app: Not documented in Florida; eggs float in open water (fishbase_horseeye). ([FishBase](https://fishbase.net.br/summary/1935) C)
+
+## What it's looking for
+
+### Food
+
+- Fish, shrimp and other small animals. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Schools near offshore reefs, mostly inside 66 ft. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/horse_eye_jack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - In SE Florida recreational landings [sefcri_tm550, from the regional research file, not re-read].
 - Common in SE and Keys; occasional in ECF (inlets and wrecks around Sebastian-Fort Pierce); rare elsewhere (regional list, estimate).
 
@@ -35,22 +117,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Bridges and inlets at night with live bait or lures; wrecks and reef edges by day (angler knowledge).
 - Often mistaken for crevalle jack: horse-eye has a less steep head and a yellow tail [fwc_horseeye].
-
-### What the app uses (new entry this round)
-- Group: coastal_pelagic. Zones: inshore, nearshore, offshore.
-- SST °F: min 68 / opt 74-86 / max 90 (low confidence; estimate).
-- Depth ft: min 3 / opt 10-120 / max 460 (low).
-- Structure: shipwreck, charted_wreck, vessel, concrete, reef_modules, metal, coral_reef, patch_reef, ledge, obstruction.
-- Spawning months unknown.
-- Season weights (Jan-Dec; estimates):
-  - NE 0,0,0,0.05,0.1,0.2,0.2,0.2,0.2,0.1,0.05,0
-  - ECF 0.3,0.3,0.3,0.4,0.5,0.6,0.7,0.7,0.7,0.6,0.4,0.3
-  - SE 0.8,0.8,0.8,0.9,1,1,1,1,1,0.9,0.9,0.8
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.2,0.2,0.2,0.2,0.2,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0.05,0.1,0.1,0.1,0.1,0.1,0.05,0,0
-  - PAN 0,0,0,0.05,0.1,0.1,0.1,0.1,0.1,0.05,0,0
-- Regulatory: none flagged.
 
 ### Sources
 - [fwc_horseeye] FWC species profile: horse-eye jack (Caranx latus). https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack. (agency; verified this round: yes)
@@ -101,20 +167,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0 | 0 |
 
 NE: not shown; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Fish, shrimp and other small animals. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
-- **What to look for:**
-  - Schools near offshore reefs, mostly inside 66 ft. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack) A; [FishBase](https://fishbase.net.br/summary/1935) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.55, structure 0, front 0, chlorophyll 0, slope 0.
 

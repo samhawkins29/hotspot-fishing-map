@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Sits on open sand and shell near reefs and wrecks, so structure helps only a little. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+
+### Depth
+
+- The app: best in 20-120 ft, found in 3-260 ft; NE best in 20-105 ft, found in 3-180 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Sep. NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+- Apr. NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Mar-Sep. Over 60% of females were ready in every month from May to September, at 55-155 ft (Sedberry 2006). Spring start from flmnh_sandperch. Each fish is both male and female at once. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+
+## What it's looking for
+
+### Food
+
+- Shrimp, crabs, amphipods and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Sand and shell near a wreck, reef or channel, not tight on it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/sand_perch.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common off Florida; range NC to Uruguay incl. the Gulf [flmnh_sandperch].
 - Catches patchy in shallow water of the SE US trap survey; below long-term mean in 2024 [serfs_trends2025].
 
@@ -36,22 +120,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Expect them on open sand around any reef or wreck, so structure counts less than depth.
 - Popular bait for grouper, snapper and sharks [flmnh_sandperch]; scored as a catch.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: inshore, nearshore, offshore.
-- SST °F: min 54 / opt 64-84 / max 90 (low confidence).
-- Depth ft: min 3 / opt 20-120 / max 260 (medium).
-- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck.
-- Spawning months 3,4,5,6,7.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.6,0.6,0.7,0.8,0.9,1,1,1,0.9,0.9,0.8,0.6
-  - ECF 0.7,0.7,0.8,0.9,1,1,1,1,1,0.9,0.8,0.7
-  - SE 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - KEYS 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - SW 0.8,0.8,0.9,1,1,1,1,1,1,1,0.9,0.8
-  - BIGBEND 0.7,0.7,0.8,0.9,1,1,1,1,1,0.9,0.8,0.7
-  - PAN 0.6,0.6,0.7,0.9,1,1,1,1,1,0.9,0.7,0.6
-- Regulatory: none flagged (not checked on FWC pages this round).
 
 ### Sources
 - [flmnh_sandperch] Florida Museum of Natural History. Discover Fishes: Sand perch, Diplectrum formosum. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/. (academic_other; verified this round: yes)
@@ -103,22 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Shrimp, crabs, amphipods and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
-- **What to look for:**
-  - Sand and shell near a wreck, reef or channel, not tight on it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep: NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-  - Apr: NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 
