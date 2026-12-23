@@ -117,6 +117,19 @@ _REEF = {
 }
 for _sid, _txt in _REEF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
+# Gulf reef fish round, 2026-12-23: tools/gulf_reef_2026_12/ and docs/FOOD-WEB.md ("Gulf cameras").
+_GULF = {
+    "red_snapper": "Big Bend best 90-250 -> 150-300 ft, Southwest 110-280 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Why: cameras saw them on about 20% of Big Bend stations past 200 ft against 3-5% in 80-150 ft; a commercial catch study puts the west Florida peak at about 200-330 ft.",
+    "vermilion_snapper": "Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.",
+    "lane_snapper": "Big Bend score now uses NOAA reef camera catches: rank 0.49 -> 0.91 at hidden stations, on only 32 sightings.",
+    "red_grouper": "Panhandle, Big Bend and Southwest scores now use NOAA reef camera catches. Rank at hidden stations 0.66 -> 0.81, 0.58 -> 0.66, 0.48 -> 0.64.",
+    "gag": "Panhandle and Big Bend scores now use NOAA reef camera catches. Rank at hidden stations 0.52 -> 0.60 and 0.48 -> 0.60.",
+    "golden_tilefish": "Gulf best 490-950 -> 680-1,250 ft. Why: NOAA longlines off Gulf Florida (1995-2013, from the BP oil spill damage case) caught them on 4-7% of sets in 400-600 ft and most sets past 700 ft in 2004-2013.",
+    "yellowedge_grouper": "Gulf best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: same longlines, 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.",
+    "blueline_tilefish": "Gulf best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: same longlines, almost none shallower than 400 ft; thin evidence (36 catches).",
+}
+for _sid, _txt in _GULF.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "open", _txt))
 # Survey catches in the score, 2026-12-23: docs/FOOD-WEB.md, dev/survey-history-check.mjs.
 _SURVEY = {
     "red_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.",

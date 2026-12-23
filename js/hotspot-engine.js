@@ -225,7 +225,7 @@ export function classOf(C, score) {
 // v2 structure types score like their closest rated type (chart notes are also down-weighted by confidence)
 const TYPE_ALIAS = {
   mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef',
-  charted_coral_bottom: 'patch_reef',
+  charted_coral_bottom: 'patch_reef', survey_reef_exact: 'survey_hardbottom_station',
   charted_rock_bottom: 'rock', charted_hard_bottom: 'unverified_reef_site',
 };
 
@@ -665,7 +665,7 @@ function surveyText(sp, r) {
   const hits = v.fish[sp.id] || 0, usual = v.usual[sp.id], good = v.effect > 0;
   // the score fades catches with distance; don't quote a count that points the other way
   if (good !== hits / v.visits > usual) return wider;
-  const [who, unit] = v.area.kind === 'trap' ? ['survey traps', 'sets'] : ['survey divers', 'dives'];
+  const [who, unit] = { trap: ['survey traps', 'sets'], camera: ['NOAA reef cameras', 'drops'] }[v.area.kind] || ['survey divers', 'dives'];
   const verb = v.area.kind === 'trap' ? 'caught' : 'saw';
   const share = usual >= 0.01 ? `${Math.round(usual * 100)}%` : 'under 1%';
   return { good, text: `${who} within ${SURVEY_CARD_NM} nm ${verb} ${sizedFish(v.area.kind, sp.id)} on ${hits} of ${v.visits} ${unit} (${v.area.years.join('-')}), against a usual ${share}` };

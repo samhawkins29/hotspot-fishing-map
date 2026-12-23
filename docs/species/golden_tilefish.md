@@ -58,6 +58,9 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 250 / 490-950 / 1500; confidence high |
+| Depth in PAN | 300 / 680-1250 / 1600 |
+| Depth in BIGBEND | 300 / 680-1250 / 1600 |
+| Depth in SW | 300 / 680-1250 / 1600 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 1 |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
@@ -106,11 +109,12 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 
 **Caveats:** Depth comes from a study off east-central Florida; regions are best guesses. The map can't tell mud from rock, so it scores depth only.
 
-**Rules-file sources:** [able1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus); [noaa_goldentile](https://www.fisheries.noaa.gov/species/golden-tilefish); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md)
+**Rules-file sources:** [able1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus); [noaa_goldentile](https://www.fisheries.noaa.gov/species/golden-tilefish); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [nrda_longline](https://www.fisheries.noaa.gov/inport/item/29562)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Gulf best 490-950 -> 680-1,250 ft. Why: NOAA longlines off Gulf Florida (1995-2013, from the BP oil spill damage case) caught them on 4-7% of sets in 400-600 ft and most sets past 700 ft in 2004-2013.
 
 ## Where the data lives
 

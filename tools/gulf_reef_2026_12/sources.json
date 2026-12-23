@@ -1,0 +1,6 @@
+[
+ {"id": "gulf_atlas_occurrence", "citation": "NOAA SEFSC. Gulf of Mexico Data Atlas: occurrence of red, vermilion and lane snapper, gag and red grouper in SEAMAP reef fish camera (1995-2017) and NMFS bottom longline (2001-2018) surveys.", "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Occurrence_of_Red_Snapper_in_the_Gulf_of_Mexico_2019/FeatureServer", "type": "agency"},
+ {"id": "sedar45_rd10", "citation": "SEDAR45-RD10. Modeling the spatial distribution of commercially important reef fishes on the West Florida Shelf.", "url": "https://sedarweb.org/documents/sedar45-rd10-modeling-the-spatial-distribution-of-commercially-important-reef-fishes-on-the-west-florida-shelf/", "type": "agency"},
+ {"id": "sedar31_dw28", "citation": "SEDAR31-DW28. Red snapper findings from the NMFS Panama City Laboratory trap and camera survey, 2004-2011.", "url": "https://sedarweb.org/documents/s31dw28-red-snapper-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2011/", "type": "agency"},
+ {"id": "nrda_longline", "citation": "NOAA NMFS Mississippi Laboratories. Bottom longline survey data provided to the Deepwater Horizon Natural Resource Damage Assessment, 1995-2013 (NCEI Accession 0147683).", "url": "https://www.fisheries.noaa.gov/inport/item/29562", "type": "agency"}
+]

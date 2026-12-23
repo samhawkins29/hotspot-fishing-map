@@ -81,9 +81,33 @@ of theirs.
   tomtate east-central, and mutton, yellowtail, goliath, almaco and lionfish in the southeast.
 - **Too few catches to test:** gag and amberjack everywhere; red, black and scamp grouper off NE and east-central Florida.
 - Older Keys dives (1994-2013) are not used: that file splits each dive over two rows and sizes fish differently.
-- The Gulf has no station-level public data we can reach, so Gulf scores did not change.
+- The Gulf uses NOAA camera stations, tested another way because they have no dates: see "Gulf cameras" below.
 - Survey positions are rounded (traps about half a mile). Traps count any size; divers only good-sized snappers, red and
   black grouper, hogfish and gray triggerfish (sizes in `read_ncrmp.py`, not legal limits).
+
+### Gulf cameras (2026-12-23)
+
+The Panhandle, Big Bend and southwest Florida scores now use 3,717 SEAMAP reef fish camera stations (1995-2017) from NOAA's
+Gulf of Mexico Data Atlas. They list only red, vermilion and lane snapper, gag and red grouper, with no date or depth per
+station. `node dev/gulf-stations-check.mjs` hides a fifth of the stations at a time and scores them from the rest.
+
+| Area | Fish | Rank, habitat only | Rank, with cameras | 6 nm hidden | Best fifth before | Best fifth after | Average |
+|---|---|---|---|---|---|---|---|
+| Panhandle | Red snapper | 0.58 | 0.68 | 0.52 | 30% | 44% | 28% |
+| Panhandle | Vermilion snapper | 0.50 | 0.64 | 0.48 | 24% | 33% | 25% |
+| Panhandle | Red grouper | 0.66 | 0.81 | 0.72 | 17% | 37% | 14% |
+| Panhandle | Gag | 0.52 | 0.60 | 0.50 | 14% | 19% | 11% |
+| Big Bend | Red snapper | 0.59 | 0.66 | 0.58 | 4% | 15% | 8% |
+| Big Bend | Vermilion snapper | 0.47 | 0.59 | 0.44 | 5% | 25% | 14% |
+| Big Bend | Lane snapper | 0.49 | 0.91 | 0.66 | 2% | 16% | 3% |
+| Big Bend | Red grouper | 0.58 | 0.66 | 0.60 | 50% | 47% | 43% |
+| Big Bend | Gag | 0.48 | 0.60 | 0.52 | 5% | 8% | 5% |
+| Southwest | Red grouper | 0.48 | 0.64 | 0.49 | 21% | 36% | 20% |
+
+Same story as the Atlantic: the gain (0.14 on average) is on reefs a camera has been near, and falls to 0.015 in water no
+camera has been within 6 nm of, where five of the ten get slightly worse. Red snapper have spread in the eastern Gulf since the
+early years of this survey, so it likely understates them. Southwest red and vermilion snapper got worse with the cameras and
+do not use them. New depth ranges for the Gulf and their evidence: `tools/gulf_reef_2026_12/README.md`.
 
 ## The food web: `data/food-web.json`
 
@@ -112,6 +136,7 @@ the Caribbean or the Carolinas. Wahoo stomachs are all from North Carolina.
 
 ```
 python3 -I tools/food_web_2026_12/read_ncrmp.py FOLDER   # diver counts 2014-2024 -> dev/reef-survey/ncrmp.json.gz
+python3 -I tools/gulf_reef_2026_12/build_stations.py     # Gulf cameras -> dev/reef-survey/gulf-stations.json.gz
 node tools/food_web_2026_12/build_survey.mjs             # -> data/reef-survey.json
-node dev/survey-history-check.mjs && node dev/food-web-check.mjs
+node dev/survey-history-check.mjs && node dev/gulf-stations-check.mjs && node dev/food-web-check.mjs
 ```

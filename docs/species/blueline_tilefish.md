@@ -58,6 +58,9 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 98 / 250-700 / 774; confidence high |
+| Depth in PAN | 98 / 400-900 / 1300 |
+| Depth in BIGBEND | 98 / 400-900 / 1300 |
+| Depth in SW | 98 / 400-900 / 1300 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 0.55, struct 0.15, slope 0.3 |
 | Structure | prefers ledge, rock, hardbottom_polygon, charted_wreck, survey_hardbottom_station; reach 0.75 nm |
@@ -109,12 +112,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 **Caveats:** Depth comes from NOAA; regions are best guesses.
 
-**Rules-file sources:** [noaa_bluelinetile](https://www.fisheries.noaa.gov/species/blueline-tilefish)
+**Rules-file sources:** [noaa_bluelinetile](https://www.fisheries.noaa.gov/species/blueline-tilefish); [nrda_longline](https://www.fisheries.noaa.gov/inport/item/29562)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.6, 'struct': 0.3} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.15, 'slope': 0.3}; slope set
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Gulf best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: same longlines, almost none shallower than 400 ft; thin evidence (36 catches).
 
 ## Where the data lives
 
