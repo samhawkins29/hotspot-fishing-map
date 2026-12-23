@@ -129,7 +129,7 @@ _GULF = {
     "blueline_tilefish": "Southwest best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: NOAA longlines (BP oil spill damage case), nearly all catches in 400-900 ft; thin evidence (31 catches).",
 }
 for _sid, _txt in _GULF.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "merged", _txt))
 # Survey catches in the score, 2026-12-23: docs/FOOD-WEB.md, dev/survey-history-check.mjs.
 _SURVEY = {
     "red_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.",

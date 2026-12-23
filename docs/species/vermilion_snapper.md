@@ -126,7 +126,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
 
 ## Where the data lives
 

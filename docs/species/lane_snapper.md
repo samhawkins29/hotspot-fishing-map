@@ -121,7 +121,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-21 [#75](https://github.com/samhawkins29/hotspot-fishing-map/pull/75) **(PR open, not live yet)**: SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 20-130 -> 60-130 ft. Why: diver counts of fish over 20 cm; held-back rank 0.54 -> 0.60.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: East-central 0.66 -> 0.76; Southeast 0.49 -> 0.70; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
-- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Big Bend score now uses NOAA reef camera catches: rank 0.49 -> 0.91 at hidden stations, on only 32 sightings.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend score now uses NOAA reef camera catches: rank 0.49 -> 0.91 at hidden stations, on only 32 sightings.
 
 ## Where the data lives
 
