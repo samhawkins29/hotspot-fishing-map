@@ -58,6 +58,7 @@ export const MAP_THEME = {
 
   'hardbottom-line': { 'line-color': T('#4e342e', '#c8a99a', '#3e2723') },
   'reefzones-line': { 'line-color': T('#ad1457', '#ff6fa8', '#880e4f') },
+  'oldgrounds-label': { 'text-color': T('#4a148c', '#e1bee7', '#000000'), 'text-halo-color': T('#ffffff', '#0d1418', '#ffffff') },
   'contours-casing': { 'line-color': T('#ffffff', '#0d1418', '#ffffff') },
 
   'structures-circle': {

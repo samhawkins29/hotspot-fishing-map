@@ -169,7 +169,8 @@ looks right to an angler (offshore pelagics on breaks and the shelf edge, reef f
 - Slow months now show (season weight, 2026-12-21). Season values of 0.4-0.6 that really mean "rare here" (e.g. Atlantic
   red grouper, Gulf-side mutton snapper) should be lowered under 0.4 after a back-check, or they light up wide areas.
 - Mahi December weight; NE wahoo summer weight; offshore weighting is still under review.
-- Hard bottom polygons and the Jacksonville Ledge in structure scoring.
+- The Jacksonville Ledge in structure scoring. (Mapped reef and hard bottom areas are in since 2026-12-23: docs/ASSESSMENT-PAPERS.md.)
+- Natural bottom off Panama City: no free map found, and scores there are a coin flip against headboat stops.
 - Validation against real catch data: done for reef fish off NE and east-central Florida (April-September) and in the Keys.
   Gulf side only coarsely, against camera counts per 10-minute square. Not done for southeast Florida, winter, gag, amberjack or any trolled or inshore fish. Red snapper spots off east Florida
   still rank no better than a coin flip by depth; something other than depth has to separate them.

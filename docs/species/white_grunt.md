@@ -136,6 +136,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.47 -> 0.52. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.47 -> 0.43 (worse).
 
 ## Where the data lives
 

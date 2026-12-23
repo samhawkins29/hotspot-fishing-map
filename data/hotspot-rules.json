@@ -11478,10 +11478,13 @@
    "forage": [],
    "spawning": {
     "months": [
-     3,
-     4
+     11,
+     12,
+     1,
+     2,
+     3
     ],
-    "where": "Outer-shelf live bottom (rocky outcrops, ledges); pairs spawn rather than forming aggregations; peak Mar-Apr.",
+    "where": "Outer-shelf live bottom (rocky outcrops, ledges) at 85-190 ft; pairs spawn rather than forming aggregations. Peak November to February: 88% of females were ready in January, 3% by April (Sedberry 2006).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -11524,7 +11527,8 @@
     "crosscheck_r1",
     "safmc2018rp",
     "seamapsa_serfs",
-    "bacheler2016"
+    "bacheler2016",
+    "sedberry2006"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -12284,11 +12288,14 @@
    "forage": [],
    "spawning": {
     "months": [
+     4,
+     5,
      6,
      7,
-     8
+     8,
+     9
     ],
-    "where": "Spawning females at 175-223 m on the upper slope (South Atlantic); peak predicted July.",
+    "where": "Upper slope at about 615-990 ft off the Carolinas (Sedberry 2006); 575-730 ft in the council's summary. Mostly May to August, when up to 31% of females were ready.",
     "protected_sites_note": "Deepwater MPAs exist; check current rules."
    },
    "techniques": [
@@ -12334,7 +12341,8 @@
    "caveats": "Only spawning depth is documented; other depths and seasons are best guesses. There is almost no mapped structure this deep, so the map scores depth only.",
    "sources": [
     "safmc_spawning",
-    "seamapsa_serfs"
+    "seamapsa_serfs",
+    "sedberry2006"
    ],
    "slope": {
     "weight": 0.28,
@@ -17144,12 +17152,11 @@
    ],
    "spawning": {
     "months": [
-     1,
-     2,
      3,
-     4
+     5,
+     6
     ],
-    "where": "Placeholder: no Florida study. Caribbean and Gulf reports of roughly Jan-Apr (unverified).",
+    "where": "Only 5 spawning females have been checked off the Southeast, in March, May and June at 120-175 ft (Sedberry 2006). Thin evidence; no Florida study.",
     "protected_sites_note": "Spawning-season closures apply; check current rules."
    },
    "techniques": [
@@ -17187,7 +17194,8 @@
     "heemstra1993",
     "fwc_regs",
     "backcheck2026",
-    "rvc_keys"
+    "rvc_keys",
+    "sedberry2006"
    ],
    "regulatory_note": "Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one.",
    "depth_ft_by_region": {
@@ -22839,12 +22847,14 @@
    ],
    "spawning": {
     "months": [
+     10,
+     11,
      1,
      2,
      3,
      4
     ],
-    "where": "Offshore in early spring, first at age 2-3 (safmc_banksb). Exact months and Gulf timing not confirmed.",
+    "where": "Peak February to April at 90-185 ft off South Carolina, some from October (Sedberry 2006). Florida timing not studied.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -22881,7 +22891,8 @@
    "sources": [
     "safmc_banksb",
     "serfs_trends2025",
-    "seamapsa_serfs"
+    "seamapsa_serfs",
+    "sedberry2006"
    ],
    "depth_ft_by_region": {
     "ECF": {
@@ -25083,12 +25094,13 @@
    ],
    "spawning": {
     "months": [
-     2,
      3,
      4,
-     5
+     5,
+     6,
+     7
     ],
-    "where": "Ripe females seen February-April with an April peak (burton2019). The abstract as read ties these ripe fish to the Florida Keys; Atlantic shelf timing likely similar but not confirmed.",
+    "where": "Peak April and May, when over half the females were ready, at 150-195 ft off the Carolinas and Georgia (Sedberry 2006). Ripe fish seen February-April off the Keys (burton2019).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -25125,7 +25137,8 @@
    "sources": [
     "fwc_knobbedporgy",
     "burton2019",
-    "serfs_trends2025"
+    "serfs_trends2025",
+    "sedberry2006"
    ]
   },
   {
@@ -26311,9 +26324,11 @@
      4,
      5,
      6,
-     7
+     7,
+     8,
+     9
     ],
-    "where": "Spawns all year with a peak in spring and early summer (flmnh_sandperch). Each fish is both male and female at once. FLMNH places spawning mostly in deep shelf water of 328-656 ft, which seems deep for a fish caught mostly shallower; treat with caution.",
+    "where": "Over 60% of females were ready in every month from May to September, at 55-155 ft (Sedberry 2006). Spring start from flmnh_sandperch. Each fish is both male and female at once.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -26350,7 +26365,8 @@
    "sources": [
     "flmnh_sandperch",
     "serfs_trends2025",
-    "seamapsa_serfs"
+    "seamapsa_serfs",
+    "sedberry2006"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -27343,12 +27359,12 @@
    ],
    "spawning": {
     "months": [
-     3,
      4,
      5,
-     6
+     6,
+     7
     ],
-    "where": "Off the Carolinas to Cape Canaveral, spawning is mainly in April-May on the shelf (manooch1982). Gulf timing not studied here.",
+    "where": "Middle and outer shelf reefs at 50-175 ft. Sources differ on the start: mainly April-May off the Carolinas to Cape Canaveral (manooch1982), or May to July with none ready in April (Sedberry 2006). Gulf timing not studied here.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -27387,7 +27403,8 @@
     "fishbase_tomtate",
     "serfs_trends2025",
     "darcy1983",
-    "seamapsa_serfs"
+    "seamapsa_serfs",
+    "sedberry2006"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -31347,6 +31364,12 @@
    "citation": "NOAA NMFS Mississippi Laboratories. Bottom longline survey data provided to the Deepwater Horizon Natural Resource Damage Assessment, 1995-2013 (NCEI Accession 0147683).",
    "url": "https://www.fisheries.noaa.gov/inport/item/29562",
    "type": "agency"
+  },
+  {
+   "id": "sedberry2006",
+   "citation": "Sedberry et al. 2006, Spawning locations for Atlantic reef fishes off the southeastern U.S., Proc. Gulf and Caribbean Fisheries Institute 57:463-514 (SEDAR24-RD37)",
+   "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/",
+   "type": "peer-reviewed"
   }
  ],
  "science_round": "2026-12-18",

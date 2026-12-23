@@ -140,7 +140,7 @@ ok('cap: 0.2 -> 0.7, 0.06 -> 0.7, 1.4375 -> 1.3, 1.15 stays, 0 stays 0 (gate)',
   globalThis.onmessage = null;
   await import('../js/hotspot-worker.js');
   const send = (m) => { last = null; globalThis.onmessage({ data: m }); if (last?.type === 'error') throw new Error(last.message); return last; };
-  const S = packStructures(JSON.parse(readFileSync(new URL('data/structures.json', root))));
+  const S = packStructures(JSON.parse(readFileSync(new URL('data/structures.json', root))), JSON.parse(readFileSync(new URL('data/reef-fill.json', root))));
   const dh = JSON.parse(readFileSync(new URL('data/depth.json', root)));
   const db = readFileSync(new URL('data/depth.bin', root));
   const dd = new Uint16Array(dh.width * dh.height);

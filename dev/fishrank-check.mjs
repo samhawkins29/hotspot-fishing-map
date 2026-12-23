@@ -22,7 +22,7 @@ globalThis.postMessage = (m) => { last = m; };
 globalThis.onmessage = null;
 await import('../js/hotspot-worker.js');
 const send = (m) => { last = null; globalThis.onmessage({ data: m }); if (last?.type === 'error') throw new Error(last.message); return last; };
-const rules = json('data/hotspot-rules.json'), C = compileRules(rules), S = packStructures(json('data/structures.json'));
+const rules = json('data/hotspot-rules.json'), C = compileRules(rules), S = packStructures(json('data/structures.json'), json('data/reef-fill.json'));
 const dh = json('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);

@@ -78,7 +78,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Mar, Apr |
+| Spawning | Jan, Feb, Mar, Apr, Oct, Nov |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -124,12 +124,13 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** Depth and habitat come from the SAFMC species page; SERFS trap catches are fairly even in shallow water but sparse in the far south (serfs_trends2025), and abundance is far below its long-term mean. Spawning months are a guess from 'early spring'. Often mistaken for black sea bass. No temperature data. Seasons are estimates.
 
-**Rules-file sources:** [safmc_banksb](https://safmc.net/species/sea-bass-bank/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
+**Rules-file sources:** [safmc_banksb](https://safmc.net/species/sea-bass-bank/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.40 -> 0.86. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 1-4 -> October-November and January-April (peak February to April). Why: Sedberry 2006.
 
 ## Where the data lives
 

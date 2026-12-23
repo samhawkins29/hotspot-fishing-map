@@ -77,6 +77,9 @@ regulated areas. 20,096 hard bottom polygons. Survey station positions are round
 rounded. `tools/exact_reefs_2026_12/add_exact_reefs.py` matched it to the catches on FWC's server and added 884
 `survey_reef_exact` points from the Georgia line to St. Lucie Inlet. 715 list what was caught (2016, 2017, 2019, 2021 and 2022 catches are published), 96 had no reef fish in a published set, and 73 have no published catch. They replaced 457 of the 486 rounded points.
 
+**1963 fishing grounds (2026-12-23).** `data/old-grounds.json`: 187 grounds from Moe 1963, a Florida State Board of Conservation report (sedarweb.org, SEDAR28-RD05), typed by hand
+in `tools/old_grounds_1963/`. Map layer only, not scored. **Reef fill:** `data/reef-fill.json`, points spread over the FWC reef and hard bottom map for scoring. Both: [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md).
+
 **Looked at, not used in the app (2026-12-23).** NOAA AIS boat tracks (`noaaocm.blob.core.windows.net/ais/csv2/`) show where
 headboats stop; used only as a group to test scores, never to publish a captain's spots. The Jacksonville Offshore Sport Fishing Club reef list is
 copyrighted, so it was only compared with FWC's list. Headboat logbooks are confidential by boat. Red snapper court rulings (*Slash Creek v. Raimondo* 2025,

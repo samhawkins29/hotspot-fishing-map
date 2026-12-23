@@ -64,6 +64,9 @@ Best fifth = catch rate in the app's best fifth of sites.
 | Hogfish | Keys | 170 | 0.35 | 0.54 | 5% | 18% | 14% | 0.37 |
 | Scamp | Keys | 18 | 0.65 | 0.73 | 2% | 4% | 1% | 0.67 |
 
+**Update, 2026-12-23:** mapped reefs now fill in the habitat score (docs/ASSESSMENT-PAPERS.md), so the southeast and Keys numbers moved. Now 42 fish and areas use survey catches,
+all get better, by 0.14 on average (0.05 with the block hidden, 7 of 42 worse). Red hind, rock hind and queen triggerfish in the southeast and jolthead porgy in the Keys came out: habitat alone does as well or better. The table above and the text below are from the first test.
+
 All 46 fish and areas that use it got better, by 0.13 in rank on average. The settings (1 nm, 5 visits, 0.75) were picked on
 earlier years.
 

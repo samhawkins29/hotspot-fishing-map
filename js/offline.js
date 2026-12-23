@@ -29,7 +29,7 @@ const MAX_TILES = 8000;
 const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
-const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
+const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json'];
 const SAT_BASE = 'data/sat/';

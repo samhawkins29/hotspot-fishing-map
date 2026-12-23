@@ -97,7 +97,7 @@ globalThis.postMessage = (m) => { last = m; };
 globalThis.onmessage = null;
 await import('../js/hotspot-worker.js');
 const send = (m) => { last = null; globalThis.onmessage({ data: m }); if (last?.type === 'error') throw new Error(last.message); return last; };
-const S = packStructures(J('data/structures.json'));
+const S = packStructures(J('data/structures.json'), J('data/reef-fill.json'));
 const dh = J('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);

@@ -76,7 +76,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.4, struct 0.45 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven; reach 0.75 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Feb, Mar, Apr, May |
+| Spawning | Mar, Apr, May, Jun, Jul |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -122,11 +122,11 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** No depth numbers found this round; the depth range is an estimate built from the SERFS note that catches are in deeper water (survey covers about 46-360 ft). Spawning comes from a study abstract only. The study's Keys samples hint the fish may be more common in the Keys than the 'rare' tier says. No temperature data. Seasons are estimates.
 
-**Rules-file sources:** [fwc_knobbedporgy](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/); [burton2019](https://repository.library.noaa.gov/view/noaa/51777); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf)
+**Rules-file sources:** [fwc_knobbedporgy](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/); [burton2019](https://repository.library.noaa.gov/view/noaa/51777); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
 
 ## Where the data lives
 

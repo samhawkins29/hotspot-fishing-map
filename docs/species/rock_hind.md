@@ -81,7 +81,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers rock, ledge, hardbottom_polygon, coral_reef, patch_reef, reef_modules; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Jan, Feb, Mar, Apr |
+| Spawning | Mar, May, Jun |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -129,13 +129,14 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 
 **Rules note:** Shallow-water grouper seasonal spawning closures apply to this species in Atlantic state and federal waters, including Monroe County state waters; check current FWC and NOAA Fisheries rules before keeping one.
 
-**Rules-file sources:** `heemstra1993`; [fwc_regs](https://myfwc.com/fishing/saltwater/recreational/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md); [rvc_keys](https://obis-open-data.s3.amazonaws.com/index.html)
+**Rules-file sources:** `heemstra1993`; [fwc_regs](https://myfwc.com/fishing/saltwater/recreational/); [backcheck2026](file:///mnt/project-files/hotspots/science/BACKCHECK.md); [rvc_keys](https://obis-open-data.s3.amazonaws.com/index.html); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.52 -> 0.69. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Southeast 0.53 -> 0.64, better than with survey catches, so it no longer uses them there. Spawning months 1-4 (a placeholder) -> March, May, June, from 5 fish (Sedberry 2006).
 
 ## Where the data lives
 
