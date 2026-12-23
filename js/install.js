@@ -129,8 +129,8 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
       <h3>Install the app</h3>
       ${done
         ? `<p class="off-done" role="status">Installed ✓ ${justInstalled || (relatedInstalled && !standaloneMQ?.matches) ? 'Open it from its icon on your home screen or Start menu.' : 'You\'re using the installed app.'}</p>`
-        : `<p class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait. Already installed? Open it from its icon instead of the browser.</p>`}
-      ${canTap ? '<button type="button" class="off-btn off-btn-go" data-inst-go>📲 Install on this device</button><p class="small muted">One tap. Your browser asks you to confirm.</p>' : ''}
+        : `<help-note class="small muted">Installed, the app opens from its own icon, full screen, and keeps its saved maps for no-signal days. It's free and has no app store wait. Already installed? Open it from its icon instead of the browser.</help-note>`}
+      ${canTap ? '<button type="button" class="off-btn off-btn-go" data-inst-go>📲 Install on this device</button><help-note class="small muted">One tap. Your browser asks you to confirm.</help-note>' : ''}
       ${wrongBrowser ? `<p class="warn">This browser can't install apps here. Open this page in ${device === 'ios' ? '<b>Safari</b>' : '<b>Chrome</b> or <b>Edge</b>'} and try again.</p>` : ''}
       ${note ? `<p class="warn" role="status">${esc(note)}</p>` : ''}
       ${!done && mine ? `<h4>${esc(STEPS[mine].title)}</h4>${stepsHTML(mine)}` : ''}

@@ -56,6 +56,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/TIDES.md](docs/TIDES.md) | Tides and solunar table: NOAA tide times, how solunar times are worked out, how weak the evidence is |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
+| [docs/HELP-NOTES.md](docs/HELP-NOTES.md) | Helpful notes: the Settings switch, the "!" button, how to write a note, what must never be hidden |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/CURRENTS.md](docs/CURRENTS.md) | Currents and Sea surface height layers: NOAA RTOFS model, how close it is to radar and satellite readings, sources for the notes |
 | [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
@@ -78,7 +79,7 @@ js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud ga
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
-           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), tidetable.js + solunar.js (Tools > Tides and solunar)
+           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Tools > Tides and solunar)
 css/       app.css, panel.css, route.css, satellite.css, tides.css
 data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell), reef-fill.json (built, mapped reef points for scoring), old-grounds.json (built, 1963 grounds layer), food-web.json (hand-kept), inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-premium.json (premium parts, sizes, brands) + rig-sizing.json (swivel/crimp charts from the Rig Book) + rig-knots.json (how-to-tie drawings from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
@@ -113,6 +114,7 @@ node dev/rig-premium-check.mjs                  # premium version of every rig: 
 node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, Refresh button (Playwright)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)
+node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)
 node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)

@@ -115,7 +115,7 @@ function syncSwitch() {
   const hint = slot.querySelector('.theme-hint');
   if (hint) {
     const base = getBaseTheme();
-    hint.textContent = auto && base === 'day' && t === 'night' && readOverride()?.theme !== 'night' ? 'Night look until sunrise (Auto Night).'
+    hint.note = auto && base === 'day' && t === 'night' && readOverride()?.theme !== 'night' ? 'Night look until sunrise (Auto Night).'
       : auto && base === 'sun' ? `${HINTS[t]} Auto Night leaves Sunlight alone.` : HINTS[t];
   }
 }
@@ -126,11 +126,11 @@ export function mountThemeSwitch(el = document.getElementById('theme-slot')) {
   slot = el;
   el.innerHTML = `<div class="theme-switch">
       <span class="theme-switch-label" id="theme-label">Look</span>
+      <help-note class="theme-hint"></help-note>
       <div class="theme-seg" role="radiogroup" aria-labelledby="theme-label">
         ${THEMES.map((t) => `<button type="button" role="radio" data-theme-id="${t.id}">${t.icon}<span>${t.label}</span></button>`).join('')}
       </div>
-      <button type="button" id="btn-autolook" class="tm-item theme-auto" aria-pressed="${autoNightOn()}"><span class="tm-ico">🌙</span><span class="tm-txt">Auto Night after sunset<small>Back to Day at sunrise. Never changes Sunlight.</small></span></button>
-      <p class="theme-hint"></p>
+      <button type="button" id="btn-autolook" class="tm-item theme-auto" aria-pressed="${autoNightOn()}"><span class="tm-ico">🌙</span><span class="tm-txt">Auto Night after sunset<help-note>Back to Day at sunrise. Never changes Sunlight.</help-note></span></button>
     </div>`;
   el.querySelectorAll('[data-theme-id]').forEach((b) => b.addEventListener('click', () => pickTheme(b.dataset.themeId)));
   el.querySelector('#btn-autolook').addEventListener('click', () => setAutoNight(!autoNightOn()));

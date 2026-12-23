@@ -83,14 +83,15 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
-      <p class="small muted vw-intro">Best bets first, from the season and today's water. A long run counts against a fish.</p>
+      <help-note class="small muted vw-intro">Best bets first, from the season and today's water. A long run counts against a fish.</help-note>
       <label class="fk-from"><span>Leaving from</span><select data-fk-from>
         <option value="">Nearest: ${esc(short(auto))}</option>
         ${INLETS.map((i) => `<option value="${esc(i.id)}"${from === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
       </select></label>
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
-      <p class="small muted rp-foot">${img ? `${esc(img)} ` : ''}Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite, and it leaves out wind and seas: check Tools &gt; Today. Runs are rough distances by water. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
+      <help-note class="small muted rp-foot">Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite. Runs are rough distances by water.</help-note>
+      <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Tools &gt; Today. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = scroll;
   }
 

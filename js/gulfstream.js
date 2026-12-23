@@ -122,7 +122,7 @@ export function initGulfStream(map, opts = {}) {
     const src = [];
     if (state.info?.sst_time) src.push(`water temp ${esc(fmtTime(state.info.sst_time, true))}`);
     if (state.info?.time) src.push(`currents ${esc(fmtTime(state.info.time, false))}`);
-    h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}. The stream shifts a few miles a day. Display only: it does not change hot spot scores.</p>`;
+    h += `<p class="small muted">From NOAA satellite ${src.join(' and ')}.</p><help-note class="small muted">The stream shifts a few miles a day. Display only: it does not change hot spot scores.</help-note>`;
     const ageD = state.info?.time ? (Date.now() - Date.parse(state.info.time)) / 864e5 : 0;
     // NOAA's blended currents normally run 2-3 days behind, so only call it out of date past 4 days
     if (ageD > 4) h += `<p class="small"><strong>Older than usual:</strong> the newest NOAA current map is ${Math.round(ageD)} days old (it normally runs 2-3 days behind). The stream may have moved several miles since.</p>`;
