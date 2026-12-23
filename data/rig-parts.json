@@ -403,6 +403,7 @@
    "src": ["fwc_basics"]
   },
   "named": [
+   { "match": "small crimped loop", "name": "Small crimped loop (titanium)", "what": "A tiny crimp sleeve that closes a small loop of titanium wire around the eye.", "why": "Slimmer than a knot, and the small loop lets the hook swing so the bait swims freely. A haywire twist does not hold in titanium.", "src": ["fsf_kings_ti"] },
    { "match": "bimini", "name": "Bimini twist",
      "what": "A long doubled loop held by a row of twists.",
      "why": "Keeps nearly full line strength and gives a double line to tie the leader to.", "src": ["fs_kite"] },

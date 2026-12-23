@@ -2350,6 +2350,129 @@
    ],
    "default_size": "one"
   },
+  "kingfish_titanium": {
+   "name": "Tournament titanium kingfish rig (Capt. Mike Genoun)",
+   "kind": "live",
+   "parts": [
+    "30 lb mono main line (he uses Diamond), doubled for about 6 ft with a Bimini twist or your favorite double-line knot",
+    "6-8 ft of 40 lb fluorocarbon (he uses Diamond Presentation)",
+    "Tiny black barrel swivel (shown in the video, size not given)",
+    "18-24 in of titanium wire, 45 lb (35 lb at the lightest)",
+    "7/0 VMC live-bait hook for the nose",
+    "Short titanium stinger, 3-6 in behind the nose hook (the video only says short; the length is from Florida Sport Fishing's article on the same rig)",
+    "No. 2 VMC 4X treble",
+    "Tiny crimp sleeves for the titanium (#1 in the article)"
+   ],
+   "steps": [
+    "Double about 6 ft of the main line, then join the fluorocarbon to it with a small, slim Albright knot.",
+    "Tie the fluorocarbon to the tiny swivel.",
+    "Crimp the titanium with small loops, no knots: one on the swivel, one on the 7/0. Run the tag end back into the sleeve so three strands sit in it.",
+    "Crimp the short stinger to the 7/0's eye, and the treble to the other end of it.",
+    "Pin the 7/0 in the bait's nose and one point of the treble in the back half of its back. Stay with a 4X treble: big kings often hang on that small hook alone.",
+    "Skip floats and sinkers. Extra hardware drags on the bait and tires it out.",
+    "Blackfin tuna show up? Cut the wire rig off at the end of the fluorocarbon and tie on a 6/0 live-bait hook."
+   ],
+   "when": "Kite and flat-line live baits for big kings (and wahoo). He fishes it on a 15-30 lb rod with a size 50 conventional reel.",
+   "basis": "sourced",
+   "sources": [
+    "fsftv_genoun_kings",
+    "fsf_kings"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "30 lb"
+     },
+     {
+      "type": "bimini-loop",
+      "label": "Double line",
+      "length": "about 6 ft"
+     },
+     {
+      "type": "fluoro",
+      "label": "Fluorocarbon leader",
+      "size": "40 lb",
+      "length": "6-8 ft"
+     },
+     {
+      "type": "swivel",
+      "label": "Tiny black barrel swivel",
+      "size": "Rated above 45 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "wire",
+      "label": "Titanium wire leader",
+      "size": "45 lb (35 lb at the lightest)",
+      "length": "18-24 in"
+     },
+     {
+      "type": "hook",
+      "label": "VMC live-bait nose hook",
+      "size": "7/0"
+     },
+     {
+      "type": "wire",
+      "label": "Titanium stinger wire",
+      "size": "45 lb (35 lb at the lightest)",
+      "length": "3-6 in"
+     },
+     {
+      "type": "hook",
+      "label": "VMC treble stinger",
+      "size": "No. 2 4X"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait (stinger in the back half)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": "Bimini twist"
+     },
+     {
+      "type": "knot",
+      "name": "Small Albright knot"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop at the hook's eye",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "loop",
+      "name": "Stinger in the back"
+     }
+    ]
+   }
+  },
   "wahoo_live": {
    "name": "Live-bait wahoo rig",
    "kind": "live",
@@ -4953,6 +5076,7 @@
    ],
    "rigs": [
     "kingfish_stinger",
+    "kingfish_titanium",
     "drift_wire",
     "sabiki"
    ],
@@ -7996,6 +8120,18 @@
    "type": "magazine",
    "title": "Florida Sportsman: Rig baits for kingfish (one or more stingers)",
    "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932"
+  },
+  {
+   "id": "fsftv_genoun_kings",
+   "type": "magazine",
+   "title": "Florida Sport Fishing TV: Tournament tackle tips (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=y1yDHxn5QVE"
+  },
+  {
+   "id": "fsf_kings",
+   "type": "magazine",
+   "title": "Florida Sport Fishing: Snakes to smokers (titanium kingfish rig)",
+   "url": "https://floridasportfishing.com/snakes-smokers/"
   },
   {
    "id": "fsf_altman_wahoo",
