@@ -278,7 +278,7 @@ export async function initHotspots(map, opts = {}) {
     }).join('') + '</ul>';
     if (seen(REEF_BAIT)) h += `<p><strong>Food living on this reef:</strong> tomtates, a small grunt that grouper and snapper eat, ${trap ? 'caught on' : 'seen on'} ${near.fish[REEF_BAIT]} of ${near.visits} ${trap ? 'trap sets' : 'dives'}.</p>`;
     // today's model estimate says nothing about another month
-    if (bottom && today) h += `<p><strong>Bottom water now:</strong> about ${Math.round(bottom.f)} °F (NOAA model). ${esc(bottomBite(rows.map((r) => r.id)))}</p>`;
+    if (bottom && today) h += `<p><strong>Bottom water${bottom.old ? '' : ' now'}:</strong> about ${Math.round(bottom.f)} °F (NOAA model${bottom.old ? `, ${Math.round(bottom.ageH / 24)} days old` : ''}). ${esc(bottomBite(rows.map((r) => r.id)))}</p>`;
     const schools = schoolsNow(web, region, month, depth || rows[0].depth);
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';

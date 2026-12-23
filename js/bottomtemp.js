@@ -12,8 +12,6 @@ const STOPS = [[0, '#2b0a6b'], [0.15, '#1f3fbf'], [0.32, '#1aa3d9'], [0.48, '#2f
 const LUT = makeLUT(STOPS);
 // Bottom water off Canaveral dropped 7 to 11 F in 3 to 5 days in summer (Leming 1979), so an old estimate says little
 export const OLD_H = 72, HIDE_H = 168;
-/** Surface this much warmer than the model's bottom: real casts then read about 3 to 4 F colder than the model. */
-export const COLD_GAP_F = 5;
 
 /** File -> grid with the values as bytes (0 = none, else F = 30 + v / 4), or null when it isn't usable. */
 export function parseBottom(j) {
@@ -21,7 +19,8 @@ export function parseBottom(j) {
   if (!g || !j.data || !Number.isFinite(time)) return null;
   const s = atob(j.data);
   if (s.length !== g.width * g.height) return null;
-  return { ...g, time, data: Uint8Array.from(s, (c) => c.charCodeAt(0)) };
+  const bytes = (b) => Uint8Array.from(b, (c) => c.charCodeAt(0));
+  return { ...g, time, data: bytes(s), cold: j.cold ? bytes(atob(j.cold)) : null };
 }
 export const toF = (v) => 30 + v / 4;
 
@@ -29,7 +28,7 @@ export const toF = (v) => 30 + v / 4;
 export function bottomAt(grid, lon, lat, now = Date.now()) {
   if (!grid) return null;
   const i = cellIndex(grid, lon, lat), v = i < 0 ? 0 : grid.data[i], ageH = Math.max(0, (now - grid.time) / 3600000);
-  return v && ageH <= HIDE_H ? { f: toF(v), time: grid.time, ageH, old: ageH > OLD_H } : null;
+  return v && ageH <= HIDE_H ? { f: toF(v), time: grid.time, ageH, old: ageH > OLD_H, cold: !!((grid.cold?.[i >> 3] >> (7 - (i & 7))) & 1) } : null;
 }
 
 /** Color scale ends in whole F: the middle 96% of the map. */
@@ -42,13 +41,14 @@ export function bottomRange(grid) {
 
 const when = (t) => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric' });
 
-/** Tap card row and notes. `b` from bottomAt, `surfaceF` the satellite temperature there or null. -> { row, notes } */
-export function bottomHTML(b, surfaceF = null) {
+/** Tap card row and notes from bottomAt. -> { row, notes } */
+export function bottomHTML(b) {
   if (!b) return { row: '', notes: '' };
   const row = `<dt>Bottom temp</dt><dd>~${Math.round(b.f)} °F <span class="small muted">(NOAA model, ${when(b.time)})</span></dd>`;
   let notes = '';
   if (b.old) notes += `<p class="hs-small sst-warn">This bottom temp is ${Math.round(b.ageH / 24)} days old. Bottom water can change by 7 °F or more in under a week.</p>`;
-  if (surfaceF != null && surfaceF - b.f >= COLD_GAP_F) notes += '<p class="hs-small"><strong>Cold water on the bottom.</strong> On days like this off northeast Florida, thermometers read about 3 to 4 °F colder than the model.</p>';
+  // flagged by tools/fetch_bottom_temp.py, only where it was measured: northeast Florida, 40 to 200 ft
+  if (b.cold) notes += '<p class="hs-small"><strong>Cold water on the bottom.</strong> It is likely colder than this: on days like it, thermometers read about 3 °F below the model, often 2 to 5.</p>';
   return { row, notes };
 }
 
@@ -96,6 +96,8 @@ export function initBottomTemp(map, opts = {}) {
     })();
     return loading;
   }
+
+  setInterval(apply, 600000); // take it off the map when it gets too old while the app stays open
 
   return {
     refresh,

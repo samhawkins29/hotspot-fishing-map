@@ -20,6 +20,9 @@ BUCKET = "https://noaa-nws-rtofs-pds.s3.amazonaws.com"
 LEADS = {"n024": 0, "f006": 6, "f012": 12, "f018": 18, "f024": 24}
 ROWS, COLS = slice(299, 420), slice(141, 273)  # Florida in the US_east file; checked against its lat/lon on every read
 MIN_FT, MAX_FT = 40, 600  # shallower wasn't tested; deeper than reef fish, and the errors grow past the shelf edge
+# Cold bottom water: where the model's surface is this much warmer than its bottom, real casts read about 3 F colder than the
+# model. Measured only off northeast Florida in 40 to 200 ft (docs/BOTTOM-TEMP.md), so only flagged there.
+COLD_GAP_F, COLD_MAX_FT, COLD_SOUTH, COLD_WEST = 5, 200, 27.5, -81.7
 STEP = 2                  # every 2nd cell of the app's 1/120 degree depth grid
 FT = 0.3048
 
@@ -137,15 +140,17 @@ def depth_grid(root):
 
 
 def bottom_grid(m, h, dep):
-    """uint8 grid, row 0 = north: 0 = no value, else F = 30 + v / 4."""
+    """-> grid, values (uint8, row 0 = north: 0 = none, else F = 30 + v / 4), cold bottom water flags (0 / 1)."""
     d = dep[::STEP, ::STEP].astype("f8")
     lat = np.linspace(h["north"], h["south"], h["height"])[::STEP]
     lon = np.linspace(h["west"], h["east"], h["width"])[::STEP]
     lo, la = np.meshgrid(lon, lat)
     f = at_depth(m, la, lo, d * FT) * 1.8 + 32
+    top = at_depth(m, la, lo, 0 * d) * 1.8 + 32
     ok = (d >= MIN_FT) & (d <= MAX_FT) & np.isfinite(f)
     grid = dict(north=lat[0], south=lat[-1], west=lon[0], east=lon[-1], width=len(lon), height=len(lat))
-    return grid, np.where(ok, np.clip(np.round((np.nan_to_num(f) - 30) * 4), 1, 255), 0).astype("u1")
+    cold = ok & (d <= COLD_MAX_FT) & (la >= COLD_SOUTH) & (lo > COLD_WEST) & (np.nan_to_num(top - f) >= COLD_GAP_F)
+    return grid, np.where(ok, np.clip(np.round((np.nan_to_num(f) - 30) * 4), 1, 255), 0).astype("u1"), cold.astype("u1")
 
 
 def main():
@@ -161,18 +166,19 @@ def main():
     m = read_model(day, tag)
     if abs((m["time"] - valid).total_seconds()) > 3600:
         sys.exit(f"{tag} of {day:%Y-%m-%d} says {m['time']}, expected {valid}")
-    grid, v = bottom_grid(m, *depth_grid(a.data))
+    grid, v, cold = bottom_grid(m, *depth_grid(a.data))
     seen = v[v > 0]
     if len(seen) < 30000 or seen.min() < 20 or np.median(seen) < 60:  # under 35 F somewhere, or half under 45 F: not Florida
         sys.exit(f"values look wrong: {len(seen)} cells, {30 + seen.min() / 4 if len(seen) else '-'} F lowest")
     iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
     out = dict(source="NOAA/NCEP Global RTOFS ocean model", time=iso(valid), run=iso(day), generated=iso(now), min_ft=MIN_FT, max_ft=MAX_FT,
-               encoding="base64 uint8, row 0 = north: 0 none, else F = 30 + v / 4", grid=grid, data=base64.b64encode(v.tobytes()).decode())
+               encoding="base64 uint8, row 0 = north: 0 none, else F = 30 + v / 4; cold: 1 bit a cell, high bit first", grid=grid, data=base64.b64encode(v.tobytes()).decode(),
+               cold=base64.b64encode(np.packbits(cold).tobytes()).decode())
     os.makedirs(a.out, exist_ok=True)
     tmp = os.path.join(a.out, "bottom_latest.json.tmp")
     json.dump(out, open(tmp, "w"), separators=(",", ":"))
     os.replace(tmp, tmp[:-4])
-    print(f"bottom temp {tag} of {day:%Y-%m-%d}, valid {iso(valid)}: {len(seen)} cells, {30 + seen.min() / 4:.1f} to {30 + seen.max() / 4:.1f} F")
+    print(f"bottom temp {tag} of {day:%Y-%m-%d}, valid {iso(valid)}: {len(seen)} cells, {30 + seen.min() / 4:.1f} to {30 + seen.max() / 4:.1f} F, cold bottom water in {cold.sum()}")
 
 
 if __name__ == "__main__":

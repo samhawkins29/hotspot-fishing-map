@@ -16,7 +16,9 @@ const H = 3600e3;
 function file(ageH) {
   const g = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 101, height: 81 }, b = Buffer.alloc(g.width * g.height);
   for (let y = 0; y < g.height; y++) for (let x = 5; x < g.width; x++) b[y * g.width + x] = (60 + y / 4 - 30) * 4;
-  return JSON.stringify({ time: new Date(Date.now() - ageH * H).toISOString(), grid: g, data: b.toString('base64') });
+  const cold = Buffer.alloc(Math.ceil(b.length / 8)); // cold bottom water flagged everywhere north of 27.5 N
+  for (let k = 0; k < 40 * g.width; k++) cold[k >> 3] |= 128 >> (k & 7);
+  return JSON.stringify({ time: new Date(Date.now() - ageH * H).toISOString(), grid: g, data: b.toString('base64'), cold: cold.toString('base64') });
 }
 {
   const g = parseBottom(JSON.parse(file(5)));
@@ -28,8 +30,9 @@ function file(ageH) {
   ok(bottomAt(g, -80, 30, Date.now() + 170 * H) === null, 'over a week old is not shown');
   ok(parseBottom({ ...JSON.parse(file(1)), data: 'AAAA' }) === null && parseBottom({}) === null, 'a cut-off file is refused');
   const b = { f: 72.25, time: Date.now(), ageH: 1, old: false };
-  ok(/~72 °F/.test(bottomHTML(b).row) && /model/.test(bottomHTML(b).row) && !bottomHTML(b, 74).notes, 'the row says it is a model');
-  ok(/3 to 4 °F colder/.test(bottomHTML(b, 80).notes), 'a warm surface over cold bottom adds the "colder than this" note');
+  ok(/~72 °F/.test(bottomHTML(b).row) && /model/.test(bottomHTML(b).row) && !bottomHTML(b).notes, 'the row says it is a model');
+  ok(/likely colder/.test(bottomHTML({ ...b, cold: true }).notes), 'flagged cold water adds the "likely colder" note');
+  ok(bottomAt(g, -80, 30).cold && !bottomAt(g, -80, 25).cold, 'the cold flags line up with the grid');
   ok(/5 days old/.test(bottomHTML({ ...b, ageH: 120, old: true }).notes) && bottomHTML(null).row === '', 'an old one says so; none, no row');
   ok(/red snapper in warmer/.test(bottomBite(['red_snapper', 'gag', 'black_sea_bass'])) && bottomBite(['gag']) === '', 'only fish in the study are named');
 }
@@ -77,6 +80,12 @@ async function run(name, viewport) {
   await page.reload();
   await page.waitForFunction(() => window.hotspot?.bottomTemp?.at(-80.5, 30), null, { timeout: 20000 });
   await page.waitForFunction(() => window.hotspot.map.getLayer('bottom-temp'), null, { timeout: 20000 });
+  // with the surface temp off since the start, the tap card still has the cold water note
+  await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-80.5, 30], zoom: 9 }));
+  await page.mouse.click(viewport.width / 2 + 40, 250);
+  await page.waitForSelector('#info-sheet:not([hidden]) .kv');
+  if (!real) ok(/Cold water on the bottom/.test(await page.locator('#info-sheet').innerText()), `${name}: cold water note works with the surface temp off`);
+  await page.click('#info-sheet .close-btn');
   await page.click('#btn-layers');
   await box().uncheck();
   await page.waitForFunction(() => { const m = window.hotspot.map; return m.getLayer('sat-sst') && m.getLayoutProperty('sat-sst', 'visibility') !== 'none'; }, null, { timeout: 10000 }).catch(() => {});
@@ -85,6 +94,20 @@ async function run(name, viewport) {
   await sstBox().check();
   ok(await vis('sat-sst', true) && !(await vis('bottom-temp')) && !(await box().isChecked()), `${name}: turning the surface temp on turns it off`);
   await page.click('#layers-panel .close-btn');
+  // surface temp on, a view that turns it off, bottom temp on, view off: never both color layers
+  const before = await page.evaluate(() => localStorage.getItem('hotspot.views.active.v1'));
+  const reefView = async () => {
+    await page.click('#btn-views');
+    await page.locator('.vw-card:has-text("Bottom fish the reefs"), button:has-text("Bottom fish the reefs")').first().click();
+    await page.waitForFunction((b) => localStorage.getItem('hotspot.views.active.v1') !== b, before).catch(() => {});
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => document.querySelectorAll('.close-btn').forEach((b) => b.offsetParent && b.click()));
+  };
+  await reefView();
+  await page.click('#btn-layers'); await box().check(); await page.click('#layers-panel .close-btn');
+  const wasOn = await vis('bottom-temp', true);
+  await reefView();
+  ok(wasOn && await vis('sat-sst', true) && !(await vis('bottom-temp')), `${name}: turning a view off never leaves both on`);
   await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-80.6, 29.9], zoom: 10 }));
   await page.waitForTimeout(1500);
   const reef = await page.evaluate(() => { const m = window.hotspot.map; const f = m.queryRenderedFeatures({ layers: ['structures-circle'] }).find((x) => { const c = x.geometry.coordinates, p = m.project(c); return window.hotspot.bottomTemp.at(...c) && p.y > 150 && p.y < innerHeight * 0.6 && p.x > 150 && p.x < innerWidth - 100; }); if (!f) return null; const p = m.project(f.geometry.coordinates); return [p.x, p.y]; });
@@ -92,7 +115,7 @@ async function run(name, viewport) {
   await page.waitForSelector('#info-sheet:not([hidden]) .kv');
   const card = page.locator('#info-sheet');
   ok(/Bottom temp\s*~\d+ °F/.test(await card.innerText()), `${name}: the tap card has the bottom temp`);
-  if (!real) ok(/Cold water on the bottom/.test(await card.innerText()), `${name}: and the cold bottom note under 83 F surface`);
+  if (!real) ok(/Cold water on the bottom/.test(await card.innerText()), `${name}: and the cold bottom note`);
   await page.waitForSelector('#info-sheet .hs-reef', { timeout: 15000 }).catch(() => {});
   if (await page.locator('#info-sheet .hs-reef').count()) {
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}-tap.png` });

@@ -29,14 +29,15 @@ compared with what the app would have shown then, from a model run that started 
 | Gulf | 10 | 3.7 | 3.7 | 8.2 | 9.3 |
 
 - **It sees the summer cold water, but not all of it.** Aug 29, 2026: surface 83.5, bottom measured 72.6, model 75.5.
-- **When the surface is 5 °F or more above the model's bottom** (all the app can know), the real bottom in 40-200 ft was 3 to 4 °F
-  colder than the model (24 casts). The tap card says so.
-- **Weak spots:** nearly all casts are on one line off northeast Florida on 29 days. The Southeast, Keys and Gulf have 16
-  between them. Ten failed probes were left out (bottom over 2 °F warmer than the surface, or surface over 90.5 °F).
+- **Cold water note.** When the model's own surface is 5 °F or more above its bottom, casts in 40-200 ft read 3.5 °F colder than the
+  model on average, half of them 2.2 to 4.7 colder. That is only 21 casts on 6 days, all off northeast Florida, and in 200-600 ft it didn't
+  hold (0.8 °F). So the tap card says it only there: north of 27.5 N on the Atlantic side, 40 to 200 ft.
+- **Weak spots:** nearly all casts are on one line off northeast Florida, on 18 days. The Southeast, Keys and Gulf have 16
+  casts on 6 days between them. Ten failed probes were left out (bottom over 2 °F warmer than the surface, or surface over 90.5 °F).
 
 ## Why it isn't in the score
 
-`python tools/bottom_temp_2026_12/catch_test.py` predicts each year of survey trap catches off east Florida (2,774 sets, 2016-2022)
+`python tools/bottom_temp_2026_12/catch_test.py` predicts each year of survey trap catches off east Florida (2,774 sets: 2016, 2017, 2019, 2021, 2022)
 from the other years, with and without the bottom temperature **the crews measured**, which is better than any model.
 Chance that a set with the fish outranks one without, on the same day:
 
@@ -49,10 +50,10 @@ Chance that a set with the fish outranks one without, on the same day:
 | Black sea bass | 0.742 | 0.739 |
 | Tomtate | 0.657 | 0.662 |
 
-Depth, place, day of year and the site's own record already carry it. What temperature does change is how readily a fish that is there
+Differences this small are noise. Depth, place, day of year and the site's own record already carry it. What temperature does change is how readily a fish that is there
 gets caught: [Bacheler and Shertzer 2020](https://int-res.com/abstracts/meps/v642/p179-190) found trap catchability rising with warmth for red
 snapper, vermilion snapper, gray triggerfish and white grunt, falling for black sea bass, and highest in the middle for red porgy. That
-is about traps, April to September; nobody has shown it for hook and line here. The reef card reports it as a trap result.
+is about traps in spring to fall, not hook and line. The reef card reports it as a trap result.
 
 ## Looked at and not used
 

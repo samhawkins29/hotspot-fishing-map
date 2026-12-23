@@ -97,7 +97,7 @@ def main():
         files = dict(ex.map(model_for, sorted(jobs)))
     for o in obs:
         p = files[(cache, *shown_at(o["t"]))]
-        o["mod"] = float(fb.at_depth(np.load(p), o["lat"], o["lon"], o["ft"] * fb.FT)) * 1.8 + 32 if p else np.nan
+        o["mod"], o["modtop"] = (float(fb.at_depth(np.load(p), o["lat"], o["lon"], ft * fb.FT)) * 1.8 + 32 if p else np.nan for ft in (o["ft"], 0))
     obs = [o for o in obs if np.isfinite(o["mod"])]
     print(f"{len(obs)} casts to the bottom, {bad} bad ones left out, {min(o['t'] for o in obs):%Y-%m-%d} to {max(o['t'] for o in obs):%Y-%m-%d}\n")
     ne = [o for o in obs if o["lat"] >= 27.5 and o["lon"] > -81.7]
@@ -109,7 +109,13 @@ def main():
     for name, g in groups:
         line(name, g)
         line("    if you used the surface instead", g, "top")
-    print("\nNortheast, 40-200 ft, by cruise day: casts, measured, model, surface (F)")
+    print("\nCold bottom water flag (model surface 5 F+ above model bottom), measured minus model:")
+    for name, lo, hi in (("40-200 ft", 0, 200), ("200-600 ft", 200, 600)):
+        g = [o for o in ne if lo < o["ft"] <= hi and o["modtop"] - o["mod"] >= fb.COLD_GAP_F]
+        e = np.array([o["obs"] - o["mod"] for o in g])
+        print(f"  {name}: {len(g)} casts on {len({o['t'].date() for o in g})} days, average {e.mean():+.1f}, middle half {np.percentile(e, 25):+.1f} to {np.percentile(e, 75):+.1f}")
+    print(f"\nDays with casts: {len({o['t'].date() for o in obs})}, northeast {len({o['t'].date() for o in ne})}")
+    print("Northeast, 40-200 ft, by cruise day: casts, measured, model, surface (F)")
     days = defaultdict(list)
     for o in ne:
         if o["ft"] <= 200:
