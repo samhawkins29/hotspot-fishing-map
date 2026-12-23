@@ -100,7 +100,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **Where by month:**
   - May: Peak spawning. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
   - Apr, Jun, Jul, Aug, Sep: NE, ECF: Past 200 ft: survey traps caught them on 17% of sets there and none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - all year: KEYS: A captain finds them around 650 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+  - all year: KEYS: A captain finds them around 650 ft, and names no season. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.75.
 

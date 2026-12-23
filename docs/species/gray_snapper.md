@@ -112,9 +112,9 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
   - Jun, Jul, Aug: NE, ECF: Spawning. Captains find the bite best on the days around the July and August full moons. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
   - Jun, Jul, Aug: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
   - Jan, Dec: KEYS: A captain finds many in the shallow backcountry. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
-  - Sep, Oct: BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+  - Sep: BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
   - May, Sep, Oct, Nov: KEYS: On reefs at every depth: survey divers saw them on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

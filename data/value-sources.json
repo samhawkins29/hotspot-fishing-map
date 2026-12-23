@@ -4,11 +4,7 @@
   "dolphinfish": {
    "sst": [
     "schlenker2021",
-    "farrell2014",
-    "noaa_longline_log"
-   ],
-   "depth": [
-    "schlenker2021"
+    "farrell2014"
    ],
    "season": [
     "safmc_dw_hapc",
@@ -37,10 +33,6 @@
     "sepulveda2011",
     "theisen2012"
    ],
-   "depth": [
-    "sepulveda2011",
-    "theisen2012"
-   ],
    "season": [
     "safmc_dw_hapc"
    ],
@@ -53,7 +45,6 @@
     "theisen2012"
    ],
    "slope": [
-    "sepulveda2011",
     "iccatwah2021",
     "safmc_dw_hapc"
    ],
@@ -70,9 +61,6 @@
   "sailfish": {
    "sst": [
     "lam2016"
-   ],
-   "depth": [
-    "kerstetter2011"
    ],
    "season": [
     "orbesen2008",
@@ -159,8 +147,7 @@
   },
   "yellowfin_tuna": {
    "depth": [
-    "teo_block2010",
-    "hoolihan2014"
+    "teo_block2010"
    ],
    "front": [
     "teo_block2010",
@@ -168,17 +155,10 @@
    ],
    "slope": [
     "teo_block2010"
-   ],
-   "sst": [
-    "noaa_longline_log"
    ]
   },
   "blackfin_tuna": {
    "sst": [
-    "iccat_blf",
-    "noaa_longline_log"
-   ],
-   "depth": [
     "iccat_blf"
    ],
    "season": [
@@ -197,9 +177,6 @@
   },
   "skipjack_tuna": {
    "sst": [
-    "iccat_skj"
-   ],
-   "depth": [
     "iccat_skj"
    ],
    "structure": [
@@ -1194,9 +1171,6 @@
   "bigeye_tuna": {
    "sst": [
     "musyl2003"
-   ],
-   "depth": [
-    "musyl2003"
    ]
   },
   "rainbow_runner": {},
@@ -1226,9 +1200,6 @@
   "shortfin_mako": {
    "sst": [
     "vaudo2016",
-    "gibson2021"
-   ],
-   "depth": [
     "gibson2021"
    ],
    "forage": [

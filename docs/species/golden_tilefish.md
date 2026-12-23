@@ -100,7 +100,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - **Where by month:**
   - Apr, May, Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
   - all year: NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-  - all year: SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
+  - all year: SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

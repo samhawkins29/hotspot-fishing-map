@@ -29,19 +29,20 @@ export function lookHTML(guide, id, region, month) {
     + (look ? `<p><strong>Look for:</strong> ${esc(look)}</p>` : '');
 }
 
-/** Folded: the rest, with sources and their grades. `skipWants` when the food block already says what it eats. */
-export function guideHTML(guide, id, region, month, skipWants = false) {
+/** Folded: the rest, with sources and their grades. `skipWants`: the food block already says what it eats.
+ *  `leadShown`: lookHTML is on this card too; without it every line goes here. */
+export function guideHTML(guide, id, region, month, { skipWants = false, leadShown = true } = {}) {
   const f = guide?.fish[id];
   if (!f) return '';
-  const now = nowLines(guide, id, region, month), look = here(f.look, region), used = [], missing = [];
+  const now = nowLines(guide, id, region, month), look = here(f.look, region), nowSkip = leadShown ? NOW_LINES : 0, lookSkip = leadShown ? 1 : 0, used = [], missing = [];
   const line = (label, list) => {
     if (!list?.length) return '';
     used.push(...list.flatMap((e) => e.src));
     return `<p><strong>${label}:</strong> ${esc(list.map((e) => e.text).join(' '))}</p>`;
   };
   // the lines in view count as used too, so their sources are listed
-  used.push(...now.slice(0, NOW_LINES).flatMap((e) => e.src), ...(look[0]?.src || []));
-  let h = line(`More on ${MONTHS[month - 1]} here`, now.slice(NOW_LINES)) + line('Also look for', look.slice(1))
+  used.push(...now.slice(0, nowSkip).flatMap((e) => e.src), ...look.slice(0, lookSkip).flatMap((e) => e.src));
+  let h = line(leadShown ? `More on ${MONTHS[month - 1]} here` : `${MONTHS[month - 1]} here`, now.slice(nowSkip)) + line(leadShown ? 'Also look for' : 'Look for', look.slice(lookSkip))
     + (skipWants ? '' : line('What it wants', f.wants)) + line('Water temperature', f.temp);
   if (!now.length) missing.push(`where it is here in ${MONTHS[month - 1]}`);
   if (!look.length) missing.push('what to look for');

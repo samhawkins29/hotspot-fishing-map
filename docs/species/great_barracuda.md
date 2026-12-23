@@ -98,7 +98,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak al
 - **Where by month:**
   - Mar, Apr, May: KEYS: Thought to spawn in spring, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
   - Jul: ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
-  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.75, front 0, chlorophyll 0, slope 0.
 

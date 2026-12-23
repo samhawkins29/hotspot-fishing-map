@@ -110,7 +110,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Crabs, about two thirds of what they eat. (Randall 1967 B)
+  - Crabs, about two thirds of what they eat. (Randall 1967 C)
 - **Water temperature:** no good source found yet.
 - **Look for:** no good source found yet.
 - **Where by month:**

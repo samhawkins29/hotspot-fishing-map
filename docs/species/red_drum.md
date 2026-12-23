@@ -114,7 +114,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
   - Jan, Feb, Dec: BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
   - Nov: PAN: A captain finds menhaden schools first to find big ones. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
   - Jan, Dec: PAN: A captain catches them on the beach with large shrimp. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-  - Jan, Feb, Oct, Nov, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - Jan, Feb, Oct, Nov, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0.85, front 0.75, chlorophyll 0, slope 0.
 

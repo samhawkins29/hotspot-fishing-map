@@ -113,10 +113,10 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BI
 - **Look for:**
   - Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. (Musyl 2003 B)
 - **Where by month:**
-  - Aug, Sep, Oct, Nov: ECF: Offshore longline boats had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jan, Nov, Dec: SW: Offshore longline boats had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Aug, Sep, Oct, Nov: ECF: Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jan, Nov, Dec: SW: Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.7, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

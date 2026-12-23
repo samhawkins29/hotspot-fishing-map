@@ -99,7 +99,7 @@ NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; s
 - **Where by month:**
   - Jan, Feb, Sep, Oct, Nov, Dec: SW: Spawning season. Most are landed in late fall and winter. ([FWC](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf) A)
   - Oct, Nov: ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
-  - Jan, Feb, Mar: ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - Jan, Feb, Mar: ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

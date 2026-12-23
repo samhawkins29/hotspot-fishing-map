@@ -29,6 +29,9 @@ const broken = [];
 for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++) {
   const h = lookHTML(guide, id, region, m) + guideHTML(guide, id, region, m);
   if (/undefined|null|NaN/.test(h) || !h) broken.push(`${id} ${region} ${m}`);
+  // a card without the lines in view (cold stress, see-and-release fish) must carry every line in the fold
+  const all = guideHTML(guide, id, region, m, { leadShown: false }), plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (nowLines(guide, id, region, m).some((e) => !all.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);

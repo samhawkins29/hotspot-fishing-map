@@ -114,7 +114,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all ye
   - Grass, mangroves and jetties for small ones. Deeper channels and offshore reefs for grown fish. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
 - **Where by month:**
   - Nov, Dec: Grown fish move offshore to spawn. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
-  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 

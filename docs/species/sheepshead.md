@@ -116,7 +116,7 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
   - Mar, Apr: PAN: A captain's best months. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) B)
   - Mar, Apr: Usual spawning months, after they move nearshore in late winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
   - May, Jun: NE: A club column finds them on the rocks with reds and trout. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
-  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
 

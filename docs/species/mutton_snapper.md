@@ -109,14 +109,13 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak al
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Crabs, fish and snails. (Randall 1967 B)
+  - Crabs, fish and snails. (Randall 1967 C)
 - **Water temperature:**
   - A Virgin Islands spawning site was 83-84°F. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 - **Look for:**
   - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 - **Where by month:**
   - May, Jun, Jul: SE, KEYS: Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-  - Aug, Sep, Oct: KEYS: A captain finds most past 150 ft while the water is warm. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
   - Jan, Feb, Mar, Nov, Dec: KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
   - Aug, Sep: NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Deeper reef first: survey divers saw them on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)

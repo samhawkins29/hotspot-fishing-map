@@ -102,7 +102,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **Look for:**
   - A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
 - **Where by month:**
-  - Jul: NE, ECF, SE: Peak spawning, about 575-730 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+  - Jul: NE, ECF, SE: Peak spawning. Spawning females were found at about 575-730 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
   - Sep: PAN: One Destin trip had a strong bite at about 800-1,100 ft. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.95, structure 0, front 0, chlorophyll 0, slope 0.9.

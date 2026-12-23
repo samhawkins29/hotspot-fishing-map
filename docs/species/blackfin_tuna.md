@@ -101,7 +101,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - Squid, more than half of what bigger fish eat. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
 - **Water temperature:**
   - Mostly 71-80°F, and not much below 68°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-  - In the Gulf, longline boats had them on 16% of sets in surface water above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - **Look for:**
   - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
   - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
@@ -114,11 +114,11 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - Sep: KEYS: A captain finds them around 400 ft and deeper. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
   - Mar: KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
   - Sep, Oct: SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Jul, Aug: ECF: Offshore longline boats had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jun, Jul: SW: Offshore longline boats had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jul, Aug: PAN: Offshore longline boats had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jul, Aug: ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jun, Jul: SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jul, Aug: PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.75, structure 0, front 0.95, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

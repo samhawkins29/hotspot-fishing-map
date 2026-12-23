@@ -14,14 +14,14 @@
       "year": [
         {"months": [5, 6, 7, 8], "text": "Nesting. They lay eggs in the sand right beside a reef head, so fish the sand edge too.", "src": ["gsmfc_gtf"]},
         {"months": [6, 7], "regions": ["NE", "ECF"], "text": "Nesting peak off the Southeast, on flat sand and hard bottom near the shelf edge, about 160-255 ft.", "src": ["farmer2017"]},
-        {"months": [9, 10], "regions": ["NE"], "text": "A captain rates these good trigger months. Survey traps caught them on about 1 set in 5 at 60-160 ft.", "src": ["tip:brian_middleton_summer_snapper_fall_triggers", "serfs"]},
+        {"months": [9, 10], "regions": ["NE"], "text": "A captain rates these good trigger months.", "src": ["tip:brian_middleton_summer_snapper_fall_triggers"]},
         {"months": [4, 5, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper.", "src": ["serfs"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef is better: survey divers saw them on 16-20% of dives past 60 ft and 3% inside 20 ft.", "src": ["ncrmp"]}
       ]
     },
     "gag": {
       "wants": [
-        {"text": "Cover first, food second. In a Big Bend experiment they picked shelter over food.", "src": ["lindberg2006"]},
+        {"text": "Cover first. In an experiment on the Suwannee artificial reefs they picked shelter even though they grew slower for it.", "src": ["lindberg2006"]},
         {"text": "Mostly fish: sardines, scad and other schooling bait.", "src": ["naughton1985"]}
       ],
       "look": [
@@ -96,7 +96,7 @@
         {"text": "A captain fishes low, rough bottom at about 500-800 ft.", "src": ["tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief"]}
       ],
       "year": [
-        {"months": [7], "regions": ["NE", "ECF", "SE"], "text": "Peak spawning, about 575-730 ft.", "src": ["safmc_spawning"]},
+        {"months": [7], "regions": ["NE", "ECF", "SE"], "text": "Peak spawning. Spawning females were found at about 575-730 ft.", "src": ["safmc_spawning"]},
         {"months": [9], "regions": ["PAN"], "text": "One Destin trip had a strong bite at about 800-1,100 ft.", "src": ["tip:td_sea_hoss_destin_deep_drop"]}
       ]
     },
@@ -129,7 +129,7 @@
         {"text": "Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it.", "src": ["spanik2021"]}
       ],
       "temp": [
-        {"text": "Survey traps off east Florida caught them on 11% of sets below 64°F on the bottom, 25% at 64-68°F and about 40% above 75°F.", "src": ["serfs"]},
+        {"text": "Survey traps off east Florida caught them on 8% of sets below 64°F on the bottom, 22% at 64-68°F and about 40% above 75°F.", "src": ["serfs"]},
         {"text": "When cold bottom water moved in, tagged fish rose about 11 ft off the bottom. Fish higher then.", "src": ["bacheler2021"]}
       ],
       "look": [
@@ -137,7 +137,7 @@
         {"text": "Put the bait close: tagged fish averaged 63 ft from their reef.", "src": ["piraino2011"]}
       ],
       "year": [
-        {"months": [7], "regions": ["NE", "ECF"], "text": "Peak spawning, about 165-230 ft, beside hard bottom.", "src": ["safmc_spawning"]},
+        {"months": [7], "regions": ["NE", "ECF"], "text": "Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast.", "src": ["farmer2017", "safmc_spawning"]},
         {"months": [4, 5, 6, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10.", "src": ["serfs"]},
         {"months": [10], "regions": ["PAN"], "text": "A captain finds them in about 50 ft near the beach, and again past 100 ft.", "src": ["tip:mark_hotza_snapper_50_or_100plus"]},
         {"months": [6, 7, 8], "regions": ["SW"], "text": "A captain finds them from about 120 ft, with bigger ones deeper.", "src": ["tip:greg_stamper_red_snapper_depths"]}
@@ -175,9 +175,9 @@
         {"months": [6, 7, 8], "regions": ["NE", "ECF"], "text": "Spawning. Captains find the bite best on the days around the July and August full moons.", "src": ["tip:john_ellis_big_mangroves", "tip:genoun_mango_summer", "fwc_graysnapper"]},
         {"months": [6, 7, 8], "text": "Spawning months.", "src": ["fwc_graysnapper"]},
         {"months": [12, 1], "regions": ["KEYS"], "text": "A captain finds many in the shallow backcountry.", "src": ["tip:joel_brandenburg_winter_mangrove_backcountry"]},
-        {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them in 30-40 ft.", "src": ["tip:william_toney_mangrove_snapper_30_40"]},
+        {"months": [9], "regions": ["BIGBEND"], "text": "A captain finds them in 30-40 ft.", "src": ["tip:william_toney_mangrove_snapper_30_40"]},
         {"months": [5, 9, 10, 11], "regions": ["KEYS"], "text": "On reefs at every depth: survey divers saw them on 15-23% of dives.", "src": ["ncrmp"]},
-        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "mutton_snapper": {
@@ -192,7 +192,6 @@
       ],
       "year": [
         {"months": [5, 6, 7], "regions": ["SE", "KEYS"], "text": "Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first.", "src": ["gcoos_mutton"]},
-        {"months": [8, 9, 10], "regions": ["KEYS"], "text": "A captain finds most past 150 ft while the water is warm.", "src": ["tip:joel_brandenburg_mutton_cool_shallow"]},
         {"months": [11, 12, 1, 2, 3], "regions": ["KEYS"], "text": "A captain finds them inside 150 ft as the water cools.", "src": ["tip:joel_brandenburg_mutton_cool_shallow"]},
         {"months": [8, 9], "regions": ["NE"], "text": "A captain lists late summer for them.", "src": ["tip:jimmy_laidler_summer_bottom_calendar"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw them on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]}
@@ -293,7 +292,8 @@
       ],
       "temp": [
         {"text": "A captain finds the best bite off northeast Florida with water around 60°F.", "src": ["tip:rick_ryals_bsb_season_temp"]},
-        {"text": "The southern stock does better in cooler years.", "src": ["vecchio2025"]}
+        {"text": "The southern stock does better in cooler years.", "src": ["vecchio2025"]},
+        {"text": "Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water.", "src": ["serfs"]}
       ],
       "look": [
         {"text": "Hard bottom on the shallower part of the shelf.", "src": ["vecchio2025", "bacheler2016"]}
@@ -309,7 +309,7 @@
         {"text": "Crabs, barnacles and clams.", "src": ["goldman2016"]}
       ],
       "temp": [
-        {"text": "The cool-water reef fish. Survey traps caught them on 21% of sets below 64°F on the bottom and 3% above 75°F.", "src": ["serfs"]}
+        {"text": "The cool-water reef fish. Survey traps caught them on 15% of sets below 64°F on the bottom and 3% in the warmest.", "src": ["serfs"]}
       ],
       "look": [
         {"text": "Deeper live bottom: rocky outcrops and ledges.", "src": ["bacheler2016", "safmc2018rp"]}
@@ -333,7 +333,7 @@
       "year": [
         {"months": [4, 5, 6], "text": "Peak spawning months.", "src": ["noaa_goldentile"]},
         {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["NE", "ECF"], "text": "In burrows at about 490-950 ft (measured off east-central Florida).", "src": ["able1993"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE", "KEYS", "SW"], "text": "A captain fishes flat, soft mud at about 700 to just over 1,000 ft.", "src": ["tip:mike_genoun_golden_tile_where"]}
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE", "KEYS", "SW"], "text": "A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season.", "src": ["tip:mike_genoun_golden_tile_where"]}
       ]
     },
     "blueline_tilefish": {
@@ -349,14 +349,10 @@
       "year": [
         {"months": [5], "text": "Peak spawning.", "src": ["noaa_bluelinetile"]},
         {"months": [4, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Past 200 ft: survey traps caught them on 17% of sets there and none inside 160 ft.", "src": ["serfs"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["KEYS"], "text": "A captain finds them around 650 ft.", "src": ["tip:joel_brandenburg_deep_drop_tilefish_queen"]}
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["KEYS"], "text": "A captain finds them around 650 ft, and names no season.", "src": ["tip:joel_brandenburg_deep_drop_tilefish_queen"]}
       ]
     },
-    "silk_snapper": {
-      "look": [
-        {"text": "A deep-water snapper. No study gives where they are off Florida.", "src": ["williams2024"]}
-      ]
-    },
+    "silk_snapper": {},
     "queen_snapper": {
       "wants": [
         {"text": "Lanternfish and other small deep-water fish.", "src": ["williams2024"]}
@@ -452,7 +448,7 @@
         {"text": "Small bottom animals from the sand. They shelter on the reef by day and feed over sand at night.", "src": ["sedberry1985"]}
       ],
       "temp": [
-        {"text": "Survey traps caught them on 15% of sets below 64°F on the bottom, rising to 60% above 78°F.", "src": ["serfs"]}
+        {"text": "Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest.", "src": ["serfs"]}
       ],
       "look": [
         {"text": "Live bottom with sponge and coral.", "src": ["manooch1982"]}
@@ -575,7 +571,7 @@
       "year": [
         {"months": [5, 6], "regions": ["NE"], "text": "Peak spawning at the surface offshore (South Carolina study).", "src": ["scdnr_spade"]},
         {"months": [7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw them most at 40-60 ft, on 7% of dives.", "src": ["ncrmp"]},
-        {"months": [7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "african_pompano": {},
@@ -600,7 +596,7 @@
       "temp": [
         {"text": "Water of about 68-86°F. Tagged Pacific fish were mostly in 75-79°F.", "src": ["iccatwah2021", "sepulveda2011"]},
         {"text": "A captain looks for about 74-80°F.", "src": ["tip:mike_genoun_yt_peak_in_fall_winter_74_80_f_water"]},
-        {"text": "In the Gulf, longline boats had them on 36% of sets in surface water above 84°F, 14 to 19% at 72-80°F.", "src": ["noaa_longline_log"]}
+        {"text": "In the Gulf, longline boats had them on 36% of sets when and where the surface averaged above 84°F, 14 to 19% at 72-80°F.", "src": ["noaa_longline_log"]}
       ],
       "look": [
         {"text": "Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys.", "src": ["safmc_dw_hapc"], "regions": ["SE", "KEYS"]},
@@ -608,7 +604,7 @@
         {"text": "A Jacksonville club looks for color changes and weed lines near the Ledge.", "src": ["tip:josfc_club_wahoo_ledge_depth_temp"], "regions": ["NE"]}
       ],
       "year": [
-        {"months": [12, 1, 2], "regions": ["NE"], "text": "Captains' peak months at the Ledge.", "src": ["tip:tim_altman_wahoo_season", "tip:jimmy_laidler_winter_wahoo_tuna"]},
+        {"months": [12, 1, 2], "regions": ["NE"], "text": "The heart of the winter season at the Ledge, by two Jacksonville captains.", "src": ["tip:tim_altman_wahoo_season", "tip:jimmy_laidler_winter_wahoo_tuna"]},
         {"months": [11, 3], "regions": ["NE"], "text": "In a captain's high-speed season, which runs from November to the end of March.", "src": ["tip:tim_altman_wahoo_season"]},
         {"months": [10], "regions": ["NE"], "text": "A captain says they start to show in October.", "src": ["tip:jimmy_laidler_fall_blackfin_wahoo"]},
         {"months": [4, 5], "regions": ["NE"], "text": "A captain still lists them in the spring trolling mix.", "src": ["tip:brian_middleton_spring_troll"]},
@@ -617,9 +613,9 @@
         {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "A captain free-lines a live bonito over wrecks in 90-300 ft, early or late in the day.", "src": ["tip:joel_brandenburg_wahoo_live_bonita_and_troll"]},
         {"months": [5], "regions": ["PAN"], "text": "A captain trolls fast for them in May.", "src": ["tip:kevin_lanier_wahoo_high_speed"]},
         {"months": [6, 7, 8], "regions": ["PAN"], "text": "Spawning season in the northern Gulf.", "src": ["brownpeterson2000"]},
-        {"months": [6, 7, 8], "regions": ["NE", "ECF"], "text": "Offshore longline boats had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge.", "src": ["noaa_longline_log"]},
+        {"months": [6, 7, 8], "regions": ["NE", "ECF"], "text": "Longline boats far offshore had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge.", "src": ["noaa_longline_log"]},
         {"months": [5, 6, 7, 8], "regions": ["SE", "KEYS"], "text": "Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [6, 7, 8], "regions": ["SW", "PAN"], "text": "Offshore longline boats had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [6, 7, 8], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "king_mackerel": {
@@ -636,7 +632,7 @@
         {"text": "In summer, check for cold upwelling: it can drop beach water into the 50s°F within hours.", "src": ["barile2013"]}
       ],
       "year": [
-        {"months": [6, 7, 8], "regions": ["NE"], "text": "Captains find them off the beach and on nearshore structure, on live pogies.", "src": ["tip:eggers_kings_beach_pogy", "tip:starling_kings_slow_troll"]},
+        {"months": [6], "regions": ["NE"], "text": "Captains find them off the beach and on nearshore structure in June.", "src": ["tip:eggers_kings_beach_pogy", "tip:starling_kings_slow_troll"]},
         {"months": [7, 8, 9], "regions": ["NE"], "text": "A captain calls these the prime months.", "src": ["tip:tim_altman_summer_kings_tarpon"]},
         {"months": [1, 2, 3], "regions": ["ECF"], "text": "A captain finds them on nearshore reefs as long as the water stays above 68°F.", "src": ["tip:tom_van_horn_kings_68"]},
         {"months": [6, 7, 8], "regions": ["ECF"], "text": "A captain finds big females near the beach in about 10-45 ft.", "src": ["tip:joe_palermo_kings_structure_depth"]},
@@ -655,10 +651,10 @@
       ],
       "temp": [
         {"text": "Florida-tagged fish spent 95% of their time in 77-84°F water.", "src": ["schlenker2021"]},
-        {"text": "Longline boats off the Atlantic side had them most in 78-84°F surface water: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F.", "src": ["noaa_longline_log"]}
+        {"text": "Longline boats off the Atlantic side had them most when and where the surface averaged 78-84°F: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F.", "src": ["noaa_longline_log"]}
       ],
       "look": [
-        {"text": "Clear blue water, with weed lines on it. Bottom depth did not matter.", "src": ["farrell2014"]},
+        {"text": "Clear blue water, with weed lines on it.", "src": ["farrell2014"]},
         {"text": "A captain runs offshore and looks for birds.", "src": ["tip:josh_jorgensen_dolphinfish_birds_mahi"]},
         {"text": "Any floating debris is worth a cast, one Keys crew says.", "src": ["tip:bud_n_marys_marina_yt_fish_any_floating_debris"]}
       ],
@@ -670,9 +666,9 @@
         {"months": [4, 5, 6, 9, 10], "regions": ["KEYS"], "text": "Marathon charters target them heavily from late April through October.", "src": ["tip:mike_genoun_yt_marathon_dolphin_season_late_apr_oct"]},
         {"months": [1], "regions": ["KEYS"], "text": "A captain caught some in 250 ft and shallower.", "src": ["tip:jamie_connell_winter_mahi_wahoo_250"]},
         {"months": [9, 10], "regions": ["SW"], "text": "A captain finds them at 140-160 ft.", "src": ["tip:ray_markham_offshore_depth_ladder"]},
-        {"months": [4, 5, 6], "regions": ["NE", "ECF"], "text": "Offshore longline boats had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [4, 5, 6], "regions": ["NE", "ECF"], "text": "Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year.", "src": ["noaa_longline_log"]},
         {"months": [5, 6], "regions": ["SE", "KEYS"], "text": "Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [6, 7], "regions": ["SW", "PAN"], "text": "Offshore longline boats had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [6, 7], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "sailfish": {
@@ -736,12 +732,12 @@
         {"text": "At night a captain drifts over 1,000-1,800 ft with baits in the upper third.", "src": ["tip:mike_genoun_sword_night_depth"]}
       ],
       "year": [
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["KEYS"], "text": "A captain fishes about 1,400-1,800 ft along steep walls and flats.", "src": ["tip:stanczyk_sword_where"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["KEYS"], "text": "A captain fishes about 1,400-1,800 ft along steep walls and flats, and names no season.", "src": ["tip:stanczyk_sword_where"]},
         {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE"], "text": "Captains fish them all year and rate winter excellent.", "src": ["tip:panos_sword_day_depth", "tip:mike_genoun_sword_night_depth"]},
         {"months": [1], "regions": ["PAN"], "text": "A captain says they still bite in cold surface water.", "src": ["tip:gabrielle_barnes_winter_swordfish_baits"]},
         {"months": [9], "regions": ["PAN"], "text": "One Destin crew hooked them at night.", "src": ["tip:td_sea_hoss_destin_night_sword"]},
         {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["NE", "ECF", "SE", "KEYS"], "text": "Offshore longline boats had them on 90 to 100% of sets in every month.", "src": ["noaa_longline_log"]},
-        {"months": [11, 12, 1, 2, 3], "regions": ["PAN"], "text": "Offshore longline boats had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead.", "src": ["noaa_longline_log"]}
+        {"months": [11, 12, 1, 2, 3], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead.", "src": ["noaa_longline_log"]}
       ]
     },
     "yellowfin_tuna": {
@@ -750,12 +746,12 @@
         {"text": "Edges of the Loop Current and its eddies.", "src": ["luo2015"]}
       ],
       "year": [
-        {"months": [9, 10], "regions": ["NE", "ECF"], "text": "Offshore longline boats had them on 42 to 65% of sets in these months, 27 to 50% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [7, 8, 9], "regions": ["PAN"], "text": "Offshore longline boats had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [8, 9, 10, 11], "regions": ["SW"], "text": "Offshore longline boats had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [9, 10], "regions": ["ECF"], "text": "Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [7, 8, 9], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [8, 9, 10, 11], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year.", "src": ["noaa_longline_log"]}
       ],
       "temp": [
-        {"text": "In the Gulf, longline boats had them on 70 to 79% of sets in surface water above 80°F, 57 to 64% at 72-80°F and 32% below that.", "src": ["noaa_longline_log"]}
+        {"text": "In the Gulf, longline boats had them on 70 to 79% of sets when and where the surface averaged above 80°F, 57 to 64% at 72-80°F and 32% below that.", "src": ["noaa_longline_log"]}
       ]
     },
     "blackfin_tuna": {
@@ -764,7 +760,7 @@
       ],
       "temp": [
         {"text": "Mostly 71-80°F, and not much below 68°F.", "src": ["iccat_blf"]},
-        {"text": "In the Gulf, longline boats had them on 16% of sets in surface water above 82°F, 2 to 5% below 80°F.", "src": ["noaa_longline_log"]}
+        {"text": "In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F.", "src": ["noaa_longline_log"]}
       ],
       "look": [
         {"text": "In the top 190 ft, often schooled with skipjack and bonito.", "src": ["iccat_blf"]},
@@ -779,9 +775,9 @@
         {"months": [9], "regions": ["KEYS"], "text": "A captain finds them around 400 ft and deeper.", "src": ["tip:jamie_connell_blackfin_deep_squid"]},
         {"months": [3], "regions": ["KEYS"], "text": "A captain finds them in 300 ft and shallower.", "src": ["tip:jamie_connell_sabiki_goggle_eyes_sails"]},
         {"months": [9, 10], "regions": ["SW"], "text": "A captain finds them at 140-160 ft.", "src": ["tip:ray_markham_offshore_depth_ladder"]},
-        {"months": [7, 8], "regions": ["ECF"], "text": "Offshore longline boats had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [6, 7], "regions": ["SW"], "text": "Offshore longline boats had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [7, 8], "regions": ["PAN"], "text": "Offshore longline boats had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [7, 8], "regions": ["ECF"], "text": "Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [6, 7], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [7, 8], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "skipjack_tuna": {
@@ -795,7 +791,7 @@
         {"text": "Where warm and cold water meet, and around floating objects.", "src": ["iccat_skj"]}
       ],
       "year": [
-        {"months": [11, 12], "regions": ["SW"], "text": "Offshore longline boats had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [11, 12], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "bluefin_tuna": {
@@ -808,7 +804,7 @@
       "year": [
         {"months": [4, 5, 6], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning far offshore in the deep Gulf.", "src": ["muhling2011"]},
         {"months": [1, 2, 3], "regions": ["SE", "KEYS"], "text": "Passing through the Straits of Florida into the Gulf.", "src": ["muhling2011"]},
-        {"months": [3, 4, 5], "regions": ["SW"], "text": "Offshore longline boats had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [3, 4, 5], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "bigeye_tuna": {
@@ -819,8 +815,8 @@
         {"text": "Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida.", "src": ["musyl2003"]}
       ],
       "year": [
-        {"months": [8, 9, 10, 11], "regions": ["ECF"], "text": "Offshore longline boats had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [11, 12, 1], "regions": ["SW"], "text": "Offshore longline boats had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [8, 9, 10, 11], "regions": ["ECF"], "text": "Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [11, 12, 1], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year.", "src": ["noaa_longline_log"]}
       ]
     },
     "rainbow_runner": {},
@@ -928,7 +924,7 @@
       "year": [
         {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Thought to spawn in spring, probably offshore.", "src": ["flmnh_barracuda"]},
         {"months": [7], "regions": ["ECF"], "text": "A crew trolls tube lures around wrecks.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]},
-        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "little_tunny": {
@@ -1053,7 +1049,7 @@
         {"months": [8], "regions": ["SW"], "text": "A captain fishes them at night under lights.", "src": ["tip:ray_markham_night_snook_lights"]},
         {"months": [8], "regions": ["SE"], "text": "One Stuart Inlet trip caught 35-40 on live sardines in strong tides.", "src": ["tip:td_boodreaux_stuart_inlet_sardines"]},
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them at creek mouths south of Homosassa.", "src": ["tip:william_toney_snook_creek_mouths"]},
-        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "red_drum": {
@@ -1072,7 +1068,7 @@
         {"months": [12, 1, 2], "regions": ["BIGBEND"], "text": "A captain finds them piled up in deep pools on very low tides.", "src": ["tip:greg_devault_winter_airboat_low_tides"]},
         {"months": [11], "regions": ["PAN"], "text": "A captain finds menhaden schools first to find big ones.", "src": ["tip:gabrielle_barnes_bull_reds_menhaden"]},
         {"months": [12, 1], "regions": ["PAN"], "text": "A captain catches them on the beach with large shrimp.", "src": ["tip:gabrielle_barnes_beach_drum_baits"]},
-        {"months": [10, 11, 12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [10, 11, 12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "spotted_seatrout": {
@@ -1092,7 +1088,7 @@
         {"months": [3, 4, 5, 6, 7, 8, 9, 10], "regions": ["SW", "KEYS"], "text": "Spawning season, in the lower bays or just outside inlets.", "src": ["asmfc_trout_habitat2025"]},
         {"months": [12, 1, 2], "regions": ["BIGBEND"], "text": "A captain finds them piled up in deep pools on very low tides.", "src": ["tip:greg_devault_winter_airboat_low_tides"]},
         {"months": [3, 4], "regions": ["BIGBEND"], "text": "A captain's winter trough pattern still holds.", "src": ["tip:capt_matt_gon_yt_trough_pattern_works_winter_into_april"]},
-        {"months": [7, 8, 9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [7, 8, 9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "tarpon": {
@@ -1133,9 +1129,9 @@
         {"text": "A captain uses live crabs.", "src": ["tip:jamie_connell_red_grouper_30ft"]}
       ],
       "year": [
-        {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["SE", "KEYS"], "text": "Prime season, and spawning season, over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks.", "src": ["fwc_permit"]},
+        {"months": [4, 5, 6, 7, 8, 9, 10], "regions": ["KEYS"], "text": "Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks.", "src": ["fwc_permit"]},
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says they show up in fall.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
-        {"months": [7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "florida_pompano": {
@@ -1166,7 +1162,7 @@
         {"months": [3, 4], "regions": ["PAN"], "text": "A captain's best months.", "src": ["tip:chris_nguyen_pcb_sheepshead_spring"]},
         {"months": [3, 4], "text": "Usual spawning months, after they move nearshore in late winter.", "src": ["fwc_sheepshead"]},
         {"months": [5, 6], "regions": ["NE"], "text": "A club column finds them on the rocks with reds and trout.", "src": ["tip:josfc_robert_vermillion_may_rocks_jighead_shrimp"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "black_drum": {
@@ -1185,7 +1181,7 @@
         {"months": [5, 6], "regions": ["NE"], "text": "A club column finds big ones in deep water at the rocks.", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]},
         {"months": [4], "regions": ["NE"], "text": "A captain fishes the river channel ledge.", "src": ["tip:cockerham_black_drum_ledge"]},
         {"months": [10], "regions": ["SW"], "text": "A captain catches 20-40 lb fish on cut crab.", "src": ["tip:greg_stamper_black_drum_crab_thirds"]},
-        {"months": [9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "southern_flounder": {
@@ -1210,7 +1206,7 @@
         {"months": [10, 11], "regions": ["BIGBEND"], "text": "Peak spawning (northwest Florida study).", "src": ["fitzhugh2008"]},
         {"months": [11, 12, 1, 2], "regions": ["PAN"], "text": "A captain checks the sand beside wrecks 1-3 miles out. Spawning peaks in late October and November.", "src": ["tip:gabrielle_barnes_flounder_offshore_schools", "fitzhugh2008"]},
         {"months": [10, 11], "regions": ["ECF"], "text": "A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral.", "src": ["tip:blair_wiggins_yt_nearshore_wrecks_in_55_60_ft_for_flounde"]},
-        {"months": [4, 5], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [4, 5], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "weakfish": {
@@ -1231,7 +1227,7 @@
       ],
       "year": [
         {"months": [3], "regions": ["NE"], "text": "A club column says they are in the surf.", "src": ["tip:josfc_john_moscarillo_mar_inshore_calendar"]},
-        {"months": [9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12 to 14% of hauls in these months, 4 to 6% in January to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "ladyfish": {
@@ -1239,7 +1235,7 @@
         {"text": "Beaches, bays and estuaries.", "src": ["levesque2015"]}
       ],
       "year": [
-        {"months": [8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "striped_mullet": {
@@ -1252,7 +1248,7 @@
       "year": [
         {"months": [9, 10, 11, 12, 1, 2], "regions": ["SW"], "text": "Spawning season. Most are landed in late fall and winter.", "src": ["fwc_mullet2005"]},
         {"months": [10, 11], "regions": ["ECF"], "text": "The fall mullet run is on, a captain says.", "src": ["tip:jim_ross_yt_fall_mullet_run_means_lots_of_bait_optio"]},
-        {"months": [1, 2, 3], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [1, 2, 3], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "bonnethead": {
@@ -1262,7 +1258,7 @@
     },
     "atlantic_croaker": {
       "year": [
-        {"months": [12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "sand_seatrout": {},
@@ -1281,7 +1277,7 @@
     },
     "spot": {
       "year": [
-        {"months": [2, 3, 4], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [2, 3, 4], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 28 to 34% of hauls in these months, 5 to 9% in November to December. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "gafftopsail_catfish": {
@@ -1301,7 +1297,7 @@
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "text": "Spawning in shallow bays.", "src": ["lasg_seacatfish"]},
-        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "pigfish": {
@@ -1316,7 +1312,7 @@
       ],
       "year": [
         {"months": [3, 4], "text": "Most spawning is now, at dusk.", "src": ["ifas_fa160"]},
-        {"months": [5, 6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "pinfish": {
@@ -1328,7 +1324,7 @@
       ],
       "year": [
         {"months": [11, 12], "text": "Grown fish move offshore to spawn.", "src": ["srac7210"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     },
     "silver_perch": {
@@ -1340,7 +1336,7 @@
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "text": "Peak spawning in shallow, salty parts of bays.", "src": ["fwc_silverperch"]},
-        {"months": [6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. The counts do not say how big they were.", "src": ["fwc_irl_nets"]}
+        {"months": [6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ]
     }
   },
@@ -1455,8 +1451,8 @@
     "ldwf_gafftop": {"label": "Louisiana Wildlife and Fisheries", "url": "https://www.wlf.louisiana.gov/species/detail/85", "grade": "B"},
     "lerner2013": {"label": "Lerner 2013", "url": "https://doi.org/10.1080/00028487.2012.720629", "grade": "A"},
     "levesque2015": {"label": "Levesque 2015", "url": "https://doi.org/10.7717/peerj.1392", "grade": "A"},
-    "lindberg2006": {"label": "Lindberg 2006", "url": "https://marineinfo.org/doc/publication/292474", "grade": "A"},
-    "lombardo2020": {"label": "Lombardo 2020", "url": "https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php", "grade": "A"},
+    "lindberg2006": {"label": "Lindberg 2006", "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059", "grade": "A"},
+    "lombardo2020": {"label": "Lombardo 2020", "grade": "B"},
     "luo2015": {"label": "Luo 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419", "grade": "A"},
     "luo2019": {"label": "Luo 2020", "url": "https://doi.org/10.1111/faf.12430", "grade": "A"},
     "manooch1982": {"label": "Manooch 1982", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf", "grade": "A"},
@@ -1485,7 +1481,7 @@
     "perkinson2019": {"label": "Perkinson 2019", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf", "grade": "A"},
     "piraino2011": {"label": "Piraino 2011", "url": "https://etd.auburn.edu/handle/10415/2840", "grade": "B"},
     "poland2014": {"label": "Poland 2014", "grade": "B"},
-    "randall1967": {"label": "Randall 1967", "grade": "B"},
+    "randall1967": {"label": "Randall 1967", "grade": "C"},
     "reyier2014": {"label": "Reyier 2014", "url": "https://doi.org/10.1371/journal.pone.0088470", "grade": "A"},
     "richardson2009": {"label": "Richardson 2009", "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x", "grade": "A"},
     "rider2021": {"label": "Rider 2021", "url": "https://doi.org/10.1007/s10452-021-09845-6", "grade": "A"},

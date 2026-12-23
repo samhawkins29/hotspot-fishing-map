@@ -104,12 +104,12 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A)
   - At night a captain drifts over 1,000-1,800 ft with baits in the upper third. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
 - **Where by month:**
-  - all year: KEYS: A captain fishes about 1,400-1,800 ft along steep walls and flats. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
+  - all year: KEYS: A captain fishes about 1,400-1,800 ft along steep walls and flats, and names no season. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
   - all year: SE: Captains fish them all year and rate winter excellent. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
   - Jan: PAN: A captain says they still bite in cold surface water. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
   - Sep: PAN: One Destin crew hooked them at night. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) B)
   - all year: NE, ECF, SE, KEYS: Offshore longline boats had them on 90 to 100% of sets in every month. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jan, Feb, Mar, Nov, Dec: PAN: Offshore longline boats had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jan, Feb, Mar, Nov, Dec: PAN: Longline boats far out in the Gulf had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.9, structure 0, front 0.9, chlorophyll 0, slope 0.9.
 

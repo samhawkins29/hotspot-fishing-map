@@ -100,7 +100,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 2/12 months; KEYS: peak Jun,
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Large reef fish and crabs. (Randall 1967 B)
+  - Large reef fish and crabs. (Randall 1967 C)
 - **Water temperature:** no good source found yet.
 - **Look for:**
   - Coral and rocky reef offshore for grown fish. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/) B)

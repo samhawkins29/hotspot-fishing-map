@@ -103,7 +103,7 @@ NE: not shown; ECF: peak none; shown 5/12 months; SE: peak none; shown 12/12 mon
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Mostly sea urchins, then crabs. (Randall 1967 B)
+  - Mostly sea urchins, then crabs. (Randall 1967 C)
 - **Water temperature:** no good source found yet.
 - **Look for:** no good source found yet.
 - **Where by month:**

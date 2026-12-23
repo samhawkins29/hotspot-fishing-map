@@ -96,16 +96,16 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 
 - **Wants:** no good source found yet.
 - **Water temperature:**
-  - In the Gulf, longline boats had them on 70 to 79% of sets in surface water above 80°F, 57 to 64% at 72-80°F and 32% below that. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - In the Gulf, longline boats had them on 70 to 79% of sets when and where the surface averaged above 80°F, 57 to 64% at 72-80°F and 32% below that. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - **Look for:**
   - Deep water off the shelf. In the Gulf they are widely spread and hard to predict from the surface. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
   - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
 - **Where by month:**
-  - Sep, Oct: NE, ECF: Offshore longline boats had them on 42 to 65% of sets in these months, 27 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jul, Aug, Sep: PAN: Offshore longline boats had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Aug, Sep, Oct, Nov: SW: Offshore longline boats had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Sep, Oct: ECF: Longline boats far offshore had them on 57 to 65% of sets in these months, 27 to 49% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jul, Aug, Sep: PAN: Longline boats far out in the Gulf had them on 76 to 84% of sets in these months, 23 to 63% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Aug, Sep, Oct, Nov: SW: Longline boats far out in the Gulf had them on 81 to 85% of sets in these months, 41 to 75% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.95, structure 0, front 0.95, chlorophyll 0, slope 0.9.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0.95, chlorophyll 0, slope 0.9.
 
 ### What the card says (why)
 

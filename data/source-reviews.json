@@ -47,7 +47,7 @@
    "title": "Farrell et al. 2014. Dolphinfish habitat model, US east coast. Fisheries Research 151:177-190",
    "url": "https://scholars.duke.edu/individual/pub1020334",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "southeast"
   },
   "theisen2012": {
@@ -362,7 +362,7 @@
    "title": "USGS. Groupers on the edge: shelf-edge spawning habitat in the NE Gulf",
    "url": "https://pubs.usgs.gov/publication/70034342",
    "kind": "agency",
-   "read": "yes",
+   "read": "part",
    "area": "southeast"
   },
   "noaa_vermilion": {
@@ -887,7 +887,7 @@
    "title": "Maki Jenkins KL, McBride RS. 2009. Reproductive biology of wahoo, Acanthocybium solandri, from the Atlantic coast of Florida and the Bahamas. Marine and Freshwater Research 60(9):893-897",
    "url": "https://doi.org/10.1071/MF08211",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "florida"
   },
   "iccatwah2021": {
@@ -957,7 +957,7 @@
    "title": "Sutherland DF, Fable WA. 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Technical Memorandum NMFS-SEFC-12",
    "url": "https://repository.library.noaa.gov/view/noaa/5385",
    "kind": "report",
-   "read": "yes",
+   "read": "part",
    "area": "atlantic"
   },
   "perkinson2018": {
@@ -1087,9 +1087,8 @@
    "area": "atlantic"
   },
   "lombardo2020": {
-   "title": "Lombardo SM, Adams AJ, Danylchuk AJ, Luck CA, Ajemian MJ. 2020. Novel deep-water spawning patterns of bonefish (Albula vulpes), a shallow water fish. Marine Biology (numbers as reported in the FAU news release)",
-   "url": "https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php",
-   "kind": "paper",
+   "title": "Lombardo et al. 2020 on bonefish spawning depth, as reported in the Florida Atlantic University news release (the page has since moved)",
+   "kind": "university",
    "read": "yes",
    "area": "florida"
   },
@@ -1197,7 +1196,7 @@
   "randall1967": {
    "title": "Randall JE. 1967. Food habits of reef fishes of the West Indies. Stud Trop Oceanogr 5:665-847 (not re-checked)",
    "kind": "paper",
-   "read": "yes",
+   "read": "no",
    "area": "atlantic"
   },
   "scdnr_spade": {
@@ -2581,10 +2580,10 @@
    "area": "southeast"
   },
   "lindberg2006": {
-   "title": "Lindberg et al. 2006, Ecological Applications 16: gag choose shelter over food (Big Bend reef experiment)",
-   "url": "https://marineinfo.org/doc/publication/292474",
+   "title": "Lindberg et al. 2006, Ecological Applications 16(2):731-746: density-dependent habitat selection by gag (Suwannee reef experiment; abstract read)",
+   "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059",
    "kind": "paper",
-   "read": "yes",
+   "read": "part",
    "area": "florida"
   },
   "auster2013": {
@@ -2771,7 +2770,7 @@
    "area": "southeast"
   },
   "noaa_longline_log": {
-   "title": "NOAA longline logbooks 1992-2005: 34,498 sets off Florida, by month and area (tools/catch_records_2026_12)",
+   "title": "NOAA longline logbooks 1992-2005: 34,498 sets off Florida, Georgia and in the eastern Gulf, by month and area (tools/catch_records_2026_12)",
    "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
    "kind": "survey",
    "read": "yes",

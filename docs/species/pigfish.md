@@ -113,7 +113,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 8/12 months; SE: not sho
   - Channel edges and patchy sand for grown fish, seagrass for small ones. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 - **Where by month:**
   - Mar, Apr: Most spawning is now, at dusk. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
-  - May, Jun, Jul: ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - May, Jun, Jul: ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 

@@ -226,9 +226,9 @@ export async function initHotspots(map, opts = {}) {
   const TAG_RE = /\s*\((?=[^)]*\b(?:verified|sourced|general|lead only|estimate)\b)[^)]*\)/gi;
   const clean = (t) => String(t || '').replace(TAG_RE, '').trim();
   // The fish card's folded parts: what they eat, how to catch them, release, caveats (info) and the FWC/NOAA rules.
-  function speciesCardInfo(sp, region, month, cold = false, depth = null) {
+  function speciesCardInfo(sp, region, month, cold = false, depth = null, leadShown = false) {
     const raw = sp.raw, web1 = foodWebHTML(sp.id, region, month, depth);
-    const about = guideHTML(guide, sp.id, region, month, !!web1);
+    const about = guideHTML(guide, sp.id, region, month, { skipWants: !!web1, leadShown });
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || [])
       .map(clean).filter((f) => f && !/^not sourced$/i.test(f));
     const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
@@ -343,7 +343,7 @@ export async function initHotspots(map, opts = {}) {
       if (!p.cold && r.structName && r.structDist < 1) more += `<p class="hs-small">Nearest matching structure: ${esc(r.structName)} (${r.structDist.toFixed(2)} nm).</p>`;
       if (p.season) more += `<p class="hs-small">${esc(p.season)}</p>`;
       more += speciesNotesHTML(r.id, state.month);
-      more += speciesCardInfo(sp, res.region, state.month, p.cold || p.coldStress, r.depth);
+      more += speciesCardInfo(sp, res.region, state.month, p.cold || p.coldStress, r.depth, !p.cold);
       const confKey = String(p.confidence || '').toLowerCase();
       if (CONF_TEXT[confKey]) more += `<p class="hs-small">${esc(CONF_TEXT[confKey])}</p>`;
       if (more) h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;

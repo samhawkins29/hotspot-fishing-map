@@ -114,7 +114,7 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 - **Where by month:**
   - Aug, Sep: SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

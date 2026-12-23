@@ -101,7 +101,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - **Wants:**
   - Crabs, barnacles and clams. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A)
 - **Water temperature:**
-  - The cool-water reef fish. Survey traps caught them on 21% of sets below 64°F on the bottom and 3% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - The cool-water reef fish. Survey traps caught them on 15% of sets below 64°F on the bottom and 3% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Look for:**
   - Deeper live bottom: rocky outcrops and ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [South Atlantic Council](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf) B)
 - **Where by month:**

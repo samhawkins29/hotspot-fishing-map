@@ -119,7 +119,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 - **Wants:**
   - Small bottom animals from the sand. They shelter on the reef by day and feed over sand at night. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A)
 - **Water temperature:**
-  - Survey traps caught them on 15% of sets below 64°F on the bottom, rising to 60% above 78°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Look for:**
   - Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
 - **Where by month:**

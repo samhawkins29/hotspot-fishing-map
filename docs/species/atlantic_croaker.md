@@ -110,7 +110,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; ECF: peak M
 - **Water temperature:** no good source found yet.
 - **Look for:** no good source found yet.
 - **Where by month:**
-  - Jan, Feb, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. The counts do not say how big they were. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+  - Jan, Feb, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

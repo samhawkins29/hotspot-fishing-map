@@ -111,7 +111,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Almost all reef fish. (Randall 1967 B)
+  - Almost all reef fish. (Randall 1967 C)
 - **Water temperature:** no good source found yet.
 - **Look for:**
   - Coral reef and the shelf edge. Spawning groups form in 16-165 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)

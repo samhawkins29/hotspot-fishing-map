@@ -110,7 +110,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Crabs, worms, snails and brittle stars. (Randall 1967 B)
+  - Crabs, worms, snails and brittle stars. (Randall 1967 C)
 - **Water temperature:** no good source found yet.
 - **Look for:**
   - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)

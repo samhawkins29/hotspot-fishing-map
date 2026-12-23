@@ -107,9 +107,9 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; sh
   - Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 - **Water temperature:**
   - Florida-tagged fish spent 95% of their time in 77-84°F water. ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A)
-  - Longline boats off the Atlantic side had them most in 78-84°F surface water: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Longline boats off the Atlantic side had them most when and where the surface averaged 78-84°F: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - **Look for:**
-  - Clear blue water, with weed lines on it. Bottom depth did not matter. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+  - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
   - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
   - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - **Where by month:**
@@ -120,11 +120,11 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; sh
   - Apr, May, Jun, Sep, Oct: KEYS: Marathon charters target them heavily from late April through October. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
   - Jan: KEYS: A captain caught some in 250 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
   - Sep, Oct: SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Apr, May, Jun: NE, ECF: Offshore longline boats had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Apr, May, Jun: NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
   - May, Jun: SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jun, Jul: SW, PAN: Offshore longline boats had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jun, Jul: SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.95, structure 0.9, front 0.95, chlorophyll 0.9, slope 0.7.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0.8, front 0.85, chlorophyll 0.8, slope 0.7.
 
 ### What the card says (why)
 

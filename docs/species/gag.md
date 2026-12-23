@@ -112,7 +112,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Cover first, food second. In a Big Bend experiment they picked shelter over food. ([Lindberg 2006](https://marineinfo.org/doc/publication/292474) A)
+  - Cover first. In an experiment on the Suwannee artificial reefs they picked shelter even though they grew slower for it. ([Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A)
   - Mostly fish: sardines, scad and other schooling bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A)
 - **Water temperature:** no good source found yet.
 - **Look for:**

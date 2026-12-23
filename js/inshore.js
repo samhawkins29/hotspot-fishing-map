@@ -673,7 +673,7 @@ export async function initInshore(map, opts) {
       if (r.params.why.length) more += `<p class="hs-small">${esc(r.params.why.join(' '))}${r.cold ? ' (water is cold, so the winter pattern is used)' : ''}</p>`;
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)
       more += `<p class="hs-small">Chart depth here: ${Number.isFinite(cell.depth) ? `about ${Math.max(1, Math.round(cell.depth))} ft at low tide (middle of the chart's depth band)` : 'unknown'}. Habitat maps: FWC-FWRI and NOAA charts.</p>`;
-      more += guideHTML(guide, id, r.region, hotspots.month) + cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
+      more += guideHTML(guide, id, r.region, hotspots.month, { leadShown: !r.lethal && !r.coldStress }) + cardExtras(raw, r.region, hotspots.month, r.lethal || r.coldStress);
       h += `<details class="hs-more hs-more-fish"><summary>Season, food and how to fish</summary>${more}</details>`;
       if (raw.regulatory_note) h += `<p class="hs-reg">${esc(raw.regulatory_note)}</p>`;
       h += rulesFold(id, r.region);

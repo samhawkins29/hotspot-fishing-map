@@ -114,7 +114,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Crabs, small fish and mantis shrimp. (Randall 1967 B)
+  - Crabs, small fish and mantis shrimp. (Randall 1967 C)
 - **Water temperature:**
   - In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
 - **Look for:**

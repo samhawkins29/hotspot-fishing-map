@@ -115,7 +115,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
 - **Wants:**
-  - Small reef fish. They hunt at night. (Randall 1967 B; [FishBase](https://fishbase.se/summary/12) C)
+  - Small reef fish. They hunt at night. (Randall 1967 C; [FishBase](https://fishbase.se/summary/12) C)
 - **Water temperature:** no good source found yet.
 - **Look for:**
   - Coral heads and ledges with holes. They stay close to their hole by day. ([FishBase](https://fishbase.se/summary/12) C)
