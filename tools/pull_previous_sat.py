@@ -47,7 +47,7 @@ def fetch_any(name):
 
 
 # stand-alone files outside the manifest: keep the last good copy
-for extra in ("wind_latest.json", "tides_latest.json", "redtide_latest.json", "forecast_latest.json", "outlook_latest.json"):
+for extra in ("wind_latest.json", "tides_latest.json", "redtide_latest.json", "forecast_latest.json", "outlook_latest.json", "bottom_latest.json"):
     dest = os.path.join(a.out, extra)
     if os.path.exists(dest):
         continue

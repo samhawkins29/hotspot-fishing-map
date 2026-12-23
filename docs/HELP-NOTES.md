@@ -54,3 +54,5 @@ Not sourced? Leave it out. Checked line by line on 2026-12-23. "Rating" is how s
 | Mahi and jacks under Sargassum | [Casazza 2008](https://core.ac.uk/download/149230643.pdf) (off North Carolina) | Thesis |
 | Cobia beach run | sources in `data/cobia-run.json` | Mixed |
 | 1963 grounds | [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md) | Agency |
+| Bottom temperature: which reef fish traps caught more readily in warmer or cooler bottom water | [Bacheler and Shertzer 2020](https://int-res.com/abstracts/meps/v642/p179-190) | Peer reviewed |
+| Bottom temperature: how far off the model is | Our own check against GTSPP casts, [BOTTOM-TEMP.md](BOTTOM-TEMP.md) | Own test |
