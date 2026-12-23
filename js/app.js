@@ -157,7 +157,7 @@ const LAYERS = [
   {
     id: 'depthshade', label: 'Rainbow depth shading', on: false, opacity: 0.5,
     hint: 'The bottom colored by depth, shallow to deep',
-    note: 'Colors the bottom by depth: red and yellow shallow, green around 100-200 ft, blue and purple deep. Use it to spot humps, holes and the edge of the shelf at a glance. Marine charts tint the water by depth too, usually blue for shallow and white for deep, so shallow water stands out. This rainbow is made for reading the bottom, not for judging safe water. Off by default; the depth lines stay on.',
+    note: 'Colors the bottom by depth: red and yellow shallow, green around 100-200 ft, blue and purple deep. Use it to spot humps, holes and the edge of the shelf at a glance. Marine charts tint shallow water blue. This rainbow is made for reading the bottom, not for judging safe water. Off by default; the depth lines stay on.',
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
@@ -179,14 +179,14 @@ const LAYERS = [
   {
     id: 'reefzones', label: 'Fish havens and permitted reef areas', on: false, opacity: 0.8,
     hint: 'Zones where artificial reefs may be built',
-    note: 'A fish haven is an area where artificial reef material (concrete, old ships, rock) is allowed to be sunk to draw fish. The material usually covers only part of the area, so look for it on your sounder. Marine charts outline these areas because the material stands up off the bottom and makes the water shallower than the depths around it; the chart often lists a minimum depth over it. From NOAA charts.',
+    note: 'A fish haven is a place where rock, concrete, old boats and the like are put down as shelter for fish. Look for the material on your sounder. Marine charts outline these areas because it sticks up off the bottom and can get in the way of boats; some list a minimum depth. From NOAA charts.',
     lazy: 'data/reef_zones.json',
     parts: [['reefzones-fill', 'fill-opacity', 0.25], ['reefzones-line', 'line-opacity', 1]],
   },
   {
     id: 'oldgrounds', label: 'Old fishing grounds (1963)', on: false, opacity: 1,
     hint: 'Where captains fished in 1963',
-    note: 'A history layer for ideas on where to look; it is not on marine charts. 187 grounds that party, charter and commercial captains named in a 1963 Florida state survey. Tap one for the fish, depth, bottom and best season back then. The boxes are rough areas, not exact spots.',
+    note: 'A history layer for ideas on where to look, taken from a survey, not from marine charts. 187 grounds that party, charter and commercial captains named in a 1963 Florida state survey. Tap one for the fish, depth, bottom and best season back then. The boxes are rough areas, not exact spots.',
     get swatches() { return Object.entries(GROUND_KINDS).map(([k, label]) => ({ label, color: GROUND_COLORS[k], line: true })); },
     lazy: 'data/old-grounds.json',
     parts: [['oldgrounds-fill', 'fill-opacity', 0.12], ['oldgrounds-line', 'line-opacity', 1], ['oldgrounds-label', 'text-opacity', 1]],
@@ -763,19 +763,19 @@ function buildPanel() {
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds cloudy gaps filled outline age old',
     ...(it.id === 'sst' ? { attach: satFold } : {}),
     ...(it.id === 'sst' ? { hint: 'How warm the surface is, from satellite',
-      note: 'Satellite water temperature at the surface in °F. Anglers use it to find water in the range a fish likes and breaks, where the color changes fast. Paper and electronic charts leave this out because it changes every day. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
-    ...(it.id === 'filled' ? { hint: 'Shows which water temps are older readings', note: 'Satellites cannot see water temperature through clouds. Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
+      note: 'Satellite water temperature at the surface in °F. Anglers use it to find water in the range a fish likes and breaks, where the color changes fast. This comes from satellites; marine charts have no symbol for water temperature. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
+    ...(it.id === 'filled' ? { hint: 'Shows which water temps are older readings', note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
     ...(it.id === 'chl' ? { hint: 'Blue water or green water, and the edge between',
-      note: 'Chlorophyll is the green in tiny floating plants, which feed the food chain. Low = clearer, bluer water; high = greener water. Many offshore anglers look for clean blue water and work the edge where the color changes. It is not on marine charts because it moves every day.' } : {}),
-    ...(it.id === 'sarg' ? { hint: 'Floating weed that mahi hang under', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
+      note: 'Chlorophyll is the green in tiny floating plants, which feed the food chain. Low = clearer, bluer water; high = greener water. Many offshore anglers look for clean blue water and work the edge where the color changes. This comes from satellites; marine charts have no symbol for it.' } : {}),
+    ...(it.id === 'sarg' ? { hint: 'Floating weed that mahi gather under', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi and jacks gather under it. This comes from satellites; marine charts have no symbol for it. Only big mats show and clouds leave gaps.' } : {}),
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges where bait gathers',
-    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Breaks move every day, so they are not on marine charts. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
+    note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and draws mahi, tuna and wahoo, so crews troll along the line. Breaks can move miles in hours. They come from satellites; marine charts have no symbol for them. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), where wahoo crews like to look. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'The warm, fast current offshore, and its edge',
-    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Wahoo and mahi ride along its edges, so crews troll there. Captains also plan for it because it averages about 2.5 knots, up to about 4.5 off Cape Florida, and wind against it builds steep seas. NOAA's Coast Pilot, the book that goes with the charts, describes it but warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
+    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Wahoo and mahi ride along its edges, so crews troll there. Captains also plan for it because it averages about 2.5 knots, up to about 4.5 off Cape Florida, and wind against it builds steep seas. Some marine charts mark roughly where its middle runs, but NOAA's Coast Pilot warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();

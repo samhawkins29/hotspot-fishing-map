@@ -764,7 +764,7 @@ export function initSatellite(map, opts = {}) {
       : !sp ? '<p class="sat-note">No weedline image yet.</p>'
       : sargOdd ? `<p class="sat-note"><strong>${esc(sargBadge(sp).replace(/^Weedlines: /, ''))}.</strong> ${esc(sargInfo(sp))}</p>`
       : `<p class="sat-note">Weedlines seen ${esc(fmtDays(sp.from_date, sp.date))}; ${esc(sp.clear_pct ?? '?')}% of the water was clear.</p>
-        <help-note class="sat-note">Yellow-green = floating weed (Sargassum). Only big mats in 68°F+ water show. Mostly April to October.</help-note>`;
+        <help-note class="sat-note">Yellow-green = floating weed (Sargassum). Only big mats in 68°F+ water show.</help-note>`;
     return `
       <div class="sat-chips" role="group" aria-label="Satellite date">${chips}</div>
       ${offNote}
