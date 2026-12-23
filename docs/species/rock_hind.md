@@ -107,6 +107,23 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 5/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Crabs, about two thirds of what they eat, then fish (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- **What to look for:** no good source found yet.
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Deeper reef: survey divers saw them on 12% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+  - Mar, May, Jun: NE, ECF: The few spawning fish ever checked were in 120-175 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 70-85°F suits them; surface temperature says little about the bottom, so it counts only a little.

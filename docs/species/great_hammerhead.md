@@ -106,6 +106,22 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Jan, Feb, Mar; shown 6/12 months; KEYS: peak Apr, May, Jun, Jul; shown 6/12 months; SW: peak May, Jun, Jul; shown 5/12 months; BIGBEND: peak none; shown 3/12 months; PAN: peak none; shown 3/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+  - SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:** no good source found yet.
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Usually in about 72-86°F water (estimate).

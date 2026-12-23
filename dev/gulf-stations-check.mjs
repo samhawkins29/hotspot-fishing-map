@@ -12,6 +12,7 @@ import { json, start, scorer, rank, topFifth } from './reef-survey/score.mjs';
 
 const REGIONS = ['PAN', 'BIGBEND', 'SW'], MONTH = 6, MIN_HITS = 15, all = process.argv.includes('--all');
 const rules = json('data/hotspot-rules.json');
+rules.trust = json('data/source-grades.json').trust; // as the app loads them
 const { visits, fish } = readGulf('camera'), use = Object.fromEntries(REGIONS.map((r) => [r, all ? fish : USE[r]]));
 const surveyFrom = (rows) => ({ fish, use, areas: AREAS.map((a) => ({ ...a, years: [0, 0] })), cells: packVisits(rows, fish) });
 const score = (survey, rows) => { start(rules, survey); const f = scorer(fish); return rows.map((v) => f(v.lon, v.lat, MONTH)); };

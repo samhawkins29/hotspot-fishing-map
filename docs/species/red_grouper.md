@@ -110,6 +110,30 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
+  - Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
+- **What to look for:**
+  - Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
+  - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Feb, Mar, Apr, May, Jun: SW, BIGBEND, PAN: Spawning on low hard bottom with a thin layer of sand, averaging about 230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/) B)
+  - May, Jun: KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+  - Jul, Aug, Nov, Dec: SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
+  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:**
+  - Heat and cold limits are not known. Red tide and low-oxygen bottom water hit them hard, so check the red tide map first. ([FWC](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

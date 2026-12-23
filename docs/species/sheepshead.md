@@ -102,6 +102,29 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; BIGBEND: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; PAN: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Barnacles, crabs and shrimp, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
+- **What to look for:**
+  - Oyster bars, seawalls and creeks. In late winter, rocks, artificial reefs and channel markers. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Dec: NE: A club column says they move in now: jetties, bridges and the ICW. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
+  - Feb, Mar: NE: Two top club anglers target big ones offshore in 45-60 ft. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=147129) A)
+  - Mar: SW: A captain catches them on rock piles with shrimp-tipped jigs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+  - Mar, Apr: PAN: A captain's best months. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) B)
+  - Mar, Apr: Usual spawning months, after they move nearshore in late winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
+  - May, Jun: NE: A club column finds them on the rocks with reds and trout. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 57-79°F water; below about 50°F they thin out or move on.

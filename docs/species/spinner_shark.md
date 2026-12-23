@@ -85,6 +85,22 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 7/12 months; ECF: peak none; shown 5/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Mainly bait fish, plus rays, squid and octopus. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+- **What to look for:**
+  - Saltier water, inshore and offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:** no good source found yet.
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0.8, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 68-83°F water; below about 64°F they thin out or move on.

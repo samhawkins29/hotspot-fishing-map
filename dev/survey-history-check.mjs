@@ -16,6 +16,7 @@ const TEST_FROM = 2021; // first held-back year; nothing in the app was set on l
 const MIN_HITS = 15;
 const all = process.argv.includes('--all');
 const rules = json('data/hotspot-rules.json');
+rules.trust = json('data/source-grades.json').trust; // as the app loads them
 const reef = rules.species.filter((s) => s.group === 'reef_bottom').map((s) => s.id);
 const { visits, fish } = readVisits();
 const REGIONS = AREAS.filter((a) => a.kind !== 'camera').flatMap((a) => a.regions); // Gulf: dev/gulf-stations-check.mjs

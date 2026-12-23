@@ -103,6 +103,28 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Whatever is there: crabs, shrimp, worms, small fish and clams. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+- **What to look for:**
+  - Hard bottom on the shallower part of the shelf. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Jan, Feb, Mar, Dec: NE: A captain's best season. Most of their spots are in 65-90 ft. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B; [Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) A)
+  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - Oct: SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- **Water temperature:**
+  - A captain finds the best bite off northeast Florida with water around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
+  - The southern stock does better in cooler years. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
+  - Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 61-86°F water; below about 54°F they thin out or move on.

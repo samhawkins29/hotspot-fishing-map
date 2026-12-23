@@ -103,6 +103,26 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- **What to look for:**
+  - Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May, Jun: NE: Peak spawning at the surface offshore (South Carolina study). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+  - Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+  - Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:**
+  - Where they go depends mostly on temperature, but no number is published. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 70-86°F water; presence is mostly temperature-driven, so warm months are best in the north.

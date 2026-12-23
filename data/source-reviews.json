@@ -1,0 +1,2796 @@
+{
+ "about": "Every source the app uses and what we know about it: kind, how much of it we read, where the work was done. Hand-kept; tools/grade_sources.py grades each one A to F. See docs/SOURCE-RATINGS.md.",
+ "sources": {
+  "keysweekly_brandenburg_yellowtail": {
+   "title": "Keys Weekly: Captain Joel's fishin' holes, seasonal bites in Marathon (yellowtail on reefs and wrecks from 20 to 100 ft in December)",
+   "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_keys_forecast_hawk_channel": {
+   "title": "Florida Sportsman: Keys fishing forecast (Hawk Channel patch reefs in 15-35 ft producing reef fish)",
+   "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_bigbend_forecast_seabass": {
+   "title": "Florida Sportsman: Big Bend forecast (black sea bass in 6-10 ft off Homosassa in May)",
+   "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038",
+   "kind": "magazine",
+   "read": "no",
+   "area": "florida"
+  },
+  "fs_westcentral_forecast_seabass": {
+   "title": "Florida Sportsman: West central weekend fishing forecast (black sea bass in 10-20 ft nearshore Tampa Bay)",
+   "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040",
+   "kind": "magazine",
+   "read": "no",
+   "area": "florida"
+  },
+  "schlenker2021": {
+   "title": "Schlenker et al. 2021. Dolphinfish satellite tagging, Florida Straits and northern Gulf. Frontiers in Marine Science 8:626082",
+   "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ncsg_mahi2021": {
+   "title": "NC Sea Grant, Hook Line & Science (2021). What depth and water temperature do mahi-mahi prefer?",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/2021/05/03/what-depth-and-water-temperature-do-mahi-mahi-prefer",
+   "kind": "university",
+   "read": "no",
+   "area": "southeast"
+  },
+  "farrell2014": {
+   "title": "Farrell et al. 2014. Dolphinfish habitat model, US east coast. Fisheries Research 151:177-190",
+   "url": "https://scholars.duke.edu/individual/pub1020334",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "theisen2012": {
+   "title": "Theisen & Baldwin 2012. Wahoo movements and habitat use (4 PSAT fish off Palm Beach/Grand Bahama). Marine Biology (abstract)",
+   "url": "https://link.springer.com/article/10.1007/s00227-012-2010-x",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "pratt2021": {
+   "title": "Pratt 2021. Sailfish catch SST off the Florida east coast, 2003-2018. Mako: NSU Undergraduate Student Journal",
+   "url": "https://nsuworks.nova.edu/mako/vol2021/iss1/1",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "luo2015": {
+   "title": "Luo et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE (65 of 124 tagged pelagics used discontinuity zones)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "kraus2011": {
+   "title": "Kraus, Wells & Rooker 2011. Blue marlin horizontal and vertical movements in the Gulf of Mexico. Marine Biology",
+   "url": "https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "horodysky2004": {
+   "title": "Horodysky 2004. White marlin PSAT habitat use. MS thesis, VIMS",
+   "url": "https://core.ac.uk/download/235412854.pdf",
+   "kind": "university",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "braun2019": {
+   "title": "Univ. of Washington news on Braun, Gaube et al. 2019 (ICES J. Mar. Sci.), swordfish tagged off Miami",
+   "url": "https://www.washington.edu/news/2019/11/04/swordfish-as-oceanographers-satellite-tags-allow-research-of-oceans-twilight-zone-off-florida",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "dewar2011": {
+   "title": "Dewar et al. 2011. Swordfish satellite tagging. Fisheries Oceanography 20:219-241",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/Dewar_et_al_2011_FOG.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "hoolihan2014": {
+   "title": "Hoolihan et al. 2014. Vertical and horizontal movements of yellowfin tuna in the Gulf of Mexico. Marine and Coastal Fisheries 6:211-222",
+   "url": "https://www.tamug.edu/wellsfisherieslab/pdf/publications/Vertical%20and%20Horizontal%20Movements%20of%20Yellowfin%20Tuna.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "pruzinsky2020": {
+   "title": "Pruzinsky et al. 2020. Blackfin tuna early life stages, northern Gulf of Mexico. Frontiers in Marine Science 7:257",
+   "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00257/pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "rooker2016_sailfish": {
+   "title": "Lam CH, Galuardi B, Mendillo A, Chandler E, Lutcavage ME. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports 6:38163 (UMass Dartmouth). Key kept as rooker2016_sailfish for compatibility.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "utmsi_yellowfin2024": {
+   "title": "UT Marine Science Institute news on Ramirez-Mendoza et al. 2024, Sci. Rep. (yellowfin and Gulf eddies)",
+   "url": "https://utmsi.utexas.edu/following-the-flow-study-identifies-the-best-habitat-for-yellowfin-tuna/",
+   "kind": "university",
+   "read": "no",
+   "area": "southeast"
+  },
+  "aoml2016": {
+   "title": "NOAA AOML PhOD project report 2016: Gulf longline catch of bluefin, yellowfin, swordfish vs ocean features",
+   "url": "https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwri_efh_dw": {
+   "title": "FWRI metadata: Dolphin and Wahoo Essential Fish Habitat (SAFMC)",
+   "url": "https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "safmc2017_dolphin": {
+   "title": "SAFMC 2017. Dolphin fishery performance report information document",
+   "url": "https://safmc.net/documents/a17_dolphin_info-fpr_draft042417-pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "iccat_blf": {
+   "title": "ICCAT Manual 2.1.10.7 Blackfin tuna",
+   "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "iccat_skj": {
+   "title": "ICCAT Manual 2.1.3 Skipjack tuna",
+   "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "iccat_lta": {
+   "title": "ICCAT Manual 2.1.10.5 Little tunny",
+   "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "iccat_kgm": {
+   "title": "ICCAT Manual 2.1.10.4 King mackerel",
+   "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "safmc_kgm2018": {
+   "title": "SAFMC Mackerel Cobia AP king mackerel information document, 2018",
+   "url": "https://safmc.net/documents/a5a_mcap_kingmack_fprinfo-pdf/",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "gsmfc_kgm": {
+   "title": "GSMFC king mackerel habitat table",
+   "url": "https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_mackerel": {
+   "title": "NOAA Fisheries. Making Sense of Mackerel (zones and winter mixing zone)",
+   "url": "https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "noaa_spanish": {
+   "title": "NOAA Fisheries species page: Spanish mackerel",
+   "url": "https://www.fisheries.noaa.gov/species/spanish-mackerel",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "gsmfc_spm": {
+   "title": "GSMFC Spanish mackerel habitat table",
+   "url": "https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_gonecoastal2014": {
+   "title": "FWC 'Gone Coastal' column, April 2014 (Spanish mackerel and bluefish)",
+   "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/afa811",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "flmnh_cero": {
+   "title": "Florida Museum species profile: Cero (Scomberomorus regalis)",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "perkinson2019": {
+   "title": "Perkinson et al. 2019. Cobia stock structure and movement. Fishery Bulletin 117(3):220-233",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "crear2020": {
+   "title": "Crear et al. 2020. Cobia temperature use in Chesapeake Bay. Frontiers in Marine Science (NOAA repository copy)",
+   "url": "https://repository.library.noaa.gov/view/noaa/37497/noaa_37497_DS1.pdf",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "gottesman2024": {
+   "title": "Gottesman 2024. SEDAR95-RD07: seasonal migration of cobia and temperature (NC/VA acoustic study)",
+   "url": "https://sedarweb.org/documents/sedar-95-rd07-investigating-the-seasonal-migration-of-cobia-rachycentron-canadum-and-the-influence-of-temperature-on-movement-ecology",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "ifas_franklin_cobia": {
+   "title": "UF/IFAS Franklin Co. Extension 2021. Cobia, an amazing fish and fishery for north Florida",
+   "url": "https://blogs.ifas.ufl.edu/franklinco/2021/03/10/cobia-an-amazing-fish-and-fishery-for-north-florida/",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "ifas_escambia_cobia": {
+   "title": "UF/IFAS Escambia Co. Extension 2022. Ling (cobia) of the Florida Panhandle",
+   "url": "https://blogs.ifas.ufl.edu/escambiaco/2022/07/08/ling-of-the-florida-panhandle-or-should-i-say-cobia-of-the-florida-panhandle/",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "asmfc_bluefish": {
+   "title": "ASMFC Bluefish habitat fact sheet",
+   "url": "https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "flmnh_crevalle": {
+   "title": "Florida Museum species profile: Crevalle jack",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_tripletail": {
+   "title": "FWC species profile: Tripletail",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gcfi_tripletail": {
+   "title": "GCFI Proceedings. Seasonal movements and migratory patterns of tripletail in Florida coastal waters",
+   "url": "https://proceedings.gcfi.org/proceedings/seasonal-movements-and-migratory-patterns-of-tripletail-lobotes-surinamensis-in-florida-coastal-waters/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_barracuda": {
+   "title": "Florida Museum species profile: Great barracuda",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "nsu_barracuda": {
+   "title": "NSU faculty article: PSAT-tagged great barracuda off south Florida",
+   "url": "https://nsuworks.nova.edu/occ_facarticles/743",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "flmnh_littletunny": {
+   "title": "Florida Museum species profile: Little tunny",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "kajiura2016": {
+   "title": "Kajiura & Tellman 2016. Blacktip shark winter aggregations off southeast Florida. PLoS ONE",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "kajiura2026": {
+   "title": "Kajiura, Waldron, Freeman & Bowers 2026. Eleven-year aerial survey of blacktip sharks, SE Florida. Frontiers in Marine Science 13",
+   "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_spinner": {
+   "title": "FWC species profile: Spinner shark",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sharks/spinner-shark/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "simpfendorfer2005": {
+   "title": "Simpfendorfer et al. 2005. Immature bull sharks in the Caloosahatchee River. Estuaries 28:78-85",
+   "url": "https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_sharks": {
+   "title": "FWC recreational shark fishing page",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_redsnapper": {
+   "title": "NOAA Fisheries species page: Red snapper",
+   "url": "https://www.fisheries.noaa.gov/species/red-snapper",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2021": {
+   "title": "Bacheler et al. 2021. Red snapper behaviour on a NC reef (PMC8099871). Scientific Reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "usgs_groupers_edge": {
+   "title": "USGS. Groupers on the edge: shelf-edge spawning habitat in the NE Gulf",
+   "url": "https://pubs.usgs.gov/publication/70034342",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "noaa_vermilion": {
+   "title": "NOAA Fisheries species page: Vermilion snapper",
+   "url": "https://www.fisheries.noaa.gov/species/vermilion-snapper",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_graysnapper": {
+   "title": "FWC species profile: Gray snapper",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_keys_guide": {
+   "title": "FWC Florida Keys boating and angling guide, sport fish page",
+   "url": "https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_duval_guide": {
+   "title": "FWC Nassau/Duval boating and angling guide, sport fish page",
+   "url": "https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_tampa_guide": {
+   "title": "FWC Tampa Bay boating and angling guide, sport fish page",
+   "url": "https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gcoos_mutton": {
+   "title": "GCOOS species profile: Mutton snapper",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_yellowtail": {
+   "title": "NOAA Fisheries species page: Yellowtail snapper",
+   "url": "https://www.fisheries.noaa.gov/species/yellowtail-snapper",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_gag": {
+   "title": "FWC research: Gulf gag",
+   "url": "https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gcoos_gag": {
+   "title": "GCOOS species profile: Gag",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Gag/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_redgrouper": {
+   "title": "NOAA Fisheries species page: Red grouper",
+   "url": "https://www.fisheries.noaa.gov/species/red-grouper",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gcoos_redgrouper": {
+   "title": "GCOOS species profile: Red grouper",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_blackgrouper": {
+   "title": "NOAA Fisheries species page: Black grouper",
+   "url": "https://www.fisheries.noaa.gov/species/black-grouper",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "safmc_spawning": {
+   "title": "SAFMC. Timing and location of reef fish spawning activity (meeting document)",
+   "url": "https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_goliath": {
+   "title": "FWC: Goliath grouper",
+   "url": "https://www.myfwc.com/Goliath",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_goliath_permit": {
+   "title": "FWC: Goliath Grouper Harvest Permit (limited-entry lottery, state waters)",
+   "url": "https://myfwc.com/license/recreational/saltwater-fishing/goliath-grouper-harvest-permit/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "noaa_amberjack": {
+   "title": "NOAA Fisheries species page: Greater amberjack",
+   "url": "https://www.fisheries.noaa.gov/species/greater-amberjack",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "oe_pulley2014": {
+   "title": "NOAA Ocean Explorer, Pulley Ridge 2014 log (red grouper excavations)",
+   "url": "https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_triggerfish": {
+   "title": "FWC species profile: Gray triggerfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_hogfish": {
+   "title": "FWC species profile: Hogfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_goldentile": {
+   "title": "NOAA Fisheries species page: Golden tilefish",
+   "url": "https://www.fisheries.noaa.gov/species/golden-tilefish",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "able1993": {
+   "title": "Able, Grimes, Jones & Twichell 1993. Tilefish habitat off east-central Florida. Bull. Mar. Sci. (USGS record)",
+   "url": "https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_bluelinetile": {
+   "title": "NOAA Fisheries species page: Blueline tilefish",
+   "url": "https://www.fisheries.noaa.gov/species/blueline-tilefish",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_redtide2005": {
+   "title": "FWC: 2005 offshore red tide associated mortalities",
+   "url": "https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gcoos_cubera": {
+   "title": "GCOOS species profile: Cubera snapper (regulation text on page unreliable)",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_wfmpa": {
+   "title": "NOAA Fisheries: West Florida Marine Protected Areas",
+   "url": "https://www.fisheries.noaa.gov/southeast/west-florida-marine-protected-areas",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "fwc_permit": {
+   "title": "FWC FWRI: Permit life history",
+   "url": "https://myfwc.com/research/saltwater/fish/permit/life-history/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_wdr": {
+   "title": "FWC FWRI: Western Dry Rocks research (1 sq mi seasonal closure Apr 1-Jul 31)",
+   "url": "https://myfwc.com/research/saltwater/wdr/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "asmfc_blackdrum": {
+   "title": "ASMFC Atlantic Sciaenid Habitats: Black drum",
+   "url": "https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gcoos_flounder": {
+   "title": "GCOOS species profile: Southern flounder",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_mullet": {
+   "title": "FWC species profile: Striped mullet",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_mullet2005": {
+   "title": "FWC/FWRI 2005 update of the stock assessment for striped mullet in Florida",
+   "url": "https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_bocagrande": {
+   "title": "FWC FWRI 2002-2004 Boca Grande Pass tarpon catch-and-release report",
+   "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "purtlebaugh2020": {
+   "title": "Purtlebaugh, Martin & Allen 2020. Poleward expansion of common snook. PLOS ONE 15(6):e0234083",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "nsf_snook": {
+   "title": "NSF news: How do snook survive cold spells (Shark River telemetry)",
+   "url": "https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "btt2026": {
+   "title": "Bonefish & Tarpon Trust, Feb 2026. Cold snap impacts on south Florida's fisheries",
+   "url": "https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "murchie2011": {
+   "title": "Murchie et al. 2011. Bonefish thermal tolerance (Bahamas)",
+   "url": "https://goldberglab.wisc.edu/pdf/P072.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "um_tarpon2020": {
+   "title": "Univ. of Miami Rosenstiel press release (2020) on 'Migrations and movements of Atlantic tarpon revealed by two decades of satellite tagging', Fish and Fisheries",
+   "url": "https://news.miami.edu/rosenstiel/stories/2020/01/new-study-reveals-international-movements-of-atlantic-tarpon-need-for-protection.html",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "gilbert1986": {
+   "title": "Gilbert 1986. Florida pompano species profile. USFWS Biological Report 82(11.42)",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "asmfc_reddrum": {
+   "title": "ASMFC Atlantic Sciaenid Habitat: Red drum (2025)",
+   "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "asmfc_seatrout": {
+   "title": "ASMFC Atlantic Sciaenid Habitat: Spotted seatrout (2025)",
+   "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwc_sheepshead": {
+   "title": "FWC species profile: Sheepshead",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_reddrum_spawn": {
+   "title": "FWC research: Red drum spawning (SW Florida aggregations)",
+   "url": "https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "belkin2021": {
+   "title": "Belkin 2021. Remote sensing of ocean fronts in marine ecology and fisheries. Remote Sensing 13:883",
+   "url": "https://www.mdpi.com/2072-4292/13/5/883/htm",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "seki2002": {
+   "title": "Seki et al. 2002. Swordfish and the subtropical front, North Pacific",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/seki_swordfish_2002.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "polovina2001": {
+   "title": "Polovina et al. 2001. The transition zone chlorophyll front (North Pacific)",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/polovina_zone_2001.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "erddap_murfront": {
+   "title": "NOAA CoastWatch ERDDAP: erdMurFront41USAtlantic (daily MUR SST fronts and gradients, 0.01 deg)",
+   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/erdMurFront41USAtlantic.html",
+   "kind": "agency",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "fronts_toolbox": {
+   "title": "fronts-toolbox documentation: Cayula-Cornillon algorithm",
+   "url": "https://fronts-toolbox.readthedocs.io/latest/algorithms/cayula-cornillon.html",
+   "kind": "university",
+   "read": "no",
+   "area": "southeast"
+  },
+  "miller2009": {
+   "title": "Miller 2009. Composite front maps. Journal of Marine Systems (repository record)",
+   "url": "https://plymsea.ac.uk/id/eprint/6142/",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "brodie2018": {
+   "title": "Brodie et al. 2018. Integrating dynamic subsurface habitat metrics into species distribution models. Frontiers in Marine Science 5:219",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2018.00219/full",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "welch_ecocast": {
+   "title": "Welch et al. Hindcast comparison of EcoCast and Marxan (PMC7317865)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317865",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "qi_hu_wfs": {
+   "title": "Qi/Hu et al. SeaWiFS chlorophyll accuracy on the West Florida Shelf (USF C-IMAGE)",
+   "url": "https://digitalcommons.usf.edu/cimage_pubs/95",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "ncsg_moon": {
+   "title": "NC Sea Grant summary of Andrzejaczek et al. 2024 (lunar effects on pelagic fish)",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/how-does-the-moon-phase-affect-fish/",
+   "kind": "university",
+   "read": "no",
+   "area": "southeast"
+  },
+  "ncei_cwtg": {
+   "title": "NOAA NCEI Coastal Water Temperature Guide, monthly averages (all stations table)",
+   "url": "https://www.ncei.noaa.gov/access/coastal-water-temperature-guide/all_table.html",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "nws_upwelling03": {
+   "title": "NWS Melbourne. July 2003 east-central Florida upwelling",
+   "url": "https://www.weather.gov/media/mlb/marine/upwelling03.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "nws_si_temps": {
+   "title": "NWS Melbourne. Sebastian Inlet water temperatures and upwelling (2013)",
+   "url": "https://www.weather.gov/media/mlb/marine/SI_water_temps.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "nws_gulfstream": {
+   "title": "NWS Melbourne. Average distance to the Gulf Stream (100-fathom line)",
+   "url": "https://weather.gov/mlb/gulfstream_average",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "um_floridacurrent": {
+   "title": "Univ. of Miami Ocean Surface Currents: Florida Current",
+   "url": "https://oceancurrents.rsmas.miami.edu/atlantic/florida.html",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "nccos_loopcurrent": {
+   "title": "NOAA NCCOS. Loop Current anchoring, shelf upwelling and gag recruitment (Weisberg & Liu 2017)",
+   "url": "https://coastalscience.noaa.gov/?p=36093",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "ifas_charlotte_bait": {
+   "title": "UF/IFAS Charlotte Co. 2016. Southwest Florida baitfish species profiles",
+   "url": "https://blogs.ifas.ufl.edu/charlotteco/2016/06/01/southwest-florida-baitfish-species-profiles",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "natgeo_mullet": {
+   "title": "National Geographic. Striped mullet migration",
+   "url": "https://www.nationalgeographic.com/animals/article/striped-mullet-fish-migration",
+   "kind": "magazine",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "casazza2008": {
+   "title": "Casazza 2008. Fish communities of pelagic Sargassum, Gulf Stream off NC. MS thesis, UNC Wilmington",
+   "url": "https://core.ac.uk/download/149230643.pdf",
+   "kind": "university",
+   "read": "no",
+   "area": "southeast"
+  },
+  "sfm_jax": {
+   "title": "Sport Fishing Magazine. Fishing in Jacksonville, Florida",
+   "url": "https://www.sportfishingmag.com/travel/fishing-in-jacksonville-florida/",
+   "kind": "magazine",
+   "read": "no",
+   "area": "florida"
+  },
+  "fs_ne_wahoo": {
+   "title": "Florida Sportsman. Northeast Florida wahoo fishing",
+   "url": "https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319",
+   "kind": "magazine",
+   "read": "no",
+   "area": "florida"
+  },
+  "fwc_howtofish": {
+   "title": "FWC: How to fish (saltwater)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/how-to-fish/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "lead_islamorada_hump": {
+   "title": "George Poveromo. Blackfin tuna on the Islamorada Hump (lead found by search, NOT read)",
+   "url": "https://georgepoveromo.com/blackfin_tuna_on_the_islamorada_hump.html",
+   "kind": "magazine",
+   "read": "unread",
+   "area": "florida"
+  },
+  "lead_middle_grounds": {
+   "title": "Florida Sportsman. Fishing the Florida Middle Ground (lead found by search, NOT read)",
+   "url": "https://www.floridasportsman.com/editorial/fishing_florida_middle_ground/397090",
+   "kind": "magazine",
+   "read": "unread",
+   "area": "florida"
+  },
+  "lead_destin": {
+   "title": "Marlin Magazine. Destin offshore fishing (lead found by search, NOT read)",
+   "url": "https://www.marlinmag.com/destin-offshore-fishing/",
+   "kind": "magazine",
+   "read": "unread",
+   "area": "florida"
+  },
+  "fwc_handling": {
+   "title": "FWC: Fish handling (catch-and-release best practices)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "fwc_barotrauma": {
+   "title": "FWC: Barotrauma and descending devices",
+   "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "noaa_descend2022": {
+   "title": "NOAA Fisheries bulletin FB22-001: DESCEND Act requirements (Gulf reef fish; expired Jan 13, 2026)",
+   "url": "https://www.fisheries.noaa.gov/bulletin/noaa-fisheries-reminds-reef-fish-fishermen-descend-act-requirements-and-announces",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "noaa_descend_cont": {
+   "title": "NOAA Fisheries action: Continuation of management measures to reduce reef fish release mortality (information gathering, Jul 2026)",
+   "url": "https://www.fisheries.noaa.gov/action/continuation-management-measures-reduce-reef-fish-release-mortality",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwc_regs": {
+   "title": "FWC recreational saltwater fishing regulations",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "hms_permit": {
+   "title": "NOAA Fisheries: Atlantic HMS Angling Permit",
+   "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit-open-access",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "sedar95_rd07": {
+   "title": "SEDAR 95-RD07. Investigating the seasonal migration of cobia and the influence of temperature on movement ecology.",
+   "url": "https://sedarweb.org/documents/sedar-95-rd07-investigating-the-seasonal-migration-of-cobia-rachycentron-canadum-and-the-influence-of-temperature-on-movement-ecology",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "jenkins2009": {
+   "title": "Maki Jenkins KL, McBride RS. 2009. Reproductive biology of wahoo, Acanthocybium solandri, from the Atlantic coast of Florida and the Bahamas. Marine and Freshwater Research 60(9):893-897",
+   "url": "https://doi.org/10.1071/MF08211",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "iccatwah2021": {
+   "title": "Travassos P, Martins K, Beltrao T. 2021. Description of Wahoo (WAH). ICCAT Manual, chapter 2.1.10.10",
+   "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "sepulveda2011": {
+   "title": "Sepulveda CA, Aalbers SA, Ortega-Garcia S, Wegner NC, Bernal D. 2011. Depth distribution and temperature preferences of wahoo off Baja California Sur, Mexico. Marine Biology 158(4):917-926",
+   "url": "https://doi.org/10.1007/s00227-010-1618-y",
+   "kind": "paper",
+   "read": "yes",
+   "area": "elsewhere"
+  },
+  "richardson2009": {
+   "title": "Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fisheries Oceanography 18(6):402-418",
+   "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "rooker2012": {
+   "title": "Rooker JR, Simms JR, Wells RJD, Holt SA, Holt GJ, Graves JE, Furey NB. 2012. Distribution and habitat associations of billfish and swordfish larvae across mesoscale features in the Gulf of Mexico. PLoS ONE 7(4):e34180",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "kerstetter2011": {
+   "title": "Kerstetter DW, Bayse SM, Fenton J, Graves JE. 2011. Sailfish habitat utilization and vertical movements in the southern Gulf of Mexico and Florida Straits. Marine and Coastal Fisheries 3(1):353-365",
+   "url": "https://doi.org/10.1080/19425120.2011.623990",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "iccatwhm2013": {
+   "title": "Hoolihan J. 2013. Description of White marlin (WHM). ICCAT Manual, chapter 2.1.7",
+   "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "range"
+  },
+  "lerner2013": {
+   "title": "Lerner JD, Kerstetter DW, Prince ED, Talaue-McManus L, Orbesen ES, Mariano A, Snodgrass D, Thomas GL. 2013. Swordfish vertical distribution and habitat use in relation to diel and lunar cycles in the western North Atlantic. Transactions of the American Fisheries Society 142(1):95-104",
+   "url": "https://doi.org/10.1080/00028487.2012.720629",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "muhling2011": {
+   "title": "Muhling BA, Lamkin JT, Quattro JM, Smith RH, Roberts MA, Roffer MA, Ramirez K. 2011. Collection of larval bluefin tuna (Thunnus thynnus) outside documented western Atlantic spawning grounds. Bulletin of Marine Science 87(3):687-694",
+   "url": "https://doi.org/10.5343/bms.2010.1101",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "hmsefh2017": {
+   "title": "NOAA Fisheries. 2017. Final Amendment 10 to the 2006 Consolidated Atlantic HMS FMP: Essential Fish Habitat (final rule 82 FR 42329, 2017-09-07; bluefin Gulf spawning HAPC from the 100 m isobath to the EEZ, east to 82 W)",
+   "url": "https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sutherland1980": {
+   "title": "Sutherland DF, Fable WA. 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Technical Memorandum NMFS-SEFC-12",
+   "url": "https://repository.library.noaa.gov/view/noaa/5385",
+   "kind": "report",
+   "read": "part",
+   "area": "southeast"
+  },
+  "perkinson2018": {
+   "title": "Perkinson M, Darden T, Denson MR, Brenkert K, Reyier E, Whittington J, Young J. 2018. Determining the stock boundary between South Atlantic and Gulf of Mexico managed stocks of cobia through the use of telemetry and population genetics. NOAA CRP final report; SEDAR58-RD22",
+   "url": "https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "stormer2018": {
+   "title": "Stormer DG, Juanes F. 2018. Overwinter habitat use, feeding habits and energetics of juvenile bluefish in the northern Florida coastal ocean. Estuaries and Coasts 41(5):1422-1435",
+   "url": "https://doi.org/10.1007/s12237-018-0370-2",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "rider2021": {
+   "title": "Rider MJ, McDonnell LH, Hammerschlag N. 2021. Multi-year movements of adult and subadult bull sharks: philopatry, connectivity, and environmental influences. Aquatic Ecology",
+   "url": "https://doi.org/10.1007/s10452-021-09845-6",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "hare2012": {
+   "title": "Hare JA, Wuenschel MJ, Kimball ME. 2012. Projecting range limits with coupled thermal tolerance - climate change models: gray snapper along the U.S. East Coast. PLoS ONE 7(12):e52294",
+   "url": "https://doi.org/10.1371/journal.pone.0052294",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "trotter2025": {
+   "title": "Trotter A, Carroll J, Onorato G, Cook K, Ritch J, Pulver J, Stevens P. 2025. Changes in growth and timing of sex change in subtropical fishes as compensatory responses to a severe cold event in Florida. Marine and Coastal Fisheries 17:vtaf029",
+   "url": "https://doi.org/10.1093/mcfafs/vtaf029",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "heidmann2024": {
+   "title": "Heidmann SL, Nemeth RS, Biggs CR, Kadison E, Kojis BL. 2024. Diel movements and space use of Lutjanus analis at a spawning aggregation site (St Croix, USVI). Marine Ecology Progress Series 739:207-225",
+   "url": "https://int-res.com/articles/meps_oa/m739p207.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "trejo2021": {
+   "title": "Trejo-Martinez J, Brule T, Morales-Lopez N, Colas-Marrufo T, Sanchez-Crespo M. 2021. Reproductive strategy of a continental shelf lane snapper population from the southern Gulf of Mexico. Marine and Coastal Fisheries 13(2)",
+   "url": "https://doi.org/10.1002/mcf2.10142",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gcoos_almaco": {
+   "title": "GCOOS RESTORE species profile: Almaco jack (page cites no references)",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gsmfc_gtf": {
+   "title": "GSMFC. Summary table of gray triggerfish life history for the Gulf of Mexico",
+   "url": "https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gsmfc_scamp": {
+   "title": "GSMFC. Gulf of Mexico habitat tables: Scamp (life-stage depth, temperature and habitat compilation)",
+   "url": "https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "koenig2017": {
+   "title": "Koenig CC, Bueno LS, Coleman FC, Cusick JA, Ellis RD, Kingon K, Locascio JV, Malinowski C, Murie DJ, Stallings CD. 2017. Diel, lunar, and seasonal spawning patterns of the Atlantic goliath grouper off Florida. Bulletin of Marine Science 93(2):391-406",
+   "url": "https://doi.org/10.5343/bms.2016.1013",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ellis2023": {
+   "title": "Ellis RD, Koenig CC, Locascio JV, Malinowski CR, Coleman FC. 2023. Spawning migrations of the Atlantic goliath grouper along the Florida Atlantic coast. Fishes 8(8):398",
+   "url": "https://doi.org/10.3390/fishes8080398",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "vecchio2025": {
+   "title": "Vecchio JL, Finch MW, Spanik KR, Zimney A, Smart TI. 2025. Black sea bass Centropristis striata year class strength and spatial extent from two long-term surveys off the SE U.S. Atlantic coast. Fishes 10(2):53",
+   "url": "https://doi.org/10.3390/fishes10020053",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "safmc2018rp": {
+   "title": "SAFMC SSC/Snapper Grouper AP. 2018. Red porgy information document",
+   "url": "https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gcoos_yellowedge": {
+   "title": "GCOOS RESTORE species profile: Yellowedge grouper (page cites no references)",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "blewett2014": {
+   "title": "Blewett DA, Stevens PW. 2014. Temperature variability in a subtropical estuary and implications for common snook, a cold-sensitive fish. Gulf of Mexico Science 32(1):44-54",
+   "url": "https://doi.org/10.18785/goms.3201.04",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "adams2012": {
+   "title": "Adams AJ, Hill JE, Kurth BN, Barbour AB. 2012. Effects of a severe cold event on the subtropical, estuarine-dependent common snook. Gulf and Caribbean Research 24(1):13-21",
+   "url": "https://doi.org/10.18785/gcr.2401.03",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "luo2019": {
+   "title": "Luo J, Ault JS, Ungar BT, Smith SG, Larkin MF, Davidson TN, Bryan DR, Farmer NA, Holt SA, Alford AS, Adams AJ, et al. 2020. Migrations and movements of Atlantic tarpon revealed by two decades of satellite tagging. Fish and Fisheries 21(2):290-318",
+   "url": "https://doi.org/10.1111/faf.12430",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lombardo2020": {
+   "title": "Lombardo et al. 2020 on bonefish spawning depth, as reported in the Florida Atlantic University news release (the page has since moved)",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_pomp_res": {
+   "title": "FWC FWRI: Florida pompano research (Gulf coast reproduction and age study)",
+   "url": "https://myfwc.com/research/saltwater/fish/pompano-permit/research/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fitzhugh2008": {
+   "title": "Fitzhugh GR, Fable WA Jr, Trent WL. 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2)",
+   "url": "https://doi.org/10.18785/goms.2602.02",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwc_weakfish": {
+   "title": "FWC species profile: Weakfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "levesque2015": {
+   "title": "Levesque JC. 2015. Age, growth, and recruitment patterns of juvenile ladyfish (Elops sp.) from the east coast of Florida (USA). PeerJ 3:e1392",
+   "url": "https://doi.org/10.7717/peerj.1392",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "stallings2016": {
+   "title": "Stallings CD, Peebles EB, Ayala O, Curtis JS, Wall KR. 2016. Lunar periodicity in spawning of white grunt, Haemulon plumierii. Bull Mar Sci 92(4):545-550",
+   "url": "https://doi.org/10.5343/bms.2016.1071",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "darcy1983": {
+   "title": "Darcy GH. 1983. Synopsis of biological data on the grunts Haemulon aurolineatum and H. plumieri. NOAA Tech Rep NMFS Circ 448 / FAO Fish Synop 133 (not re-checked)",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "nemeth2007": {
+   "title": "Nemeth RS, Blondeau J, Herzlieb S, Kadison E. 2007. Spatial and temporal patterns of movement and migration at spawning aggregations of red hind, Epinephelus guttatus, in the US Virgin Islands. Environ Biol Fishes",
+   "url": "https://doi.org/10.1007/s10641-006-9161-x",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "sadovy1994": {
+   "title": "Sadovy Y, Rosario A, Roman A. 1994. Reproduction in an aggregating grouper, the red hind, Epinephelus guttatus. Environ Biol Fishes 41:269-286 (not re-checked)",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "heemstra1993": {
+   "title": "Heemstra PC, Randall JE. 1993. FAO Species Catalogue Vol 16: Groupers of the world (not re-checked)",
+   "kind": "report",
+   "read": "no",
+   "area": "range"
+  },
+  "gcoos_yfg": {
+   "title": "GCOOS RESTORE species profile: Yellowfin grouper (Mycteroperca venenosa); no references cited on the page",
+   "url": "https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "schaerer2012": {
+   "title": "Scharer MT, Nemeth MI, Mann D, Locascio J, Appeldoorn RS, Rowell TJ. 2012. Sound production and reproductive behavior of yellowfin grouper, Mycteroperca venenosa, at a spawning aggregation. Copeia 2012(1):135-144 (not fetched)",
+   "url": "https://doi.org/10.1643/CE-10-151",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "williams2024": {
+   "title": "Williams SM, Prada C, Beltran DM. 2024. Prey diversity in the deep ocean: metabarcoding feeding ecology of the commercially important queen snapper in the US Caribbean. Front Mar Sci 11:1409336",
+   "url": "https://doi.org/10.3389/fmars.2024.1409336",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "allen1985": {
+   "title": "Allen GR. 1985. FAO Species Catalogue Vol 6: Snappers of the world (not re-checked)",
+   "kind": "report",
+   "read": "no",
+   "area": "range"
+  },
+  "burton2016": {
+   "title": "Burton ML, Potts JC, Carr DR. 2016. Age, growth and natural mortality of blackfin snapper Lutjanus buccanella from the southeastern United States and U.S. Caribbean. Gulf Caribb Res 27(1):66-73",
+   "url": "https://doi.org/10.18785/gcr.2701.10",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "rivera2019": {
+   "title": "Rivera Hernandez JM, Pena Alvarado N, Correa Velez K, Nemeth R, Appeldoorn R, Shervette V. 2019. Queen triggerfish reproductive biology in U.S. Caribbean waters. Trans Am Fish Soc 148(1):134-147",
+   "url": "https://doi.org/10.1002/tafs.10124",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "randall1967": {
+   "title": "Randall JE. 1967. Food habits of reef fishes of the West Indies. Stud Trop Oceanogr 5:665-847",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic",
+   "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf"
+  },
+  "scdnr_spade": {
+   "title": "SC DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990, Fish Bull 88:67-83; Bell 2005)",
+   "url": "https://www.dnr.sc.gov/marine/species/atlanticspadefish.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "smithvaniz2002": {
+   "title": "Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) FAO Living Marine Resources of the Western Central Atlantic, Vol 3 (not re-checked)",
+   "kind": "agency",
+   "read": "no",
+   "area": "range"
+  },
+  "fwc_brf": {
+   "title": "FWC species profile: Banded rudderfish (not fetched)",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish",
+   "kind": "agency",
+   "read": "unread",
+   "area": "florida"
+  },
+  "kimball2004": {
+   "title": "Kimball ME, Miller JM, Whitfield PE, Hare JA. 2004. Thermal tolerance and potential distribution of invasive lionfish (Pterois volitans/miles complex) on the east coast of the United States. Mar Ecol Prog Ser 283:269-278",
+   "url": "https://doi.org/10.3354/meps283269",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "morris2009": {
+   "title": "Morris JA Jr, Akins JL. 2009. Feeding ecology of invasive lionfish (Pterois volitans) in the Bahamian archipelago. Environ Biol Fishes 86:389-398 (not re-checked)",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "dahl2014": {
+   "title": "Dahl KA, Patterson WF III. 2014. Habitat-specific density and diet of rapidly expanding invasive red lionfish, Pterois volitans, populations in the northern Gulf of Mexico. PLoS ONE 9(8):e105852 (not re-checked)",
+   "url": "https://doi.org/10.1371/journal.pone.0105852",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "musyl2003": {
+   "title": "Musyl MK, Brill RW, Boggs CH, Curran DS, Kazama TK, Seki MP. 2003. Vertical movements of bigeye tuna (Thunnus obesus) associated with islands, buoys, and seamounts near the main Hawaiian Islands from archival tagging data. Fish Oceanogr 12(3):152-169",
+   "kind": "paper",
+   "read": "yes",
+   "area": "elsewhere",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf"
+  },
+  "drymon2010": {
+   "title": "Drymon JM, Powers SP, Dindo J, Dzwonkowski B, Henwood TA. 2010. Distributions of sharks across a continental shelf in the northern Gulf of Mexico. Mar Coast Fish 2:440-450",
+   "url": "https://doi.org/10.1577/C09-061.1",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "parsons2005": {
+   "title": "Parsons GR, Hoffmayer ER. 2005. Seasonal changes in the distribution and relative abundance of the Atlantic sharpnose shark in the north central Gulf of Mexico. Copeia 2005(4):914-920 (title only)",
+   "url": "https://doi.org/10.1643/0045-8511(2005)005[0914:SCITDA]2.0.CO;2",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "ajemian2020": {
+   "title": "Ajemian MJ, Drymon JM, Hammerschlag N, et al. 2020. Movement patterns and habitat use of tiger sharks (Galeocerdo cuvier) across ontogeny in the Gulf of Mexico. PLoS ONE 15(7):e0234868",
+   "url": "https://doi.org/10.1371/journal.pone.0234868",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "vaudo2014": {
+   "title": "Vaudo JJ, Wetherbee BM, Harvey G, et al. 2014. Intraspecific variation in vertical habitat use by tiger sharks in the western North Atlantic. Ecol Evol 4(10):1768-1786",
+   "url": "https://doi.org/10.1002/ece3.1053",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gibson2021": {
+   "title": "Gibson KJ, Streich MK, Topping TS, Stunz GW. 2021. New insights into the seasonal movement patterns of shortfin mako sharks in the Gulf of Mexico. Front Mar Sci 8:623104",
+   "url": "https://doi.org/10.3389/fmars.2021.623104",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "vaudo2016": {
+   "title": "Vaudo JJ et al. 2016. Shortfin mako movements in the western North Atlantic. Mar Ecol Prog Ser 547:163-175 (numbers as cited by gibson2021)",
+   "url": "https://int-res.com/abstracts/meps/v547/p163-175",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "guttridge2017": {
+   "title": "Guttridge TL, Van Zinnicq Bergmann MPM, Bolte C, et al. 2017. Philopatry and regional connectivity of the great hammerhead shark, Sphyrna mokarran, in the U.S. and Bahamas. Front Mar Sci 4:3",
+   "url": "https://doi.org/10.3389/fmars.2017.00003",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwc2025carolina": {
+   "title": "FWC news release (2025-11-05): FWC classifies Carolina hammerhead as a prohibited species",
+   "url": "https://myfwc.com/news/all-news/carolina-hammerhead-1125/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "reyier2014": {
+   "title": "Reyier EA, Franks BR, Chapman DD, Scheidt DM, Stolen ED, Gruber SH. 2014. Regional-scale migrations and habitat use of juvenile lemon sharks (Negaprion brevirostris) in the US South Atlantic. PLoS ONE 9:e88470",
+   "url": "https://doi.org/10.1371/journal.pone.0088470",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "goodwin1986": {
+   "title": "Goodwin JM IV, Johnson AG. 1986. Age, growth, and mortality of blue runner, Caranx crysos, from the northern Gulf of Mexico. Northeast Gulf Science 8(2) (not re-checked)",
+   "url": "https://aquila.usm.edu/goms/vol8/iss2/2",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "lassuy1983": {
+   "title": "Lassuy DR. 1983. Species profiles: life histories and environmental requirements (Gulf of Mexico): Atlantic croaker. USFWS/USACE (not re-checked)",
+   "url": "https://www.osti.gov/biblio/6090864",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "ncei_sandseatrout": {
+   "title": "NOAA Gulf of Mexico Data Atlas plate: Sand seatrout (not re-checked)",
+   "url": "https://ncei.noaa.gov/waf/data-atlas-waf/products/originalAtlas/lmrPlates/SandSeatrout-3_43.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "modde1980": {
+   "title": "Modde T, Ross ST. 1980. Seasonality of fishes occupying a surf zone habitat in the northern Gulf of Mexico. Fishery Bulletin 78(4) (not re-checked)",
+   "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1980/784/modde.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwc_nkingfish": {
+   "title": "FWC species profile: Northern kingfish (compares the three Menticirrhus species)",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "bacheler2019_biodiv": {
+   "title": "Bacheler NM, Schobernd ZH, Gregalis KC, Schobernd CM, Teer BZ, Gillum Z, Glasgow DM, McNeill N, Burton M, Muñoz R. 2019. Patterns in fish biodiversity associated with temperate reefs on the southeastern US continental shelf. Marine Biodiversity 49:2411-2428. NOAA SEFSC Beaufort (SERFS/SEFIS)",
+   "url": "https://repository.library.noaa.gov/view/noaa/52521",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "farmer2017": {
+   "title": "Farmer NA, Heyman WD, Karnauskas M, Kobara S, Smart TI, Ballenger JC, Reichert MJM, Wyanski DM, Tishler MS, Lindeman KC, Lowerre-Barbieri SK, Switzer TS, Solomon JJ, McCain K, Marhefka M, Sedberry GR. 2017. Timing and locations of reef fish spawning off the southeastern United States. PLoS ONE 12(3):e0172968. NOAA/SCDNR/FWRI/FIT/USF",
+   "url": "https://doi.org/10.1371/journal.pone.0172968",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mitchell2014": {
+   "title": "Mitchell WA, Kellison GT, Bacheler NM, Potts JC, Schobernd CM, Hale LF. 2014. Depth-related distribution of postjuvenile red snapper in southeastern U.S. Atlantic Ocean waters: ontogenetic patterns and implications for management. Marine and Coastal Fisheries 6:142-155 (SEDAR41-RD34)",
+   "url": "https://doi.org/10.1080/19425120.2014.920743",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "duffin2018_s59wp08": {
+   "title": "Duffin B. 2018. A summary of greater amberjack discard data from recreational fishery surveys on the east coast of Florida. SEDAR59-WP08. FWC Fish and Wildlife Research Institute",
+   "url": "https://sedarweb.org/documents/s59wp08-a-summary-of-greater-amberjack-discard-data-from-recreational-fishery-surveys-on-the-east-coast-of-florida",
+   "kind": "report",
+   "read": "no",
+   "area": "florida"
+  },
+  "marmap2007_gaj": {
+   "title": "MARMAP (SC DNR). 2007. A tag and recapture study of greater amberjack, Seriola dumerili, from the southeastern United States. MARMAP unpublished report, SEDAR15-RD02",
+   "url": "https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "cheshire2018_s59wp01": {
+   "title": "Cheshire RT, Bacheler NM. 2018. Standardized video counts of southeast U.S. Atlantic greater amberjack from the Southeast Reef Fish Survey. SEDAR59-WP01. NOAA SEFSC",
+   "url": "https://sedarweb.org/documents/s59wp01-standardized-video-counts-of-southeast-u-s-atlantic-greater-amberjack-seriola-dumerili-from-the-southeast-reef-fish-survey",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "scdnr_gag2015": {
+   "title": "South Carolina DNR. 2015. State Wildlife Action Plan supplemental species account: Gag, Mycteroperca microlepis",
+   "url": "https://www.dnr.sc.gov/swap/supplemental/marine/gag2015.pdf",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "streich2013": {
+   "title": "Streich MK et al. 2013. Residence, habitat use, and movement patterns of Atlantic tripletail in a Georgia estuary (Ossabaw Sound). Marine and Coastal Fisheries 5(1). Univ. of Georgia / GA DNR (M.K. Streich MS thesis work). The full author list was not shown on the fetched page.",
+   "url": "https://doi.org/10.1080/19425120.2013.829144",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "lam2016": {
+   "title": "Lam CH, Galuardi B, Mendillo A, Chandler E, Lutcavage ME. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports 6:38163 (UMass Dartmouth Large Pelagics Research Center). This is the paper the rules currently key as rooker2016_sailfish.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "asmfc_spm2018": {
+   "title": "ASMFC. 2018. Spanish mackerel habitat fact sheet (citing the Omnibus Amendment 2011 / Addendum I 2013)",
+   "url": "https://asmfc.org/wp-content/uploads/2024/12/SpanishMackerel.pdf",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "lowerrebarbieri2020": {
+   "title": "Lowerre-Barbieri S, Menendez H, Bickford J, Switzer TS, Barbieri L, Koenig C. 2020. Gag reproduction, male abundance and spawning site use in the NE Gulf (Marine Ecology Progress Series), as summarized on FWC-FWRI's \"Gag male abundance\" research page (FWRI and FSU)",
+   "url": "https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "feeley2018": {
+   "title": "Feeley MW, Morley D, Acosta A, Barbera P, Hunt J, Switzer T, Burton M. 2018. Spawning migration movements of Mutton Snapper in Tortugas, Florida: spatial dynamics within a marine reserve network. Fisheries Research 204:209-223 (NPS, FWC-FWRI, NOAA)",
+   "url": "https://repository.library.noaa.gov/view/noaa/62684",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "binder2021": {
+   "title": "Binder BM, Taylor JC, Gregg K, Boswell KM. 2021. Fish spawning aggregations in the Southeast Florida Coral Reef Ecosystem Conservation Area: a case study synthesis of user reports, literature, and field validation efforts. Frontiers in Marine Science 8:671477 (FIU and NOAA NCCOS). Full text read, first 100k characters",
+   "url": "https://doi.org/10.3389/fmars.2021.671477",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "munoz2026": {
+   "title": "Muñoz RC, Ebert EF, Keller JA, Morley D, Taylor JC. 2026. Cubera snapper (Lutjanus cyanopterus) aggregation at Riley's Hump, Tortugas South Conservation Area: indirect evidence for multispecies spawning aggregation recovery. Bulletin of Marine Science 102(2):153-176 (NOAA SEFSC, FWC-FWRI, NCCOS)",
+   "url": "https://doi.org/10.5343/bms.2025.0093",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "sanchez2017": {
+   "title": "Sanchez PJ, Appeldoorn RS, Schärer-Umpierre MT, Locascio JV. 2017. Patterns of courtship acoustics and geophysical features at spawning sites of black grouper (Mycteroperca bonaci). Fishery Bulletin 115(2):186-195 (UPR Mayagüez, Mote Marine Lab)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sanchez.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "sanchez2016_gcfi": {
+   "title": "Sanchez PJ, Appeldoorn RS, Schärer MT, Locascio JV. 2016. Acoustic patterns of black grouper spawning aggregations in South Florida and Puerto Rico. Proc. 68th Gulf and Caribbean Fisheries Institute",
+   "url": "https://proceedings.gcfi.org/wp-content/uploads/2018/10/GCFI_68_26.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "brownscombe2023": {
+   "title": "Brownscombe JW, Griffin LP, Morley D, et al. 2023. Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA. Environmental Biology of Fishes 106(2):419-431 (FIU, FWC-FWRI, BTT collaboration)",
+   "url": "https://doi.org/10.1007/s10641-022-01332-7",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "kessel2014": {
+   "title": "Kessel ST, Chapman DD, Franks BR, Gedamke T, et al. 2014. Predictable temperature-regulated residency, movement and migration in a large, highly mobile marine predator (Negaprion brevirostris). Marine Ecology Progress Series 514:175-190",
+   "url": "https://doi.org/10.3354/meps10966",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "reuder2022": {
+   "title": "Reuder J. 2022. Vertical and diel behavior patterns of adult lemon sharks around the southeastern Florida and western Bahamas coastal shelves. MS thesis, Nova Southeastern University",
+   "url": "https://nsuworks.nova.edu/hcas_etd_all/122",
+   "kind": "university",
+   "read": "no",
+   "area": "florida"
+  },
+  "guttridge2025": {
+   "title": "Guttridge TL, Heim V, Dedman S, Guttridge AE, Bain SA, Keller BA, Matich P. 2025. Stay or go? Space and resource use of the great hammerhead (Sphyrna mokarran) off Andros Island, The Bahamas. Frontiers in Marine Science 12:1544482",
+   "url": "https://doi.org/10.3389/fmars.2025.1544482",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "usgs_ofr2026_1012": {
+   "title": "USGS 2026. Continuous stream discharge, salinity, and associated data collected in the lower St. Johns River and its tributaries, Florida, 2023 water year (Open-File Report 2026-1012). Station min/median/mean/max salinity table.",
+   "url": "https://pubs.usgs.gov/publication/ofr20261012/full",
+   "kind": "report",
+   "read": "no",
+   "area": "florida"
+  },
+  "procarione1993": {
+   "title": "Procarione LS, King TL. 1993. Upper and lower temperature tolerance limits for juvenile red drums from Texas and South Carolina. Journal of Aquatic Animal Health 5(3):208-212.",
+   "url": "https://pure.psu.edu/en/publications/upper-and-lower-temperature-tolerance-limits-for-juvenile-red-dru/",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "massie2022": {
+   "title": "Massie JA, Santos RO, Rezek RJ, James WR, Viadero NM, Boucek RE, Blewett DA, Trotter AA, Stevens PW, Rehage JS. 2022. Long-term acoustic telemetry links annual and seasonal freshwater flow to Common Snook spawning migrations in the Florida Everglades. Movement Ecology 10. FIU (Rehage lab) + FWRI. (Full text partly read; title paraphrased by DOAJ.)",
+   "url": "https://doi.org/10.1186/s40462-022-00350-5",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "fim2025": {
+   "title": "FWC-FWRI. 2025 Fisheries-Independent Monitoring Program Annual Data Summary Report (Tables 1-4 read; NE Florida section 4.8 and appendix tables not read).",
+   "url": "https://archive.myfwc.com/archive/Research/Saltwater/FIM/fim-annual-report-2025.pdf",
+   "kind": "report",
+   "read": "no",
+   "area": "florida"
+  },
+  "scdnr_sheepshead": {
+   "title": "SC DNR species page: Sheepshead",
+   "url": "https://dnr.sc.gov/marine/species/sheepshead.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gadnr_sheepshead_fmp2017": {
+   "title": "Georgia DNR Coastal Resources Division. Sheepshead Fishery Management Plan, June 2017",
+   "url": "https://gastateparks.org/sites/default/files/crd/RecFish/State_FMPs/Sheepshead%20FMP%202017.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gadnr_winter2024": {
+   "title": "Georgia DNR CRD Coastlines. Ask a CRD Pro: Tips for Winter Fishing, Dec 2024",
+   "url": "https://gadnrle.org/Coastlines/December2024/WinterFishing",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ncsg_sheepshead_spawn": {
+   "title": "NC Sea Grant Hook, Line & Science: Where do sheepshead spawn along the North Carolina coast (Morley et al. 2026)",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/where-do-sheepshead-spawn-along-the-north-carolina-coast/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_duval_reefs": {
+   "title": "FWC Nassau/Duval boating and angling guide, artificial reefs list",
+   "url": "https://gis.myfwc.com/boating_guides/duval/pages/art_reefs.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_sheepshead_elcheapo": {
+   "title": "Florida Sportsman. Sheepshead Fishing El Cheapo Style (Mayport, NE Florida)",
+   "url": "https://www.floridasportsman.com/editorial/northeast-sheepshead-fishing-jacksonville_el_cheapo/397123",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_big_sheepshead": {
+   "title": "Florida Sportsman. Catch More Big Sheepshead (F. Sargeant)",
+   "url": "https://www.floridasportsman.com/editorial/catch-more-big-sheepshead/515302",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishjax_2024": {
+   "title": "Fish Jax Charters, Jacksonville fishing reports, Feb 2024",
+   "url": "https://www.fishjaxcharters.com/post/jacksonville-fishing-report-2-28-24",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gon_sheepshead_reefs": {
+   "title": "Georgia Outdoor News. Sheepshead On Nearshore Reefs (R. Brooks)",
+   "url": "https://gon.com/fishing/sheepshead-on-nearshore-reefs",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ncdmf_flounder_tags2024": {
+   "title": "White, Loeffler, Markwith, Collins, Scharf. Migration and spawning habitats of southern flounder in the South Atlantic (satellite tags 2020-22), NCDMF Southern Flounder Symposium 2024",
+   "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ncsg_flounder_winter": {
+   "title": "NC Sea Grant Hook, Line & Science: Where do southern flounder go in the winter? Dec 2021",
+   "url": "https://ncseagrant.ncsu.edu/hooklinescience/where-do-southern-flounder-go-in-the-winter/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "scdnr_flounder": {
+   "title": "SC DNR species page: Southern flounder",
+   "url": "https://www.dnr.sc.gov/marine/species/southernflounder.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "steffen2023": {
+   "title": "Steffen et al. 2023. Southern flounder egress telemetry, Galveston Bay. Estuarine, Coastal and Shelf Science",
+   "url": "https://www.tamug.edu/grihms/pdf/Steffen%20et%20al.%202023%20ECSS.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_gulf_flounder": {
+   "title": "FWC species profile: Gulf flounder",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gadnr_flounder2024": {
+   "title": "Georgia DNR CRD Coastlines. Ask a Biologist: Finding Flounder, Apr 2024",
+   "url": "https://gadnrle.org/Coastlines/April2024/Flounder",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fs_flounder_jax": {
+   "title": "Florida Sportsman. Best flounder fishing in Jacksonville",
+   "url": "https://www.floridasportsman.com/editorial/best-flounder-fishing-in-jacksonville-florida/472537",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_flounder_5tactics": {
+   "title": "Florida Sportsman. 5 Proven Ways to Catch Flounder in Florida (T. Lacoss), May 2025",
+   "url": "https://www.floridasportsman.com/editorial/flounder-fishing-five-tactics/524030",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "cam_staug_dec2018": {
+   "title": "Coastal Angler Magazine NE Florida. St. Augustine inshore December report, 2018",
+   "url": "https://coastalanglermag.com/?p=140251",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "asmfc_trout_habitat2025": {
+   "title": "ASMFC 2025. Atlantic Sciaenid Habitat: Spotted Seatrout",
+   "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "ellis2017_winterkill": {
+   "title": "Ellis, Buckel, Hightower 2017. Winter severity and spotted seatrout winterkill. MEPS 564:145-161",
+   "url": "https://int-res.com/abstracts/meps/v564/p145-161",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_simm1": {
+   "title": "FWC-FWRI Seagrass Integrated Mapping and Monitoring (SIMM) Report 1 (NE Florida not mapped; no seagrass reported north of the northern Indian River Lagoon)",
+   "url": "https://archive.myfwc.com/Archive/Research/Habitat/Seagrass/simm/simm-report-1.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fldep_ne_seacar": {
+   "title": "FL DEP Northeast SEACAR synopsis (NE aquatic preserves: salt marsh, oyster, mud flats; seagrass metrics only for the Indian River Lagoon)",
+   "url": "https://floridadep.gov/sites/default/files/Northeast-SEACAR-synopsis.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "swsm_ne_trout": {
+   "title": "Salt Water Sportsman. Northeast Florida Seatrout Fishing Tactics (B. McNally)",
+   "url": "https://www.saltwatersportsman.com/?p=52820",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_winter_trout_bump": {
+   "title": "Florida Sportsman. Wintertime Trout Fishing (NE guide Capt. Roger Bump)",
+   "url": "https://floridasportsman.com/editorial/wintertime-trout-fishing/398520",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_florida_creeks": {
+   "title": "Florida Sportsman. Fishing Florida Creeks",
+   "url": "https://www.floridasportsman.com/editorial/fishing-florida-creeks/398653",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gmfmc_lane_2023": {
+   "title": "Gulf Council. Catch limit modifications for Gulf lane snapper (options paper, tab B-6a): about 98% of Gulf lane snapper landings are in Florida; recreational landings peak in waves 3-4 (May-Aug, about 54%)",
+   "url": "https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_lane_profile": {
+   "title": "FWC species profile: Lane snapper (coastal waters near structure, most common in south Florida; spawns March-September)",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/lane-snapper/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sedar71_wp05": {
+   "title": "SEDAR 71-WP05. General recreational survey data for gag in the South Atlantic: Table 1 annual landings by state, east Florida (FLE) far above every other state",
+   "url": "https://sedarweb.org/documents/sedar-71-wp05-general-recreational-survey-data-for-gag-in-the-south-atlantic",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_oculina_hapc": {
+   "title": "NOAA Fisheries. Oculina Habitat Area of Particular Concern (Fort Pierce to Cape Canaveral): gag and scamp spawning aggregations observed on Oculina reefs",
+   "url": "https://www.fisheries.noaa.gov/southeast/science-data/oculina-habitat-area-particular-concern",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "safmc_banksb": {
+   "title": "South Atlantic Fishery Management Council. Species page: Sea Bass, Bank.",
+   "url": "https://safmc.net/species/sea-bass-bank/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "serfs_trends2025": {
+   "title": "Finch MW, Vecchio JL, Bacheler NM, Smart TI. 2025. Reef fish trends in relative abundance from the Southeast Reef Fish Chevron Trap Survey (1990-2019, 2021-2024). MARMAP/SEAMAP-SA Reef Fish Survey Tech Rep 2025-002, SCDNR (SAFMC briefing document; authors ask that it not be cited without permission, so used only for broad distribution notes).",
+   "url": "https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "flmnh_barjack": {
+   "title": "Florida Museum of Natural History, Discover Fishes: bar jack (Caranx ruber).",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_barjack": {
+   "title": "FishBase species summary: Caranx ruber, bar jack (preferred temperature from AquaMaps model).",
+   "url": "https://www.fishbase.org/summary/1918",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "sefcri_tm550": {
+   "title": "SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550.",
+   "url": "https://floridadep.gov/sites/default/files/TM-550_SEFCRI.pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "flmnh_bluestriped": {
+   "title": "Florida Museum of Natural History, Discover Fishes: Bluestriped grunt (Haemulon sciurus) species profile.",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "bnp_creel": {
+   "title": "Recreational Fisheries in Biscayne National Park, Florida, 1976-1991 (NPS/NOAA creel survey report).",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/371/371195.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_frenchgrunt": {
+   "title": "Florida Museum of Natural History, Discover Fishes: French grunt (Haemulon flavolineatum) species profile.",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_fknms_reeffish": {
+   "title": "NOAA Sanctuaries: Distribution and sighting frequency of reef fishes in the Florida Keys National Marine Sanctuary (Jeffrey et al.).",
+   "url": "https://sanctuaries.noaa.gov/science/conservation/reeffish.html",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "flmnh_gafftop": {
+   "title": "Florida Museum of Natural History. Florida Fishes Gallery: Gafftopsail catfish (Bagre marinus).",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/gafftopsail-catfish",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ldwf_gafftop": {
+   "title": "Louisiana Department of Wildlife and Fisheries. Species profile: Gafftopsail catfish.",
+   "url": "https://www.wlf.louisiana.gov/species/detail/85",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tpwd_gafftop": {
+   "title": "Texas Parks and Wildlife Department. Species profile: Gafftopsail catfish (Bagre marinus).",
+   "url": "https://tpwd.texas.gov/huntwild/wild/species/gafftop",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fishbase_graysby": {
+   "title": "FishBase species summary: Cephalopholis cruentata, Graysby.",
+   "url": "https://fishbase.se/summary/12",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "burton2019_graysby": {
+   "title": "Burton ML, Potts JC, Ostrowski AD, Shertzer KW. 2019. Age, growth, and natural mortality of graysby, Cephalopholis cruentata, from the southeastern United States. Fishes 4(3):36.",
+   "url": "https://doi.org/10.3390/fishes4030036",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "flmnh_hardhead": {
+   "title": "Florida Museum of Natural History. Florida Fishes Gallery: Hardhead catfish (Ariopsis felis).",
+   "url": "https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "lasg_seacatfish": {
+   "title": "Louisiana Sea Grant. Biological Info: Sea Catfish (hardhead catfish).",
+   "url": "https://www.laseagrant.org/fisheries/sea-catfish/",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tpwd_hardhead": {
+   "title": "Texas Parks and Wildlife Department. Species profile: Hardhead catfish (Ariopsis felis).",
+   "url": "https://tpwd.texas.gov/huntwild/wild/species/hardhead",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_horseeye": {
+   "title": "FWC species profile: horse-eye jack (Caranx latus).",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/horse-eye-jack",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_horseeye": {
+   "title": "FishBase species summary: Caranx latus, horse-eye jack.",
+   "url": "https://fishbase.net.br/summary/1935",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "burton2017": {
+   "title": "Burton ML, Potts JC, Page J, Poholek A. 2017. Age, growth, mortality and reproductive seasonality of jolthead porgy, Calamus bajonado, from Florida waters. PeerJ 5:e3774.",
+   "url": "https://doi.org/10.7717/peerj.3774",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_jolthead": {
+   "title": "FishBase species summary: Calamus bajonado, jolthead porgy.",
+   "url": "https://fishbase.org/summary/1221",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "srhs_2023": {
+   "title": "SEFSC Southeast Region Headboat Survey 2023 annual report (South Atlantic landings in numbers).",
+   "url": "https://safmc.net/documents/fc2_a7c_2023srhsannualreport_202406-pdf",
+   "kind": "agency",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwc_knobbedporgy": {
+   "title": "Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Knobbed porgy, Calamus nodosus.",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "burton2019": {
+   "title": "Burton ML, Potts JC, Poholek AJ, Ostrowski A, Page J. 2019. Age, growth, natural mortality, and reproductive seasonality of knobbed porgy from southeastern United States waters. Marine and Coastal Fisheries 11(2):231-245. https://doi.org/10.1002/mcf2.10074",
+   "url": "https://repository.library.noaa.gov/view/noaa/51777",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "fishbase_margate": {
+   "title": "FishBase species summary: Haemulon album, White margate.",
+   "url": "https://www.fishbase.se/summary/1126",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "flmnh_nurse": {
+   "title": "Florida Museum of Natural History, Discover Fishes: nurse shark (Ginglymostoma cirratum).",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "nps_drto_nurse": {
+   "title": "National Park Service, Dry Tortugas NP: Nurse shark research (mating-area tagging study).",
+   "url": "https://www.nps.gov/drto/learn/nature/nursesharkresearch.htm",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_fa160": {
+   "title": "Cassiano EJ, Ohs CL, Hill JE. 2018 (orig. 2009). Candidate Species for Florida Aquaculture: Pigfish, Orthopristis chrysoptera. UF/IFAS Extension FA160.",
+   "url": "https://ask.ifas.ufl.edu/publication/FA160/pdf",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "srac7210": {
+   "title": "Southern Regional Aquaculture Center. Species Profile: Pinfish, Lagodon rhomboides. SRAC Publication 7210.",
+   "url": "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "flmnh_pinfish": {
+   "title": "Florida Museum of Natural History. Florida Fishes Gallery: Pinfish (Lagodon rhomboides).",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/pinfish",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_sandperch": {
+   "title": "Florida Museum of Natural History. Discover Fishes: Sand perch, Diplectrum formosum.",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_schoolmaster": {
+   "title": "FWC saltwater species profile: Schoolmaster (Lutjanus apodus).",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_schoolmaster": {
+   "title": "FishBase species summary: Lutjanus apodus, Schoolmaster snapper.",
+   "url": "https://fishbase.se/summary/1404",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "potts2016_schoolmaster": {
+   "title": "Potts JC, Burton ML, Myers AR. 2016. Age, growth, and natural mortality of schoolmaster (Lutjanus apodus) from the southeastern United States. PeerJ 4:e2543.",
+   "url": "https://doi.org/10.7717/peerj.2543",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_silverperch": {
+   "title": "Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Silver perch (Bairdiella chrysoura).",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "scdnr_silverperch": {
+   "title": "South Carolina DNR. 2015. State Wildlife Action Plan supplemental species account: Silver perch.",
+   "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fwc_spottail": {
+   "title": "FWC species profile: spottail pinfish (Diplodus holbrookii).",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fishbase_spottail": {
+   "title": "FishBase species summary: Diplodus holbrookii, spottail seabream.",
+   "url": "https://nrm-fishbaselinux01.nrm.se/summary/1231",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "manooch1982": {
+   "title": "Manooch CS III, Barans CA. 1982. Distribution, abundance, and age and growth of the tomtate, Haemulon aurolineatum, along the southeastern United States coast. Fishery Bulletin 80(1):1-19.",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fishbase_tomtate": {
+   "title": "Froese R, Pauly D (eds). FishBase: Haemulon aurolineatum, Tomtate grunt.",
+   "url": "https://fishbase.se/summary/1128",
+   "kind": "university",
+   "read": "yes",
+   "area": "range"
+  },
+  "waltz1982": {
+   "title": "Waltz CW, Roumillat WA, Wenner CA. 1982. Biology of the whitebone porgy, Calamus leucosteus, in the South Atlantic Bight. Fishery Bulletin 80(4):863-874.",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2016": {
+   "title": "Bacheler NM, Schobernd ZH, Berrane DJ, Schobernd CM, Mitchell WA, Teer BZ, Gregalis KC, Glasgow DM. 2016. Spatial Distribution of Reef Fish Species along the Southeast US Atlantic Coast Inferred from Underwater Video Survey Data. PLoS ONE.",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "seamapsa_serfs": {
+   "title": "SCDNR-MARMAP and NOAA SEFSC-SEFIS. SEAMAP-SA Reef Fish Survey: chevron trap stations and catches, 2016, 2017, 2019, 2021, 2022 (served by FWC-FWRI).",
+   "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "rvc_keys": {
+   "title": "NOAA SEFSC, FWC, NPS, University of Miami and partners. Florida Keys and Dry Tortugas Reef Visual Census, 1994-2018 (public domain, via OBIS open data).",
+   "url": "https://obis-open-data.s3.amazonaws.com/index.html",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sedar42_dw04": {
+   "title": "Sagarese SR, Grüss A, Karnauskas M, Walter JF III. 2014. Ontogenetic spatial distributions of red grouper within the northeastern Gulf of Mexico and spatio-temporal overlap with red tide events. SEDAR42-DW-04.",
+   "url": "https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "gulf_atlas_occurrence": {
+   "title": "NOAA SEFSC. Gulf of Mexico Data Atlas: occurrence of red, vermilion and lane snapper, gag and red grouper in SEAMAP reef fish camera (1995-2017) and NMFS bottom longline (2001-2018) surveys.",
+   "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Occurrence_of_Red_Snapper_in_the_Gulf_of_Mexico_2019/FeatureServer",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedar45_rd10": {
+   "title": "SEDAR45-RD10. Modeling the spatial distribution of commercially important reef fishes on the West Florida Shelf.",
+   "url": "https://sedarweb.org/documents/sedar45-rd10-modeling-the-spatial-distribution-of-commercially-important-reef-fishes-on-the-west-florida-shelf/",
+   "kind": "report",
+   "read": "no",
+   "area": "florida"
+  },
+  "sedar31_dw28": {
+   "title": "SEDAR31-DW28. Red snapper findings from the NMFS Panama City Laboratory trap and camera survey, 2004-2011.",
+   "url": "https://sedarweb.org/documents/s31dw28-red-snapper-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2011/",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "nrda_longline": {
+   "title": "NOAA NMFS Mississippi Laboratories. Bottom longline survey data provided to the Deepwater Horizon Natural Resource Damage Assessment, 1995-2013 (NCEI Accession 0147683).",
+   "url": "https://www.fisheries.noaa.gov/inport/item/29562",
+   "kind": "survey",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedberry2006": {
+   "title": "Sedberry et al. 2006, Spawning locations for Atlantic reef fishes off the southeastern U.S., Proc. Gulf and Caribbean Fisheries Institute 57:463-514 (SEDAR24-RD37)",
+   "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedar49": {
+   "title": "SEDAR 49 DW-05 life history compilation. https://sedarweb.org/documents/sedar-49-dw-05-gulf-of-mexico-data-limited-species-life-history-compilation",
+   "url": "https://sedarweb.org/documents/sedar-49-dw-05-gulf-of-mexico-data-limited-species-life-history-compilation",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "hoss1988": {
+   "title": "Hoss DE et al. 1988. Croaker temperature study. Fish Bull 86(3). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1988/863/hoss.pdf.",
+   "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1988/863/hoss.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "barbieri1994": {
+   "title": "Barbieri LR et al. 1994. Croaker reproduction, Chesapeake Bay. Fish Bull 92(4). https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1994/924/barbieri.pdf.",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1994/924/barbieri.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "hayse1990": {
+   "title": "Hayse JW. 1990. Feeding habits, age, growth, and reproduction of Atlantic spadefish Chaetodipterus faber in South Carolina. Fish Bull 88:67-83. No working URL.",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "schaefer2002": {
+   "title": "Schaefer KM, Fuller DW. 2002. Movements, behavior, and habitat selection of bigeye tuna (Thunnus obesus) in the eastern equatorial Pacific, ascertained through archival tags. Fish Bull 100(4):765-788. No working URL.",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "crabtree1998": {
+   "title": "Crabtree RE, Bullock LH. 1998. Age, growth, and reproduction of black grouper in Florida waters. Fish Bull 96:735-753",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "eklund2000": {
+   "title": "Eklund AM, McClellan DB, Harper DE. 2000. Black grouper aggregations in relation to protected areas within the Florida Keys National Marine Sanctuary. Bull Mar Sci 66:721-728",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "farmer2011": {
+   "title": "Farmer NA, Ault JS. 2011. Grouper and snapper movements and habitat use in Dry Tortugas, Florida. MEPS 433:169-184",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "bacheler2015bsb": {
+   "title": "Bacheler NM, Ballenger JC. 2015. Spatial and temporal patterns of black sea bass sizes and catches in the southeastern United States. Marine and Coastal Fisheries 7:523-536. https://doi.org/10.1080/19425120.2015.1095826",
+   "url": "https://doi.org/10.1080/19425120.2015.1095826",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "kajiura_sicb": {
+   "title": "Kajiura SM, Tellman SL. Seasonal shark abundance in south Florida. SICB meeting abstract (year not shown). https://sicb.org/?p=15260",
+   "url": "https://sicb.org/?p=15260",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "billfishreview2015": {
+   "title": "Review of billfish pop-up satellite tagging, Animal Biotelemetry (probably Braun et al. 2015). doi:10.1186/s40317-014-0020-9",
+   "kind": "paper",
+   "read": "yes",
+   "area": "range"
+  },
+  "teo_block2010": {
+   "title": "Teo SLH, Block BA. 2010. Comparative influence of ocean conditions on yellowfin and Atlantic bluefin tuna catch from longlines in the Gulf of Mexico. PLoS ONE 5(5):e10756. https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "teo2007": {
+   "title": "Teo SLH, Boustany AM, Block BA. 2007. Oceanographic preferences of Atlantic bluefin tuna on their Gulf of Mexico breeding grounds. Mar Biol 152(5):1105-1119. doi:10.1007/s00227-007-0758-1",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "druon2016": {
+   "title": "Druon J-N et al. 2016. Habitat suitability of the Atlantic bluefin tuna by size class: an ecological niche approach. Prog Oceanogr 142:30-46. doi:10.1016/j.pocean.2016.01.002",
+   "kind": "paper",
+   "read": "unread",
+   "area": "atlantic"
+  },
+  "harris2004bt": {
+   "title": "Harris PJ, Wyanski DM, Mikell PTP. 2004. Age, growth, and reproductive biology of blueline tilefish along the SE coast of the US, 1982-1999. Trans Am Fish Soc 133:1190-1204 (SEDAR50-RD12). https://sedarweb.org",
+   "url": "https://sedarweb.org",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "schobernd2009": {
+   "title": "Schobernd CM, Sedberry GR. 2009. Bull Mar Sci 84:67-92",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "danylchuk2011": {
+   "title": "Danylchuk AJ et al. 2011. Aggregations and offshore movements as indicators of spawning activity of bonefish in The Bahamas. Marine Biology 158.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "atlantic"
+  },
+  "kroetz2015": {
+   "title": "Kroetz AM et al. 2015. Telemetry case report (bonnethead, northern Gulf). Animal Biotelemetry 3:38. https://doi.org/10.1186/s40317-015-0067-2.",
+   "url": "https://doi.org/10.1186/s40317-015-0067-2",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "jensen2020": {
+   "title": "Jensen DR, Graves JE. 2020. Movements, habitat utilization, and post-release survival of cobia that summer in Virginia waters assessed using pop-up satellite archival tags. Anim Biotelem 8:24. doi:10.1186/s40317-020-00212-0",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "shafland1983": {
+   "title": "Shafland PL, Foote KJ 1983. A lower lethal temperature for fingerling snook. Northeast Gulf Science 6(2). Number as quoted in blewett2014.",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "howells1990": {
+   "title": "Howells RG et al. 1990. Cold tolerance of snook. Number as quoted in blewett2014.",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "taylor1998": {
+   "title": "Taylor RG, Grier HJ, Whittington JA 1998. Spawning rhythms of common snook in Florida. J Fish Biol 53.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "heyman2005": {
+   "title": "Heyman WD, Kjerfve B, Graham RT, Rhodes KL, Garbutt L. 2005. Spawning aggregations of Lutjanus cyanopterus on the Belize Barrier Reef over a 6 year period. J Fish Biol 67:83-101. URL not recorded",
+   "kind": "paper",
+   "read": "no",
+   "area": "atlantic"
+  },
+  "morley2021": {
+   "title": "Morley D, Acosta A. 2021. FWC report to FDEP, Western Dry Rocks telemetry. https://floridadep.gov/sites/default/files/FWC%20final%20report%20for%205452%2061821_FINAL_508.pdf",
+   "url": "https://floridadep.gov/sites/default/files/FWC%20final%20report%20for%205452%2061821_FINAL_508.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "safmc_dw_hapc": {
+   "title": "SAFMC 2003. FMP for the Dolphin and Wahoo Fishery of the Atlantic; Federal Register 68 FR 62267 (2003-11-03), HAPC list. URL not recorded.",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bane_brooks1979": {
+   "title": "Bane JM, Brooks DA. 1979. Gulf Stream meanders along the continental margin from the Florida Straits to Cape Hatteras. Geophys Res Lett 6:280-282.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "collins2017": {
+   "title": "Collins AB et al. 2017. Gag MARFIN final report, eastern Gulf (Gulf Council background doc 05aii). https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf",
+   "url": "https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "alvarez2020": {
+   "title": "Alvarez G. 2020. Using video surveys to examine the effect of habitat on gag occurrence. MS thesis, Univ. Georgia. https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf",
+   "url": "https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "coleman1996": {
+   "title": "Coleman FC, Koenig CC, Collins LA. 1996. Reproductive styles of shallow-water groupers in the eastern Gulf of Mexico. Env Biol Fish 47:129-141. https://doi.org/10.1007/BF00005035",
+   "url": "https://doi.org/10.1007/BF00005035",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "mcgovern1998": {
+   "title": "McGovern JC et al. 1998. Changes in the sex ratio and size at maturity of gag from the Atlantic coast of the SE US, 1976-1995. Fish Bull 96:797-807",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "koenig2007": {
+   "title": "Koenig CC et al. 2007. Mangroves as essential nursery habitat for goliath grouper. Bull Mar Sci 80:567-586",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "wuenschel2012": {
+   "title": "Wuenschel MJ, Hare JA, Kimball ME, Able KW. 2012. Evaluating juvenile thermal tolerance as a constraint on adult range of gray snapper. J Exp Mar Biol Ecol. https://www.sciencedirect.com/science/article/abs/pii/S0022098112003176",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022098112003176",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "herbig2014": {
+   "title": "Herbig JL. 2014. Movement patterns of gray triggerfish around artificial reefs in the northern Gulf of Mexico. MS thesis, Auburn Univ. (SEDAR82-RD20). https://etd.auburn.edu/handle/10415/4155",
+   "url": "https://etd.auburn.edu/handle/10415/4155",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "simmons2012": {
+   "title": "Simmons CM, Szedlmayer ST. Territoriality, reproductive behavior and parental care in gray triggerfish from the northern Gulf of Mexico (SEDAR43-RD02). https://sedarweb.org/documents/sedar-43-rd02-territoriality-reproductive-behavior-and-parental-care-in-gray-triggerfish-balistes-capriscus-from-the-northern-gulf-of-mexico",
+   "url": "https://sedarweb.org/documents/sedar-43-rd02-territoriality-reproductive-behavior-and-parental-care-in-gray-triggerfish-balistes-capriscus-from-the-northern-gulf-of-mexico",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "hansen2015": {
+   "title": "Hansen NR, Kerstetter DW. 2015. Habitat utilization and vertical distribution of the great barracuda in the Western North Atlantic using electronic archival tags. Gulf and Caribbean Research 26:SC4-SC9. doi:10.18785/gcr.2601.06",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "wur_vertical": {
+   "title": "Vertical space use and thermal range of the great hammerhead (authors not read). https://research.wur.nl/en/publications/vertical-space-use-and-thermal-range-of-the-great-hammerhead-sphy/.",
+   "url": "https://research.wur.nl/en/publications/vertical-space-use-and-thermal-range-of-the-great-hammerhead-sphy/",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "boyle2022": {
+   "title": "Boyle KS, Hightower CL, Powers SP. 2022. Evaluation of factors contributing to postrelease mortality of greater amberjack in the northern Gulf of Mexico. Fishery Bulletin 120:218-233. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "topp1972": {
+   "title": "Topp RW, Hoff FH 1972. Flatfishes (Pleuronectiformes). Memoirs of the Hourglass Cruises 4(2), Florida Dept of Natural Resources. No URL.",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "collins2011": {
+   "title": "Collins AB, McBride RS. 2011. Demographics by depth: spatially explicit life-history dynamics of a protogynous reef fish. Fishery Bulletin 109:232-242. URL not recorded",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "sedar37": {
+   "title": "SEDAR 37. Hogfish (stocks: West Florida; Florida Keys/East Florida; GA-NC). https://sedarweb.org/sedar-37",
+   "url": "https://sedarweb.org/sedar-37",
+   "kind": "report",
+   "read": "unread",
+   "area": "florida"
+  },
+  "barile2013": {
+   "title": "Barile PJ. 2013. Analysis of environmental factors affecting king mackerel landings along the east coast of Florida. SEDAR38-DW-07. https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida",
+   "url": "https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mcbride2010": {
+   "title": "McBride RS, Rocha CR, Ruiz-Carus R, Bowen BW 2010. A new species of ladyfish, of the genus Elops, from the western Atlantic Ocean. Zootaxa 2346.",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "burton2005": {
+   "title": "Burton ML, Brennan KJ, Muñoz RC, Parker RO. 2005. Preliminary evidence of increased spawning aggregations of mutton snapper at Riley's Hump. Fishery Bulletin 103:404-410. https://spo.nmfs.noaa.gov",
+   "url": "https://spo.nmfs.noaa.gov",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "brownscombe_permit": {
+   "title": "Brownscombe JW et al. (around 2019-2020). Spatial-temporal patterns of Permit (Trachinotus falcatus) habitat residency in the Florida Keys, USA. https://discovery.fiu.edu/display/pub251353",
+   "url": "https://discovery.fiu.edu/display/pub251353",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "reyier2011": {
+   "title": "Reyier EA, Lowers RH, Scheidt DM, Adams DH 2011. Movement patterns of adult red drum in shallow Florida lagoons as observed through acoustic telemetry. Estuaries and Coasts 34.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "wall2014": {
+   "title": "Wall CC, Simard P, Lindemuth M, et al. 2014. Temporal and spatial mapping of red grouper sound production. J Fish Biol 85. https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/",
+   "url": "https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "coleman2010": {
+   "title": "Coleman FC, Koenig CC, et al. 2010. Benthic habitat modification through excavation by red grouper. Open Fish Sci J 3:1-15",
+   "kind": "paper",
+   "read": "no",
+   "area": "florida"
+  },
+  "manooch1978": {
+   "title": "Manooch CS III, Hassler WW. 1978. Synopsis of biological data on the red porgy. FAO Fish Synop 116",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "bacheler2025": {
+   "title": "Bacheler NM, Patterson WF III, Tarnecki JH, et al. 2025. Spatiotemporal dynamics and habitat use of red snapper on the southeastern US Atlantic continental shelf. Fisheries Research. https://doi.org/10.1016/j.fishres.2024.107200",
+   "url": "https://doi.org/10.1016/j.fishres.2024.107200",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "thompson2017": {
+   "title": "Thompson KA, Switzer TS, Keenan SF, McDermott JP. 2017. Indices of abundance for red snapper from the FWRI video survey on the West Florida Shelf. SEDAR52-WP-02. https://sedarweb.org",
+   "url": "https://sedarweb.org",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "piraino2011": {
+   "title": "Piraino MN. 2011. Fine-scale movements and home ranges of red snapper around artificial reefs in the northern Gulf of Mexico. MS thesis, Auburn Univ. https://etd.auburn.edu/handle/10415/2840",
+   "url": "https://etd.auburn.edu/handle/10415/2840",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "karnauskas2017": {
+   "title": "Karnauskas M, Walter JF III, Campbell MD, et al. 2017. Red snapper distribution on natural habitats and artificial structures in the northern Gulf of Mexico. Marine and Coastal Fisheries 9:50-67. https://doi.org/10.1080/19425120.2016.1255684",
+   "url": "https://doi.org/10.1080/19425120.2016.1255684",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "kline2011": {
+   "title": "Kline RJ, Khan IA, Holt GJ. 2011. Behavior, color change and time for sexual inversion in the protogynous grouper Epinephelus adscensionis. PLoS ONE 6(5):e19576. https://pmc.ncbi.nlm.nih.gov/articles/PMC3102057.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3102057",
+   "kind": "paper",
+   "read": "no",
+   "area": "elsewhere"
+  },
+  "orbesen2008": {
+   "title": "Orbesen ES et al. 2008. Sailfish conventional tagging. Mar Fish Rev 70(1), cited in rooker2016.",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "bacheler2018scamp": {
+   "title": "Bacheler NM, Ballenger JC. 2018. Decadal-scale decline of scamp abundance along the southeast US Atlantic coast. Fisheries Research 204:74-87 (SEDAR68-RD24)",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "render1992": {
+   "title": "Render JH, Wilson CA 1992. Reproductive biology of sheepshead in the northern Gulf of Mexico. Trans Am Fish Soc 121.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "safmc2021sn": {
+   "title": "SAFMC. 2021. Snapper-grouper Amendment 51 (snowy grouper) options paper. https://safmc.net/documents/sg_a3_am51_snowygrouperop_09_2021-pdf",
+   "url": "https://safmc.net/documents/sg_a3_am51_snowygrouperop_09_2021-pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "wyanski2000": {
+   "title": "Wyanski DM, White DB, Barans CA. 2000. Growth, population age structure, and aspects of the reproductive biology of snowy grouper off North Carolina and South Carolina. Fish Bull 98:199-218. https://fishbase.se/references/FBRefSummary.php?ID=45886",
+   "url": "https://fishbase.se/references/FBRefSummary.php?ID=45886",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "clardy2014": {
+   "title": "Clardy SD, Brown-Peterson NJ, Peterson MS, Leaf RT 2014. Age, growth, and reproduction of southern kingfish: a multivariate comparison with life history patterns in other sciaenids. Fishery Bulletin 112(2):178-197. doi 10.7755/FB.112.2-3.6",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "sedar78": {
+   "title": "SEDAR 78 Stock Assessment Report: South Atlantic Spanish mackerel (2022-23). https://www.fisheries.noaa.gov/inport/item/69494",
+   "url": "https://www.fisheries.noaa.gov/inport/item/69494",
+   "kind": "report",
+   "read": "no",
+   "area": "southeast"
+  },
+  "fwc_sst": {
+   "title": "FWC species profile: spotted seatrout. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/",
+   "kind": "agency",
+   "read": "no",
+   "area": "florida"
+  },
+  "iversen1962": {
+   "title": "Iversen ES, Tabb DC 1962. Subpopulations based on growth and tagging studies of spotted seatrout in Florida. Copeia 1962.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "florida"
+  },
+  "greeley1987": {
+   "title": "Greeley MS, Calder DR, Wallace RA 1987. Oocyte growth and development in the striped mullet during seasonal ovarian recrudescence. Fishery Bulletin 85(2). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1987/852/greeley.pdf",
+   "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/1987/852/greeley.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "southeast"
+  },
+  "podesta1993": {
+   "title": "Podestá GP, Browder JA, Hoey JJ. 1993. Exploring the association between swordfish catch rates and thermal fronts on U.S. longline grounds in the western North Atlantic. Cont Shelf Res 13:253-277.",
+   "kind": "paper",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "hms_closures": {
+   "title": "NMFS 2000. Regulatory Amendment 1 to the 1999 Atlantic Tunas, Swordfish and Sharks FMP (time/area closures), 65 FR 47213.",
+   "kind": "agency",
+   "read": "part",
+   "area": "southeast"
+  },
+  "brownpeterson2001": {
+   "title": "Brown-Peterson NJ, Franks JS. 2001. Aspects of the reproductive biology of tripletail in the northern Gulf of Mexico. Proc GCFI 52.",
+   "kind": "university",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "oxenford2003": {
+   "title": "Oxenford HA et al. 2003. Wahoo diet, western central Atlantic (cited in ICCAT manual).",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "brownpeterson2000": {
+   "title": "Brown-Peterson NJ et al. 2000. Wahoo reproduction, northern Gulf of Mexico (cited in ICCAT manual).",
+   "kind": "paper",
+   "read": "part",
+   "area": "southeast"
+  },
+  "cordes2003": {
+   "title": "Cordes JF, Graves JE 2003. Investigation of congeneric hybridization in and stock structure of weakfish (Cynoscion regalis) inferred from analyses of nuclear and mitochondrial DNA loci. Fishery Bulletin 101(3). https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/2003/1012/cordes.pdf",
+   "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/2003/1012/cordes.pdf",
+   "kind": "paper",
+   "read": "no",
+   "area": "range"
+  },
+  "horodysky2007": {
+   "title": "Horodysky AZ et al. 2007. White marlin PSAT vertical habitat, W North Atlantic (cited in ICCAT). https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf",
+   "url": "https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "hoolihan2012": {
+   "title": "Hoolihan JP et al. 2012. White marlin long PSAT deployments (cited in ICCAT).",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "satoh2004": {
+   "title": "Satoh et al. 2004. White marlin diet (cited in ICCAT).",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "sedar85": {
+   "title": "SEDAR 85. Gulf of Mexico yellowedge grouper operational assessment. https://www.fisheries.noaa.gov/inport/item/71731",
+   "url": "https://www.fisheries.noaa.gov/inport/item/71731",
+   "kind": "report",
+   "read": "unread",
+   "area": "southeast"
+  },
+  "spanik2021": {
+   "title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "dillon2022": {
+   "title": "Dillon et al. 2022, Marine Ecology Progress Series 699: red snapper stomachs off Mississippi (862 fish)",
+   "url": "https://doi.org/10.3354/meps14167",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "goldman2016": {
+   "title": "Goldman et al. 2016, Fishery Bulletin 114: red porgy and gray triggerfish stomachs, NC to Florida",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sedberry1993": {
+   "title": "Sedberry & Cuellar 1993, Fishery Bulletin 91: vermilion snapper stomachs and night feeding",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedberry1985": {
+   "title": "Sedberry 1985, Fishery Bulletin 83: tomtate stomachs, shelter on the reef by day, sand at night",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "naughton1985": {
+   "title": "Naughton & Saloman 1985, NOAA Tech Memo NMFS-SEFC-160: gag stomachs (2,377 fish)",
+   "url": "https://repository.library.noaa.gov/view/noaa/9139",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "lindberg2006": {
+   "title": "Lindberg et al. 2006, Ecological Applications 16(2):731-746: density-dependent habitat selection by gag (Suwannee reef experiment; abstract read)",
+   "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "auster2013": {
+   "title": "Auster et al. 2013, Bulletin of Marine Science 89: jacks, scamp, gag and sea bass attacking bait on Georgia and Gulf reefs",
+   "url": "https://reef.org/sites/default/files/auster_et_al_2013.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bohaboy2022": {
+   "title": "Bohaboy et al. 2022, Scientific Reports 12: tagged red snapper and triggerfish around Gulf artificial reefs",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "mcgovern2005": {
+   "title": "McGovern et al. 2005: gag tag and recapture study, southeast US",
+   "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "herbig2016": {
+   "title": "Herbig & Szedlmayer 2016: tagged gray triggerfish on Alabama artificial reefs",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "friess2021": {
+   "title": "Friess et al. 2021, Marine Ecology Progress Series 663: tagged reef fish and sharks on the West Florida shelf",
+   "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "farmer_tortugas": {
+   "title": "Tagged groupers and snappers at Dry Tortugas: home range table",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "bacheler2020": {
+   "title": "Bacheler & Shertzer 2020, Marine Ecology Progress Series 642: bottom temperature and reef fish trap catches",
+   "url": "https://int-res.com/abstracts/meps/v642/p179-190",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "survey2026": {
+   "title": "Our own test on public survey catches (traps 2016-22, dives 2014-2024), docs/FOOD-WEB.md",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "brule2023": {
+   "title": "Brulé et al. 2023: lane and yellowtail snapper stomachs, Yucatan shelf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "flmnh": {
+   "title": "Florida Museum of Natural History fish profiles",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_bsb": {
+   "title": "NOAA Fisheries: black sea bass",
+   "url": "https://www.fisheries.noaa.gov/species/black-sea-bass",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_rock": {
+   "title": "NOAA Fisheries: brown rock shrimp",
+   "url": "https://www.fisheries.noaa.gov/species/brown-rock-shrimp",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "andaloro1997": {
+   "title": "Andaloro & Pipitone 1997: greater amberjack stomachs, Mediterranean (308 fish), as cited by Encyclopedia of Life",
+   "url": "https://media.eol.org/pages/46578022/articles",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "bielsa1987": {
+   "title": "Bielsa & Labisky 1987: snowy grouper stomachs, Florida Keys",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "spanik2025": {
+   "title": "Spanik et al. 2025, Fishery Bulletin 123: snowy grouper and blueline tilefish depth and temperature",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "matheson1986": {
+   "title": "Matheson et al. 1986: scamp food and growth, NC and SC",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sheridan2008": {
+   "title": "Sheridan 2008, NOAA Tech Memo NMFS-SEFSC-566: stomachs of Gulf shelf fish",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "hales1987": {
+   "title": "Hales 1987, Fishery Bulletin 85: round scad, South Atlantic shelf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "klima": {
+   "title": "Klima: NOAA exploratory fishing for Spanish sardine, thread herring and round scad off Florida",
+   "kind": "report",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_bait": {
+   "title": "UF/IFAS Florida Sea Grant: southwest Florida baitfish",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mcbride1996": {
+   "title": "McBride et al. 1996, Fishery Bulletin: ballyhoo and balao off southeast Florida and the Keys",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "seamap_trawl": {
+   "title": "SEAMAP South Atlantic coastal trawls off NE Florida, 15-30 ft, 2018-2022 (served by FWC)",
+   "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "serfs": {
+   "title": "SERFS chevron traps 2016-2022 (SCDNR, NOAA; served by FWC)",
+   "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ncrmp": {
+   "title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024",
+   "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "guide": {
+   "title": "This app's live bait guide (sources listed there)",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "saloman1983": {
+   "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf",
+   "kind": "report",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "poland2014": {
+   "title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)",
+   "kind": "university",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "gcfi_wahoo2007": {
+   "title": "Gulf and Caribbean Fisheries Institute 60: wahoo stomachs, northcentral Gulf of Mexico (127 with food)",
+   "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "noaa_longline_log": {
+   "title": "NOAA longline logbooks 1992-2005: 34,498 sets off Florida, Georgia and in the eastern Gulf, by month and area (tools/catch_records_2026_12)",
+   "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_irl_nets": {
+   "title": "FWC net hauls, Indian River Lagoon 1997-2017: 12,843 hauls (Troast, Paperno and Cook 2019)",
+   "url": "https://doi.org/10.17882/70325",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gulf_trawl": {
+   "title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)",
+   "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  }
+ }
+}

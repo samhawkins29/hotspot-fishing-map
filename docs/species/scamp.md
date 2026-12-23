@@ -104,6 +104,27 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Mostly fish. (Matheson 1986 A)
+  - Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- **What to look for:**
+  - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May: NE, ECF, SE: Peak spawning, about 130-215 ft, at the base of steep ledges. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+  - Mar, Apr, May: SW, BIGBEND, PAN: Spawning, about 200-330 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+  - Apr, Jun, Jul, Aug, Sep: NE, ECF: The shelf edge. Survey traps caught almost none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Water temperature:**
+  - Grown fish are recorded in bottom water of about 57-82°F. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 1.0, structure 0.8, front 0, chlorophyll 0, slope 1.0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

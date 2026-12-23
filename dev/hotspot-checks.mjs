@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { compileRules, evalCell, regionOf, packStructures, buildStructIndex, explainParts } from '../js/hotspot-engine.js';
 const rules = JSON.parse(readFileSync(new URL('../data/hotspot-rules.json', import.meta.url)));
+rules.trust = JSON.parse(readFileSync(new URL('../data/source-grades.json', import.meta.url))).trust; // as the app loads them
 const C = compileRules(rules);
 const reg = (id) => C.regions.findIndex((r) => r.id === id);
 const F = (c) => c * 9 / 5 + 32;
