@@ -31,7 +31,7 @@ const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
 const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
 // Satellite files with fixed names that are not in the manifest
-const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json'];
+const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json', 'bottom_latest.json'];
 const SAT_BASE = 'data/sat/';
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

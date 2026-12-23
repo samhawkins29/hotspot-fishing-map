@@ -37,6 +37,7 @@ const SHELL_FILES = [
   'js/measure.js',
   'js/breaks.js',
   'js/gulfstream.js',
+  'js/bottomtemp.js',
   'js/ledge.js',
   'js/route.js',
   'js/route-plan.js',
@@ -152,6 +153,7 @@ const CORE_DATA = [
   'data/sat/wind_latest.json',
   'data/sat/tides_latest.json',
   'data/sat/forecast_latest.json',
+  'data/sat/bottom_latest.json',
 ];
 
 self.addEventListener('install', (event) => {
