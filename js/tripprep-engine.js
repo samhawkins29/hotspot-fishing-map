@@ -269,8 +269,9 @@ function prepKinds(f) {
   const k = new Set();
   for (const r of f.rigs) {
     if (r.kind === 'troll') k.add('troll');
+    if (r.id === 'sword_night') k.add('deep');
     if (r.kind === 'live' || r.id === 'sabiki') k.add('live');
-    if (r.kind === 'bottom' || r.kind === 'chum') k.add(r.id.startsWith('deep') || r.id === 'sword_rig' ? 'deep' : 'bottom');
+    if (r.kind === 'bottom' || r.kind === 'chum') k.add(r.id.startsWith('deep') || r.id.startsWith('sword_') ? 'deep' : 'bottom');
     if (r.kind === 'surf') k.add('surf');
     if ((r.kind === 'float' || r.kind === 'lure') && f.kind === 'inshore') k.add('inshore');
   }
