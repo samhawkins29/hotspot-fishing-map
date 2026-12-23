@@ -7,7 +7,7 @@ Users can also save their own views. Code: `js/views.js` (presets, saved views, 
 ## How a view works
 
 - A preset sets every layer in its managed list on or off (depth lines, depth colors, reefs, hard bottom, reef zones,
-  water temp, water color, weedlines, temp breaks, Gulf Stream, trolling route, cobia beach run) and picks the fish.
+  water temp, water color, weedlines, temp breaks, Gulf Stream, bottom temp, trolling route, cobia beach run) and picks the fish.
   It leaves alone: opacity sliders, waypoints, the cloud gaps layer, GPS, the Day/Night/Sunlight look, screen-on, route line settings
   and where the map is.
 - Fish for "Bottom fish the reefs" and "Inshore" are picked when tapped: the top 3 for where the map is centered this

@@ -13,6 +13,7 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
+import { initBottomTemp, bottomHTML } from './bottomtemp.js';
 import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
@@ -367,7 +368,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, ocean = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 map.once('idle', () => {
@@ -435,7 +436,7 @@ map.on('load', async () => {
     });
     hotspots.onChange(() => { route?.schedule(); syncQuick(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
-    const dimSat = () => sat?.setDim?.(hotspots.selected.length && hotspots.item.on ? 0.45 : 1);
+    const dimSat = setDim;
     hotspots.onChange(dimSat); dimSat();
     breaks?.onChange(() => hotspots?.refresh?.());
     try {
@@ -486,6 +487,9 @@ map.on('load', async () => {
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
   gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
+  bottomTemp = initBottomTemp(map, { beforeLayerId: 'contours-casing', onChange: () => { if (panel) buildPanel(); } });
+  bottomTemp.refresh();
+  setDim();
   // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
   ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
   route = initRoute(map, {
@@ -503,11 +507,11 @@ function initBreaksAndRoute() {
   // reload breaks whenever the satellite job publishes new data
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); ocean.refresh(m); route.refreshSST(); }
+    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); ocean.refresh(m); bottomTemp.refresh(); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -651,10 +655,38 @@ satFold.innerHTML = '<summary><span class="sat-fold-title">Water temp legend and
 try { satFold.open = localStorage.getItem(SAT_FOLD_KEY) !== '0'; } catch { satFold.open = true; }
 satFold.addEventListener('toggle', () => { try { localStorage.setItem(SAT_FOLD_KEY, satFold.open ? '1' : '0'); } catch { /* private mode */ } });
 
+/** Fade the water colors while fish hot spots show, so the two color scales don't blend. */
+function setDim() {
+  const f = hotspots?.selected.length && hotspots.item.on ? 0.45 : 1;
+  sat?.setDim?.(f); bottomTemp?.setDim(f);
+}
+
+// Bottom temperature shares its colors with the surface layers, so only one kind shows at a time.
+// Turning it off puts back what it hid.
+const BOTTOM_HID_KEY = 'hotspot.bottomtemp.hid.v1'; // remembered, so it still works after the app was closed
+function setBottomTemp(on, putBack = true) {
+  let hid = [];
+  if (on) {
+    hid = (sat?.items || []).filter((it) => (it.id === 'sst' || it.id === 'chl') && it.on).map((it) => it.id);
+  } else if (putBack) {
+    try { hid = JSON.parse(localStorage.getItem(BOTTOM_HID_KEY)) || []; } catch { /* nothing remembered */ }
+  }
+  sat?.items.filter((it) => hid.includes(it.id)).forEach((it) => it.setOn(!on));
+  try { localStorage.setItem(BOTTOM_HID_KEY, JSON.stringify(on ? hid : [])); } catch { /* private mode */ }
+  bottomTemp.item.setOn(on);
+  buildPanel(); syncQuick();
+}
+
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
-    onToggle: (on) => { it.setOn(on); syncQuick(); }, onOpacity: (x) => it.setOpacity(x),
+    onToggle: (on) => {
+      if (it.id === 'bottomtemp') { setBottomTemp(on); return; }
+      it.setOn(on);
+      if (on && (it.id === 'sst' || it.id === 'chl') && bottomTemp?.item.on) setBottomTemp(false, false);
+      syncQuick();
+    },
+    onOpacity: (x) => it.setOpacity(x),
   };
 }
 
@@ -790,6 +822,9 @@ function buildPanel() {
         hint: 'Hills and dips in the ocean that show eddies and edges',
         note: "What it shows: the ocean has low hills and dips. Lines join spots of equal height, in inches above or below level, like a hiking map. Higher water tends to be warmer (NOAA). How anglers use it: fish where high and low water meet, and use it to back up a temperature or color edge, even when clouds hide the water temp (Marlin Magazine). Lines packed close together = the strongest current (NASA). A LOW spinning counterclockwise brings up cold, food-rich water from the deep; a HIGH spinning clockwise holds warm water in its middle; both can be productive (NOAA Fisheries). On marine charts: NOAA's guide to nautical charts covers depths, tides and currents, not this. You will see it on offshore fishing charts, usually called altimetry. Limits: this is NOAA's ocean model (Global RTOFS), good for big features well offshore, not for one exact spot. Water under 100 ft is left blank. It is not the tide. Display only: it doesn't change the hot spots." }));
   }
+  if (bottomTemp) water.push(satItem(bottomTemp.item, { keywords: 'bottom temperature temp water on the bottom cold upwelling thermocline reef snapper grouper deep', swatches: bottomTemp.swatches,
+    hint: 'How warm the water is down on the reefs', alert: bottomTemp.alert || undefined,
+    note: 'Water temperature at the sea floor, 40 to 600 ft deep. This is an estimate from NOAA\'s RTOFS ocean model, not a reading. Use it to spot cold water sliding in under a warm surface, which a satellite can\'t see. Survey traps caught red snapper, vermilion, triggerfish and white grunt more readily in warmer bottom water, and black sea bass in cooler (Bacheler and Shertzer 2020). Nautical charts have no symbol for water temperature. Checked against 142 thermometer drops off northeast Florida in 40 to 200 ft, it was off by 1.5°F on average, but about 3°F too warm when the bottom was cold. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides surface temperature and water color, so the colors don\'t mix.' }));
   const sections = [{ id: 'water', title: 'Water', limit: 10, items: water }];
   if (hotspots) {
     const c = map.getCenter();
@@ -860,7 +895,7 @@ function buildPanel() {
 // Map views (Views button on the left rail): presets per kind of fishing plus views the user saves
 // ---------------------------------------------------------------------------
 function viewItems() {
-  return [...(sat?.items || []), breaks?.item, gulfStream?.item, ...(ocean?.items || []), route?.item, cobiaRun?.item].filter(Boolean);
+  return [...(sat?.items || []), breaks?.item, gulfStream?.item, bottomTemp?.item, ...(ocean?.items || []), route?.item, cobiaRun?.item].filter(Boolean);
 }
 function viewState() {
   const layers = {};
@@ -901,6 +936,8 @@ async function applyViewState(v, { camera = false, restore = false } = {}) {
     if (typeof s.opacity === 'number' && s.opacity !== it.opacity) it.setOpacity(s.opacity);
     if ('on' in s && !!s.on !== !!it.on) it.setOn(!!s.on);
   }
+  // a view that brings back the surface colors takes the bottom ones off (they share a color scale)
+  if (bottomTemp?.item.on && sat?.items.some((it) => (it.id === 'sst' || it.id === 'chl') && it.on)) setBottomTemp(false, false);
   buildPanel();
   syncQuick();
 }
@@ -1549,13 +1586,15 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
+  const bottom = bottomHTML(bottomTemp?.at(at.lon, at.lat));
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
       <dt>Depth</dt><dd>${depth && !(depth < 40 && chartFt != null) ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
       <dt>Water temp</dt><dd>${sstTxt}</dd>
+      ${bottom.row}
       ${chlTxt}
       ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
-    </dl>`;
+    </dl>${bottom.notes}`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
@@ -1610,7 +1649,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       if (ins && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', ins.html);
       const hs = await hotspots.explainAt(at.lon, at.lat, ins?.ids || null);
       if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
-      const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone));
+      const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone), bottomTemp?.at(at.lon, at.lat));
       if (reef && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }

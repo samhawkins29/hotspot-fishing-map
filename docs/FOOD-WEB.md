@@ -25,7 +25,7 @@ Mostly no. A good reef keeps producing, and fish eat what is there.
   survey record is a weak clue (15% and 10%). Vermilion feed up in the water at night, not on the rock. Amberjack and almaco
   hunt bait over the structure. Kingfish and wahoo travel; not tested yet.
 - **Bottom temperature changes the bite.** Traps in 60-200 ft off east Florida caught red snapper on 8% of sets under 64 F,
-  22% at 64-68 F and about 40% above 75 F (`tools/food_web_2026_12/bottom_temp.py`). The app has no live bottom temperature, so this is card text only.
+  22% at 64-68 F and about 40% above 75 F (`tools/food_web_2026_12/bottom_temp.py`). Live bottom temperature is on the map and the cards since Dec 2026, but not in the score: it didn't help pick reefs (docs/BOTTOM-TEMP.md).
 
 ## Survey catches in the score
 
