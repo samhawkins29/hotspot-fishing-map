@@ -122,6 +122,7 @@ NE: not shown; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 10, 'opt_min': 60, 'opt_max': 250, 'max': 656} -> {'min': 10, 'opt_min': 60, 'opt_max': 220, 'max': 500}; seasonal_depth set
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Dec-May, peak April. Why: Sanchez 2017 courtship-sound recordings at Riley's Hump.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.51 -> 0.62. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.51 -> 0.64.
 
 ## Where the data lives
 

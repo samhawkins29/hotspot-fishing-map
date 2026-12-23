@@ -21,11 +21,11 @@ const ACTIVE_KEY = 'hotspot.views.active.v1'; // the view that is on: { kind, id
 const MAX_SAVED = 30;
 
 // Every layer a preset controls. Layers not listed here (waypoints, cloud gaps) are never touched.
-const MANAGED = ['contours', 'depthshade', 'structures', 'hardbottom', 'reefzones', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'route', 'cobia-run'];
+const MANAGED = ['contours', 'depthshade', 'structures', 'hardbottom', 'reefzones', 'oldgrounds', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'route', 'cobia-run'];
 
 const LABELS = {
   contours: 'Depth lines', depthshade: 'Depth colors', structures: 'Reefs & wrecks', hardbottom: 'Hard bottom',
-  reefzones: 'Reef zones', sst: 'Water temp', chl: 'Water color', sarg: 'Weedlines', breaks: 'Temp breaks',
+  reefzones: 'Reef zones', oldgrounds: '1963 grounds', sst: 'Water temp', chl: 'Water color', sarg: 'Weedlines', breaks: 'Temp breaks',
   gulfstream: 'Gulf Stream', route: 'Trolling route', 'cobia-run': 'Cobia beach run',
 };
 const BASE_LABELS = { chart: 'Chart', photo: 'Satellite photo', today: "Today's satellite" };

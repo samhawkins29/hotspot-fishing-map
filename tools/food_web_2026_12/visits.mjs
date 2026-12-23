@@ -14,10 +14,10 @@ export const AREAS = [
 export const USE = {
   NE: ['red_snapper', 'vermilion_snapper', 'black_sea_bass', 'red_porgy', 'bank_sea_bass', 'sand_perch', 'tomtate'],
   ECF: ['red_snapper', 'vermilion_snapper', 'black_sea_bass', 'lane_snapper', 'sand_perch'],
-  SE: ['gray_snapper', 'lane_snapper', 'vermilion_snapper', 'gray_triggerfish', 'hogfish', 'graysby', 'red_hind', 'rock_hind', 'queen_triggerfish',
+  SE: ['gray_snapper', 'lane_snapper', 'vermilion_snapper', 'gray_triggerfish', 'hogfish', 'graysby',
     'schoolmaster', 'jolthead_porgy', 'white_grunt', 'bluestriped_grunt', 'french_grunt', 'tomtate', 'atlantic_spadefish'],
   KEYS: ['mutton_snapper', 'yellowtail_snapper', 'gray_snapper', 'lane_snapper', 'red_grouper', 'black_grouper', 'scamp', 'hogfish',
-    'red_hind', 'rock_hind', 'graysby', 'schoolmaster', 'jolthead_porgy', 'margate', 'white_grunt', 'bluestriped_grunt', 'french_grunt', 'tomtate'],
+    'red_hind', 'rock_hind', 'graysby', 'schoolmaster', 'margate', 'white_grunt', 'bluestriped_grunt', 'french_grunt', 'tomtate'],
   // tested by dev/gulf-stations-check.mjs
   PAN: ['red_snapper', 'vermilion_snapper', 'red_grouper', 'gag'],
   BIGBEND: ['red_snapper', 'vermilion_snapper', 'lane_snapper', 'red_grouper', 'gag'],

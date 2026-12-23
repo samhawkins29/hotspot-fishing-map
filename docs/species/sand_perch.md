@@ -78,7 +78,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.55, struct 0.3 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck; reach 1 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Mar, Apr, May, Jun, Jul |
+| Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -124,12 +124,13 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 **Caveats:** Depth, habitat and spawning come from one museum profile; the deep spawning depth it gives is odd and not checked against the original study. No temperature data. Juveniles move offshore as water cools in winter (flmnh_sandperch). SERFS trap catches are patchy in shallow water (serfs_trends2025). Common bait fish but scored as a catch. Seasons are estimates.
 
-**Rules-file sources:** [flmnh_sandperch](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
+**Rules-file sources:** [flmnh_sandperch](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 20-105 ft, none past 180 ft (was 20-120, 260). Why: SERFS traps caught none past 180 ft.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
 
 ## Where the data lives
 

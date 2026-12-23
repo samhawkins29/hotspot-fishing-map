@@ -22,7 +22,7 @@ const send = (m) => { lastMsg = null; globalThis.onmessage({ data: m }); if (las
 
 const rules = JSON.parse(readFileSync(new URL('data/hotspot-rules.json', root)));
 const C = compileRules(rules);
-const S = packStructures(JSON.parse(readFileSync(new URL('data/structures.json', root))));
+const S = packStructures(JSON.parse(readFileSync(new URL('data/structures.json', root))), JSON.parse(readFileSync(new URL('data/reef-fill.json', root))));
 const dh = JSON.parse(readFileSync(new URL('data/depth.json', root)));
 const db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);

@@ -230,8 +230,12 @@ const TYPE_ALIAS = {
 };
 
 /** Turn the structures GeoJSON into compact arrays (done once, on the main thread). */
-export function packStructures(fc) {
-  const n = fc.features.length;
+export function packStructures(fc, fill = null) {
+  // fill (data/reef-fill.json): nameless points spread over the mapped reef and hard bottom areas
+  const own = fc.features.length;
+  const features = !fill ? fc.features : fc.features.concat(fill.points.map(([x, y, t, d]) => ({
+    geometry: { coordinates: [x, y] }, properties: { structure_type: fill.types[t], confidence: 'high', depth_est_ft: d || null } })));
+  const n = features.length;
   const lon = new Float32Array(n), lat = new Float32Array(n), depth = new Float32Array(n);
   const type = new Uint8Array(n), conf = new Uint8Array(n), notake = new Uint8Array(n);
   const relief = new Float32Array(n);
@@ -240,7 +244,7 @@ export function packStructures(fc) {
   // original (pre-alias) type, so per-type settings written for e.g. charted_hard_bottom still apply
   const origType = new Uint8Array(n), origNames = [], origIdx = new Map();
   const names = new Array(n);
-  fc.features.forEach((f, i) => {
+  features.forEach((f, i) => {
     const p = f.properties || {};
     const [x, y] = f.geometry.coordinates;
     lon[i] = x; lat[i] = y;
@@ -260,7 +264,7 @@ export function packStructures(fc) {
     names[i] = p.name || '';
     relief[i] = Number.isFinite(p.relief_ft) ? p.relief_ft : NaN;
   });
-  return { n, lon, lat, depth, type, conf, notake, typeNames, names, relief, origType, origNames };
+  return { n, lon, lat, depth, type, conf, notake, typeNames, names, relief, origType, origNames, own };
 }
 
 const NATURAL = new Set(['ledge', 'coral_reef', 'patch_reef', 'rock', 'hardbottom_polygon', 'survey_hardbottom_station', 'charted_hard_bottom', 'unverified_reef_site']);
@@ -313,7 +317,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
     }
     k0[i] = Math.min(1, k);
     kRaw[i] = k;
-    trap[i] = to === 'survey_reef_exact' ? 1 : 0;
+    trap[i] = to === 'survey_reef_exact' || i >= (S.own ?? S.n) ? 1 : 0;
     err[i] = C.posErr[to] ?? C.posErr[t] ?? 0;  // rounded survey positions: allow for their position error
   }
   return { bw, bh, start: counts, items, k0, kRaw, err, trap, keep: Int32Array.from(keep), maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,
@@ -332,6 +336,8 @@ export function structK(idx, S, lon, lat, out) {
   const bx0 = Math.max(0, Math.floor((lon - rLon - GRID.west) / BUCKET)), bx1 = Math.min(idx.bw - 1, Math.floor((lon + rLon - GRID.west) / BUCKET));
   const by0 = Math.max(0, Math.floor((lat - rLat - GRID.south) / BUCKET)), by1 = Math.min(idx.bh - 1, Math.floor((lat + rLat - GRID.south) / BUCKET));
   let kmax = 0, kmaxRaw = 0;
+  const own = S.own ?? S.n;
+  let kOwn = 0, bestOwn = -1, dOwn = Infinity;
   // density bonus counts only candidates at least sepNm apart (greedy, strongest first), so a
   // reef logged twice a few yards apart counts once
   const hits = [];
@@ -350,12 +356,15 @@ export function structK(idx, S, lon, lat, out) {
         const k = idx.k0[i] * e;
         hits.push(i, k, dx, dy);
         if (k > kmax) { kmax = k; out.best = i; out.d = raw; }
+        if (i < own && k > kOwn) { kOwn = k; bestOwn = i; dOwn = raw; }
         const kr = idx.kRaw[i] * e;
         if (kr > kmaxRaw) kmaxRaw = kr;
       }
     }
   }
   if (!hits.length) return 0;
+  // point at a real, named spot rather than a fill point when it is nearly as good
+  if (out.best >= own && kOwn >= 0.8 * kmax) { out.best = bestOwn; out.d = dOwn; }
   let count = hits.length / 4;
   const sep = idx.sepNm;
   if (sep > 0 && count > 1) {
@@ -364,7 +373,7 @@ export function structK(idx, S, lon, lat, out) {
     order.sort((a, b) => hits[b + 1] - hits[a + 1]);
     const kept = [];
     for (const j of order) {
-      // crews set several traps on one reef, so extra trap spots don't make it a bigger one
+      // crews set several traps on one reef, and fill points are all one mapped area: extra ones don't add up
       let ok = !(kept.length && idx.trap[hits[j]]);
       if (ok) for (const q of kept) if (Math.hypot(hits[j + 2] - hits[q + 2], hits[j + 3] - hits[q + 3]) < sep) { ok = false; break; }
       if (ok) kept.push(j);

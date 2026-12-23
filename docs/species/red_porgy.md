@@ -70,7 +70,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.05, depth 0.45, struct 0.5 |
 | Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, concrete, vessel, charted_wreck, unverified_reef_site; reach 0.75 nm; relief none |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Mar, Apr |
+| Spawning | Jan, Feb, Mar, Nov, Dec |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -113,7 +113,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 **Caveats:** No good source for depth or habitat; these are best guesses.
 
-**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [safmc2018rp](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [bacheler2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/)
+**Rules-file sources:** [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [safmc2018rp](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [bacheler2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
@@ -121,6 +121,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.69 -> 0.80. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 3-4 -> 11-3 (peak December to February). Why: Sedberry 2006, 10,870 females checked.
 
 ## Where the data lives
 

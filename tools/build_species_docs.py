@@ -163,6 +163,30 @@ _SURVEY = {
 _SURVEY["gray_triggerfish"] += " Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs."
 for _sid, _txt in _SURVEY.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 92, "merged", _txt))
+# Assessment papers round, 2026-12-23: docs/ASSESSMENT-PAPERS.md.
+PAPERS_PR = 95
+_FILL = "Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). "
+_PAPERS = {
+    "red_snapper": "No change to values: checked against 412 files behind the two federal rulings. NE Florida charter boats averaged 92-110 ft in every short season reported, 2017-2024; survey video peaks near 130 ft. Both sit inside the 60-200 ft best range.",
+    "gray_triggerfish": "No change. Note: traps rarely caught them in bottom water under 68 F, best near 81 F (SEDAR41-DW11). The app has no bottom temperature.",
+    "gray_snapper": _FILL + "Keys habitat rank 0.30 -> 0.45; southeast 0.52 -> 0.45, back to 0.63 with survey catches.",
+    "mutton_snapper": _FILL + "Keys habitat rank 0.50 -> 0.57; southeast 0.61 -> 0.58.",
+    "yellowtail_snapper": _FILL + "Keys habitat rank 0.45 -> 0.54.",
+    "lane_snapper": _FILL + "Keys habitat rank 0.46 -> 0.51; southeast 0.49 -> 0.44, 0.70 with survey catches as before.",
+    "black_grouper": _FILL + "Keys habitat rank 0.51 -> 0.64.",
+    "red_hind": _FILL + "Southeast 0.52 -> 0.58, better than with survey catches, so it no longer uses them there.",
+    "queen_triggerfish": _FILL + "Southeast 0.66 -> 0.73, better than with survey catches, so it no longer uses them.",
+    "jolthead_porgy": "Keys score no longer uses survey catches: they stopped helping once mapped reefs filled in.",
+    "red_porgy": "Spawning months 3-4 -> 11-3 (peak December to February). Why: Sedberry 2006, 10,870 females checked.",
+    "knobbed_porgy": "Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.",
+    "bank_sea_bass": "Spawning months 1-4 -> October-November and January-April (peak February to April). Why: Sedberry 2006.",
+    "tomtate": "Spawning months 3-6 -> 4-7. Why: Sedberry 2006.",
+    "sand_perch": "Spawning months 3-7 -> 3-9. Why: Sedberry 2006.",
+    "snowy_grouper": "Spawning months 6-8 -> 4-9. Why: Sedberry 2006.",
+    "rock_hind": _FILL + "Southeast 0.53 -> 0.64, better than with survey catches, so it no longer uses them there. Spawning months 1-4 (a placeholder) -> March, May, June, from 5 fish (Sedberry 2006).",
+}
+for _sid, _txt in _PAPERS.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", PAPERS_PR, "open", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

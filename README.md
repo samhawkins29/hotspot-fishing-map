@@ -22,7 +22,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Live GPS position with heading (course over ground) and speed in knots
 - Tap anywhere for lat/long in degrees and decimal minutes, estimated depth, and details of the nearest reef or wreck
 - 8,823 reefs, wrecks, obstructions and natural bottom sites for all of Florida (FWC artificial reefs, NOAA chart wrecks, sanctuary and park sites)
-- Optional layers: FWC-FWRI mapped hard bottom and coral, charted fish havens
+- Optional layers: FWC-FWRI mapped hard bottom and coral, charted fish havens, and 187 party, charter and commercial fishing grounds from a 1963 state survey
 - Toggle and opacity slider for every layer, Day, Night and Sunlight looks (Settings ⚙ > Look), keep-screen-on option
 - Fishing rules reminder linking to FWC and NOAA Fisheries
 

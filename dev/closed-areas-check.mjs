@@ -19,7 +19,7 @@ const rules = J('data/hotspot-rules.json'), areas = J('data/closed-areas.json');
 const dh = J('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
-const S = packStructures(J('data/structures.json'));
+const S = packStructures(J('data/structures.json'), J('data/reef-fill.json'));
 send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: areas });
 send({ type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null });
 

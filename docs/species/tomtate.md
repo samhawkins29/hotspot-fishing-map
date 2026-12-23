@@ -88,7 +88,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, coral_reef, charted_wreck, shipwreck, fish_haven; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
-| Spawning | Mar, Apr, May, Jun |
+| Spawning | Apr, May, Jun, Jul |
 | Trolling route | no (route hides for this fish) |
 | Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
@@ -134,12 +134,13 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 **Caveats:** Depth, temperature and spawning come from one older Atlantic trawl study (Cape Fear to Cape Canaveral); Gulf fish may differ. Temperature values are bottom temperatures, not surface. Tomtate is a very common bait fish; it is scored here as a catch, as requested. Seasons are estimates.
 
-**Rules-file sources:** [manooch1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf); [fishbase_tomtate](https://fishbase.se/summary/1128); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); `darcy1983`; [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
+**Rules-file sources:** [manooch1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf); [fishbase_tomtate](https://fishbase.se/summary/1128); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); `darcy1983`; [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [sedberry2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/)
 
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.75; Southeast 0.44 -> 0.62; Keys 0.42 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Spawning months 3-6 -> 4-7. Why: Sedberry 2006.
 
 ## Where the data lives
 

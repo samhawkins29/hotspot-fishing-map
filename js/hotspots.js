@@ -61,7 +61,7 @@ function drawClosedAreas(map, data) {
 export async function initHotspots(map, opts = {}) {
   const getInputs = opts.getInputs || (async () => ({}));
   const base = opts.base || 'data/';
-  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web] = await Promise.all([
+  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill] = await Promise.all([
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
     fetch(base + 'depth.json').then((r) => r.json()),
@@ -72,9 +72,11 @@ export async function initHotspots(map, opts = {}) {
     fetch(base + 'reef-survey.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // what each fish eats and where that food is by month (cards only, never the score)
     fetch(base + 'food-web.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    // points spread over mapped reef and hard bottom: optional
+    fetch(base + 'reef-fill.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
   const C = compileRules(rules);
-  const S = packStructures(structFC);
+  const S = packStructures(structFC, fill);
   preloadConditions(base); // wind and tide files, cached for offline use
   preloadClosedSeasons(base); // closed-season notes (kept current by the daily FWC rules check)
   const dv = new DataView(depthBuf);
@@ -124,7 +126,7 @@ export async function initHotspots(map, opts = {}) {
   function drawStructs(r) {
     const feats = [];
     if (r && r.ring && state.selected.size && state.on) {
-      for (let k = 0; k < S.n; k++) {
+      for (let k = 0; k < S.own; k++) { // no rings on fill points: they are area, not single spots
         const sc = r.ring[k];
         if (sc >= STRUCT_MIN) feats.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [S.lon[k], S.lat[k]] }, properties: { s: sc } });
       }

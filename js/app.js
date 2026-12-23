@@ -125,6 +125,11 @@ async function renderDepthShade() {
   if (l) applyLayer(l);
 }
 
+// 1963 fishing grounds (data/old-grounds.json), by the kind of boat that worked them
+const GROUND_KINDS = { party: 'Party boat (headboat)', charter: 'Charter boat', commercial: 'Commercial boat' };
+const GROUND_COLORS = { party: '#8e24aa', charter: '#00838f', commercial: '#6d4c41' };
+const groundColorExpr = () => ['match', ['get', 'kind'], 'party', GROUND_COLORS.party, 'charter', GROUND_COLORS.charter, GROUND_COLORS.commercial];
+
 // Layer registry: one entry per toggle/opacity row in the Layers panel.
 const LAYERS = [
   {
@@ -170,6 +175,13 @@ const LAYERS = [
     note: 'Charted reef zones from NOAA charts.',
     lazy: 'data/reef_zones.json',
     parts: [['reefzones-fill', 'fill-opacity', 0.25], ['reefzones-line', 'line-opacity', 1]],
+  },
+  {
+    id: 'oldgrounds', label: 'Old fishing grounds (1963)', on: false, opacity: 1,
+    note: '187 grounds that party, charter and commercial captains named in a 1963 Florida state survey. Tap one for the fish, depth, bottom and best season back then. The boxes are rough areas, not exact spots.',
+    get swatches() { return Object.entries(GROUND_KINDS).map(([k, label]) => ({ label, color: GROUND_COLORS[k], line: true })); },
+    lazy: 'data/old-grounds.json',
+    parts: [['oldgrounds-fill', 'fill-opacity', 0.12], ['oldgrounds-line', 'line-opacity', 1], ['oldgrounds-label', 'text-opacity', 1]],
   },
 ];
 
@@ -222,6 +234,7 @@ const map = new maplibregl.Map({
       structures: { type: 'geojson', data: emptyFC },
       hardbottom: { type: 'geojson', data: emptyFC },
       reefzones: { type: 'geojson', data: emptyFC },
+      oldgrounds: { type: 'geojson', data: emptyFC },
       me: { type: 'geojson', data: emptyFC },
       meAcc: { type: 'geojson', data: emptyFC },
       tap: { type: 'geojson', data: emptyFC },
@@ -243,6 +256,13 @@ const map = new maplibregl.Map({
       { id: 'hardbottom-line', type: 'line', source: 'hardbottom', minzoom: 8, paint: { 'line-color': '#4e342e', 'line-width': 0.8 } },
       { id: 'reefzones-fill', type: 'fill', source: 'reefzones', paint: { 'fill-color': '#d81b60', 'fill-opacity': 0.2 } },
       { id: 'reefzones-line', type: 'line', source: 'reefzones', paint: { 'line-color': '#ad1457', 'line-width': 1.5, 'line-dasharray': [3, 2] } },
+      { id: 'oldgrounds-fill', type: 'fill', source: 'oldgrounds', minzoom: 6, paint: { 'fill-color': groundColorExpr(), 'fill-opacity': 0.12 } },
+      { id: 'oldgrounds-line', type: 'line', source: 'oldgrounds', minzoom: 6, paint: { 'line-color': groundColorExpr(), 'line-width': 2, 'line-dasharray': [4, 2] } },
+      {
+        id: 'oldgrounds-label', type: 'symbol', source: 'oldgrounds', minzoom: 9, filter: ['has', 'name'],
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-max-width': 9 },
+        paint: { 'text-color': '#4a148c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
+      },
       {
         id: 'contours-casing', type: 'line', source: 'contours',
         layout: { 'line-join': 'round', 'line-cap': 'round' },
@@ -1450,7 +1470,7 @@ map.on('click', (e) => {
   const { lng, lat } = e.lngLat;
   const pad = 22; // generous touch target
   const box = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
-  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'reefzones-fill', 'hardbottom-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
+  const layers = [...(catchLog ? [catchLog.tapLayer] : []), 'structures-circle', 'reefzones-fill', 'hardbottom-fill', 'oldgrounds-fill', 'gpx-icon', 'breaks-ledge-glow', 'breaks-line', 'breaks-line-minor', ...(gulfStream?.tapLayers || [])].filter((id) => map.getLayer(id) && map.getLayoutProperty(id, 'visibility') !== 'none');
   const hits = layers.length ? map.queryRenderedFeatures(box, { layers }) : [];
 
   // nearest structure point to the tap
@@ -1464,13 +1484,16 @@ map.on('click', (e) => {
   const zone = hits.find((f) => f.layer.id === 'reefzones-fill');
   const wpt = hits.find((f) => f.layer.id === 'gpx-icon');
   const hard = hits.find((f) => f.layer.id === 'hardbottom-fill');
+  // grounds overlap: list the smallest (closest described) first
+  const grounds = hits.filter((f) => f.layer.id === 'oldgrounds-fill').map((f) => f.properties)
+    .filter((p, i, a) => a.findIndex((q) => q.id === p.id) === i).sort((a, b) => a.sq_nm - b.sq_nm).slice(0, 3);
   const brk = hits.filter((f) => f.layer.id.startsWith('breaks-')).sort((a, b) => !!b.properties.ledge - !!a.properties.ledge || b.properties.key - a.properties.key || b.properties.dT - a.properties.dT)[0];
 
   const at = nearest ? { lon: nearest.geometry.coordinates[0], lat: nearest.geometry.coordinates[1] } : { lon: lng, lat };
   map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [at.lon, at.lat] } });
   const gs = hits.find((f) => f.layer.id === 'gs-edge') || hits.find((f) => f.layer.id === 'gs-fill');
   const caught = catchLog ? hits.find((f) => f.layer.id === catchLog.tapLayer) : null;
-  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs, caught);
+  showInfo(at, nearest?.layer.id === 'structures-circle' ? nearest : null, zone, hard, nearest?.layer.id === 'gpx-icon' ? nearest : wpt, brk, gs, caught, grounds);
 });
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
@@ -1478,7 +1501,7 @@ const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.roun
 // Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
 const SHALLOW_SST_FT = 6;
 
-async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
+async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
   const depth = depthAt(at.lon, at.lat);
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
@@ -1527,6 +1550,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
     html += `<h3>${esc(p.habitat || 'Hard bottom')}</h3><p class="small">Mapped ${esc(p.mapped || '')}${p.area_km2 ? `, area ${esc(areaText(Number(p.area_km2)))}` : ''}${p.high ? ', high-cover pavement' : ''}. Source: ${src}.</p>`;
     if (wfs) html += `<p class="small">Flat live-bottom rock: low relief, so look for ledges, holes and bait on the sounder along its edges. A long straight edge is usually where the satellite image ended, not where the rock ends.</p>`;
   }
+  if (grounds.length) html += oldGroundsHTML(grounds);
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
@@ -1553,6 +1577,20 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       if (reef && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
+}
+
+/** 1963 fishing grounds under the tap. MapLibre hands list properties back as JSON text. */
+function oldGroundsHTML(grounds) {
+  const list = (v) => (Array.isArray(v) ? v : v ? JSON.parse(v) : []);
+  const words = (a) => a.map((x) => esc(x.toLowerCase())).join(' and ').replace(/\bjuly\b/, 'July').replace(/\baugust\b/, 'August');
+  return grounds.map((p) => {
+    const [lo, hi] = list(p.depth_ft), best = list(p.best);
+    return `<h3>${p.name ? esc(p.name) : `Unnamed ${esc(p.kind)} boat ground`}</h3>
+      <p class="small"><strong>1963 ${esc(p.kind)} boat ground.</strong> ${lo === hi ? lo : `${lo} to ${hi}`} ft, ${esc(p.effort)} fishing then. ${esc(p.bottom)}.</p>
+      <p class="small">Caught, most first: ${esc(list(p.fish).join(', '))}.${best.length ? ` Best in ${words(best).replace('all year', 'any month')}.` : ''}</p>
+      ${p.rough ? '<p class="small muted">The old position and depth do not match today\'s depth map here, so it may be a mile or more off.</p>' : ''}
+      ${p.note ? `<p class="small muted">${esc(p.note)}.</p>` : ''}`;
+  }).join('') + '<p class="small muted">From a 1963 Florida state survey of captains. Rough areas, not exact spots. Fish numbers, seasons and closed areas have changed since, so check today\'s rules.</p>';
 }
 
 /** Patch size in words anglers use: acres under 1 km² (about 250 acres), km² above. */
