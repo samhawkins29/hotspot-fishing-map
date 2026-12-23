@@ -76,10 +76,10 @@ export function initGulfStream(map, opts = {}) {
     }
   }
 
-  async function refresh(manifest) {
+  async function refresh(manifest, force = false) {
     const it = manifest?.products?.gulfstream?.items?.[0];
     if (!it?.file) return;
-    if (state.info && it.time === state.info.time && it.sst_time === state.info.sst_time && state.fc.features.length) return;
+    if (!force && state.info && it.time === state.info.time && it.sst_time === state.info.sst_time && state.fc.features.length) return;
     try {
       const res = await fetch(base + it.file, { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);

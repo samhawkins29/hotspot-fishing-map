@@ -1,7 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
-import { fishRulesReady, rulesSheetHTML, closedNow } from './fishrules.js';
+import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { initWaterMask } from './watermask.js';
@@ -29,6 +29,7 @@ import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { initRamps } from './ramps.js';
+import { initFishRank } from './fishrank.js';
 import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
@@ -336,6 +337,7 @@ let basemap = null;
 let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
+let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
@@ -356,7 +358,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: (why) => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
+    onChange: (why) => { if (why === 'refresh') satSeen = null; hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
   });
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -467,10 +469,9 @@ function initBreaksAndRoute() {
   route.renderCard($('#route-card'));
   syncQuick();
   // reload breaks whenever the satellite job publishes new data
-  let seen = null;
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); gulfStream.refresh(m); route.refreshSST(); }
+    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
@@ -896,6 +897,23 @@ $('#tm-ramps')?.addEventListener('click', () => {
   ramps.open();
 });
 
+// Fish to target now (Tools): every fish in reach of one inlet, best trip first (js/fishrank.js)
+const fishRank = initFishRank({
+  map, hotspots: () => hotspots, ready: fishRulesReady,
+  // today's rules for the water the spot is in; when they are too old, the closed-season notes
+  keep: (id, region, inState) => keepAt(id, region, inState) ?? (closureFor(id, region, new Date()) ? 'closed' : 'open'),
+  stale: rulesStale,
+  imageLine() {
+    const p = sat?.manifest?.products, day = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
+    const sst = p?.sst_latest?.items?.[0] || p?.sst_blend?.items?.at(-1), chl = p?.chl?.items?.at(-1);
+    const t = day(sst?.date || sst?.time), c = day(chl?.date || chl?.time);
+    if (!t && !c) return 'No satellite water data on this device, so this is from season, depth and reefs only and offshore fish may be out of order.';
+    return `${[t && `Water temp from ${t}`, c && `${t ? 'water' : 'Water'} color from ${c}`].filter(Boolean).join(', ')}.`;
+  },
+  onShow: (r) => ramps.showTrip(r),
+});
+$('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
+
 // Before you go (Tools): boat checklist and float plan. Both are sheets beside the rail, saved on the device.
 const floatPlan = initFloatPlan({
   map,
@@ -911,7 +929,7 @@ const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of O
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-tripSheets = [floatPlan, checklist, tripPrep, guides, offline, install];
+tripSheets = [fishRank, floatPlan, checklist, tripPrep, guides, offline, install];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1138,6 +1156,7 @@ initCards({
     for (const p of Object.keys(PANELS)) shut(p, () => togglePanel(p, false));
     shut('views-sheet', () => views.close());
     shut('ramps-sheet', () => ramps.close());
+    shut('fishrank-sheet', () => fishRank.close());
     shut('trip-sheet', () => tripPrep.close());
     shut('guides-sheet', () => guides.close());
     shut('checklist-sheet', () => checklist.close());
@@ -1606,4 +1625,4 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 navigator.storage?.persist?.().catch(() => {});
 
 // expose for debugging and later steps
-window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep };
+window.hotspot = { map, depthAt, START_CENTER, FLORIDA_BOUNDS, views, viewState, applyViewState, ramps, tripPrep, fishRank };
