@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### pending merge — Bottom temperature ([#100](https://github.com/samhawkins29/hotspot-fishing-map/pull/100))
+### 5:16 PM — Bottom temperature ([#100](https://github.com/samhawkins29/hotspot-fishing-map/pull/100))
 
 - **What:** Tap the water in 40 to 600 ft and the card now shows **Bottom temp** under the surface temperature. There is also a new layer, **Layers > Bottom temperature**, off until you turn it on; it hides the surface temperature and water color while it is on, and puts them back after. The reef card says what bottom temperature did to survey catches of the fish listed. It is an estimate from NOAA's RTOFS ocean model, updated daily, and works offline. Checked against 142 thermometer drops from ships off northeast Florida in 40 to 200 ft, 2024 to 2026: off by 1.5 °F on average, but about 3 °F too warm when the bottom is cold, and the card says so there. Few checks exist deeper or elsewhere in Florida. It does not change hot spot scores: even the temperatures survey crews measured didn't help pick better reefs. New: `docs/BOTTOM-TEMP.md`, `js/bottomtemp.js`, `tools/fetch_bottom_temp.py`, `tools/bottom_temp_2026_12/`, `dev/bottomtemp-check.mjs`. Terms credits updated. SW v80-bottomtemp-1.
 - **Why:** Samuel (Dec 23, voice) asked what temperatures the reefs are in and what map data was still missing. The app only had surface temperature, and reef fish live on the bottom.
