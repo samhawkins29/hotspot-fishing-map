@@ -41,6 +41,7 @@ async function run(name, opts) {
     localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA'));
   });
   const page = await ctx.newPage(), errors = [];
+  await page.route((u) => u.hostname !== 'localhost', (r) => r.abort()); // no NOAA needed: a slow chart server must not fail this
   page.on('pageerror', (e) => errors.push(e.message));
   const shot = (n) => (SHOTS ? page.screenshot({ path: join(SHOTS, `${name}-${n}.png`) }) : null);
   const open = async () => {

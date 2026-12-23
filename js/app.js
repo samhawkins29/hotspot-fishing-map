@@ -149,7 +149,7 @@ const LAYERS = [
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
     hint: 'Find ledges and drop-offs',
-    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges, where bait and fish gather, and to stay in the depth a fish likes. Marine charts have them so a captain can see where the water gets shallow, and can check the depth sounder against the chart to help tell where the boat is.',
+    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
     parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
   },
@@ -164,14 +164,14 @@ const LAYERS = [
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
     hint: 'Things on the bottom that hold fish',
-    note: 'Reefs, wrecks and rock give small fish a place to hide, and that brings in snapper, grouper, amberjack and more. Marine charts show wrecks and obstructions because a boat, anchor or net can hit or snag on them. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
+    note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
     swatches: Object.entries(CATEGORY_COLORS).map(([k, c]) => ({ label: CATEGORY_LABELS[k], color: c })),
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
   {
     id: 'hardbottom', label: 'Hard bottom and coral (mapped areas)', on: false, opacity: 0.8,
     hint: 'Natural rock and coral, where reef fish live',
-    note: 'Shaded areas are natural rock, live bottom and coral, home to snapper, grouper, hogfish and grunts. Work the edges, where rock meets sand. Marine charts mark the bottom type too, with short letters such as S for sand or Co for coral, because it tells a captain how well an anchor will hold. Please anchor in sand, not on coral. From FWC-FWRI maps of all Florida. Large file, loads when switched on.',
+    note: 'Shaded areas are natural rock, live bottom and coral, where many snapper and grouper live. Marine charts mark the bottom type too, with short letters such as S for sand or Co for coral, because captains need to know it when they pick a place to anchor. Please anchor in sand, not on coral. From FWC-FWRI maps of all Florida. Large file, loads when switched on.',
     lazy: 'data/hardbottom.json',
     parts: [['hardbottom-fill', 'fill-opacity', 0.45], ['hardbottom-line', 'line-opacity', 1]],
   },
@@ -762,11 +762,11 @@ function buildPanel() {
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds cloudy gaps filled outline age old',
     ...(it.id === 'sst' ? { attach: satFold } : {}),
     ...(it.id === 'sst' ? { hint: 'How warm the surface is, from satellite',
-      note: 'Satellite water temperature at the surface in °F. Every fish has a range it likes, and bait stacks up where warm and cool water meet, so look for places where the color changes fast. Paper and electronic charts leave this out because it changes every day. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
+      note: 'Satellite water temperature at the surface in °F. Anglers use it to find water in the range a fish likes and breaks, where the color changes fast. Paper and electronic charts leave this out because it changes every day. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
     ...(it.id === 'filled' ? { hint: 'Shows which water temps are older readings', note: 'Satellites cannot see water temperature through clouds. Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
     ...(it.id === 'chl' ? { hint: 'Blue water or green water, and the edge between',
-      note: 'Chlorophyll is the green in tiny floating plants, so this shows how green or blue the water is. Green water feeds bait; clear blue water is where wahoo, mahi, tuna and billfish hunt. The edge between the two is often the place to fish. It is not on marine charts because it moves every day.' } : {}),
-    ...(it.id === 'sarg' ? { hint: 'Floating weed that shades bait and draws mahi', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
+      note: 'Chlorophyll is the green in tiny floating plants, which feed the food chain. Low = clearer, bluer water; high = greener water. Many offshore anglers look for clean blue water and work the edge where the color changes. It is not on marine charts because it moves every day.' } : {}),
+    ...(it.id === 'sarg' ? { hint: 'Floating weed that mahi hang under', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
   if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
@@ -774,7 +774,7 @@ function buildPanel() {
     note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and wahoo, mahi, tuna and sailfish hunt them, so crews troll along the line. Breaks move every day, so they are not on marine charts. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), the classic wahoo setup. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'The warm, fast current offshore, and its edge',
-    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Its warm blue water carries wahoo, mahi, tuna and billfish, and the near edge is a classic place to troll. Captains also plan for it because it can push a boat along at 2 to 4 knots or more, and wind against it builds steep seas. NOAA's Coast Pilot, the book that goes with the charts, describes it but warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
+    note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Wahoo and mahi ride along its edges, so crews troll there. Captains also plan for it because it averages about 2.5 knots, up to about 4.5 off Cape Florida, and wind against it builds steep seas. NOAA's Coast Pilot, the book that goes with the charts, describes it but warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();

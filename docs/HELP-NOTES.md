@@ -30,9 +30,15 @@ Notes on: the hint shows under the name and the note is behind ⋯. Notes off: b
 data is, readings, error messages. They stay in plain text so the switch can't hide them. If a paragraph mixes both, split
 it. `node dev/help-notes-check.mjs` checks for the common phrases.
 
-## Sources for "why it is on marine charts"
+## Sources for the layer notes
+
+Every claim in a layer note needs a source here (Samuel, 2026-12-23: never fill in anything without a cited source).
 
 - Depths, bottom type, wrecks: [NOAA nautical chart tutorial](https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts02_information.html),
   [NOAA Coast Survey FAQ](https://nauticalcharts.noaa.gov/learn/faq.html)
+- Blue shallow-water tint, bottom letters (S sand, Co coral), fish haven symbol: [U.S. Chart No. 1](https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf)
 - Fish havens and their minimum depth: [NOAA Coast Survey, charting artificial reefs](https://nauticalcharts.noaa.gov/updates/?p=94370)
-- Gulf Stream speed and position: [Coast Pilot 4, chapter 3](https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C03_WEB.pdf)
+- Gulf Stream speed, day-to-day changes, steep seas when wind opposes it: [Coast Pilot 4, chapter 3](https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C03_WEB.pdf)
+- Chlorophyll and clear water, temperature breaks, wahoo and mahi on Gulf Stream edges: [Salt Water Sportsman](https://www.saltwatersportsman.com/satellite-data-and-fishing-eyes-in-sky/) (captains and Roffer's forecasting; magazine, not peer reviewed)
+- Why fish use reefs, and which: [UF/IFAS FA242](https://edis.ifas.ufl.edu/publication/FA242)
+- Anchoring in sand: [NOAA National Marine Sanctuaries](https://sanctuaries.noaa.gov/visit/boating/responsible.html)
