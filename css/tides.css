@@ -1,0 +1,66 @@
+/* Tides and solunar (js/tidetable.js). Colors only from css/theme.css tokens. */
+#tides-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
+}
+.tides-sheet h3 { margin: 12px 0 4px; }
+.tides-sheet help-note { display: block; margin: 2px 0 6px; }
+.tides-sheet a { color: var(--link); }
+.tt-nowline { margin: 4px 0 8px; font-size: 1.1rem; }
+.tt-day { display: flex; align-items: center; justify-content: space-between; gap: 10px; scroll-margin-top: 8px; }
+.tt-day b { font-size: 1.2rem; text-align: center; }
+.tt-day button:disabled { opacity: .4; cursor: default; }
+
+.tt-fig { margin: 8px 0 4px; }
+.tt-chart { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+.tt-grid { stroke: var(--text-3); stroke-opacity: .3; stroke-width: 1; }
+.tt-ax { fill: var(--text-2); font-size: 13px; }
+.tt-bandlbl { fill: var(--text); font-size: 13px; font-weight: 600; }
+.tt-band { fill: var(--dot-fair); }
+.tt-major { fill-opacity: .45; }
+.tt-minor { fill-opacity: .22; }
+.tt-night { fill: var(--text-3); fill-opacity: .14; }
+.tt-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.tt-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.tt-now { stroke: var(--danger); stroke-width: 2; }
+.tt-cursor line { stroke: var(--text); stroke-width: 1; }
+.tt-cursor circle { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.tt-cursor[hidden] { display: none; }
+.tt-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.tt-key i { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 8px; vertical-align: -1px; border-radius: 2px; }
+.tt-k-sol { background: var(--dot-fair); opacity: .6; }
+.tt-k-night { background: var(--text-3); opacity: .35; }
+.tt-key .tt-k-now { width: 3px; background: var(--danger); }
+
+.tt-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0 20px; }
+.tt-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tt-table th, .tt-table td { padding: 7px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.tt-table thead th { padding: 4px 6px; font-size: .8rem; font-weight: var(--weight-strong); color: var(--text-2); }
+.tt-table tbody th { font-weight: var(--weight-body); }
+.tt-table small { display: block; color: var(--text-2); }
+.tt-table .tt-hi th, .tt-table .tt-hi td { font-weight: 700; }
+.tt-table .tt-hi small { font-weight: var(--weight-body); }
+.tt-sky { display: grid; grid-template-columns: repeat(4, 1fr) 1.7fr; gap: 6px 10px; margin: 10px 0; }
+.tt-sky dt { font-size: .8rem; color: var(--text-2); }
+.tt-sky dd { margin: 0; font-weight: var(--weight-strong); }
+.tt-help { padding: 0 4px 6px; }
+.tt-help h4 { margin: 10px 0 2px; }
+.tt-help p { margin: 4px 0; }
+
+.tt-weeks td > span { display: block; white-space: nowrap; }
+.tt-weeks td > span small { display: inline; }
+.tt-weeks tr.is-on { background: var(--accent-soft); }
+.tt-weeks tbody th { padding: 0; }
+.tt-weeks th button { width: 100%; min-height: var(--touch); padding: 6px; border: none; background: none; color: var(--link); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.tt-weeks th button:focus-visible { outline: none; box-shadow: var(--focus); }
+
+@media (max-width: 640px) {
+  .tt-cols { grid-template-columns: 1fr; }
+  .tt-sky { grid-template-columns: repeat(2, 1fr); }
+  .tt-chart text { font-size: 22px; }
+  .tt-minor-col, .tt-moon-col { display: none; }
+  .tt-weeks td > span small { display: block; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #tides-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}

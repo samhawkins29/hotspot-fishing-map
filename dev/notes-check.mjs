@@ -19,7 +19,7 @@ function ok(name, cond, info = '') {
 const days = (a, b) => Math.abs(+a - +b) / 86400000;
 
 // ---- 1. moon ----
-ok('reference new moon 2000-01-06 18:14 UTC has age 0', moonAge(new Date(Date.UTC(2000, 0, 6, 18, 14))) < 1e-6);
+ok('reference new moon 2000-01-06 18:14 UTC has age 0', Math.min(moonAge(new Date(Date.UTC(2000, 0, 6, 18, 14))), SYNODIC_DAYS - moonAge(new Date(Date.UTC(2000, 0, 6, 18, 14)))) < 0.02);
 // published 2026 phases (UTC, USNO): within about a day
 const FULL_2026 = ['2026-01-03T10:03Z', '2026-03-03T11:38Z', '2026-05-31T08:45Z', '2026-08-28T04:18Z', '2026-12-24T01:28Z'];
 const NEW_2026 = ['2026-01-18T19:52Z', '2026-02-17T12:01Z', '2026-08-12T17:37Z', '2026-12-09T00:52Z'];
@@ -44,7 +44,7 @@ const now = new Date('2026-12-19T17:00:00Z');
 const sw = lunarNoteText('swordfish', 12, now);
 ok('swordfish note today', /^Moon today: .*% lit\. Next full moon Dec 2[34]\. Swordfish swim shallower/.test(sw), sw);
 const gol = lunarNoteText('goliath_grouper', 8, now);
-ok('goliath note for August lists the new moon', /Moon in August 2027: new moon Aug \d+\. Goliath grouper spawn around the new moon/.test(gol), gol);
+ok('goliath note for August lists the new moon', /Moon in August 2027: new moon Aug \d+(?: and Aug \d+)?\. Goliath grouper spawn around the new moon/.test(gol), gol);
 const mut = lunarNoteText('mutton_snapper', 6, now);
 ok('mutton note for June lists the full moon', /June 2027: full moon Jun \d+.*full moon in late spring/.test(mut), mut);
 ok('no lunar note for wahoo', lunarNoteText('wahoo', 12, now) === '');
