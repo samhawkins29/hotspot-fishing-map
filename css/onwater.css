@@ -86,6 +86,8 @@
 .td-periods li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: var(--border-w) solid var(--border); }
 .td-periods b { font-size: .95rem; }
 .td-periods span { font-size: 1.1rem; font-weight: 600; }
+.td-periods .td-date { font-size: inherit; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.td-model { border-left: 4px dashed var(--warn-line); padding-left: 10px; }
 .td-fold {
   display: block; width: 100%; min-height: var(--touch-sm); margin: 6px 0; padding: 0 10px; text-align: left;
   border: var(--border-w) solid var(--border); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;

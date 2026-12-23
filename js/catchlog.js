@@ -237,7 +237,7 @@ export function initCatchLog(map, opts = {}) {
     show(`${head('🎣 Fish on!')}
       <p class="cl-where"><strong>${esc(whereText(where))}</strong><br><span class="small muted">${esc(formatLatLon(where.lat, where.lon))}</span></p>
       ${where.source !== 'gps' ? '<button class="cl-small" data-catch="usegps">Use my GPS spot instead</button>' : ''}
-      <p class="small muted">Tap the fish to log it. Time, spot and conditions fill in by themselves.</p>
+      <help-note class="small muted">Tap the fish to log it. Time, spot and conditions fill in by themselves.</help-note>
       <div class="cl-grid">${btns}</div>
       <div class="cl-other">
         <input id="cl-other-in" list="cl-species" placeholder="Other fish: type a name" autocomplete="off" aria-label="Other fish">
@@ -288,7 +288,7 @@ export function initCatchLog(map, opts = {}) {
         <button class="wide-btn" data-catch="share">${canShare ? 'Send to our catch log' : 'Save file for our catch log'}</button>
         <div class="cl-row"><button class="cl-small" data-catch="csv">Save spreadsheet (CSV)</button><button class="cl-small" data-catch="gpx">Save waypoints (GPX)</button></div>
         ${navigator.onLine === false ? '<p class="small" role="note">You\'re offline. Catches are saved on this device. Sending them to the shared folder needs signal, so send them when you\'re back in range.</p>' : ''}
-        <p class="small muted">Catches stay on this device until you send or save them. Send it to the shared Google Drive folder (pick Drive in the share list). It holds every catch with its spot and conditions, so we can check the hot spots against real fish.</p>
+        <help-note class="small muted">Catches stay on this device until you send or save them. Send it to the shared Google Drive folder (pick Drive in the share list). It holds every catch with its spot and conditions, so we can check the hot spots against real fish.</help-note>
       </div>` : '<p class="muted">No catches yet. Tap “Log a catch” when a fish hits.</p>'}
       <ul class="cl-list">${items}</ul>`);
   }

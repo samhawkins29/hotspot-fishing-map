@@ -172,7 +172,7 @@ export function initChecklist({ onOpenFloatPlan } = {}) {
       <div class="ck-modes" role="group" aria-label="Which list">
         ${Object.entries(MODES).map(([k, v]) => `<button type="button" class="cl-opt" data-mode="${k}" aria-pressed="${state.mode === k}">${v}</button>`).join('')}
       </div>
-      ${editing ? '<p class="small muted">Take items off with ✕, move them with the arrows, or add your own at the bottom.</p>'
+      ${editing ? '<help-note class="small muted">Take items off with ✕, move them with the arrows, or add your own at the bottom.</help-note>'
         : `<p class="ck-prog${all ? ' ck-all' : ''}" role="status">${all ? '✓ All done. Have a good trip.' : `${done} of ${total} done`}</p>`}
       ${body}
       ${editing ? `
