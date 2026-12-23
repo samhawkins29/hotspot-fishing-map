@@ -8,20 +8,20 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 
 | Question | Section | ✓ | part | not rated | gap | n/a |
 |---|---|---|---|---|---|---|
-| Why it's there | Bottom and structure | 61 | 2 | 0 | 42 | 0 |
+| Why it's there | Bottom and structure | 62 | 2 | 0 | 41 | 0 |
 | Why it's there | Depth | 73 | 2 | 0 | 30 | 0 |
 | Why it's there | Water temperature | 43 | 10 | 0 | 52 | 0 |
-| Why it's there | Breaks, color and drop-offs | 21 | 11 | 0 | 73 | 0 |
-| Why it's there | Where it is by month and area | 2 | 87 | 0 | 16 | 0 |
+| Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
+| Why it's there | Where it is by month and area | 3 | 86 | 0 | 16 | 0 |
 | Why it's there | Spawning | 68 | 0 | 0 | 37 | 0 |
-| What it's looking for | Food | 65 | 0 | 0 | 40 | 0 |
-| What it's looking for | Stays put or follows | 25 | 0 | 0 | 80 | 0 |
+| What it's looking for | Food | 66 | 0 | 0 | 39 | 0 |
+| What it's looking for | Stays put or follows | 26 | 0 | 0 | 79 | 0 |
 | What to look for | Signs to look for | 88 | 0 | 0 | 17 | 0 |
 | How to catch it | Rigs and tackle | 40 | 0 | 42 | 18 | 5 |
 | How to catch it | Bait and lures | 30 | 0 | 36 | 34 | 5 |
 | How to catch it | How to fish it | 31 | 0 | 29 | 40 | 5 |
-| How to catch it | Best light, tide and moon | 8 | 0 | 0 | 92 | 5 |
-| How to catch it | Bigger fish | 0 | 0 | 0 | 100 | 5 |
+| How to catch it | Best light, tide and moon | 9 | 0 | 0 | 91 | 5 |
+| How to catch it | Bigger fish | 1 | 0 | 0 | 99 | 5 |
 | How to catch it | Letting it go | 14 | 0 | 0 | 91 | 0 |
 | Checks | Studies from elsewhere | 93 | 0 | 0 | 12 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
@@ -118,7 +118,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Skipjack tuna](skipjack_tuna.md) | 5 | ✓ | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Snowy grouper](snowy_grouper.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Southern flounder](southern_flounder.md) | 5 | ✓ | ✓ | **gap** | ✓ | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 8 |
-| [Swordfish](swordfish.md) | 5 | **gap** | ✓ | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Blueline tilefish](blueline_tilefish.md) | 4 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 1 |
 | [Dolphinfish (mahi-mahi)](dolphinfish.md) | 4 | ✓ | part | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Gag grouper](gag.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
@@ -137,3 +136,4 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Goliath grouper](goliath_grouper.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 1 |
 | [Tarpon](tarpon.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Red snapper](red_snapper.md) | 1 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 0 |
+| [Swordfish](swordfish.md) | 0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |

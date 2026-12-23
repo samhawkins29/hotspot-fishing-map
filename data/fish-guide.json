@@ -723,21 +723,55 @@
       ]
     },
     "swordfish": {
+      "why": [
+        {"text": "They follow the dark. By day they stay deep where little light reaches, and they come up at night as the light fades.", "src": ["lerner2013", "dewar2011"]},
+        {"text": "Florida is a nursery and a spawning ground. Some spawn in most months, with the peak April to July from the Keys to Cape Canaveral.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]}
+      ],
+      "wants": [
+        {"text": "Squid first: 72% of the food by weight in 131 stomachs from the Florida Straits. Then chub mackerel, pomfret and deep shrimp.", "src": ["heemsoth2009"]}
+      ],
       "temp": [
         {"text": "Deep fish off southeast Florida stayed in 46-61°F by day and 75-86°F near the top at night.", "src": ["lerner2013"]}
       ],
       "look": [
-        {"text": "Deep by day (about 1,300-2,600 ft down), near the surface at night.", "src": ["lerner2013"]},
-        {"text": "By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom.", "src": ["tip:panos_sword_day_depth"]},
-        {"text": "At night a captain drifts over 1,000-1,800 ft with baits in the upper third.", "src": ["tip:mike_genoun_sword_night_depth"]}
+        {"text": "The upper slope. Off the Panhandle, longline boats did best over 900-1,800 ft and poorly past 2,000 ft.", "src": ["noaa_longline_log"], "regions": ["PAN"]},
+        {"text": "The upper slope at the Gulf edge, 900-1,800 ft, more than 100 miles from most ports.", "src": ["noaa_longline_log"], "regions": ["SW"]},
+        {"text": "Water from 1,000 to 2,600 ft, which starts about 70 nm off Mayport. Longline catch was much the same across that whole band.", "src": ["noaa_longline_log"], "regions": ["NE"]},
+        {"text": "Humps, holes, canyon walls and sharp rises. A captain gets about 90% of his bites within a quarter mile of one.", "src": ["tip:funt_sword_structure"]},
+        {"text": "By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom.", "src": ["tip:panos_sword_day_depth"], "regions": ["SE", "KEYS"]},
+        {"text": "A captain fishes the sharpest contours at the Spur, the Elbow and the Steps.", "src": ["tip:williams_sword_pensacola_spots"], "regions": ["PAN"]},
+        {"text": "Temperature breaks help off the Keys: about 1.4 times the catch on the strongest ones. No difference from Canaveral north.", "src": ["noaa_longline_log"], "regions": ["NE", "ECF", "SE", "KEYS"]}
+      ],
+      "catch": [
+        {"text": "Day: one bait to the bottom in 1,200-1,800 ft, then up 50-100 ft. Watch the rod tip for a small tap.", "src": ["tip:panos_sword_day_depth", "tip:cody_real_guides_yt_watch_the_rod_tip_for_a_subtle_whack"]},
+        {"text": "Night: drift 1,000-1,800 ft with baits spread from about 100 to 400 ft down.", "src": ["tip:mike_genoun_sword_night_depth", "tip:mike_genoun_sword_night_float_loops"]},
+        {"text": "Dead bait does nearly all the work: about 9 in 10 fish reported off south Florida, day and night.", "src": ["davis2017"]},
+        {"text": "Tough baits hold up to the bill: bonito belly, mahi belly or a big squid under an octopus skirt.", "src": ["tip:stanczyk_sword_baits"]},
+        {"text": "The current is lighter than the Gulf Stream, so a captain gets down on 12 lb, breaks it off and fishes 2-3 lb.", "src": ["tip:peeples_sword_control_weight"], "regions": ["PAN"]}
+      ],
+      "when": [
+        {"text": "By day most bites came from 10 am to 3 pm. At night, from 9 to 11 pm.", "src": ["davis2017"]},
+        {"text": "Under a bright moon they stay deeper at night, so fish deeper. On new moon nights they were nearly all in the top 250 ft.", "src": ["lerner2013"]},
+        {"text": "A captain drops night baits as deep as 900 ft on a full moon, not the usual 300 ft.", "src": ["tip:boyle_sword_night_fullmoon"]}
+      ],
+      "bigger": [
+        {"text": "The giants are females. Past about 90 inches every fish checked off Florida was one, and females don't mature until about 170 lb.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]},
+        {"text": "Fish by day. Day fish ran about 4 inches longer than night fish off south Florida, a small and uncertain difference.", "src": ["davis2017"]},
+        {"text": "A captain landed nine over 500 lb by day, and none over 400 lb in 16 years of nights. Another's biggest came at night.", "src": ["tip:boyle_sword_day_giants"]}
+      ],
+      "release": [
+        {"text": "A captain uses circle hooks when he can: they usually catch the corner of the mouth, which helps small ones live.", "src": ["tip:taute_sword_circles"]}
       ],
       "year": [
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["KEYS"], "text": "A captain fishes about 1,400-1,800 ft along steep walls and flats, and names no season.", "src": ["tip:stanczyk_sword_where"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SE"], "text": "Captains fish them all year and rate winter excellent.", "src": ["tip:panos_sword_day_depth", "tip:mike_genoun_sword_night_depth"]},
-        {"months": [1], "regions": ["PAN"], "text": "A captain says they still bite in cold surface water.", "src": ["tip:gabrielle_barnes_winter_swordfish_baits"]},
-        {"months": [9], "regions": ["PAN"], "text": "One Destin crew hooked them at night.", "src": ["tip:td_sea_hoss_destin_night_sword"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["NE", "ECF", "SE", "KEYS"], "text": "Offshore longline boats had them on 90 to 100% of sets in every month.", "src": ["noaa_longline_log"]},
-        {"months": [11, 12, 1, 2, 3], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead.", "src": ["noaa_longline_log"]}
+        {"months": [8, 9, 10, 11, 12], "text": "Best months. Longline boats off here and Georgia caught about twice as many per hook as in spring.", "src": ["noaa_longline_log"], "regions": ["NE"]},
+        {"months": [1, 2], "text": "A Fernandina captain runs for them all year and rates fall and winter best, in 1,000 ft and deeper.", "src": ["tip:thompson_sword_fernandina"], "regions": ["NE"]},
+        {"months": [3, 4, 5, 6, 7], "text": "The slow months for longline boats off here and Georgia, though they still caught them.", "src": ["noaa_longline_log"], "regions": ["NE"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Steady all year. Longline boats did a little worse from February to May.", "src": ["noaa_longline_log"], "regions": ["ECF"]},
+        {"months": [9, 10, 11], "text": "Best months: longline catch per hook was up by about a third, and day trips report the most fish.", "src": ["noaa_longline_log", "davis2017"], "regions": ["SE", "KEYS"]},
+        {"months": [1], "text": "Night trips report the most fish in January.", "src": ["davis2017"], "regions": ["SE", "KEYS"]},
+        {"months": [12, 1, 2], "text": "Captains fish them all year and rate winter excellent.", "src": ["tip:panos_sword_day_depth", "tip:mike_genoun_sword_night_depth"], "regions": ["SE", "KEYS"]},
+        {"months": [3, 4, 5, 6, 7, 8], "text": "Here all year.", "src": ["noaa_longline_log"], "regions": ["SE", "KEYS"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "No clear best month over the 900-1,800 ft slope.", "src": ["noaa_longline_log"], "regions": ["PAN", "SW"]}
       ]
     },
     "yellowfin_tuna": {
@@ -1362,6 +1396,8 @@
     "btt2026": {"label": "Bonefish & Tarpon Trust", "url": "https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/", "grade": "B"},
     "burton2017": {"label": "Burton 2017", "url": "https://doi.org/10.7717/peerj.3774", "grade": "A"},
     "dahl2014": {"label": "Dahl 2014", "url": "https://doi.org/10.1371/journal.pone.0105852", "grade": "A"},
+    "davis2017": {"label": "Davis 2017", "url": "https://repository.library.noaa.gov/view/noaa/27171", "grade": "A"},
+    "dewar2011": {"label": "Dewar 2011", "url": "https://www.soest.hawaii.edu/PFRP/reprints/Dewar_et_al_2011_FOG.pdf", "grade": "B"},
     "drymon2010": {"label": "Drymon 2010", "url": "https://doi.org/10.1577/C09-061.1", "grade": "A"},
     "ellis2023": {"label": "Ellis 2023", "url": "https://doi.org/10.3390/fishes8080398", "grade": "A"},
     "farmer2017": {"label": "Farmer 2017", "url": "https://doi.org/10.1371/journal.pone.0172968", "grade": "A"},
@@ -1427,6 +1463,7 @@
     "gsmfc_spm": {"label": "GSMFC", "url": "https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf", "grade": "B"},
     "guttridge2017": {"label": "Guttridge 2017", "url": "https://doi.org/10.3389/fmars.2017.00003", "grade": "A"},
     "hare2012": {"label": "Hare 2012", "url": "https://doi.org/10.1371/journal.pone.0052294", "grade": "A"},
+    "heemsoth2009": {"label": "Heemsoth 2009", "url": "https://nsuworks.nova.edu/occ_stuetd/132", "grade": "A"},
     "heidmann2024": {"label": "Heidmann 2024", "url": "https://int-res.com/articles/meps_oa/m739p207.pdf", "grade": "B"},
     "herbig2014": {"label": "Herbig 2014", "url": "https://etd.auburn.edu/handle/10415/4155", "grade": "A"},
     "herbig2016": {"label": "Herbig 2016", "grade": "A"},
@@ -1506,8 +1543,11 @@
     "stallings2016": {"label": "Stallings 2016", "url": "https://doi.org/10.5343/bms.2016.1071", "grade": "A"},
     "stormer2018": {"label": "Stormer 2018", "url": "https://doi.org/10.1007/s12237-018-0370-2", "grade": "A"},
     "sutherland1980": {"label": "Sutherland 1980", "url": "https://repository.library.noaa.gov/view/noaa/5385", "grade": "B"},
+    "taylor1992": {"label": "Taylor 1992", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf", "grade": "A"},
     "teo_block2010": {"label": "Teo 2010", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/", "grade": "A"},
     "tip:blair_wiggins_yt_nearshore_wrecks_in_55_60_ft_for_flounde": {"label": "Blair Wiggins", "url": "https://www.youtube.com/watch?v=AAQjsrrBHdw", "grade": "B"},
+    "tip:boyle_sword_day_giants": {"label": "Capt. RJ Boyle", "url": "https://sportfishingmag.com/?p=46823", "grade": "C"},
+    "tip:boyle_sword_night_fullmoon": {"label": "Capt. RJ Boyle", "url": "https://www.sportfishingmag.com/swordfishings-most-innovative-tactics-from-around-world/", "grade": "B"},
     "tip:brian_middleton_spring_troll": {"label": "Capt. Brian Spencer Middleton", "url": "https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html", "grade": "B"},
     "tip:brian_middleton_summer_snapper_fall_triggers": {"label": "Capt. Brian Spencer Middleton", "url": "https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html", "grade": "B"},
     "tip:bud_n_marys_marina_yt_fish_any_floating_debris": {"label": "Bud n' Mary's Marina", "url": "https://www.youtube.com/watch?v=MG9Tt-CEPxM", "grade": "C"},
@@ -1526,13 +1566,14 @@
     "tip:cockerham_flounder_falling_tide": {"label": "Capt. Chris Cockerham", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report", "grade": "C"},
     "tip:cockerham_follow_bait": {"label": "Capt. Chris Cockerham", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report", "grade": "C"},
     "tip:cockerham_summer_reds_incoming": {"label": "Capt. Chris Cockerham", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report", "grade": "A"},
+    "tip:cody_real_guides_yt_watch_the_rod_tip_for_a_subtle_whack": {"label": "Cody (Real Guides)", "url": "https://www.youtube.com/watch?v=K68lykSiJXM", "grade": "A"},
     "tip:eden_cobia_fall_winter": {"label": "Tony Eden", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
     "tip:eggers_kings_beach_pogy": {"label": "Capt. John Eggers", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report", "grade": "B"},
     "tip:eggers_trout_topwater_dawn": {"label": "Capt. John Eggers", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report", "grade": "C"},
+    "tip:funt_sword_structure": {"label": "Capt. Seth Funt", "url": "https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922", "grade": "A"},
     "tip:gabrielle_barnes_beach_drum_baits": {"label": "Capt. Gabrielle Barnes", "url": "https://www.floridasportsman.com/editorial/forecasts-panhandle/402037", "grade": "C"},
     "tip:gabrielle_barnes_bull_reds_menhaden": {"label": "Capt. Gabrielle Barnes", "url": "https://www.floridasportsman.com/editorial/forecasts-panhandle/402037", "grade": "C"},
     "tip:gabrielle_barnes_flounder_offshore_schools": {"label": "Capt. Gabrielle Barnes", "url": "https://www.floridasportsman.com/editorial/forecasts-panhandle/402037", "grade": "B"},
-    "tip:gabrielle_barnes_winter_swordfish_baits": {"label": "Capt. Gabrielle Barnes", "url": "https://www.floridasportsman.com/editorial/forecasts-panhandle/402037", "grade": "C"},
     "tip:garrett_drogue_fall_mullet_run_snook_reds": {"label": "Capt. Garrett Drogue", "url": "https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html", "grade": "C"},
     "tip:garrett_drogue_winter_snook_backcountry": {"label": "Capt. Garrett Drogue", "url": "https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html", "grade": "C"},
     "tip:genoun_mango_summer": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html", "grade": "B"},
@@ -1597,6 +1638,7 @@
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_golden_tile_where": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "B"},
     "tip:mike_genoun_sword_night_depth": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html", "grade": "A"},
+    "tip:mike_genoun_sword_night_float_loops": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html", "grade": "B"},
     "tip:mike_genoun_yt_big_spring_ajs_on_wrecks_200_ft_drift_do": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
     "tip:mike_genoun_yt_marathon_dolphin_season_late_apr_oct": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kfEKvLN1ViA", "grade": "C"},
     "tip:mike_genoun_yt_peak_dolphin_season_may_july": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3D7aRHzAkvU", "grade": "C"},
@@ -1605,6 +1647,7 @@
     "tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "C"},
     "tip:nefma_club_spring_breaks_weedlines": {"label": "Club column, Northeast Florida Marlin Association (NEFMA)", "url": "https://coastalanglermag.com/?p=120073", "grade": "B"},
     "tip:panos_sword_day_depth": {"label": "Capt. Dean Panos", "url": "https://www.sportfishingmag.com/?p=45971", "grade": "A"},
+    "tip:peeples_sword_control_weight": {"label": "Capt. Adam Peeples", "url": "https://www.saltwatersportsman.com/?p=69333", "grade": "C"},
     "tip:ray_markham_fall_tarpon_bridges": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "C"},
     "tip:ray_markham_hogfish_mangroves_deep": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "B"},
     "tip:ray_markham_night_snook_lights": {"label": "Capt. Ray Markham", "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040", "grade": "C"},
@@ -1616,11 +1659,12 @@
     "tip:scott_fawcett_summer_sails": {"label": "Capt. Scott Fawcett", "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605", "grade": "C"},
     "tip:shannon_attales_blackfin_humps": {"label": "Capt. Shannon Attales", "url": "https://floridasportfishing.com/tuna-bite-doesnt-lie", "grade": "C"},
     "tip:sipler_best_months": {"label": "Capt. Dave Sipler", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report", "grade": "C"},
-    "tip:stanczyk_sword_where": {"label": "Capt. Nick Stanczyk", "url": "https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/", "grade": "A"},
+    "tip:stanczyk_sword_baits": {"label": "Capt. Nick Stanczyk", "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/", "grade": "C"},
     "tip:starling_kings_slow_troll": {"label": "Capt. Chad Starling", "url": "https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report", "grade": "A"},
+    "tip:taute_sword_circles": {"label": "Capt. Bob Taute", "url": "https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335", "grade": "C"},
     "tip:td_boodreaux_stuart_inlet_sardines": {"label": "BooDreaux, TigerDroppings Outdoor Board", "url": "https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/", "grade": "C"},
     "tip:td_sea_hoss_destin_deep_drop": {"label": "Sea Hoss, TigerDroppings Outdoor Board", "url": "https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/", "grade": "A"},
-    "tip:td_sea_hoss_destin_night_sword": {"label": "Sea Hoss, TigerDroppings Outdoor Board", "url": "https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/", "grade": "B"},
+    "tip:thompson_sword_fernandina": {"label": "Capt. Scott Thompson", "url": "https://pipedreamchartersfl.com/deep-sea-fishing-charters-amelia-island/", "grade": "B"},
     "tip:tim_altman_cobia_rays_height": {"label": "Capt. Tim Altman", "url": "https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html", "grade": "A"},
     "tip:tim_altman_cobia_spring_timing": {"label": "Capt. Tim Altman", "url": "https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html", "grade": "C"},
     "tip:tim_altman_cobia_winter_depth": {"label": "Capt. Tim Altman", "url": "https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html", "grade": "B"},
@@ -1632,6 +1676,7 @@
     "tip:william_toney_hogfish_18_25": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
     "tip:william_toney_mangrove_snapper_30_40": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
     "tip:william_toney_snook_creek_mouths": {"label": "Capt. William Toney", "url": "https://floridasportsman.com/editorial/forecasts-big-bend/402038", "grade": "C"},
+    "tip:williams_sword_pensacola_spots": {"label": "Capt. Jeremy Williams", "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594", "grade": "B"},
     "tpwd_gafftop": {"label": "Texas Parks and Wildlife", "url": "https://tpwd.texas.gov/huntwild/wild/species/gafftop", "grade": "B"},
     "trejo2021": {"label": "Trejo-Martinez 2021", "url": "https://doi.org/10.1002/mcf2.10142", "grade": "A"},
     "usgs_groupers_edge": {"label": "USGS", "url": "https://pubs.usgs.gov/publication/70034342", "grade": "B"},

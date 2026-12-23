@@ -19,6 +19,7 @@ import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { loadGuide, lookHTML, guideHTML, catchLines } from './fishguide.js';
+import { FISH_GUIDES } from './tripprep-engine.js';
 import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
 
@@ -240,6 +241,7 @@ export async function initHotspots(map, opts = {}) {
     if (tech.length && !cold && !catchLines(guide, sp.id, region, month).length) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
     if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.caveats) h += `<p class="hs-small">${esc(raw.caveats)}</p>`;
+    if (FISH_GUIDES[sp.id]) h += `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[sp.id]}">Full ${esc(sp.common.toLowerCase())} guide ›</button></p>`;
     return h;
   }
   // what it eats, which of that is around here now, does it follow its food, how it picks a reef

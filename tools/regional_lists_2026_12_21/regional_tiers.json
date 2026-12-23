@@ -480,7 +480,7 @@
    "sailfish": "rare",
    "blue_marlin": "rare",
    "white_marlin": "rare",
-   "swordfish": "rare",
+   "swordfish": "occasional",
    "yellowfin_tuna": "rare",
    "blackfin_tuna": "occasional",
    "skipjack_tuna": "rare",
@@ -2202,8 +2202,8 @@
     "evidence": "As blue marlin [fb_naples_deepsea]"
    },
    "swordfish": {
-    "conf": "low",
-    "evidence": "Deep-drop target mentioned for Naples [fb_naples_deepsea], very long runs; estimate"
+    "conf": "medium",
+    "evidence": "NOAA longline sets over 900-1,800 ft at the Gulf edge caught about 30 per 1,000 hooks, 1992-2005; a Venice captain drops for them in 1,000-1,700 ft [rigby_sword_depth]. 120 nm or more from most ports."
    },
    "yellowfin_tuna": {
     "conf": "low",

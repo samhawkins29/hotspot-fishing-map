@@ -50,6 +50,8 @@
   "ncrmp": { "title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida" },
   "guide": { "title": "This app's live bait guide (sources listed there)" },
   "saloman1983": { "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf" },
+  "heemsoth2009": { "title": "Heemsoth 2009, Nova Southeastern University: swordfish stomachs, Straits of Florida (131 fish)", "url": "https://nsuworks.nova.edu/occ_stuetd/132" },
+  "lerner2013": { "title": "Lerner et al. 2013, Transactions of the American Fisheries Society: ten swordfish tagged off southeast Florida", "url": "https://doi.org/10.1080/00028487.2012.720629" },
   "poland2014": { "title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)" }
  },
  "prey": {
@@ -862,6 +864,15 @@
    "follows_food": "Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet.",
    "finds_its_rock": "Not a home-reef fish. Ledges and drop-offs with small tuna.",
    "src": ["poland2014", "gcfi_wahoo2007"]
+  },
+  "swordfish": {
+   "eats": [{ "prey": "squid", "amount": "main" }],
+   "diet_basis": "Straits of Florida stomachs (131 fish, 2007-2008)",
+   "diet": "Squid and their kin are 72% of the food by weight, shortfin squid first. Then chub mackerel, pomfret and royal red shrimp. They eat what is around.",
+   "moves": "follows",
+   "follows_food": "Goes deep by day and up at night, as squid do. Tagged fish off southeast Florida ended up anywhere from 2 to over 1,000 miles away.",
+   "finds_its_rock": "Not a home-reef fish. Captains find them near humps, holes and walls on the slope.",
+   "src": ["heemsoth2009", "lerner2013"]
   }
  }
 }
