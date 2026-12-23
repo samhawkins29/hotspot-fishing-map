@@ -110,7 +110,8 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
   - Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 - **What to look for:**
   - Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - Aug: NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
 - **Letting it go:** no good source found yet.

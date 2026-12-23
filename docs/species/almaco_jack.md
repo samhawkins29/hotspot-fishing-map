@@ -95,11 +95,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Why it's there:** no good source found yet.
+- **Why it's there:**
+  - NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **What it's looking for:** no good source found yet.
 - **What to look for:**
   - Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - NE: A crew got bites right away on a butterfly jig. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
 - **Letting it go:** no good source found yet.

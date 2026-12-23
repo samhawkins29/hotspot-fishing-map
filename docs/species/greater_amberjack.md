@@ -109,7 +109,10 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
   - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
   - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
   - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - Aug, Sep: PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+  - Sep, Oct: ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
+  - May, Jun: SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
 - **Letting it go:** no good source found yet.

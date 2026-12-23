@@ -119,10 +119,17 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
   - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
   - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - Aug, Sep: PAN: Live bait on 6 ft or more of 100 lb leader. You have about 5 seconds to turn one before it holes up. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C; [Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+  - Jan: PAN: In winter a captain trolls big diving plugs 100 ft back, bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+  - Oct, Nov: PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+  - ECF: Big live bait on the bottom, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+  - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+  - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - Feb, Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
   - Jan, Nov, Dec: SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)

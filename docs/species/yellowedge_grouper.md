@@ -97,7 +97,8 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - Mar, Apr, May, Jun, Jul, Aug, Sep: SW, BIGBEND, PAN: Peak spawning on shelf-edge and upper-slope reefs. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
 - **Water temperature:** no good source found yet.

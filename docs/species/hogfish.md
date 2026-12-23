@@ -108,9 +108,13 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - **What to look for:**
   - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
   - A captain catches them on live shrimp on a jig head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - Sep, Oct: BIGBEND: Live shrimp on the bottom in 18-25 ft in fall. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+  - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
+  - KEYS: Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
+- **Bigger ones:**
+  - SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - **Letting it go:** no good source found yet.
 - **Where by month:**
   - Mar, Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)

@@ -845,7 +845,7 @@
    "title": "FWC: Barotrauma and descending devices",
    "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/",
    "kind": "agency",
-   "read": "no",
+   "read": "yes",
    "area": "florida"
   },
   "noaa_descend2022": {
@@ -2789,6 +2789,41 @@
    "title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)",
    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631",
    "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_bsb": {
+   "title": "FWC: black sea bass profile",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "scdnr_bsb": {
+   "title": "SC DNR: black sea bass",
+   "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html",
+   "kind": "agency",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "secor2021": {
+   "title": "Secor DH, O'Brien MHP, Coleman N, et al. 2021. Diurnal vertical movements in black sea bass (Centropristis striata): endogenous, facultative, or something else? Ecosphere 12(6)",
+   "url": "https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "atlantic"
+  },
+  "starling2017": {
+   "title": "Capt. Chad Starling, Jacksonville report, January 2017 (CyberAngler)",
+   "url": "https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "kell2016": {
+   "title": "Capt. Kris Kell, Jacksonville report, December 2016 (FishingBooker)",
+   "url": "https://fishingbooker.com/reports/view/6400",
+   "kind": "charter",
    "read": "yes",
    "area": "florida"
   },
