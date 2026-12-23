@@ -78,7 +78,8 @@ export function satFiles(manifest, { latestOnly = false } = {}) {
   const out = new Set();
   for (const [id, p] of Object.entries(manifest?.products || {})) {
     let items = p.items || [];
-    if (latestOnly) items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1); // hot spots use the last 4 blends
+    // hot spots use the last 4 blends; currents and sea height are forecasts, so every day is wanted
+    if (latestOnly && id !== 'currents' && id !== 'height') items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1);
     // the cloud-fill outline isn't drawn any more: the gaps come from the age grid (js/gapmap.js)
     for (const it of items) for (const [k, v] of Object.entries(it)) if (k !== 'outline' && typeof v === 'string' && /\.(bin|json|png)$/.test(v)) out.add(v);
   }
@@ -88,6 +89,7 @@ export function satFiles(manifest, { latestOnly = false } = {}) {
 function satBytes(manifest, f) {
   const g = manifest?.grids || {};
   const grid = /^(chl|sarg|chledge)/.test(f) ? g.chl : g.sst;
+  if (/^(currents|height)_/.test(f)) return 95e3;
   if (!grid || !f.endsWith('.bin')) return 30e3;
   const cells = grid.width * grid.height;
   return /_age\.bin$|^sarg|^front|^chledge/.test(f) ? cells : cells * 2;
