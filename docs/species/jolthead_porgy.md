@@ -130,7 +130,7 @@ NE: peak none; shown 7/12 months; ECF: peak none; shown 9/12 months; SE: peak al
 
 ## Changes made to this fish
 
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.55 -> 0.64; Keys 0.43 -> 0.50. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.55 -> 0.63; Keys 0.43 -> 0.45. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

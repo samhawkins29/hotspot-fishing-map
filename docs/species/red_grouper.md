@@ -8,7 +8,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Red grouper are a West Florida Shelf fish of low, flat limestone (karst) bottom. They dig and keep their own holes [oe_pulley]. Calling fish were recorded mostly at 49-305 ft [wall2014], and spawning averages about 230 ft [gcoos_rg]. They don't need tall relief. Wide areas of low hard bottom matter more than single wrecks [bacheler2016].
 
-- Food web, 2026-12-23: Crabs, shrimp, octopus and small fish taken off the bottom. (Florida profile and a small Caribbean sample.) Follows its food? Stays home. Tagged fish on the West Florida shelf stayed over a year on average. [docs/FOOD-WEB.md]
+- Food web, 2026-12-23: Crabs, shrimp, octopus and small fish taken off the bottom. (Florida profile and a small Caribbean sample.) Follows its food? The reef keeps producing. Tagged fish on the West Florida shelf stayed over a year on average. [docs/FOOD-WEB.md]
 
 ### Habitat and depth
 - Survey check, 2026-12-22: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Tested afterwards on NOAA Gulf camera counts per 10-minute square: match 0.23 -> 0.33 in May, 0.31 -> 0.34 in August. [tools/reef_survey_2026_12/README.md]
@@ -137,7 +137,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth by month, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/36 before, 36/36 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.55, 'struct': 0.4}; depth {'min': 10, 'opt_min': 60, 'opt_max': 300, 'max': 600} -> {'min': 20, 'opt_min': 70, 'opt_max': 300, 'max': 450}; depth_ft_by_region set; seasonal_depth set
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Gulf best 70-300 -> 65-230 ft, Feb-Jun 150-330 -> 100-260 ft (estimate). Why: SEDAR42-DW-04 survey model has adults most often at 66-197 ft and very few past 328 ft. Tested afterwards on NOAA Gulf camera counts per 10-minute square: match 0.23 -> 0.33 in May, 0.31 -> 0.34 in August.
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Keys 0.53 -> 0.71. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Keys 0.53 -> 0.68. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

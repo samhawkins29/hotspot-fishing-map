@@ -8,7 +8,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Gag live on continuous hard bottom and ledges, and they stay put: tagged fish averaged a residency index of 0.79 [collins2017]. Females and younger fish use inner and mid-shelf hard bottom. Bigger fish shift offshore with age [collins2017]. In late winter, spawners move to shelf-edge reefs at about 164-394 ft [usgs_edge, alvarez2020].
 
-- Food web, 2026-12-23: Almost all fish. Sardines off west-central Florida, pinfish in the Panhandle and south Florida, sardines and cigar minnows off the Carolinas. (2,377 stomachs, North Carolina to the Gulf.) Follows its food? Stays home. In a Florida reef experiment gag picked better shelter over better food and stayed about 10 months. [docs/FOOD-WEB.md]
+- Food web, 2026-12-23: Almost all fish. Sardines off west-central Florida, pinfish in the Panhandle and south Florida, sardines and cigar minnows off the Carolinas. (2,377 stomachs, North Carolina to the Gulf.) Follows its food? The reef keeps producing. In a Florida reef experiment gag picked better shelter over better food and stayed about 10 months. Some travel far later: about a quarter of fish caught again in one Atlantic study had gone over 100 nautical miles. [docs/FOOD-WEB.md]
 
 ### Habitat and depth
 - Eastern Gulf: fish tagged at 16-121 ft (5-37 m). Recaptures at 131 and 230 ft (40 and 70 m), up to 72 mi (116 km) away after more than 400 days, show an offshore shift with size [collins2017].

@@ -10,7 +10,7 @@
 //       sarg  data Uint8Array    0..100 Sargassum (weedline) density, 255 = none (optional)
 //     chlAgeDays: age in days of the chlorophyll image (lowers confidence when > 3)
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
-import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
 import { areaLabel } from './closed-areas.js';
 import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML, windHTML } from './conditions.js';
@@ -21,7 +21,7 @@ import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
 import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
-const REEF_CARD_NM = 1, REEF_MIN_VISITS = 3, REEF_FISH = 5, REEF_BAIT = 'tomtate'; // "This reef" card: survey reach, visits before counts mean much, fish listed
+const REEF_MIN_VISITS = 3, REEF_FISH = 5, REEF_BAIT = 'tomtate'; // "This reef" card: visits before counts mean much, fish listed
 const STRUCT_MIN = 60; // structures scoring at least this get a ring
 const GROUP_LABELS = {
   offshore_pelagic: 'Offshore (blue water)',
@@ -253,7 +253,7 @@ export async function initHotspots(map, opts = {}) {
   async function reefHTML(lon, lat, depth, onReef) {
     const region = C.regions[regionOf(C, lon, lat)]?.id;
     if (!region || !web) return '';
-    const month = state.month, near = surveyNear(V, region, lon, lat, REEF_CARD_NM);
+    const month = state.month, near = surveyNear(V, region, lon, lat, depth, SURVEY_CARD_NM);
     if (!onReef && !near) return '';
     const ids = Object.keys(web.fish).filter((id) => id !== REEF_BAIT && C.byId[id]?.group === 'reef_bottom' && !C.byId[id].infoOnly);
     const res = await call({ type: 'explain', lon, lat, ids, month });
@@ -277,7 +277,7 @@ export async function initHotspots(map, opts = {}) {
     const schools = schoolsNow(web, region, month, depth || rows[0].depth);
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';
-    h += `<p class="hs-small">${near ? `Survey counts are within ${REEF_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates.</p>`;
+    h += `<p class="hs-small">${near ? `Survey counts are within ${SURVEY_CARD_NM} nm, ${near.area.years.join('-')}${trap ? ', spring to fall only' : '; for snappers, grouper, hogfish and triggerfish only good-sized fish count'}. ` : 'No survey crew has worked this spot; these fish are the best fit for its depth and bottom. '}Bait comes from stomach studies and where each food is by month; many months are estimates. With natural bait on a reef, use circle hooks.</p>`;
     return `${h}${rulesLine()}</div></details>`;
   }
   function speciesCardRules(sp, region) {

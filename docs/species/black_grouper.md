@@ -8,7 +8,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Black grouper are a Keys and southeast Florida fish. Adults hold on rocky bottom, reefs, ledges and drop-off walls deeper than about 60 ft [fwc_keys], and they move deeper with age [noaa_bg]. They gather in large groups to spawn in winter and spring [noaa_bg]. No new Florida numbers were confirmed this round.
 
-- Food web, 2026-12-23: Grown fish eat fish: grunts, snappers and herrings. (Florida profile.) Follows its food? Stays home. Tagged fish at Dry Tortugas used home areas of up to a few square kilometers. [docs/FOOD-WEB.md]
+- Food web, 2026-12-23: Grown fish eat fish: grunts, snappers and herrings. (Florida profile.) Follows its food? The reef keeps producing. Tagged fish at Dry Tortugas used home areas of up to a few square kilometers. [docs/FOOD-WEB.md]
 
 ### Habitat and depth
 - Inshore to about 656 ft (200 m), moving deeper with age. Adults use rocky bottom, drop-off walls, ledges, caves, crevices, and coral and artificial reefs [noaa_bg].
@@ -121,7 +121,7 @@ NE: not shown; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed structure, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 24/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.45} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.35, 'struct': 0.55}; depth {'min': 10, 'opt_min': 60, 'opt_max': 250, 'max': 656} -> {'min': 10, 'opt_min': 60, 'opt_max': 220, 'max': 500}; seasonal_depth set
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Spawning Dec-May, peak April. Why: Sanchez 2017 courtship-sound recordings at Riley's Hump.
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Keys 0.51 -> 0.73. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Keys 0.51 -> 0.62. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

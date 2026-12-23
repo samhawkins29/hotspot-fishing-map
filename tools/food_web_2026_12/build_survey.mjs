@@ -11,7 +11,7 @@ const areas = AREAS.map((a, i) => {
 });
 const out = {
   note: 'Built by tools/food_web_2026_12/build_survey.mjs. Method and sources: docs/FOOD-WEB.md.',
-  sources: 'SERFS chevron traps 2016-2022 (SCDNR MARMAP, NOAA SEFIS; served by FWC). Reef Visual Census and NCRMP diver counts 1994-2024 (NOAA, FWC, NPS, University of Miami).',
+  sources: 'SERFS chevron traps 2016-2022 (SCDNR MARMAP, NOAA SEFIS; served by FWC). NCRMP diver counts 2014-2024 (NOAA, FWC, NPS, University of Miami).',
   fish, use: USE, areas, cells: packVisits(visits, fish),
 };
 writeFileSync(new URL('../../data/reef-survey.json', import.meta.url), JSON.stringify(out) + '\n');

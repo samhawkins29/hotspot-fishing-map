@@ -8,7 +8,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Fish shallow, clear coral heads and patch reefs in about 5-60 ft in the Keys and Biscayne area, plus mangrove edges. Year-round. Wary fish: use light leader and live shrimp or small baitfish.
 
-- Food web, 2026-12-23: Mostly small fish, then crabs. (West Indies stomachs.) Follows its food? Stays home. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
+- Food web, 2026-12-23: Mostly small fish, then crabs. (West Indies stomachs.) Follows its food? The reef keeps producing. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
 
 ### Habitat and depth
 - Adults over shallow, clear coral reefs, often near elkhorn coral and sea fans; juveniles over sand, grass, mud and mangroves [fishbase_schoolmaster, fwc_schoolmaster].
@@ -135,7 +135,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 ## Changes made to this fish
 
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.41 -> 0.47; Keys 0.57 -> 0.73. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.41 -> 0.48; Keys 0.57 -> 0.67. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

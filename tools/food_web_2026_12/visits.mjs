@@ -12,7 +12,7 @@ export const AREAS = [
 export const USE = {
   NE: ['red_snapper', 'vermilion_snapper', 'black_sea_bass', 'red_porgy', 'bank_sea_bass', 'sand_perch', 'tomtate'],
   ECF: ['red_snapper', 'vermilion_snapper', 'black_sea_bass', 'lane_snapper', 'sand_perch'],
-  SE: ['mutton_snapper', 'gray_snapper', 'lane_snapper', 'vermilion_snapper', 'gray_triggerfish', 'hogfish', 'graysby', 'red_hind', 'rock_hind', 'queen_triggerfish',
+  SE: ['gray_snapper', 'lane_snapper', 'vermilion_snapper', 'gray_triggerfish', 'hogfish', 'graysby', 'red_hind', 'rock_hind', 'queen_triggerfish',
     'schoolmaster', 'jolthead_porgy', 'white_grunt', 'bluestriped_grunt', 'french_grunt', 'tomtate', 'atlantic_spadefish'],
   KEYS: ['mutton_snapper', 'yellowtail_snapper', 'gray_snapper', 'lane_snapper', 'red_grouper', 'black_grouper', 'scamp', 'hogfish',
     'red_hind', 'rock_hind', 'graysby', 'schoolmaster', 'jolthead_porgy', 'margate', 'white_grunt', 'bluestriped_grunt', 'french_grunt', 'tomtate'],
@@ -24,15 +24,12 @@ const rowsOf = ({ fish, rows }, area) => rows.map(([year, month, lat, lon, depth
 
 /** { visits: [{ area, year, month, lat, lon, depth, fish }], fish: [ids] } */
 export function readVisits() {
-  const serfs = load('serfs'), rvc = load('rvc'), ncrmp = load('ncrmp');
-  const inRvc = new Set(rvc.fish);
+  const serfs = load('serfs'), ncrmp = load('ncrmp');
   const visits = [
     ...rowsOf(serfs, () => 0),
-    // the older Keys file runs to 2018; from 2014 on the newer one has the same dives
-    ...rowsOf(rvc, () => 2).filter((v) => v.year < 2014),
+    // the older Keys file (rvc, 1994-2018) is left out: it lists each diver's half of a dive on its own row and counts
+    // different fish by size, so its rates don't compare with these
     ...rowsOf(ncrmp, (lat) => (lat > KEYS_NORTH ? 1 : 2)),
   ];
-  // Keys: only fish both files list, or the older dives would read as "not there"
-  for (const v of visits) if (v.area === 2) v.fish = v.fish.filter((f) => inRvc.has(f));
-  return { visits, fish: [...new Set([...serfs.fish, ...rvc.fish, ...ncrmp.fish])].sort() };
+  return { visits, fish: [...new Set([...serfs.fish, ...ncrmp.fish])].sort() };
 }

@@ -8,7 +8,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Red hind are a coral-reef grouper of the Keys and southeast Florida. Look on patch reefs, coral reef and shelf-edge reef from about 30 to 150 ft. They are scarce north of Palm Beach and on the Gulf shelf.
 
-- Food web, 2026-12-23: Crabs, small fish and mantis shrimp. (West Indies stomachs.) Follows its food? Stays home. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
+- Food web, 2026-12-23: Crabs, small fish and mantis shrimp. (West Indies stomachs.) Follows its food? The reef keeps producing. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
 
 ### Habitat and depth
 - US Virgin Islands spawning aggregations sit on shelf-edge reef at about 98-197 ft (30-60 m) [nemeth2007; depth from page metadata].
@@ -138,7 +138,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.57; Keys 0.46 -> 0.68. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.56; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

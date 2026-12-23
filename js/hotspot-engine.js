@@ -552,7 +552,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   // what survey crews really caught around here (js/survey.js), for the reef fish it was shown to help
   const habitat = hsi;
   const rid = C.regions[env.region].id;
-  const caught = C.survey ? surveyTerm(C.survey, sp.id, rid, env.lon, env.lat) : null;
+  const caught = C.survey ? surveyTerm(C.survey, sp.id, rid, env.lon, env.lat, depth) : null;
   if (caught) {
     const on = sp.w.struct > 0 ? Math.max(caught.onReef, Math.min(1, so.k / SURVEY_FULL_STRUCT)) : 1;
     hsi = blendSurvey(hsi, caught, on);
@@ -600,7 +600,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
-    survey: caught ? { ...surveyNear(C.survey, rid, env.lon, env.lat, SURVEY_CARD_NM), effect: habitat > 0 ? hsi / habitat - 1 : 0 } : null,
+    survey: caught ? { ...surveyNear(C.survey, rid, env.lon, env.lat, depth, SURVEY_CARD_NM), effect: habitat > 0 ? hsi / habitat - 1 : 0 } : null,
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
@@ -651,17 +651,20 @@ function whyText(raw, r, k) {
   return raw.why_by_region?.[r.region]?.[WHY_KEY[k]] ?? raw.why?.[WHY_KEY[k]];
 }
 
-const SURVEY_CARD_NM = 1.5;      // the card counts survey visits this close
+export const SURVEY_CARD_NM = 1.5;      // the card counts survey visits this close
 const SURVEY_MIN_VISITS = 3;     // fewer than this says nothing
 const SURVEY_MIN_EFFECT = 0.03;  // and the catches must move the score 3%+
 
 /** "Survey traps within 1.5 nm caught them on 8 of 11 sets (2016-2022). The usual here is 27%." and whether that helped. */
 function surveyText(sp, r) {
   const v = r.survey;
-  if (!(v?.visits >= SURVEY_MIN_VISITS) || Math.abs(v.effect) < SURVEY_MIN_EFFECT) return null;
+  if (!v || Math.abs(v.effect) < SURVEY_MIN_EFFECT) return null;
+  // few or mixed counts this close: the score leaned on visits a little farther out
+  const wider = { good: v.effect > 0, text: `survey crews within 3 nm ${v.effect > 0 ? 'did well on them' : 'did not find many of them'}` };
+  if (!(v.visits >= SURVEY_MIN_VISITS)) return wider;
   const hits = v.fish[sp.id] || 0, usual = v.usual[sp.id], good = v.effect > 0;
   // the score fades catches with distance; don't quote a count that points the other way
-  if (good !== hits / v.visits > usual) return null;
+  if (good !== hits / v.visits > usual) return wider;
   const [who, unit] = v.area.kind === 'trap' ? ['survey traps', 'sets'] : ['survey divers', 'dives'];
   const verb = v.area.kind === 'trap' ? 'caught' : 'saw';
   const share = usual >= 0.01 ? `${Math.round(usual * 100)}%` : 'under 1%';
