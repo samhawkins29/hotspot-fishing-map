@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### pending merge — Refresh buttons that recalculate
+### pending merge — Refresh buttons that recalculate ([#102](https://github.com/samhawkins29/hotspot-fishing-map/pull/102))
 
 - **What:** A small round-arrow button on the **trolling route** card, the **Top spots** card, the water temp label at the top of the map and the **Maps** menu. Tap it and the app checks for newer satellite data, scores the hot spots again and redraws the trolling line. On the route and Top spots cards it also does it for the part of the map you are looking at. Each card now says when it was last worked out and how old its water temps are ("Updated 5:20 PM · temps 2 h old"), and tells you when there is nothing newer yet or no signal. The opened water temp label and the Maps menu show **Last refreshed** next to the picture times. The label's button used to show only when the picture was 3 h old; it is always there now. On a phone, opening the water temp box now folds Top spots, which used to cover it. SW v80-refresh-1.
 - **Why:** Samuel (voice, Dec 23): the trolling spots weren't updating enough. The line stays where it was planned when you move the map, and nothing on the card said how fresh it was.
