@@ -17,7 +17,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 90-600 ft, found in 60-4000 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
+- The app: best in 90-600 ft, found in 60-1500 ft. ([NOAA](https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf) A; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Marlin](https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/) C; [Florida](https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982) C; [Florida](https://www.floridasportsman.com/editorial/sailfish-north/399804) C)
 
 ### Water temperature
 
@@ -205,7 +205,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 |---|---|
 | Group | Offshore blue water (zones: offshore, nearshore) |
 | Overall confidence | medium; season basis: mixed |
-| Depth ft (min / core / max) | 60 / 90-600 / 4000 (soft max: deep water tapers); confidence medium |
+| Depth ft (min / core / max) | 60 / 90-600 / 1500 (soft max: deep water tapers); confidence medium |
 | Water temp °F (min / best / max) | 69.8 / 76.1-84.2 / 89.6; cold kill -; confidence medium |
 | Weights | sst 0.3, front 0.35, chl 0.1, depth 0.1, slope 0.1, struct 0.05 |
 | Structure | prefers coral_reef, ledge; reach 3 nm |
@@ -278,7 +278,7 @@ NE: peak none; shown 9/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 
 - 2026-12-18 [#15](https://github.com/samhawkins29/hotspot-fishing-map/pull/15): Core depth 90-300 ft, hard max 3,000 ft. Why: SE Florida 'very good' cells deeper than 1,000 ft fell from 905 to 89.
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_max 82.4->84.2F (72% of tagged-fish SST 25-29C, rooker2016_sailfish; kerstetter2011); dropped student-journal pratt2021; spawning Apr-Sep -> May-Sep, peak mid-Jul (richardson2009). KEYS season proposal rejected (spawning-only). weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'struct': 0.05} -> {'sst': 0.3, 'front': 0.25, 'chl': 0.2, 'depth': 0.1, 'slope': 0.1, 'struct': 0.05}; depth {'min': 60, 'opt_min': 90, 'opt_max': 300, 'max': 3000} -> {'min': 60, 'opt_min': 90, 'opt_max': 400, 'max': 1500, 'gate_max': False}; slope set; front floor 0.35
-- 2026-12-23 [#billfish](https://github.com/samhawkins29/hotspot-fishing-map/pull/billfish) **(PR open, not live yet)**: Best depth 90-400 -> 90-600 ft, fading out at 4,000. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
+- 2026-12-23 [#billfish](https://github.com/samhawkins29/hotspot-fishing-map/pull/billfish) **(PR open, not live yet)**: Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.
 
 ## Where the data lives
 

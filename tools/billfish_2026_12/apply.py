@@ -103,7 +103,7 @@ MATCHES = [
 ]
 SETS = {  # species -> path -> value
     "sailfish": {
-        ("depth_ft",): {"min": 60, "opt_min": 90, "opt_max": 600, "max": 4000, "gate_max": False},
+        ("depth_ft",): {"min": 60, "opt_min": 90, "opt_max": 600, "max": 1500, "gate_max": False},
         ("depth_confidence",): "medium",
         ("season", "NE"): [0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 0.7, 0.7, 0.7, 0.7, 0.6, 0.5],
         ("season", "ECF"): [0.9, 0.9, 0.9, 0.9, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.9, 0.9],

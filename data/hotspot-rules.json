@@ -1396,7 +1396,7 @@
     "min": 60,
     "opt_min": 90,
     "opt_max": 600,
-    "max": 4000,
+    "max": 1500,
     "gate_max": false
    },
    "depth_confidence": "medium",

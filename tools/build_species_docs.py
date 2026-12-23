@@ -140,7 +140,7 @@ for _sid, _txt in _GULF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "merged", _txt))
 # Billfish round, 2026-12-23: tools/billfish_2026_12/README.md.
 _BILLFISH = {
-    "sailfish": "Best depth 90-400 -> 90-600 ft, fading out at 4,000. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.",
+    "sailfish": "Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.",
     "blue_marlin": "ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.",
     "white_marlin": "ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.",
 }

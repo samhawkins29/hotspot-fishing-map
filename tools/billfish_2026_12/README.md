@@ -64,7 +64,7 @@ Bold: the 9 in 10 range leaves out 0.5.
 
 | Fish | Change | Backed by |
 |---|---|---|
-| Sailfish | Best depth 90-400 -> 90-600 ft, fading out at 4,000 (was 1,500) | Sets: 42% in 300-600 ft (26 sets), 39% in 600-1,000, 24% in 2,500-4,000. Captains 90-250 ft, one tournament win at 600-700. Stopping at 600 is a judgment |
+| Sailfish | Best depth 90-400 -> 90-600 ft. Past 1,500 ft unchanged: the score drops by about a quarter, close to what the sets show | Sets: 42% in 300-600 ft (26 sets), 39% in 600-1,000, 24% in 2,500-4,000. Captains 90-250 ft, one tournament win at 600-700. Stopping at 600 is a judgment |
 | Sailfish | Summer up in ECF (0.6), SE (May 0.8, then 0.6, fall 0.5) and NE (0.7), NE fall to December up (0.6, Dec 0.5). Winter peak kept | Sets; captains and tags for winter. NE fall and December rest on one 2014 article: none of 12 sets had one in December. SE July and August rest more on a captain and spawning work: 4 of 24 sets |
 | Sailfish | Panhandle Jul-Oct 0.6; Southwest Apr-Sep 0.5 | Captains (Panhandle fall); sets |
 | Blue marlin | ECF 0.5 all year; SE May 0.5; Southwest Jun-Oct 0.5. Depth unchanged, now sourced | Sets. SE May: one magazine article and spawning work, and the sets disagree (none on 41 in spring, 4% in summer). Southwest October: Marlin Magazine; sets 11% |
@@ -75,7 +75,7 @@ Bold: the 9 in 10 range leaves out 0.5.
 
 | | Old | New | 1992-98 old / new | 1999-2005 old / new |
 |---|---|---|---|---|
-| Sailfish | 0.58 | 0.62 | 0.57 / 0.62 | 0.60 / 0.64 |
+| Sailfish | 0.58 | 0.61 | 0.57 / 0.61 | 0.60 / 0.63 |
 | Blue marlin | 0.56 | 0.59 | 0.58 / 0.55 | 0.58 / 0.64 |
 | White marlin | 0.51 | 0.58 | 0.51 / 0.54 | 0.56 / 0.66 |
 
