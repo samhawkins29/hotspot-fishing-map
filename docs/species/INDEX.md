@@ -46,7 +46,7 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Shortfin mako](shortfin_mako.md) | low | weak |  |  |  |
 | Offshore blue water | [Skipjack tuna](skipjack_tuna.md) | low | weak |  | yes |  |
-| Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  | #swordfish library |
+| Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  | #107 |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
 | Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
 | Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes |  |
