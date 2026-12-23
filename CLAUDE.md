@@ -70,7 +70,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 ```
 index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, terms, privacy policy, PWA manifest, service worker
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
-js/        app.js (map, layers, tap-to-read), satellite.js, hotspots.js + hotspot-engine.js + hotspot-worker.js, survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now),
+js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud gaps and their age), hotspots.js + hotspot-engine.js + hotspot-worker.js, survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
@@ -107,6 +107,7 @@ node dev/offline-check.mjs                      # every data file saved for offl
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
 node dev/rig-premium-check.mjs                  # premium version of every rig: brands make the size, matched ratings, titanium knots, wording
 node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, Refresh button (Playwright)
+node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files

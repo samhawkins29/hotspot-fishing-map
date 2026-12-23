@@ -3,6 +3,7 @@
 // so the browser never talks to NOAA directly and everything works offline once cached.
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
 import { satFiles } from './offline.js';
+import { GAP_BANDS, gapCells, gapLabels, gapStats } from './gapmap.js';
 import { CHL_BACK_MAX_H, chlBackInit, chlBackAdd } from './hotspot-engine.js';
 
 const SST_IDS = { latest: 'sst_latest', pass: 'sst_pass', blend: 'sst_blend' };
@@ -49,7 +50,6 @@ export function initSatellite(map, opts = {}) {
     range: { auto: true, min: 60, max: 80 },
     sst: null,  // {grid, age, item, productId}
     chl: null,  // {grid, age, item}
-    outline: null,
   };
   const cache = new Map();
   const badges = new Set();
@@ -296,33 +296,47 @@ export function initSatellite(map, opts = {}) {
     if (map.getSource(id)) map.removeSource(id);
   }
 
-  function ensureOutlineLayers() {
-    if (map.getSource('sat-filled')) return;
-    map.addSource('sat-filled', { type: 'geojson', data: emptyFC });
-    const b = map.getLayer(beforeId) ? beforeId : undefined;
-    map.addLayer({
-      id: 'sat-filled-line', type: 'line', source: 'sat-filled',
-      paint: { 'line-color': '#111111', 'line-width': 2, 'line-dasharray': [2, 2], 'line-opacity': layerState.filled.opacity },
-    }, b);
-    map.addLayer({
-      id: 'sat-filled-label', type: 'symbol', source: 'sat-filled', minzoom: 6,
-      layout: {
-        'symbol-placement': 'line', 'symbol-spacing': 400, 'text-font': ['Noto Sans Regular'], 'text-size': 12,
-        'text-field': ['case', ['<', ['get', 'age_h'], 48],
-          ['concat', 'filled · ', ['to-string', ['get', 'age_h']], ' h old'],
-          ['concat', 'filled · ', ['to-string', ['round', ['/', ['get', 'age_h'], 24]]], ' days old']],
-      },
-      paint: { 'text-color': '#111111', 'text-halo-color': '#ffffff', 'text-halo-width': 2, 'text-opacity': layerState.filled.opacity },
-    }, b);
+  // Cloud gaps: a gray veil over water the picture couldn't see (filled with an older reading), heavier the
+  // older it is, with the age written in each patch. Follows the picture on screen: water temp, else chlorophyll.
+  function gapPicture() {
+    const hrs = (item) => (Date.now() - Date.parse(item.time)) / 3600000;
+    // the data job calls a reading fresh within 3 h for the hourly picture, 12 h for the daily ones
+    if (layerState.sst.on && state.sst) return { ...state.sst, over: state.sst.productId === 'sst_latest' ? 3 : 12, pictureH: hrs(state.sst.item) };
+    if (layerState.chl.on && state.chl) return { ...state.chl, over: 12, pictureH: hrs(state.chl.item) };
+    return null;
   }
-  async function renderOutline() {
-    ensureOutlineLayers();
-    const src = state.sst?.item?.outline ? state.sst.item.outline : (layerState.chl.on && state.chl?.item?.outline) || null;
-    let data = emptyFC;
-    if (src && layerState.filled.on) {
-      try { data = await getJSON(src); } catch { data = emptyFC; }
+  let gapsDrawn = '';
+  function renderGaps() {
+    const g = layerState.filled.on ? gapPicture() : null;
+    gapsDrawn = g ? `${Math.floor(g.pictureH)}` : '';
+    if (!g?.age) {
+      removeLayer('sat-gaps');
+      map.getSource('sat-gaps-age')?.setData(emptyFC);
+      return;
     }
-    map.getSource('sat-filled')?.setData(data);
+    const { width, height, west, east, north, south } = g.grid;
+    const cells = gapCells(g.age, width, height, g);
+    const veil = [0, ...GAP_BANDS.map((b) => rgba(70, 78, 88, b.alpha))];
+    showCanvas(map, 'sat-gaps', renderMercator(g.grid, (i) => veil[cells[i]]), beforeId, { 'raster-opacity': layerState.filled.opacity, 'raster-resampling': 'nearest' });
+    if (map.getLayer(beforeId)) map.moveLayer('sat-gaps', beforeId); // stays above a color layer added later
+    const features = gapLabels(cells, g.age, width, height, g).map((l) => ({
+      type: 'Feature', properties: { text: fmtAge(l.ageH), room: l.room },
+      geometry: { type: 'Point', coordinates: [west + l.x / (width - 1) * (east - west), north - l.y / (height - 1) * (north - south)] },
+    }));
+    if (!map.getSource('sat-gaps-age')) {
+      map.addSource('sat-gaps-age', { type: 'geojson', data: emptyFC });
+      map.addLayer({
+        id: 'sat-gaps-age', type: 'symbol', source: 'sat-gaps-age', minzoom: 5,
+        // small patches get their age only once zoomed in far enough for the words to fit
+        filter: ['>=', ['get', 'room'], ['step', ['zoom'], 14, 6, 9, 7, 6, 8, 4, 9, 3]],
+        layout: {
+          'text-field': ['get', 'text'], 'text-font': ['Noto Sans Regular'], 'text-size': 14, 'text-max-width': 6,
+          'text-padding': 6, 'symbol-sort-key': ['-', 0, ['get', 'room']],
+        },
+        paint: { 'text-color': '#111111', 'text-halo-color': '#ffffff', 'text-halo-width': 2, 'text-opacity': layerState.filled.opacity },
+      });
+    }
+    map.getSource('sat-gaps-age').setData({ type: 'FeatureCollection', features });
     applyVisibility();
   }
 
@@ -335,12 +349,12 @@ export function initSatellite(map, opts = {}) {
     vis('sat-chl', layerState.chl.on);
     vis('sat-sarg', layerState.sarg.on);
     if (map.getLayer('sat-sarg')) map.setPaintProperty('sat-sarg', 'raster-opacity', layerState.sarg.opacity);
-    vis('sat-filled-line', layerState.filled.on);
-    vis('sat-filled-label', layerState.filled.on);
+    vis('sat-gaps', layerState.filled.on);
+    vis('sat-gaps-age', layerState.filled.on);
     if (map.getLayer('sat-sst')) map.setPaintProperty('sat-sst', 'raster-opacity', layerState.sst.opacity * dim);
     if (map.getLayer('sat-chl')) map.setPaintProperty('sat-chl', 'raster-opacity', layerState.chl.opacity * dim);
-    if (map.getLayer('sat-filled-line')) map.setPaintProperty('sat-filled-line', 'line-opacity', layerState.filled.opacity);
-    if (map.getLayer('sat-filled-label')) map.setPaintProperty('sat-filled-label', 'text-opacity', layerState.filled.opacity);
+    if (map.getLayer('sat-gaps')) map.setPaintProperty('sat-gaps', 'raster-opacity', layerState.filled.opacity);
+    if (map.getLayer('sat-gaps-age')) map.setPaintProperty('sat-gaps-age', 'text-opacity', layerState.filled.opacity);
   }
 
   // Which past days are saved on this device, so the date chips can grey out the rest when offline.
@@ -386,7 +400,7 @@ export function initSatellite(map, opts = {}) {
       if (state.range.auto && !keepRange) autoRange();
       renderSST();
       renderCHL();
-      await renderOutline();
+      renderGaps();
     } catch (e) {
       console.warn('satellite load failed', e);
       // a past day that isn't saved on this device (offline or weak signal): go back to the latest
@@ -536,18 +550,8 @@ export function initSatellite(map, opts = {}) {
     const age = state.sst?.age;
     if (!age) return null;
     if (fillCache?.age === age) return fillCache.info;
-    let n = 0, filled = 0, oldest = 0;
-    const hist = new Uint32Array(256);
-    for (let i = 0; i < age.length; i++) {
-      const a = age[i];
-      if (a === 255) continue;
-      n++;
-      if (a > 3) { filled++; hist[a]++; if (a > oldest) oldest = a; }
-    }
-    // median age of the filled cells: on a cloudy day most of the map is one older reading
-    let median = 0;
-    for (let a = 0, seen = 0; a < 256; a++) { seen += hist[a]; if (seen * 2 >= filled) { median = a; break; } }
-    const info = n && filled / n > 0.05 ? { share: filled / n, oldest, median } : null;
+    const g = gapStats(age);
+    const info = g.share > 0.05 ? g : null;
     fillCache = { age, info };
     return info;
   }
@@ -576,6 +580,9 @@ export function initSatellite(map, opts = {}) {
     return parts.join('   |   ');
   }
 
+  // The hourly picture when clouds hid at least half of it: its real age is the age of the fill
+  const mostlyFill = () => { const fi = state.sstPick?.productId === 'sst_latest' ? fillInfo() : null; return fi?.share >= 0.5 ? fi : null; };
+
   // Short form for narrow screens (phones): "SST 8 h · Chl 2 d" so it never cuts off to "SST: Latest..."
   const ageShort = (h) => (h == null || !isFinite(h) ? '' : h < 1 ? '<1 h' : h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d`);
   function badgeShort() {
@@ -583,7 +590,8 @@ export function initSatellite(map, opts = {}) {
     const parts = [];
     if (layerState.sst.on && state.sstPick) {
       const ageH = (Date.now() - Date.parse(state.sstPick.item.time)) / 3600000;
-      parts.push(`SST ${ageShort(ageH)}${ageH > 72 ? ' (old)' : ''}`);
+      const fi = mostlyFill();
+      parts.push(fi ? `SST ~${ageShort(fi.median + ageH)}` : `SST ${ageShort(ageH)}${ageH > 72 ? ' (old)' : ''}`);
     }
     if (layerState.chl.on && state.chlPick) parts.push(`Chl ${ageShort((Date.now() - Date.parse(state.chlPick.time)) / 3600000)}`);
     if (layerState.sarg.on) {
@@ -613,21 +621,94 @@ export function initSatellite(map, opts = {}) {
     if (sp.ageDays > 3) return `The newest weed picture is from ${days} (${Math.round(sp.ageDays)} days old), because newer downloads failed or were too cloudy. Weed drifts, so treat it as a rough guide${sp.stale ? '; it is not used in hot spot scores' : ''}.`;
     return '';
   }
-  let badgeInfoOpen = false;
+  // The label at the top of the map. It opens as one line, slides in to a small button after a few seconds
+  // (Samuel, Dec 23), opens into a box when tapped, and X folds the box again. The small button always
+  // keeps the picture's age, and turns amber when that is a day or more, so old data can't hide in it.
+  const PEEK_MS = 6000, AMBER_H = 24;
+  let badgeMode = 'peek'; // 'peek' | 'chip' | 'open'
+  const sstRealAgeH = () => (sstAgeH() ?? 0) + (mostlyFill()?.median ?? 0);
+  function chipText() {
+    const rest = badgeShort().split(' · ');
+    if (!layerState.sst.on || !state.sstPick) return rest.join(' · ');
+    return [`Water temp ${mostlyFill() ? 'about ' : ''}${fmtAge(sstRealAgeH())}`, ...rest.slice(1)].join(' · ');
+  }
+  function setBadgeMode(m) {
+    if (badgeMode === m) return;
+    const from = [...badges].map((el) => [el, el.getBoundingClientRect()]);
+    badgeMode = m;
+    renderBadges();
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    for (const [el, r] of from) {
+      if (el.hidden || !r.width) continue;
+      const to = el.getBoundingClientRect();
+      const size = (q) => ({ width: `${q.width}px`, height: `${q.height}px`, maxWidth: 'none' });
+      el.animate?.([size(r), size(to)], { duration: 260, easing: 'ease-out' });
+    }
+  }
+  // Count down only while the label can be seen: not under the start screen, the tips or an open panel
+  let peeked = 0;
+  const peekTimer = setInterval(() => {
+    if (badgeMode !== 'peek') { clearInterval(peekTimer); return; }
+    const seen = [...badges].some((el) => {
+      if (el.hidden || document.visibilityState !== 'visible') return false;
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    });
+    if (seen && !refreshMsg && (peeked += 500) >= PEEK_MS) setBadgeMode('chip');
+  }, 500);
+
+  function openHTML(refreshBtn, info) {
+    const rows = [];
+    const g = gapPicture();
+    if (layerState.sst.on && state.sstPick) {
+      const { productId, item } = state.sstPick, h = sstAgeH();
+      const when = new Date(item.time).toLocaleString(undefined, h < 20 ? { hour: 'numeric', minute: '2-digit' } : { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      rows.push(productId === 'sst_latest' ? ['Newest picture', `${fmtAge(h)} (${when})`]
+        : ['Picture', `${fmtDay(item.date)} ${SST_NAMES[productId]}, ${fmtAge(h)}`]);
+      if (g?.age) {
+        const st = gapStats(g.age, g.over);
+        const a = fmtAge(st.newest + h), b = fmtAge(st.oldest + h);
+        const pct = Math.floor(st.share * 100);
+        rows.push(['Cloud gaps', st.share < 0.01 ? 'Almost none' : `${pct}% of the water, filled with readings ${a === b ? a : `${a.replace(/ old$/, '')} to ${b}`}`]);
+      }
+    }
+    if (layerState.chl.on && state.chlPick) rows.push(['Chlorophyll', badgeText().split('   |   ').find((x) => x.startsWith('Chlorophyll')).replace('Chlorophyll: ', '')]);
+    if (layerState.sarg.on) rows.push(['Weedlines', sargBadge(state.sargPick).replace('Weedlines: ', '')]);
+    const on = layerState.filled.on;
+    const gaps = !g ? '' : !g.age ? '<p class="sat-pop-note">This picture is a cloud-free blend, so it has no gaps to show.</p>'
+      : `<label class="sat-pop-switch"><input type="checkbox" role="switch" ${on ? 'checked' : ''}><span>Show cloud gaps and their age</span></label>${on
+        ? `<div class="sat-pop-key">${GAP_BANDS.map((b) => `<span><i style="--veil:${(b.alpha / 255).toFixed(2)}"></i>${b.label}</span>`).join('')}</div>
+        <p class="sat-pop-note">Gray = cloudy, so the color there is an older reading. Tap the map for a spot's exact age.</p>` : ''}`;
+    return `<div class="sat-pop-head"><strong>${layerState.sst.on ? 'Water temperature' : 'Satellite picture'}</strong>${refreshBtn}<button type="button" class="sat-pop-x" aria-label="Fold water temperature box">✕</button></div>
+      ${refreshMsg ? `<p class="sat-pop-msg" role="status">${esc(refreshMsg)}</p>` : ''}
+      <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${gaps}${info ? `<p class="sat-pop-note">${esc(info)}</p>` : ''}`;
+  }
+
+  const badgeHTML = new WeakMap();
   function renderBadges() {
     const t = badgeText();
     const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
-    if (!info) badgeInfoOpen = false;
-    const again = refreshMsg || canRefresh();
+    const refreshBtn = refreshMsg || canRefresh()
+      ? `<button type="button" class="sat-badge-refresh" aria-label="Refresh water temperature" ${refreshBusy ? 'disabled' : ''}>↻<span class="sat-long"> Refresh</span></button>` : '';
+    const line = refreshMsg ? `<span class="sat-badge-text" role="status">${esc(refreshMsg)}</span>`
+      : `<span class="sat-badge-text sat-long">${esc(badgeMode === 'chip' ? chipText() : t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>`;
+    const html = badgeMode === 'open' ? openHTML(refreshBtn, info)
+      : `<button type="button" class="sat-badge-main" aria-expanded="false">${line}<span class="sat-badge-chev" aria-hidden="true">▾</span></button>${refreshBtn}`;
     for (const el of badges) {
       el.hidden = !t && !refreshMsg;
-      el.innerHTML = `${refreshMsg ? `<span class="sat-badge-text" role="status">${esc(refreshMsg)}</span>`
-        : `<span class="sat-badge-text sat-long">${esc(t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>`}${again
-        ? `<button type="button" class="sat-badge-more sat-badge-refresh" aria-label="Refresh water temperature" ${refreshBusy ? 'disabled' : ''}>↻<span class="sat-long"> Refresh</span></button>` : ''}${info
-        ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
-        ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
+      el.classList.toggle('is-open', badgeMode === 'open');
+      el.classList.toggle('is-old', badgeMode !== 'open' && layerState.sst.on && !!state.sstPick && state.choice === 'latest' && sstRealAgeH() >= AMBER_H);
+      if (badgeHTML.get(el) === html) continue; // nothing new: keep the buttons (and the finger on them)
+      badgeHTML.set(el, html);
+      const had = el.contains(document.activeElement) ? document.activeElement.className || document.activeElement.type : '';
+      el.innerHTML = html;
       el.querySelector('.sat-badge-refresh')?.addEventListener('click', tapRefresh);
-      el.querySelector('.sat-badge-more[aria-expanded]')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
+      el.querySelector('.sat-badge-main')?.addEventListener('click', () => { setBadgeMode('open'); el.dispatchEvent(new CustomEvent('cardopen', { bubbles: true, detail: { id: 'sat-badge' } })); el.querySelector('.sat-pop-x')?.focus({ preventScroll: true }); });
+      el.querySelector('.sat-pop-x')?.addEventListener('click', () => { setBadgeMode('chip'); el.querySelector('.sat-badge-main')?.focus({ preventScroll: true }); });
+      const sw = el.querySelector('.sat-pop-switch input');
+      sw?.addEventListener('change', () => { controller.items.find((x) => x.id === 'filled').setOn(sw.checked); opts.onGaps?.(sw.checked); });
+      if (had === 'checkbox') sw?.focus({ preventScroll: true });
     }
   }
 
@@ -724,7 +805,12 @@ export function initSatellite(map, opts = {}) {
     renderBadges();
   }
 
-  setInterval(renderBadges, 60000);
+  setInterval(() => {
+    renderBadges();
+    // the ages on the map keep counting while the app stays open
+    const g = gapsDrawn !== '' ? gapPicture() : null;
+    if (g && `${Math.floor(g.pictureH)}` !== gapsDrawn) renderGaps();
+  }, 60000);
 
   // ---------- public API ----------
   function item(id, label) {
@@ -736,9 +822,9 @@ export function initSatellite(map, opts = {}) {
         layerState[id].on = !!b; save();
         if (b && ((id === 'sst' && !state.sst) || (id === 'chl' && !state.chl) || (id === 'sarg' && !state.sarg))) loadView({ keepRange: false });
         else if (id === 'sarg') { renderSarg(); refreshUI(); }
-        else if (id === 'filled') renderOutline();
+        else if (id === 'filled') { renderGaps(); refreshUI(); }
         else { applyVisibility(); refreshUI(); }
-        if (id === 'chl' || id === 'sst') renderOutline();
+        if (id === 'chl' || id === 'sst') renderGaps();
       },
       setOpacity(x) { layerState[id].opacity = Math.max(0, Math.min(1, x)); save(); applyVisibility(); },
     };
@@ -750,7 +836,7 @@ export function initSatellite(map, opts = {}) {
     items: [
       item('sst', 'Sea surface temperature'),
       item('chl', 'Chlorophyll (water color)'),
-      item('filled', 'Cloud-filled areas (outline)'),
+      item('filled', 'Cloud gaps and how old they are'),
       item('sarg', 'Weedlines (Sargassum)'),
     ],
     renderControls(el) { controlEls.add(el); refreshUI(); },
@@ -810,6 +896,8 @@ export function initSatellite(map, opts = {}) {
       return { manifest: m, sst, front, chl, edge, sarg, chlBack };
     },
     refresh: refreshManifest,
+    /** Fold the opened water temp box at the top back to its small button. */
+    foldLabel() { if (badgeMode === 'open') setBadgeMode('chip'); },
     get manifest() { return state.manifest; },
   };
 

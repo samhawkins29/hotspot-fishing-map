@@ -118,9 +118,8 @@ export const MAP_THEME = {
   'topspots-pts': { 'circle-color': T('#ffffff', '#1d1f22', '#ffffff'), 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
   'topspots-pts-num': { 'text-color': T('#000000', '#ffffff', '#000000') },
 
-  // "filled" outline on the cloud-filled water temp
-  'sat-filled-line': { 'line-color': T('#111111', '#d0d4d8', '#000000') },
-  'sat-filled-label': { 'text-color': T('#111111', '#c4c9ce', '#000000'), 'text-halo-color': HALO },
+  // ages written on the cloud gaps in the water temp
+  'sat-gaps-age': { 'text-color': T('#111111', '#e3e6e9', '#000000'), 'text-halo-color': HALO, 'text-halo-width': T(2, 2, 3) },
 };
 
 function same(a, b) { return JSON.stringify(a ?? null) === JSON.stringify(b ?? null); }

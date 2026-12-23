@@ -20,7 +20,7 @@ const STORE_KEY = 'hotspot.views.v1';
 const ACTIVE_KEY = 'hotspot.views.active.v1'; // the view that is on: { kind, id, before, after }
 const MAX_SAVED = 30;
 
-// Every layer a preset controls. Layers not listed here (waypoints, cloud-filled outline) are never touched.
+// Every layer a preset controls. Layers not listed here (waypoints, cloud gaps) are never touched.
 const MANAGED = ['contours', 'depthshade', 'structures', 'hardbottom', 'reefzones', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'route', 'cobia-run'];
 
 const LABELS = {
