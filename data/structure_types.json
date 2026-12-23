@@ -91,5 +91,9 @@
   "mapped_coral_reef": {
     "label": "Mapped coral reef",
     "about": "Coral reef or coral and hard bottom mapped by FWC-FWRI and partners. Holds snapper, grouper, grunts and hogfish. Check closed zones and sanctuary rules before fishing reef areas."
+  },
+  "survey_reef_exact": {
+    "label": "Reef survey spot (exact position)",
+    "about": "NOAA reef survey crews set a fish trap at this exact spot and it caught reef fish or showed reef bottom. The description lists what was caught when the catch is published. Look for the ledge or live bottom right around it on the sounder."
   }
 }

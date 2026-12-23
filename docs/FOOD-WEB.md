@@ -25,7 +25,7 @@ Mostly no. A good reef keeps producing, and fish eat what is there.
 
 ## Survey catches in the score
 
-`data/reef-survey.json` holds 11,971 trap sets (2016-2022) and dives (2014-2024) in 0.01 degree cells. `js/survey.js` turns them into a score part:
+`data/reef-survey.json` holds 11,971 trap sets (2016-2022) and dives (2014-2024), and 3,717 Gulf camera stations (1995-2017), in 0.01 degree cells. `js/survey.js` turns them into a score part:
 
 1. Visits near the spot count by distance (bell curve, 1 nm wide, nothing past 3 nm), plus 5 "average" visits, so one lucky
    set can't make a spot. Visits at half the spot's depth or less, or twice or more, don't count, and spots under 10 ft get none.
@@ -44,14 +44,14 @@ Best fifth = catch rate in the app's best fifth of sites.
 
 | Fish | Area | Caught at | Rank before | Rank after | Best fifth before | Best fifth after | All sites | Rank, nearby surveys hidden |
 |---|---|---|---|---|---|---|---|---|
-| Red snapper | NE | 152 | 0.46 | 0.76 | 32% | 56% | 27% | 0.48 |
-| Vermilion snapper | NE | 113 | 0.53 | 0.62 | 21% | 30% | 20% | 0.52 |
-| Black sea bass | NE | 78 | 0.87 | 0.96 | 50% | 60% | 14% | 0.85 |
-| Red porgy | NE | 49 | 0.69 | 0.80 | 17% | 26% | 9% | 0.70 |
-| Red snapper | East-central | 219 | 0.44 | 0.66 | 28% | 53% | 35% | 0.47 |
-| Vermilion snapper | East-central | 88 | 0.55 | 0.66 | 14% | 26% | 14% | 0.56 |
-| Black sea bass | East-central | 80 | 0.55 | 0.80 | 17% | 36% | 13% | 0.66 |
-| Lane snapper | East-central | 47 | 0.66 | 0.76 | 14% | 21% | 7% | 0.75 |
+| Red snapper | NE | 152 | 0.53 | 0.76 | 41% | 58% | 27% | 0.57 |
+| Vermilion snapper | NE | 113 | 0.48 | 0.62 | 19% | 28% | 20% | 0.50 |
+| Black sea bass | NE | 78 | 0.83 | 0.95 | 52% | 61% | 14% | 0.80 |
+| Red porgy | NE | 49 | 0.72 | 0.85 | 15% | 26% | 9% | 0.74 |
+| Red snapper | East-central | 219 | 0.43 | 0.66 | 30% | 53% | 35% | 0.46 |
+| Vermilion snapper | East-central | 88 | 0.51 | 0.62 | 14% | 25% | 14% | 0.51 |
+| Black sea bass | East-central | 80 | 0.51 | 0.77 | 10% | 33% | 13% | 0.62 |
+| Lane snapper | East-central | 47 | 0.60 | 0.73 | 11% | 20% | 7% | 0.73 |
 | Gray triggerfish | Southeast | 63 | 0.62 | 0.67 | 11% | 12% | 8% | 0.60 |
 | Lane snapper | Southeast | 67 | 0.49 | 0.70 | 9% | 22% | 8% | 0.57 |
 | Gray snapper | Southeast | 36 | 0.52 | 0.62 | 5% | 9% | 4% | 0.53 |
@@ -68,8 +68,8 @@ All 46 fish and areas that use it got better, by 0.13 in rank on average. The se
 earlier years.
 
 **The gain is for reefs crews have worked, not new water.** About 9 in 10 test visits are at spots with earlier visits. The
-last column hides every survey in the spot's own 0.1 degree block (about 6 nm): the average gain falls to 0.03, 13 of 46 get
-worse, and red snapper go back to a coin flip. Mutton snapper in the Keys and black sea bass off east-central Florida keep part
+last column hides every survey in the spot's own 0.1 degree block (about 6 nm): the average gain falls to 0.03, 11 of 46 get
+worse, and red snapper go back to near a coin flip. Exact trap spots worked only in 2021-22 are left out of this test, because they are on the map for what was caught there. Mutton snapper in the Keys and black sea bass off east-central Florida keep part
 of theirs.
 
 ### Limits
@@ -81,9 +81,34 @@ of theirs.
   tomtate east-central, and mutton, yellowtail, goliath, almaco and lionfish in the southeast.
 - **Too few catches to test:** gag and amberjack everywhere; red, black and scamp grouper off NE and east-central Florida.
 - Older Keys dives (1994-2013) are not used: that file splits each dive over two rows and sizes fish differently.
-- The Gulf has no station-level public data we can reach, so Gulf scores did not change.
+- The Gulf uses NOAA camera stations, tested another way because they have no dates: see "Gulf cameras" below.
 - Survey positions are rounded (traps about half a mile). Traps count any size; divers only good-sized snappers, red and
   black grouper, hogfish and gray triggerfish (sizes in `read_ncrmp.py`, not legal limits).
+
+### Gulf cameras (2026-12-23)
+
+The Panhandle, Big Bend and southwest Florida scores now use 3,717 SEAMAP reef fish camera stations (1995-2017) from NOAA's
+Gulf of Mexico Data Atlas. They list only red, vermilion and lane snapper, gag and red grouper, with no date or depth per
+station. `node dev/gulf-stations-check.mjs` hides a fifth of the stations at a time and scores them from the rest.
+
+| Area | Fish | Rank, habitat only | Rank, with cameras | Rank, own block hidden | Best fifth before | Best fifth after | Average |
+|---|---|---|---|---|---|---|---|
+| Panhandle | Red snapper | 0.58 | 0.68 | 0.52 | 30% | 44% | 28% |
+| Panhandle | Vermilion snapper | 0.50 | 0.64 | 0.48 | 24% | 33% | 25% |
+| Panhandle | Red grouper | 0.66 | 0.81 | 0.72 | 17% | 37% | 14% |
+| Panhandle | Gag | 0.52 | 0.60 | 0.50 | 14% | 19% | 11% |
+| Big Bend | Red snapper | 0.59 | 0.66 | 0.58 | 4% | 15% | 8% |
+| Big Bend | Vermilion snapper | 0.47 | 0.59 | 0.44 | 5% | 25% | 14% |
+| Big Bend | Lane snapper | 0.49 | 0.91 | 0.66 | 2% | 16% | 3% |
+| Big Bend | Red grouper | 0.58 | 0.66 | 0.60 | 50% | 47% | 43% |
+| Big Bend | Gag | 0.48 | 0.60 | 0.52 | 5% | 8% | 5% |
+| Southwest | Red grouper | 0.48 | 0.64 | 0.49 | 21% | 36% | 20% |
+
+Same story as the Atlantic: the gain (0.14 on average) is on reefs a camera has visited. With the cameras in the spot's own 0.1
+degree block (about 6 nm) hidden, it falls to 0.015, nearly all of it Big Bend lane snapper, and five of the ten get slightly worse. Most
+stations still have a camera in the next block, so that is not a test of new water: more than 3 nm from any camera, scores don't change at all. Red snapper have spread in the eastern Gulf since the
+early years of this survey, so it likely understates them. Southwest red and vermilion snapper got worse with the cameras and
+do not use them. New depth ranges for the Gulf and their evidence: `tools/gulf_reef_2026_12/README.md`.
 
 ## The food web: `data/food-web.json`
 
@@ -112,6 +137,7 @@ the Caribbean or the Carolinas. Wahoo stomachs are all from North Carolina.
 
 ```
 python3 -I tools/food_web_2026_12/read_ncrmp.py FOLDER   # diver counts 2014-2024 -> dev/reef-survey/ncrmp.json.gz
+python3 -I tools/gulf_reef_2026_12/build_stations.py     # Gulf cameras -> dev/reef-survey/gulf-stations.json.gz
 node tools/food_web_2026_12/build_survey.mjs             # -> data/reef-survey.json
-node dev/survey-history-check.mjs && node dev/food-web-check.mjs
+node dev/survey-history-check.mjs && node dev/gulf-stations-check.mjs && node dev/food-web-check.mjs
 ```
