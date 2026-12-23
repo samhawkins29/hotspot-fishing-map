@@ -283,6 +283,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
   for (let i = 0; i < S.n; i++) {
     const t = S.typeNames[S.type[i]];
     if (!st.preferred.has(t) || st.avoid.has(t) || S.notake[i]) continue;
+    if (i >= (S.own ?? S.n) && sp.group !== 'reef_bottom') continue; // fill points are only tested on reef fish
     const d = S.depth[i];
     if (Number.isFinite(d) && (d < dMin || d > dMax)) continue;
     if (skip && skip(i)) continue;
@@ -317,7 +318,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
     }
     k0[i] = Math.min(1, k);
     kRaw[i] = k;
-    trap[i] = to === 'survey_reef_exact' || i >= (S.own ?? S.n) ? 1 : 0;
+    trap[i] = to === 'survey_reef_exact' ? 1 : 0;
     err[i] = C.posErr[to] ?? C.posErr[t] ?? 0;  // rounded survey positions: allow for their position error
   }
   return { bw, bh, start: counts, items, k0, kRaw, err, trap, keep: Int32Array.from(keep), maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,
@@ -373,12 +374,13 @@ export function structK(idx, S, lon, lat, out) {
     order.sort((a, b) => hits[b + 1] - hits[a + 1]);
     const kept = [];
     for (const j of order) {
-      // crews set several traps on one reef, and fill points are all one mapped area: extra ones don't add up
+      if (hits[j] >= own) continue; // fill points are area, not separate reefs: they never count toward the bonus
+      // crews set several traps on one reef, so extra trap spots don't make it a bigger one
       let ok = !(kept.length && idx.trap[hits[j]]);
       if (ok) for (const q of kept) if (Math.hypot(hits[j + 2] - hits[q + 2], hits[j + 3] - hits[q + 3]) < sep) { ok = false; break; }
       if (ok) kept.push(j);
     }
-    count = kept.length;
+    count = Math.max(1, kept.length);
     for (const j of kept) if (Math.hypot(hits[j + 2], hits[j + 3]) <= NEAR_NM) out.near++;
   } else {
     for (let j = 0; j < hits.length; j += 4) if (Math.hypot(hits[j + 2], hits[j + 3]) <= NEAR_NM) out.near++;

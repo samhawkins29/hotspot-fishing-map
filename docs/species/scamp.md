@@ -132,6 +132,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF season 0.8 / 0.7 -> 0.5. Why: NOAA SERFS video saw scamp on 5% of Florida stations vs 15-19% from Georgia to North Carolina (Bacheler 2019).
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 130-280 -> 160-330 ft (takes over the scamp part of PR 22). Why: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.65 -> 0.73. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95) **(PR open, not live yet)**: Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.65 -> 0.60 (worse).
 
 ## Where the data lives
 

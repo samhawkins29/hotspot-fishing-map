@@ -38,10 +38,11 @@ SAY = {"Black Grouper": "Gag", "Southern Black Grouper": "Black grouper", "Sea B
        "Bonito": "Bonito (little tunny)", "Porgy": "Porgies"}
 EFFORT = ["Slight", "Moderate", "Heavy", "Intense"]
 SEASONS = {"Winter", "Spring", "Summer", "Fall", "July", "August", "All year"}
-# Long, slanted grounds that the table gives as one longitude. Corners read off the report's Map II.
+# Long, slanted grounds a plain box would draw wrong. Corners read off the report's maps II and VI.
 SHAPES = {
     "1-CO-E": [(-80.617, 30.30), (-80.595, 30.30), (-80.56, 29.97), (-80.58, 29.97)],
     "1-CO-L": [(-80.342, 29.58), (-80.317, 29.58), (-80.142, 28.84), (-80.20, 28.84)],
+    "14-PA-S": [(-83.452, 27.723), (-83.422, 27.68), (-83.088, 27.84), (-83.10, 27.89)],
 }
 MIN_HALF = 0.5 / 60  # a single printed latitude or longitude is good to about half a minute
 
@@ -113,7 +114,7 @@ def main():
         ring = SHAPES.get(key) or [(w, s), (e, s), (e, n), (w, n)]
         if key in SHAPES:
             w, e = min(x for x, _ in ring), max(x for x, _ in ring)
-            note = "The table gives one longitude; the slanted shape is read off the report's map"
+            note = note or "The table gives one longitude; the slanted shape is read off the report's map"
         d = depths(g, w, s, e, n, 1)
         rough = False
         slack = max(12, 0.2 * hi)
@@ -123,7 +124,7 @@ def main():
         p = {"id": key, "kind": KIND[area[:2]], "depth_ft": [lo, hi], "bottom": bottom,
              "fish": [SAY.get(f, f[0] + f[1:].lower()) for f in fish],
              "species": [FISH[f] for f in fish if FISH[f]], "effort": effort.lower()}
-        p["sq_nm"] = round((n - s) * (e - w) * 3600 * 0.88, 1)
+        p["sq_nm"] = round(abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))) / 2 * 3600 * 0.88, 1)
         if name: p["name"] = name
         if fished: p["fished"] = seasons(fished)
         if best: p["best"] = seasons(best)

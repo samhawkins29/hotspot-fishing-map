@@ -102,14 +102,14 @@ Project files are the project's shared folder, outside this repo.
 | Reef / bottom | [Red snapper](red_snapper.md) | medium | strong |  |  | #22, #33, #95 |
 | Reef / bottom | [Rock hind](rock_hind.md) | low | weak |  |  | #95 |
 | Reef / bottom | [Sand perch](sand_perch.md) | low | limited |  |  | #95 |
-| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33 |
+| Reef / bottom | [Scamp](scamp.md) | low | moderate |  |  | #22, #33, #95 |
 | Reef / bottom | [Schoolmaster](schoolmaster.md) | medium | moderate |  |  |  |
 | Reef / bottom | [Silk snapper](silk_snapper.md) | low | weak |  |  |  |
 | Reef / bottom | [Snowy grouper](snowy_grouper.md) | low | weak |  |  | #95 |
 | Reef / bottom | [Spottail pinfish](spottail_pinfish.md) | low | limited |  |  |  |
 | Reef / bottom | [Tomtate](tomtate.md) | medium | moderate |  |  | #95 |
 | Reef / bottom | [Vermilion snapper (beeliner)](vermilion_snapper.md) | medium | moderate |  |  | #33 |
-| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #33 |
+| Reef / bottom | [White grunt](white_grunt.md) | low | moderate |  |  | #33, #95 |
 | Reef / bottom | [White margate](margate.md) | low | weak |  |  |  |
 | Reef / bottom | [Whitebone porgy](whitebone_porgy.md) | low | limited |  |  |  |
 | Reef / bottom | [Yellowedge grouper](yellowedge_grouper.md) | low | weak |  |  |  |

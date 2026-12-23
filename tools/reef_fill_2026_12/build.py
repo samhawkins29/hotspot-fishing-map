@@ -6,7 +6,8 @@
 The score works on points. Big mapped reefs only had about one point per 2 km, so most of the reef tract
 off southeast Florida scored as open sand. This puts one point in every half-mile square that holds mapped
 reef or hard bottom, always inside the mapped area. Left out: "probable" bottom, seagrass mixes and the
-coarse Gulf sediment map, which are not reef maps. Output: data/reef-fill.json.
+coarse Gulf sediment map, which are not reef maps. Dry Tortugas National Park stays in: its no-take
+area is closed by its outline in data/closed-areas.json, so points there never score. Output: data/reef-fill.json.
 """
 import json, math
 from pathlib import Path

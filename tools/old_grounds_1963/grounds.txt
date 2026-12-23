@@ -11,19 +11,19 @@
 1|CO-H||29 27-29 37|80 52-81 00|9-12 fm|Valley in the 60 ft contour, hard sand and shell, few low rocks. Red snapper spawning ground|Red Snapper|Summer|Summer|Heavy|
 1|CO-I||29 44|80 13|60 fm|Peak rising from 900 to 1,200 ft of water, under 2 square miles|Yellow Eye Snapper, Red Snapper, Vermilion Snapper|Winter||Slight|
 1|CO-J||29 37-29 42|80 23|21 fm|Two airplane wrecks in a wide dip of hard sand and low rock|Red Snapper, Amberjack, Black Grouper|Winter|Spring Winter|Slight|The report prints 24 37 for the south end, a misprint for 29 37
-1|CO-K||29 36|80 23|18 fm|About 3 square miles of hard sand, shell and low rock with heavy coral growth|Red Snapper, Red Grouper, Black Grouper|Winter|Winter|Moderate|
+1|CO-K||29 35|80 27|18 fm|About 3 square miles of hard sand, shell and low rock with heavy coral growth|Red Snapper, Red Grouper, Black Grouper|Winter|Winter|Moderate|The report prints 29 36 / 80 23. Its map shows about 29 35 / 80 27, which fits the depth better
 1|CO-L||28 50-29 35|80 11|23-34 fm|Long limestone reef with many crevices and cliffs, strongest here of anywhere on this coast|Red Snapper, Red Grouper, Black Grouper, Grunt|Winter Spring|Winter Spring|Heavy|
 2|PA-A|Hammer Grounds|30 29-30 34|81 07-81 13|8-12 fm|Valley of reddish sand and gravel, scattered rock with 6 to 10 ft ledges and cliffs|Sea Bass, Red Snapper, Red Grouper|Summer|Summer|Moderate|
 2|PA-B|North East Grounds|30 31-30 34|81 00-81 06|13-15 fm|Hard sand and gravel, rocky reef with 6 to 10 ft relief|Sea Bass, Red Snapper, Red Grouper, Vermilion Snapper|Summer|Spring Summer|Moderate|
 2|PA-C|Big Grounds|30 26-30 31|80 52-81 00|13-17 fm|Rolling sand and shell, rock reefs with 5 to 10 ft relief, coral and sponge|Sea Bass, Red Snapper, Red Grouper, Vermilion Snapper|Summer|Spring Summer|Heavy|
 2|PA-D|15's and 16's|30 22|80 58|15-16 fm|Hard sand and shell, low scattered reefs|Sea Bass, Red Snapper, Red Grouper|Spring Summer|Spring|Moderate|
 2|PA-E|East Grounds|30 22|80 47-80 54|17-18 fm|Rolling hard sand and shell, low scattered rock with sponge and coral|Sea Bass, Red Snapper, Black Grouper, Vermilion Snapper|Spring|Spring|Moderate|
-2|PA-F|Main 14's and 15's|30 17-30 21|81 05-81 10|14-15 fm|Hard sand and shell, rocky reefs with 3 to 6 ft relief|Red Snapper, Sea Bass, Red Grouper|Spring Summer|Spring|Heavy|
+2|PA-F|Main 14's and 15's|30 17-30 21|81 05-81 10|14-15 fm|Hard sand and shell, rocky reefs with 3 to 6 ft relief|Red Snapper, Sea Bass, Red Grouper|Spring|Spring Summer|Heavy|
 2|PA-G|East South East Grounds|30 15|81 03|13-14 fm|Hard sand with patches of rock and shell, 2 to 4 ft relief|Sea Bass, Red Snapper, Red Grouper, Vermilion Snapper|Summer|Spring Summer|Heavy|
 2|PA-H|South East Grounds|30 10-30 18|80 56-81 02|12-16 fm|Hard sand with shell and rock, 6 to 10 ft relief|Sea Bass, Red Snapper, Red Grouper|Summer|Spring Summer|Heavy|
 2|PA-I|Nine Mile Reef|29 51-29 55|81 08|9-10 fm|Hard sand and low rock, plus 1960s tires and appliances|Sea Bass, Red Snapper, Red Grouper, Trigger Fish|Summer|Summer|Heavy|
-2|PA-J|Long John|29 20-29 23|80 34|13-14 fm|Rock ridge with a steep cliff, sand and shell around it|Red Snapper, Red Grouper, Vermilion Snapper|Winter Spring|Winter Spring|Slight|
-2|PA-K|15 Mile Bank|29 13-29 17|80 44|12-13 fm|Rock ridge with a steep cliff facing offshore|Red Snapper, Sea Bass, King Mackerel, Red Grouper|Spring Summer|Spring|Moderate|
+2|PA-J|Long John|29 24-29 27|80 34|13-14 fm|Rock ridge with a steep cliff, sand and shell around it|Red Snapper, Red Grouper, Vermilion Snapper|Winter Spring|Winter Spring|Slight|The report prints 29 20 to 29 23. Its map shows about 29 24 to 29 27, which fits the depth better
+2|PA-K|15 Mile Bank|29 13-29 17|80 44|12-13 fm|Rock ridge with a steep cliff facing offshore|Red Snapper, Sea Bass, King Mackerel, Red Grouper|Spring|Spring Summer|Moderate|
 2|PA-L|East Ridge|29 07-29 13|80 31|13-14 fm|Long rock reef, steep cliff facing offshore at the north and south ends|Red Snapper, Sea Bass, Red Grouper, Black Grouper|Summer|Spring Summer|Heavy|
 2|PA-M|Party Grounds|29 07-29 11|80 33-80 37|13-14 fm|Rock ridge with a drop facing southwest, coral growth|Red Snapper, Sea Bass, Red Grouper, Black Grouper|Summer|Summer|Heavy|
 2|PA-N|Half North and East "11" Grounds|29 02-29 05|80 29-80 33|11-13 fm|Several cliffs facing southwest with 6 to 12 ft drops, longest about 2 miles|Sea Bass, Red Snapper, Red Grouper, Black Grouper|Summer|Summer|Heavy|
@@ -32,7 +32,7 @@
 3|CH-A|Off the Sea Buoy|30 20-30 27|81 18|7-8 fm|Hard sand with patches of shell and grass, low scattered rock|Spanish Mackerel, King Mackerel, Bonito|Summer|Summer|Intense|
 3|CH-B|Sailfish Alley, Nine Mile Reef|30 21-30 25|81 09-81 12|8-11 fm|Even hard sand, sharp 6 ft rocky drop on the east edge|Spanish Mackerel, King Mackerel, Bonito, Amberjack|Summer|Summer|Heavy|
 3|CH-C|The Wreck|30 17|81 13|10 fm|Old tanker wreck on sand and gravel|King Mackerel, Barracuda, Cobia, Amberjack|Summer|Summer|Intense|
-3|CH-D|The Wreck|30 00|81 07|10 fm|Shipwreck on hard sand|Barracuda, Cobia, Amberjack, King Mackerel, Red Snapper|Summer|Summer|Moderate|
+3|CH-D|The Wreck|30 05.5|81 00.5|10 fm|Shipwreck on hard sand|Barracuda, Cobia, Amberjack, King Mackerel, Red Snapper|Summer|Summer|Moderate|The report prints 30 00 / 81 07. Its map shows about 30 05.5 / 81 00.5, which fits the depth better
 3|CH-E|Airplane Wrecks|29 48-29 55|80 56-80 59|12-13 fm|Rock reef with 2 to 5 ft relief through hard sand, one ship and one airplane wreck|Red Snapper, Red Grouper, King Mackerel, Amberjack, Barracuda|Summer|Spring Summer|Moderate|
 3|CH-F||29 47|80 55|13 fm|Shipwreck on hard sand, few low rocks|King Mackerel, Barracuda, Cobia, Bonito, Amberjack|Summer|Summer|Slight|
 3|CH-G|7 mile reef or 9 mile reef|29 08|80 50|10 fm|Rock reef with a drop of several feet facing east|King Mackerel, Red Snapper, Sea Bass, Bonito|Summer|Summer|Intense|
@@ -63,7 +63,7 @@
 6|CH-C|Buoy No. 12|27 23|80 08|50 ft|Scattered rock, shipwreck nearby|King Mackerel, Bonito, Barracuda, Dolphin|Winter|Summer Winter|Heavy|
 6|CH-D|Buoy No. 12 A|27 23|80 03|42 ft|Shipwreck on rock, bottom around it drops to 100 ft|King Mackerel, Bonito, Barracuda, Dolphin|Winter|Summer Winter|Heavy|
 6|CH-E|Peanut Bottom|27 19|80 01|120-160 ft|Hard rough dip with strong rocky relief|King Mackerel, Bonito, Spanish Mackerel, Dolphin|Winter|Summer Winter|Slight|
-6|CH-F|Off Stuart|27 02-27 22|79 57-80 08|6-50 fm|Rolling sand and shell with three lines of coral rock reef at 35, 70 and 130 to 140 ft|King Mackerel, Bonito, Dolphin, Sailfish|Winter|Summer Winter|Intense|
+6|CH-F|Off Stuart|27 02-27 22|79 57-80 08|6-50 fm|Rolling sand and shell with three lines of coral rock reef at 35, 70 and 130 to 140 ft|King Mackerel, Bonito, Dolphin, Sailfish|Winter|Summer Winter|Intense|The report also lists bottom fish, without naming them
 6|CH-G|North East Hole|26 20|80 03|120 ft|Break in the outer reef, scattered rock, rugged|King Mackerel, Amberjack, Red Grouper, Black Grouper, Barracuda|Winter|Summer Winter|Heavy|
 6|CH-H|The Grouper Hole|26 05|80 04|320 ft|Rock bottom with growth|Amberjack, Warsaw Grouper|Winter|Winter|Heavy|
 6|CH-J|The Amberjack Hole|25 52|80 05|65-70 ft|Boom of a crane sunk about 1947, just inshore of the 3rd reef|Amberjack, Barracuda|Winter|Winter|Intense|
@@ -75,7 +75,7 @@
 7|CO-F|The Humps|24 22-24 30|81 02-81 23|60-115 fm|Fine sand, shell and some mud with high rock peaks up to 360 ft|Red Snapper, Yellow Eye Snapper, Red Grouper, Vermilion Snapper, Warsaw Grouper, Tilefish|Winter|Winter|Moderate|
 7|CO-G||24 30|81 32|9-20 fm|Sharp rocky cliff just offshore of the main reef, drop of about 66 ft|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Heavy|
 7|CO-H||24 28|81 36|9-20 fm|Sharp rocky cliff just offshore of the main reef, drop of about 66 ft|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Heavy|
-7|CO-I||24 27|81 35|9-20 fm|Sharp rocky cliff just offshore of the main reef, drop of about 66 ft|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Heavy|
+7|CO-I||24 27|81 39|9-20 fm|Sharp rocky cliff just offshore of the main reef, drop of about 66 ft|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Heavy|The report prints 81 35. Its map shows about 81 39
 7|CO-J|Eyeglass Bar|24 26|81 45|10 fm|Coral rock ridge about 100 yards offshore of the main reef|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Intense|
 7|CO-K||24 25|81 53|9-20 fm|Sharp rocky cliff just offshore of the main reef, drop of about 66 ft|Yellowtail Snapper, Groupers, Mutton Snapper, Mangrove Snapper, Grunt|Spring Summer|Summer|Heavy|
 7|CO-L|Vestal Shoals|24 26|81 58|19-120 ft|High patch on the main reef, the rugged slope to deeper water is most fished|Yellowtail Snapper, Groupers, Mangrove Snapper, Mutton Snapper|Spring Summer|Summer|Intense|
@@ -110,17 +110,17 @@
 11|PA-B||27 27|83 05|72-92 ft|About 5 square miles of rock and coral patches, 4 to 5 ft relief|Red Grouper, Black Grouper, Red Snapper|Winter|Winter|Slight|
 11|PA-C|245° from Longboat Pass|27 21|82 56|68-74 ft|Rugged rock on sand and shell, up to 6 ft relief|Red Grouper, Black Grouper, Grunt|Winter|Fall Winter|Moderate|The report prints 27 51. Its map shows 27 21
 11|PA-D||27 18|83 07|96-106 ft|Flat, patches of flat rock with a 3 ft drop, growth on the edges|Red Grouper, Black Grouper, Red Snapper|Winter|Winter|Slight|The report prints 27 28. Its map shows 27 18
-11|PA-E|9 Fathom Gully, Barracuda Hole|27 19|82 49|9 fm|Rock ledges with 5 to 6 ft relief forming a gully about 1 mile long|Red Grouper, Black Grouper, Grunt, King Mackerel|Spring|Spring Fall|Heavy|
+11|PA-E|9 Fathom Gully, Barracuda Hole|27 16|82 49|9 fm|Rock ledges with 5 to 6 ft relief forming a gully about 1 mile long|Red Grouper, Black Grouper, Grunt, King Mackerel|Spring|Spring Fall|Heavy|The report prints 27 19. Its map shows about 27 16, which fits the depth better
 11|PA-F||27 08|82 44|60 ft|Rough rocky bottom, moderate relief|Red Grouper, Black Grouper, Sea Bass, Grunt|Spring|Spring Fall|Heavy|
 11|PA-G|17 Fathom Hole|27 06|82 54|16-17 fm|Rock in and around a 6 ft dip|Red Grouper, Black Grouper, Grunt, Dolphin|Summer|Spring Summer|Moderate|
 11|PA-H||27 02|82 58|17 fm|Flat rock with heavy coral, sand and shell|Red Grouper, Black Grouper, Grunt|Summer|Spring Summer|Slight|
 11|PA-I||26 23-26 29|82 16-82 25|5-9 fm|Rolling sand and shell, rock in the dips, a few 6 to 10 ft ledges|Red Grouper, Black Grouper, Grunt, King Mackerel|Winter|Winter|Moderate|
-11|PA-J|The Mud Hole|26 11|82 01|60 ft|Freshwater spring in a rock cavity 25 to 30 ft below the bottom, the steep sides are best|Red Grouper, Black Grouper, Cobia, Jew Fish|Spring|Summer|Heavy|
+11|PA-J|The Mud Hole|26 16|82 01|60 ft|Freshwater spring in a rock cavity 25 to 30 ft below the bottom, the steep sides are best|Red Grouper, Black Grouper, Cobia, Jew Fish|Spring|Summer|Heavy|The report prints 26 11. Its map shows about 26 16
 11|PA-K||26 05-26 17|82 08-82 17|40-60 ft|Sand and shell with many holes, rock ledges and flat rock 2 to 3 ft high|Red Grouper, Black Grouper, Grunt|Winter|Winter|Moderate|
 12|CH-A||27 34|82 50|20-25 ft|Hard flat sand and shell, sparse grass|Spanish Mackerel, King Mackerel, Bluefish, Cobia|Spring|Spring Summer|Heavy|
 12|CH-B|Southwest Pass|27 30-27 38|82 40-82 55|25-30 ft|Hard sand and shell, scattered grass|Spanish Mackerel, King Mackerel, Bluefish, Cobia|Spring|Spring Summer|Heavy|
 12|CH-C||27 17-27 22|82 53|50 ft|Flat rock 6 miles long and 1 mile wide with deep crevices and caves|Black Grouper, Red Grouper, Grunt, Sea Bass|Spring|Summer|Moderate|
-12|CH-D||27 12|82 41|30 ft|Small high rock on sand and shell|King Mackerel, Spanish Mackerel, Bluefish, Blue Runner|Spring|Spring Summer|Moderate|
+12|CH-D||27 17|82 41|30 ft|Small high rock on sand and shell|King Mackerel, Spanish Mackerel, Bluefish, Blue Runner|Spring|Spring Summer|Moderate|The report prints 27 12. Its map shows about 27 17, which fits the depth better
 12|CH-E|The Ice Box, The Barracuda Hole|27 10-27 16|82 41-82 47|50 ft|Two areas of heavy rock with rock in gullies between them|King Mackerel, Black Grouper, Spanish Mackerel, Barracuda, Cobia|Spring|Spring Summer|Heavy|
 12|CH-F||27 05|82 41|60 ft|Old low shipwreck, hard to find|King Mackerel, Barracuda, Cobia, Groupers|Spring|Spring Fall|Moderate|
 12|CH-G|210° from New Pass|26 58|82 50|90-100 ft|Rock heavily grown with coral, moderate relief|Dolphin, Black Grouper, Barracuda, Sailfish|Summer|Summer|Slight|
@@ -144,7 +144,7 @@
 14|PA-H|Yulle Rock|28 53|83 10|20-30 ft|Rock ledges and rounded rock in flat sand, up to 10 ft relief|Black Grouper, Sea Bass, Grunt|Spring Summer|Spring|Moderate|
 14|PA-I||28 28-28 48|82 57-83 17|28-42 ft|Flat gravel and sand with sink holes and rock, grass at the south end|Black Grouper, Sea Bass, Grunt|Spring Fall|Spring Summer|Moderate|
 14|PA-J||28 23|83 22|65-70 ft|About 2 square miles of high relief, 14 ft ledges|Red Grouper, Black Grouper|Winter|Winter Spring|Slight|
-14|PA-K|Off North Pass|28 23|83 06|36 ft|About 3 square miles of flat sand with many exposed rocks, up to 12 ft relief|Black Grouper, Grunt|Winter|Spring Fall|Moderate|
+14|PA-K|Off North Pass|28 18.5|83 06|36 ft|About 3 square miles of flat sand with many exposed rocks, up to 12 ft relief|Black Grouper, Grunt|Winter|Spring Fall|Moderate|The report prints 28 23. Its map shows about 28 18.5, which fits the depth better
 14|PA-L|West of South Pass|28 11|83 02|30-35 ft|Mostly flat and rough, large flat-topped rocks with crevices and ledges|Red Grouper, Black Grouper, Grunt, Sea Bass|Winter|Spring Fall|Moderate|
 14|PA-M||28 05|83 27|80-85 ft|Flat, few scattered rocks, many sponges and corals|Black Grouper|Summer|All year|Slight|
 14|PA-N||28 08|83 13|57-70 ft|Flat sand and shell with rocky areas up to 14 ft high|Black Grouper, Grunt|Winter|Winter|Slight|
@@ -152,7 +152,7 @@
 14|PA-P||27 58-28 01|83 02|36-42 ft|Scattered rock 3 miles long, six areas with 9 ft ledges at the south end|King Mackerel, Spanish Mackerel, Black Grouper, Red Grouper|Spring Fall|Winter Spring|Moderate|
 14|PA-Q||27 58|83 16-83 28|80-100 ft|Flat, gently sloping sand and shell with scattered rock, sponge and coral|Red Grouper, Black Grouper, Grunt, Red Snapper|Winter|Winter|Moderate|
 14|PA-R||27 56|82 57|25-30 ft|About 2 square miles of flat bottom with low rock|Grunt, Red Grouper, Black Grouper, Sea Bass|Summer|Winter Spring|Moderate|
-14|PA-S||27 42-27 53|83 16-83 28|54-100 ft|Rolling sand and shell to the south, rocky with many ledges and crevices to the north|Red Grouper, Black Grouper, King Mackerel, Grunt|Winter Spring|Summer|Heavy|
+14|PA-S||27 42-27 53|83 06-83 28|54-100 ft|Rolling sand and shell to the south, rocky with many ledges and crevices to the north|Red Grouper, Black Grouper, King Mackerel, Grunt|Winter Spring|Summer|Heavy|The report prints 83 16 to 83 28. Its map shows about 83 06 to 83 28, which fits the depth better
 14|PA-T||27 47|82 58-83 04|50-54 ft|Small artificial reef dropped in 1959 on rock and mud|Red Grouper, Black Grouper, Grunt, Cobia|Summer|Fall Winter|Heavy|
 14|PA-U||27 40|82 59|36-45 ft|Rocky, several feet of relief, heavy vegetation|Red Grouper, Black Grouper, Grunt, Sea Bass|Summer|Winter|Heavy|
 14|PA-V||27 48|83 40|120-138 ft|Mud and sand with rock patches 4 to 8 ft high|Red Grouper, Black Grouper, Red Snapper|Summer|Winter|Slight|
