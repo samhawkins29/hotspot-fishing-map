@@ -734,7 +734,7 @@
         {"text": "Deep fish off southeast Florida stayed in 46-61°F by day and 75-86°F near the top at night.", "src": ["lerner2013"]}
       ],
       "look": [
-        {"text": "The upper slope. Off the Panhandle, longline boats did best over 900-1,800 ft and poorly past 2,000 ft.", "src": ["noaa_longline_log"], "regions": ["PAN"]},
+        {"text": "The upper slope. Off the Panhandle, longline boats did best over 900-1,500 ft and poorly past 1,800 ft.", "src": ["noaa_longline_log"], "regions": ["PAN"]},
         {"text": "The upper slope at the Gulf edge, 900-1,800 ft, more than 100 miles from most ports.", "src": ["noaa_longline_log"], "regions": ["SW"]},
         {"text": "Water from 1,000 to 2,600 ft, which starts about 70 nm off Mayport. Longline catch was much the same across that whole band.", "src": ["noaa_longline_log"], "regions": ["NE"]},
         {"text": "Humps, holes, canyon walls and sharp rises. A captain gets about 90% of his bites within a quarter mile of one.", "src": ["tip:funt_sword_structure"]},
@@ -751,11 +751,11 @@
       ],
       "when": [
         {"text": "By day most bites came from 10 am to 3 pm. At night, from 9 to 11 pm.", "src": ["davis2017"]},
-        {"text": "Under a bright moon they stay deeper at night, so fish deeper. On new moon nights they were nearly all in the top 250 ft.", "src": ["lerner2013"]},
+        {"text": "Under a bright moon they stay deeper at night, so fish deeper. On new moon nights they spent about 80% of the time in the top 250 ft.", "src": ["lerner2013"]},
         {"text": "A captain drops night baits as deep as 900 ft on a full moon, not the usual 300 ft.", "src": ["tip:boyle_sword_night_fullmoon"]}
       ],
       "bigger": [
-        {"text": "The giants are females. Past about 90 inches every fish checked off Florida was one, and females don't mature until about 170 lb.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]},
+        {"text": "The giants are females. Past about 93 inches every fish checked off Florida was one, and females don't mature until about 170 lb.", "src": ["taylor1992"], "regions": ["NE", "ECF", "SE", "KEYS"]},
         {"text": "Fish by day. Day fish ran about 4 inches longer than night fish off south Florida, a small and uncertain difference.", "src": ["davis2017"]},
         {"text": "A captain landed nine over 500 lb by day, and none over 400 lb in 16 years of nights. Another's biggest came at night.", "src": ["tip:boyle_sword_day_giants"]}
       ],
@@ -766,8 +766,8 @@
         {"months": [8, 9, 10, 11, 12], "text": "Best months. Longline boats off here and Georgia caught about twice as many per hook as in spring.", "src": ["noaa_longline_log"], "regions": ["NE"]},
         {"months": [1, 2], "text": "A Fernandina captain runs for them all year and rates fall and winter best, in 1,000 ft and deeper.", "src": ["tip:thompson_sword_fernandina"], "regions": ["NE"]},
         {"months": [3, 4, 5, 6, 7], "text": "The slow months for longline boats off here and Georgia, though they still caught them.", "src": ["noaa_longline_log"], "regions": ["NE"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Steady all year. Longline boats did a little worse from February to May.", "src": ["noaa_longline_log"], "regions": ["ECF"]},
-        {"months": [9, 10, 11], "text": "Best months: longline catch per hook was up by about a third, and day trips report the most fish.", "src": ["noaa_longline_log", "davis2017"], "regions": ["SE", "KEYS"]},
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "text": "Steady all year. No month stood out in both halves of the longline record.", "src": ["noaa_longline_log"], "regions": ["ECF"]},
+        {"months": [9, 10, 11], "text": "A little better: longline catch per hook was up by a fifth to a third, and day trips report the most fish.", "src": ["noaa_longline_log", "davis2017"], "regions": ["SE", "KEYS"]},
         {"months": [1], "text": "Night trips report the most fish in January.", "src": ["davis2017"], "regions": ["SE", "KEYS"]},
         {"months": [12, 1, 2], "text": "Captains fish them all year and rate winter excellent.", "src": ["tip:panos_sword_day_depth", "tip:mike_genoun_sword_night_depth"], "regions": ["SE", "KEYS"]},
         {"months": [3, 4, 5, 6, 7, 8], "text": "Here all year.", "src": ["noaa_longline_log"], "regions": ["SE", "KEYS"]},

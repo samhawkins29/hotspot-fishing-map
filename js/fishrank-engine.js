@@ -95,12 +95,17 @@ export function watersOf({ region, lon, lat, shore }) {
 // (Gulf 50 CFR 622.92, Atlantic 50 CFR 697.7). Only spots clearly in state waters count for them.
 export const STATE_WATERS_ONLY = new Set(['red_drum']);
 
+// Fish that take a special trip (1,000 ft and deeper, their own reel, rig and lights) rank this many points lower, so the
+// list doesn't send someone new to fishing after one first. The spot's own score is not changed.
+export const SPECIAL_TRIP = { swordfish: 15 };
+
 /**
  * Order the fish. rows: [{ id, total, score, season, ... }] from the worker; closed(id) -> true when keeping
  * that fish is closed today. Returns { open, closed }, best trip first; ties go to the fish more in season.
  */
 export function orderFish(rows, closed = () => false) {
-  const by = (a, b) => b.total - a.total || b.season - a.season || b.score - a.score || (a.id < b.id ? -1 : 1);
+  const worth = (r) => r.total - (SPECIAL_TRIP[r.id] || 0);
+  const by = (a, b) => worth(b) - worth(a) || b.season - a.season || b.score - a.score || (a.id < b.id ? -1 : 1);
   const s = rows.slice().sort(by);
   return { open: s.filter((r) => !closed(r.id)), closed: s.filter((r) => closed(r.id)) };
 }

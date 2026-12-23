@@ -37,8 +37,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Dec. NE: Best months. Longline boats off here and Georgia caught about twice as many per hook as in spring. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jan-Feb. NE: A Fernandina captain runs for them all year and rates fall and winter best, in 1,000 ft and deeper. ([Capt. Scott Thompson](https://pipedreamchartersfl.com/deep-sea-fishing-charters-amelia-island/) B)
 - Mar-Jul. NE: The slow months for longline boats off here and Georgia, though they still caught them. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- all year. ECF: Steady all year. Longline boats did a little worse from February to May. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- Sep-Nov. SE, KEYS: Best months: longline catch per hook was up by about a third, and day trips report the most fish. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A; [Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
+- all year. ECF: Steady all year. No month stood out in both halves of the longline record. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Sep-Nov. SE, KEYS: A little better: longline catch per hook was up by a fifth to a third, and day trips report the most fish. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A; [Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - Jan. SE, KEYS: Night trips report the most fish in January. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - Dec-Feb. SE, KEYS: Captains fish them all year and rate winter excellent. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
 - Mar-Aug. SE, KEYS: Here all year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
@@ -65,7 +65,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- PAN: The upper slope. Off the Panhandle, longline boats did best over 900-1,800 ft and poorly past 2,000 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- PAN: The upper slope. Off the Panhandle, longline boats did best over 900-1,500 ft and poorly past 1,800 ft. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - SW: The upper slope at the Gulf edge, 900-1,800 ft, more than 100 miles from most ports. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - NE: Water from 1,000 to 2,600 ft, which starts about 70 nm off Mayport. Longline catch was much the same across that whole band. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Humps, holes, canyon walls and sharp rises. A captain gets about 90% of his bites within a quarter mile of one. ([Capt. Seth Funt](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) A)
@@ -107,13 +107,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - By day most bites came from 10 am to 3 pm. At night, from 9 to 11 pm. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
-- Under a bright moon they stay deeper at night, so fish deeper. On new moon nights they were nearly all in the top 250 ft. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+- Under a bright moon they stay deeper at night, so fish deeper. On new moon nights they spent about 80% of the time in the top 250 ft. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
 - A captain drops night baits as deep as 900 ft on a full moon, not the usual 300 ft. ([Capt. RJ Boyle](https://www.sportfishingmag.com/swordfishings-most-innovative-tactics-from-around-world/) B)
 - Tip, Sep. PAN: Night swordfishing on overnight Destin trips. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) B)
 
 ### Bigger fish
 
-- NE, ECF, SE, KEYS: The giants are females. Past about 90 inches every fish checked off Florida was one, and females don't mature until about 170 lb. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A)
+- NE, ECF, SE, KEYS: The giants are females. Past about 93 inches every fish checked off Florida was one, and females don't mature until about 170 lb. ([Taylor 1992](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf) A)
 - Fish by day. Day fish ran about 4 inches longer than night fish off south Florida, a small and uncertain difference. ([Davis 2017](https://repository.library.noaa.gov/view/noaa/27171) A)
 - A captain landed nine over 500 lb by day, and none over 400 lb in 16 years of nights. Another's biggest came at night. ([Capt. RJ Boyle](https://sportfishingmag.com/?p=46823) C)
 
@@ -136,7 +136,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/swordfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
 
-**Bottom line for finding them (updated 2026-12-23, [SWORDFISH.md](../SWORDFISH.md)):** the upper slope, about 1,000-1,800 ft of water in the Gulf and 900-2,600 ft on the Atlantic side. By day near the bottom, at night within about 330 ft of the top, deeper under a bright moon. August to December is best on the Atlantic side. Off Jacksonville the band starts about 70 nm from Mayport.
+**Bottom line for finding them (updated 2026-12-23, [SWORDFISH.md](../SWORDFISH.md)):** the upper slope, about 1,000-1,800 ft of water in the Gulf and 900-2,600 ft on the Atlantic side. By day near the bottom, at night within about 330 ft of the top, deeper under a bright moon. August to December is best off north Florida. Off Jacksonville the band starts about 70 nm from Mayport.
 
 ### Habitat and depth
 - Tagged 10-20 mi (16-32 km) off SE Florida: 87% of daytime at 1,312-2,625 ft (400-800 m) swim depth; at night 71% within 328 ft (100 m) and 93% within 656 ft (200 m); max 4,751 ft (1,448 m) [lerner2013].
@@ -221,14 +221,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.8 | 0.8 | 0.7 | 0.6 | 0.6 | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 0.9 | 0.8 |
-| ECF | 0.8 | 0.7 | 0.7 | 0.6 | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.8 | 0.7 | 0.7 | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 0.9 | 0.8 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.8 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
-NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak all year; BIGBEND: not shown; PAN: peak all year.
+NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak all year; BIGBEND: not shown; PAN: peak all year.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 1.0, structure 0, front 1.0, chlorophyll 0, slope 0.6.
 
@@ -239,7 +239,7 @@ NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, J
 - **chlorophyll:** Water color is not scored: nothing shows it matters for swordfish here.
 - **depth:** Longline boats caught the most over the upper slope, about 1,000-2,000 ft of water. Captains fish the same band.
 - **structure:** Wrecks and reefs are not used. Drop-offs are scored instead.
-- **season:** Here all year. On the Atlantic side August to December is best; the Gulf edge shows no clear peak.
+- **season:** Here all year. August to December is best off north Florida, with a smaller fall bump in the Keys and southeast. No clear peak elsewhere.
 - **slope:** Steep bottom counts a little. Captains work the humps, holes and walls, where squid and bait stack up.
 
 **Forage:**
@@ -263,7 +263,7 @@ NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, J
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 48/48 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled year-round (Gulf larvae; authors' inference, low; rooker2012); moon caveat reworded: fish deeper at night near full moon (lerner2013). weights {'sst': 0.0, 'front': 0.15, 'chl': 0.05, 'depth': 0.8, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.263, 'chl': 0.105, 'depth': 0.474, 'slope': 0.158, 'struct': 0.0}; depth {'min': 600, 'opt_min': 1200, 'opt_max': 2400, 'max': 25000} -> {'min': 700, 'opt_min': 1200, 'opt_max': 3000, 'max': 25000}; slope set; front floor 0.4
-- 2026-12-23 [#swordfish library](https://github.com/samhawkins29/hotspot-fishing-map/pull/swordfish library) **(PR open, not live yet)**: Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best on the Atlantic side. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md.
+- 2026-12-23 [#swordfish library](https://github.com/samhawkins29/hotspot-fishing-map/pull/swordfish library) **(PR open, not live yet)**: Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best off NE, less so in the Keys and SE. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md.
 
 ## Where the data lives
 

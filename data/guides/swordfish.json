@@ -126,19 +126,19 @@
    "url": "https://fishingbooker.com/charters/view/47110",
    "type": "guide"
   },
-  "rigby": {
-   "title": "6 Ranch Podcast: Capt. Blake Rigby, Venice",
-   "url": "https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters",
-   "type": "guide"
-  },
   "hms": {
    "title": "NOAA Fisheries: Atlantic HMS Angling permit",
    "url": "https://www.fisheries.noaa.gov/permit/atlantic-highly-migratory-species-angling-permit",
    "type": "agency"
   },
+  "hmsrep": {
+   "title": "NOAA Fisheries: Atlantic HMS reporting",
+   "url": "https://fisheries.noaa.gov/atlantic-highly-migratory-species/atlantic-highly-migratory-species-reporting",
+   "type": "agency"
+  },
   "depth": {
-   "title": "NOAA depth grid used in this app",
-   "url": "https://www.ncei.noaa.gov/products/coastal-relief-model",
+   "title": "Depth grid used in this app (SRTM15+ from NOAA CoastWatch, with NOAA chart soundings)",
+   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus.html",
    "type": "project"
   }
  },
@@ -155,7 +155,7 @@
      }
     },
     {
-     "p": "Swordfish are here all year. On the Atlantic side **August to December** is best."
+     "p": "Swordfish are here all year. **August to December** is best off north Florida. The Keys and southeast get a smaller fall bump. East-central Florida and the Gulf show no clear best month."
     },
     {
      "p": "This is far from land and very deep. If it is new to you, go with a captain once before you spend money on gear."
@@ -185,41 +185,40 @@
          {
           "table": {
            "head": [
-            "Line running east from",
+            "Latitude, and where from",
             "1,200 ft starts",
-            "1,500 ft",
             "1,800 ft"
            ],
            "rows": [
             [
-             "Fernandina (30.7° N)",
+             "30.7° N, from Mayport",
              "81 nm",
-             "",
              "88 nm"
             ],
             [
-             "Mayport (30.4° N)",
+             "30.4° N, from Mayport",
              "71 nm",
-             "78 nm",
              "81 nm"
             ],
             [
-             "Jacksonville Beach (30.1° N)",
+             "30.1° N, from Mayport",
              "70 nm",
-             "73 nm",
              "78 nm"
             ],
             [
-             "St. Augustine (29.9° N)",
-             "71 nm",
-             "75 nm",
-             "80 nm"
+             "30.1° N, from St. Augustine Inlet",
+             "64 nm",
+             "72 nm"
             ],
             [
-             "South of St. Augustine (29.7° N)",
-             "77 nm",
-             "",
-             "84 nm"
+             "29.9° N, from St. Augustine Inlet",
+             "60 nm",
+             "69 nm"
+            ],
+            [
+             "29.7° N, from St. Augustine Inlet",
+             "61 nm",
+             "70 nm"
             ]
            ]
           },
@@ -228,10 +227,10 @@
           ]
          },
          {
-          "p": "Distances are from the Mayport jetties, read off the app's depth grid. They can be off by a few miles. From St. Augustine Inlet the southern lines are closer."
+          "p": "Straight-line distances read off the app's depth grid. They can be off by a few miles."
          },
          {
-          "p": "**When:** August to December is best, with October and November on top. Longline boats off here and Georgia then caught about twice as many per hook as in spring. That held in both halves of the record. Catches were a bit higher farther out: 18 per 1,000 hooks at 60 to 70 nm from Mayport, 27 past 100 nm.",
+          "p": "**When:** August to December is best, with October and November on top. Longline boats off here and Georgia then caught about twice as many per hook as in spring. That held in both halves of the record. Most of those sets were off Georgia. Going farther than 70 nm did not raise the catch off Jacksonville.",
           "src": [
            "log"
           ]
@@ -244,7 +243,7 @@
           ]
          },
          {
-          "warn": "No captain or paper we found names exact humps here. We left them out rather than guess."
+          "warn": "No captain or paper we found names exact humps here, so we left them out. In our test the map did not pick one patch of this band over another any better than guessing. Trust the band and the months, and pick the spot from your chart."
          }
         ]
        },
@@ -259,13 +258,13 @@
           ]
          },
          {
-          "p": "**When:** steady all year, a little slower February to May.",
+          "p": "**When:** steady all year. No month stood out in both halves of the record.",
           "src": [
            "log"
           ]
          },
          {
-          "p": "A Sebastian charter fishes 1,500 to 1,950 ft, about 40 to 50 miles out.",
+          "p": "A Sebastian charter sells a 12-hour swordfish trip.",
           "src": [
            "nauti"
           ]
@@ -285,7 +284,7 @@
           ]
          },
          {
-          "p": "**When:** all year. September to November is best by day. Night reports peak in January.",
+          "p": "**When:** all year. September to November is a little better by day. Night reports peak in January.",
           "src": [
            "log",
            "davis"
@@ -311,7 +310,7 @@
           ]
          },
          {
-          "p": "**When:** all year, best September to November.",
+          "p": "**When:** all year, a little better September to November.",
           "src": [
            "log",
            "davis"
@@ -330,15 +329,9 @@
         "label": "Southwest (Naples to Tampa Bay)",
         "blocks": [
          {
-          "p": "**Where:** the edge of the Gulf shelf in 1,000 to 1,800 ft. Longline boats did as well there as off Miami, but it is more than 100 miles from most ports.",
+          "p": "**Where:** the edge of the Gulf shelf in 1,000 to 1,800 ft. In the 1990s longline boats did about as well there as off Miami (31 fish per 1,000 hooks against 33). There are almost no later records. It is more than 100 miles from most ports.",
           "src": [
            "log"
-          ]
-         },
-         {
-          "p": "A Venice captain drops for them in about 1,000 to 1,700 ft with the bait 100 ft off the bottom.",
-          "src": [
-           "rigby"
           ]
          },
          {
@@ -348,7 +341,7 @@
           ]
          },
          {
-          "warn": "Few people fish for them here. Plan it as an overnight trip on a boat made for it."
+          "warn": "We found no captain who fishes for them here, so this rests on old boat records alone. It would be an overnight trip on a boat made for it."
          }
         ]
        },
@@ -369,7 +362,7 @@
         "label": "Panhandle (Pensacola, Destin, Panama City)",
         "blocks": [
          {
-          "p": "**Where:** 1,000 to 1,800 ft around DeSoto Canyon. Longline catch was highest over 1,200 to 1,500 ft and fell off fast past 2,000 ft.",
+          "p": "**Where:** 1,000 to 1,800 ft around DeSoto Canyon. Longline catch was highest over 900 to 1,500 ft and fell off past 1,800 ft.",
           "src": [
            "log"
           ]
@@ -395,6 +388,30 @@
     },
     {
      "tip": "Pick Swordfish in the Hot spots layer to see this band on the map. The map shows the right water, not the exact hump. Use the Bottom shape layers and your chart to pick that."
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "title": "Before you go this far",
+   "short": "Safety",
+   "blocks": [
+    {
+     "warn": "This water can be 70 miles or more from land. VHF radio will not reach shore from there."
+    },
+    {
+     "list": [
+      "Leave a float plan with someone. Tools > Before you go has one.",
+      "Carry an EPIRB or a satellite messenger, and life jackets people will wear.",
+      "Plan fuel for the run out, the drifts, the run back and a good reserve.",
+      "Check the offshore marine forecast. Wind against the Gulf Stream makes steep seas. If in doubt, stay in.",
+      "Drifting at night: lights on, and one person always watching for ships.",
+      "The bill is a weapon. Keep hands and faces clear at the boat, and never lift a lively fish aboard.",
+      "Keep clear of the line while 10 lb of lead is going down or coming up."
+     ]
+    },
+    {
+     "p": "These are plain good sense, not from the studies in this guide."
     }
    ]
   },
@@ -519,7 +536,7 @@
        ],
        [
         "Hook",
-        "9/0 to 11/0"
+        "9/0 to 11/0 J hook. Some use an 18/0 circle hook, which is easier on fish you let go."
        ],
        [
         "Weight",
@@ -591,7 +608,7 @@
      ]
     },
     {
-     "p": "**Does a full moon mean more fish?** It depends who you ask. Longline boats caught about 1.5 times as many on bright nights in the Gulf, and 1.1 to 1.2 times off north Florida and the Keys. Off southeast and east-central Florida it made no difference, and a study of anglers' reports there found no clear moon pattern.",
+     "p": "**Does a full moon mean more fish?** It depends who you ask. Longline boats caught about 1.5 times as many on bright nights off the Panhandle, and 1.1 to 1.2 times off north Florida and the Keys. Off southeast and east-central Florida it made no difference, and a study of anglers' reports there found no clear moon pattern.",
      "src": [
       "log",
       "davis"
@@ -612,7 +629,7 @@
    "blocks": [
     {
      "list": [
-      "**The giants are females.** Past about 90 inches, every fish checked off Florida was one. Males stay small.",
+      "**The giants are females.** Past about 93 inches, every fish checked off Florida was one.",
       "**Fish by day.** One captain landed nine over 500 lb by day and none over 400 lb in 16 years of nights.",
       "**But not only by day.** Capt. Bouncer Smith's biggest came at night. A study found day fish only about 4 inches longer on average, and wasn't sure of it.",
       "**Go in winter.** A Florida Sportsman writer says many of the biggest fish of the year are caught then. We found no catch record that tests it.",
@@ -713,7 +730,7 @@
      "list": [
       "**Fits:** deep by day, up at night, deeper under a bright moon. Seen in every ocean.",
       "**Doesn't fit:** how deep. Elsewhere low oxygen or murkier water brings them up. Here they go deeper.",
-      "**Doesn't fit:** looking for fins on top. Pacific fish bask at the surface on about a third of days. Fish tagged off Florida and the Caribbean did on fewer than 1 day in 100. Another Florida study saw it now and then, more in big fish."
+      "**Doesn't fit:** looking for fins on top. It is common off California. Florida fish come up by day too, but not often enough to plan a trip on."
      ],
      "src": [
       "dewar",
@@ -742,14 +759,19 @@
         "Tags off Miami and southeast Florida"
        ],
        [
-        "Best months, Atlantic",
+        "Best months, north Florida",
         "Fairly",
-        "35,000 commercial sets, but from 1992 to 2005"
+        "About 6,900 commercial sets off here and south Georgia, 1992 to 2005. Only 758 were off Florida itself."
+       ],
+       [
+        "Best months, Keys and southeast",
+        "Somewhat",
+        "Clear in the 1990s, weaker after"
        ],
        [
         "Best depth, Gulf",
         "Fairly",
-        "Strong pattern. Part of it is tuna boats fishing the deep water."
+        "Strong pattern, but most deep sets were after tuna"
        ],
        [
         "Best depth, Atlantic",
@@ -775,7 +797,7 @@
      ]
     },
     {
-     "p": "**We tested the map.** We set it on catches from 1992 to 1998, then checked it on 1999 to 2005. The old swordfish layer did no better than guessing. The new one is much better off the Panhandle and picks the right months off north Florida. On the Atlantic side it is only slightly better than a guess at picking one patch of deep water over another.",
+     "p": "**We tested the map.** We set it on catches from 1992 to 1998, then checked it on 1999 to 2005. The old swordfish layer did no better than guessing. The new one keeps you out of the deep Gulf and has the right months off north Florida. At picking one patch over another inside the good band it is still little better than guessing, in the Gulf and the Atlantic. Temperature breaks could not be tested this way.",
      "src": [
       "log"
      ]
@@ -791,9 +813,10 @@
    "short": "Rules",
    "blocks": [
     {
-     "p": "Your boat needs a federal HMS permit to fish for swordfish, and you must report the ones you land to NOAA. A charter has its own permit.",
+     "p": "Your boat needs a federal HMS permit to fish for swordfish. Report every one you land to NOAA within 24 hours of getting back.",
      "src": [
-      "hms"
+      "hms",
+      "hmsrep"
      ]
     },
     {

@@ -23,18 +23,18 @@ DEPTH = {
     "SW": (700, 1000, 1800, 3500), "BIGBEND": (700, 1000, 1800, 3500), "PAN": (700, 1000, 1800, 3000),
 }
 # Season = 0.4 + 0.6 x (swordfish per 1,000 hooks / 45), 1992-1998, smoothed over three months, to the nearest 0.05.
-# NE uses the sets off south Georgia too. ECF is 0.05 lower: its later years were poorer. The Gulf shows no clear months.
+# NE uses the sets off south Georgia too. The Gulf shows no clear months.
 SEASON = {
     "NE": [0.75, 0.75, 0.7, 0.6, 0.6, 0.65, 0.7, 0.85, 0.95, 1.0, 0.95, 0.85],
-    "ECF": [0.75, 0.65, 0.65, 0.6, 0.65, 0.7, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75],
+    "ECF": [0.8, 0.7, 0.7, 0.65, 0.7, 0.75, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8],
     "SE": [0.8, 0.75, 0.75, 0.75, 0.75, 0.75, 0.8, 0.9, 1.0, 1.0, 0.95, 0.85],
     "KEYS": [0.8, 0.8, 0.75, 0.7, 0.7, 0.75, 0.75, 0.85, 0.95, 0.9, 0.9, 0.85],
     "SW": [0.8] * 12, "BIGBEND": [0.1] * 12, "PAN": [0.9] * 12,
 }
 WEIGHTS = {"sst": 0.0, "front": 0.1, "chl": 0.0, "depth": 0.8, "slope": 0.1, "struct": 0.0}
 SW_TIER = "occasional"
-SW_EVIDENCE = {"conf": "medium", "evidence": "NOAA longline sets over 900-1,800 ft at the Gulf edge caught about 30 per 1,000 hooks, 1992-2005; "
-               "a Venice captain drops for them in 1,000-1,700 ft [rigby_sword_depth]. 120 nm or more from most ports."}
+SW_EVIDENCE = {"conf": "low", "evidence": "NOAA longline sets over 900-1,800 ft at the Gulf edge caught 31 per 1,000 hooks (283 sets, 275 of them 1992-1998), "
+               "about the same as off Miami. No Florida captain found who fishes it. 100 nm or more from most ports."}
 SOURCES = [
     {"id": "noaa_longline_log", "citation": "NOAA Fisheries pelagic longline logbooks, 1992-2005 (OBIS copy, public domain)", "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40", "type": "agency"},
     {"id": "davis2017", "citation": "Davis et al. 2017. South Florida recreational swordfish fishery. Bulletin of Marine Science 93(2):539-555", "url": "https://repository.library.noaa.gov/view/noaa/27171", "type": "peer_reviewed"},
@@ -73,7 +73,7 @@ def update(rules):
                 "chlorophyll": "Water color is not scored: nothing shows it matters for swordfish here.",
                 "depth": "Longline boats caught the most over the upper slope, about 1,000-2,000 ft of water. Captains fish the same band.",
                 "structure": "Wrecks and reefs are not used. Drop-offs are scored instead.",
-                "season": "Here all year. On the Atlantic side August to December is best; the Gulf edge shows no clear peak.",
+                "season": "Here all year. August to December is best off north Florida, with a smaller fall bump in the Keys and southeast. No clear peak elsewhere.",
                 "slope": "Steep bottom counts a little. Captains work the humps, holes and walls, where squid and bait stack up."}
     s["why_by_region"] = {"NE": {"depth": "Off Jacksonville the best band starts about 70 nm out from Mayport and runs from 1,000 to 2,600 ft."}}
     s["caveats"] = ("Depths and months come from commercial night longlines, 1992-2005. The logbook positions are rough, so the map shows the right band of "
