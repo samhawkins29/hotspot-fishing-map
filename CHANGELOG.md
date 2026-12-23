@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### pending merge — Marine forecast for more days (PR pending)
+### pending merge — Marine forecast for more days ([#97](https://github.com/samhawkins29/hotspot-fishing-map/pull/97))
 
 - **What:** Tools > Today now shows every day the National Weather Service writes for that water (about 5 days, with dates), not just the next three periods. The full text is still word for word. Under it, **More days (computer model)** opens NOAA's own wave model for the days after that, out to about 16 days: wind, seas and wave period, 6 am to 6 pm. It is kept apart with a warning, because no forecaster checks it and it often reads lower than NWS, and it never counts toward Go / Think twice / Stay in. Bays and Hawk Channel get wind only. A forecast saved at the dock now drops the days that are over, so two days later it no longer calls an old day "Today". All of it works offline. Also reads "Waves 1 foot or less", the way NWS Tallahassee writes it. SW v79-longforecast-1.
 - **Why:** Samuel (voice, Dec 23) asked for as many days of marine forecast as we can get for our areas, straight from NOAA.
