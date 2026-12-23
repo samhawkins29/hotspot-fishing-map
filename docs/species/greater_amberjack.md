@@ -2,6 +2,103 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Tall wrecks, towers and ledges with bait stacked over them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- The app: Sticks close to bottom structure such as sunken ships, steel reefs, concrete rubble and bridge spans and wrecks; spots near mapped structure score higher. ([Boyle 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+
+### Depth
+
+- The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-May. SE, KEYS: Peak spawning near the shelf break off south Florida and the Keys. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Jun. SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Sep-Oct. ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
+- Sep-Oct. SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Aug-Sep. PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Dec. NE: As water cools, bait moves offshore and holds near bottom; snapper and grouper move onto the party grounds and fish havens 10-30 miles out, with the barges at the Amberjack Hole a named option. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
+- **Still missing:** NE all year; ECF Nov-Aug; SE Jul-Mar; KEYS Jun-Mar; SW Nov-Aug; BIGBEND all year; PAN Oct-Jul.
+
+### Spawning
+
+- The app: Jan-Jun. On reefs and shipwrecks. Atlantic: January to June, peak April-May, mainly off south Florida and the Keys (MARMAP tagging report). ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+
+## What it's looking for
+
+### Food
+
+- Mostly fish such as scad and sardines, then squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- Fish, squid and crabs. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+
+### Stays put or follows
+
+- Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+
+## What to look for
+
+### Signs to look for
+
+- Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
+- Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+- Tip, May-Jun. SE: AJ rig: 60 lb braid, 100 lb fluoro, 9/0 circle. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+
+### How to fish it
+
+- Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) C)
+- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- **Source not rated yet:** Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/amberjack/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/greater_amberjack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,7 +124,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Feeds in the water column. A small front weight (0.10) is kept, but there is no direct evidence [reef_weights_review].
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **SE / KEYS:** the main spawning area. Spawning occurs "primarily off south Florida and the Florida Keys", with most samples from the shelf break [harris2007].
 - **NE / ECF / PAN / BIGBEND / SW:** widespread on structure. Regional weights are estimates [current_values].
 - MRIP: winter catch off NE/ECF is about 0.2 times the May-Jun peak, but effort and regulations confound this [snapper_jack_evidence].
@@ -41,7 +138,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Pick tall wrecks, rigs and big ledges over low reef modules [boyle2022, reef_weights_review].
 - Don't run deep just for amberjack. Outside the spring spawn they are spread across depths [bacheler2016]. In spring off SE Florida and the Keys, the shelf-break structure is the better bet [harris2007].
-
 
 ### Sources
 - [harris2007] Harris PJ, Wyanski DM, White DB, Mikell PP, Eyo PB. 2007. Age, growth, and reproduction of greater amberjack off the southeastern U.S. Atlantic coast. Trans Am Fish Soc 136:1534-1545. https://doi.org/10.1577/T06-113.1 (peer_reviewed; verified this round: yes, by backcheck, via SEDAR33-RD12)
@@ -99,22 +195,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Fish, squid and crabs. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
-  - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
-  - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- **Where by month:**
-  - Apr, May: SE, KEYS: Peak spawning near the shelf break off south Florida and the Keys. ([MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
-  - Jun: SE: A captain drifts wrecks in 200 ft or more, around the outside. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
-  - Sep, Oct: ECF: A captain finds them around the holes in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
-  - Sep, Oct: SW: A captain finds them past 120 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Aug, Sep: PAN: A captain fishes live hardtails for them now. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0.95, front 0, chlorophyll 0, slope 0.
 

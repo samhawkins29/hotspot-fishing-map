@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Not tied to bottom structure in this map. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Surface water of about 68-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- The app: surface water best at 69.8-84.2 °F, found at 64.4-87.8 °F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- **Still missing:** a source for the water color and drop-off value the score uses.
+
+### Where it is by month and area
+
+- Nov-Dec. SW: Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; PAN all year.
+
+### Spawning
+
+- The app: Spawns at SST >= 24 C; Gulf and Caribbean spawning zone noted; Florida not named. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+
+## What it's looking for
+
+### Food
+
+- Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Where warm and cold water meet, and around floating objects. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693); [In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+
+### Bait and lures
+
+- **Source not rated yet:** Lures: Small feathers, Spoons, Small metal jigs. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693); [In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+
+### How to fish it
+
+- **Source not rated yet:** Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B, from the US Atlantic north of our area, used for sst, structure, front, spawning, forage, guide wants, guide temp, guide look: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/skipjack_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +107,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Aggregate at "convergences, boundaries between cold and warm water masses ... and other hydrographic discontinuities" [iccatskj].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - No Florida science found. HMS essential-fish-habitat maps would be the agency source but were not read [hmsefh2017].
 - App estimates: KEYS year-round 0.6; SE Apr-Oct 0.6; ECF/NE May-Oct 0.4-0.5; PAN Jun-Sep 0.5; SW and BIGBEND low.
 
@@ -36,7 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Edges and floating debris are the cue [iccatskj]; bottom features are not.
 - Skipjack often school with blackfin [iccatblf], so the same bait and front layers apply.
-
 
 ### Sources
 - [iccatskj] ICCAT Manual 2.1.3 Skipjack tuna. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf (agency; verified this round: no, read 2026-12-17)
@@ -89,17 +173,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 | 0.1 |
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
-- **Water temperature:**
-  - Surface water of about 68-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
-- **Look for:**
-  - Where warm and cold water meet, and around floating objects. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
-- **Where by month:**
-  - Nov, Dec: SW: Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 

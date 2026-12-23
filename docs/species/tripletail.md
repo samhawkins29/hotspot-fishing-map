@@ -2,6 +2,94 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
+- Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Dec-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Shrimp under a float (tripletail), Live bait under a small float. Rods: Inshore spinning, Fly rod (optional). ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+- Tip, ECF: On weed lines use a 1/16 oz jig under a popping cork. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live shrimp. Lures: Jig tipped with a bit of white rag or shrimp, Shrimp fly (7-8 wt). ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+
+### How to fish it
+
+- Tip, SE: Pitch a small bait right in front of tripletail. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- **Source not rated yet:** Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/tripletail/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tripletail.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +109,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Present in Florida "primarily during spring, summer and fall" [fwc_tt].
 - Tagging: 1,650 tagged (1996-2006), 169 recaptured (10.2%); 71.1% of Florida recaptures moved 20 nm or less; the longest move was 510 nm, Port Canaveral to NC [hendon2006].
 - No monthly or regional data. App weights (NE, BIGBEND, PAN Apr-Nov peaks; ECF Apr-Nov; SE/KEYS flat ~0.5) are estimates.
@@ -35,7 +123,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Run markers, buoys and trap-float lines from spring through fall [fwc_tt].
 - Fish tend to stay local [hendon2006], so a productive area can stay productive.
-
 
 ### Sources
 - [hendon2006] Hendon JR, Franks JS. 2006. Seasonal movements and migratory patterns of tripletail in Florida coastal waters. Proc Gulf Caribb Fish Inst 59:673 (abstract). https://proceedings.gcfi.org/proceedings/seasonal-movements-and-migratory-patterns-of-tripletail-lobotes-surinamensis-in-florida-coastal-waters/ (academic_other; verified this round: yes)
@@ -86,18 +173,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.1 | 0.1 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
-  - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
-- **Where by month:**
-  - Sep, Oct: NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-  - Aug, Sep, Oct: SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
-  - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
+- The app: Hangs around sunken ships, wrecks, ledges, steel reefs and concrete rubble; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+
+### Depth
+
+- The app: best in 120-400 ft, found in 60-800 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/) B)
+- Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-Sep. NE, ECF: Survey traps only caught them at about 130-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- May-Nov. SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Bait fish and squid. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
+
+### Stays put or follows
+
+- Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Vertical (metal) jig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Tip, Dec. NE: Butterfly jig gets instant bites. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+
+### How to fish it
+
+- **Source not rated yet:** Mixed with amberjack on deep wrecks; jigs work well. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/almaco_jack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -25,7 +112,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Feeds in the water column. A token front weight (0.05) was proposed [reef_weights_review]. No direct evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - All regions, at moderate levels. Regional weights are estimates [current_values].
 - SE Florida collections suggest spring spawning; South Atlantic collections suggest summer-fall [gcoos_alm].
 
@@ -37,7 +124,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Look on deeper structure than amberjack: shelf-edge wrecks and ledges, about 100-400 ft (estimate [current_values]).
-
 
 ### Sources
 - [gcoos_alm] GCOOS RESTORE species profile: Almaco jack (no references on page). https://geo.gcoos.org/restore/species_profiles/Almaco%20Jack/ (academic_other; verified this round: yes)
@@ -92,16 +178,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Hard bottom on the outer shelf. Cameras saw them on 18% of Southeast survey videos. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- **Where by month:**
-  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Survey traps only caught them at about 130-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them most at 60-80 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.9, front 0, chlorophyll 0, slope 0.
 

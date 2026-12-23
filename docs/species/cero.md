@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+
+### Depth
+
+- The app: best in 10-66 ft, found in 0-150 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- **Still missing:** SE all year; KEYS Feb-Oct.
+
+### Spawning
+
+- The app: all year. Offshore, year-round off Florida. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+
+## What it's looking for
+
+### Food
+
+- Mainly herrings and silversides, plus squid and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+
+### How to fish it
+
+- **Source not rated yet:** Keys reef edge in the chum slick; a short light wire trace. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cero.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -20,7 +103,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common in Florida, the Bahamas and the Caribbean [flmnh_cero].
 - KEYS: year-round, the core (app 1.0). SE: year-round, lower (0.5). ECF, NE, SW: rare. BIGBEND, PAN: absent. These regional weights are estimates consistent with a tropical reef species.
 - No Florida tagging or temperature study turned up in this round's searches [coastal_evidence].
@@ -33,7 +116,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Fish Keys and SE Florida reef edges, patch reefs and wrecks in under ~66 ft [flmnh_cero].
-
 
 ### Sources
 - [flmnh_cero] Florida Museum species profile: Cero (Scomberomorus regalis). https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis (academic_other; verified this round: no, read 2026-12-17)
@@ -86,16 +168,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Mainly herrings and silversides, plus squid and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/scomberomorus-regalis) B)
-- **Where by month:**
-  - Jan, Nov, Dec: KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 

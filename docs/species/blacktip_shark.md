@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 0-15 ft, found in 0-60 ft. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+
+### Water temperature
+
+- Off Palm Beach, large numbers show only when the water is below 77°F. ([Kajiura](https://sicb.org/?p=15260) B)
+- The app: surface water best at 66.2-86.9 °F, found at 62.6-93.2 °F. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
+
+### Where it is by month and area
+
+- Jan-Mar. SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
+- Mar-Apr. ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- Jun-Aug. SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
+- **Still missing:** NE all year; ECF May-Feb; SE Apr-May, Sep-Dec; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Shark cut-bait rig. Rods: Shark outfit. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Bait and lures
+
+- Bait: Fresh cut mullet, ladyfish, bonito or jack. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### How to fish it
+
+- FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blacktip_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +108,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Turbidity effect is tiny (R² 0.024) and may just reflect harder counting in murky water [kajiura2026].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE: peak Jan-Mar, more than 12,000 sharks at peak; near zero in summer [kajiura_sicb]. Peak counts fell from >12,000 to <1,200 between 2011 and 2021, with a northward shift toward Palm Beach-Jupiter [kajiura2026].
 - ECF: northbound pass at Daytona in Mar-Apr [kajiura2016].
 - SW/BIGBEND/PAN: west-coast tags (17) moved more in fall-winter than summer, mostly southbound [friess2021]; app summer peaks (May-Oct) fit.
@@ -38,7 +124,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - SE Florida winter: the schools are right off the beach in cool water; warm spells thin them out [kajiura_sicb].
 - Recent winters: try farther north (Palm Beach-Jupiter) [kajiura2026].
 - Regulatory: blacktips are not among the prohibited sharks named in this round's files; check FWC shark rules.
-
 
 ### Sources
 - [kajiura_sicb] Kajiura SM, Tellman SL. Seasonal shark abundance in south Florida. SICB meeting abstract (year not shown). https://sicb.org/?p=15260 (academic_other; verified this round: yes)
@@ -90,18 +175,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 |
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 5/12 months; SE: peak Jan, Feb, Mar; shown 4/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Off Palm Beach, large numbers show only when the water is below 77°F. ([Kajiura](https://sicb.org/?p=15260) B)
-- **Look for:**
-  - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
-- **Where by month:**
-  - Jan, Feb, Mar: SE: The peak, in huge schools along the beach. Counts fell between 2011 and 2021. ([Kajiura](https://sicb.org/?p=15260) B; [Kajiura 2026](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full) A)
-  - Mar, Apr: ECF: Passing Daytona northbound, in 64-70°F water. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
-  - Jun, Jul, Aug: SE: Nearly none. ([Kajiura](https://sicb.org/?p=15260) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 0.95, chlorophyll 0, slope 0.
 

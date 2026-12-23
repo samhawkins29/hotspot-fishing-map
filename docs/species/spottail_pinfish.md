@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 6-40 ft, found in 2-92 ft. ([FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Mainly small animals without backbones. ([FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Shallow coastal water and bays with plants on the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C, from outside the region, used for depth, season, forage, guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/spottail_pinfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Range is Chesapeake Bay to Florida and the northeastern Gulf; not known from the West Indies [fishbase_spottail].
 - A top South Atlantic headboat fish by number in 2023 (about 36,000) [srhs_2023, from the regional research file, not re-read].
 - Common in NE; occasional in ECF, SW, BIGBEND and PAN; rare in SE and the Keys (regional list, estimate).
@@ -36,22 +118,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Small hooks and small baits tight to jetty rocks and nearshore reefs (angler knowledge).
 - Often mistaken for pinfish or young sheepshead; the big dark spot near the tail is the giveaway [fwc_spottail].
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: inshore, nearshore.
-- SST °F: min 55 / opt 64-82 / max 88 (low confidence; estimate).
-- Depth ft: min 2 / opt 6-40 / max 92 (low).
-- Structure: rock, concrete, reef_modules, ledge, hardbottom_polygon, charted_rock_bottom, charted_hard_bottom, vessel, patch_reef.
-- Spawning months 11,12,1,2.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.7,0.7,0.8,0.9,0.9,0.9,0.9,0.9,1,1,0.9,0.8
-  - ECF 0.5,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.5
-  - SE 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - KEYS 0,0,0,0,0,0,0,0,0,0,0,0
-  - SW 0.5,0.5,0.6,0.6,0.6,0.5,0.5,0.5,0.6,0.6,0.6,0.5
-  - BIGBEND 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.5
-  - PAN 0.3,0.3,0.4,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.4
-- Regulatory: none flagged.
 
 ### Sources
 - [fwc_spottail] FWC species profile: spottail pinfish (Diplodus holbrookii). https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/. (agency; verified this round: yes)
@@ -103,15 +169,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.4 |
 
 NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 10/12 months; PAN: peak none; shown 8/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Mainly small animals without backbones. ([FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Shallow coastal water and bays with plants on the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
-- **Where by month:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.55, structure 0, front 0, chlorophyll 0, slope 0.
 

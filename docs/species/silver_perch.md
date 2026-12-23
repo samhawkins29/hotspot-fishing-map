@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
+
+### Where it is by month and area
+
+- May-Sep: Peak spawning in shallow, salty parts of bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/) A)
+- Jun-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE Oct-Apr; ECF Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+
+### Spawning
+
+- The app: May-Sep. Shallow, salty parts of bays and other inshore areas, peak May-September [fwc_silverperch]. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/) A)
+
+## What it's looking for
+
+### Food
+
+- Mostly grass shrimp, plus crabs and small fish. They feed mainly at night. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Creeks and bays over sand or mud, moving in and out with the tide. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/silver_perch.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Move in and out of creeks with the tide; feeding tied to high tide [scdnr_silverperch].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common in NE, BIGBEND and PAN; occasional in ECF and SW; rare in SE and KEYS (regional research tiers; estimate).
 - South Carolina creeks: arrive in April, peak in June, gone by December [scdnr_silverperch]; app seasons follow this pattern for north Florida (estimate).
 - Local name "yellowtail" in Jacksonville (regional research notes; not verified this round).
@@ -36,22 +120,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Small hooks with shrimp on the bottom near creeks, channels and docks; try night high tides (inference from [scdnr_silverperch]).
 - Often caught with croaker and seatrout in northern Gulf bays (regional notes; estimate).
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 50 / opt 64-86 / max 92 (low confidence).
-- Depth ft: min 1 / opt 3-20 / max 60 (low; estimate).
-- Structure: concrete, rock, obstruction (weight 0.05).
-- Spawning months 5-9.
-- Season weights (Jan-Dec; mixed):
-  - NE 0.4,0.4,0.6,0.8,1,1,1,1,1,0.9,0.7,0.5
-  - ECF 0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.4,0.3
-  - SE 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - SW 0.4,0.4,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.5,0.4
-  - BIGBEND 0.3,0.3,0.6,0.8,1,1,0.9,0.9,0.9,0.9,0.6,0.4
-  - PAN 0.3,0.3,0.6,0.8,1,1,0.9,0.9,0.9,0.9,0.6,0.4
-- Regulatory: not a prohibited species; not eligible for a state record [fwc_silverperch] (status only).
 
 ### Sources
 - [fwc_silverperch] Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Silver perch (Bairdiella chrysoura). https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/ (agency; verified this round: yes)
@@ -102,17 +170,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.6 | 0.4 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; ECF: peak none; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Mostly grass shrimp, plus crabs and small fish. They feed mainly at night. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Creeks and bays over sand or mud, moving in and out with the tide. ([SC DNR](https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf) B)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep: Peak spawning in shallow, salty parts of bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/silver-perch/) A)
-  - Jun, Jul: ECF: In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0.75, chlorophyll 0, slope 0.
 

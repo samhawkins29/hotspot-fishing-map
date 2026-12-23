@@ -2,6 +2,95 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Lives in burrows in soft mud, not on reefs; the map scores depth only. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+
+### Depth
+
+- The app: best in 490-950 ft, found in 250-1500 ft; PAN best in 680-1250 ft, found in 300-1600 ft; BIGBEND best in 680-1250 ft, found in 300-1600 ft. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A; [NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+- Tip: Daytime swords from about 1,500 ft; tilefish shallower. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-deep-water-fishing-for-swordfish-and-golden-tilefish/) A)
+- Tip, Sep. PAN: Deep-drop 800-1,100 ft off Destin for snowy grouper and tilefish. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) A)
+
+### Water temperature
+
+- Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+- all year. NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+- all year. SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
+- Tip, SE: Deep drop hard bottom in 800-900 ft. ([Capt. Dylan (Hog Squad Fishing)](https://www.youtube.com/watch?v=wOpeoz6uttI) C)
+- **Still missing:** PAN Jul-Mar.
+
+### Spawning
+
+- The app: Mar-Nov. Atlantic Mar-Nov, Gulf Jan-Jun; peak Apr-Jun. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+
+## What it's looking for
+
+### Food
+
+- Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
+- A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+
+### How to fish it
+
+- **Source not rated yet:** Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/tilefish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/golden_tilefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +111,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence. Gulf Stream intrusions may cause the rapid bottom warming (inference, unsourced).
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **ECF:** the Florida study area [able1993]. **NE / SE:** likely on similar slope mud (estimate).
 - **Gulf regions and KEYS:** present, but regional weights are estimates [current_values].
 
@@ -35,7 +124,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Find flat mud bottom in about 490-950 ft off east-central Florida. Avoid hard rock [able1993].
 - The map can't tell mud from rock, so depth is the main guide.
-
 
 ### Sources
 - [able1993] Able KW, Grimes CB, Jones RS, Twichell DC. 1993. Temporal and spatial variation in habitat characteristics of tilefish off the east coast of Florida. Bull Mar Sci 53:1013-1026. https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus (peer_reviewed; verified this round: no, verified in round 1)
@@ -87,20 +175,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
-- **Water temperature:**
-  - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-- **Look for:**
-  - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-  - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
-- **Where by month:**
-  - Apr, May, Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
-  - all year: NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-  - all year: SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

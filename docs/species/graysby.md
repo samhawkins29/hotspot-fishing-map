@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Coral heads with holes. (Randall 1967 C; Our 2016 A)
+- The app: Hides in holes in coral heads and ledges; spots on or right next to mapped reef score higher. ([FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
+
+### Depth
+
+- The app: best in 20-100 ft, found in 5-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/12) C; [Burton 2019](https://doi.org/10.3390/fishes4030036) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Mar-Aug. Not observed in Florida. A SE US age study assumed an April peak from Caribbean reports (burton2019_graysby); a Curacao study (cited in FishBase) puts spawning in summer, with sex change right after Aug-Sep spawning. Treat months as uncertain. ([Burton 2019](https://doi.org/10.3390/fishes4030036) A; [FishBase](https://fishbase.se/summary/12) C)
+
+## What it's looking for
+
+### Food
+
+- Small reef fish, about two thirds of the diet. (Randall 1967 C; Our 2016 A)
+- Small reef fish. They hunt at night. (Randall 1967 C; [FishBase](https://fishbase.se/summary/12) C)
+
+### Stays put or follows
+
+- The reef keeps producing. Survey divers find them on the same reefs again and again. (Randall 1967 C; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Coral heads and ledges with holes. They stay close to their hole by day. ([FishBase](https://fishbase.se/summary/12) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [FishBase](https://fishbase.se/summary/12) C, from outside the region, used for depth, structure, spawning, forage, guide wants, guide look: **not compared with our water yet.**
+- Randall 1967 C, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/graysby.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +111,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - The SE US age study sampled fish from North Carolina through SE Florida and the Keys, including the Dry Tortugas [burton2019_graysby].
 - Often sighted on FKNMS reef surveys [noaa_fknms_reeffish, not verified this round]. Present in SE Florida landings [sefcri_tm550, not verified this round].
 - Biscayne creel: a small but steady catch, 0.3-7.5 fish per 100 interviews per year [bnp_creel].
@@ -42,22 +129,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Drop small baits right into holes on coral heads and ledges (inference from its hiding habit).
 - Fish from deeper ledges may suffer barotrauma; use a descending device.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 64 / opt 74-86 / max 90 (estimate, low confidence).
-- Depth ft: min 5 / opt 20-100 / max 300 (medium).
-- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site.
-- Spawning months: 3, 4, 5, 6, 7, 8.
-- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
-  - NE 0,0,0,0,0,0,0,0,0,0,0,0
-  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
-  - SE 0.5,0.5,0.5,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.5
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
-  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
-- Regulatory: not prohibited (status only).
 
 ### Sources
 - [fishbase_graysby] FishBase species summary: Cephalopholis cruentata, Graysby. https://fishbase.se/summary/12 (academic_other; verified this round: yes)
@@ -111,17 +182,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Small reef fish. They hunt at night. (Randall 1967 C; [FishBase](https://fishbase.se/summary/12) C)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Coral heads and ledges with holes. They stay close to their hole by day. ([FishBase](https://fishbase.se/summary/12) C)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

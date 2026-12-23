@@ -35,7 +35,8 @@ material without burying the simple view a newcomer needs. See [docs/STANDARDS.m
    high-contrast mode too.
 8. **GitHub: use the `samhawkins29` account only** for commits, pushes and PRs on this repo.
 9. **Every change gets a [CHANGELOG.md](CHANGELOG.md) entry** (when, what, why) in the same PR.
-10. **Each fish has one knowledge file** in [docs/species/](docs/species/INDEX.md). Keep it current when its rules or what we know change.
+10. **Each fish has one knowledge file** in [docs/species/](docs/species/INDEX.md), with the same sections as every other fish and its gaps shown.
+    Keep it current when its rules or what we know change. See [docs/FISH-FILES.md](docs/FISH-FILES.md).
 
 Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 
@@ -46,6 +47,8 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/STANDARDS.md](docs/STANDARDS.md) | Every rule and preference the owner has set, and how to work in this repo |
 | [CHANGELOG.md](CHANGELOG.md) | Timeline of every change: when, what, why |
 | [docs/species/INDEX.md](docs/species/INDEX.md) | One file per fish: what we've learned, live values, changes and why, where the data is |
+| [docs/FISH-FILES.md](docs/FISH-FILES.md) | The shared sections of every fish file, where each is filled from, how to fill a gap |
+| [docs/species/GAPS.md](docs/species/GAPS.md) | Built: what is still missing, fish by fish |
 | [docs/HISTORY.md](docs/HISTORY.md) | The plan, what's in progress, known gaps |
 | [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
@@ -89,7 +92,7 @@ data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell)
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-premium.json (premium parts, sizes, brands) + rig-sizing.json (swivel/crimp charts from the Rig Book) + rig-knots.json (how-to-tie drawings from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), exact_reefs_2026_12/ (exact reef survey spots off east Florida, applied once), gulf_reef_2026_12/ (Gulf camera stations and reef fish depths, re-runnable), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_sources.py (source grades), build_fish_guide.py (source names and grades in the fish guide), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), fetch_outlook.py (NOAA wave model after day 5, CI), rtofs.py + fetch_ocean.py (NOAA ocean model: currents and sea height, CI), fetch_bottom_temp.py (bottom temperature, CI) + bottom_temp_2026_12/ (its checks, re-runnable), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), reef_survey_2026_12/ (reef fish depths checked against survey catches, re-runnable), food_web_2026_12/ (builds data/reef-survey.json), catch_records_2026_12/ (catches by month from longline logbooks and lagoon nets), old_grounds_1963/ + reef_fill_2026_12/ (build data/old-grounds.json and data/reef-fill.json), assessment_papers_2026_12/ (spawning months, re-runnable), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), exact_reefs_2026_12/ (exact reef survey spots off east Florida, applied once), gulf_reef_2026_12/ (Gulf camera stations and reef fish depths, re-runnable), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_sources.py (source grades), build_fish_guide.py (source names and grades in the fish guide), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py + fish_card.py (fish files) + check_fish_files.py (are they all alike and up to date), import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), fetch_outlook.py (NOAA wave model after day 5, CI), rtofs.py + fetch_ocean.py (NOAA ocean model: currents and sea height, CI), fetch_bottom_temp.py (bottom temperature, CI) + bottom_temp_2026_12/ (its checks, re-runnable), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), reef_survey_2026_12/ (reef fish depths checked against survey catches, re-runnable), food_web_2026_12/ (builds data/reef-survey.json), catch_records_2026_12/ (catches by month from longline logbooks and lagoon nets), old_grounds_1963/ + reef_fill_2026_12/ (build data/old-grounds.json and data/reef-fill.json), assessment_papers_2026_12/ (spawning months, re-runnable), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -126,6 +129,7 @@ node dev/tides-check.mjs                        # tide table, solunar and moon t
 python3 dev/outlook-check.py                     # long-range wind and seas job (if tools/fetch_outlook.py changed)
 node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files
+python3 -I tools/check_fish_files.py            # every fish file has the same sections and says what the data says
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
 python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # re-grade all tips (if either tips file changed)
 ```
@@ -135,7 +139,8 @@ python3 -I tools/grade_tips.py && python3 -I tools/check_community_tips.py   # r
   A new data file the app loads goes in `CORE_DATA` (sw.js) or `PACK_STATIC` (js/offline.js), or it won't work offline.
 - If a data source changes, update the credits in `terms.html` (section 8) and [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md).
 - If GPS or data handling changes, update the privacy section of `terms.html` and the same list in `privacy.html` (store listings link it), and the Data safety answers in docs/STORE.md.
-- If you changed a fish's rules, run `python3 -I tools/build_species_docs.py` and commit `docs/species/`. Put what you
+- If you changed anything about a fish (rules, fish guide, food web, tackle, tips, source grades), run `python3 -I tools/build_species_docs.py`
+  (`--cards` without project files), then `python3 -I tools/check_fish_files.py`, and commit `docs/species/`. Put what you
   learned (forum report, paper) in that fish's "What we've learned" or "Notes" section, and add a `MANUAL_CHANGES` note
   in the script for changes it can't see.
 - **Add an entry to [CHANGELOG.md](CHANGELOG.md) in the same PR**: when, what changed, and why. Every change, no exceptions.

@@ -2,6 +2,106 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Outer reef edges and patch reefs with current. (Brulé 2023 B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+
+### Depth
+
+- The app: best in 40-150 ft, found in 33-230 ft; KEYS best in 20-120 ft, found in 12-230 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
+
+### Water temperature
+
+- They spawn all year, most when the water is warmest. No temperature limit is known. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Dec. KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Oct. KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- May-Sep, Nov. KEYS: Survey divers saw them on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Survey divers saw them on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
+- **Still missing:** SE Dec-Apr; KEYS Jan-Apr.
+
+### Spawning
+
+- The app: all year. Year-round, peaking when the water is warmest. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+
+## What it's looking for
+
+### Food
+
+- Shrimp and drifting food, small fish now and then. (Brulé 2023 B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+- Small fish, shrimp, squid, snails and worms. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+
+### Stays put or follows
+
+- The reef keeps producing. The school hangs above the same reefs and comes up to a chum slick. (Brulé 2023 B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Tip: Free-line: 4000 spinner, 20-lb braid, 8 ft of 20-lb fluoro, 3/0 short-shank. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+
+### How to fish it
+
+- Tip, Oct. KEYS: Yellowtail: anchor up-current and chum a while before fishing. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
+- Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tip: Keep a steady chum slick: about one 7-lb box an hour. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- Tip, SE: Free-spool the bait at the same speed as the chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
+- Tip, KEYS: Feel line through your fingers; faster than current means a bite. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
+- Tip, KEYS: Flatline at the speed of the current. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
+- **Source not rated yet:** Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, SE: Vent undersized reef fish before release. ([Josh Jorgensen](https://www.youtube.com/watch?v=aT9Wt4ijra8) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowtail_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +124,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - They feed in the water column, so a small front weight was proposed [reef_weights_review]. There is no direct evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **KEYS / SE:** core, year-round (estimate [current_values]). December "big yellowtail on the reef edge" is an anecdotal report from an earlier round [snapper_jack_evidence].
 - **ECF:** occasional. **SW / BIGBEND / PAN / NE:** rare (estimate).
 
@@ -36,7 +136,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Fish the seaward reef edge and the sand next to it in about 40-150 ft, not the middle of the reef [noaa_yt]. This is a reasonable inference, not a tested rule.
-
 
 ### Sources
 - [noaa_yt] NOAA Fisheries. Species page: Yellowtail snapper. https://www.fisheries.noaa.gov/species/yellowtail-snapper (agency; verified this round: no, verified in round 1)
@@ -91,21 +190,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Small fish, shrimp, squid, snails and worms. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
-- **Water temperature:**
-  - They spawn all year, most when the water is warmest. No temperature limit is known. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
-- **Look for:**
-  - The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
-  - A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
-- **Where by month:**
-  - Dec: KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
-  - Oct: KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-  - May, Jun, Jul, Aug, Sep, Nov: KEYS: Survey divers saw them on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

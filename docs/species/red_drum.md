@@ -2,6 +2,117 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Often feeds around artificial reef modules, concrete rubble and bridge spans, rock piles and hard bottom, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+
+### Depth
+
+- The app: best in 1-30 ft, found in 0-90 ft. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+
+### Water temperature
+
+- Young fish live in about 47-92°F. Spawning starts as water falls from about 86°F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+- The app: surface water best at 60.8-84.2 °F, found at 48.2-92.3 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+
+### Where it is by month and area
+
+- Aug-Sep. NE, ECF: Peak spawning near inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+- Oct-Nov. NE: A captain starts at the inlet and works up the river, following shrimp and mullet. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Jan-Apr. NE: A captain rates April among the best months and the cold months strong too, in the river. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
+- Aug-Nov. SW: Big schools in the nearshore Gulf between Tampa Bay and Charlotte Harbor. ([FWC](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/) A)
+- Dec-Feb. BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+- Nov. PAN: A captain finds menhaden schools first to find big ones. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Dec-Jan. PAN: A captain catches them on the beach with large shrimp. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Oct-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- **Still missing:** NE May-Jul, Dec; ECF Mar-Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Nov; PAN Feb-Oct.
+
+### Spawning
+
+- The app: Aug-Nov. Nearshore Gulf between Tampa Bay and Charlotte Harbor (Aug-mid Nov, surface 'golden vortex'); Atlantic inlets and deep inside the Indian River Lagoon Jul-Oct. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Grass edges, oyster bars and dock pilings. Deeper channels in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- A captain looks for cleaner water over oyster shell, near mullet schools, on the incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Tip, Apr. PAN: Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Tip, Sep-Dec. NE: Fall bull reds: three-way rig on river drop-offs. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) B)
+- Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Tip, Jun-Jul. BIGBEND: Summer reds: cut pinfish on a 3/0 under the mangroves, no cork. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live or fresh shrimp, Blue crab (whole 4-5 in crab for bull reds), Fiddler crabs, Cut mullet or ladyfish. Lures: 1/8 oz gold weedless spoon, 1/4 oz D.O.A. shrimp, 1/4-3/8 oz jig with soft plastic, 3-5 in jerkbait (rigged weedless). ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+- Tip, Sep-Oct. NE: Weedless plastics of at least 1/4 oz for reds in the grass. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, NE: Cast past grass points with a 1/4-oz weedless spoon. ([Capt. John Eggers](https://www.floridasportsman.com/editorial/redfish-in-jacksonville/401787) C)
+
+### How to fish it
+
+- Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+- Tip, Oct-Nov. SW: Reds: oyster bars on low water, mangroves on high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- **Source not rated yet:** Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides. Loop knot on jigs, snap swivel on spoons. Bull reds: heavier tackle and a big circle hook in the surf and inlets. ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+
+### Best light, tide and moon
+
+- Tip, Oct. SW: In early October 24-30-inch redfish were eating live pilchards or shrimp on the flats near Pine Island during the first part of the incoming tide. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Tip, Oct-Nov. SW: Freeline or cork live bait near oyster bars on the lower tides and along the mangroves on the high tides. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, Sep-Dec. NE: Keep bull reds in the water and release fast. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) A)
+- Tip, Aug-Oct. NE: Land spawners in about 8 minutes and revive into the current. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/red-drum/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_drum.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -41,7 +152,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Hot or cold spells: work channel edges and holes next to flats [fwc_tampa].
 - Late summer-fall: passes and nearshore for big schooling adults (SW Gulf, Atlantic inlets) [fwc_rd_spawn; asmfc_rd]. Handle big spawners carefully.
-
 
 ### Sources
 - [asmfc_rd] ASMFC 2025. Atlantic Sciaenid Habitats: Red drum. https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf (agency; verified this round: no, verified 2026-12-17)
@@ -97,24 +207,6 @@ Sub-areas: Broward and Miami-Dade (SE): hidden (rare).
 | PAN | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 0.8 |
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Young fish live in about 47-92°F. Spawning starts as water falls from about 86°F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
-- **Look for:**
-  - Grass edges, oyster bars and dock pilings. Deeper channels in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-  - A captain looks for cleaner water over oyster shell, near mullet schools, on the incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
-- **Where by month:**
-  - Aug, Sep: NE, ECF: Peak spawning near inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
-  - Oct, Nov: NE: A captain starts at the inlet and works up the river, following shrimp and mullet. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-  - Jan, Feb, Mar, Apr: NE: A captain rates April among the best months and the cold months strong too, in the river. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
-  - Aug, Sep, Oct, Nov: SW: Big schools in the nearshore Gulf between Tampa Bay and Charlotte Harbor. ([FWC](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/) A)
-  - Jan, Feb, Dec: BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
-  - Nov: PAN: A captain finds menhaden schools first to find big ones. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-  - Jan, Dec: PAN: A captain catches them on the beach with large shrimp. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-  - Jan, Feb, Oct, Nov, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0.85, front 0.75, chlorophyll 0, slope 0.
 

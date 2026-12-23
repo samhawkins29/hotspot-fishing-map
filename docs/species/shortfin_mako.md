@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Gulf tags: about 70-75°F water in winter and spring, 82-84°F in summer. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+- The app: surface water best at 68-81 °F, found at 59-88 °F. ([Vaudo 2016](https://int-res.com/abstracts/meps/v547/p163-175) C; [Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Aug-Sep. SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+- **Still missing:** SE all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Bluefish, tunas, swordfish and squid. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice.
+
+### Bait and lures
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice.
+
+### How to fish it
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice.
+
+### Best light, tide and moon
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice.
+
+### Bigger fish
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters, and retention in federal waters is zero until further notice.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/shortfin_mako.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -23,11 +107,13 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Florida pattern: Gulf Stream edge off ECF and SE (unsourced, from the research agent's memory).
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Mainly winter-spring off NE, ECF and SE, and over the deep eastern Gulf (unsourced). Florida timing comes from memory; the tag data are from Texas-tagged fish [gibson2021].
 - Low summer weights follow the Gulf males leaving in summer and the SST range [gibson2021].
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Not in Florida; pupping grounds in the western North Atlantic are poorly known (unsourced).
 
 ### Forage
@@ -36,23 +122,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Not a target species. Encounters are most likely offshore in cooler months near the Gulf Stream edge (estimate).
 - If one is hooked, keep it in the water and release it [fwc2026sharks].
-
-### What the app uses (new entry this round): see and release, not a target
-- Show as "see and release, not a target". Do not rank it as a target species.
-- Group: offshore_pelagic. Zones: offshore.
-- SST °F: min 59 / opt 68-81 / max 88 (medium; optimum from [vaudo2016], lower edge lowered for Florida winter as an estimate).
-- Bottom depth ft: min 150 / opt 300-20,000 / max 25,000 (medium).
-- Structure: none.
-- Pupping: not in Florida.
-- Season weights (Jan-Dec; for encounter likelihood only):
-  - NE 0.4,0.5,0.5,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
-  - ECF 0.5,0.6,0.6,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
-  - SE 0.5,0.6,0.6,0.5,0.3,0.1,0.05,0.05,0.1,0.2,0.3,0.4
-  - KEYS 0.3,0.3,0.3,0.3,0.2,0.1,0.05,0.05,0.1,0.2,0.2,0.3
-  - SW 0.3,0.3,0.4,0.4,0.3,0.1,0.05,0.05,0.1,0.2,0.2,0.3
-  - BIGBEND 0.1,0.1,0.2,0.2,0.1,0.05,0.05,0.05,0.05,0.1,0.1,0.1
-  - PAN 0.3,0.3,0.4,0.4,0.3,0.1,0.05,0.05,0.1,0.2,0.2,0.3
-- Regulatory: PROHIBITED from harvest in Florida state waters; federal retention is zero "until further notice"; release in the water [fwc2026sharks; confirmed by backcheck2026].
 
 ### Sources
 - [gibson2021] Gibson KJ, Streich MK, Topping TS, Stunz GW. 2021. New insights into the seasonal movement patterns of shortfin mako sharks in the Gulf of Mexico. Front Mar Sci 8:623104. https://doi.org/10.3389/fmars.2021.623104. (peer_reviewed; verified this round: yes)
@@ -103,16 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.4 | 0.4 | 0.3 | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.3 |
 
 NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Bluefish, tunas, swordfish and squid. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
-- **Water temperature:**
-  - Gulf tags: about 70-75°F water in winter and spring, 82-84°F in summer. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
-- **Look for:** no good source found yet.
-- **Where by month:**
-  - Aug, Sep: SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

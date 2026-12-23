@@ -2,6 +2,104 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+
+### Depth
+
+- The app: best in 3-30 ft, found in 0-90 ft. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+
+### Water temperature
+
+- About 54-91°F. They spawn in 64-72°F water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- The app: surface water best at 57.2-82.4 °F, found at 46.4-91.4 °F. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+
+### Where it is by month and area
+
+- Feb-Mar: Peak spawning, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- Jan, Nov: Spawning season, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- Dec. NE: A club column fishes fresh shrimp, clams or crab on the bottom. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
+- Dec-Jan. PAN: A captain catches them on the beach with oysters or sand fleas. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- May-Jun. NE: A club column finds big ones in deep water at the rocks. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+- Apr. NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
+- Oct. SW: A captain catches 20-40 lb fish on cut crab. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Sep-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep, Dec; BIGBEND Apr-Oct, Dec; PAN Apr-Oct.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Oyster and shell bottom. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
+- A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Tip, Apr-May. NE: Big black drum: fish-finder rig, blue crab, 6/0-8/0 circle. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589))
+- Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+
+### How to fish it
+
+- **Source not rated yet:** Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, NE: Don't set a circle hook; keep the fight short and revive. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/black-drum/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/black_drum.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -40,7 +138,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Feb-Mar: deep inlet mouths, passes and channels near oyster country, in water around 64-72°F [asmfc_bd].
 - Rest of the year: oyster bars and shell or soft bottom in bays and lagoons.
-
 
 ### Sources
 - [asmfc_bd] ASMFC. Atlantic Sciaenid Habitats: Black drum. https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf (agency; verified this round: no, verified 2026-12-17)
@@ -91,24 +188,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
 
 NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 5/12 months; SW: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; BIGBEND: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; PAN: peak Jan, Feb, Mar, Dec; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - About 54-91°F. They spawn in 64-72°F water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
-- **Look for:**
-  - Oyster and shell bottom. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
-  - A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
-- **Where by month:**
-  - Feb, Mar: Peak spawning, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
-  - Jan, Nov: Spawning season, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
-  - Dec: NE: A club column fishes fresh shrimp, clams or crab on the bottom. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
-  - Jan, Dec: PAN: A captain catches them on the beach with oysters or sand fleas. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-  - May, Jun: NE: A club column finds big ones in deep water at the rocks. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
-  - Apr: NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
-  - Oct: SW: A captain catches 20-40 lb fish on cut crab. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-  - Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 

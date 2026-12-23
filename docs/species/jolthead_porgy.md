@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Lives over coral and hard bottom and the sand around it; spots near mapped reef score higher. ([FishBase](https://fishbase.org/summary/1221) C)
+
+### Depth
+
+- The app: best in 30-150 ft, found in 10-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.org/summary/1221) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Dec-Mar. SE, KEYS: Spawning season, with the peak in March. ([Burton 2017](https://doi.org/10.7717/peerj.3774) A)
+- May-Nov. SE, KEYS: A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** NE all year; ECF all year; SE Apr; KEYS Apr; SW all year; BIGBEND all year.
+
+### Spawning
+
+- The app: Dec-Mar. Atlantic Florida (Fort Pierce to the Keys): ripe females Dec-Mar, peak in March (burton2017). Spawning sites and Gulf timing not known. ([Burton 2017](https://doi.org/10.7717/peerj.3774) A; [FishBase](https://fishbase.org/summary/1221) C)
+
+## What it's looking for
+
+### Food
+
+- Sea urchins, crabs and snails. ([FishBase](https://fishbase.org/summary/1221) C)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Coral and hard bottom, more than open sand. ([FishBase](https://fishbase.org/summary/1221) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [FishBase](https://fishbase.org/summary/1221) C, from outside the region, used for depth, structure, spawning, forage, guide wants, guide look: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/jolthead_porgy.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +105,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Top-10 landed fish in Biscayne National Park (4.1%) and the most-caught porgy in south Florida [bnp_creel]; SE Florida landings rose in 1990-2000 [sefcri_tm550] (both from the regional research file, not re-read).
 - Occasional on NE/ECF reefs and in the SW and Big Bend; rare in the Panhandle (regional list, estimate).
 
@@ -35,22 +119,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Late winter on SE and Keys reefs may hold more and bigger fish (inference from [burton2017]).
 - Crab or urchin-type baits fit the diet; anglers mostly use squid or shrimp (inference).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 62 / opt 70-84 / max 88 (low confidence; estimate).
-- Depth ft: min 10 / opt 30-150 / max 400 (low).
-- Structure: coral_reef, patch_reef, ledge, hardbottom_polygon, rock, reef_modules, concrete, vessel, charted_hard_bottom, charted_coral_bottom.
-- Spawning months 12,1,2,3.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.3,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.3
-  - ECF 0.4,0.4,0.5,0.6,0.7,0.7,0.7,0.7,0.6,0.6,0.5,0.4
-  - SE 0.9,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9
-  - KEYS 0.9,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9
-  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
-  - BIGBEND 0.3,0.3,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.5,0.4,0.3
-  - PAN 0,0,0.05,0.1,0.15,0.2,0.2,0.2,0.15,0.1,0.05,0
-- Regulatory: none flagged.
 
 ### Sources
 - [burton2017] Burton ML, Potts JC, Page J, Poholek A. 2017. Age, growth, mortality and reproductive seasonality of jolthead porgy, Calamus bajonado, from Florida waters. PeerJ 5:e3774. https://doi.org/10.7717/peerj.3774. (peer_reviewed; verified this round: yes)
@@ -104,17 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0 |
 
 NE: peak none; shown 7/12 months; ECF: peak none; shown 9/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Sea urchins, crabs and snails. ([FishBase](https://fishbase.org/summary/1221) C)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Coral and hard bottom, more than open sand. ([FishBase](https://fishbase.org/summary/1221) C)
-- **Where by month:**
-  - Jan, Feb, Mar, Dec: SE, KEYS: Spawning season, with the peak in March. ([Burton 2017](https://doi.org/10.7717/peerj.3774) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE, KEYS: A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.55, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 1500-20000 ft, found in 330-25000 ft. ([NOAA](https://www.habitat.noaa.gov/application/efhinventory/docs/a10_hms_efh.pdf) B; [Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+
+### Water temperature
+
+- They spawn once the water is about 75°F and stay out of water above 86°F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- The app: surface water best at 71.6-80.6 °F, found at 64.4-86 °F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+- The app: Water color counts a little: edges between clear and green water often hold bait. ([NOAA](https://www.aoml.noaa.gov/phod/research/docs/PhOD_project_report2016_p24.pdf) C)
+
+### Where it is by month and area
+
+- Apr-Jun. SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- Jan-Mar. SE, KEYS: Passing through the Straits of Florida into the Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+- Mar-May. SW: Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+### Spawning
+
+- The app: Apr-Jun. Deep Gulf of Mexico beyond the 100 m (330 ft) isobath, inside the federal bluefin spawning HAPC that reaches east to 82 W; larvae also recorded in the Florida Straits. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- SW, BIGBEND, PAN: Deep Gulf water off the shelf, in the cooler eddies. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluefin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -25,7 +111,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Catch was higher in cold-core (negative sea-height) eddies and at moderate eddy energy (EKE ΔAICc 8.8) [teo_block2010]. An SST-gradient (front) term was dropped [backcheck].
 - Feeding habitat defined by chlorophyll fronts [druon2016; content not read].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE/KEYS: tagged fish generally enter the Gulf through the Straits of Florida in winter/early spring [muhling2011].
 - PAN: deep water beyond 330 ft within the HAPC [hmsefh2017]; in the Gulf winter to spring, spawning Apr-Jun [muhling2011].
 - SW/BIGBEND: the West Florida Shelf is shallow; the main spawning area is thought to be farther west on the slope (unverified, [teo2007]).
@@ -40,7 +126,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Florida encounters are mainly winter-spring, in deep Gulf water and the Straits [muhling2011].
 - **Regulatory:** HMS rules apply and restrict Gulf bluefin retention; release is likely. Check current federal rules.
-
 
 ### Sources
 - [muhling2011] Muhling BA, Lamkin JT, Quattro JM, Smith RH, Roberts MA, Roffer MA, Ramirez K. 2011. Collection of larval bluefin tuna outside documented western Atlantic spawning grounds. Bull Mar Sci 87(3):687-694. doi:10.5343/bms.2010.1101 (peer_reviewed; verified this round: yes)
@@ -95,18 +180,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0.3 | 0.3 | 0.3 | 0.3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - They spawn once the water is about 75°F and stay out of water above 86°F. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
-- **Look for:**
-  - SW, BIGBEND, PAN: Deep Gulf water off the shelf, in the cooler eddies. ([Teo 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/) A)
-- **Where by month:**
-  - Apr, May, Jun: SW, BIGBEND, PAN: Spawning far offshore in the deep Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
-  - Jan, Feb, Mar: SE, KEYS: Passing through the Straits of Florida into the Gulf. ([Muhling 2011](https://doi.org/10.5343/bms.2010.1101) A)
-  - Mar, Apr, May: SW: Longline boats far out in the Gulf had them on 5 to 8% of sets in these months, 0 to 4% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.95, structure 0, front 0.9, chlorophyll 0.4, slope 0.
 

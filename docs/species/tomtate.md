@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Live bottom, ledges and wrecks. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A; Our 2016 A)
+- The app: Schools over live bottom, ledges and reefs, and sometimes over nearby sand; spots near mapped structure score higher. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Froese](https://fishbase.se/summary/1128) C)
+
+### Depth
+
+- The app: best in 30-180 ft, found in 10-300 ft; NE best in 30-70 ft, found in 10-300 ft; ECF best in 30-70 ft, found in 10-300 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Froese](https://fishbase.se/summary/1128) C)
+
+### Water temperature
+
+- Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- The app: surface water best at 66-82 °F, found at 55-88 °F. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-May. NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Jun-Sep. NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Apr-Jul. Middle and outer shelf reefs at 50-175 ft. Sources differ on the start: mainly April-May off the Carolinas to Cape Canaveral (manooch1982), or May to July with none ready in April (Sedberry 2006). Gulf timing not studied here. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+
+## What it's looking for
+
+### Food
+
+- Small bottom animals from the sand. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A; Our 2016 A)
+- Small bottom animals from the sand. They shelter on the reef by day and feed over sand at night. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A)
+
+### Stays put or follows
+
+- The reef keeps producing. On the reef by day, over the sand at night. This is the bait most reef predators live on. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [Froese](https://fishbase.se/summary/1128) C, from outside the region, used for depth, season, structure, forage: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tomtate.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,7 +114,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Widespread and fairly even across the shallow part of the Carolinas-to-Florida trap survey; abundance below its long-term mean in 2024 [serfs_trends2025].
 - Most abundant Haemulon on Florida's east coast [fishbase_tomtate].
 - Gulf presence is from regional research notes; no Gulf study read this round.
@@ -43,22 +130,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Any live bottom in 30-180 ft should hold them; they are easy to catch on small hooks.
 - Useful as bait for grouper and snapper; scored as a catch in the app.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 55 / opt 66-82 / max 88 (low confidence).
-- Depth ft: min 10 / opt 30-180 / max 300 (medium).
-- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, coral_reef, charted_wreck, shipwreck, fish_haven.
-- Spawning months 3,4,5,6.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.6,0.6,0.7,0.8,0.9,1,1,1,0.9,0.9,0.8,0.6
-  - ECF 0.7,0.7,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.7
-  - SE 0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.6
-  - KEYS 0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.6
-  - SW 0.7,0.7,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.7
-  - BIGBEND 0.6,0.6,0.7,0.9,1,1,1,1,0.9,0.9,0.7,0.6
-  - PAN 0.5,0.5,0.6,0.8,0.9,1,1,1,0.9,0.8,0.6,0.5
-- Regulatory: none flagged (no FWC prohibited or catch-and-release status found; not checked on FWC pages this round).
 
 ### Sources
 - [manooch1982] Manooch CS III, Barans CA. 1982. Distribution, abundance, and age and growth of the tomtate, Haemulon aurolineatum, along the southeastern United States coast. Fishery Bulletin 80(1):1-19. https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf. (peer_reviewed; verified this round: yes)
@@ -113,18 +184,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.6 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.5 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Small bottom animals from the sand. They shelter on the reef by day and feed over sand at night. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A)
-- **Water temperature:**
-  - Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Look for:**
-  - Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
-- **Where by month:**
-  - Apr, May: NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - Jun, Jul, Aug, Sep: NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

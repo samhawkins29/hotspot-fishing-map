@@ -2,6 +2,128 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+
+### Depth
+
+- The app: best in 10-130 ft, found in 0-390 ft. (Jensen 2020 A; [Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+
+### Water temperature
+
+- Most Florida tag signals came at 68-86°F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- They leave shallow water in fall when it drops below 68°F. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- The app: surface water best at 68-84.2 °F, found at 64.4-90.5 °F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A; Jensen 2020 A; [Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks help a little because they gather bait. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- Jan-Feb. ECF: The peak for tagged fish off Canaveral. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- Mar-May. ECF: Captains' main run, once the water reaches about 69-70°F. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) A; [Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
+- Jun-Jul. ECF: A captain does best on wrecks in 30-60 ft. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
+- Aug. ECF: Tag signals rise when cold upwelling cools the water. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- Mar-May. SE: The peak for tagged fish from St. Lucie to Jupiter. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- Apr-May. NE: A captain starts about April 15. Another says it begins when the surface hits 68-69°F. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C; [Scott Jones](https://www.saltwatersportsman.com/year-round-florida-cobia/) B)
+- Nov-Dec. NE: A captain looks for a short run near the beaches when the water is around 68°F. ([Tony Eden](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
+- Jan-Feb. NE: A captain finds the ones that stay on structure in about 85-120 ft. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) B)
+- Dec-Mar. KEYS: Most Keys fish were tagged now. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Nov. KEYS: A captain anchors up-current of Gulf wrecks and chums. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Apr-May. KEYS: East-coast fish arrive. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
+- Nov-Dec. SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Apr-Sep. SW, BIGBEND, PAN: Most tagged Gulf fish were caught again now, with the peak in April. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- Tip, Feb-Mar. ECF: Cobia show when the surface reaches the upper 60s. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) A)
+- Tip, Mar-Apr. ECF: Spring cobia run starts at upper 60s to low 70s. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) A)
+- Tip, Jul-Aug. ECF: Summer upwelling can shut the bite; check bottom temps. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
+- Tip, Dec. NE: Jig cobia on deeper wrecks from early December. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
+- Tip, Sep-Nov. SW: In fall big snook and redfish work the offshore mullet run; permit show up, then cobia nearshore, and sharks are good in the 10,000 Islands at the same time. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
+- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Captains look for manta rays and check each one for cobia. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-sight-fishing-cobia-on-manta-rays-ft-chew-on-this/) A; [Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) A)
+- Wrecks too: a captain watches the surface over them at slack tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida Sportsman: The jig and switch for cobia](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296))
+- Tip, ECF: Live menhaden, croaker or mullet on a 6/0 circle. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
+- Tip, Mar. ECF: 7 ft medium rod, 40 lb braid, 50 lb leader, 8/0 circle; lead the fish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
+- Tip, Mar-Apr. ECF: Bucktail with a plastic eel or curly tail, retrieved fast. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
+- Tip, Mar-Apr. ECF: Fly: 11-12 weight, 6-8 ft of 60 lb mono. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida Sportsman: The jig and switch for cobia](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296))
+- Tip, Mar-Apr. ECF: Cobia baits: croaker, jumbo shrimp, pogy, blue crab, finger mullet. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) B)
+- Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Tip, Nov. NE: Drop a jigging spoon on wrecks for cobia. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
+- Tip, Mar. ECF: Bucktail with a whole squid; live bunker or pinfish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
+- Tip: No live well? Keep small baits and crabs in a bucket. ([Josh Jorgensen](https://www.tomrowlandpodcast.com/episodes/tom-rowland-podcast-blacktiph) C)
+
+### How to fish it
+
+- Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- Tip, Mar-May. ECF: Cast 10-20 yd ahead across a ray's nose; 5 yd off the wingtips. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
+- Tip, Mar-May. ECF: When the ray sounds, drop a bucktail, count five, sweep. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
+- Tip, Mar-Apr. ECF: Cast 10 ft to the side of a ray or turtle, never over it. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
+- **Source not rated yet:** Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida Sportsman: The jig and switch for cobia](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/cobia/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/cobia.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -23,7 +145,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Summer upwelling off Canaveral (Aug 2015 and 2016) cooled the water about 4-5 °F (2-3 °C), and detections **rose** during those events [perkinson2018].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - ECF (Canaveral): detections peak in late fall-winter (Jan-Feb), low in summer and early fall; fish move south in spring, return Jul-Aug, often absent Sep-Oct [perkinson2018].
 - SE (St Lucie/Jupiter): detections peak Mar-May [perkinson2018].
 - KEYS: 60% of tagging events Dec-Mar [perkinson2019]; east-coast fish arrive mostly Apr-early May [perkinson2018].
@@ -41,7 +163,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Time the east coast by region: Canaveral in winter, Jupiter in spring, Keys in Apr-May [perkinson2018].
 - In winter, try deeper offshore wrecks and reefs around 100 ft [jensen2020].
 - Summer upwelling on the east coast does not push cobia away; detections went up [perkinson2018].
-
 
 ### Sources
 - [perkinson2018] Perkinson M, Darden T, Denson MR, Brenkert K, Reyier E, Whittington J, Young J. 2018. Determining the stock boundary between South Atlantic and Gulf of Mexico managed stocks of cobia through the use of telemetry and population genetics. NOAA CRP final report; SEDAR58-RD22. https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics (agency; verified this round: yes)
@@ -100,30 +221,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 |
 
 NE: peak Jun; shown 7/12 months; ECF: peak Jan, Feb, Dec; shown 9/12 months; SE: peak Mar, Apr; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 7/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 5/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Most Florida tag signals came at 68-86°F. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-  - They leave shallow water in fall when it drops below 68°F. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
-- **Look for:**
-  - Captains look for manta rays and check each one for cobia. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-sight-fishing-cobia-on-manta-rays-ft-chew-on-this/) A; [Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) A)
-  - Wrecks too: a captain watches the surface over them at slack tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- **Where by month:**
-  - Jan, Feb: ECF: The peak for tagged fish off Canaveral. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-  - Mar, Apr, May: ECF: Captains' main run, once the water reaches about 69-70°F. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) A; [Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
-  - Jun, Jul: ECF: A captain does best on wrecks in 30-60 ft. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
-  - Aug: ECF: Tag signals rise when cold upwelling cools the water. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-  - Mar, Apr, May: SE: The peak for tagged fish from St. Lucie to Jupiter. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-  - Apr, May: NE: A captain starts about April 15. Another says it begins when the surface hits 68-69°F. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C; [Scott Jones](https://www.saltwatersportsman.com/year-round-florida-cobia/) B)
-  - Nov, Dec: NE: A captain looks for a short run near the beaches when the water is around 68°F. ([Tony Eden](https://www.saltwatersportsman.com/year-round-florida-cobia/) C)
-  - Jan, Feb: NE: A captain finds the ones that stay on structure in about 85-120 ft. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) B)
-  - Jan, Feb, Mar, Dec: KEYS: Most Keys fish were tagged now. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
-  - Nov: KEYS: A captain anchors up-current of Gulf wrecks and chums. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-  - Apr, May: KEYS: East-coast fish arrive. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
-  - Nov, Dec: SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
-  - Apr, May, Jun, Jul, Aug, Sep: SW, BIGBEND, PAN: Most tagged Gulf fish were caught again now, with the peak in April. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.9, structure 0.85, front 0.85, chlorophyll 0, slope 0.
 

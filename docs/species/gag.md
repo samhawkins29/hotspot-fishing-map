@@ -2,6 +2,110 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- High ledges, holes and wrecks with bait schools overhead. More hiding places beats more bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
+- The app: Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
+
+### Depth
+
+- The app: best in 60-250 ft, found in 10-400 ft; NE best in 80-220 ft, found in 30-400 ft; ECF best in 80-220 ft, found in 30-400 ft. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
+- Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Feb-Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
+- Nov-Jan. SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)
+- Sep-Oct. SW: A captain finds them past 100-120 ft until the water cools. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Tip, Dec. NE: December: snapper and grouper move onto the party grounds. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
+- Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+- Tip, Apr. NE: April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
+- Tip, May. NE: May is good grouper month. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) C)
+- **Still missing:** NE Apr-Jan; ECF Apr-Jan; SE Apr-Jan; KEYS Apr-Jan; SW Apr-Aug; BIGBEND Apr-Oct; PAN Apr-Oct.
+
+### Spawning
+
+- The app: Jan-Apr. Shelf edge deeper than 50 m: Madison-Swanson, the Edges, Steamboat Lumps and open areas off Panama City and Tampa Bay. Pre-spawning aggregations Nov-Feb; GCOOS shoulder Jan-Apr at > 40 m. FWRI saw active spawning from Feb 1 to Apr 18 at 230-330 ft (males were never caught shallower than 160 ft); in the Atlantic, SC DNR gives January-April, peak March-April, at 135-300 ft. ([USGS](https://pubs.usgs.gov/publication/70034342) B; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
+
+## What it's looking for
+
+### Food
+
+- Almost all fish. Sardines off west-central Florida, pinfish in the Panhandle and south Florida, sardines and cigar minnows off the Carolinas. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
+- Cover first. In an experiment on the Suwannee artificial reefs they picked shelter even though they grew slower for it. ([Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A)
+- Mostly fish: sardines, scad and other schooling bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A)
+
+### Stays put or follows
+
+- The reef keeps producing. In a Florida reef experiment gag picked better shelter over better food and stayed about 10 months. Some travel far later: about a quarter of fish caught again in one Atlantic study had gone over 100 nautical miles. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
+
+## What to look for
+
+### Signs to look for
+
+- Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
+- Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Tip, BIGBEND: Frozen squid on circle-hook fish finder rig. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- Tip, Aug-Sep. PAN: Gag: live bait on 6 ft+ of 100-lb leader. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Tip, Oct-Nov. PAN: Fall bottom fish: bonito strips and cut bait work; live not needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+
+### How to fish it
+
+- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- Tip, Aug-Sep. PAN: You have about 5 seconds before a gag holes up. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+- Tip, Jan. PAN: Winter: troll big diving plugs 100 ft back, bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+- **Source not rated yet:** Ledges, wrecks and rocky bottom; anchor so the bait sits on the structure. Live pinfish or sardines on a 5/0-9/0 circle with 80-100 lb leader. Lock the drag and turn the fish in the first seconds. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: Rig the descender before you drop in 50 ft or deeper. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: Never puncture a stomach sticking out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C)
+- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: About 1 lb of weight per 5 lb of fish; carry a vent tool too. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gag.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,7 +131,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No direct evidence for adults. Unsourced.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **BIGBEND / PAN / SW:** core. Video occurrence was 5-17% across surveys and rises with latitude [alvarez2020]. High residency, with no seasonal emigration [collins2017].
 - **NE / ECF:** Atlantic presence on mid-shelf ledges. Seasonal movement here is unsourced [grouper_evidence].
 - **SE / KEYS:** fewer fish (estimate [current_values]).
@@ -45,7 +149,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Fish continuous ledge and hard-bottom systems, not isolated small modules [bacheler2016].
 - Most of the year, the mid-shelf holds the fish [collins2017]. In late winter, the big spawners are on the shelf edge, much of it closed. Check current rules.
 - Gag caught deeper than about 82 ft (25 m) suffer much more barotrauma, so use descending devices [collins2017].
-
 
 ### Sources
 - [collins2017] Collins AB et al. 2017. Gag MARFIN final report, eastern Gulf (Gulf Council background doc 05aii). https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf (agency; verified this round: yes)
@@ -108,21 +211,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 3/12 months; KEYS: peak none; shown 5/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Cover first. In an experiment on the Suwannee artificial reefs they picked shelter even though they grew slower for it. ([Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A)
-  - Mostly fish: sardines, scad and other schooling bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Long ledges and unbroken hard bottom, more than small single reefs. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-  - Jacks chasing bait over the reef. Gag come up to feed when bait is pushed down on them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
-  - Tagged Gulf fish stayed on their reef, so a good ledge is worth going back to. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
-- **Where by month:**
-  - Feb, Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
-  - Jan, Nov, Dec: SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)
-  - Sep, Oct: SW: A captain finds them past 100-120 ft until the water cools. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.85, structure 0.9, front 0, chlorophyll 0, slope 0.
 

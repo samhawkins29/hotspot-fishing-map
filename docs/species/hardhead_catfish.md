@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Mostly over open mud and sand; piers and docks are not in this map. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/hardhead) B)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
+
+### Where it is by month and area
+
+- May-Sep: Spawning in shallow bays. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+- Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE Oct-Apr; ECF Nov-Apr; SE Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+
+### Spawning
+
+- The app: May-Sep. Shallow marine bays; males carry the eggs and young in their mouths [lasg_seacatfish]. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+
+## What it's looking for
+
+### Food
+
+- Almost anything: algae, worms, shrimp, crabs and small fish. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Murky water in bays and creeks. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Fish-finder (Carolina) rig. Rods: Inshore spinning. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### Bait and lures
+
+- Bait: Shrimp, Cut bait. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### How to fish it
+
+- Bites almost any natural bait on the bottom in murky water. To avoid them, fish lures or live bait off the bottom. Sharp, venomous spines: unhook with pliers and keep hands clear. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/hardhead_catfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found; they favor murky water [flmnh_hardhead].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common in NE, ECF, SW, BIGBEND and PAN; occasional in SE; rare in KEYS (regional research tiers).
 - Spring to fall in the shallows, deeper in winter (estimate from [lasg_seacatfish]).
 
@@ -36,23 +120,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Hard to avoid with bait on the bottom in warm months; lures and baits off the bottom cut the catch (inference).
 - Venom: dorsal and pectoral spines are sharp and venomous [lasg_seacatfish]; a stab causes severe pain and swelling, and the barbs make removal worse [tpwd_hardhead].
 - Edible (usually 1 lb or less) and called good table fare, but seldom eaten [lasg_seacatfish].
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 55 / opt 68-88 / max 95 (low confidence).
-- Depth ft: min 1 / opt 3-30 / max 120 (low; estimate).
-- Structure: concrete, rock (weight 0.05).
-- Spawning months 5-9.
-- Season weights (Jan-Dec; mixed):
-  - NE 0.3,0.3,0.5,0.8,1,1,1,1,1,0.9,0.6,0.4
-  - ECF 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.5
-  - SE 0.3,0.3,0.4,0.5,0.6,0.7,0.7,0.7,0.6,0.5,0.4,0.3
-  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - SW 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.6
-  - BIGBEND 0.3,0.3,0.5,0.8,1,1,1,1,1,0.8,0.5,0.3
-  - PAN 0.3,0.3,0.5,0.8,1,1,1,1,1,0.8,0.5,0.3
-- Release tip includes spine handling and first aid (hot water soak).
-- Regulatory: not a prohibited species (status only).
 
 ### Sources
 - [flmnh_hardhead] Florida Museum of Natural History. Florida Fishes Gallery: Hardhead catfish (Ariopsis felis). https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish (academic_other; verified this round: yes)
@@ -104,17 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Almost anything: algae, worms, shrimp, crabs and small fish. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Murky water in bays and creeks. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep: Spawning in shallow bays. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
-  - Jun, Jul, Aug, Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 

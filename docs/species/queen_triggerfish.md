@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 20-200 ft, found in 5-500 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. SE: Deeper reef: survey divers saw them on 11% of dives past 80 ft and 1% inside 40 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. KEYS: Scattered: survey divers saw them on 1-2% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** ECF all year; SE Dec-Apr; KEYS Dec-Apr.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Mostly sea urchins, then crabs. (Randall 1967 C)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Squid, Shrimp. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+
+### How to fish it
+
+- **Source not rated yet:** Anchor tight on the spot: being 20 ft off can mean no bites. Small strong hooks and small baits for small mouths. Use the lightest sinker that holds bottom so you feel the bite. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- Randall 1967 C, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
+- [Rivera 2019](https://doi.org/10.1002/tafs.10124) B, from the US Atlantic north of our area, used for spawning: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/queen_triggerfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Mainly KEYS and SE; some in ECF and SW; scarce in NE, BIGBEND and PAN, mostly in summer there (estimate).
 - Resident year-round in the south.
 
@@ -34,22 +119,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Reef edges and rubble where urchins and crabs live are the logical places to look (inference from [randall1967]). Small, tough baits fished near bottom suit this diet.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 66 / opt 72-86 / max 90 (estimate, low).
-- Depth ft: min 5 / opt 20-200 / max 500 (low).
-- Structure: coral_reef, patch_reef, hardbottom_polygon, rock, ledge, reef_modules.
-- Spawning months: none (unknown until the full text of [rivera2019] is read).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.05,0.05,0.05,0.1,0.15,0.2,0.2,0.2,0.2,0.1,0.05,0.05
-  - ECF 0.2,0.2,0.2,0.3,0.35,0.35,0.35,0.35,0.35,0.3,0.2,0.2
-  - SE 0.6 all months
-  - KEYS 0.8 all months
-  - SW 0.2,0.2,0.2,0.2,0.25,0.25,0.25,0.25,0.25,0.2,0.2,0.2
-  - BIGBEND 0.05,0.05,0.05,0.05,0.1,0.1,0.1,0.1,0.1,0.05,0.05,0.05
-  - PAN 0.05,0.05,0.05,0.05,0.1,0.1,0.1,0.1,0.1,0.05,0.05,0.05
-- Regulatory: none flagged in Florida. Under SEDAR 80 assessment for the US Caribbean (info only).
 
 ### Sources
 - [rivera2019] Rivera Hernández JM, Peña Alvarado N, Correa Vélez K, Nemeth R, Appeldoorn R, Shervette V. 2019. Queen triggerfish reproductive biology in U.S. Caribbean waters. Trans Am Fish Soc 148(1):134-147. https://doi.org/10.1002/tafs.10124. (peer_reviewed; verified this round: yes, abstract numbers)
@@ -99,16 +168,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 
 NE: not shown; ECF: peak none; shown 5/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Mostly sea urchins, then crabs. (Randall 1967 C)
-- **Water temperature:** no good source found yet.
-- **Look for:** no good source found yet.
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Deeper reef: survey divers saw them on 11% of dives past 80 ft and 1% inside 40 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Scattered: survey divers saw them on 1-2% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
 

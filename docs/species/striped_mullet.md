@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Sep-Feb. SW: Spawning season. Most are landed in late fall and winter. ([FWC](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf) A)
+- Oct-Nov. ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Jan-Mar. ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE all year; ECF Apr-Sep, Dec; SE all year; KEYS all year; SW Mar-Aug; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Algae and tiny bits off the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Young ones run far up tidal creeks. Grown fish leave in big schools to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/mullet/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/striped_mullet.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -36,7 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Fall-winter: passes, inlets and beaches as schools stage and leave [fwc_mullet2005; timing near fronts is an estimate].
 - For predator fishing, follow the mullet schools in fall.
-
 
 ### Sources
 - [fwc_mullet2005] FWC/FWRI 2005. The 2005 update of the stock assessment for striped mullet in Florida. https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf (agency; verified this round: no, verified 2026-12-17)
@@ -88,18 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 |
 
 NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Oct, Nov, Dec; shown 12/12 months; PAN: peak Oct, Nov, Dec; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Algae and tiny bits off the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Young ones run far up tidal creeks. Grown fish leave in big schools to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
-- **Where by month:**
-  - Jan, Feb, Sep, Oct, Nov, Dec: SW: Spawning season. Most are landed in late fall and winter. ([FWC](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf) A)
-  - Oct, Nov: ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
-  - Jan, Feb, Mar: ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/amberjack/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/banded_rudderfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +103,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence for adults. Juveniles use Sargassum and drifting objects [smithvaniz2002].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common on NE and ECF nearshore wrecks and around Gulf rigs and wrecks (unsourced). Less common in SE and KEYS (estimate).
 - Spring-summer peak in the north (estimate).
 
@@ -34,22 +116,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Wrecks and artificial reefs from about 50 to 250 ft in the north Florida warm season are the logical target (estimate).
 - ID caveat: juveniles look like small greater or lesser amberjack.
-
-### What the app uses (new entry this round)
-- Group: coastal_pelagic. Zones: nearshore, offshore.
-- SST °F: min 60 / opt 68-84 / max 88 (estimate, low).
-- Depth ft: min 20 / opt 50-250 / max 430 (low; [smithvaniz2002]).
-- Structure: vessel, charted_wreck, reef_modules, metal, obstruction, wellhead, ledge, hardbottom_polygon.
-- Spawning months: none (unknown).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.3,0.3,0.4,0.7,0.9,0.9,0.8,0.8,0.8,0.7,0.5,0.3
-  - ECF 0.4,0.4,0.5,0.7,0.8,0.8,0.7,0.7,0.7,0.7,0.5,0.4
-  - SE 0.4 all months
-  - KEYS 0.3 all months
-  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
-  - BIGBEND 0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.4,0.3
-  - PAN 0.3,0.3,0.4,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.4,0.3
-- Regulatory: no status flag. Part of the federal South Atlantic snapper-grouper complex; add the amberjack ID caveat.
 
 ### Sources
 - [smithvaniz2002] Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) The Living Marine Resources of the Western Central Atlantic, Vol 3. FAO, Rome. No URL. (agency; verified this round: no)
@@ -99,13 +165,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.4 | 0.3 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun; shown 9/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 9/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:** no good source found yet.
-- **Where by month:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

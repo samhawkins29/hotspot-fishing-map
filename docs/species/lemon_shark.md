@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Most tag signals from young sharks off Cape Canaveral came at 59-68°F. Below 59°F they moved south. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+- The app: surface water best at 59-84 °F, found at 54-88 °F. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Dec-Feb. ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+- Mar-Apr. ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
+- Dec-Feb. SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
+- **Still missing:** NE all year; ECF May-Nov; SE Mar-Nov; KEYS all year; SW all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bait and lures
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### How to fish it
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Best light, tide and moon
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bigger fish
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/lemon_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,12 +110,14 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - ECF: juveniles from late Nov to Feb-Apr; they leave between late Feb and early May, mainly cued by lengthening days, and return 9-16 Nov. Detected in Georgia May-Oct [reyier2014].
 - SE: adults overwinter near Jupiter, about 105 miles (170 km) south of Canaveral [reyier2014]; timing roughly Dec-Apr (unsourced).
 - KEYS: juvenile mangrove nurseries in the Keys and Florida Bay (unsourced).
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Spring (Apr-Jun) in mangrove nurseries (Keys, Florida Bay, Bahamas) (unsourced).
 
 ### Forage
@@ -38,23 +126,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Not a target species. Surf anglers on the Space Coast in winter should expect encounters, mostly at night [reyier2014].
 - If one is hooked, keep it in the water and release it without delay [fwc2026sharks].
-
-### What the app uses (new entry this round): see and release, not a target
-- Show as "see and release, not a target". Do not rank it as a target species.
-- Group: coastal_pelagic. Zones: inshore, nearshore.
-- SST °F: min 54 / opt 59-84 / max 88 (medium; lower bounds verified for juveniles [reyier2014], upper bound estimated).
-- Depth ft: min 2 / opt 3-30 / max 100 (medium).
-- Structure: charted_wreck, vessel, reef_modules, ledge (adults, Jupiter; low).
-- Cold rule: when SST < 59 °F, lower NE and ECF and shift weight to SE; departure at 53.6 °F [reyier2014].
-- Season weights (Jan-Dec; for encounter likelihood only):
-  - NE 0.05,0.05,0.2,0.5,0.6,0.6,0.6,0.6,0.5,0.4,0.2,0.05
-  - ECF 0.9,0.9,0.8,0.5,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.9
-  - SE 1,1,1,0.8,0.5,0.4,0.4,0.4,0.4,0.5,0.7,0.9
-  - KEYS 0.7 all months
-  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
-  - BIGBEND 0.05,0.05,0.1,0.2,0.3,0.3,0.3,0.3,0.3,0.2,0.1,0.05
-  - PAN 0.05,0.05,0.05,0.1,0.2,0.2,0.2,0.2,0.2,0.1,0.05,0.05
-- Regulatory: PROHIBITED from harvest in Florida state waters; keep in the water [fwc2026sharks; confirmed by backcheck2026].
 
 ### Sources
 - [reyier2014] Reyier EA, Franks BR, Chapman DD, Scheidt DM, Stolen ED, Gruber SH. 2014. Regional-scale migrations and habitat use of juvenile lemon sharks (Negaprion brevirostris) in the US South Atlantic. PLoS ONE 9:e88470. https://doi.org/10.1371/journal.pone.0088470. (peer_reviewed; verified this round: yes)
@@ -106,17 +177,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 |
 
 NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 9/12 months; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Most tag signals from young sharks off Cape Canaveral came at 59-68°F. Below 59°F they moved south. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
-- **Look for:** no good source found yet.
-- **Where by month:**
-  - Jan, Feb, Dec: ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
-  - Mar, Apr: ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
-  - Jan, Feb, Dec: SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Stays near reefs and wrecks but feeds on the sand and grass beside them; spots near mapped reef score higher. ([FishBase](https://www.fishbase.se/summary/1126) C)
+
+### Depth
+
+- The app: best in 15-90 ft, found in 5-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. KEYS: Past 40 ft: survey divers saw them on 4-6% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE all year; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Not known for Florida. Fish pair up to breed and lay pelagic eggs; length at first maturity about 12 in (fishbase_margate). ([FishBase](https://www.fishbase.se/summary/1126) C)
+
+## What it's looking for
+
+### Food
+
+- Worms, urchins and crabs dug out of the sand. ([FishBase](https://www.fishbase.se/summary/1126) C)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Reefs and wrecks with sand and grass beside them. ([FishBase](https://www.fishbase.se/summary/1126) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [FishBase](https://www.fishbase.se/summary/1126) C, from outside the region, used for season, structure, spawning, forage, guide wants, guide look: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/margate.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Range starts at the Florida Keys and runs south to Brazil [fishbase_margate].
 - The Biscayne creel survey lists a 'Margate' row that may lump species [bnp_creel].
 - Common in KEYS, occasional in SE, rare elsewhere (tiers are estimates).
@@ -36,22 +119,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Anchor where reef meets sand, chum, and fish bait on the bottom (estimate based on its sand-feeding habit).
 - Big fish run up to about 31 in (79 cm) and 15 lb (7.1 kg) [fishbase_margate]; heavier tackle than for other grunts helps.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 64 / opt 74-86 / max 90 (estimate, low confidence).
-- Depth ft: min 5 / opt 15-90 / max 200 (low).
-- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site.
-- Spawning months: unknown.
-- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
-  - NE 0,0,0,0,0,0,0,0,0,0,0,0
-  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
-  - SE 0.5,0.5,0.5,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.5
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
-  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
-- Regulatory: not prohibited (status only).
 
 ### Sources
 - [fishbase_margate] FishBase species summary: Haemulon album, White margate. https://www.fishbase.se/summary/1126 (academic_other; verified this round: yes)
@@ -101,16 +168,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Worms, urchins and crabs dug out of the sand. ([FishBase](https://www.fishbase.se/summary/1126) C)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Reefs and wrecks with sand and grass beside them. ([FishBase](https://www.fishbase.se/summary/1126) C)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 4-6% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.55, front 0, chlorophyll 0, slope 0.
 

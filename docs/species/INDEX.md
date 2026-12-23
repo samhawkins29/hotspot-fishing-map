@@ -6,6 +6,7 @@ The source-of-truth index for everything we know about each fish: what we've lea
 
 ## How these files work
 
+- **The first part of every file is the same for all fish**: why it's there, what it's looking for, what to look for, how to catch it. Every line has a graded source, and gaps are shown. It is built from `data/`; see [FISH-FILES.md](../FISH-FILES.md). **What is still missing, fish by fish: [GAPS.md](GAPS.md).**
 - **What we've learned** and **Notes** are hand-kept. Edit them when you learn something (forum report, paper, on-the-water result). Cite the source.
 - **Live values**, **Changes made** and **Where the data lives** are generated from the rules files. After any rules change run `python3 -I tools/build_species_docs.py` (with project files mounted at `/mnt/project-files` for the evidence lists) and commit the result with the change. Add fish-specific change notes to `MANUAL_CHANGES` in that script.
 - The rules files in `data/` are the source of truth for what the app does. These docs explain them.

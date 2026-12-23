@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+
+### Depth
+
+- The app: best in 20-200 ft, found in 3-490 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C)
+
+### Water temperature
+
+- Most plentiful at 75-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- The app: surface water best at 75.2-86 °F, found at 68-90.5 °F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- Jun-Aug. SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
+- **Still missing:** NE all year; ECF all year; SE Sep-May; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Apr-Nov. Off the shelf in water of 25 C or more, in several batches. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/little-tunny/) C)
+
+## What it's looking for
+
+### Food
+
+- Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Swift coastal current, temperature edges, upwelling and shoals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- Tip, Jul. PAN: Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B, from the US Atlantic north of our area, used for sst, season, structure, front, spawning, forage, guide wants, guide temp, guide look: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/little_tunny.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Favor swift coastal currents, thermal fronts and upwellings [iccatlta].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - No Florida-specific data. App estimates: SE/KEYS year-round 0.8; ECF year-round 0.6; NE Apr-Nov 0.6; SW Oct-May 0.7; BIGBEND Oct-May 0.5; PAN Sep-Nov 0.8.
 - Florida Straits age and growth work exists (Adams & Kerstetter 2014, cited in [iccatlta]).
 
@@ -34,7 +119,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Look for surface-feeding schools at temperature breaks, rips and shoals [iccatlta].
 - They often school with blackfin and skipjack [iccatblf].
-
 
 ### Sources
 - [iccatlta] ICCAT Manual 2.1.10.5 Little tunny. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf (agency; verified this round: no, read 2026-12-17)
@@ -88,17 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 | 0.5 |
 
 NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Mostly herrings and sardines, then squid. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
-- **Water temperature:**
-  - Most plentiful at 75-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
-- **Look for:**
-  - Swift coastal current, temperature edges, upwelling and shoals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B)
-- **Where by month:**
-  - Jun, Jul, Aug: SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.4, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 

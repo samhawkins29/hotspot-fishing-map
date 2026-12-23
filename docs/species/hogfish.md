@@ -2,6 +2,100 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Low reef and hard bottom with sand pockets, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+
+### Depth
+
+- The app: best in 15-120 ft, found in 0-250 ft; NE best in 50-130 ft, found in 20-250 ft; ECF best in 50-130 ft, found in 20-250 ft; BIGBEND best in 25-120 ft, found in 5-250 ft; SW best in 25-120 ft, found in 5-250 ft; PAN best in 25-120 ft, found in 5-250 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Mar-Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+- Sep-Oct. BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Oct. SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- May-Nov. KEYS: Past 40 ft: survey divers saw them on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Survey divers saw them on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip: Hogfish sit on sand next to reefs, digging for crustaceans. ([DownSouthDave, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- **Still missing:** NE May-Feb; ECF May-Feb; SE Dec-Feb; KEYS Dec-Feb; SW May-Sep, Nov-Feb; BIGBEND May-Aug, Nov-Feb; PAN May-Feb.
+
+### Spawning
+
+- The app: Nov-Jun. Peak Mar-Apr, late afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+
+## What it's looking for
+
+### Food
+
+- Clams, snails, crabs and urchins rooted out of the sand. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+- Clams, snails and crabs rooted out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+
+### Stays put or follows
+
+- The reef keeps producing. Feeds on sand patches in its home reef area. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
+- A captain catches them on live shrimp on a jig head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Jig head and shrimp (reef). Rods: Light spinning. ([Florida Sportsman: Hogfish on the hook](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597))
+- Tip, May. SW: Sarasota guides catch hogfish on a knocker or hog-ball rig with shrimp. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Fresh shrimp tails, Live shrimp, Small crabs. ([Florida Sportsman: Hogfish on the hook](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597))
+
+### How to fish it
+
+- Tip, KEYS: Keys hogfish are mostly speared on 40-50 ft reefs, rarely hooked. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- **Source not rated yet:** Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida Sportsman: Hogfish on the hook](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/hogfish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/hogfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +118,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **KEYS / SE / SW:** core. Weights are estimates [current_values].
 - **NE / ECF:** a separate East Florida and Georgia stock on offshore ledges (SEDAR 37 stock split, from memory) [sedar37].
 - **BIGBEND / PAN:** present on Gulf hard bottom (estimate).
@@ -38,7 +132,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Look for wide, flat live bottom and the sand around it, not tall wrecks [bacheler2016].
 - Bigger fish are on deeper offshore hard bottom [fwc_hog].
-
 
 ### Sources
 - [fwc_hog] FWC. Species profile: Hogfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/ (agency; verified this round: no, round 1)
@@ -99,21 +192,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Clams, snails and crabs rooted out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-  - A captain catches them on live shrimp on a jig head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- **Where by month:**
-  - Mar, Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-  - Sep, Oct: BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-  - Oct: SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

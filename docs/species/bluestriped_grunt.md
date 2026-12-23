@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Holds in small groups on patch reefs, rocky bottom and reef drop-offs next to grass; spots near mapped reef score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
+
+### Depth
+
+- The app: best in 8-50 ft, found in 3-100 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Nov. SE, KEYS: The shallowest reefs: survey divers saw them on 39-48% of dives inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Jan-Apr. Caribbean reports Jan-Apr; spawning behavior is poorly known (flmnh_bluestriped). Florida timing not studied. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
+
+## What it's looking for
+
+### Food
+
+- Crabs, shrimp, small clams and small fish, taken in grass and mangroves. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Coral and rock near drop-offs, with grass close by. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluestriped_grunt.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +105,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - #9 fish landed in the Biscayne National Park creel survey, 1976-1991: 10,692 fish, 4.1% of landings; another 4,546 released [bnp_creel].
 - Present in SE Florida reef landings, though declining [sefcri_tm550, not verified this round].
 - Common in SE and KEYS year-round. Rare in NE, ECF, SW, BIGBEND and PAN (range reaches South Carolina and the Gulf, but few are caught) [flmnh_bluestriped; tiers are estimates].
@@ -38,22 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Shallow patch reefs with grass around them are the core spot. Bridge and channel fishing also works (estimate).
 - Fish small baits on the bottom near structure; evenings are worth trying, as grunts feed at night (inference from related grunts).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: inshore, nearshore, offshore.
-- SST °F: min 64 / opt 74-86 / max 90 (estimate, low confidence).
-- Depth ft: min 3 / opt 8-50 / max 100 (medium).
-- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck.
-- Spawning months: 1, 2, 3, 4.
-- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
-  - NE 0,0,0,0,0,0,0,0,0,0,0,0
-  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
-  - SE 0.8,0.8,0.8,0.9,1,1,1,1,1,0.9,0.9,0.8
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
-  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
-- Regulatory: not prohibited (status only).
 
 ### Sources
 - [flmnh_bluestriped] Florida Museum of Natural History, Discover Fishes: Bluestriped grunt (Haemulon sciurus) species profile. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus (academic_other; verified this round: yes)
@@ -105,16 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Crabs, shrimp, small clams and small fish, taken in grass and mangroves. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Coral and rock near drop-offs, with grass close by. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-sciurus) B)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE, KEYS: The shallowest reefs: survey divers saw them on 39-48% of dives inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

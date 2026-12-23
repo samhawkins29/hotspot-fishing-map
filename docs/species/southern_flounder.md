@@ -2,6 +2,102 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
+
+### Depth
+
+- The app: best in 2-30 ft, found in 0-230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+
+### Where it is by month and area
+
+- Oct-Nov. NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Dec-Jan. NE: Offshore to spawn. Tagged fish were at about 50-100 ft. ([White 2020](https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open) B)
+- Mar. NE: A club column says the spring run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
+- Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- Nov-Feb. PAN: Offshore to spawn. A captain checks the sand beside wrecks 1-3 miles out. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Oct-Nov. SW, BIGBEND: The run out to the Gulf, mostly mid-October to mid-November and often after cold fronts. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- **Still missing:** NE Feb, Apr-Sep; ECF Dec-Sep; SW Dec-Sep; BIGBEND Dec-Sep; PAN Mar-Oct.
+
+### Spawning
+
+- The app: Oct-Jan. Offshore Gulf and Atlantic at 15 to >70 m; mass migration out of the bays mid-Oct to mid-Nov, often after cold fronts. South Atlantic tags (2020-22): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), no long southward run. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
+- A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Tip, Nov-Feb. PAN: Flounder: bull minnow, 18-in 20-lb leader, 2 oz, 2/0 Kahle. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684))
+- Tip, Oct-Nov. ECF: Cast-net finger mullet for wreck flounder. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+
+### How to fish it
+
+- Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+- Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Tip, Oct-Nov. ECF: Open the bail on a bite, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- **Source not rated yet:** Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684))
+
+### Best light, tide and moon
+
+- Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/flounder/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/southern_flounder.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -40,13 +136,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Mid-Oct to Dec: passes, inlets and lower-estuary channels, especially in the days after a cold front [gcoos_sf; timing after fronts is an estimate].
 - Spring-summer: soft-bottom edges of grass flats in bays [fwc_duval].
 
-
-### Sources
-- [gcoos_sf] GCOOS. Species profile: Southern flounder. https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/ (academic_other; verified this round: no, verified 2026-12-17)
-- [fwc_duval] FWC. Nassau/Duval boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html (agency; verified this round: no)
-- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
-- [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
-
 ### Northeast Florida (Jacksonville), researched 2026-12-19
 - **When they leave:** NC tags: ~80% left the estuary mid-Oct to mid-Nov in 7-10 day pulses. 2020-22 South Atlantic satellite tags (NCDMF with SC DNR and GA DNR): offshore Nov-Jan, mid-shelf 15-30 m (50-100 ft), straight offshore, no long run south [ncdmf_flounder_tags2024; ncsg_flounder_winter]. NE Florida: mostly Nov to mid-Dec; a Jax captain reported fish "moving straight east in the river" on 13 Dec 2019. Trigger: sharp water temperature drops (Texas: ~23 to 14°C) [gilbert1986; steffen2023]. Moon: no evidence.
 - **Winter:** most adults offshore Jan-Feb. A few stay in deep creek holes, channels and at the jetties ("the occasional flounder": GA DNR, Jax and St Augustine guides). Flounder on the Jax reefs in winter: **not confirmed** by any local report; SC divers report flounder at ~100 ft in Dec-Jan.
@@ -55,6 +144,12 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - **How (3+ sources):** mud minnows, finger mullet or shrimp; 1/4-3/8 oz jig head (up to 1 oz in current) with 3-5 in white or chartreuse plastic, dragged slowly with pauses; Carolina rig with short fluorocarbon leader; where rocks or pilings meet sand; wait a few seconds before the hookset; end of the falling tide into the start of the incoming.
 - **Rules pointer:** FWC has a fall flounder harvest closure; the app only points to FWC.
 Evidence: project files `hotspots/jax-inshore-2026-12-19/` (flounder_ne.md, backcheck.md).
+
+### Sources
+- [gcoos_sf] GCOOS. Species profile: Southern flounder. https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/ (academic_other; verified this round: no, verified 2026-12-17)
+- [fwc_duval] FWC. Nassau/Duval boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html (agency; verified this round: no)
+- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
+- [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
 
 ## Notes
 
@@ -102,21 +197,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 0.6 |
 
 NE: peak Apr, Oct, Nov; shown 12/12 months; ECF: peak Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Oct, Nov; shown 12/12 months; BIGBEND: peak Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Sand, mud and silt, in salt, brackish and even river water. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
-  - A captain fishes docks and small creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
-- **Where by month:**
-  - Oct, Nov: NE: A captain's fall run, set off by rain and cooling water. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-  - Jan, Dec: NE: Offshore to spawn. Tagged fish were at about 50-100 ft. ([White 2020](https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open) B)
-  - Mar: NE: A club column says the spring run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-  - Oct, Nov: ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
-  - Jan, Feb, Nov, Dec: PAN: Offshore to spawn. A captain checks the sand beside wrecks 1-3 miles out. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
-  - Oct, Nov: SW, BIGBEND: The run out to the Gulf, mostly mid-October to mid-November and often after cold fronts. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.85, front 0.7, chlorophyll 0, slope 0.
 

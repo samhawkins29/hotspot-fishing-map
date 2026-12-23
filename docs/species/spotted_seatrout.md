@@ -2,6 +2,113 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 2-8 ft, found in 0-30 ft. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/) C)
+
+### Water temperature
+
+- Below 50°F they move to deep channels. Long cold snaps kill them (Carolina data). ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+- The app: surface water best at 64.4-82.4 °F, found at 50-91.4 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Nov. NE: A captain works creek mouths on the ICW. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Jun. NE: A captain throws topwater around docks and seawalls at first light. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+- Jan-Feb. ECF: A captain works a shrimp lure slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
+- Nov-Dec. SW: A captain finds them over grass in 2-4 ft, better as the water cools into the 60s°F. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Mar-Oct. SW, KEYS: Spawning season, in the lower bays or just outside inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+- Dec-Feb. BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+- Mar-Apr. BIGBEND: A captain's winter trough pattern still holds. ([Capt. Matt (Georgia Outdoor News)](https://www.youtube.com/watch?v=pxPh0xUlJPQ) C)
+- Jul-Nov. ECF: In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- **Still missing:** NE Jul-Oct, Dec-May; ECF Mar-Jun, Dec; SE all year; KEYS Nov-Feb; SW Jan-Feb; BIGBEND May-Nov; PAN all year.
+
+### Spawning
+
+- The app: Mar-Oct. Lower estuary or just outside inlets; Florida Bay Mar-Oct, SW/west-central from Mar-Apr, northern IRL from Apr-May. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/) C)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Seagrass, above all. Also sand and mud. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+- Deeper water in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- A captain targets big ones at first light, at sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Popping cork rig, Jig head and soft plastic, Topwater plug. Rods: Inshore spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Tip, Sep-Nov. BIGBEND: Popping cork with jig 18-24 in under it. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Tip, Jul-Nov. BIGBEND: Trout: 1/8-oz jighead, 18-24 in leader, outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, May-Jun, Aug. BIGBEND: Summer trout move to 8-10 ft: MirrOlure Lil John on 1/8-oz red head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: 1/4 oz jig with paddle tail, Suspending twitch baits ("twitch, twitch, pause"), Topwater at sunrise. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Tip, Dec. NE: Black drum: fresh shrimp, cut clams or blue crab chunks fished on the bottom. Trout: popping corks, topwater or artificials. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
+- Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
+- Tip, Mar-Apr. NE: Spring inshore: shrimp is the bait. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
+
+### How to fish it
+
+- Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
+- Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
+- Tip, Oct-Nov. SW: Reel a hooked trout slowly to pull in a second fish. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Tip, Jun. NE: An hour after sunrise, go deeper with a jerkbait or big plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+- **Source not rated yet:** Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down. Spring: big trout on spartina edges and oyster bars at a sunrise high tide. Summer: lighted docks at night, shrimp under a float. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Best light, tide and moon
+
+- Tip, Jun. NE: An hour after sunrise, go deeper with a jerkbait or big plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/spotted-seatrout/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/spotted_seatrout.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -41,14 +148,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Spring-summer evenings near inlets and lower-estuary grass during spawning months.
 - Fish caught in one bay mostly stay there, so local knowledge carries over year to year [asmfc_sst].
 
-
-### Sources
-- [asmfc_sst] ASMFC 2025. Atlantic Sciaenid Habitats: Spotted seatrout. https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf (agency; verified this round: no, verified 2026-12-17)
-- [fwc_sst] FWC species profile: spotted seatrout. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/ (agency; verified this round: no)
-- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
-- [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, citation only)
-- [iversen1962] Iversen ES, Tabb DC 1962. Subpopulations based on growth and tagging studies of spotted seatrout in Florida. Copeia 1962. (peer_reviewed; verified this round: no, from memory)
-
 ### Northeast Florida (Jacksonville), researched 2026-12-19
 - **No seagrass:** FWC's seagrass mapping (SIMM) stops at the northern Indian River Lagoon; FL DEP's Northeast aquatic preserves list salt marsh, oyster beds, mud flats and deep creek holes, not seagrass [fwc_simm1; fldep_ne_seacar]. The app's inshore data has zero mapped seagrass cells from Matanzas to the St Marys.
 - **Habitat instead (3+ magazine/guide sources):** spartina edges with oyster clumps, ledges and holes at creek mouths, creek bends, docks (lighted at night in summer), bridges, seawalls, ICW drop-offs.
@@ -57,6 +156,13 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - **How (3+ sources):** live shrimp under a float or popping cork (a top local winter method); jig and soft plastic fished slowly; suspending plugs twitch-twitch-pause in cold water; falling/low tide pulls fish into creek-mouth holes, high/incoming puts them on shallow edges.
 - **Spots (1-2 sources each):** Clapboard/Sisters Creek and Mill Cove/Chicopit Bay, ICW drop-offs, creek bends off the St Johns, downtown docks, 14th St bridge channel (Amelia), Fort George, creeks around Matanzas and St Augustine.
 Evidence: project files `hotspots/jax-inshore-2026-12-19/` (seatrout_ne.md, backcheck.md).
+
+### Sources
+- [asmfc_sst] ASMFC 2025. Atlantic Sciaenid Habitats: Spotted seatrout. https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf (agency; verified this round: no, verified 2026-12-17)
+- [fwc_sst] FWC species profile: spotted seatrout. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spotted-seatrout/ (agency; verified this round: no)
+- [fwc_tampa] FWC. Tampa Bay boating and angling guide, sport fish page. https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html (agency; verified this round: no)
+- [blewett2014] Blewett DA, Stevens PW 2014. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes, citation only)
+- [iversen1962] Iversen ES, Tabb DC 1962. Subpopulations based on growth and tagging studies of spotted seatrout in Florida. Copeia 1962. (peer_reviewed; verified this round: no, from memory)
 
 ## Notes
 
@@ -104,25 +210,6 @@ Sub-areas: Martin and Palm Beach (SE): common; Broward and Miami-Dade (SE): hidd
 | PAN | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Below 50°F they move to deep channels. Long cold snaps kill them (Carolina data). ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
-- **Look for:**
-  - Seagrass, above all. Also sand and mud. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
-  - Deeper water in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-  - A captain targets big ones at first light, at sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
-- **Where by month:**
-  - Nov: NE: A captain works creek mouths on the ICW. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
-  - Jun: NE: A captain throws topwater around docks and seawalls at first light. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
-  - Jan, Feb: ECF: A captain works a shrimp lure slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
-  - Nov, Dec: SW: A captain finds them over grass in 2-4 ft, better as the water cools into the 60s°F. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-  - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct: SW, KEYS: Spawning season, in the lower bays or just outside inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
-  - Jan, Feb, Dec: BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
-  - Mar, Apr: BIGBEND: A captain's winter trough pattern still holds. ([Capt. Matt (Georgia Outdoor News)](https://www.youtube.com/watch?v=pxPh0xUlJPQ) C)
-  - Jul, Aug, Sep, Oct, Nov: ECF: In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/sand_seatrout.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -20,7 +102,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Gulf coast: SW, BIGBEND and PAN; rare on the Atlantic side except the far south (unsourced).
 - On the Atlantic side (NE, ECF), similar fish are mostly weakfish or silver seatrout, which the app already covers under weakfish.
 - Spring and fall peaks (estimate).
@@ -34,22 +116,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Fish channel edges and deep holes in Gulf bays, especially in cooler months when fish drop deeper (unsourced).
 - Silver seatrout (C. nothus) live farther out on the shelf, about 33-300 ft (10-90 m), on both coasts. They are folded into this entry as a note rather than given their own (unsourced).
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 54 / opt 64-86 / max 91 (estimate, low).
-- Depth ft: min 3 / opt 8-40 / max 70 (low).
-- Structure: none (channel edges and mud bottom).
-- Spawning months 3-9 (low).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.05 all months
-  - ECF 0.05 all months
-  - SE 0.05 all months
-  - KEYS 0.1 all months
-  - SW 0.7,0.7,0.8,0.9,0.9,0.8,0.7,0.7,0.8,0.9,0.9,0.8
-  - BIGBEND 0.6,0.6,0.7,0.9,1,0.9,0.8,0.8,0.9,1,0.9,0.7
-  - PAN 0.6,0.6,0.7,0.9,1,0.9,0.8,0.8,0.9,1,0.9,0.7
-- Regulatory: none flagged.
 
 ### Sources
 - [ncei_sandseatrout] NOAA Gulf of Mexico Data Atlas plate: Sand seatrout. https://ncei.noaa.gov/waf/data-atlas-waf/products/originalAtlas/lmrPlates/SandSeatrout-3_43.pdf. (agency; verified this round: no)
@@ -100,13 +166,6 @@ Local name in the list: NE: "White trout (sand seatrout)"; ECF: "White trout (sa
 | PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.7 |
 
 NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak Mar, Apr, May, Jun, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:** no good source found yet.
-- **Where by month:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

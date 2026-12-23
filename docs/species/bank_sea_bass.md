@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Low rubble and shell bottom. (Sheridan 2008 A; Our 2016 A)
+- The app: Holds on hard bottom and high-relief ledges; spots near mapped structure score higher. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+
+### Depth
+
+- The app: best in 60-160 ft, found in 30-500 ft; ECF best in 80-180 ft, found in 30-500 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Feb-Apr. NE, ECF: Peak spawning, about 90-185 ft off South Carolina. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+- May-Sep. NE, ECF: Past 70 ft: survey traps caught them on 3-12% of sets there and none shallower. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Still missing:** NE Oct-Jan; ECF Oct-Jan; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Jan-Apr, Oct-Nov. Peak February to April at 90-185 ft off South Carolina, some from October (Sedberry 2006). Florida timing not studied. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+
+## What it's looking for
+
+### Food
+
+- Two thirds crabs. (Sheridan 2008 A; Our 2016 A)
+- Crabs, shrimp, brittle stars, scallops and small fish. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+
+### Stays put or follows
+
+- The reef keeps producing. Survey traps catch them on the same bottom year after year. (Sheridan 2008 A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Hard bottom and high relief, about 50-500 ft. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida or the southeast.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bank_sea_bass.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +110,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Fairly even in shallow water of the SE US trap survey, less often in the far south; abundance well below its long-term mean (0.22 of mean in 2024) [serfs_trends2025].
 
 ### Spawning
@@ -36,22 +122,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Treat like a small black sea bass: ledges and rock.
 - Numbers are low compared with the past, so expect fewer than older reports suggest.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 54 / opt 62-80 / max 86 (low confidence).
-- Depth ft: min 30 / opt 60-160 / max 500 (medium).
-- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven.
-- Spawning months 1,2,3,4.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.8,0.8,0.9,1,1,1,0.9,0.9,0.9,0.9,0.9,0.8
-  - ECF 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.5
-  - SE 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - KEYS 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - SW 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.5
-  - BIGBEND 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.5
-  - PAN 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.6,0.5
-- Regulatory: none flagged; SAFMC says no federal management measures.
 
 ### Sources
 - [safmc_banksb] South Atlantic Fishery Management Council. Species page: Sea Bass, Bank. https://safmc.net/species/sea-bass-bank/. (agency; verified this round: yes)
@@ -103,17 +173,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Wants:**
-  - Crabs, shrimp, brittle stars, scallops and small fish. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
-  - Hard bottom and high relief, about 50-500 ft. ([South Atlantic Council](https://safmc.net/species/sea-bass-bank/) B)
-- **Where by month:**
-  - Feb, Mar, Apr: NE, ECF: Peak spawning, about 90-185 ft off South Carolina. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-  - May, Jun, Jul, Aug, Sep: NE, ECF: Past 70 ft: survey traps caught them on 3-12% of sets there and none shallower. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

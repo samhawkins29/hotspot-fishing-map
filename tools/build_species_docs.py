@@ -3,7 +3,9 @@
 
 One markdown file per species plus docs/species/INDEX.md.
 
-Each species file has two kinds of content:
+Each species file has three kinds of content:
+  * The card, between <!-- card:start --> and <!-- card:end -->: the same sections for every fish, with graded sources, gaps shown
+    (tools/fish_card.py, docs/FISH-FILES.md). docs/species/GAPS.md lists every gap.
   * Hand-kept sections (what we've learned, notes). Written once from the science summary in project files,
     then edited by hand. The script never overwrites them.
   * Generated sections between <!-- live:start --> and <!-- live:end -->: the values the app uses right now
@@ -13,10 +15,14 @@ Each species file has two kinds of content:
 Usage:
   python3 -I tools/build_species_docs.py [--project-files /mnt/project-files] [--repo .]
 
-The project-files folder (the project's shared folder) is required: the audit table, science summaries,
+  python3 -I tools/build_species_docs.py --cards     # only the cards and GAPS.md; needs nothing outside the repo
+  python3 -I tools/check_fish_files.py               # are all files alike and up to date?
+
+For a full run, the project-files folder (the project's shared folder) is required: the audit table, science summaries,
 trolling library and evidence lists come from there.
 """
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -332,25 +338,47 @@ def caught_lines(sid, ctx):
     return L + [""]
 
 
-def guide_lines(sid, ctx):
-    """The sourced guide (data/fish-guide.json), and which scored values still have no source."""
-    guide, trust = ctx["guide"], ctx["trust"].get(sid, {})
-    fish, names = guide["fish"].get(sid, {}), guide["sources"]
-    cite = lambda e: " (" + "; ".join(f"[{names[s]['label']}]({names[s]['url']}) {names[s]['grade']}" if names[s].get("url") else f"{names[s]['label']} {names[s]['grade']}" for s in e["src"]) + ")"
-    L = ["### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)", ""]
-    for part, label in [("wants", "Wants"), ("temp", "Water temperature"), ("look", "Look for"), ("year", "Where by month")]:
-        rows = fish.get(part)
-        if not rows:
-            L.append(f"- **{label}:** no good source found yet.")
-            continue
-        L.append(f"- **{label}:**")
-        for e in rows:
-            when = f"{months_str(e['months'])}: " if e.get("months") else ""
-            where = f"{', '.join(e['regions'])}: " if e.get("regions") else ""
-            L.append(f"  - {when}{where}{e['text']}{cite(e)}")
-    if trust:
-        L += ["", "**How far each scored value is backed by a source (0 to 1, 0 = none):** " + ", ".join(f"{k} {v}" for k, v in trust.items()) + "."]
-    return L + [""]
+def fish_card():
+    """tools/fish_card.py. python3 -I leaves this folder off the import path, so load it by file."""
+    spec = importlib.util.spec_from_file_location("fish_card", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fish_card.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# The hand-kept research notes: the same headings, in this order, in every file. Extra ones may follow, before Sources.
+NOTE_HEADINGS = ["Habitat and depth", "Water temperature", "Structure and bottom type", "Fronts, water color, current",
+                 "Where and when in Florida", "Spawning", "Forage", "Fishing implications", "Sources"]
+
+
+def uncited_notes(text):
+    """How many lines of the research notes cite nothing."""
+    notes = text.split("## What we've learned", 1)[-1].split("### Sources", 1)[0]
+    return sum(1 for l in notes.split("\n") if l.startswith("- ") and not re.search(r"\[[^\]]+\]", l))
+
+
+def put_card(text, card, fc):
+    """Replace the card, or put it above the research notes in a file that has none."""
+    block = fc.CARD_START + "\n" + card + fc.CARD_END
+    if fc.CARD_START in text:
+        return re.sub(re.escape(fc.CARD_START) + r".*?" + re.escape(fc.CARD_END), lambda m: block, text, flags=re.S)
+    return text.replace("## What we've learned", block + "\n\n## What we've learned", 1)
+
+
+def write_cards(out_dir):
+    fc = fish_card()
+    cards, uncited = fc.Cards(), {}
+    for sid in cards.species:
+        path = os.path.join(out_dir, sid + ".md")
+        if not os.path.exists(path):
+            raise SystemExit(f"{path} is missing: run this script without --cards to make it.")
+        with open(path, encoding="utf-8") as f:
+            text = put_card(f.read(), cards.card(sid), fc)
+        uncited[sid] = uncited_notes(text)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+    with open(os.path.join(out_dir, "GAPS.md"), "w", encoding="utf-8") as f:
+        f.write(cards.gaps_page(uncited))
 
 
 def live_block(sp, ctx):
@@ -418,7 +446,9 @@ def live_block(sp, ctx):
         L.append("")
         L.append("; ".join(peak_summary(sp["season"])) + ".")
         L.append("")
-    L += guide_lines(sid, ctx)
+    trust = ctx["trust"].get(sid)
+    if trust:
+        L += ["**How far each scored value is backed by a source (0 to 1, 0 = none):** " + ", ".join(f"{k} {v}" for k, v in trust.items()) + ".", ""]
     why = sp.get("why") or {}
     if why:
         L.append("### What the card says (why)")
@@ -553,17 +583,29 @@ def new_file_body(sp, summary_md):
             "Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/"
             f"{sp['id']}.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live "
             "values below where the review chose otherwise.", "", ""]
-    body = strip_stale(summary_md) if summary_md else "Nothing written yet.\n"
+    body = strip_stale(summary_md) if summary_md else "\n".join(f"## {h}\n- Nothing written yet.\n" for h in NOTE_HEADINGS)
     body = re.sub(r"^## ", "### ", body, flags=re.M)
     return "\n".join(head) + body + "\n## Notes\n\nHand-kept: forum and on-the-water notes, open questions.\n\n- None yet.\n\n" + LIVE_START + "\n" + LIVE_END + "\n"
+
+
+def make_ctx(repo, rules, inshore):
+    """What live_block needs from data/. main() adds the parts that come from project files."""
+    return {"trust": load_json(os.path.join(repo, "data/source-grades.json"))["trust"], "tackle": load_json(os.path.join(repo, "data/tackle.json")),
+            "rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": {}, "trolling": {},
+            "sources": {s["id"]: s for s in rules.get("sources", [])}, "has_summary": lambda sid: False, "audit": {}, "evidence_hits": {}}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
     ap.add_argument("--project-files", default="/mnt/project-files")
+    ap.add_argument("--cards", action="store_true", help="only refresh the cards and GAPS.md")
     a = ap.parse_args()
     repo, pf = a.repo, a.project_files
+    if a.cards:
+        write_cards(os.path.join(repo, "docs/species"))
+        print("cards and GAPS.md refreshed")
+        return
     rules = load_json(os.path.join(repo, "data/hotspot-rules.json"))
     inshore = load_json(os.path.join(repo, "data/inshore-rules.json")).get("species", {})
     sci_path = os.path.join(repo, "tools/science_2026_12/changelog.json")
@@ -583,13 +625,8 @@ def main():
 
     out_dir = os.path.join(repo, "docs/species")
     os.makedirs(out_dir, exist_ok=True)
-    tackle_path = os.path.join(repo, "data/tackle.json")
-    tackle = json.load(open(tackle_path, encoding="utf-8")) if os.path.exists(tackle_path) else None
-    ctx = {"guide": load_json(os.path.join(repo, "data/fish-guide.json")),
-           "trust": load_json(os.path.join(repo, "data/source-grades.json"))["trust"],
-           "tackle": tackle, "rules_version": rules.get("version"), "regional": rules.get("regional_species"), "inshore": inshore, "sci_changes": sci, "trolling": trolling,
-           "sources": {s["id"]: s for s in rules.get("sources", [])},
-           "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md")), "audit": {}, "evidence_hits": {}}
+    ctx = make_ctx(repo, rules, inshore)
+    ctx.update({"sci_changes": sci, "trolling": trolling, "has_summary": lambda sid: os.path.exists(os.path.join(sum_dir, sid + ".md"))})
     index_rows = []
     for sp in rules["species"]:
         sid = sp["id"]
@@ -630,6 +667,9 @@ def main():
          "what changed and why, and where every piece of data is stored. One file per fish.", "",
          f"{len(index_rows)} species in `data/hotspot-rules.json` v{rules.get('version')}. Fishing aid only. Not for navigation.", "",
          "## How these files work", "",
+         "- **The first part of every file is the same for all fish**: why it's there, what it's looking for, what to look for, how to catch it. "
+         "Every line has a graded source, and gaps are shown. It is built from `data/`; see [FISH-FILES.md](../FISH-FILES.md). "
+         "**What is still missing, fish by fish: [GAPS.md](GAPS.md).**",
          "- **What we've learned** and **Notes** are hand-kept. Edit them when you learn something (forum report, paper, "
          "on-the-water result). Cite the source.",
          "- **Live values**, **Changes made** and **Where the data lives** are generated from the rules files. After any rules "
@@ -663,6 +703,7 @@ def main():
         I.append(f"- **{ex.get('common_name')}**: {ex.get('reason')}")
     with open(os.path.join(out_dir, "INDEX.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(I) + "\n")
+    write_cards(out_dir)
     print(f"wrote {len(index_rows)} species files and INDEX.md to {out_dir}")
 
 
