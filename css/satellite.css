@@ -60,6 +60,15 @@
   border: var(--border-w) solid var(--border-strong); background: var(--surface); color: var(--link);
   font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
 }
+/* the button stays beside the words; a long label wraps instead */
+.sat-badge:has(.sat-badge-refresh):not(:has(.sat-badge-info)) { flex-wrap: nowrap; }
+.sat-badge:has(.sat-badge-refresh) .sat-badge-text { white-space: normal; }
+.sat-badge-refresh { min-height: 44px; min-width: 44px; white-space: nowrap; }
+@media (max-width: 640px), (max-height: 500px) {
+  .sat-badge:has(.sat-badge-refresh) { padding: 2px 4px 2px 10px; gap: 6px; }
+  .sat-badge-refresh { padding: 0; }
+}
+.sat-badge-refresh:disabled { opacity: .5; }
 .sat-badge-info {
   pointer-events: auto; flex-basis: 100%; margin: 4px 2px 2px;
   white-space: normal; font-weight: 500; font-size: .9rem; line-height: 1.35; text-align: left;

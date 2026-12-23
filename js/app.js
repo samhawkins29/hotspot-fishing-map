@@ -337,6 +337,7 @@ let basemap = null;
 let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
+let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
@@ -357,7 +358,7 @@ map.on('load', async () => {
 
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
-    onChange: (why) => { hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
+    onChange: (why) => { if (why === 'refresh') satSeen = null; hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
   });
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -468,10 +469,9 @@ function initBreaksAndRoute() {
   route.renderCard($('#route-card'));
   syncQuick();
   // reload breaks whenever the satellite job publishes new data
-  let seen = null;
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== seen) { seen = m.generated; breaks.refresh(m); gulfStream.refresh(m); route.refreshSST(); }
+    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
