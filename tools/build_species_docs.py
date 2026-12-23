@@ -149,7 +149,7 @@ _SURVEY = {
 }
 _SURVEY["gray_triggerfish"] += " Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs."
 for _sid, _txt in _SURVEY.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 92, "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 92, "merged", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

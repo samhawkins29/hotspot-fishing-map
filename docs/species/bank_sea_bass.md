@@ -129,7 +129,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: NE 0.40 -> 0.86. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.40 -> 0.86. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

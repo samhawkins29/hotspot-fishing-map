@@ -138,7 +138,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.56; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.56; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

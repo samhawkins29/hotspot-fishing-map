@@ -126,7 +126,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/48 before, 48/48 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.1, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.5}; depth {'min': 0, 'opt_min': 10, 'opt_max': 100, 'max': 250} -> {'min': 0, 'opt_min': 15, 'opt_max': 120, 'max': 250}; depth_ft_by_region set
-- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.58; Keys 0.35 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.58; Keys 0.35 -> 0.54. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 
