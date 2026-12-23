@@ -88,3 +88,17 @@
   #trip-print .tp-src a::after { content: ''; }
   @page { margin: 10mm; }
 }
+
+/* Kingfish rig or wahoo rig: the side-by-side table and the "who it's for" tag on each rig */
+.tp-cmp { border: var(--border-w) solid var(--border); border-radius: 12px; padding: 4px 12px 10px; margin: 12px 0; background: var(--surface-2); }
+.tp-cmp summary { min-height: var(--touch-sm); display: flex; align-items: center; cursor: pointer; font-weight: var(--weight-strong); }
+.tp-cmp p { margin: 4px 0 8px; }
+.tp-cmp table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92rem; }
+.tp-cmp th, .tp-cmp td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-top: var(--border-w) solid var(--border); overflow-wrap: break-word; }
+.tp-cmp thead th { border-top: 0; font-size: 1rem; }
+.tp-cmp tbody th { font-weight: 600; color: var(--text-2); }
+.tp-cmp-both { padding-top: 8px; border-top: var(--border-w) solid var(--border); }
+.tp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tp-who { margin: 4px 0; font-size: .92rem; }
+.tp-who-tag { display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); border: 2px solid var(--accent); }
+.tp-who-both { background: transparent; color: var(--text); }

@@ -25,6 +25,7 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf, sharks), with the date checked |
 | `night_before` | Prep notes by kind of fishing (troll, live, bottom, deep, inshore, surf); picked from the rigs a trip uses |
 | `kinds` | The four "kind of trip" buttons and which fish groups they show |
+| `compare` | Fish whose rigs get mixed up (kingfish and wahoo): a side-by-side table, and `rigs` (`tackle:<id>` or `book:<id>`) saying who each rig is for and what to change for the other fish. Depth and water temp rows are read live from `hotspot-rules.json`. A new kingfish or wahoo rig needs an entry here or the check fails |
 | `trolling` | Copy of the project trolling library (speed, bottom depth, water temp, timing, spread) by region and month |
 | `sources` | Every source id with type (agency, academic, magazine, project) and link |
 

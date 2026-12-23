@@ -36,6 +36,10 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-22
 
+### 9:13 PM — Kingfish rig or wahoo rig: what's the difference ([#90](https://github.com/samhawkins29/hotspot-fishing-map/pull/90))
+
+- Kingfish rig or wahoo rig (2026-12-22): Trip prep for kingfish or wahoo now has a side-by-side table (how you fish it, wire, trebles, where they go, nose hook, leader, main line, fast-trolling rig, depth, water temp) with sources, and what to tie if you might see both. Every rig made for those two fish is labeled Kingfish rig, Wahoo rig or both, with what to change for the other fish. The print sheet gets the short version. `dev/tackle-check.mjs` fails if a kingfish or wahoo rig has no label. SW v74-kingwahoo-1. Why: Samuel (Dec 22) asked to separate what is for wahoo from what is for kingfish and say what the difference is.
+
 ### 7:31 PM — Reef fish depths checked against real survey catches ([#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88))
 
 - **What:** The app's snapper, grouper and reef fish spots were scored against sites where NOAA and South Carolina survey crews trapped fish off east Florida and where divers counted fish in the Keys. On survey years held back for the test, sites the app ranks best now line up with real catches much better for **black sea bass** and **tomtate** off NE Florida, and a little better for NE red porgy and sand perch, east-central tomtate and triggerfish, and Keys lane snapper. East-central vermilion and Keys mutton went from worse than a coin flip to about even. **Scamp** moves out toward the shelf edge off NE and east-central Florida (from PR 22). **Gulf red grouper** now ranks about 65-230 ft best (100-260 ft in spring, was 150-330), from a published survey model, and matches NOAA's Gulf camera counts better than before. Keys triggerfish on shallow reefs are no longer hidden. The fish card gives the local depth reason, and Trip prep shows the depth range for that area and month. **Not better or not tested:** red snapper, gag and amberjack, winter off east Florida, and southeast Florida. New check: `dev/reef-survey-check.mjs`. SW v73-reef-survey-1.
