@@ -1658,9 +1658,9 @@
    "name": "Weedless gold spoon",
    "kind": "lure",
    "parts": [
-    "1/8-1/4 oz weedless spoon (gold, or black Johnson Silver Minnow)",
+    "1/8 oz weedless spoon (gold, or black Johnson Silver Minnow)",
     "Quality snap swivel",
-    "20 lb fluorocarbon",
+    "10-12 lb fluorocarbon (15 lb around rough coral)",
     "Leader 3-6 ft long (Florida Sportsman, for reds and trout)"
    ],
    "steps": [
@@ -1682,8 +1682,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "20 lb",
-      "length": "3-6 ft"
+      "length": "3-6 ft",
+      "size": "10-15 lb"
      },
      {
       "type": "snap-swivel",
@@ -1694,7 +1694,7 @@
      {
       "type": "jig",
       "label": "Weedless spoon",
-      "size": "1/8-1/4 oz"
+      "size": "1/8 oz"
      }
     ],
     "connections": [
@@ -3283,7 +3283,7 @@
    "parts": [
     "2-6 oz elongated metal jig (bigger butterfly or slow-pitch jigs for amberjack)",
     "Assist hooks on the top",
-    "40-80 lb fluorocarbon leader"
+    "30-100 lb fluorocarbon leader: 30 lb for blackfin (Florida Sportsman), 60-100 lb for amberjack (Rig Book speed jig)"
    ],
    "steps": [
     "Drop to the bottom or the marks on the sounder.",
@@ -3293,7 +3293,8 @@
    "basis": "sourced",
    "sources": [
     "fs_blackfin",
-    "fs_amberjack"
+    "fs_amberjack",
+    "rigbook"
    ],
    "art": {
     "parts": [
@@ -3303,8 +3304,8 @@
      },
      {
       "type": "fluoro",
-      "label": "Leader",
-      "size": "40-80 lb"
+      "label": "Leader (30 lb for blackfin, 60-100 lb for amberjack)",
+      "size": "30-100 lb"
      },
      {
       "type": "assist-hook",
@@ -3337,7 +3338,7 @@
    "kind": "lure",
    "parts": [
     "2-4 oz bucktail jig (a soft tail adds action)",
-    "50-80 lb fluorocarbon leader"
+    "40-80 lb fluorocarbon leader: 40-50 lb in clear water, 60-80 lb in murky water (The Tackle Room, cobia)"
    ],
    "steps": [
     "Cast ahead of the fish and let it sink into view.",
@@ -3347,7 +3348,8 @@
    "basis": "sourced",
    "sources": [
     "fs_cobia_jig",
-    "fs_amberjack"
+    "fs_amberjack",
+    "tackleroom_cobia"
    ],
    "art": {
     "parts": [
@@ -3358,7 +3360,7 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "50-80 lb"
+      "size": "40-80 lb"
      },
      {
       "type": "jig",
@@ -4853,7 +4855,7 @@
    "parts": [
     "Walk-the-dog plug or popper",
     "Single hooks or crushed barbs make release easier",
-    "30-40 lb leader (heavier for jacks and big fish)"
+    "Leader matched to the fish (no one size in our sources)"
    ],
    "steps": [
     "Work it at first light, sunset or under low light.",
@@ -4873,8 +4875,7 @@
      },
      {
       "type": "fluoro",
-      "label": "Leader (heavier for jacks and big fish)",
-      "size": "30-40 lb"
+      "label": "Leader (matched to the fish)"
      },
      {
       "type": "lure",

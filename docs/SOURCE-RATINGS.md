@@ -19,9 +19,9 @@ The cut-offs are the same as for captain and forum tips ([TIP-TRUST.md](TIP-TRUS
 
 | | Points |
 |---|---|
-| Kind | survey counts 55, peer-reviewed paper 50, technical report 45, agency page 35, university page 30, tackle maker 25, magazine or charter page 10, forum 5 |
+| Kind | survey counts 55, peer-reviewed paper 50, technical report 45, agency page 35, university page 30, tackle maker 25, magazine or charter page 10, tackle store article 5, forum 5 |
 | Did we read it | yes +20, only part (abstract, summary) +10, not checked again -15, never opened -40 |
-| Where | Florida +20, southeast US or Gulf +15, a review of the fish everywhere it lives 0, anywhere else 0 plus up to 15 for how well its water matches ours |
+| Where | Florida +20, southeast US or Gulf +15, a review of the fish everywhere it lives (or a how-to that names no place) 0, anywhere else 0 plus up to 15 for how well its water matches ours |
 | Has a link | +5 |
 
 So a Florida paper or Florida agency page read in full is an A, an agency page from elsewhere is a B or C, and a paper never

@@ -207,7 +207,21 @@ export function compareFor(kb, rules, id) {
     .map(([what, k, unit]) => ({ what, cells: rs.map((s) => range(s?.[k], unit)) })).filter((r) => r.cells.every(Boolean));
   return { id: c.id, title: c.title, short: c.short, both: c.both, cols: c.fish.map((f) => c.cols[f]),
     rows: [...c.rows.map((r) => ({ what: r.what, cells: c.fish.map((f) => r[f]) })), ...live], rigs: c.rigs,
-    sources: c.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean) };
+    sources: citedSources(kb, c.sources) };
+}
+
+// A source graded under C backs nothing on its own (docs/SOURCE-RATINGS.md, data/source-grades.json).
+const USE_AT = 40;
+/** Sources by id, each with its grade when the grades file is loaded (kb.source_grades). */
+export function citedSources(kb, ids) {
+  return ids.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean)
+    .map((s) => { const g = kb.source_grades?.[s.id]; return g ? { ...s, grade: g.grade, score: g.score } : s; });
+}
+/** A rig with its graded sources. weak: sourced, but every source is graded under C. Our own notes and the Rig Book
+ *  carry no grade, so a rig that also rests on them is not called weak. */
+export function gradedRig(kb, rig) {
+  const cited = citedSources(kb, rig.sources || []);
+  return { ...rig, cited, weak: rig.basis !== 'estimate' && cited.length > 0 && cited.every((s) => s.score != null && s.score < USE_AT) };
 }
 
 /** Rundown for one fish. */
@@ -251,7 +265,8 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     focus: uniq([...t.focus, ...techniques]).slice(0, 5),
     troll,
     setups: t.setups.map((s) => ({ id: s, ...kb.setups[s] })).filter((s) => s.name),
-    rigs: t.rigs.map((r) => ({ id: r, ...kb.rigs[r] })).filter((r) => r.name).map((r) => sizedRig(r, id, chosen)),
+    rigs: t.rigs.map((r) => ({ id: r, ...kb.rigs[r] })).filter((r) => r.name).map((r) => gradedRig(kb, sizedRig(r, id, chosen)))
+      .sort((a, b) => a.weak - b.weak), // rigs with a well graded source first, otherwise in the order listed
     baits: t.baits, lures: t.lures, variations: t.variations,
     releaseTip: rs.release_tip || '', release, gearRule,
     tips: tipsFor(tips, id, region, month),
@@ -260,7 +275,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     compare: compareFor(kb, rules, id),
     anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
-    sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),
+    sources: citedSources(kb, t.sources),
   };
 }
 
