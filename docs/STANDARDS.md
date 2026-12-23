@@ -9,6 +9,12 @@ Help people catch fish and learn why fish are where they are, all over Florida: 
 The app educates (why a spot scores well, what the fish eat, how to fish it, how to release it) as much as it predicts.
 It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now covers the whole state.
 
+**Serve beginners and experienced anglers (Samuel, 2026-12-23).** Samuel started the app knowing nothing about fishing, so it
+is full of what a new person wants to see. As he learns more, he adds what an experienced person wants to see. Both are goals:
+
+- Keep the beginner help (plain words, why a spot is good, how to rig and fish it). Don't drop it as the app gets deeper.
+- Add the expert depth too, but don't let it bury the simple view: put it one tap deeper (see [UI](#ui)).
+
 ## Safety and legal
 
 - **"Fishing aid only. Not for navigation."** on the launch ("I agree") note, in Settings > Safety note, the terms, the route card, every hot spot card and every GPX export. No always-on footer on the map screen (Samuel asked, Dec 20).
