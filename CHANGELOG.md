@@ -36,7 +36,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### Pending merge — Tide and solunar table ([#96](https://github.com/samhawkins29/hotspot-fishing-map/pull/96))
+### 4:35 PM — Tide and solunar table ([#96](https://github.com/samhawkins29/hotspot-fishing-map/pull/96))
 
 - **What:** New **Tools > Tides and solunar**. It shows the day's high and low tides with heights, a tide curve you can touch to read, solunar feeding times (major and minor) with what the tide is doing then, sunrise, sunset, moonrise and moonset, and a table of the next two weeks. It opens on the NOAA tide station nearest you or the map, and you can pick any of the 79 in the app. Times are in that place's own time zone (Central in the Panhandle). Works offline. The Today card has a button to it. Short notes say what each is for and how to use it, and that solunar times are not proven: a test on 361 trout trips found they did not predict the catch. The hot spots don't use them. The moon phase everywhere in the app now comes from the moon's real position, so full and new moon dates no longer slip by a day. SW v79-tides-1. Details: docs/TIDES.md.
 - **Why:** Samuel (Dec 23, voice) asked for a tide and solunar table, and for each thing to explain what it is used for. The app already saved two weeks of NOAA tides but only showed the next high and low.
