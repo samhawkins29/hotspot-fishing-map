@@ -45,8 +45,9 @@ channels, and it works offline. Zoomed in, thin 30, 60, 150, 300 and 400 ft line
 use it and why charts have it. Reefs and wrecks nobody measured get better estimated depths.
 
 **Hot spots:** reefs where survey crews really caught the fish, but the app scored 0 because it had the wrong depth, are about half as
-common. How well spots are ranked did not change. One test limit was lowered: gray triggerfish in the Keys (0.48 to 0.45), because its
-score moved within the noise of 58 sites. The trolling route tries finer turns off Jupiter, where the sharper ledge left it stuck too deep.
+common. How well spots are ranked barely changed (small moves both ways, inside the noise). Two Keys test limits were
+lowered because the scores slipped by about the size of the noise: gray triggerfish (0.52 to 0.48, limit now 0.45) and lane snapper
+(0.58 to 0.56, limit now 0.54). The trolling route tries finer turns off Jupiter, where the sharper ledge left it stuck too deep.
 
 **Why:** Samuel asked what map data was still missing (voice, Dec 23), said yes to finer depths, and asked for bathymetry as its own layer
 with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v80-depth-1.

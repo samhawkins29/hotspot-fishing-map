@@ -17,9 +17,10 @@ All depths are feet below mean lower low water (low tide), like the numbers on a
 ## Sources
 
 1. **NOAA BlueTopo** (Office of Coast Survey, public domain CC0): the sonar, lidar and chart surveys NOAA has, in 4 to 16 m cells.
-2. **NCEI Coastal Relief Model 2023** (30 m): where BlueTopo is empty, and at the Dry Tortugas, where BlueTopo misses a whole reef
-   (it had 75 ft where divers and the chart have 15 to 30 ft).
-3. **SRTM15+**: the Bahamas (BlueTopo only guesses there), Cuba and the far southwest corner.
+2. **NCEI Coastal Relief Model 2023** (30 m): where BlueTopo is empty, and mixed in at the Dry Tortugas. There BlueTopo misses reefs
+   (75 ft where divers have 15 to 30 ft) and the relief model fills in channels (5 ft where the chart has 67 ft), so each spot
+   leans on the one that fits the chart soundings nearby.
+3. **SRTM15+**: the northern Bahamas banks (BlueTopo only guesses there), Cuba and the far southwest corner.
 4. **NOAA chart soundings** (177,000): used to move the depths to chart datum (1 to 7 ft, by area) and to correct deep water where
    BlueTopo itself says it is unsure.
 
@@ -36,7 +37,7 @@ python3 tools/build_cobia_run.py                   # the cobia band is drawn on 
 
 ## How good they are (2026-12-23)
 
-Checked against depths other people measured. None went into the build, except that the divers' depths at the Tortugas picked source 2 there.
+Checked against depths other people measured. None went into the build.
 
 | Checked against | Old depths | New, half-mile grid | New, fine depths |
 |---|---|---|---|
@@ -46,6 +47,10 @@ Checked against depths other people measured. None went into the build, except t
 
 The first two come from `node dev/bathy-check.mjs`.
 
+146,000 harbor chart soundings, checked by a second reviewer with its own reader: the typical error halved, from 2 to 4 ft to 1 to 2 ft,
+in every region from the Panhandle to Jacksonville. The Dry Tortugas are the weakest spot: typically 3 to 5 ft off against the chart and
+5 to 8 ft against divers.
+
 Chart soundings left out of the build: typically 1 ft off in under 100 ft, 2 ft at 100 to 300 ft, 4 ft at 300 to 1,000 ft, 13 ft past that.
 
 What this does not mean:
@@ -54,20 +59,22 @@ What this does not mean:
   times the size and gains 0.2 ft against the divers.
 - Large parts of the shelf still rest on old, widely spaced surveys that NOAA fills in between. Straight streaks in the shading are survey tracks, not bottom.
 
+- The best ramp distances (`data/ramps-sea.bin`) were measured with the old half-mile grid and were not rebuilt.
+
 ## What changed in hot spot scoring
 
 Scored sites from the survey catches in `dev/reef-survey/` (years held back), old depths against new, all reef fish with 30+ catch sites averaged:
 
 | Survey | Rank, old > new | Catch sites the app scored 0, old > new |
 |---|---|---|
-| Keys divers (RVC) | 0.546 > 0.540 | 6.4% > 3.1% |
-| Keys divers (NCRMP) | 0.522 > 0.513 | 4.5% > 2.3% |
+| Keys divers (RVC) | 0.546 > 0.542 | 6.4% > 2.7% |
+| Keys divers (NCRMP) | 0.522 > 0.515 | 4.5% > 2.2% |
 | Southeast divers (NCRMP) | 0.543 > 0.544 | 18.0% > 7.5% |
 | East-central traps | 0.541 > 0.546 | 0 > 0 |
 | Northeast traps | 0.629 > 0.632 | 0 > 0 |
 
-So the new depths stop hiding reefs where the fish are really caught, and do not change how well the spots are ranked: every rank
-change is inside the noise (block bootstrap). Two other ideas were tested and left out:
+So the new depths stop hiding reefs where the fish are really caught, and barely change how well the spots are ranked: the average
+rank changes are inside the noise (block bootstrap). The largest single drop is Keys gray triggerfish, 0.52 to 0.48 on 58 sites; lane snapper went from 0.58 to 0.56. Two other ideas were tested and left out:
 
 - **Score a tapped spot on its exact fine depth.** Ranks Keys spots a little better (0.540 > 0.558 on average, mutton 0.58 > 0.62, black
   grouper 0.63 > 0.68), no change elsewhere. Left out because the card would then disagree with the map and Top spots at up to 1 in 6
@@ -76,5 +83,5 @@ change is inside the noise (block bootstrap). Two other ideas were tested and le
 
 ## The Bottom depth layer
 
-`js/bathy.js` draws it on the device as map tiles (depth colors, with slopes lit from the north-west), so it works offline.
+`js/bathy.js` draws it on the device as map tiles (depth colors, with slopes lit from the north-west, cut to the shoreline), so it works offline.
 The old Rainbow depth shading had the same colors on the half-mile grid; it keeps the id `depthshade`, so saved views still work.

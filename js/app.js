@@ -43,6 +43,7 @@ import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
+let infoTap = 0; // counts taps and closes, so a tap card waiting for its depth knows it is out of date
 let onWater = null; // js/onwater.js, set up after GPS below
 const safetyShown = showSafetyNote(); // true when the start screen is up (first-run tips and Today wait for it)
 
@@ -1211,6 +1212,7 @@ initCards({
     shut('catch-sheet', () => catchLog?.close());
   },
   closeTap() {
+    infoTap++; // a card still waiting for its depth stays closed too
     if ($('#info-sheet').hidden) return;
     togglePanel('info-sheet', false);
     map.getSource('tap')?.setData(emptyFC);
@@ -1220,6 +1222,7 @@ initCards({
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
+    if (b.dataset.close === 'info-sheet') infoTap++;
     if (b.dataset.close === 'info-sheet') map.getSource('tap')?.setData(emptyFC);
   }));
 
@@ -1467,7 +1470,7 @@ onWater = initOnWater({
   onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
   holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
   getManifest: () => sat?.manifest || null,
-  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); togglePanel('info-sheet', false); },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); infoTap++; togglePanel('info-sheet', false); },
   openTides: () => openTrip(tideTable),
   onChange: syncQuick,
   safetyShown,
@@ -1525,11 +1528,10 @@ const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.roun
 // Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
 const SHALLOW_SST_FT = 6;
 
-let infoTap = 0;
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
   const tap = ++infoTap;
   const { ft: depth, fine: fineDepth } = await depthFine(at.lon, at.lat);
-  if (tap !== infoTap) return; // another tap came first
+  if (tap !== infoTap) return; // another tap, or closed, came first
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null;
   // shallow water with no fine depth: the chart's depth area beats the half-mile grid. (Where there is a fine depth it wins:
   // Dec 2026 check against divers in under 40 ft, typically 3 ft off, the chart's areas 7 ft.)

@@ -31,8 +31,10 @@ DEEP_FT = 1200                   # fine tiles stop here
 DEEP = 65535                     # fine cell with no fine depth: the app uses the coarse grid
 LEVELS_FT = [100, 200, 600, 1000, 1500]  # always drawn, labeled
 EXTRA_FT = [30, 60, 150, 300, 400]       # thin lines, zoomed in
-# BlueTopo has no survey over the reefs at the Dry Tortugas (it shows 75 ft where divers and charts have 15-30 ft)
-CRM_BOX = (-83.15, 24.50, -82.70, 24.80)
+# BlueTopo misses reefs at the Dry Tortugas (75 ft where divers and charts have 15-30 ft) and the relief model fills in the
+# channels there (5 ft where charts have 67 ft), so each spot leans on the one that fits the chart soundings nearby
+TORTUGAS = (-83.15, 24.50, -82.70, 24.80)
+TORTUGAS_DATUM = -4  # ft, about what step 1 finds for the lower Keys
 # BlueTopo guesses between a few chart depths on the Bahamas banks and draws a sawtooth edge: SRTM15+ is better there
 BAHAMAS = (-79.4, 23.5, -78.5, 27.4)
 # where BlueTopo is empty: SRTM15+ over the Bahamas, Cuba and the open Gulf corner, Coastal Relief Model elsewhere
@@ -44,6 +46,7 @@ p.add_argument('--out', default='data')
 p.add_argument('--holdout', action='store_true', help='only report the error on soundings left out')
 a = p.parse_args()
 load = lambda f: np.load(os.path.join(a.work, f))
+read_points = lambda f: np.asarray(json.load(open(os.path.join(a.work, f)))['points'], float)  # lon, lat, ft
 
 # ---- one 3 arc-second grid, feet, positive down ----
 blue, unc = -load('blue_el.npy') * M_TO_FT, load('blue_unc.npy')
@@ -54,9 +57,23 @@ w, s, e, n = BAHAMAS
 box = np.ix_((lat > s) & (lat < n), (lon > w) & (lon < e))
 blue[box] = unc[box] = np.nan
 fine_src = np.isfinite(blue)
-w, s, e, n = CRM_BOX
+w, s, e, n = TORTUGAS
 box = np.ix_((lat > s) & (lat < n), (lon > w) & (lon < e))
-blue[box] = np.where(np.isfinite(crm[box]), crm[box], blue[box])
+q = np.vstack([read_points('soundings.json'), read_points('soundings_approach.json')])
+if a.holdout:
+    q = q[np.arange(len(q)) % 5 != 0]
+q = q[(q[:, 0] > w) & (q[:, 0] < e) & (q[:, 1] > s) & (q[:, 1] < n)]
+qy, qx = np.searchsorted(-lat[box[0][:, 0]], -q[:, 1] - STEP / 2), np.searchsorted(lon[box[1][0]], q[:, 0] - STEP / 2)
+ok = (qy < box[0].size) & (qx < box[1].size)
+qy, qx, q = qy[ok], qx[ok], q[ok]
+miss = []
+for source in (blue[box], crm[box]):  # how far off each one is nearby, squared: soundings within about half a mile count most
+    off = np.zeros(source.shape)
+    np.add.at(off, (qy, qx), np.minimum(np.abs(np.nan_to_num(source[qy, qx] + TORTUGAS_DATUM, nan=99) - q[:, 2]), 40))
+    miss.append((gaussian_filter(off, 10, truncate=8) + 1e-9) ** 2)
+ramp = np.minimum(1, np.minimum.reduce(np.broadcast_arrays((lat[box[0]] - s), (n - lat[box[0]]), (lon[box[1]] - w), (e - lon[box[1]]))) / .02)
+share = np.where(np.isfinite(crm[box]), miss[0] / (miss[0] + miss[1]) * ramp, 0)  # of the relief model, fading out at the edges
+blue[box] = np.where(share > 0, blue[box] * (1 - share) + np.nan_to_num(crm[box]) * share, blue[box])
 unc[box] = 0
 nc = netCDF4.Dataset(os.path.join(a.work, 'srtm15.nc'))
 z = -np.ma.filled(nc['z'][:].astype('f4'), np.nan) * M_TO_FT
@@ -70,7 +87,7 @@ del blue, crm, srtm
 
 # ---- chart soundings ----
 def soundings(f):
-    q = np.asarray(json.load(open(os.path.join(a.work, f)))['points'])
+    q = read_points(f)
     y, x = np.floor((NORTH - q[:, 1]) / STEP).astype(int), np.floor((q[:, 0] - WEST) / STEP).astype(int)
     ok = (y >= 0) & (x >= 0) & (y < NY) & (x < NX) & (q[:, 2] > 0)
     y, x, d = y[ok], x[ok], q[ok, 2]

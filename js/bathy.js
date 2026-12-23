@@ -4,21 +4,26 @@
 //   addBathyLayer(map, ...)  the Bottom depth layer: depth colors with the bottom's shape shaded in
 // Without the tiles (first visit offline, very old browser) everything falls back to the coarse grid.
 import { depthAt, loadDepthGrid } from './depth.js';
+import { clipTile } from './watermask.js';
 
 const BASE = 'data/bathy/';
 const FINE_ZOOM = 9;       // below this a screen pixel is bigger than a fine cell, so the coarse grid is enough
 const MAX_TILES = 16;      // about 0.7 MB of memory each
 const SIZE = 256;
+const RETRY_MS = 20000;    // after a tile could not be loaded, wait this long before asking again
 
 let index = null, indexLoading = null;
+const failedAt = new Map(); // file -> when it last could not be loaded
+const tooSoon = (f) => Date.now() - (failedAt.get(f) ?? -Infinity) < RETRY_MS;
 const tiles = new Map();   // 'r_c' -> { p: promise, d: Uint16Array | null }, oldest use first
 
 function loadIndex() {
   if (!indexLoading) {
+    if (tooSoon('index')) return Promise.reject(new Error('depth tiles: waiting to retry'));
     indexLoading = fetch(BASE + 'index.json')
       .then((r) => { if (!r.ok) throw new Error('depth tiles ' + r.status); return r.json(); })
       .then((j) => { index = { ...j, files: new Map(j.tiles.map((t) => [`${t.r}_${t.c}`, t.f])) }; return index; })
-      .catch((e) => { indexLoading = null; throw e; });
+      .catch((e) => { indexLoading = null; failedAt.set('index', Date.now()); throw e; });
   }
   return indexLoading;
 }
@@ -40,12 +45,13 @@ async function tile(r, c) {
   const ix = index || await loadIndex();
   const key = `${r}_${c}`, f = ix.files.get(key);
   if (!f) return null;
+  if (tooSoon(f)) throw new Error(`${f}: waiting to retry`);
   let t = tiles.get(key);
   if (t) tiles.delete(key);
   else {
     t = { d: null };
     t.p = fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, ix.cells + 2); })
-      .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); throw e; });
+      .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); failedAt.set(f, Date.now()); throw e; });
   }
   tiles.set(key, t);
   while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
@@ -139,7 +145,7 @@ async function drawTile(z, tx, ty, colorOf) {
       await loadIndex();
       q = pick(true); box = span(q);
       d = await block(...box, (lon, lat) => depthAt(lon, lat) || 0);
-    } catch { q = null; }
+    } catch { q = null; rough = true; }
   }
   if (!q) { q = pick(false); box = span(q); d = coarseBlock(...box, g); }
   const [x0, y0, w, h] = box;
@@ -170,10 +176,12 @@ async function drawTile(z, tx, ty, colorOf) {
   }
   if (!drew) return null;
   ctx.putImageData(img, 0, 0);
+  await clipTile(ctx, SIZE, z, west, south, east, north);
   return canvas;
 }
 
 let blank = null;
+let rough = false; // a tile was drawn from the coarse grid because the fine depths would not load
 /** Add the layer to the map once. colorOf(ft, shade -1..1) returns a packed pixel (js/raster.js rgba). */
 export function addBathyLayer(maplibregl, map, id, colorOf, beforeId) {
   maplibregl.addProtocol('bathy', async ({ url }) => {
@@ -183,6 +191,11 @@ export function addBathyLayer(maplibregl, map, id, colorOf, beforeId) {
     blank ||= new ImageData(1, 1);
     return { data: await createImageBitmap(blank) };
   });
-  map.addSource(id, { type: 'raster', tiles: ['bathy://{z}/{x}/{y}'], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Depths: NOAA BlueTopo, NCEI' });
+  const template = 'bathy://{z}/{x}/{y}';
+  map.addSource(id, { type: 'raster', tiles: [template], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Depths: NOAA BlueTopo, NCEI' });
   map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, beforeId);
+  // signal came back: draw the coarse tiles again
+  const again = () => { if (rough && !tooSoon('index') && ![...failedAt.keys()].some(tooSoon)) { rough = false; map.getSource(id)?.setTiles([template]); } };
+  map.on('moveend', again);
+  window.addEventListener('online', () => { failedAt.clear(); again(); });
 }
