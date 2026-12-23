@@ -28,7 +28,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 ## Step 3: fishing layers and tools
 
-- Sea surface temperature: Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen age badge
+- Sea surface temperature: Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen age badge with a Refresh button when the picture is 3 h old or more
 - Chlorophyll (NOAA-21 VIIRS, Sentinel-3A backup), same date chips
 - Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud-filled areas" outline layer
 - The app checks for newer data every time it opens or comes back online
@@ -181,7 +181,7 @@ Display only; none of these change a score.
 
 ## Satellite data job
 
-`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` every 2 hours and on every push, then deploys the site with the fresh `data/sat/` files. `tools/fetch_sargassum.py` adds weedlines (floating Sargassum from the USF/NOAA AOML AFAI; check it offline with `python3 dev/sargassum-check.py`). Pages source must be set to **GitHub Actions**.
+`.github/workflows/pages.yml` runs `tools/fetch_satellite.py` when NOAA has a new satellite hour (GitHub skips some scheduled runs) and on every push, then deploys the site with the fresh `data/sat/` files. `tools/fetch_sargassum.py` adds weedlines (floating Sargassum from the USF/NOAA AOML AFAI; check it offline with `python3 dev/sargassum-check.py`). Pages source must be set to **GitHub Actions**.
 
 ## Data
 

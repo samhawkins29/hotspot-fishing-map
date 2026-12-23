@@ -53,7 +53,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Kingfish rig vs wahoo rig (2026-12-22): Tim Altman (Florida Sport Fishing) builds them the same way with different strength: 30 lb wire and two No. 6 or No. 4 trebles for kings, 50 lb wire at the least and two No. 1 trebles for wahoo, which usually hit the middle of the bait. Capt. Mike Genoun fishes 45 lb titanium for both. Side-by-side table in Trip prep (`compare` in `data/tackle.json`).
+- Tournament titanium rig (2026-12-22): Capt. Mike Genoun ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=y1yDHxn5QVE), 2013) ties 30 lb mono, a 6 ft double, 6-8 ft of 40 lb fluorocarbon, a tiny swivel (seen on screen, not mentioned), 18-24 in of 45 lb titanium (35 lb at the lightest), a 7/0 live-bait hook and a short stinger to a No. 2 4X treble. Every titanium joint is a tiny crimp with a small loop. The magazine's [article on the same rig](https://floridasportfishing.com/snakes-smokers/) gives 3-6 in for the stinger and #1 crimps with three strands in the sleeve. In the app as `kingfish_titanium`. Differs from `kingfish_stinger` (Florida Sportsman: about 3 ft of wire, 2/0-3/0 nose hook, No. 4 treble).
 
 <!-- live:start -->
 ## Live values in the app
@@ -73,7 +74,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water color (chlorophyll) | prefers [0.2, 2.0] mg/m³, edge weight 0.5 |
 | Spawning | May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Kingfish stinger rig, Short wire drift rig, Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

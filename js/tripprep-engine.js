@@ -196,6 +196,20 @@ export function sizedRig(rig, fishId, chosen = {}) {
     sources: [...new Set([...(rig.sources || []), ...(size.sources || [])])] };
 }
 
+// Look-alike fish whose rigs get mixed up (kb.compare, e.g. kingfish and wahoo): a side-by-side table, plus who each
+// rig is for. Depth and water temp come from the hot spot rules, so they never drift from the map.
+export function compareFor(kb, rules, id) {
+  const c = (kb.compare || []).find((x) => x.fish.includes(id));
+  if (!c) return null;
+  const rs = c.fish.map((f) => (rules.species || []).find((s) => s.id === f));
+  const range = (o, unit) => (o?.opt_min != null && o?.opt_max != null ? `${Math.round(o.opt_min)}-${Math.round(o.opt_max)}${unit}` : '');
+  const live = [['Best bottom depth', 'depth_ft', ' ft'], ['Best water temp', 'sst_f', ' °F']]
+    .map(([what, k, unit]) => ({ what, cells: rs.map((s) => range(s?.[k], unit)) })).filter((r) => r.cells.every(Boolean));
+  return { id: c.id, title: c.title, short: c.short, both: c.both, cols: c.fish.map((f) => c.cols[f]),
+    rows: [...c.rows.map((r) => ({ what: r.what, cells: c.fish.map((f) => r[f]) })), ...live], rigs: c.rigs,
+    sources: c.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean) };
+}
+
 /** Rundown for one fish. */
 export function fishRundown(kb, rules, id, region, month, tips = null, book = null, chosen = {}) {
   const rs = (rules.species || []).find((s) => s.id === id);
@@ -225,7 +239,10 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
   if (group === 'reef_bottom') gearRule = kb.gear_rules.reef[coastOf(region)];
   if (isShark) gearRule = kb.gear_rules.shark;
   const sst = rs.sst_f && rs.uses_sst_for_scoring !== false ? { min: rs.sst_f.opt_min, max: rs.sst_f.opt_max } : null;
-  const depth = rs.depth_ft ? { min: rs.depth_ft.opt_min ?? rs.depth_ft.min, max: rs.depth_ft.opt_max ?? rs.depth_ft.max } : null;
+  // same order as the hot spot engine: this month's depth band, then this region's, then the general one
+  const band = rs.seasonal_depth?.find((x) => x.months.includes(month) && (!x.regions || x.regions.includes(region)))
+    || rs.depth_ft_by_region?.[region] || rs.depth_ft;
+  const depth = band ? { min: band.opt_min ?? band.min, max: band.opt_max ?? band.max } : null;
   return {
     id, name: rs.common_name, group, kind: kindOfGroup(group),
     season, seasonWord: seasonWord(season), best: bestMonths(rs, region),
@@ -240,6 +257,7 @@ export function fishRundown(kb, rules, id, region, month, tips = null, book = nu
     tips: tipsFor(tips, id, region, month),
     bookRigs: rigBookFor(book, id, region).map((r) => bookRigSized(r, chosen[`book:${r.id}`])),
     guides: [],
+    compare: compareFor(kb, rules, id),
     anglers: anglerTipsFor(tips?.community, tips?.grades, id, region, month),
     basis: t.basis,
     sources: t.sources.map((s) => (kb.sources || []).find((x) => x.id === s)).filter(Boolean),

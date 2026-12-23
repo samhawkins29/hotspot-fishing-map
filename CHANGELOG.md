@@ -37,6 +37,30 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-22
 
+### 9:13 PM — Kingfish rig or wahoo rig: what's the difference ([#90](https://github.com/samhawkins29/hotspot-fishing-map/pull/90))
+
+- Kingfish rig or wahoo rig (2026-12-22): Trip prep for kingfish or wahoo now has a side-by-side table (how you fish it, wire, trebles, where they go, nose hook, leader, main line, fast-trolling rig, depth, water temp) with sources, and what to tie if you might see both. Every rig made for those two fish is labeled Kingfish rig, Wahoo rig or both, with what to change for the other fish. The print sheet gets the short version. `dev/tackle-check.mjs` fails if a kingfish or wahoo rig has no label. SW v74-kingwahoo-1. Why: Samuel (Dec 22) asked to separate what is for wahoo from what is for kingfish and say what the difference is.
+
+### 7:31 PM — Reef fish depths checked against real survey catches ([#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88))
+
+- **What:** The app's snapper, grouper and reef fish spots were scored against sites where NOAA and South Carolina survey crews trapped fish off east Florida and where divers counted fish in the Keys. On survey years held back for the test, sites the app ranks best now line up with real catches much better for **black sea bass** and **tomtate** off NE Florida, and a little better for NE red porgy and sand perch, east-central tomtate and triggerfish, and Keys lane snapper. East-central vermilion and Keys mutton went from worse than a coin flip to about even. **Scamp** moves out toward the shelf edge off NE and east-central Florida (from PR 22). **Gulf red grouper** now ranks about 65-230 ft best (100-260 ft in spring, was 150-330), from a published survey model, and matches NOAA's Gulf camera counts better than before. Keys triggerfish on shallow reefs are no longer hidden. The fish card gives the local depth reason, and Trip prep shows the depth range for that area and month. **Not better or not tested:** red snapper, gag and amberjack, winter off east Florida, and southeast Florida. New check: `dev/reef-survey-check.mjs`. SW v73-reef-survey-1.
+- **Why:** Samuel asked to dig into the science on snapper, grouper and reef fish, back-check it and raise the accuracy. Numbers and limits: tools/reef_survey_2026_12/README.md.
+
+### 7:22 PM — Tournament titanium kingfish rig ([#87](https://github.com/samhawkins29/hotspot-fishing-map/pull/87))
+
+- Tournament titanium kingfish rig (2026-12-22): new kingfish rig in Trip prep, from Capt. Mike Genoun's Florida Sport Fishing TV video. 30 lb mono doubled for about 6 ft, 6-8 ft of 40 lb fluorocarbon, a tiny swivel, 18-24 in of 45 lb titanium, a 7/0 VMC live-bait hook and a short stinger to a No. 2 VMC 4X treble, all crimped with small loops. The video doesn't give the stinger length, crimp size or three-strand crimp; those come from the same magazine's written article. It never mentions the swivel, which shows in the close-up; its rating is matched from our chart. Everyday and Premium are the same because the rig is already titanium. **Drawings:** a stinger crimped at the nose hook's eye is drawn starting at that eye, no loose line hangs below a hook that is in the bait, and the cut list says "cut a little longer than" when crimps use some of the wire. The crimp how-to adds a titanium note (three strands). `dev/rig-art-check.mjs` now allows crimps on titanium and fails a haywire twist on it. SW v72-kingtitanium-1. Why: Samuel (Dec 22) sent the video and asked for its rig with the kingfish rigs.
+
+### 7:17 PM — Water temps stay fresh, with a Refresh button ([#89](https://github.com/samhawkins29/hotspot-fishing-map/pull/89))
+- **What:** the app now picks up new water temps by itself soon after signal returns: it asks the live site when it opens,
+  wakes up or gets signal back, then every 10 minutes, and tries again within seconds to minutes after a miss (before, one
+  miss on weak signal meant a 30 minute wait on the old picture). When the hourly picture is 3 hours old or more, the label at the top gets a
+  **Refresh** button that says what it found: updated, nothing newer yet, or no signal. On cloudy days the label is shorter: "69% filled in for clouds, about 42 h old". A new picture only replaces the
+  old one once all of it has arrived, so the age on the label always matches the picture. The site also asks GitHub for an update
+  four times an hour instead of once, and publishes only when NOAA has a new hour. SW v71-freshdata-1.
+- **Why:** Samuel's tablet showed "25 h old" on Dec 22 at 5:12 PM while the site had a picture about 2 hours old. The tablet was still on
+  the Dec 21 5:49 PM update; 8 newer ones had been published since. The site had gaps too: GitHub ran only 4 of the hourly
+  updates in 22 hours, up to 8 hours apart. Samuel asked for more frequent updates and a refresh option.
+
 ### 12:49 PM — Fish to target now ([#86](https://github.com/samhawkins29/hotspot-fishing-map/pull/86))
 
 - **What:** new **Tools > Fish to target now**. It lists the fish in reach of your inlet for today, best bets first, using the same scores as the hot spot map. A long run counts against a fish, at the same rate as Best ramp. It starts from the inlet nearest the map, or pick another. Buttons narrow it to Offshore, Reef / bottom, Nearshore or Inshore. Fish closed to keeping today sit in their own fold, judged by the season where their best spot is (state or federal, Atlantic or Gulf), and so do sharks, bait and small fish. A fish with special federal terms (Atlantic red snapper) says to check its rules first. Tap a fish and the map shows its hot spots with a ring on the best one; Clear puts the map back. Works offline. SW v70-fishrank-1. **Also fixed:** Atlantic golden tilefish, closed in federal waters since March 27, no longer says "Open now" on its card and is marked closed to keeping in the fish list and Top spots.

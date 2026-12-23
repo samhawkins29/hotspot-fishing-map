@@ -2350,6 +2350,129 @@
    ],
    "default_size": "one"
   },
+  "kingfish_titanium": {
+   "name": "Tournament titanium kingfish rig (Capt. Mike Genoun)",
+   "kind": "live",
+   "parts": [
+    "30 lb mono main line (he uses Diamond), doubled for about 6 ft with a Bimini twist or your favorite double-line knot",
+    "6-8 ft of 40 lb fluorocarbon (he uses Diamond Presentation)",
+    "Tiny black barrel swivel (shown in the video, size not given)",
+    "18-24 in of titanium wire, 45 lb (35 lb at the lightest)",
+    "7/0 VMC live-bait hook for the nose",
+    "Short titanium stinger, 3-6 in behind the nose hook (the video only says short; the length is from Florida Sport Fishing's article on the same rig)",
+    "No. 2 VMC 4X treble",
+    "Tiny crimp sleeves for the titanium (#1 in the article)"
+   ],
+   "steps": [
+    "Double about 6 ft of the main line, then join the fluorocarbon to it with a small, slim Albright knot.",
+    "Tie the fluorocarbon to the tiny swivel.",
+    "Crimp the titanium with small loops, no knots: one on the swivel, one on the 7/0. Run the tag end back into the sleeve so three strands sit in it.",
+    "Crimp the short stinger to the 7/0's eye, and the treble to the other end of it.",
+    "Pin the 7/0 in the bait's nose and one point of the treble in the back half of its back. Stay with a 4X treble: big kings often hang on that small hook alone.",
+    "Skip floats and sinkers. Extra hardware drags on the bait and tires it out.",
+    "Blackfin tuna show up? Cut the wire rig off at the end of the fluorocarbon and tie on a 6/0 live-bait hook."
+   ],
+   "when": "Kite and flat-line live baits for big kings (and wahoo). He fishes it on a 15-30 lb rod with a size 50 conventional reel.",
+   "basis": "sourced",
+   "sources": [
+    "fsftv_genoun_kings",
+    "fsf_kings"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "30 lb"
+     },
+     {
+      "type": "bimini-loop",
+      "label": "Double line",
+      "length": "about 6 ft"
+     },
+     {
+      "type": "fluoro",
+      "label": "Fluorocarbon leader",
+      "size": "40 lb",
+      "length": "6-8 ft"
+     },
+     {
+      "type": "swivel",
+      "label": "Tiny black barrel swivel",
+      "size": "Rated above 45 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "wire",
+      "label": "Titanium wire leader",
+      "size": "45 lb (35 lb at the lightest)",
+      "length": "18-24 in"
+     },
+     {
+      "type": "hook",
+      "label": "VMC live-bait nose hook",
+      "size": "7/0"
+     },
+     {
+      "type": "wire",
+      "label": "Titanium stinger wire",
+      "size": "45 lb (35 lb at the lightest)",
+      "length": "3-6 in"
+     },
+     {
+      "type": "hook",
+      "label": "VMC treble stinger",
+      "size": "No. 2 4X"
+     },
+     {
+      "type": "bait",
+      "label": "Live bait (stinger in the back half)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": "Bimini twist"
+     },
+     {
+      "type": "knot",
+      "name": "Small Albright knot"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop at the hook's eye",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "crimp",
+      "name": "Small crimped loop",
+      "size": "#1 sleeve",
+      "notes": "Run the tag end back down into the sleeve so three strands sit in it (Florida Sport Fishing's article). A haywire twist won't hold in titanium."
+     },
+     {
+      "type": "loop",
+      "name": "Stinger in the back"
+     }
+    ]
+   }
+  },
   "wahoo_live": {
    "name": "Live-bait wahoo rig",
    "kind": "live",
@@ -4953,6 +5076,7 @@
    ],
    "rigs": [
     "kingfish_stinger",
+    "kingfish_titanium",
     "drift_wire",
     "sabiki"
    ],
@@ -6691,6 +6815,154 @@
    ]
   }
  },
+ "compare": [
+  {
+   "id": "king_wahoo",
+   "fish": [
+    "king_mackerel",
+    "wahoo"
+   ],
+   "title": "Kingfish rig or wahoo rig: what's the difference?",
+   "cols": {
+    "king_mackerel": "Kingfish",
+    "wahoo": "Wahoo"
+   },
+   "short": "Same idea, different strength. A kingfish rig is light and small so the bait swims and a wary king eats. A wahoo rig has heavier wire and covers more of the bait, because a wahoo often cuts it in half.",
+   "rows": [
+    {
+     "what": "How you usually fish it",
+     "king_mackerel": "Slow-troll, drift or kite a live bait",
+     "wahoo": "Pull lures fast (12-18 kt), or slow-troll a live bait"
+    },
+    {
+     "what": "Wire on a live bait",
+     "king_mackerel": "30-45 lb, about 18 in to 3 ft",
+     "wahoo": "50 lb or heavier, at least 36 in"
+    },
+    {
+     "what": "Treble hooks",
+     "king_mackerel": "Usually one: No. 4 for small baits, No. 2 or bigger for big ones",
+     "wahoo": "At least two, No. 1"
+    },
+    {
+     "what": "Where the trebles go",
+     "king_mackerel": "In the back, behind the dorsal fin: kings often chop the tail",
+     "wahoo": "One mid-bait, one near the tail: wahoo usually hit the middle"
+    },
+    {
+     "what": "Nose hook",
+     "king_mackerel": "2/0 to 7/0, by bait size and captain",
+     "wahoo": "4/0"
+    },
+    {
+     "what": "Leader above the wire",
+     "king_mackerel": "6-8 ft of 40 lb fluorocarbon on the titanium rig",
+     "wahoo": "30-50 ft of 50 lb fluorocarbon"
+    },
+    {
+     "what": "Main line",
+     "king_mackerel": "20-30 lb",
+     "wahoo": "60 lb for live bait, 130 lb braid for high speed"
+    },
+    {
+     "what": "Fast-trolling rig",
+     "king_mackerel": "Not a kingfish rig",
+     "wahoo": "32-64 oz weight, 24 ft of 300 lb mono, 275 lb cable, two 10/0 hooks"
+    }
+   ],
+   "both": "Might see both? Tie the wahoo wire, 50 lb or heavier. Captains don't fully agree: Tim Altman calls 50 lb the minimum for wahoo, while Mike Genoun fishes 45 lb titanium for both. Wire and trebles are the real difference; nose hook sizes overlap from captain to captain.",
+   "rigs": {
+    "tackle:kingfish_stinger": {
+     "for": [
+      "king_mackerel"
+     ],
+     "tag": "Kingfish rig",
+     "note": "Light wire and one small treble. For wahoo, tie the live-bait wahoo rig."
+    },
+    "tackle:kingfish_titanium": {
+     "for": [
+      "king_mackerel"
+     ],
+     "tag": "Kingfish rig",
+     "note": "Capt. Genoun fishes it for kings and wahoo. If wahoo are the target, step up to 50 lb wire."
+    },
+    "tackle:wahoo_live": {
+     "for": [
+      "wahoo"
+     ],
+     "tag": "Wahoo rig",
+     "note": "Heavier wire and two bigger trebles, spread along the bait."
+    },
+    "tackle:hst_wahoo": {
+     "for": [
+      "wahoo"
+     ],
+     "tag": "Wahoo rig",
+     "note": "Fast trolling only. Not a kingfish rig."
+    },
+    "tackle:drift_wire": {
+     "for": [
+      "king_mackerel",
+      "wahoo"
+     ],
+     "tag": "Kingfish first",
+     "note": "Its 40 lb wire suits kings and mackerel. For wahoo, use 50 lb or heavier."
+    },
+    "tackle:ballyhoo_troll": {
+     "for": [
+      "wahoo"
+     ],
+     "tag": "Wahoo and others",
+     "note": "Also for dolphin, sailfish and tuna. The leader is mono, and wahoo can cut mono."
+    },
+    "book:high-speed-wahoo": {
+     "for": [
+      "wahoo"
+     ],
+     "tag": "Wahoo rig",
+     "note": "Fast trolling only. Not a kingfish rig."
+    },
+    "book:nomad-dtx-trolling": {
+     "for": [
+      "king_mackerel",
+      "wahoo"
+     ],
+     "tag": "Kingfish or wahoo",
+     "note": "Same plug for both. There is no wire in it, so either fish can cut the leader."
+    },
+    "book:gagliardini-grabber-wahoo-ballyhoo": {
+     "for": [
+      "wahoo"
+     ],
+     "tag": "Wahoo rig",
+     "note": "No. 9 wire and big single hooks, much heavier than a kingfish rig."
+    },
+    "book:kingfish-single-treble-stinger-miller": {
+     "for": [
+      "king_mackerel"
+     ],
+     "tag": "Kingfish rig",
+     "note": "Light No. 4 wire and one small treble."
+    },
+    "book:carolina-pier-king-trolley-rig": {
+     "for": [
+      "king_mackerel"
+     ],
+     "tag": "Kingfish rig",
+     "note": "Fished from a pier."
+    }
+   },
+   "sources": [
+    "fsf_altman_wahoo",
+    "fs_stinger",
+    "sws_kings_live",
+    "fsftv_genoun_kings",
+    "fsf_genoun_smoker",
+    "fs_hs_wahoo",
+    "proj_trolling"
+   ]
+  }
+ ],
  "release": {
   "reef_bottom": [
    "Descending device rigged and ready (FWC requires a descending device or venting tool when fishing for reef fish)",
@@ -7996,6 +8268,24 @@
    "type": "magazine",
    "title": "Florida Sportsman: Rig baits for kingfish (one or more stingers)",
    "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932"
+  },
+  {
+   "id": "fsftv_genoun_kings",
+   "type": "magazine",
+   "title": "Florida Sport Fishing TV: Tournament tackle tips (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=y1yDHxn5QVE"
+  },
+  {
+   "id": "fsf_kings",
+   "type": "magazine",
+   "title": "Florida Sport Fishing: Snakes to smokers (titanium kingfish rig)",
+   "url": "https://floridasportfishing.com/snakes-smokers/"
+  },
+  {
+   "id": "fsf_genoun_smoker",
+   "type": "magazine",
+   "title": "Florida Sport Fishing: Sabotage a smoker (kingfish tackle, Capt. Mike Genoun)",
+   "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html"
   },
   {
    "id": "fsf_altman_wahoo",

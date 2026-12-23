@@ -9,6 +9,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 **Bottom line for finding them:** Fish live bottom, low ledges and patch reefs in about 30-180 ft. Schools often spread onto nearby sand. Common on nearly every reef trip from NE Florida around to the Panhandle, and a top bait fish.
 
 ### Habitat and depth
+- Survey check, 2026-12-22: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74. [tools/reef_survey_2026_12/README.md]
 - Trawled at 43-300 ft (13-91 m); main range 30-180 ft (9-55 m), most abundant shallower than 180 ft [manooch1982].
 - FishBase gives 98-230 ft (30-70 m) and lists seagrass, sand flats and patch reefs [fishbase_tomtate].
 - Juveniles also over artificial reefs, ridges, grass beds and near wharves [manooch1982].
@@ -79,6 +80,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Group | Reef / bottom (zones: nearshore, offshore) |
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 10 / 30-180 / 300; confidence medium |
+| Depth in NE | 10 / 30-70 / 300 |
+| Depth in ECF | 10 / 30-70 / 300 |
 | Water temp °F (min / best / max) | 55 / 66-82 / 88; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
 | Structure | prefers ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, coral_reef, charted_wreck, shipwreck, fish_haven; reach 0.5 nm |
@@ -129,11 +132,11 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 **Caveats:** Depth, temperature and spawning come from one older Atlantic trawl study (Cape Fear to Cape Canaveral); Gulf fish may differ. Temperature values are bottom temperatures, not surface. Tomtate is a very common bait fish; it is scored here as a catch, as requested. Seasons are estimates.
 
-**Rules-file sources:** [manooch1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf); [fishbase_tomtate](https://fishbase.se/summary/1128); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); `darcy1983`
+**Rules-file sources:** [manooch1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf); [fishbase_tomtate](https://fishbase.se/summary/1128); [serfs_trends2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf); `darcy1983`; [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
 
 ## Where the data lives
 

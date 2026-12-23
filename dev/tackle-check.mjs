@@ -43,6 +43,23 @@ for (const [k, v] of Object.entries(kb.rigs)) {
   }
   if (v.default_size && !ids.has(v.default_size)) fail(`rig ${k}: default_size ${v.default_size} is not a size`);
 }
+// Look-alike fish (kingfish and wahoo): a full table, and every rig named for one or both says who it is for
+for (const c of kb.compare || []) {
+  checkRefs(`compare ${c.id}`, { sources: c.sources });
+  if (!c.title || !c.short || !c.both || !c.sources?.length) fail(`compare ${c.id}: needs title, short, both, sources`);
+  for (const f of c.fish) {
+    if (!ruleIds.includes(f) || !c.cols[f]) fail(`compare ${c.id}: bad fish ${f}`);
+    for (const r of c.rows) if (!r.what || !r[f]) fail(`compare ${c.id}: row "${r.what}" has no ${f}`);
+    for (const r of kb.species[f].rigs) if (r !== 'sabiki' && !c.rigs[`tackle:${r}`]) fail(`compare ${c.id}: ${f} rig ${r} doesn't say who it is for`);
+  }
+  const bookIds = JSON.parse(readFileSync(new URL('../data/rigbook.json', import.meta.url))).rigs;
+  for (const [k, w] of Object.entries(c.rigs)) {
+    const [kind, rid] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
+    if (kind === 'tackle' ? !kb.rigs[rid] : !bookIds.some((b) => b.id === rid)) fail(`compare ${c.id}: no such rig ${k}`);
+    if (!w.tag || !w.note || !w.for?.length || w.for.some((f) => !c.fish.includes(f))) fail(`compare ${c.id}: ${k} needs for, tag, note`);
+  }
+  for (const b of bookIds) if (b.species.every((s) => c.fish.includes(s)) && !c.rigs[`book:${b.id}`]) fail(`compare ${c.id}: Rig Book rig ${b.id} doesn't say who it is for`);
+}
 const chickenRig = { id: 'chicken', ...kb.rigs.chicken };
 if (pickSize(chickenRig, 'black_sea_bass')?.id !== 'light') fail('sea bass should get the light chicken rig');
 if (pickSize(chickenRig, 'red_snapper')?.id !== 'standard') fail('chicken rig default should be standard');

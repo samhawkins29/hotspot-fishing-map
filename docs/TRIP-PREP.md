@@ -18,13 +18,14 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | Key | What it holds |
 |---|---|
 | `setups` | Rod and reel outfits (15): rod, reel, line, leader, use, basis, sources |
-| `rigs` | Rigs (39): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
+| `rigs` | Rigs (40): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
 | `species` | One entry per fish in the hot spot rules (85). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
 | `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf, sharks), with the date checked |
 | `night_before` | Prep notes by kind of fishing (troll, live, bottom, deep, inshore, surf); picked from the rigs a trip uses |
 | `kinds` | The four "kind of trip" buttons and which fish groups they show |
+| `compare` | Fish whose rigs get mixed up (kingfish and wahoo): a side-by-side table, and `rigs` (`tackle:<id>` or `book:<id>`) saying who each rig is for and what to change for the other fish. Depth and water temp rows are read live from `hotspot-rules.json`. A new kingfish or wahoo rig needs an entry here or the check fails |
 | `trolling` | Copy of the project trolling library (speed, bottom depth, water temp, timing, spread) by region and month |
 | `sources` | Every source id with type (agency, academic, magazine, project) and link |
 
@@ -118,6 +119,7 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   the finished `length` from the sources (data holds finished lengths only, as the source words them) plus the tag
   each end's knot guide gives (haywire, uni, palomar, non-slip loop, uni-to-uni, no-name 6 in; Albright, PR 10 in).
   Crimps, clinch, snell and others with no number say "a little". Threaded, sliding and clip joints add nothing.
+  When only crimps or unmeasured knots are added, the line says "Cut a little longer than" the finished length.
   No source length: "Length not given by this rig's sources". Never fill a length without a source.
 - **The text** lives in `data/rig-parts.json`: one entry per part type with variants picked from the part's label
   (an egg sinker, pyramid or bank sinker; a circle, J, treble or stinger hook; a jig head, bucktail or slow pitch jig;
@@ -143,7 +145,7 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   swivel in the Rig Book's chart rated at or above the heaviest line tied to them, and crimps get the smallest
   charted sleeve for the leader; both are marked "matched from chart" on the card. Knots are only named where the
   source names them.
-- **The check** `node dev/rig-art-check.mjs` draws all 87 drawings and fails on: a part with no explanation, numbers
+- **The check** `node dev/rig-art-check.mjs` draws every drawing and fails on: a part with no explanation, numbers
   not in the source, a swivel rated under the line tied to it, a crimp sleeve not charted for its leader, a crimp on
   single-strand wire, parts out of order (anything but bait or a stinger below a hook, a bank sinker or swivel not at
   the end, a sliding sinker with nothing below it, main line not at the top), a light-to-heavy size ladder that steps
@@ -219,7 +221,7 @@ that size; the list under the drawing is the shopping list. The print sheet adds
 - **`rigs`**: `tackle:<id>` or `book:<id>`. `swap` lists parts (`"2"` = third part, `"1b0"` = first part of the second
   part's branch), `joints` lists knots and crimps, `sizes` overrides both for one size set. `same` = we found no sourced
   upgrade, with the reason shown to the angler. Adding, removing or reordering a rig's parts means updating its entry.
-- **Titanium** (live-bait kingfish and wahoo): 4-turn clinch knot, Albright, or a small crimp with three strands in the sleeve, never a haywire twist
+- **Titanium** (live-bait kingfish and wahoo, and the everyday drawing of `kingfish_titanium`): 4-turn clinch knot, Albright, or a small crimp with three strands in the sleeve, never a haywire twist
   (Florida Sport Fishing, Salt Water Sportsman, AFW). Trolled wahoo rigs stay on 49-strand cable or stiff steel wire.
 - **Fluorocarbon is about stealth, not toughness**: On The Water's rub test had same-strength mono lasting as long or longer.
 - Swivel makers disagree on black or shiny: many wahoo and kingfish rigs use black; Poveromo trolls

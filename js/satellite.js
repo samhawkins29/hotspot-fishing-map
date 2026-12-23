@@ -2,6 +2,7 @@
 // Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
 // so the browser never talks to NOAA directly and everything works offline once cached.
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
+import { satFiles } from './offline.js';
 import { CHL_BACK_MAX_H, chlBackInit, chlBackAdd } from './hotspot-engine.js';
 
 const SST_IDS = { latest: 'sst_latest', pass: 'sst_pass', blend: 'sst_blend' };
@@ -89,6 +90,18 @@ export function initSatellite(map, opts = {}) {
     const data = new Float32Array(raw.length);
     for (let i = 0; i < raw.length; i++) data[i] = raw[i] === 0 ? NaN : raw[i] / 100;
     const age = item.age ? await get(item.age, Uint8Array) : null;
+    // Weak signal can pair a new list with the picture saved from an earlier update. Label it by when
+    // that picture was published, or its own time when remembered, not by the new list's time, and let the next check replace it.
+    const made = Date.parse(state.manifest.generated);
+    if (productId === 'sst_latest' && raw.published && raw.published < made) {
+      leftover = true;
+      let was = null;
+      try { was = JSON.parse(localStorage.getItem('hotspot.sst.saved')); } catch { /* private mode */ }
+      const t = was?.published === raw.published ? was.time : new Date(Math.min(Date.parse(item.time), raw.published)).toISOString();
+      item = { ...item, time: t, date: t.slice(0, 10) };
+    } else if (productId === 'sst_latest' && raw.published) {
+      try { localStorage.setItem('hotspot.sst.saved', JSON.stringify({ published: raw.published, time: item.time })); } catch { /* ignore */ }
+    }
     return { grid: { ...gridDef('sst'), data }, age, item, productId };
   }
   async function loadCHL(item) {
@@ -367,7 +380,7 @@ export function initSatellite(map, opts = {}) {
       const chl = chlItem && layerState.chl.on ? await loadCHL(chlItem).catch(() => null) : (chlItem ? { lazy: true, item: chlItem } : null);
       if (seq !== loadSeq) return;
       state.sst = sst && !sst.lazy ? sst : null;
-      state.sstPick = pid ? { productId: pid, item } : null;
+      state.sstPick = pid ? { productId: pid, item: sst?.item || item } : null;
       state.chl = chl && !chl.lazy ? chl : null;
       state.chlPick = chlItem;
       if (state.range.auto && !keepRange) autoRange();
@@ -401,30 +414,109 @@ export function initSatellite(map, opts = {}) {
   }
 
   // ---------- manifest / auto refresh ----------
+  // First load: whatever answers first (sw.js gives the saved copy after a few seconds of weak signal),
+  // so the map is never empty. Every check after that must be a live answer (checkLive), because a saved
+  // copy looks exactly like "nothing new" (Dec 22 2026: a tablet sat on a 25 h old picture all day).
   let lastGenerated = null;
-  async function refreshManifest() {
+  let leftover = false; // the picture on screen is older than its list (see loadSST)
+  async function firstLoad() {
     try {
       const res = await fetch(BASE + 'manifest.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
-      const m = await res.json();
-      if (m.generated !== lastGenerated) {
-        const first = lastGenerated === null;
-        lastGenerated = m.generated;
-        state.manifest = m;
-        cache.clear();
-        if (state.choice !== 'latest' && !dates().includes(state.choice)) state.choice = 'latest';
-        await loadView();
-        if (!first) opts.onChange?.('refresh');
-        else opts.onChange?.('init');
-      }
+      await useManifest(await res.json());
     } catch (e) {
       if (!state.manifest) refreshUI('Satellite data not available offline yet.');
     }
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshManifest(); });
-  // A tablet left open on the console never hides the page, so also look for a new build every 30 min.
-  setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine !== false) refreshManifest(); }, 30 * 60 * 1000);
-  window.addEventListener('online', refreshManifest);
+  async function useManifest(m) {
+    const first = lastGenerated === null;
+    lastGenerated = m.generated;
+    state.manifest = m;
+    cache.clear();
+    leftover = false;
+    if (state.choice !== 'latest' && !dates().includes(state.choice)) state.choice = 'latest';
+    await loadView();
+    opts.onChange?.(first ? 'init' : 'refresh');
+  }
+
+  async function live(file, ms) {
+    const res = await fetch(BASE + file, { cache: 'no-store', signal: AbortSignal.timeout?.(ms) });
+    if (!res.ok) return null;
+    return { res, body: await res.arrayBuffer() };
+  }
+  /**
+   * Ask the site itself for newer data. Downloads the whole new set before switching to it, so a
+   * dropped signal leaves the old picture with its own (old) age, on screen and saved.
+   * Returns 'new', 'same' or 'fail'.
+   */
+  async function checkLive() {
+    try {
+      const head = await live('manifest.json', 20000);
+      if (!head) return 'fail';
+      const m = JSON.parse(new TextDecoder().decode(head.body));
+      if (lastGenerated && (m.generated < lastGenerated || (m.generated === lastGenerated && !leftover))) return 'same';
+      const made = Date.parse(m.generated);
+      const got = [['manifest.json', head]];
+      await Promise.all(satFiles(m, { latestOnly: true }).map(async (f) => {
+        const r = await live(f, 60000);
+        if (!r) return; // not on the site: its layer copes on its own
+        const published = Date.parse(r.res.headers.get('last-modified') || '');
+        if (published < made) throw new Error(`${f} is not updated yet`); // the web host is mid-switch
+        got.unshift([f, r]);
+      }));
+      if (typeof caches !== 'undefined') {
+        try {
+          const c = await caches.open('sat-v1'); // SAT in sw.js
+          for (const [f, { res, body }] of got) await c.put(new URL(BASE + f, location.href).href, new Response(body, { headers: res.headers }));
+        } catch { /* storage full or private mode: still show it */ }
+      }
+      await useManifest(m);
+      return leftover ? 'fail' : 'new';
+    } catch { return 'fail'; }
+  }
+
+  // Look again every 10 min while on screen (a tablet left open on the console never hides the page),
+  // and soon after a miss: the tablet often wakes up a moment before its Wi-Fi does.
+  const CHECK_MS = 10 * 60000, RETRY_MS = [15000, 45000, 120000, 300000];
+  let firstLoading = null, checking = null, checkTimer = null, misses = 0;
+  function refreshManifest() {
+    checking ||= (async () => {
+      if (!state.manifest) await (firstLoading = firstLoad());
+      const r = await checkLive();
+      misses = r === 'fail' ? misses + 1 : 0;
+      return r;
+    })().finally(() => {
+      checking = null;
+      clearTimeout(checkTimer);
+      checkTimer = setTimeout(autoCheck, misses ? RETRY_MS[misses - 1] || CHECK_MS : CHECK_MS);
+    });
+    return checking;
+  }
+  function autoCheck() {
+    if (document.visibilityState === 'visible' && navigator.onLine !== false) refreshManifest();
+    else { clearTimeout(checkTimer); checkTimer = setTimeout(autoCheck, CHECK_MS); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { misses = 0; refreshManifest(); } });
+  window.addEventListener('online', () => { misses = 0; refreshManifest(); });
+
+  // Refresh button on the top label, only when the hourly picture is older than NOAA's usual 1-2 h delay.
+  const OLD_H = 3;
+  let refreshMsg = '', refreshBusy = false, msgTimer = null;
+  const sstAgeH = () => (state.sstPick ? (Date.now() - Date.parse(state.sstPick.item.time)) / 3600000 : null);
+  const canRefresh = () => layerState.sst.on && state.sstPick?.productId === 'sst_latest' && sstAgeH() >= OLD_H;
+  async function tapRefresh() {
+    if (refreshBusy) return;
+    clearTimeout(msgTimer);
+    refreshBusy = true; refreshMsg = 'Checking for newer water temps…'; renderBadges();
+    const r = await refreshManifest();
+    refreshBusy = false;
+    const age = fmtAge(sstAgeH());
+    refreshMsg = r === 'new' ? `Updated. Water temps now ${age}`
+      : r === 'same' ? `Nothing newer yet. The newest is ${age}`
+        : navigator.onLine === false ? 'No signal. Still showing the saved one' : 'Weak signal. Will keep trying';
+    renderBadges();
+    msgTimer = setTimeout(() => { refreshMsg = ''; renderBadges(); }, 6000);
+  }
 
   let moveTimer = null;
   map.on('moveend', () => {
@@ -472,7 +564,7 @@ export function initSatellite(map, opts = {}) {
       // instead of "2 h old" (Dec 21 2026 back-check: 99% of the map was 2 days old, 1-8 F warm).
       parts.push(productId === 'sst_latest'
         ? (fi && fi.share >= 0.5
-          ? `SST: ${Math.floor(fi.share * 100)}% from older readings (clouds), about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
+          ? `SST: ${Math.floor(fi.share * 100)}% filled in for clouds, about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
           : `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`)
         : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
@@ -526,12 +618,16 @@ export function initSatellite(map, opts = {}) {
     const t = badgeText();
     const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
     if (!info) badgeInfoOpen = false;
+    const again = refreshMsg || canRefresh();
     for (const el of badges) {
-      el.hidden = !t;
-      el.innerHTML = `<span class="sat-badge-text sat-long">${esc(t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>${info
+      el.hidden = !t && !refreshMsg;
+      el.innerHTML = `${refreshMsg ? `<span class="sat-badge-text" role="status">${esc(refreshMsg)}</span>`
+        : `<span class="sat-badge-text sat-long">${esc(t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>`}${again
+        ? `<button type="button" class="sat-badge-more sat-badge-refresh" aria-label="Refresh water temperature" ${refreshBusy ? 'disabled' : ''}>↻<span class="sat-long"> Refresh</span></button>` : ''}${info
         ? `<button type="button" class="sat-badge-more" aria-expanded="${badgeInfoOpen}">${badgeInfoOpen ? 'Close' : 'More info'}</button>` : ''}${info && badgeInfoOpen
         ? `<p class="sat-badge-info">${esc(info)}</p>` : ''}`;
-      el.querySelector('.sat-badge-more')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
+      el.querySelector('.sat-badge-refresh')?.addEventListener('click', tapRefresh);
+      el.querySelector('.sat-badge-more[aria-expanded]')?.addEventListener('click', () => { badgeInfoOpen = !badgeInfoOpen; renderBadges(); });
     }
   }
 
@@ -691,7 +787,7 @@ export function initSatellite(map, opts = {}) {
       return out;
     },
     async getHotspotInputs() {
-      if (!state.manifest) await refreshManifest();
+      if (!state.manifest) { refreshManifest(); await firstLoading; } // the live check goes on behind it
       const m = state.manifest;
       if (!m) return { manifest: null, sst: null, front: null, chl: null, edge: null };
       const p = m.products;

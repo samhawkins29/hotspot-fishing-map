@@ -4,9 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Asked for hourly: GitHub skips many scheduled runs when it is busy (Dec 20-21 2026: 5 of 16
-    # two-hourly runs started, ~6 h apart), so asking every hour gets an update about every 2-3 h.
-    - cron: "17 * * * *"
+    # NOAA posts each hour's satellite temps about 3 minutes after the next hour starts. GitHub skips most
+    # scheduled runs (Dec 22 2026: asked hourly, 4 ran in 22 h, up to 8 h apart), so ask four times an
+    # hour. The check job below ends a run early when there is nothing new to publish.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+      # Pushes and manual runs always build. A scheduled run builds only when NOAA has a newer hour, the live
+      # data is over 100 min old, or the live site is not this commit (a push build this run replaced in the queue).
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          go=true
+          if [ "$EVENT" = "schedule" ]; then
+            go=$(python3 -I tools/needs_update.py --site https://samhawkins29.github.io/hotspot-fishing-map/ --commit "$GITHUB_SHA") || go=true
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -100,6 +122,7 @@ jobs:
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '.sat_cache' --exclude 'dev' --exclude 'tools' ./ _site/
           touch _site/.nojekyll
+          echo "$GITHUB_SHA" > _site/build.txt
           ls -la _site/data/sat | head -20 || true
 
       - uses: actions/configure-pages@v6
