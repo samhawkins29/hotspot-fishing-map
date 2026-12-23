@@ -465,12 +465,14 @@
     "historic_wreck": 0.5,
     "foul_ground": 0.4,
     "unverified_reef_site": 0.4,
-    "survey_hardbottom_station": 0.95
+    "survey_hardbottom_station": 0.95,
+    "survey_reef_exact": 0.8
    },
    "basis": "ESTIMATE. No Florida source gives a horizontal distance-decay value; red snapper show strong site fidelity (residency 0.79) and sit ~2 m off the bottom (Bacheler 2021). Calibrate with catch data.",
    "popup_text": "Use structures/structure_types.json 'about' text for the structure popup; use species why.structure for the reason.",
    "position_error_nm": {
     "survey_hardbottom_station": 0.3,
+    "survey_reef_exact": 0.03,
     "charted_hard_bottom": 0.2,
     "charted_wreck": 0.05
    },
@@ -6871,7 +6873,10 @@
     "crosscheck_r1",
     "bacheler2019_biodiv",
     "farmer2017",
-    "mitchell2014"
+    "mitchell2014",
+    "gulf_atlas_occurrence",
+    "sedar45_rd10",
+    "sedar31_dw28"
    ],
    "depth_ft_by_region": {
     "NE": {
@@ -6894,15 +6899,23 @@
     },
     "BIGBEND": {
      "min": 50,
-     "opt_min": 90,
-     "opt_max": 250,
+     "opt_min": 150,
+     "opt_max": 300,
      "max": 450
     },
     "SW": {
      "min": 60,
-     "opt_min": 110,
-     "opt_max": 280,
+     "opt_min": 170,
+     "opt_max": 330,
      "max": 500
+    }
+   },
+   "why_by_region": {
+    "BIGBEND": {
+     "depth": "In the Big Bend, NOAA reef cameras saw them about five times as often past 200 ft as in 80-150 ft."
+    },
+    "SW": {
+     "depth": "Off southwest Florida red snapper are mostly a deep fish, best in about 200-330 ft."
     }
    }
   },
@@ -7161,7 +7174,9 @@
     "noaa_vermilion",
     "farmer2017",
     "bacheler2019_biodiv",
-    "seamapsa_serfs"
+    "seamapsa_serfs",
+    "gulf_atlas_occurrence",
+    "sedar45_rd10"
    ],
    "depth_ft_by_region": {
     "ECF": {
@@ -7169,11 +7184,29 @@
      "opt_min": 75,
      "opt_max": 180,
      "max": 450
+    },
+    "BIGBEND": {
+     "min": 50,
+     "opt_min": 130,
+     "opt_max": 300,
+     "max": 450
+    },
+    "SW": {
+     "min": 60,
+     "opt_min": 170,
+     "opt_max": 330,
+     "max": 450
     }
    },
    "why_by_region": {
     "ECF": {
      "depth": "Off east-central Florida survey traps catch them from about 75 ft out to about 180 ft."
+    },
+    "BIGBEND": {
+     "depth": "In the Big Bend, NOAA reef cameras saw them two to three times as often past about 120 ft as shallower."
+    },
+    "SW": {
+     "depth": "Off southwest Florida they are mostly a deep fish, best in about 200-330 ft."
     }
    }
   },
@@ -11763,7 +11796,8 @@
     "able1993",
     "noaa_goldentile",
     "safmc_spawning",
-    "crosscheck_r1"
+    "crosscheck_r1",
+    "nrda_longline"
    ],
    "bottom_temp_c": {
     "min": 8.6,
@@ -11773,6 +11807,28 @@
      "noaa_goldentile"
     ],
     "note": "Bottom temperature, not SST. NOAA range-wide 9.4-14.4 C."
+   },
+   "depth_ft_by_region": {
+    "PAN": {
+     "min": 300,
+     "opt_min": 680,
+     "opt_max": 1250,
+     "max": 1600
+    },
+    "BIGBEND": {
+     "min": 300,
+     "opt_min": 680,
+     "opt_max": 1250,
+     "max": 1600
+    }
+   },
+   "why_by_region": {
+    "PAN": {
+     "depth": "Off the Panhandle and Big Bend, NOAA longlines caught them most in about 700-1,300 ft."
+    },
+    "BIGBEND": {
+     "depth": "Off the Panhandle and Big Bend, NOAA longlines caught them most in about 700-1,300 ft."
+    }
    }
   },
   {
@@ -12025,7 +12081,8 @@
    "overall_confidence": "medium",
    "caveats": "Depth comes from NOAA; regions are best guesses.",
    "sources": [
-    "noaa_bluelinetile"
+    "noaa_bluelinetile",
+    "nrda_longline"
    ],
    "bottom_temp_c": {
     "min": 15.0,
@@ -12042,6 +12099,19 @@
     "decay_nm": 1.5,
     "max_distance_nm": 5,
     "floor": 0.4
+   },
+   "depth_ft_by_region": {
+    "SW": {
+     "min": 98,
+     "opt_min": 400,
+     "opt_max": 900,
+     "max": 1300
+    }
+   },
+   "why_by_region": {
+    "SW": {
+     "depth": "Off southwest Florida, NOAA longlines caught nearly all of them in about 400-900 ft."
+    }
    }
   },
   {
@@ -12509,7 +12579,8 @@
    "caveats": "No source was found for depth or season; these are best guesses. The map scores depth only.",
    "sources": [
     "crosscheck_r1",
-    "gcoos_yellowedge"
+    "gcoos_yellowedge",
+    "nrda_longline"
    ],
    "slope": {
     "weight": 0.2,
@@ -12518,6 +12589,28 @@
     "decay_nm": 1.5,
     "max_distance_nm": 5,
     "floor": 0.4
+   },
+   "depth_ft_by_region": {
+    "PAN": {
+     "min": 350,
+     "opt_min": 550,
+     "opt_max": 900,
+     "max": 1150
+    },
+    "SW": {
+     "min": 350,
+     "opt_min": 550,
+     "opt_max": 900,
+     "max": 1150
+    }
+   },
+   "why_by_region": {
+    "PAN": {
+     "depth": "NOAA longlines off Gulf Florida caught them most in about 400-900 ft."
+    },
+    "SW": {
+     "depth": "NOAA longlines off Gulf Florida caught them most in about 400-900 ft."
+    }
    }
   },
   {
@@ -31229,6 +31322,30 @@
    "id": "sedar42_dw04",
    "citation": "Sagarese SR, Grüss A, Karnauskas M, Walter JF III. 2014. Ontogenetic spatial distributions of red grouper within the northeastern Gulf of Mexico and spatio-temporal overlap with red tide events. SEDAR42-DW-04.",
    "url": "https://sedarweb.org/documents/sedar-42-dw-04-ontogenetic-spatial-distributions-of-red-grouper-epinephelus-morio-within-the-northeastern-gulf-of-mexico-and-spatio-temporal-overlap-with-red-tide-events",
+   "type": "agency"
+  },
+  {
+   "id": "gulf_atlas_occurrence",
+   "citation": "NOAA SEFSC. Gulf of Mexico Data Atlas: occurrence of red, vermilion and lane snapper, gag and red grouper in SEAMAP reef fish camera (1995-2017) and NMFS bottom longline (2001-2018) surveys.",
+   "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Occurrence_of_Red_Snapper_in_the_Gulf_of_Mexico_2019/FeatureServer",
+   "type": "agency"
+  },
+  {
+   "id": "sedar45_rd10",
+   "citation": "SEDAR45-RD10. Modeling the spatial distribution of commercially important reef fishes on the West Florida Shelf.",
+   "url": "https://sedarweb.org/documents/sedar45-rd10-modeling-the-spatial-distribution-of-commercially-important-reef-fishes-on-the-west-florida-shelf/",
+   "type": "agency"
+  },
+  {
+   "id": "sedar31_dw28",
+   "citation": "SEDAR31-DW28. Red snapper findings from the NMFS Panama City Laboratory trap and camera survey, 2004-2011.",
+   "url": "https://sedarweb.org/documents/s31dw28-red-snapper-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2011/",
+   "type": "agency"
+  },
+  {
+   "id": "nrda_longline",
+   "citation": "NOAA NMFS Mississippi Laboratories. Bottom longline survey data provided to the Deepwater Horizon Natural Resource Damage Assessment, 1995-2013 (NCEI Accession 0147683).",
+   "url": "https://www.fisheries.noaa.gov/inport/item/29562",
    "type": "agency"
   }
  ],

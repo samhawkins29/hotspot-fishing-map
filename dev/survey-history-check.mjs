@@ -18,7 +18,7 @@ const all = process.argv.includes('--all');
 const rules = json('data/hotspot-rules.json');
 const reef = rules.species.filter((s) => s.group === 'reef_bottom').map((s) => s.id);
 const { visits, fish } = readVisits();
-const REGIONS = Object.keys(USE);
+const REGIONS = AREAS.filter((a) => a.kind !== 'camera').flatMap((a) => a.regions); // Gulf: dev/gulf-stations-check.mjs
 
 const train = visits.filter((v) => v.year < TEST_FROM), test = visits.filter((v) => v.year >= TEST_FROM);
 const use = Object.fromEntries(REGIONS.map((r) => [r, all ? reef : USE[r]]));

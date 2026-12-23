@@ -65,6 +65,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 50 / 90-250 / 450; confidence high |
 | Depth in ECF | 50 / 75-180 / 450 |
+| Depth in BIGBEND | 50 / 130-300 / 450 |
+| Depth in SW | 60 / 170-330 / 450 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.45, struct 0.5 |
 | Structure | prefers hardbottom_polygon, survey_hardbottom_station, ledge, rock, reef_modules, charted_wreck, concrete, vessel, metal, unverified_reef_site; reach 0.5 nm; relief moderate |
@@ -115,7 +117,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 **Caveats:** Depth is documented (most common shallower than about 180 ft). Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. Seasons are best guesses.
 
-**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP)
+**Rules-file sources:** [noaa_vermilion](https://www.fisheries.noaa.gov/species/vermilion-snapper); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [seamapsa_serfs](https://gis.myfwc.com/hosting/rest/services/SEAMAP); [gulf_atlas_occurrence](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Occurrence_of_Red_Snapper_in_the_Gulf_of_Mexico_2019/FeatureServer); [sedar45_rd10](https://sedarweb.org/documents/sedar45-rd10-modeling-the-spatial-distribution-of-commercially-important-reef-fishes-on-the-west-florida-shelf/)
 
 ## Changes made to this fish
 
@@ -124,6 +126,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.
 
 ## Where the data lives
 

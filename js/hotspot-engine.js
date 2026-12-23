@@ -225,7 +225,7 @@ export function classOf(C, score) {
 // v2 structure types score like their closest rated type (chart notes are also down-weighted by confidence)
 const TYPE_ALIAS = {
   mapped_hardbottom: 'hardbottom_polygon', mapped_coral_reef: 'coral_reef',
-  charted_coral_bottom: 'patch_reef',
+  charted_coral_bottom: 'patch_reef', survey_reef_exact: 'survey_hardbottom_station',
   charted_rock_bottom: 'rock', charted_hard_bottom: 'unverified_reef_site',
 };
 
@@ -297,7 +297,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
   const items = new Int32Array(keep.length);
   keep.forEach((i, j) => { if (key[j] >= 0) items[fill[key[j]]++] = i; });
   // k0 is capped at 1 for the score; kRaw keeps the uncapped value for the tie-break (G)
-  const k0 = new Float32Array(S.n), kRaw = new Float32Array(S.n), err = new Float32Array(S.n);
+  const k0 = new Float32Array(S.n), kRaw = new Float32Array(S.n), err = new Float32Array(S.n), trap = new Uint8Array(S.n);
   const rs = C.relief?.[st.relief];  // tall wrecks outrank low modules for species that want relief
   for (const i of keep) {
     const t = S.typeNames[S.type[i]];
@@ -313,9 +313,10 @@ export function buildStructIndex(C, sp, S, skip = null) {
     }
     k0[i] = Math.min(1, k);
     kRaw[i] = k;
+    trap[i] = to === 'survey_reef_exact' ? 1 : 0;
     err[i] = C.posErr[to] ?? C.posErr[t] ?? 0;  // rounded survey positions: allow for their position error
   }
-  return { bw, bh, start: counts, items, k0, kRaw, err, keep: Int32Array.from(keep), maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,
+  return { bw, bh, start: counts, items, k0, kRaw, err, trap, keep: Int32Array.from(keep), maxNm: st.maxNm, L: st.decayNm || st.maxNm / 3,
     dPer: C.density.per_candidate ?? 0.05, dCap: C.density.cap ?? 0.15, sepNm: C.density.min_separation_nm ?? 0,
     fullAtFt: rs?.full_at_ft ?? 20 };
 }
@@ -363,8 +364,9 @@ export function structK(idx, S, lon, lat, out) {
     order.sort((a, b) => hits[b + 1] - hits[a + 1]);
     const kept = [];
     for (const j of order) {
-      let ok = true;
-      for (const q of kept) if (Math.hypot(hits[j + 2] - hits[q + 2], hits[j + 3] - hits[q + 3]) < sep) { ok = false; break; }
+      // crews set several traps on one reef, so extra trap spots don't make it a bigger one
+      let ok = !(kept.length && idx.trap[hits[j]]);
+      if (ok) for (const q of kept) if (Math.hypot(hits[j + 2] - hits[q + 2], hits[j + 3] - hits[q + 3]) < sep) { ok = false; break; }
       if (ok) kept.push(j);
     }
     count = kept.length;
@@ -665,7 +667,7 @@ function surveyText(sp, r) {
   const hits = v.fish[sp.id] || 0, usual = v.usual[sp.id], good = v.effect > 0;
   // the score fades catches with distance; don't quote a count that points the other way
   if (good !== hits / v.visits > usual) return wider;
-  const [who, unit] = v.area.kind === 'trap' ? ['survey traps', 'sets'] : ['survey divers', 'dives'];
+  const [who, unit] = { trap: ['survey traps', 'sets'], camera: ['NOAA reef cameras', 'drops'] }[v.area.kind] || ['survey divers', 'dives'];
   const verb = v.area.kind === 'trap' ? 'caught' : 'saw';
   const share = usual >= 0.01 ? `${Math.round(usual * 100)}%` : 'under 1%';
   return { good, text: `${who} within ${SURVEY_CARD_NM} nm ${verb} ${sizedFish(v.area.kind, sp.id)} on ${hits} of ${v.visits} ${unit} (${v.area.years.join('-')}), against a usual ${share}` };

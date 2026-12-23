@@ -85,8 +85,8 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Depth in NE | 40 / 60-200 / 400 |
 | Depth in ECF | 40 / 60-200 / 400 |
 | Depth in PAN | 40 / 60-200 / 450 |
-| Depth in BIGBEND | 50 / 90-250 / 450 |
-| Depth in SW | 60 / 110-280 / 500 |
+| Depth in BIGBEND | 50 / 150-300 / 450 |
+| Depth in SW | 60 / 170-330 / 500 |
 | Water temp °F (min / best / max) | 53.6 / 60.8-86 / 91.4; cold kill -; confidence low |
 | Weights | sst 0.05, depth 0.4, struct 0.55 |
 | Structure | prefers vessel, concrete, reef_modules, metal, ledge, charted_wreck, shipwreck, hardbottom_polygon, survey_hardbottom_station, rock, coral_reef, patch_reef, unverified_reef_site; reach 0.5 nm; relief moderate |
@@ -139,7 +139,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 **Caveats:** The depth range comes from Gulf data; the 60-300 ft core is a best guess. Water temperature counts only a little: no good source gives a range for this fish, and surface temperature says little about the bottom. How common it is in each region is a best guess. Florida has the most red snapper of any South Atlantic state: they were seen on 53% of NOAA reef-survey videos off Florida, against 15-35% from Georgia to North Carolina.
 
-**Rules-file sources:** [noaa_redsnapper](https://www.fisheries.noaa.gov/species/red-snapper); [bacheler2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [mitchell2014](https://doi.org/10.1080/19425120.2014.920743)
+**Rules-file sources:** [noaa_redsnapper](https://www.fisheries.noaa.gov/species/red-snapper); [bacheler2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871); [usgs_groupers_edge](https://pubs.usgs.gov/publication/70034342); [safmc_spawning](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf); [fwc_howtofish](https://myfwc.com/fishing/saltwater/recreational/how-to-fish/); [crosscheck_r1](file:///mnt/project-files/hotspots/research_notes/Florida%20fish%20hot%20spot%20habitat%20rules/crosscheck_round1.md); [bacheler2019_biodiv](https://repository.library.noaa.gov/view/noaa/52521); [farmer2017](https://doi.org/10.1371/journal.pone.0172968); [mitchell2014](https://doi.org/10.1080/19425120.2014.920743); [gulf_atlas_occurrence](https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Occurrence_of_Red_Snapper_in_the_Gulf_of_Mexico_2019/FeatureServer); [sedar45_rd10](https://sedarweb.org/documents/sedar45-rd10-modeling-the-spatial-distribution-of-commercially-important-reef-fishes-on-the-west-florida-shelf/); [sedar31_dw28](https://sedarweb.org/documents/s31dw28-red-snapper-findings-from-the-nmfs-panama-city-laboratory-trap-camera-fishery-independent-survey-2004-2011/)
 
 ## Changes made to this fish
 
@@ -150,6 +150,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season 0.9 -> 1.0 and Atlantic spawning text (80-100 ft off NE Florida, Jun-Jul). Why: NOAA SERFS video saw red snapper on 53% of Florida stations, the most of any state (Bacheler 2019); Farmer 2017 spawning model.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip).
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend best 90-250 -> 150-300 ft, Southwest 110-280 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Why: cameras saw them on about 20% of Big Bend stations past 200 ft against 3-5% in 80-150 ft; a commercial catch study puts the west Florida peak at about 200-330 ft.
 
 ## Where the data lives
 
