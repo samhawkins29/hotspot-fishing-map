@@ -54,6 +54,19 @@ def catches(year):
                 out[a['EVENTNAME']].add(fish)
 
 
+def stations(year):
+    """Every trap set FWC lists that year, with or without fish."""
+    out, start = set(), 0
+    while True:
+        q = urlencode({'where': '1=1', 'outFields': 'EVENTNAME', 'returnGeometry': 'false', 'f': 'json',
+                       'orderByFields': 'OBJECTID', 'resultOffset': start, 'resultRecordCount': 1000})
+        page = json.load(urlopen(SERVER.format(year, CATCH_LAYER[year] - 1) + q, timeout=60))['features']
+        if not page:
+            return out
+        start += len(page)
+        out |= {f['attributes']['EVENTNAME'] for f in page}
+
+
 def nm(a, b):
     return math.hypot((a[0] - b[0]) * 60, (a[1] - b[1]) * 60 * math.cos(math.radians(a[0])))
 
@@ -89,8 +102,9 @@ def main():
         caught = {}
         for c in pool.map(catches, CATCH_LAYER):
             caught.update(c)
+        caught_sets = set().union(*pool.map(stations, CATCH_LAYER))
 
-    sets = []
+    sets, empty = [], []
     for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
         if r['Trap_Valid_Boat'] != 'Yes' or not r['Start_Latitude'] or not r['Start_Longitude']:
             continue
@@ -98,9 +112,13 @@ def main():
         if not (24 < lat < 30.75 and -81.6 < lon < -79):
             continue
         year, fish = int(r['Year']), caught.get(r['PCG'], set())
-        if fish or r['Habitat'].upper() == 'TRUE':
+        published = year in CATCH_LAYER and r['PCG'] in caught_sets
+        if not fish and r['Habitat'].upper() != 'TRUE':
+            if published:
+                empty.append((lat, lon))
+        else:
             sets.append({'at': (lat, lon), 'year': year, 'ft': float(r['Start_Depth']) * FT if r['Start_Depth'] else None,
-                         'fish': fish, 'known': year in CATCH_LAYER})
+                         'fish': fish, 'known': published})
     # one point per reef, starting from the best catches
     reefs = []
     for s in sorted(sets, key=lambda s: (-len(s['fish'] - {'tomtate (bait)'}), s['at'])):
@@ -117,19 +135,23 @@ def main():
         lat, lon = reef[0]['at']
         years = sorted({s['year'] for s in reef})
         when = f'{years[0]}-{years[-1]}' if len(years) > 1 else str(years[0])
-        known = [s for s in reef if s['known'] and s['fish']]
+        known = [s for s in reef if s['known']]
+        total = len(known) + sum(abs(e[0] - lat) < 0.002 and nm(e, (lat, lon)) <= SAME_REEF_NM for e in empty)
         n = collections.Counter(f for s in known for f in s['fish'])
-        what = ', '.join(f'{f} ({k})' if len(known) > 1 else f for f, k in sorted(n.items(), key=lambda x: (x[0].startswith('tomtate'), -x[1], x[0])))
-        text = f"NOAA reef survey trap spot ({len(reef)} set{'s' if len(reef) > 1 else ''} with reef fish or reef bottom, {when}). Exact trap position."
+        what = ', '.join(f'{f} ({k})' if total > 1 else f for f, k in sorted(n.items(), key=lambda x: (x[0].startswith('tomtate'), -x[1], x[0])))
+        text = f'NOAA reef survey trap spot, {when}. Exact trap position.'
         if what:
-            text += f" Caught here{f' in {len(known)} sets' if len(known) > 1 else ''}: {what}."
-        text += ' Traps catch fish of any size.'
+            text += f" Caught here{f', out of {total} trap sets with a published catch' if total > 1 else ''}: {what}. Traps catch fish of any size."
+        elif total:
+            text += f" The crew marked reef here, but {f'none of {total} trap sets' if total > 1 else 'the one trap set'} with a published catch held a reef fish."
+        else:
+            text += ' The crew marked reef here, but its catch is not published.'
         feet = [s['ft'] for s in reef if s['ft']]
         est = grid.depth(lon, lat)
         props = {'id': f'FLS-{next_id:05d}', 'name': 'Survey-confirmed hard bottom', 'category': 'natural_bottom', 'structure_type': 'survey_reef_exact',
                  'description': text, 'depth_ft': round(sum(feet) / len(feet)) if feet else est, 'depth_source': 'survey depth' if feet else 'estimated from the app depth grid (~500 m)',
                  'depth_est_ft': est, 'dist_shore_nm': grid.dist_shore_nm(lon, lat, 160), 'lat_dm': dm(lat, 'N', 'S'), 'lon_dm': dm(lon, 'E', 'W'),
-                 'sources': [SOURCE], 'confidence': 'high'}
+                 'survey_years': [years[0], years[-1]], 'sources': [SOURCE], 'confidence': 'high'}
         props.update(area_notes(areas, lon, lat))
         st['features'].append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 5), round(lat, 5)]}, 'properties': props})
         next_id += 1

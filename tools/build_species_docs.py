@@ -124,9 +124,9 @@ _GULF = {
     "lane_snapper": "Big Bend score now uses NOAA reef camera catches: rank 0.49 -> 0.91 at hidden stations, on only 32 sightings.",
     "red_grouper": "Panhandle, Big Bend and Southwest scores now use NOAA reef camera catches. Rank at hidden stations 0.66 -> 0.81, 0.58 -> 0.66, 0.48 -> 0.64.",
     "gag": "Panhandle and Big Bend scores now use NOAA reef camera catches. Rank at hidden stations 0.52 -> 0.60 and 0.48 -> 0.60.",
-    "golden_tilefish": "Gulf best 490-950 -> 680-1,250 ft. Why: NOAA longlines off Gulf Florida (1995-2013, from the BP oil spill damage case) caught them on 4-7% of sets in 400-600 ft and most sets past 700 ft in 2004-2013.",
-    "yellowedge_grouper": "Gulf best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: same longlines, 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.",
-    "blueline_tilefish": "Gulf best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: same longlines, almost none shallower than 400 ft; thin evidence (36 catches).",
+    "golden_tilefish": "Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.",
+    "yellowedge_grouper": "Panhandle and Southwest best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: NOAA longlines (BP oil spill damage case) caught them on 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.",
+    "blueline_tilefish": "Southwest best 250-700 -> 400-900 ft, shown to 1,300 ft (was 774). Why: NOAA longlines (BP oil spill damage case), nearly all catches in 400-900 ft; thin evidence (31 catches).",
 }
 for _sid, _txt in _GULF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "open", _txt))

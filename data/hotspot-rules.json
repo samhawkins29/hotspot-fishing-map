@@ -465,7 +465,8 @@
     "historic_wreck": 0.5,
     "foul_ground": 0.4,
     "unverified_reef_site": 0.4,
-    "survey_hardbottom_station": 0.95
+    "survey_hardbottom_station": 0.95,
+    "survey_reef_exact": 0.8
    },
    "basis": "ESTIMATE. No Florida source gives a horizontal distance-decay value; red snapper show strong site fidelity (residency 0.79) and sit ~2 m off the bottom (Bacheler 2021). Calibrate with catch data.",
    "popup_text": "Use structures/structure_types.json 'about' text for the structure popup; use species why.structure for the reason.",
@@ -11819,23 +11820,14 @@
      "opt_min": 680,
      "opt_max": 1250,
      "max": 1600
-    },
-    "SW": {
-     "min": 300,
-     "opt_min": 680,
-     "opt_max": 1250,
-     "max": 1600
     }
    },
    "why_by_region": {
     "PAN": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 700-1,300 ft, on more than half of recent sets."
+     "depth": "Off the Panhandle and Big Bend, NOAA longlines caught them most in about 700-1,300 ft."
     },
     "BIGBEND": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 700-1,300 ft, on more than half of recent sets."
-    },
-    "SW": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 700-1,300 ft, on more than half of recent sets."
+     "depth": "Off the Panhandle and Big Bend, NOAA longlines caught them most in about 700-1,300 ft."
     }
    }
   },
@@ -12109,18 +12101,6 @@
     "floor": 0.4
    },
    "depth_ft_by_region": {
-    "PAN": {
-     "min": 98,
-     "opt_min": 400,
-     "opt_max": 900,
-     "max": 1300
-    },
-    "BIGBEND": {
-     "min": 98,
-     "opt_min": 400,
-     "opt_max": 900,
-     "max": 1300
-    },
     "SW": {
      "min": 98,
      "opt_min": 400,
@@ -12129,14 +12109,8 @@
     }
    },
    "why_by_region": {
-    "PAN": {
-     "depth": "Off Gulf Florida, NOAA longlines caught nearly all of them in about 400-900 ft."
-    },
-    "BIGBEND": {
-     "depth": "Off Gulf Florida, NOAA longlines caught nearly all of them in about 400-900 ft."
-    },
     "SW": {
-     "depth": "Off Gulf Florida, NOAA longlines caught nearly all of them in about 400-900 ft."
+     "depth": "Off southwest Florida, NOAA longlines caught nearly all of them in about 400-900 ft."
     }
    }
   },
@@ -12623,12 +12597,6 @@
      "opt_max": 900,
      "max": 1150
     },
-    "BIGBEND": {
-     "min": 350,
-     "opt_min": 550,
-     "opt_max": 900,
-     "max": 1150
-    },
     "SW": {
      "min": 350,
      "opt_min": 550,
@@ -12638,13 +12606,10 @@
    },
    "why_by_region": {
     "PAN": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 600-900 ft."
-    },
-    "BIGBEND": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 600-900 ft."
+     "depth": "NOAA longlines off Gulf Florida caught them most in about 400-900 ft."
     },
     "SW": {
-     "depth": "Off Gulf Florida, NOAA longlines caught them most in about 600-900 ft."
+     "depth": "NOAA longlines off Gulf Florida caught them most in about 400-900 ft."
     }
    }
   },

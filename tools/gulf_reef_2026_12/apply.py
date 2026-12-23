@@ -10,12 +10,11 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOT = os.path.join(HERE, '..', '..', 'data', 'hotspot-rules.json')
 CAM, SHELF, PC, BP = 'gulf_atlas_occurrence', 'sedar45_rd10', 'sedar31_dw28', 'nrda_longline'
-GULF = ('PAN', 'BIGBEND', 'SW')
-# from longline sets of 1995-2013; both halves of the years agree (deep_check.py)
+# from longline sets of 1995-2013; the later years carry it, see README.md (deep_check.py)
 DEEP = [
-    ('golden_tilefish', (300, 680, 1250, 1600), 'Off Gulf Florida, NOAA longlines caught them most in about 700-1,300 ft, on more than half of recent sets.'),
-    ('yellowedge_grouper', (350, 550, 900, 1150), 'Off Gulf Florida, NOAA longlines caught them most in about 600-900 ft.'),
-    ('blueline_tilefish', (98, 400, 900, 1300), 'Off Gulf Florida, NOAA longlines caught nearly all of them in about 400-900 ft.'),
+    ('golden_tilefish', ('PAN', 'BIGBEND'), (300, 680, 1250, 1600), 'Off the Panhandle and Big Bend, NOAA longlines caught them most in about 700-1,300 ft.'),
+    ('yellowedge_grouper', ('PAN', 'SW'), (350, 550, 900, 1150), 'NOAA longlines off Gulf Florida caught them most in about 400-900 ft.'),
+    ('blueline_tilefish', ('SW',), (98, 400, 900, 1300), 'Off southwest Florida, NOAA longlines caught nearly all of them in about 400-900 ft.'),
 ]
 
 # fish, region, (min, opt_min, opt_max, max), card text, sources
@@ -25,7 +24,7 @@ BANDS = [
     ('vermilion_snapper', 'BIGBEND', (50, 130, 300, 450), 'In the Big Bend, NOAA reef cameras saw them two to three times as often past about 120 ft as shallower.', [CAM, SHELF]),
     ('vermilion_snapper', 'SW', (60, 170, 330, 450), 'Off southwest Florida they are mostly a deep fish, best in about 200-330 ft.', [CAM, SHELF]),
 ]
-BANDS += [(fish, region, band, text, [BP]) for fish, band, text in DEEP for region in GULF]
+BANDS += [(fish, region, band, text, [BP]) for fish, regions, band, text in DEEP for region in regions]
 
 raw = open(HOT, encoding='utf-8').read()
 rules = json.loads(raw)

@@ -58,7 +58,6 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Overall confidence | low; season basis: estimate |
 | Depth ft (min / core / max) | 400 / 525-1000 / 1200; confidence low |
 | Depth in PAN | 350 / 550-900 / 1150 |
-| Depth in BIGBEND | 350 / 550-900 / 1150 |
 | Depth in SW | 350 / 550-900 / 1150 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 0.8, slope 0.2 |
@@ -113,7 +112,7 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 month
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Sep peak (Gulf Feb-Nov), shelf-edge/upper-slope (gcoos_yellowedge; profile cites no references). weights {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.7, 'struct': 0.0} -> {'sst': 0.0, 'front': 0.0, 'chl': 0.0, 'depth': 0.8, 'struct': 0.0, 'slope': 0.2}; depth {'min': 400, 'opt_min': 600, 'opt_max': 900, 'max': 1200} -> {'min': 400, 'opt_min': 525, 'opt_max': 1000, 'max': 1200}; slope set
-- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Gulf best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: same longlines, 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Panhandle and Southwest best 525-1,000 -> 550-900 ft, shown from 350 ft. Why: NOAA longlines (BP oil spill damage case) caught them on 56-62% of sets in 600-900 ft in 2004-2013, 5% at 900-1,000 ft.
 
 ## Where the data lives
 

@@ -2,7 +2,7 @@
 //
 // The stations have no date, so instead of holding back years this hides a fifth of the stations at a time (all drops
 // at one position together), scores them with the real worker from the other four fifths, and repeats. Then the harder
-// test: every camera within the station's own 6 nm block hidden. Areas closed to fishing are left out (they score 0).
+// test: every camera in the station's own 0.1 degree block (about 6 nm) hidden; the blocks beside it still count. Areas closed to fishing are left out (they score 0).
 // The NMFS bottom longline is a separate survey that is not in the score: it must not get clearly worse.
 //
 // Run: node dev/gulf-stations-check.mjs [--all]     --all also lists fish the app doesn't use the cameras for
@@ -29,7 +29,7 @@ const before = score(null, visits), after = hideFolds(position, 5), apart = hide
 
 const pct = (x) => `${Math.round(100 * x)}%`.padStart(4);
 let bad = 0, sum = 0, sumApart = 0, n = 0;
-console.log(`${'area'.padEnd(8)} ${'fish'.padEnd(18)} seen at    rank habitat > with cameras (6 nm hidden)    best fifth    all sites`);
+console.log(`${'area'.padEnd(8)} ${'fish'.padEnd(18)} seen at    rank habitat > with cameras (own block hidden)    best fifth    all sites`);
 for (const region of REGIONS) for (const id of use[region]) {
   const rows = visits.map((v, i) => ({ i, hit: v.fish.includes(id) })).filter(({ i }) => before[i].region === region && !before[i].closed.has(id));
   const hits = rows.filter((r) => r.hit).length, used = USE[region].includes(id);
@@ -40,7 +40,7 @@ for (const region of REGIONS) for (const id of use[region]) {
   bad += low;
   console.log(`${region.padEnd(8)} ${id.padEnd(18)} ${String(hits).padStart(4)} of ${String(rows.length).padEnd(5)}  ${rb.toFixed(2)} > ${ra.toFixed(2)} (${rx.toFixed(2)})      ${pct(topFifth(b))} > ${pct(topFifth(a))}    ${pct(hits / rows.length)}  ${low ? 'LOW' : used ? 'ok' : 'not used'}`);
 }
-console.log(`Mean rank gain ${(sum / n).toFixed(3)}; ${(sumApart / n).toFixed(3)} where no camera has been within 6 nm`);
+console.log(`Mean rank gain ${(sum / n).toFixed(3)}; ${(sumApart / n).toFixed(3)} with the cameras in each station's own 6 nm block hidden (neighbouring blocks still count)`);
 
 const line = readGulf('longline').visits, l0 = score(null, line), l1 = score(surveyFrom(visits), line);
 console.log('\nSeparate longline survey, habitat > with cameras');

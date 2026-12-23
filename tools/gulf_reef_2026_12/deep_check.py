@@ -3,12 +3,13 @@
 
     python3 -I tools/gulf_reef_2026_12/deep_check.py FOLDER     (station.csv and catch.csv from NCEI Accession 0147683)
 
-NOAA longline sets off Gulf Florida past 300 ft. Shown for two periods that agree. Both were looked at when the ranges were rounded, so this is a fit, not a blind test.
+NOAA longline sets past 300 ft: golden tilefish north of 28 N, blueline tilefish south of it, yellowedge grouper in both. Shown for two periods. Both were looked at when the ranges were rounded, so this is a fit, not a blind test.
 Rank: chance that a set with the fish is at a better depth than one without (0.50 = coin flip).
 """
 import csv, os, sys
 
 NAMES = {'golden_tilefish': ('LOPHOLATILUS',), 'yellowedge_grouper': ('FLAVOLIMBATUS',), 'blueline_tilefish': ('CAULOLATILUS MICROPS',)}
+AREA = {'golden_tilefish': lambda lat: lat > 28, 'yellowedge_grouper': lambda lat: True, 'blueline_tilefish': lambda lat: lat < 28}
 BEFORE = {'golden_tilefish': (250, 490, 950, 1500), 'yellowedge_grouper': (400, 525, 1000, 1200), 'blueline_tilefish': (98, 250, 700, 774)}
 AFTER = {'golden_tilefish': (300, 680, 1250, 1600), 'yellowedge_grouper': (350, 550, 900, 1150), 'blueline_tilefish': (98, 400, 900, 1300)}
 
@@ -39,8 +40,8 @@ for r in read('station.csv'):
     except (TypeError, ValueError):
         continue
     if lon > -87.6 and lat > 24 and ft > 300:
-        sets.append((ft, year if year > 50 else year + 100, caught.get(r['STATIONKEY'], set())))
+        sets.append((lat, ft, year if year > 50 else year + 100, caught.get(r['STATIONKEY'], set())))
 for fish, words in NAMES.items():
     for label, use in (('1995-2003', lambda y: y <= 103), ('2004-2013', lambda y: y > 103)):
-        rows = [(ft, any(w in t for t in taxa for w in words)) for ft, y, taxa in sets if use(y)]
+        rows = [(ft, any(w in t for t in taxa for w in words)) for lat, ft, y, taxa in sets if use(y) and AREA[fish](lat)]
         print(f'{fish:20} {label:20} {sum(h for _, h in rows):3} of {len(rows)} sets   {rank(rows, BEFORE[fish]):.2f} > {rank(rows, AFTER[fish]):.2f}')

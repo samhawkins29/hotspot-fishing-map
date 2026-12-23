@@ -60,7 +60,6 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Depth ft (min / core / max) | 250 / 490-950 / 1500; confidence high |
 | Depth in PAN | 300 / 680-1250 / 1600 |
 | Depth in BIGBEND | 300 / 680-1250 / 1600 |
-| Depth in SW | 300 / 680-1250 / 1600 |
 | Water temp | not used for scoring (deep or bottom fish) |
 | Weights | depth 1 |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
@@ -114,7 +113,7 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 ## Changes made to this fish
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 36/36 before, 36/36 after).
-- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Gulf best 490-950 -> 680-1,250 ft. Why: NOAA longlines off Gulf Florida (1995-2013, from the BP oil spill damage case) caught them on 4-7% of sets in 400-600 ft and most sets past 700 ft in 2004-2013.
+- 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93) **(PR open, not live yet)**: Panhandle and Big Bend best 490-950 -> 680-1,250 ft. Why: NOAA longlines (1995-2013, from the BP oil spill damage case) caught them on most sets past 700 ft and far fewer shallower.
 
 ## Where the data lives
 

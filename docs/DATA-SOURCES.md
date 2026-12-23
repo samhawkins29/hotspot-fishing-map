@@ -75,7 +75,7 @@ regulated areas. 20,096 hard bottom polygons. Survey station positions are round
 
 **Exact reef survey spots (2026-12-23).** NOAA's own copy of the SEFIS trap positions (NCEI Accession 0277676, 2010-2022) is not
 rounded. `tools/exact_reefs_2026_12/add_exact_reefs.py` matched it to the catches on FWC's server and added 884
-`survey_reef_exact` points from the Georgia line to Fort Pierce, each with what was caught there. They replaced 457 of the 486 rounded points.
+`survey_reef_exact` points from the Georgia line to St. Lucie Inlet. 715 list what was caught (2016, 2017, 2019, 2021 and 2022 catches are published), 96 had no reef fish in a published set, and 73 have no published catch. They replaced 457 of the 486 rounded points.
 
 **Looked at, not used in the app (2026-12-23).** NOAA AIS boat tracks (`noaaocm.blob.core.windows.net/ais/csv2/`) show where
 headboats stop; used only as a group to test scores, never to publish a captain's spots. The Jacksonville Offshore Sport Fishing Club reef list is
