@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### pending merge — Keys, Florida Bay and Biscayne Bay forecasts read in full
+### pending merge — Keys, Florida Bay and Biscayne Bay forecasts read in full ([#105](https://github.com/samhawkins29/hotspot-fishing-map/pull/105))
 
 - **What:** Tools > Today now reads forecast wording it was missing. Keys zones show the wind when NWS leaves out the word "winds" (Thursday night's northwest 30 kt with gusts to 35 was missing from the short line). Biscayne Bay and Florida Bay show the water ("moderate chop", "rough"), and when it gets worse during a period the worst part counts toward the call. A combined period such as "Friday Night and Saturday" now drops off Saturday evening, not Sunday morning. SW v84-baywords-1.
 - **Why:** Checking the longer forecast on the live site (Dec 23) found 23 of 552 forecast periods where wind or seas could not be read, all in these waters. The full NWS text was always right.
