@@ -49,7 +49,7 @@ export function initOnWater(ctx) {
   const goTo = initGoTo({ ...ctx, onStop: (t, kind) => { if (kind === 'mob') mob?.mobStopped(); } });
   mob = initMOB({ ...ctx, getFreshPosition }, goTo);
   const share = initShare({ map: ctx.map, goTo, toast });
-  const today = initToday({ map: ctx.map, getManifest: ctx.getManifest, getMyPosition: ctx.getMyPosition, gpsOn: ctx.gpsOn });
+  const today = initToday({ map: ctx.map, getManifest: ctx.getManifest, getMyPosition: ctx.getMyPosition, gpsOn: ctx.gpsOn, openTides: ctx.openTides });
 
   // ---- Tools rows and Settings ----
   $('#tm-today')?.addEventListener('click', () => { ctx.closeAll(); today.open(); });
