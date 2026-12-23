@@ -4,11 +4,17 @@
 //               onToggle(on), onOpacity?(x), filterKey? }],
 //               filters?: [{ id, label }],    // optional category chips; items without filterKey always show
 //               legend? }                     // optional one-line text under the chips (season dot key)
-//   item.parent: id of the item this one sits under (indented, kept together); item.hint: short always-visible line
+//   item.hint: one short line on what it is for; item.note: the full explanation (what it shows, what anglers use it
+//     for, why it is on marine charts). Both are helpful notes: with Settings > Helpful notes on, the hint shows under
+//     the label and the note is behind ⋯; off, both wait behind a small "!" on the row (js/notes.js).
+//   item.alert: a line that always shows (closed season, safety, old data); item.facts: plain info behind ⋯, not a note
+//   item.parent: id of the item this one sits under (indented, kept together)
 //   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
 //   item.opacityLabel / item.showOpacity: rename or hide the ⋯ slider
 //   item.inlineOpacity: show the slider right under the row while the layer is on (not behind ⋯)
 //   item.status: optional 'peak' | 'fair' | 'slow' | 'off' -> colored dot before the label (good time to fish, not legal season)
+
+import { notesOn } from './notes.js';
 
 const SYNONYMS = {
   mahi: ['dolphinfish', 'dolphin', 'dorado'],
@@ -78,6 +84,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   const expanded = new Set();   // sections with "show all"
   const collapsed = new Set(data.filter((s) => s.collapsed).map((s) => s.id));
   const openMore = new Set();   // items with opacity row open
+  const openNote = new Set();   // items with their "!" note open (Helpful notes off)
   const FILTER_KEY = 'hotspot.panel.filters.v1';
   let activeFilter = {};        // section id -> filter id ('' = all)
   try { activeFilter = JSON.parse(localStorage.getItem(FILTER_KEY)) || {}; } catch { activeFilter = {}; }
@@ -110,30 +117,40 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const pct = hasOpacity ? Math.round(it.opacity * 100) : 0;
     const opRow = (cls) => `<div class="sp-opacity${cls}"><span>${esc(it.opacityLabel || 'Opacity')}</span><input type="range" min="0" max="100" step="5" value="${pct}" aria-label="${esc(it.opacityLabel || `${it.label} opacity`)}"><output>${pct}%</output></div>`;
     const inline = inlineOp ? opRow(' sp-inline-op') : '';
-    const extra = more ? `<div class="sp-extra">
+    const notes = notesOn();
+    const help = !!(it.hint || it.note);
+    const lines = (notes && it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : '') + (it.alert ? `<small class="sp-hint sp-alert">${esc(it.alert)}</small>` : '');
+    const inMore = [it.facts, notes ? it.note : ''].filter(Boolean);
+    const hasMore = (hasOpacity && !inlineOp) || sw || inMore.length;
+    const extra = more && hasMore ? `<div class="sp-extra">
         ${hasOpacity && !inlineOp ? opRow('') : ''}
         ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
-        ${it.note ? `<div class="sp-note">${esc(it.note)}</div>` : ''}
+        ${inMore.map((t) => `<div class="sp-note">${esc(t)}</div>`).join('')}
       </div>` : '';
-    const moreBtn = (hasOpacity && !inlineOp) || it.note || sw ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : '';
+    const noteOpen = !notes && help && openNote.has(it.id);
+    const noteBtn = !notes && help ? `<button type="button" class="sp-bang" aria-expanded="${noteOpen}" aria-label="What is ${esc(it.label)}?"><span class="hn-btn" aria-hidden="true">!</span></button>` : '';
+    const noteBox = noteOpen ? `<div class="sp-extra">${[it.hint && `${it.hint}.`, it.note].filter(Boolean).map((t) => `<div class="sp-note">${esc(t)}</div>`).join('')}</div>` : '';
+    const moreBtn = hasMore ? `<button type="button" class="sp-more" aria-expanded="${more}" aria-label="More options for ${esc(it.label)}">⋯</button>` : '';
     if (it.choices) {
       // one-of-several picker (base map): label + segmented buttons, no checkbox
       return `<div class="sp-item sp-pick" data-id="${esc(it.id)}">
       <div class="sp-row">
-        <div class="sp-pick-main"><span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span>
+        <div class="sp-pick-main"><span class="sp-label">${esc(it.label)}${lines}</span>
           <div class="sp-seg" role="radiogroup" aria-label="${esc(it.label)}">${it.choices.map((c) =>
             `<button type="button" class="sp-seg-btn" role="radio" data-choice="${esc(c.id)}" aria-checked="${c.id === it.value}">${esc(c.label)}</button>`).join('')}</div>
         </div>
-        ${moreBtn}
+        ${noteBtn}${moreBtn}
       </div>
+      ${noteBox}
       ${extra}
     </div>`;
     }
     return `<div class="sp-item${it.on ? ' on' : ''}${it.parent ? ' sp-sub' : ''}" data-id="${esc(it.id)}">
       <div class="sp-row">
-        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}${it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : ''}</span></label>
-        ${moreBtn}
+        <label class="sp-toggle"><input type="checkbox" ${it.on ? 'checked' : ''}>${it.status ? `<span class="sp-dot s-${esc(it.status)}" role="img" aria-label="${esc(STATUS_WORDS[it.status] || it.status)}" title="${esc(STATUS_WORDS[it.status] || it.status)}"></span>` : ''}<span class="sp-label">${esc(it.label)}${lines}</span></label>
+        ${noteBtn}${moreBtn}
       </div>
+      ${noteBox}
       ${inline}
       ${extra}
       ${it.attach ? `<div class="sp-attach" data-attach="${esc(it.id)}"></div>` : ''}
@@ -216,6 +233,13 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
       render();
       return;
     }
+    const bang = e.target.closest('.sp-bang');
+    if (bang) {
+      const id = bang.closest('.sp-item').dataset.id;
+      openNote.has(id) ? openNote.delete(id) : openNote.add(id);
+      render();
+      return;
+    }
     const more = e.target.closest('.sp-more');
     if (more) {
       const id = more.closest('.sp-item').dataset.id;
@@ -248,6 +272,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     try { it.onOpacity?.(it.opacity); } catch (err) { console.error(err); }
   });
 
+  document.addEventListener('noteschange', () => { openNote.clear(); render(); });
   render();
 
   return {

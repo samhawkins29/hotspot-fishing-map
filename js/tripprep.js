@@ -125,14 +125,14 @@ function bookRigsHTML(rigs, printing, cmp) {
     </div>`;
   }).join('');
   const capt = rigs.some((r) => r.captain && r.origin !== 'samuel') ? ' Captains are credited for the rig they published; they have not reviewed or endorsed this app.' : '';
-  return `<h4>From the Rig Book</h4>${cards}<p class="tp-muted">Rigs from Samuel's Rig Book. A part with no size shown isn't pinned down yet.${capt}</p>`;
+  return `<h4>From the Rig Book</h4>${cards}<help-note class="tp-muted">Rigs from Samuel's Rig Book. A part with no size shown isn't pinned down yet.${capt}</help-note>`;
 }
 
 function anglersHTML(tips, printing) {
   if (!tips?.length || printing) return '';
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
   return `<h4>What local anglers report</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${t.where ? ` (${esc(t.where)})` : ''}: ${esc(t.claim || t.summary)} <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>${src(t)}</li>`).join('')}</ul>
-    <p class="tp-muted">Forum, club and shop posts in our own words. Shown only after checking against the app's science and other anglers.</p>`;
+    <help-note class="tp-muted">Forum, club and shop posts in our own words. Shown only after checking against the app's science and other anglers.</help-note>`;
 }
 
 /** One fish's section of the rundown. */
@@ -287,7 +287,7 @@ export function initTripPrep({ map, hotspots }) {
     }
     sheet.innerHTML = `<button type="button" class="close-btn" data-tp-close aria-label="Close">✕</button>
       <h2>Trip prep</h2>
-      <p class="small muted vw-intro">Pick the day, the area and what you're after. You get a rundown of rods, rigs, hooks, leaders, bait and what to focus on, from FWC and published Florida fishing sources.</p>
+      <help-note class="small muted vw-intro">Pick the day, the area and what you're after. You get a rundown of rods, rigs, hooks, leaders, bait and what to focus on, from FWC and published Florida fishing sources.</help-note>
       ${body}`;
     sheet.scrollTop = scroll;
   }

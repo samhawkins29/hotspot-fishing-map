@@ -183,7 +183,7 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-rp-close aria-label="Close">✕</button>
       <h2>Best ramp for a fish</h2>
-      <p class="small muted vw-intro">Pick a fish. The app finds the best water for it right now (today's water temp, color, breaks, depth, reefs and the season), then the ramp to launch from.</p>
+      <help-note class="small muted vw-intro">Pick a fish. The app finds the best water for it right now (today's water temp, color, breaks, depth, reefs and the season), then the ramp to launch from.</help-note>
       <div class="rp-scope" role="group" aria-label="Where to look">
         <button type="button" data-scope="state" aria-pressed="${scope === 'state'}">All of Florida</button>
         <button type="button" data-scope="near" aria-pressed="${scope === 'near'}">Near the map</button>
@@ -192,7 +192,8 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
       ${rest.length ? `<details class="rp-more"${query ? ' open' : ''}><summary>${now.length ? 'Fish that are scarce this month' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
-      <p class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water. Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
+      <help-note class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water.</help-note>
+      <p class="small muted">Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
     sheet.scrollTop = scroll;
   }
 

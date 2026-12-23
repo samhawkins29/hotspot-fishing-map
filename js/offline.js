@@ -310,7 +310,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     }
     sheet.innerHTML = `<button type="button" class="close-btn" data-off-close aria-label="Close">✕</button>
       <h3>Download this area</h3>
-      <p class="small muted">Save the chart and satellite pictures for where you'll fish, so the map works with no signal.</p>
+      <help-note class="small muted">Save the chart and satellite pictures for where you'll fish, so the map works with no signal.</help-note>
       ${statusHTML()}
       <h4>Area</h4>
       <p class="off-box">${box ? `${boxFromScreen ? 'The map on screen' : 'Your box'}: ${esc(boxSize(box))}, ${esc(placeName({ lat: (box[1] + box[3]) / 2, lon: (box[0] + box[2]) / 2 }))}` : 'No area picked'}</p>
@@ -329,7 +329,8 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       <details class="off-more"><summary>What needs internet</summary>
         <p class="small">Everything else works offline. These need signal, and the app says so when you use them:</p>
         <ul class="small">${ONLINE_ONLY.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="small muted">With weak signal the app uses saved copies after a few seconds instead of waiting. Fishing aid only. Not for navigation.</p>
+        <help-note class="small muted">With weak signal the app uses saved copies after a few seconds instead of waiting.</help-note>
+        <p class="small muted">Fishing aid only. Not for navigation.</p>
       </details>`;
   }
 

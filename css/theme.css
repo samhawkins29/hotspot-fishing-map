@@ -190,7 +190,7 @@
 :root[data-theme="sun"] body { font-weight: var(--weight-body); }
 
 /* Theme switch (filled into #theme-slot by js/theme.js) */
-.theme-switch { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 8px; }
+.theme-switch { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 8px; }
 .theme-switch-label { font-size: .85rem; font-weight: var(--weight-strong); color: var(--text-2); padding: 0 4px; }
 .theme-seg {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px;

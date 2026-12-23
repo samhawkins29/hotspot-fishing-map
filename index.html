@@ -66,15 +66,15 @@
   <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
     <p class="tm-head" id="tools-plan-head">Plan</p>
     <div id="tools-plan" class="tm-group" role="group" aria-labelledby="tools-plan-head">
-      <button id="tm-today" class="tm-item"><span class="tm-ico">☀</span><span class="tm-txt">Today<small>Marine forecast, buoy, tide and a go / no-go guide</small></span></button>
-      <button id="tm-tides" class="tm-item" data-kw="tide table solunar moon high low major minor feeding times sunrise sunset"><span class="tm-ico">🌙</span><span class="tm-txt">Tides and solunar<small>High and low tides, moon and feeding times</small></span></button>
-      <button id="tm-fishrank" class="tm-item" data-kw="best fish today rank what is biting target"><span class="tm-ico">🐟</span><span class="tm-txt">Fish to target now<small>Best bets for today's water, from your inlet</small></span></button>
-      <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<small>Rods, rigs, bait and what to focus on</small></span></button>
-      <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<small>Live bait, rigs and how-to</small></span></button>
+      <button id="tm-today" class="tm-item"><span class="tm-ico">☀</span><span class="tm-txt">Today<help-note>Marine forecast, buoy, tide and a go / no-go guide</help-note></span></button>
+      <button id="tm-tides" class="tm-item" data-kw="tide table solunar moon high low major minor feeding times sunrise sunset"><span class="tm-ico">🌙</span><span class="tm-txt">Tides and solunar<help-note>High and low tides, moon and feeding times</help-note></span></button>
+      <button id="tm-fishrank" class="tm-item" data-kw="best fish today rank what is biting target"><span class="tm-ico">🐟</span><span class="tm-txt">Fish to target now<help-note>Best bets for today's water, from your inlet</help-note></span></button>
+      <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<help-note>Rods, rigs, bait and what to focus on</help-note></span></button>
+      <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<help-note>Live bait, rigs and how-to</help-note></span></button>
       <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
       <button id="tm-floatplan" class="tm-item"><span class="tm-ico">📨</span>Float plan: tell someone ashore</button>
       <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
-      <button id="tm-offline" class="tm-item"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<small>Save charts and satellite for no signal</small></span></button>
+      <button id="tm-offline" class="tm-item"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<help-note>Save charts and satellite for no signal</help-note></span></button>
     </div>
     <p class="tm-head" id="tools-water-head">On the water</p>
     <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
@@ -85,7 +85,7 @@
       <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
       <span id="measure-slot"></span>
       <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
-      <button id="tm-anchor" class="tm-item" aria-pressed="false"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<small>Beeps if the anchor drags</small></span></button>
+      <button id="tm-anchor" class="tm-item" aria-pressed="false"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<help-note>Beeps if the anchor drags</help-note></span></button>
       <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
     </div>
   </div>
@@ -95,6 +95,7 @@
     <div id="theme-slot" class="tm-group"></div>
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
+    <button id="btn-notes" class="tm-item" aria-pressed="true" data-kw="help hints explain tooltip exclamation notes"><span class="tm-ico">📝</span><span class="tm-txt">Helpful notes<small>Off hides them and leaves a ! you can tap</small></span></button>
     <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
     <button id="btn-tips" class="tm-item"><span class="tm-ico">💬</span>Show tips again</button>
     <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
@@ -103,9 +104,9 @@
   <div id="me-menu" class="tools-menu" role="menu" aria-label="Me" hidden>
     <p class="tm-head">On this device</p>
     <div id="gpx-slot" class="tm-gpx"></div>
-    <button id="me-views" class="tm-item"><span class="tm-ico">▦</span><span class="tm-txt">My map views<small>Save the map the way you like it</small></span></button>
-    <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<small>Your favorite views and tools, one tap away</small></span></button>
-    <button id="me-install" class="tm-item"><span class="tm-ico">📲</span><span class="tm-txt">Install the app<small>Own icon, full screen, keeps saved maps</small></span></button>
+    <button id="me-views" class="tm-item"><span class="tm-ico">▦</span><span class="tm-txt">My map views<help-note>Save the map the way you like it</help-note></span></button>
+    <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<help-note>Your favorite views and tools, one tap away</help-note></span></button>
+    <button id="me-install" class="tm-item"><span class="tm-ico">📲</span><span class="tm-txt">Install the app<help-note>Own icon, full screen, keeps saved maps</help-note></span></button>
     <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
     <p id="me-info" class="tm-hint"></p>
   </div>

@@ -161,7 +161,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
     const on = isActive('preset', p.id);
     return `<div class="vw-card-wrap"><button type="button" class="vw-card${on ? ' is-on' : ''}" data-preset="${esc(p.id)}" aria-pressed="${on}">
       <b>${esc(p.title)}</b>${on ? '<span class="vw-on">On · tap to turn off</span>' : ''}
-      <span class="vw-why">${esc(p.why)}</span>
+      <help-note class="vw-why">${esc(p.why)}</help-note>
       <span class="vw-what">${esc(s.base)} · ${esc(s.on.join(', ') || 'no layers')} · ${esc(fish)}</span>
     </button>${pinBtn('preset', p.id, PRESET_SHORT[p.id] || p.title, PRESET_ICONS[p.id] || '▦')}</div>`;
   }
@@ -184,7 +184,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-vw-close aria-label="Close">✕</button>
       <h2>Map views</h2>
-      <p class="small muted vw-intro">One tap sets up the map for how you're fishing. Fish are picked for where the map is and this month.</p>
+      <help-note class="small muted vw-intro">One tap sets up the map for how you're fishing. Fish are picked for where the map is and this month.</help-note>
       <div class="vw-grid">${PRESET_VIEWS.map(presetCard).join('')}</div>
       <h3>My views</h3>
       <div class="vw-mine-list">${saved.length ? saved.map(mineRow).join('')
@@ -193,7 +193,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
         <input type="text" class="vw-name" maxlength="40" placeholder="Name this view (e.g. Jax ledge, winter)" aria-label="Name for the saved view">
         <button type="submit" class="wide-btn vw-save-btn">Save current map</button>
       </form>
-      <p class="small muted">A saved view keeps the base map, layers, fish and the map spot.</p>`;
+      <help-note class="small muted">A saved view keeps the base map, layers, fish and the map spot.</help-note>`;
   }
 
   function showToast(text, canUndo) {
