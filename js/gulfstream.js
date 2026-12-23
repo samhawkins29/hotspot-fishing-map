@@ -6,6 +6,7 @@
 //   gs.refresh(manifest)  reload when the satellite job publishes new data
 //   gs.describe(hit, at)  HTML for the tap sheet (hit = rendered feature from a gs-* layer)
 //   gs.tapLayers          layer ids to query on tap
+//   gs.setArrows(on)      hide or show the flow arrows (off while the Currents layer draws its own)
 const SRC = 'gulfstream';
 const COLOR = '#4d7cff'; // blue, kept apart from the cyan trolling route and magenta ledge
 const CASING = '#0a1a40';
@@ -34,6 +35,7 @@ export function initGulfStream(map, opts = {}) {
   const base = opts.base || 'data/sat/';
   const saved = (() => { try { return JSON.parse(localStorage.getItem('hotspot.gulfstream.v1')) || {}; } catch { return {}; } })();
   const state = { on: saved.on ?? true, opacity: saved.opacity ?? 1, fc: { type: 'FeatureCollection', features: [] }, info: null };
+  let arrows = true;
   const save = () => { try { localStorage.setItem('hotspot.gulfstream.v1', JSON.stringify({ on: state.on, opacity: state.opacity })); } catch { /* full */ } };
 
   function ensureLayers() {
@@ -71,7 +73,7 @@ export function initGulfStream(map, opts = {}) {
   function apply() {
     for (const [id, prop, f] of LAYERS) {
       if (!map.getLayer(id)) continue;
-      map.setLayoutProperty(id, 'visibility', state.on ? 'visible' : 'none');
+      map.setLayoutProperty(id, 'visibility', state.on && (arrows || id !== 'gs-arrow') ? 'visible' : 'none');
       map.setPaintProperty(id, prop, state.opacity * f);
     }
   }
@@ -106,7 +108,7 @@ export function initGulfStream(map, opts = {}) {
   function describe(hit, at) {
     const p = hit.properties || {};
     const name = p.name || 'Gulf Stream';
-    const flow = flowAt(at.lon, at.lat);
+    const flow = arrows ? flowAt(at.lon, at.lat) : null; // the Currents row on the card has it, for the day picked
     let h;
     if (p.kind === 'edge') {
       h = `<h3>🌊 Edge of the ${esc(name)}</h3>`;
@@ -137,6 +139,7 @@ export function initGulfStream(map, opts = {}) {
 
   return {
     item, refresh, describe, flowAt,
+    setArrows(on) { if (arrows !== on) { arrows = on; apply(); } },
     tapLayers: ['gs-edge', 'gs-fill'],
     get info() { return state.info; },
     swatches: [{ label: 'Sharp edge', color: COLOR, line: true }, { label: 'Soft edge (dashed)', color: '#9db5ff', line: true }, { label: 'Inside the stream', color: 'rgba(77,124,255,0.35)' }],

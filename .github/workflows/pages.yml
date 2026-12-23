@@ -90,6 +90,12 @@ jobs:
         timeout-minutes: 10
         run: python tools/fetch_sargassum.py --out data/sat
 
+      # today and the next two days; reuses the last build's files until NOAA posts a new daily model run
+      - name: Fetch currents and sea surface height (NOAA Global RTOFS)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python tools/fetch_ocean.py --out data/sat --cache .sat_cache
+
       - name: Fetch buoy wind and seas (NOAA NDBC)
         continue-on-error: true
         run: python tools/fetch_wind.py --out data/sat

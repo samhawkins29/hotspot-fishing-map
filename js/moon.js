@@ -1,15 +1,14 @@
 // Moon phase on the device (no data needed), plus a one-line lunar note for a few fish.
-// Mean synodic month from a known new moon: good to within about a day, plenty for a note.
+// From the moon's real position (js/solunar.js), so new and full moons are good to within a few minutes.
 // Display only: the moon never changes a hot spot score (rules: scoring.optional_modifiers "lunar").
+import { moonElongation, SYNODIC_DAYS } from './solunar.js';
 
-export const SYNODIC_DAYS = 29.530588853;
-const REF_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14); // 2000-01-06 18:14 UTC
+export { SYNODIC_DAYS };
 const DAY = 86400000;
 
-/** Days since the last new moon (0 .. 29.53). */
+/** Days since the last new moon (0 .. 29.53), by how far round the moon has gone. */
 export function moonAge(date = new Date()) {
-  const d = (+date - REF_NEW_MOON) / DAY;
-  return ((d % SYNODIC_DAYS) + SYNODIC_DAYS) % SYNODIC_DAYS;
+  return (moonElongation(+date) / 360) * SYNODIC_DAYS;
 }
 
 const NAMES = [
@@ -26,9 +25,12 @@ export function moonPhase(date = new Date()) {
 
 /** Next full (kind 'full') or new (kind 'new') moon at or after date, as a Date. */
 export function nextMoon(kind, date = new Date()) {
-  const target = kind === 'full' ? SYNODIC_DAYS / 2 : 0;
-  const wait = (((target - moonAge(date)) % SYNODIC_DAYS) + SYNODIC_DAYS) % SYNODIC_DAYS;
-  return new Date(+date + wait * DAY);
+  const target = kind === 'full' ? 180 : 0;
+  const perDeg = (SYNODIC_DAYS * DAY) / 360;
+  let t = +date + ((target - moonElongation(+date) + 360) % 360) * perDeg;
+  // the moon speeds up and slows down, so close in on the exact time
+  for (let k = 0; k < 6; k++) t += ((((target - moonElongation(t) + 180) % 360) + 360) % 360 - 180) * perDeg;
+  return new Date(t);
 }
 
 /** Full or new moons falling in a calendar month (month 1-12), local time. */
