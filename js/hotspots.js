@@ -18,6 +18,7 @@ import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './
 import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
+import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';

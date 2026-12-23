@@ -479,7 +479,7 @@ map.on('load', async () => {
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
   gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
-  bottomTemp = initBottomTemp(map, { beforeLayerId: map.getLayer('sat-sst') ? 'sat-sst' : 'tap-point', onChange: () => { if (panel) buildPanel(); } });
+  bottomTemp = initBottomTemp(map, { beforeLayerId: 'contours-casing', onChange: () => { if (panel) buildPanel(); } });
   bottomTemp.refresh();
   setDim();
   route = initRoute(map, {
@@ -652,15 +652,16 @@ function setDim() {
 
 // Bottom temperature shares its colors with the surface layers, so only one kind shows at a time.
 // Turning it off puts back what it hid.
-let bottomHid = [];
-function setBottomTemp(on) {
+const BOTTOM_HID_KEY = 'hotspot.bottomtemp.hid.v1'; // remembered, so it still works after the app was closed
+function setBottomTemp(on, putBack = true) {
+  let hid = [];
   if (on) {
-    bottomHid = sat ? sat.items.filter((it) => (it.id === 'sst' || it.id === 'chl') && it.on) : [];
-    bottomHid.forEach((it) => it.setOn(false));
-  } else {
-    bottomHid.forEach((it) => it.setOn(true));
-    bottomHid = [];
+    hid = (sat?.items || []).filter((it) => (it.id === 'sst' || it.id === 'chl') && it.on).map((it) => it.id);
+  } else if (putBack) {
+    try { hid = JSON.parse(localStorage.getItem(BOTTOM_HID_KEY)) || []; } catch { /* nothing remembered */ }
   }
+  sat?.items.filter((it) => hid.includes(it.id)).forEach((it) => it.setOn(!on));
+  try { localStorage.setItem(BOTTOM_HID_KEY, JSON.stringify(on ? hid : [])); } catch { /* private mode */ }
   bottomTemp.item.setOn(on);
   buildPanel(); syncQuick();
 }
@@ -669,8 +670,9 @@ function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
     onToggle: (on) => {
+      if (it.id === 'bottomtemp') { setBottomTemp(on); return; }
       it.setOn(on);
-      if (on && (it.id === 'sst' || it.id === 'chl') && bottomTemp?.item.on) { bottomHid = []; setBottomTemp(false); }
+      if (on && (it.id === 'sst' || it.id === 'chl') && bottomTemp?.item.on) setBottomTemp(false, false);
       syncQuick();
     },
     onOpacity: (x) => it.setOpacity(x),
@@ -796,8 +798,8 @@ function buildPanel() {
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   if (bottomTemp) water.push(satItem(bottomTemp.item, { keywords: 'bottom temperature temp water on the bottom cold upwelling thermocline reef snapper grouper deep', swatches: bottomTemp.swatches,
-    onToggle: setBottomTemp, hint: 'How warm the water is down on the reefs', alert: bottomTemp.alert || undefined,
-    note: 'How warm the water is at the sea floor, 40 to 600 ft deep, from NOAA\'s RTOFS ocean model. It is a model estimate, not a reading. What it is for: reef fish live on the bottom, and in summer cold water can slide in under a warm surface where a satellite can\'t see it. In a study of survey traps, red snapper, vermilion, triggerfish and white grunt went in the trap more readily in warm bottom water and black sea bass in cool (Bacheler and Shertzer 2020). It is not on a nautical chart, because charts show depth and bottom type, and this changes by the day. How good it is: against 142 ship thermometer drops off northeast Florida in 40 to 200 ft it was off by 1.5°F on average, but it reads 3 to 4°F too warm when cold water is on the bottom. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides the surface temperature and water color, so the colors don\'t mix.' }));
+    hint: 'How warm the water is down on the reefs', alert: bottomTemp.alert || undefined,
+    note: 'Water temperature at the sea floor, 40 to 600 ft deep. This is an estimate from NOAA\'s RTOFS ocean model, not a reading. Use it to spot cold water sliding in under a warm surface, which a satellite can\'t see. Survey traps caught red snapper, vermilion, triggerfish and white grunt more readily in warmer bottom water, and black sea bass in cooler (Bacheler and Shertzer 2020). Nautical charts leave it off because it changes by the day. Checked against 142 thermometer drops off northeast Florida in 40 to 200 ft, it was off by 1.5°F on average, but 3 to 4°F too warm when the bottom was cold. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides surface temperature and water color, so the colors don\'t mix.' }));
   const sections = [{ id: 'water', title: 'Water', items: water }];
   if (hotspots) {
     const c = map.getCenter();

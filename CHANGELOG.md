@@ -36,6 +36,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
+### pending merge — Bottom temperature
+
+- **What:** Tap the water in 40 to 600 ft and the card now shows **Bottom temp** under the surface temperature. There is also a new layer, **Layers > Bottom temperature**, off until you turn it on; it hides the surface temperature and water color while it is on, and puts them back after. The reef card says what bottom temperature did to survey catches of the fish listed. It is an estimate from NOAA's RTOFS ocean model, updated daily, and works offline. Checked against 142 thermometer drops from ships off northeast Florida in 40 to 200 ft, 2024 to 2026: off by 1.5 °F on average, but 3 to 4 °F too warm when the bottom is cold, and the card says so. Few checks exist deeper or elsewhere in Florida. It does not change hot spot scores: even the temperatures survey crews measured didn't help pick better reefs. New: `docs/BOTTOM-TEMP.md`, `js/bottomtemp.js`, `tools/fetch_bottom_temp.py`, `tools/bottom_temp_2026_12/`, `dev/bottomtemp-check.mjs`. Terms credits updated. SW v80-bottomtemp-1.
+- **Why:** Samuel (Dec 23, voice) asked what temperatures the reefs are in and what map data was still missing. The app only had surface temperature, and reef fish live on the bottom.
+
 ### 4:35 PM — Tide and solunar table ([#96](https://github.com/samhawkins29/hotspot-fishing-map/pull/96))
 
 - **What:** New **Tools > Tides and solunar**. It shows the day's high and low tides with heights, a tide curve you can touch to read, solunar feeding times (major and minor) with what the tide is doing then, sunrise, sunset, moonrise and moonset, and a table of the next two weeks. It opens on the NOAA tide station nearest you or the map, and you can pick any of the 79 in the app. Times are in that place's own time zone (Central in the Panhandle). Works offline. The Today card has a button to it. Short notes say what each is for and how to use it, and that solunar times are not proven: a test on 361 trout trips found they did not predict the catch. The hot spots don't use them. The moon phase everywhere in the app now comes from the moon's real position, so full and new moon dates no longer slip by a day. SW v79-tides-1. Details: docs/TIDES.md.

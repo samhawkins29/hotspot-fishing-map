@@ -45,11 +45,22 @@ const when = (t) => new Date(t).toLocaleString(undefined, { month: 'short', day:
 /** Tap card row and notes. `b` from bottomAt, `surfaceF` the satellite temperature there or null. -> { row, notes } */
 export function bottomHTML(b, surfaceF = null) {
   if (!b) return { row: '', notes: '' };
-  const row = `<dt>Bottom temp</dt><dd>~${Math.round(b.f)} °F <span class="small muted">(NOAA ocean model for ${when(b.time)})</span></dd>`;
+  const row = `<dt>Bottom temp</dt><dd>~${Math.round(b.f)} °F <span class="small muted">(NOAA model, ${when(b.time)})</span></dd>`;
   let notes = '';
   if (b.old) notes += `<p class="hs-small sst-warn">This bottom temp is ${Math.round(b.ageH / 24)} days old. Bottom water can change by 7 °F or more in under a week.</p>`;
-  if (surfaceF != null && surfaceF - b.f >= COLD_GAP_F) notes += '<p class="hs-small"><strong>Cold water on the bottom.</strong> On days like this it was usually 3 to 4 °F colder than the model says.</p>';
+  if (surfaceF != null && surfaceF - b.f >= COLD_GAP_F) notes += '<p class="hs-small"><strong>Cold water on the bottom.</strong> On days like this off northeast Florida, thermometers read about 3 to 4 °F colder than the model.</p>';
   return { row, notes };
+}
+
+// How bottom temperature changed trap catches of six reef fish: Bacheler & Shertzer 2020, Mar Ecol Prog Ser 642:179-190
+const LIKES = { warmer: { red_snapper: 'red snapper', vermilion_snapper: 'vermilion snapper', gray_triggerfish: 'gray triggerfish', white_grunt: 'white grunt' }, cooler: { black_sea_bass: 'black sea bass' } };
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+
+/** What that study found for the fish listed on a reef card, or ''. */
+export function bottomBite(ids) {
+  const parts = Object.entries(LIKES).map(([how, names]) => [how, ids.filter((id) => names[id]).map((id) => names[id])]).filter(([, n]) => n.length)
+    .map(([how, n]) => `${list(n)} in ${how} bottom water`);
+  return parts.length ? `Survey traps caught ${parts.join(', and ')} more readily (Bacheler and Shertzer 2020).` : '';
 }
 
 export function initBottomTemp(map, opts = {}) {
