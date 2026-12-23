@@ -79,7 +79,8 @@ export function satFiles(manifest, { latestOnly = false } = {}) {
   for (const [id, p] of Object.entries(manifest?.products || {})) {
     let items = p.items || [];
     if (latestOnly) items = id === 'sst_blend' ? items.slice(-4) : items.slice(-1); // hot spots use the last 4 blends
-    for (const it of items) for (const v of Object.values(it)) if (typeof v === 'string' && /\.(bin|json|png)$/.test(v)) out.add(v);
+    // the cloud-fill outline isn't drawn any more: the gaps come from the age grid (js/gapmap.js)
+    for (const it of items) for (const [k, v] of Object.entries(it)) if (k !== 'outline' && typeof v === 'string' && /\.(bin|json|png)$/.test(v)) out.add(v);
   }
   return [...out];
 }

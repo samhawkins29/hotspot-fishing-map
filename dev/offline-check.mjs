@@ -57,9 +57,9 @@ const m = { products: {
   sst_latest: { items: [{ file: 'sst_latest.bin', age: 'sst_latest_age.bin', outline: 'sst_latest_fill.json' }] },
   chl: { items: [{ date: '2026-12-17', file: 'chl_20261217.bin', age: 'chl_20261217_age.bin' }, { date: '2026-12-18', file: 'chl_20261218.bin', age: 'chl_20261218_age.bin' }] },
 } };
-ok(satFiles(m).length === 7 + 3 + 4, 'all days of every product are in the download list');
+ok(satFiles(m).length === 7 + 2 + 4, 'all days of every product are in the download list (not the cloud-fill outline, which is no longer drawn)');
 const latest = satFiles(m, { latestOnly: true });
-ok(latest.length === 4 + 3 + 2 && latest.includes('sst_blend_20261214.bin') && !latest.includes('sst_blend_20261213.bin'), 'offline pack keeps the last 4 blends (hot spots) and the newest of the rest');
+ok(latest.length === 4 + 2 + 2 && latest.includes('sst_blend_20261214.bin') && !latest.includes('sst_blend_20261213.bin'), 'offline pack keeps the last 4 blends (hot spots) and the newest of the rest');
 
 // service worker: weak-signal timeout is in place
 ok(/NET_WAIT_MS\s*=\s*\d+/.test(sw) && sw.includes("Promise.race([net, slow])"), 'data files fall back to the saved copy on weak signal');

@@ -11,8 +11,10 @@
 //   if the tap card still covers them) and open again when it closes. Opening either of them yourself closes the tap card.
 //   Top spots + route card: useful together (pick a spot, see the line), so both stay open when they fit
 //   side by side; when they would overlap (phone, upright tablet), opening one folds the other.
+//   Water temp box (the opened label at the top): folds back to its button when a card or sheet would cover it;
+//   opening it closes a tap card it would sit on.
 //
-// initCards({ map, topSpots: () => api, route: () => api, closeSheetsExcept(id), closeTap() })
+// initCards({ map, topSpots: () => api, route: () => api, satLabel: () => api, closeSheetsExcept(id), closeTap() })
 
 const SIDE = ['layers-panel', 'search-panel', 'views-sheet', 'ramps-sheet', 'fishrank-sheet', 'trip-sheet', 'guides-sheet', 'checklist-sheet', 'floatplan-sheet', 'offline-sheet', 'install-sheet'];
 const BOTTOM = ['rules-sheet', 'catch-sheet'];
@@ -134,7 +136,16 @@ export function initCards(opts) {
     map.panBy([0, p.y - target], { duration: 350 });
   }
 
+  // The opened water temp box and another card share screen space?
+  function onSatBox(id) {
+    const a = el('sat-badge'), b = el(id);
+    if (!a?.classList.contains('is-open') || a.hidden || !b || b.hidden) return false;
+    const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    return r1.left < r2.right && r2.left < r1.right && r1.top < r2.bottom && r2.top < r1.bottom;
+  }
+
   function onShown(id) {
+    requestAnimationFrame(() => { if (onSatBox(id)) opts.satLabel?.()?.foldLabel(); });
     if (id === TAP) {
       closeSheetsExcept([...BESIDE_OK]);
       foldBoth();
@@ -164,13 +175,16 @@ export function initCards(opts) {
       const h = t.offsetHeight;
       if (Math.abs(h - lastH) < 8) return;
       lastH = h;
-      requestAnimationFrame(() => { keepTapInView(); hideCovered(); });
+      requestAnimationFrame(() => {
+        if (onSatBox(TAP)) opts.satLabel?.()?.foldLabel();
+        keepTapInView(); hideCovered(); });
     }).observe(el(TAP));
   }
 
   // You opened Top spots or the route card yourself
   document.addEventListener('cardopen', (e) => {
     const id = e.detail?.id;
+    if (id === 'sat-badge') { if (onSatBox(TAP)) closeTap(); return; }
     folded.delete(id === 'top-card' ? 'top' : 'route');
     if (visible(TAP)) closeTap();
     requestAnimationFrame(() => separate(id));

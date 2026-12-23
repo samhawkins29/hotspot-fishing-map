@@ -21,7 +21,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 The ramp banner (after Best ramp > Show on map, or a tap on a fish in Fish to target now) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open. On a phone or upright tablet, where the banner shares a column with Top spots, Top spots folds while the banner shows and opens again when you Clear it.
 
 Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
-the age badge isn't a card, so neither is part of these rules.
+isn't part of these rules.
 
 ## Which pairs may be open together
 
@@ -64,6 +64,15 @@ The water temperature legend, the 7-day date chips, Single pass / Cloud-free and
 in a fold right under **Sea surface temperature** in Layers. The fold is open by default. Tap its header to hide it;
 the app remembers that on the device (`hotspot.layers.satfold.v1`). `js/panel.js` supports this with `item.attach`: a live
 element kept under its row through every redraw.
+
+## Water temp label
+
+The label at the top of the map (`#sat-badge`, js/satellite.js) shows its full line on opening, slides in to a small
+button after 6 seconds on screen, opens into a box when tapped, and folds with X. The button always keeps the picture's
+age and turns amber at a day old or more; Refresh stays beside it at 3 h. When clouds hid at least half the water, the
+button gives the typical age of the older readings, not the picture's. The box has the **Show cloud gaps and their age** switch (the
+same layer as in Layers). An opened box folds when a card or sheet would cover it, and opening it closes a tap card it
+would sit on (phone). Why: Samuel (Dec 23, voice). Test: `node dev/gaps-check.mjs`.
 
 ## Testing
 

@@ -359,6 +359,7 @@ map.on('load', async () => {
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
     onChange: (why) => { if (why === 'refresh') satSeen = null; hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
+    onGaps: (on) => panel?.updateItem('filled', { on }), // the switch in the top label and the row in Layers agree
   });
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
@@ -730,9 +731,10 @@ function buildPanel() {
 
   const water = sat ? sat.items.map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
-    keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds gaps filled outline age',
+    keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds cloudy gaps filled outline age old',
     ...(it.id === 'sst' ? { attach: satFold } : {}),
     ...(it.id === 'sst' ? { note: 'Satellite water temperature in °F. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
+    ...(it.id === 'filled' ? { note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
     ...(it.id === 'sarg' ? { note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi, tripletail and jacks hang under weedlines. Only big mats show and clouds leave gaps. Mostly April to October.' } : {}),
   })) : [];
 
@@ -1150,6 +1152,7 @@ initCards({
   map,
   topSpots: () => topSpots,
   route: () => route,
+  satLabel: () => sat,
   closeSheetsExcept(keep) {
     const k = new Set(keep || []);
     const shut = (id, fn) => { if (!k.has(id) && document.getElementById(id) && !document.getElementById(id).hidden) fn(); };
