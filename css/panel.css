@@ -47,6 +47,9 @@
 .sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
 .sp-swatch i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--dot-ring); }
 .sp-swatch i.line { border-radius: 0; height: 4px; width: 20px; border: none; }
+/* day buttons and data date under Currents and Sea surface height (js/ocean.js) */
+.oc-days { margin: 2px 0 8px var(--sp-indent, 48px); max-width: 420px; }
+.oc-from { font-size: .85rem; color: var(--muted); margin: 4px 0 0; }
 .sp-note { font-size: .85rem; color: var(--muted); margin-top: 4px; }
 .sp-showall {
   width: 100%; min-height: calc(var(--touch-sm, 44px) * .8); margin: 3px 0 6px; border: 2px dashed var(--border-strong); border-radius: var(--radius);

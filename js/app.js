@@ -13,6 +13,7 @@ import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
+import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
@@ -358,7 +359,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 map.once('idle', () => {
@@ -477,6 +478,8 @@ map.on('load', async () => {
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
   gulfStream = initGulfStream(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'] });
+  // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
+  ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -492,11 +495,11 @@ function initBreaksAndRoute() {
   // reload breaks whenever the satellite job publishes new data
   const check = () => {
     const m = sat?.manifest;
-    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); route.refreshSST(); }
+    if (m && m.generated !== satSeen) { satSeen = m.generated; breaks.refresh(m, true); gulfStream.refresh(m, true); ocean.refresh(m); route.refreshSST(); }
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -764,7 +767,18 @@ function buildPanel() {
   if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'Latest position, edges and current arrows',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
-  const sections = [{ id: 'water', title: 'Water', items: water }];
+  if (ocean) {
+    const [cur, ssh] = ocean.items;
+    const at = water.findIndex((i) => i.id === 'gulfstream') + 1;
+    water.splice(at, 0,
+      satItem(cur, { attach: cur.attach, keywords: 'current currents drift set knots flow direction speed ocean arrows rtofs',
+        hint: 'Which way the water moves, and how fast',
+        note: "What it shows: arrows point the way the surface water is moving; longer = faster. Zoom in for knots, or tap the map for speed and direction. How anglers use it: to tell which side of a reef or wreck the current pushes against (Marlin Magazine), to anchor up-current and drop back on a reef (Florida Sportsman), and to find the edges of the Gulf Stream and its eddies, where weed, bait and then gamefish gather (Salt Water Sportsman). On marine charts: nautical charts mark strong currents to warn boats away from them, and current forecasts help ships travel safely (NOAA Ocean Service). Limits: this is NOAA's ocean model (Global RTOFS), averaged over each day, so tide flow at inlets and along the beach is not in it, and water under 40 ft is left blank. On four days we checked against shore radar (Oct to Dec 2026) it was typically 0.2 to 0.5 kt off near Cape Canaveral and 0.6 to 1 kt off from the Keys to Miami. Display only: it doesn't change the hot spots." }),
+      satItem(ssh, { attach: ssh.attach, swatches: HEIGHT_SWATCHES, keywords: 'sea surface height ssh altimetry sea level eddy eddies upwelling high low edge rtofs',
+        hint: 'Hills and dips in the ocean that show eddies and edges',
+        note: "What it shows: the ocean has low hills and dips. Lines join spots of equal height, in inches above or below level, like a hiking map. Higher water tends to be warmer (NOAA). How anglers use it: fish where high and low water meet, and use it to back up a temperature or color edge, even when clouds hide the water temp (Marlin Magazine). Lines packed close together = the strongest current (NASA). A LOW spinning counterclockwise brings up cold, food-rich water from the deep; a HIGH spinning clockwise holds warm water in its middle; both can be productive (NOAA Fisheries). On marine charts: NOAA's guide to nautical charts covers depths, tides and currents, not this. You will see it on offshore fishing charts, usually called altimetry. Limits: this is NOAA's ocean model (Global RTOFS), good for big features well offshore, not for one exact spot. Water under 100 ft is left blank. It is not the tide. Display only: it doesn't change the hot spots." }));
+  }
+  const sections = [{ id: 'water', title: 'Water', limit: 10, items: water }];
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
@@ -832,7 +846,7 @@ function buildPanel() {
 // Map views (Views button on the left rail): presets per kind of fishing plus views the user saves
 // ---------------------------------------------------------------------------
 function viewItems() {
-  return [...(sat?.items || []), breaks?.item, gulfStream?.item, route?.item, cobiaRun?.item].filter(Boolean);
+  return [...(sat?.items || []), breaks?.item, gulfStream?.item, ...(ocean?.items || []), route?.item, cobiaRun?.item].filter(Boolean);
 }
 function viewState() {
   const layers = {};
@@ -1518,6 +1532,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       <dt>Depth</dt><dd>${depth && !(depth < 40 && chartFt != null) ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${chlTxt}
+      ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
     </dl>`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
