@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Red snapper live on structure and almost nowhere else: a survey found none on 197 random spots without structure [bacheler2025]. Off northeast and east-central Florida, fish on natural hard bottom and ledges in about 60-200 ft. Big fish are not reliably deeper there [mitchell2014]. Sea surface temperature tells you little about where they are.
 
+- Food web, 2026-12-23: Whatever is close: shrimp, bottom fish and crabs. Inside about 100 ft it leans on fish; past 200 ft, on shrimp. (Florida to North Carolina stomachs.) Follows its food? The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip). [tools/reef_survey_2026_12/README.md]
 - Gulf: generally 30-620 ft (9-189 m), near moderate- to high-relief hard structure [noaa_rs].
@@ -147,6 +149,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF core depth starts at 80 ft instead of 60 ft, so Top spots favor mid-shelf reefs (91-123 ft, 23-45 nm off Mayport); 60-70 ft reefs still show, lower. Why: USGS/SERFS habitat study finds highest abundance mid-shelf off east Florida; FS NE reports put Jax red snapper mostly at 70-130 ft.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE season 0.9 -> 1.0 and Atlantic spawning text (80-100 ft off NE Florida, Jun-Jul). Why: NOAA SERFS video saw red snapper on 53% of Florida stations, the most of any state (Bacheler 2019); Farmer 2017 spawning model.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): No change. SERFS traps catch it at every shelf depth off NE Florida, on about half the sets at 60-90 ft (and more at 235-300 ft, though that is nearly all one spot), so the 80 ft start proposed in PR 22 is not supported, and depth can't rank its spots (0.46, a coin flip).
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

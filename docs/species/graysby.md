@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** A small, secretive grouper that hides in holes in coral heads and ledges, about 20-100 ft. The most common small grouper on Keys reefs. Usually caught while bottom fishing for snapper and grunts.
 
+- Food web, 2026-12-23: Small reef fish, about two thirds of the diet. (West Indies stomachs.) Follows its food? The reef keeps producing. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Thalassia beds and coral reefs; solitary and secretive, staying near hiding places by day [fishbase_graysby].
 - In the Gulf, mostly on rocky reef ledges deeper than about 90 ft (27 m) [fishbase_graysby].
@@ -134,7 +136,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.59 -> 0.63; Keys 0.58 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

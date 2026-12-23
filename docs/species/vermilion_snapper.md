@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Beeliners school over hard bottom, rock and gravel on the mid and outer shelf. They are most common shallower than about 180 ft [noaa_vs]. On SE US video they show up across a wide range of depths, and the amount of hard bottom matters more than the exact depth [bacheler2016].
 
+- Food web, 2026-12-23: Squid and small fish make up most of the volume, plus lots of small drifting shrimp and plankton. (Carolinas and Georgia stomachs.) Follows its food? The school stays with its reef but feeds up in the water, not on the rock, mostly at night. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61). [tools/reef_survey_2026_12/README.md]
 - 60-400 ft (18-122 m), most abundant shallower than 180 ft (55 m). Found over rock, gravel or sand near the shelf edge. Schools and doesn't travel far [noaa_vs].
@@ -121,6 +123,7 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 180, 'max': 400} -> {'min': 50, 'opt_min': 90, 'opt_max': 250, 'max': 450}
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (170-205 ft). Why: Farmer 2017.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 90-250 -> 75-180 ft. Why: SERFS traps, held-back rank 0.42 -> 0.55; the older MARMAP traps got slightly worse (0.66 -> 0.61).
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

@@ -1,0 +1,117 @@
+# Food web and survey catches
+
+Two things live here: **what survey crews caught on each reef** (now part of the reef fish score) and **the food web**
+(what each fish eats, where that food is and when; shown on the cards, never scored). Built 2026-12-23 because Samuel
+asked for another reef fish back-check, more science behind the scoring, and a food web by area and season.
+
+## Do reef fish follow their food?
+
+Mostly no. A good reef keeps producing, and fish eat what is there.
+
+- **The reef's own record is the best clue.** Where half or more of the earlier trap sets caught red snapper, 50% of sets in
+  2021-22 did too; where none had, 14%. Vermilion 27% and 11%, black sea bass 39% and 1%, red porgy 24% and 1%. Keys mutton on
+  dives 48% and 15% (0.01 degree cells with 2 or more earlier visits; printed by `dev/survey-history-check.mjs`).
+- **Where the bait was in past years adds little** once you know that record. Food on the reef the same day does go with
+  more snapper, but part of that is simply a trap that fished well. So no prey-following score was built.
+- **Tagging mostly agrees, but it is the reef that is steady, not each fish.** While on a reef, red snapper stay within about
+  100 ft of it from spring to fall, yet half had left their first reef within about 6 weeks (Bohaboy 2022). Red grouper stayed
+  over a year on average (Friess 2021). Gag picked shelter over food in a Florida experiment (Lindberg 2006), though 23% of
+  fish caught again in an Atlantic study had moved over 100 nm (McGovern 2005).
+- **Exceptions.** Gray triggerfish: 8 of 15 tagged fish kept switching reefs in one study, 64% stayed a year in another, and their
+  survey record is a weak clue (15% and 10%). Vermilion feed up in the water at night, not on the rock. Amberjack and almaco
+  hunt bait over the structure. Kingfish and wahoo travel; not tested yet.
+- **Bottom temperature changes the bite.** Traps in 60-200 ft off east Florida caught red snapper on 8% of sets under 64 F,
+  22% at 64-68 F and about 40% above 75 F (`tools/food_web_2026_12/bottom_temp.py`). The app has no live bottom temperature, so this is card text only.
+
+## Survey catches in the score
+
+`data/reef-survey.json` holds 11,971 trap sets (2016-2022) and dives (2014-2024) in 0.01 degree cells. `js/survey.js` turns them into a score part:
+
+1. Visits near the spot count by distance (bell curve, 1 nm wide, nothing past 3 nm), plus 5 "average" visits, so one lucky
+   set can't make a spot. Visits at half the spot's depth or less, or twice or more, don't count, and spots under 10 ft get none.
+2. The catch rate is marked against the area's best tenth. An average rate is worth the same as a typical good reef (0.8),
+   so surveyed reefs and the many never surveyed stay on one scale.
+3. Score = habitat^(1-c) x catches^c. `c` grows with visits to at most 0.75, and shrinks to 0 on open sand no crew worked.
+4. Seasons, depth limits, closed areas and month caps are unchanged. No visits within 3 nm: nothing changes.
+
+This is main evidence, not one of the "extra factors" capped at 30%, so it can move a score more than that.
+
+### Test on catches the score had never seen
+
+`node dev/survey-history-check.mjs` builds the catches from years before 2021 only and scores 2021 and later.
+Rank = chance that a site where the fish was caught outscores one where it wasn't (0.50 = coin flip).
+Best fifth = catch rate in the app's best fifth of sites.
+
+| Fish | Area | Caught at | Rank before | Rank after | Best fifth before | Best fifth after | All sites | Rank, nearby surveys hidden |
+|---|---|---|---|---|---|---|---|---|
+| Red snapper | NE | 152 | 0.46 | 0.76 | 32% | 56% | 27% | 0.48 |
+| Vermilion snapper | NE | 113 | 0.53 | 0.62 | 21% | 30% | 20% | 0.52 |
+| Black sea bass | NE | 78 | 0.87 | 0.96 | 50% | 60% | 14% | 0.85 |
+| Red porgy | NE | 49 | 0.69 | 0.80 | 17% | 26% | 9% | 0.70 |
+| Red snapper | East-central | 219 | 0.44 | 0.66 | 28% | 53% | 35% | 0.47 |
+| Vermilion snapper | East-central | 88 | 0.55 | 0.66 | 14% | 26% | 14% | 0.56 |
+| Black sea bass | East-central | 80 | 0.55 | 0.80 | 17% | 36% | 13% | 0.66 |
+| Lane snapper | East-central | 47 | 0.66 | 0.76 | 14% | 21% | 7% | 0.75 |
+| Gray triggerfish | Southeast | 63 | 0.62 | 0.67 | 11% | 12% | 8% | 0.60 |
+| Lane snapper | Southeast | 67 | 0.49 | 0.70 | 9% | 22% | 8% | 0.57 |
+| Gray snapper | Southeast | 36 | 0.52 | 0.62 | 5% | 9% | 4% | 0.53 |
+| Hogfish | Southeast | 44 | 0.52 | 0.58 | 5% | 9% | 5% | 0.57 |
+| Mutton snapper | Keys | 242 | 0.50 | 0.71 | 14% | 32% | 19% | 0.55 |
+| Yellowtail snapper | Keys | 483 | 0.45 | 0.63 | 29% | 56% | 38% | 0.49 |
+| Gray snapper | Keys | 141 | 0.30 | 0.58 | 2% | 14% | 11% | 0.38 |
+| Red grouper | Keys | 114 | 0.53 | 0.68 | 4% | 20% | 9% | 0.55 |
+| Black grouper | Keys | 32 | 0.51 | 0.62 | 0% | 2% | 3% | 0.51 |
+| Hogfish | Keys | 170 | 0.35 | 0.54 | 5% | 18% | 14% | 0.37 |
+| Scamp | Keys | 18 | 0.65 | 0.73 | 2% | 4% | 1% | 0.67 |
+
+All 46 fish and areas that use it got better, by 0.13 in rank on average. The settings (1 nm, 5 visits, 0.75) were picked on
+earlier years.
+
+**The gain is for reefs crews have worked, not new water.** About 9 in 10 test visits are at spots with earlier visits. The
+last column hides every survey in the spot's own 0.1 degree block (about 6 nm): the average gain falls to 0.03, 13 of 46 get
+worse, and red snapper go back to a coin flip. Mutton snapper in the Keys and black sea bass off east-central Florida keep part
+of theirs.
+
+### Limits
+
+- Which fish use it (`USE` in `tools/food_web_2026_12/visits.mjs`) was decided on the same held-back years, so gains for the
+  weakest ones are a little flattering. The 0.8 level, the "reef where a crew worked" rule and the depth rule were also set after seeing them.
+- East Florida traps ran April to September only. Winter is untested.
+- **Left out because it didn't help:** gray triggerfish NE (0.47 to 0.40, worse) and east-central (best fifth didn't improve),
+  tomtate east-central, and mutton, yellowtail, goliath, almaco and lionfish in the southeast.
+- **Too few catches to test:** gag and amberjack everywhere; red, black and scamp grouper off NE and east-central Florida.
+- Older Keys dives (1994-2013) are not used: that file splits each dive over two rows and sizes fish differently.
+- The Gulf has no station-level public data we can reach, so Gulf scores did not change.
+- Survey positions are rounded (traps about half a mile). Traps count any size; divers only good-sized snappers, red and
+  black grouper, hogfish and gray triggerfish (sizes in `read_ncrmp.py`, not legal limits).
+
+## The food web: `data/food-web.json`
+
+Source of truth, edited by hand.
+
+- `sources`: id to title and link.
+- `prey`: name, bait that copies it, where it lives, `around` (12 digits per region, January first: 0 not around, 1 a few,
+  2 around, 3 peak), `depth_ft` bands (with `months` when they move), `basis` (`measured`, `paper`, `estimate`), `src`, `note`.
+- `fish`: `eats` (food, `main` / `some` / `little`, optional `ft` range), `diet`, `diet_basis` (where the stomachs came from),
+  `moves` (`stays`, `moves`, `follows`), `follows_food`, `finds_its_rock`, `bottom_temp`, `feeds`, `src`.
+
+27 reef fish are in, plus kingfish and wahoo as a start. To add a fish, add its entry and any new food, then run
+`node dev/food-web-check.mjs`. No size, bag or season limits go in this file.
+
+Weak spots: many month levels outside NE Florida are estimates (each food's `note` says which). Several diets come from
+the Caribbean or the Carolinas. Wahoo stomachs are all from North Carolina.
+
+## On the cards
+
+- **Fish card** (under "Season, food and how to fish"): what it eats, food around at that depth this month, bait that copies
+  it, whether it follows food, how it picks a spot, sources. "Why here" gives the survey count when it moved the score, or says survey crews did well or poorly within 3 nm.
+- **This reef in <month>: fish and bait** (tap any reef, wreck, hard bottom or surveyed spot): up to 5 reef fish, survey
+  counts within 1.5 nm, bait for each, and bait schools usually around. Closed fish are tagged; fish closed by a no-take area are left out.
+
+## Rebuild
+
+```
+python3 -I tools/food_web_2026_12/read_ncrmp.py FOLDER   # diver counts 2014-2024 -> dev/reef-survey/ncrmp.json.gz
+node tools/food_web_2026_12/build_survey.mjs             # -> data/reef-survey.json
+node dev/survey-history-check.mjs && node dev/food-web-check.mjs
+```

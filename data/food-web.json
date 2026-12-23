@@ -1,0 +1,865 @@
+{
+ "version": 1,
+ "updated": "2026-12-23",
+ "about": "What each fish eats, where that food is and when, by area. Source of truth, edit by hand. Format and method: docs/FOOD-WEB.md.",
+ "levels": { "0": "not around", "1": "a few", "2": "around", "3": "peak" },
+ "sources": {
+  "spanik2021": { "title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf" },
+  "dillon2022": { "title": "Dillon et al. 2022, Marine Ecology Progress Series 699: red snapper stomachs off Mississippi (862 fish)", "url": "https://doi.org/10.3354/meps14167" },
+  "goldman2016": { "title": "Goldman et al. 2016, Fishery Bulletin 114: red porgy and gray triggerfish stomachs, NC to Florida", "url": "https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf" },
+  "sedberry1993": { "title": "Sedberry & Cuellar 1993, Fishery Bulletin 91: vermilion snapper stomachs and night feeding", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf" },
+  "sedberry1985": { "title": "Sedberry 1985, Fishery Bulletin 83: tomtate stomachs, shelter on the reef by day, sand at night", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf" },
+  "naughton1985": { "title": "Naughton & Saloman 1985, NOAA Tech Memo NMFS-SEFC-160: gag stomachs (2,377 fish)", "url": "https://repository.library.noaa.gov/view/noaa/9139" },
+  "lindberg2006": { "title": "Lindberg et al. 2006, Ecological Applications 16: gag choose shelter over food (Big Bend reef experiment)", "url": "https://marineinfo.org/doc/publication/292474" },
+  "auster2013": {
+   "title": "Auster et al. 2013, Bulletin of Marine Science 89: jacks, scamp, gag and sea bass attacking bait on Georgia and Gulf reefs",
+   "url": "https://reef.org/sites/default/files/auster_et_al_2013.pdf"
+  },
+  "bohaboy2022": { "title": "Bohaboy et al. 2022, Scientific Reports 12: tagged red snapper and triggerfish around Gulf artificial reefs", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/" },
+  "mcgovern2005": { "title": "McGovern et al. 2005: gag tag and recapture study, southeast US", "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us" },
+  "herbig2016": { "title": "Herbig & Szedlmayer 2016: tagged gray triggerfish on Alabama artificial reefs" },
+  "friess2021": {
+   "title": "Friess et al. 2021, Marine Ecology Progress Series 663: tagged reef fish and sharks on the West Florida shelf",
+   "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf"
+  },
+  "farmer_tortugas": { "title": "Tagged groupers and snappers at Dry Tortugas: home range table", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/" },
+  "bacheler2020": { "title": "Bacheler & Shertzer 2020, Marine Ecology Progress Series 642: bottom temperature and reef fish trap catches", "url": "https://int-res.com/abstracts/meps/v642/p179-190" },
+  "survey2026": { "title": "Our own test on public survey catches (traps 2016-22, dives 2014-2024), docs/FOOD-WEB.md" },
+  "randall1967": { "title": "Randall 1967: food habits of reef fishes of the West Indies", "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf" },
+  "brule2023": { "title": "Brulé et al. 2023: lane and yellowtail snapper stomachs, Yucatan shelf" },
+  "flmnh": { "title": "Florida Museum of Natural History fish profiles", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/" },
+  "noaa_bsb": { "title": "NOAA Fisheries: black sea bass", "url": "https://www.fisheries.noaa.gov/species/black-sea-bass" },
+  "noaa_rock": { "title": "NOAA Fisheries: brown rock shrimp", "url": "https://www.fisheries.noaa.gov/species/brown-rock-shrimp" },
+  "darcy1983": { "title": "Darcy 1983, NOAA Circular 448: tomtate and white grunt", "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf" },
+  "andaloro1997": { "title": "Andaloro & Pipitone 1997: greater amberjack stomachs, Mediterranean (308 fish), as cited by Encyclopedia of Life", "url": "https://media.eol.org/pages/46578022/articles" },
+  "bielsa1987": { "title": "Bielsa & Labisky 1987: snowy grouper stomachs, Florida Keys" },
+  "spanik2025": {
+   "title": "Spanik et al. 2025, Fishery Bulletin 123: snowy grouper and blueline tilefish depth and temperature",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf"
+  },
+  "matheson1986": { "title": "Matheson et al. 1986: scamp food and growth, NC and SC" },
+  "sheridan2008": { "title": "Sheridan 2008, NOAA Tech Memo NMFS-SEFSC-566: stomachs of Gulf shelf fish" },
+  "hales1987": { "title": "Hales 1987, Fishery Bulletin 85: round scad, South Atlantic shelf" },
+  "klima": { "title": "Klima: NOAA exploratory fishing for Spanish sardine, thread herring and round scad off Florida" },
+  "ifas_bait": { "title": "UF/IFAS Florida Sea Grant: southwest Florida baitfish" },
+  "mcbride1996": { "title": "McBride et al. 1996, Fishery Bulletin: ballyhoo and balao off southeast Florida and the Keys" },
+  "seamap_trawl": { "title": "SEAMAP South Atlantic coastal trawls off NE Florida, 15-30 ft, 2018-2022 (served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP" },
+  "serfs": { "title": "SERFS chevron traps 2016-2022 (SCDNR, NOAA; served by FWC)", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP" },
+  "ncrmp": { "title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida" },
+  "guide": { "title": "This app's live bait guide (sources listed there)" },
+  "saloman1983": { "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf" },
+  "poland2014": { "title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)" }
+ },
+ "prey": {
+  "round_scad": {
+   "name": "cigar minnows (round scad)",
+   "group": "bait schools",
+   "bait": "live or frozen cigar minnows",
+   "where": "Schools over and beside reefs, wrecks and buoys.",
+   "around": { "NE": "222223333222", "ECF": "222223333222", "SE": "222222222222", "KEYS": "222222222222", "SW": "122222222221", "BIGBEND": "011223333221", "PAN": "111233333321" },
+   "depth_ft": [
+    {
+     "months": [5, 6, 7, 8, 9, 10, 11],
+     "ft": [30, 250]
+    },
+    {
+     "months": [12, 1, 2, 3, 4],
+     "ft": [90, 360]
+    }
+   ],
+   "basis": "paper",
+   "src": ["hales1987", "klima", "guide"],
+   "note": "Off the Atlantic coast they spread over the shelf in summer and fall and pull out to about 90-360 ft in winter and spring. Southeast, Keys, southwest and Big Bend months are estimates."
+  },
+  "spanish_sardine": {
+   "name": "Spanish sardines",
+   "group": "bait schools",
+   "bait": "live or frozen sardines",
+   "where": "Midwater schools near the beach in warm months, farther out in cold ones.",
+   "around": { "NE": "111223333221", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222333222", "BIGBEND": "111222333221", "PAN": "111223333221" },
+   "depth_ft": [
+    {
+     "months": [6, 7, 8, 9],
+     "ft": [10, 130]
+    },
+    {
+     "months": [3, 4, 5, 10, 11],
+     "ft": [60, 260]
+    },
+    {
+     "months": [12, 1, 2],
+     "ft": [90, 650]
+    }
+   ],
+   "basis": "paper",
+   "src": ["klima", "ifas_bait", "saloman1983"],
+   "note": "Depths by season come from southwest Florida; other areas are estimates."
+  },
+  "thread_herring": {
+   "name": "threadfin herring (greenies)",
+   "group": "bait schools",
+   "bait": "live threadfins",
+   "where": "Beaches, inlets, markers and buoys, near the top.",
+   "around": { "NE": "122333333332", "ECF": "122333333332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222233333222", "BIGBEND": "111233333221", "PAN": "111223333321" },
+   "depth_ft": [
+    {
+     "ft": [5, 70]
+    }
+   ],
+   "basis": "measured",
+   "src": ["seamap_trawl", "ifas_bait", "guide"],
+   "note": "Measured off NE Florida April to November (in about half to four fifths of trawls); other months and areas are estimates."
+  },
+  "scaled_sardine": {
+   "name": "pilchards (scaled sardines, whitebait)",
+   "group": "bait schools",
+   "bait": "live pilchards",
+   "where": "Beaches, bays and grass flats.",
+   "around": { "NE": "000122223321", "ECF": "111122223321", "SE": "222233333322", "KEYS": "222223333222", "SW": "112333333321", "BIGBEND": "001222233210", "PAN": "000122333210" },
+   "depth_ft": [
+    {
+     "ft": [3, 60]
+    }
+   ],
+   "basis": "measured",
+   "src": ["seamap_trawl", "ifas_bait", "guide"],
+   "note": "Measured off NE Florida: in 1 trawl in 8 in April, 7 in 10 in September. Other areas are estimates."
+  },
+  "menhaden": {
+   "name": "pogies (menhaden)",
+   "group": "bait schools",
+   "bait": "live pogies, or cut",
+   "where": "Along the beach and inlet mouths.",
+   "around": { "NE": "123332222221", "ECF": "112222222211", "SE": "001111111100", "KEYS": "000000000000", "SW": "111222222111", "BIGBEND": "011222222110", "PAN": "011222222110" },
+   "depth_ft": [
+    {
+     "ft": [3, 50]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["seamap_trawl", "guide"],
+   "note": "Trawls off NE Florida hold them most in April and May. Captains net them on the beach all summer."
+  },
+  "anchovies": {
+   "name": "anchovies (glass minnows)",
+   "group": "bait schools",
+   "bait": "small jigs or a glass minnow chum",
+   "where": "Close to the beach and inlets.",
+   "around": { "NE": "112222233332", "ECF": "112222233332", "SE": "111222333321", "KEYS": "111222333321", "SW": "122222333321", "BIGBEND": "112222333321", "PAN": "112222333321" },
+   "depth_ft": [
+    {
+     "ft": [3, 60]
+    }
+   ],
+   "basis": "measured",
+   "src": ["seamap_trawl"],
+   "note": "Measured off NE Florida April to November; the rest is an estimate."
+  },
+  "ballyhoo": {
+   "name": "ballyhoo",
+   "group": "bait schools",
+   "bait": "ballyhoo, live, dead or in strips",
+   "where": "On top over the reef edge.",
+   "around": { "NE": "111111111111", "ECF": "111111111111", "SE": "332222222333", "KEYS": "332222222333", "SW": "111111111111", "BIGBEND": "011111111110", "PAN": "011111111110" },
+   "depth_ft": [
+    {
+     "ft": [15, 120]
+    }
+   ],
+   "basis": "paper",
+   "src": ["mcbride1996", "guide"],
+   "note": "Peak October to February over reefs in 30-50 ft in southeast Florida and the Keys. Other areas are estimates."
+  },
+  "mullet": {
+   "name": "mullet",
+   "group": "bait schools",
+   "bait": "finger mullet, or cut mullet",
+   "where": "Beaches and inlets, running south in fall.",
+   "around": { "NE": "111111123321", "ECF": "111111123321", "SE": "111111123321", "KEYS": "111111112211", "SW": "111111123321", "BIGBEND": "111111123321", "PAN": "111111123321" },
+   "depth_ft": [
+    {
+     "ft": [2, 40]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["guide"]
+  },
+  "blue_runner": {
+   "name": "blue runners (hardtails)",
+   "group": "bait schools",
+   "bait": "live blue runners",
+   "where": "Around wrecks, buoys and reef tops.",
+   "around": { "NE": "011222222221", "ECF": "122222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "011222222211", "PAN": "011223333221" },
+   "depth_ft": [
+    {
+     "ft": [15, 250]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["seamap_trawl", "ncrmp", "guide"]
+  },
+  "flyingfish": {
+   "name": "flyingfish",
+   "group": "bait schools",
+   "bait": "rigged flyingfish or ballyhoo",
+   "where": "On top in blue water.",
+   "around": { "NE": "111122222111", "ECF": "111222222111", "SE": "222222222222", "KEYS": "222222222222", "SW": "011122222110", "BIGBEND": "000111111000", "PAN": "011122222110" },
+   "depth_ft": [
+    {
+     "ft": [150, 6000]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["poland2014", "saloman1983"]
+  },
+  "bullet_tuna": {
+   "name": "bullet and frigate tunas",
+   "group": "bait schools",
+   "bait": "skirted bonito strips, or lures that size",
+   "where": "Fast schools along the shelf edge and beyond.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "111111111111", "BIGBEND": "000000000000", "PAN": "111111111111" },
+   "depth_ft": [
+    {
+     "ft": [120, 3000]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["poland2014"],
+   "note": "The top wahoo food off North Carolina in every season. No Florida month-by-month data found."
+  },
+  "squid": {
+   "name": "squid",
+   "group": "soft prey",
+   "bait": "whole or strip squid",
+   "where": "Near bottom by day, up in the water at night.",
+   "around": { "NE": "112222333332", "ECF": "112222333332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "112222222221", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [15, 1000]
+    }
+   ],
+   "basis": "measured",
+   "src": ["seamap_trawl", "sedberry1993"],
+   "note": "Measured off NE Florida: in 3 trawls in 10 in April, nearly all by September. Other areas are estimates."
+  },
+  "octopus": {
+   "name": "octopus",
+   "group": "soft prey",
+   "bait": "squid or cut octopus",
+   "where": "Holes and rubble on the reef.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [5, 400]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["flmnh"]
+  },
+  "tomtate": {
+   "name": "tomtates and grunts",
+   "group": "reef bait fish",
+   "bait": "tomtate, live or cut",
+   "where": "On the reef by day, over sand near it at night.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [10, 250]
+    }
+   ],
+   "basis": "measured",
+   "src": ["serfs", "ncrmp", "sedberry1985", "auster2013"],
+   "note": "In 3 to 4 of every 10 survey traps off east Florida, spring through fall. They live there year-round."
+  },
+  "pinfish": {
+   "name": "pinfish",
+   "group": "reef bait fish",
+   "bait": "live pinfish",
+   "where": "Grass flats in warm months; many move out to reefs late fall and winter.",
+   "around": { "NE": "221222222222", "ECF": "221222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "332222222333", "BIGBEND": "332222222233", "PAN": "332122222233" },
+   "depth_ft": [
+    {
+     "months": [4, 5, 6, 7, 8, 9, 10],
+     "ft": [2, 60]
+    },
+    {
+     "months": [11, 12, 1, 2, 3],
+     "ft": [2, 130]
+    }
+   ],
+   "basis": "paper",
+   "src": ["ifas_bait", "naughton1985", "guide"],
+   "note": "The late fall move offshore is documented for southwest Florida; other areas are estimates."
+  },
+  "small_reef_fish": {
+   "name": "small reef fish (wrasses, damselfish, young snappers)",
+   "group": "reef bait fish",
+   "bait": "small live bait or cut bait",
+   "where": "In and just above the reef.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [5, 400]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["randall1967"]
+  },
+  "bottom_fish": {
+   "name": "bottom fish (searobins, lizardfish, snake eels, small porgies)",
+   "group": "sand fish",
+   "bait": "cut fish on the bottom",
+   "where": "Sand and rubble around the reef.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [20, 400]
+    }
+   ],
+   "basis": "paper",
+   "src": ["spanik2021"]
+  },
+  "shrimp": {
+   "name": "shrimp",
+   "group": "crustaceans",
+   "bait": "live or fresh dead shrimp",
+   "where": "Sand and mud near inlets and beside reefs, active at night.",
+   "around": { "NE": "122222233333", "ECF": "122222233332", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [3, 250]
+    }
+   ],
+   "basis": "measured",
+   "src": ["seamap_trawl"],
+   "note": "Measured off NE Florida beaches April to November (in 6 to 10 of every 10 trawls). Other areas are estimates."
+  },
+  "rock_shrimp": {
+   "name": "rock shrimp",
+   "group": "crustaceans",
+   "bait": "shrimp or squid strips on the bottom",
+   "where": "Sand beside deep reefs; buried by day, out at night.",
+   "around": { "NE": "222222333322", "ECF": "222222333322", "SE": "111111111111", "KEYS": "111111111111", "SW": "111111222211", "BIGBEND": "111111222211", "PAN": "111111222211" },
+   "depth_ft": [
+    {
+     "ft": [80, 250]
+    }
+   ],
+   "basis": "estimate",
+   "src": ["noaa_rock", "spanik2021"],
+   "note": "Depth from NOAA. Months follow when the fishing fleet lands most (July to October)."
+  },
+  "mantis_shrimp": {
+   "name": "mantis shrimp",
+   "group": "crustaceans",
+   "bait": "shrimp",
+   "where": "Burrows in sand and mud around the reef.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [10, 400]
+    }
+   ],
+   "basis": "paper",
+   "src": ["dillon2022", "randall1967"]
+  },
+  "crabs": {
+   "name": "crabs",
+   "group": "crustaceans",
+   "bait": "pieces of crab, or small live crabs",
+   "where": "Reef edges, rubble and the sand around it.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [3, 600]
+    }
+   ],
+   "basis": "paper",
+   "src": ["spanik2021", "goldman2016", "randall1967"]
+  },
+  "hard_growth": {
+   "name": "barnacles, clams and urchins",
+   "group": "reef growth",
+   "bait": "small pieces of squid, shrimp or clam on a small strong hook",
+   "where": "Growing on the reef or buried right beside it.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [3, 300]
+    }
+   ],
+   "basis": "paper",
+   "src": ["goldman2016", "randall1967"]
+  },
+  "worms": {
+   "name": "worms",
+   "group": "reef growth",
+   "bait": "small pieces of shrimp or squid",
+   "where": "In sand and rubble.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [3, 300]
+    }
+   ],
+   "basis": "paper",
+   "src": ["darcy1983", "randall1967"]
+  },
+  "plankton": {
+   "name": "plankton and drifting snails",
+   "group": "drifting food",
+   "bait": "small pieces of squid or shrimp in a chum slick",
+   "where": "Mid-water, up-current of the reef.",
+   "around": { "NE": "222222222222", "ECF": "222222222222", "SE": "222222222222", "KEYS": "222222222222", "SW": "222222222222", "BIGBEND": "222222222222", "PAN": "222222222222" },
+   "depth_ft": [
+    {
+     "ft": [20, 400]
+    }
+   ],
+   "basis": "paper",
+   "src": ["sedberry1993", "goldman2016"]
+  }
+ },
+ "fish": {
+  "red_snapper": {
+   "eats": [
+    {
+     "prey": "bottom_fish",
+     "amount": "main",
+     "ft": [0, 200]
+    },
+    {
+     "prey": "bottom_fish",
+     "amount": "little",
+     "ft": [200, 600]
+    },
+    {
+     "prey": "rock_shrimp",
+     "amount": "some",
+     "ft": [0, 150]
+    },
+    {
+     "prey": "rock_shrimp",
+     "amount": "main",
+     "ft": [150, 600]
+    },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "some" },
+    { "prey": "tomtate", "amount": "some" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Florida to North Carolina stomachs",
+   "diet": "Whatever is close: shrimp, bottom fish and crabs. Inside about 100 ft it leans on fish; past 200 ft, on shrimp.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks.",
+   "finds_its_rock": "Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait.",
+   "src": ["spanik2021", "dillon2022", "bohaboy2022", "survey2026"],
+   "bottom_temp": "In survey traps off east Florida (60-200 ft, April to September) they were caught on 8% of sets with bottom water under 64°F, 22% at 64-68°F and about 40% above 75°F.",
+   "feeds": "Reef and nearby sand. On winter nights they range farther over sand."
+  },
+  "vermilion_snapper": {
+   "eats": [
+    { "prey": "squid", "amount": "main" },
+    { "prey": "round_scad", "amount": "some" },
+    { "prey": "spanish_sardine", "amount": "some" },
+    { "prey": "plankton", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "Carolinas and Georgia stomachs",
+   "diet": "Squid and small fish make up most of the volume, plus lots of small drifting shrimp and plankton.",
+   "moves": "stays",
+   "follows_food": "The school stays with its reef but feeds up in the water, not on the rock, mostly at night.",
+   "finds_its_rock": "Live bottom and ledges, mostly 80-250 ft (estimate). Look for the school on the sounder above the bottom.",
+   "src": ["sedberry1993", "survey2026", "bacheler2020"],
+   "bottom_temp": "Caught about equally from 64°F to 80°F; fewer below 64°F.",
+   "feeds": "Mid-water above the reef, mostly at night."
+  },
+  "gray_triggerfish": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "plankton", "amount": "some" },
+    { "prey": "shrimp", "amount": "little" },
+    { "prey": "bottom_fish", "amount": "little" }
+   ],
+   "diet_basis": "North Carolina to Florida stomachs",
+   "diet": "Barnacles, clams, snails and crabs. More barnacles in spring and summer, more snails and fish in fall. Off north-central Florida, mostly crabs and shrimp.",
+   "moves": "moves",
+   "follows_food": "Mixed. In one small tagging study about half kept switching reefs; in another most stayed a year. In survey traps, last year's good trigger reef was a weak clue.",
+   "finds_its_rock": "Hard structure with growth on it: wrecks, rubble, ledges.",
+   "src": ["goldman2016", "bohaboy2022", "herbig2016", "survey2026"],
+   "bottom_temp": "Few below 64°F (4% of sets); up to 34% in the warmest bottom water. They range farther from the reef as it warms.",
+   "feeds": "By day."
+  },
+  "gag": {
+   "eats": [
+    { "prey": "spanish_sardine", "amount": "main" },
+    { "prey": "round_scad", "amount": "main" },
+    { "prey": "pinfish", "amount": "main" },
+    { "prey": "tomtate", "amount": "some" },
+    { "prey": "scaled_sardine", "amount": "some" }
+   ],
+   "diet_basis": "2,377 stomachs, North Carolina to the Gulf",
+   "diet": "Almost all fish. Sardines off west-central Florida, pinfish in the Panhandle and south Florida, sardines and cigar minnows off the Carolinas.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. In a Florida reef experiment gag picked better shelter over better food and stayed about 10 months. Some travel far later: about a quarter of fish caught again in one Atlantic study had gone over 100 nautical miles.",
+   "finds_its_rock": "High ledges, holes and wrecks with bait schools overhead. More hiding places beats more bait.",
+   "src": ["naughton1985", "lindberg2006", "auster2013", "friess2021", "mcgovern2005"],
+   "feeds": "When jacks push bait down onto the reef."
+  },
+  "red_grouper": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "octopus", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "some" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Florida profile and a small Caribbean sample",
+   "diet": "Crabs, shrimp, octopus and small fish taken off the bottom.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Tagged fish on the West Florida shelf stayed over a year on average.",
+   "finds_its_rock": "Low hard bottom with potholes and solution holes, more than tall wrecks.",
+   "src": ["flmnh", "randall1967", "friess2021", "survey2026"]
+  },
+  "black_grouper": {
+   "eats": [
+    { "prey": "tomtate", "amount": "main" },
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "thread_herring", "amount": "some" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "Florida profile",
+   "diet": "Grown fish eat fish: grunts, snappers and herrings.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Tagged fish at Dry Tortugas used home areas of up to a few square kilometers.",
+   "finds_its_rock": "Tall coral and ledges on the outer reef.",
+   "src": ["flmnh", "farmer_tortugas", "survey2026"]
+  },
+  "scamp": {
+   "eats": [
+    { "prey": "tomtate", "amount": "main" },
+    { "prey": "round_scad", "amount": "main" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "crabs", "amount": "little" }
+   ],
+   "diet_basis": "Carolinas stomachs and reef video",
+   "diet": "Mostly fish, some squid and crabs. Seen hunting tomtates and scad under jacks.",
+   "moves": "stays",
+   "follows_food": "Lives on its ledge, but takes bait that jacks drive down to it.",
+   "finds_its_rock": "Shelf-edge ledges and high relief, most in about 130-260 ft.",
+   "src": ["matheson1986", "auster2013"],
+   "feeds": "When jacks push bait down onto the ledge."
+  },
+  "gray_snapper": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "pinfish", "amount": "some" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Crabs, small fish and shrimp.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back.",
+   "finds_its_rock": "Reef, wreck or ledge close to grass or sand.",
+   "src": ["randall1967", "survey2026"],
+   "feeds": "At night, away from the reef."
+  },
+  "mutton_snapper": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "bottom_fish", "amount": "main" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "some" },
+    { "prey": "ballyhoo", "amount": "some" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Crabs, fish and snails.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer.",
+   "finds_its_rock": "Reef edges and rubble next to sand.",
+   "src": ["randall1967", "farmer_tortugas", "survey2026"]
+  },
+  "yellowtail_snapper": {
+   "eats": [
+    { "prey": "plankton", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "ballyhoo", "amount": "some" },
+    { "prey": "anchovies", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "little" }
+   ],
+   "diet_basis": "Yucatan and Florida notes",
+   "diet": "Shrimp and drifting food, small fish now and then.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. The school hangs above the same reefs and comes up to a chum slick.",
+   "finds_its_rock": "Outer reef edges and patch reefs with current.",
+   "src": ["brule2023", "flmnh", "survey2026"],
+   "feeds": "Mid-water in the current."
+  },
+  "lane_snapper": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "bottom_fish", "amount": "some" }
+   ],
+   "diet_basis": "Yucatan stomachs",
+   "diet": "Crabs and shrimp off the bottom.",
+   "moves": "stays",
+   "follows_food": "Stays near its reef and feeds over the sand beside it.",
+   "finds_its_rock": "Low reef and rubble with sand or grass around it.",
+   "src": ["brule2023", "survey2026"]
+  },
+  "hogfish": {
+   "eats": [
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "crabs", "amount": "main" }
+   ],
+   "diet_basis": "Florida profile",
+   "diet": "Clams, snails, crabs and urchins rooted out of the sand.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Feeds on sand patches in its home reef area.",
+   "finds_its_rock": "Low reef and hard bottom with sand pockets, more than tall wrecks.",
+   "src": ["flmnh", "survey2026"],
+   "feeds": "By day."
+  },
+  "black_sea_bass": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "small_reef_fish", "amount": "some" },
+    { "prey": "worms", "amount": "some" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "tomtate", "amount": "some" }
+   ],
+   "diet_basis": "NOAA profile",
+   "diet": "Whatever is around, mostly crabs, shrimp, worms, small fish and clams.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. The southern stock does not migrate far. Reefs where the traps never caught them almost never produced later.",
+   "finds_its_rock": "Live bottom, ledges and wrecks on the inner and middle shelf.",
+   "src": ["noaa_bsb", "auster2013", "bacheler2020", "survey2026"],
+   "bottom_temp": "One study found warm bottom water makes them harder to trap. Our survey traps still caught them most in the warmest, shallowest water."
+  },
+  "red_porgy": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "hard_growth", "amount": "main" },
+    { "prey": "worms", "amount": "little" }
+   ],
+   "diet_basis": "North Carolina to Florida stomachs",
+   "diet": "Crabs, barnacles and clams. Barnacles are the top item in summer.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Caught on the same live bottom year after year.",
+   "finds_its_rock": "Low live bottom on the outer shelf, 100-300 ft.",
+   "src": ["goldman2016", "survey2026"],
+   "bottom_temp": "The cool-water fish: 15% of trap sets below 64°F, 3% in the warmest bottom water."
+  },
+  "white_grunt": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "worms", "amount": "main" },
+    { "prey": "hard_growth", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "Caribbean and Keys stomachs",
+   "diet": "Crabs, worms, snails and brittle stars.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Rests on the reef by day, feeds on grass and sand at night, and is back before dawn.",
+   "finds_its_rock": "Reef or hard bottom near grass or sand.",
+   "src": ["darcy1983", "survey2026"],
+   "feeds": "At night."
+  },
+  "tomtate": {
+   "eats": [
+    { "prey": "worms", "amount": "main" },
+    { "prey": "shrimp", "amount": "main" },
+    { "prey": "plankton", "amount": "some" }
+   ],
+   "diet_basis": "South Atlantic stomachs",
+   "diet": "Small bottom animals from the sand.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. On the reef by day, over the sand at night. This is the bait most reef predators live on.",
+   "finds_its_rock": "Live bottom, ledges and wrecks.",
+   "src": ["sedberry1985", "survey2026"],
+   "bottom_temp": "Common in warm bottom water (60% of sets in the warmest, 18% in the coldest).",
+   "feeds": "At night."
+  },
+  "greater_amberjack": {
+   "eats": [
+    { "prey": "round_scad", "amount": "main" },
+    { "prey": "spanish_sardine", "amount": "main" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "tomtate", "amount": "some" },
+    { "prey": "blue_runner", "amount": "some" }
+   ],
+   "diet_basis": "Florida profile and a Mediterranean study",
+   "diet": "Mostly fish such as scad and sardines, then squid.",
+   "moves": "moves",
+   "follows_food": "Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it.",
+   "finds_its_rock": "Tall wrecks, towers and ledges with bait stacked over them.",
+   "src": ["flmnh", "andaloro1997", "auster2013"]
+  },
+  "almaco_jack": {
+   "eats": [
+    { "prey": "round_scad", "amount": "main" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "tomtate", "amount": "some" }
+   ],
+   "diet_basis": "Estimate from related jacks",
+   "diet": "Bait fish and squid.",
+   "moves": "moves",
+   "follows_food": "Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait.",
+   "finds_its_rock": "Tall wrecks and ledges.",
+   "src": ["auster2013", "survey2026"]
+  },
+  "goliath_grouper": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "bottom_fish", "amount": "some" },
+    { "prey": "hard_growth", "amount": "little" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Lobster and crabs first, then slow fish.",
+   "moves": "stays",
+   "follows_food": "Little data here. It sits on the same wreck or bridge for long spells (estimate).",
+   "finds_its_rock": "Wrecks, bridges and caves.",
+   "src": ["randall1967"]
+  },
+  "snowy_grouper": {
+   "eats": [
+    { "prey": "bottom_fish", "amount": "main" },
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "squid", "amount": "some" }
+   ],
+   "diet_basis": "Florida Keys stomachs",
+   "diet": "Fish about half, crabs a third, then squid and octopus.",
+   "moves": "stays",
+   "follows_food": "Lives on deep rock. Not tested with catches.",
+   "finds_its_rock": "Deep ledges and wrecks, best around 525 ft.",
+   "src": ["bielsa1987", "spanik2025"],
+   "bottom_temp": "Cool water: it drops off above about 59°F."
+  },
+  "schoolmaster": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "crabs", "amount": "some" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "octopus", "amount": "little" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Mostly small fish, then crabs.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey divers find them on the same reefs again and again.",
+   "finds_its_rock": "Shallow coral with branching cover.",
+   "src": ["randall1967", "survey2026"]
+  },
+  "cubera_snapper": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "tomtate", "amount": "some" }
+   ],
+   "diet_basis": "A few West Indies stomachs",
+   "diet": "Fish. ",
+   "moves": "stays",
+   "follows_food": "Little tracking data. Gathers at spawning sites in summer.",
+   "finds_its_rock": "Deep wrecks and ledges.",
+   "src": ["randall1967"]
+  },
+  "red_hind": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "small_reef_fish", "amount": "some" },
+    { "prey": "mantis_shrimp", "amount": "some" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Crabs, small fish and mantis shrimp.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey divers find them on the same reefs again and again.",
+   "finds_its_rock": "Patch reef and rubble.",
+   "src": ["randall1967", "survey2026"]
+  },
+  "rock_hind": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "small_reef_fish", "amount": "some" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Crabs, about two thirds of the diet.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey divers find them on the same reefs again and again.",
+   "finds_its_rock": "Rocky ledges and jetties.",
+   "src": ["randall1967", "survey2026"]
+  },
+  "graysby": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Small reef fish, about two thirds of the diet.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey divers find them on the same reefs again and again.",
+   "finds_its_rock": "Coral heads with holes.",
+   "src": ["randall1967", "survey2026"]
+  },
+  "yellowfin_grouper": {
+   "eats": [
+    { "prey": "small_reef_fish", "amount": "main" },
+    { "prey": "tomtate", "amount": "some" },
+    { "prey": "squid", "amount": "little" }
+   ],
+   "diet_basis": "West Indies stomachs",
+   "diet": "Almost all reef fish.",
+   "moves": "stays",
+   "follows_food": "Lives on its reef; not tested with catches.",
+   "finds_its_rock": "Deep coral and ledges.",
+   "src": ["randall1967"]
+  },
+  "bank_sea_bass": {
+   "eats": [
+    { "prey": "crabs", "amount": "main" },
+    { "prey": "shrimp", "amount": "some" },
+    { "prey": "small_reef_fish", "amount": "little" }
+   ],
+   "diet_basis": "Gulf stomachs",
+   "diet": "Two thirds crabs.",
+   "moves": "stays",
+   "follows_food": "The reef keeps producing. Survey traps catch them on the same bottom year after year.",
+   "finds_its_rock": "Low rubble and shell bottom.",
+   "src": ["sheridan2008", "survey2026"]
+  },
+  "king_mackerel": {
+   "eats": [
+    { "prey": "spanish_sardine", "amount": "main" },
+    { "prey": "thread_herring", "amount": "main" },
+    { "prey": "round_scad", "amount": "main" },
+    { "prey": "ballyhoo", "amount": "some" },
+    { "prey": "menhaden", "amount": "some" },
+    { "prey": "mullet", "amount": "little" },
+    { "prey": "squid", "amount": "some" },
+    { "prey": "flyingfish", "amount": "little" }
+   ],
+   "diet_basis": "Southeast US and Gulf stomachs",
+   "diet": "Schooling bait. Sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle, menhaden farther north.",
+   "moves": "follows",
+   "follows_food": "Travels. It follows water temperature and bait along the coast, so bait schools are a real clue. Not tested with catches yet.",
+   "finds_its_rock": "Not a home-reef fish. Look for bait over reefs, wrecks and off inlets.",
+   "src": ["saloman1983"]
+  },
+  "wahoo": {
+   "eats": [
+    { "prey": "bullet_tuna", "amount": "main" },
+    { "prey": "round_scad", "amount": "some" },
+    { "prey": "flyingfish", "amount": "some" },
+    { "prey": "squid", "amount": "some" }
+   ],
+   "diet_basis": "North Carolina stomachs (239 fish)",
+   "diet": "Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer.",
+   "moves": "follows",
+   "follows_food": "Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet.",
+   "finds_its_rock": "Not a home-reef fish. Ledges and drop-offs with small tuna.",
+   "src": ["poland2014"]
+  }
+ }
+}

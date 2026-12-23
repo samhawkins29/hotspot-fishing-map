@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Gray snapper use everything from mangroves and docks to offshore reefs and wrecks. Adults are rarely found north of Florida [hare2012]. They are a warm-water fish: growth stops below about 63 °F [hare2012]. A hard freeze pushes them out of shallow water, especially on the Gulf coast [trotter2025]. In summer, adults gather on offshore reefs to spawn [morley2021].
 
+- Food web, 2026-12-23: Crabs, small fish and shrimp. (West Indies stomachs.) Follows its food? The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Coastal waters near structure: reefs, mangroves and seagrass. No depth is given [fwc_gs]. Juveniles live in creeks, mangroves and grass beds. Adults live nearshore or offshore on coral or rocky reefs [fwc_keys].
 - SE US video: substrate highly significant. A southern, shallower species (31% deviance explained) [bacheler2016].
@@ -131,6 +133,7 @@ NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 60/66 before, 66/66 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 64.4->62.6F (17C growth threshold, hare2012); caveat notes few adult deaths in 2010 (trotter2025). Proposed lethal_min 11C and cold_rule not adopted (number only in unread wuenschel2012). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.35} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.45}; seasonal_depth set
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.62; Keys 0.30 -> 0.58. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

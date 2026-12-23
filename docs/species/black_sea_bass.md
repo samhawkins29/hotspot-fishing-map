@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** In Florida, black sea bass are mainly a northeast Atlantic fish of small live-bottom patches, rock and ledges. On SE US video they are a mostly shallower, strongly hard-bottom species [bacheler2016]. The southern stock does not migrate seasonally [vecchio2025]. Florida-specific depth is still unsourced.
 
+- Food web, 2026-12-23: Whatever is around, mostly crabs, shrimp, worms, small fish and clams. (NOAA profile.) Follows its food? The reef keeps producing. The southern stock does not migrate far. Reefs where the traps never caught them almost never produced later. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps caught them on most sets at 60-75 ft but under 10% of sets at 135-180 ft; on held-back 2021-22 sites the rank went 0.57 -> 0.87. [tools/reef_survey_2026_12/README.md]
 - SERFS traps sample hard bottom at 49-377 ft (15-115 m), from Cape Hatteras to St. Lucie Inlet. Those are survey bounds, not a preference [vecchio2025].
@@ -126,6 +128,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning Mar-Apr -> Feb-May, peak late Mar (vecchio2025). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 10, 'opt_min': 30, 'opt_max': 150, 'max': 300} -> {'min': 15, 'opt_min': 45, 'opt_max': 160, 'max': 350}
 - 2026-12-21 [#gaps-2026-12-21](https://github.com/samhawkins29/hotspot-fishing-map/pull/gaps-2026-12-21) **(PR open, not live yet)**: Gulf depths: SW and Big Bend best 8-60 ft (4-150), Panhandle best 20-120 ft (10-250). Why: Gulf sea bass run small and shallow; captains report them in 6-20 ft off Homosassa and Tampa Bay. Estimates.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best depth 45-160 -> 45-70 ft (15-300). Why: SERFS traps caught them on most sets at 60-75 ft but under 10% of sets at 135-180 ft; on held-back 2021-22 sites the rank went 0.57 -> 0.87.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.87 -> 0.96; East-central 0.55 -> 0.80. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

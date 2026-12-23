@@ -29,6 +29,8 @@
 .hs-more > summary::-webkit-details-marker { display: none; }
 .hs-more > summary::before { content: '▸'; color: var(--muted); }
 .hs-more[open] > summary::before { content: '▾'; }
+.hs-reef-list { margin: 4px 0 10px; padding: 0; list-style: none; }
+.hs-reef-list li { padding: 8px 0; border-bottom: var(--border-w) solid var(--border); }
 .hs-open, .hs-closed { padding: 1px 8px; border-radius: 99px; font-size: .8rem; font-weight: var(--weight-strong); }
 .hs-open { background: var(--success); color: var(--success-fg); }
 .hs-closed { background: var(--danger); color: var(--danger-fg); }

@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Kings follow 68 °F water, so temperature tells you where they are by season. In winter look in south Florida and the Keys. They move up the west coast in Apr-May and back down in Oct-Nov, and spend summer in the north. Once you are in warm enough water, find the bait schools (threadfin herring, sardines, menhaden, cigar minnows) on reefs, wrecks and ledges.
 
+- Food web, 2026-12-23: Schooling bait. Sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle, menhaden farther north. (Southeast US and Gulf stomachs.) Follows its food? Travels. It follows water temperature and bait along the coast, so bait schools are a real clue. Not tested with catches yet. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Most common shallower than 262 ft (80 m), out to the shelf edge at ~656 ft (200 m) [gsmfc_kgm].
 - Winter fish on the outer shelf / reef edge is a plausible idea but has no depth data behind it (estimate) [pdl_review].

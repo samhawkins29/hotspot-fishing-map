@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Fish hard bottom and high-relief ledges in about 60-160 ft, mixed in with black sea bass. Most common off NE Florida.
 
+- Food web, 2026-12-23: Two thirds crabs. (Gulf stomachs.) Follows its food? The reef keeps producing. Survey traps catch them on the same bottom year after year. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps; thin evidence (7 held-back sites). [tools/reef_survey_2026_12/README.md]
 - Hard bottom and high-relief areas at 50-500 ft [safmc_banksb].
@@ -127,6 +129,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 60-160 -> 80-180 ft. Why: SERFS traps; thin evidence (7 held-back sites).
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.40 -> 0.86. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

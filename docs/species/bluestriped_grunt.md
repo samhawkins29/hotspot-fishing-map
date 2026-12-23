@@ -130,7 +130,7 @@ NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not s
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.46 -> 0.52; Keys 0.55 -> 0.58. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 

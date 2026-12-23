@@ -1546,6 +1546,8 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught) {
       if (ins && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', ins.html);
       const hs = await hotspots.explainAt(at.lon, at.lat, ins?.ids || null);
       if (hs && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', hs);
+      const reef = await hotspots.reefHTML(at.lon, at.lat, structure?.properties?.depth_ft || depth, !!(structure || hard || zone));
+      if (reef && !$('#info-sheet').hidden) $('#info-body').insertAdjacentHTML('beforeend', reef);
     } catch (e) { console.warn('hot spot explain failed', e); }
   }
 }

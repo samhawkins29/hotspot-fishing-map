@@ -8,6 +8,7 @@
 // Scores are relative habitat suitability, not catch predictions.
 
 import { compileModifiers, modMult, capExtras } from './modifiers.js';
+import { surveyTerm, surveyNear, blendSurvey } from './survey.js';
 
 export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
 
@@ -431,6 +432,8 @@ export function chlBackAdd(acc, latest, raw, age, dayLagH) {
 
 // a cloud gap in an image we do have: neutral, so it never beats measured, merely-fair water
 const GAP_NEUTRAL = 0.6;     // SST cloud gap with no older blend reading: neutral-poor
+const SURVEY_CONF_TRUST = 0.5; // survey trust (about 10 visits right here) that earns medium confidence
+const SURVEY_FULL_STRUCT = 0.5; // structure match at which survey catches count in full; less on barer bottom no crew has worked
 const CHL_GAP_NEUTRAL = 0.7; // chlorophyll gaps cover over half the water on most days: a gap only
                              // beats measured water that is a poor color match, and costs good water little
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
@@ -544,8 +547,17 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     acc += lv;
     accFine += k === 'struct' ? sp.w[k] * Math.log(Math.max(structFine, 1e-6)) : lv;
   }
-  const hsi = W > 0 ? Math.exp(acc / W) : 0;
-  const hsiFine = W > 0 ? Math.exp(accFine / W) : 0;
+  let hsi = W > 0 ? Math.exp(acc / W) : 0;
+  let hsiFine = W > 0 ? Math.exp(accFine / W) : 0;
+  // what survey crews really caught around here (js/survey.js), for the reef fish it was shown to help
+  const habitat = hsi;
+  const rid = C.regions[env.region].id;
+  const caught = C.survey ? surveyTerm(C.survey, sp.id, rid, env.lon, env.lat, depth) : null;
+  if (caught) {
+    const on = sp.w.struct > 0 ? Math.max(caught.onReef, Math.min(1, so.k / SURVEY_FULL_STRUCT)) : 1;
+    hsi = blendSurvey(hsi, caught, on);
+    hsiFine = blendSurvey(hsiFine, caught, on);
+  }
   // temperature break over the ledge: an interaction the geometric mean can't express
   // (break and drop each help a little alone; together they are the setup), so it is a
   // capped multiplier, full strength within ~0.25 nm of the line and fading over decayNm
@@ -578,15 +590,17 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   }
   let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
   // squeeze (not clamp) the ranking value under the cap so capped spots keep their order
-  if (fine > cap + 0.99) fine = cap + 0.99 * Math.min(1, (fine - cap) / (101 - cap));
+  if (fine > cap) fine = cap + 0.99 * (1 - Math.exp((cap - fine) / 30));
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
+  if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
   return { score, fine, conf, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
+    survey: caught ? { ...surveyNear(C.survey, rid, env.lon, env.lat, depth, SURVEY_CARD_NM), effect: habitat > 0 ? hsi / habitat - 1 : 0 } : null,
     slopeDist: sp.slope ? (sp.slope.target === 'shelf_break' ? env.dBreak : env.dSteep) : NaN };
 }
 
@@ -637,6 +651,30 @@ function whyText(raw, r, k) {
   return raw.why_by_region?.[r.region]?.[WHY_KEY[k]] ?? raw.why?.[WHY_KEY[k]];
 }
 
+export const SURVEY_CARD_NM = 1.5;      // the card counts survey visits this close
+const SURVEY_MIN_VISITS = 3;     // fewer than this says nothing
+const SURVEY_MIN_EFFECT = 0.03;  // and the catches must move the score 3%+
+
+/** "Survey traps within 1.5 nm caught them on 8 of 11 sets (2016-2022). The usual here is 27%." and whether that helped. */
+function surveyText(sp, r) {
+  const v = r.survey;
+  if (!v || Math.abs(v.effect) < SURVEY_MIN_EFFECT) return null;
+  // few or mixed counts this close: the score leaned on visits a little farther out
+  const wider = { good: v.effect > 0, text: `survey crews within 3 nm ${v.effect > 0 ? 'did well on them' : 'did not find many of them'}` };
+  if (!(v.visits >= SURVEY_MIN_VISITS)) return wider;
+  const hits = v.fish[sp.id] || 0, usual = v.usual[sp.id], good = v.effect > 0;
+  // the score fades catches with distance; don't quote a count that points the other way
+  if (good !== hits / v.visits > usual) return wider;
+  const [who, unit] = v.area.kind === 'trap' ? ['survey traps', 'sets'] : ['survey divers', 'dives'];
+  const verb = v.area.kind === 'trap' ? 'caught' : 'saw';
+  const share = usual >= 0.01 ? `${Math.round(usual * 100)}%` : 'under 1%';
+  return { good, text: `${who} within ${SURVEY_CARD_NM} nm ${verb} ${sizedFish(v.area.kind, sp.id)} on ${hits} of ${v.visits} ${unit} (${v.area.years.join('-')}), against a usual ${share}` };
+}
+// divers' counts of these fish are only the good-sized ones (docs/FOOD-WEB.md)
+const DIVER_SIZED = new Set(['yellowtail_snapper', 'gray_snapper', 'mutton_snapper', 'lane_snapper', 'hogfish', 'red_grouper', 'black_grouper', 'gray_triggerfish']);
+const sizedFish = (kind, id) => (kind === 'dive' && DIVER_SIZED.has(id) ? 'good-sized ones' : 'them');
+const sentence = (t) => `${t[0].toUpperCase()}${t.slice(1)}.`;
+
 /** Plain-language pieces for one evaluated species (no HTML). */
 export function explainParts(C, sp, r) {
   const raw = sp.raw;
@@ -647,9 +685,11 @@ export function explainParts(C, sp, r) {
   // how much each factor lowers the score (fraction): 1 - S^(w/W)
   const cost = (k) => 1 - Math.pow(Math.max(r.S[k], 1e-6), sp.w[k] / W);
   const worst = [...terms].sort((a, b) => cost(b) - cost(a))[0];
+  const survey = surveyText(sp, r);
   const limits = [];
   const onLedgeBreak = r.ledgeK >= 0.15;
-  if (worst && cost(worst) >= HOLD_MIN_COST && !(onLedgeBreak && (worst === 'front' || worst === 'slope'))) limits.push(limitingText(sp, worst, r));
+  if (worst && cost(worst) >= HOLD_MIN_COST && !(survey?.good && (worst === 'struct' || worst === 'depth')) && !(onLedgeBreak && (worst === 'front' || worst === 'slope'))) limits.push(limitingText(sp, worst, r));
+  if (survey && !survey.good) limits.unshift(survey.text);
   const badge = r.badge ?? seasonBadge(r.season);
   return {
     name: raw.common_name,
@@ -660,6 +700,7 @@ export function explainParts(C, sp, r) {
     cls: classOf(C, r.score),
     confidence: confName(r.conf),
     why: [
+      ...(survey?.good ? [sentence(survey.text)] : []),
       ...(onLedgeBreak ? [ledgeText(raw, r)] : []),
       ...(r.weedLift ? [weedText(r.weedDate)] : []),
       // a front score lifted by weed is not a temperature break: don't give the break reason

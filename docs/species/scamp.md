@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Scamp are a deeper ledge grouper. Most are caught at 131-262 ft on ledges, high-relief hard bottom and Oculina reefs [gsmfc_scamp]. In spring they spawn on the most complex shelf-edge sites, including the Jacksonville and St. Augustine Scarps and Sebastian Pinnacles off Florida [safmc_spawn].
 
+- Food web, 2026-12-23: Mostly fish, some squid and crabs. Seen hunting tomtates and scad under jacks. (Carolinas stomachs and reef video.) Follows its food? Lives on its ledge, but takes bait that jacks drive down to it. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish. [tools/reef_survey_2026_12/README.md]
 - Adults at 39-620 ft (12-189 m), most caught at 131-262 ft (40-80 m) [gsmfc_scamp]. Juveniles at 39-108 ft (12-33 m) on inshore hard bottom.
@@ -129,6 +131,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) **(PR open, not live yet)**: NE + ECF regional depth band 110 / 160-330 / 620 ft; spots on the outer shelf and shelf edge (~60-73 nm out, 180-265 ft). Gulf unchanged. Why: Bacheler & Ballenger 2018 (SERFS trap/video) find scamp highest at 60-100 m and the shelf break and lowest inshore off Florida.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF season 0.8 / 0.7 -> 0.5. Why: NOAA SERFS video saw scamp on 5% of Florida stations vs 15-19% from Georgia to North Carolina (Bacheler 2019).
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 130-280 -> 160-330 ft (takes over the scamp part of PR 22). Why: most SERFS and MARMAP trap catches off NE and east-central Florida came from past 140 ft, with a few at 70-85 ft; Bacheler 2016 agrees it is a deeper fish.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Keys 0.65 -> 0.73. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 
 ## Where the data lives
 
