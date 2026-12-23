@@ -116,7 +116,8 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Deeper reef: survey divers saw them on 12% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
   - Mar, May, Jun: NE, ECF: The few spawning fish ever checked were in 120-175 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)

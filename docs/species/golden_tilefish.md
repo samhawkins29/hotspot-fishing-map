@@ -96,8 +96,10 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 - **What to look for:**
   - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
   - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
+- **How to catch it:**
+  - SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- **Best time:**
+  - SE, KEYS, SW: Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - **Bigger ones:** no good source found yet.
 - **Letting it go:** no good source found yet.
 - **Where by month:**

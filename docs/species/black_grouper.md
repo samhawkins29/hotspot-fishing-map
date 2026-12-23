@@ -105,7 +105,8 @@ NE: not shown; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak 
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - Jan, Feb, Mar, Apr: SE, KEYS: Spawning peak, in large groups. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Survey divers saw them on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)

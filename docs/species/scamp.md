@@ -112,10 +112,12 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - Ledges where jacks drive bait down to them. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - **What to look for:**
   - Tall, broken hard bottom. Most are caught at about 130-260 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - Sep, Oct, Nov: PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - May: NE, ECF, SE: Peak spawning, about 130-215 ft, at the base of steep ledges. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
   - Mar, Apr, May: SW, BIGBEND, PAN: Spawning, about 200-330 ft. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B)

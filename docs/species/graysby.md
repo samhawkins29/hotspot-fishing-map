@@ -122,7 +122,8 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Deeper reef: survey divers saw them on 78% of dives past 60 ft and 21% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Reefs of 20-80 ft: survey divers saw them on 35-44% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)

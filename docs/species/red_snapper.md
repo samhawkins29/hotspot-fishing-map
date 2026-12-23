@@ -121,18 +121,32 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Why it's there:** no good source found yet.
+- **Why it's there:**
+  - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **What it's looking for:**
   - Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A)
 - **What to look for:**
   - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
   - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
+- **How to catch it:**
+  - PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+  - Oct, Nov: PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+  - Dec: NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+  - Jan, Feb, Dec: ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+  - Jul: NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
+  - SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
+- **Best time:**
+  - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - **Bigger ones:**
   - NE: Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
   - ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Letting it go:** no good source found yet.
+  - SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+  - PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+  - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+  - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - Jul: NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
   - Apr, May, Jun, Aug, Sep: NE, ECF: Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)

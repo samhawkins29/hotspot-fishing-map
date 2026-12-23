@@ -98,14 +98,17 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Why it's there:** no good source found yet.
+- **Why it's there:**
+  - NE: A deep-shelf fish: survey traps caught them on 47% of sets in 200-400 ft, 21% in 120-200 ft and almost never inside 120 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **What it's looking for:**
   - Crabs, barnacles and clams. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A)
 - **What to look for:**
   - Deeper live bottom: rocky outcrops and ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [South Atlantic Council](https://safmc.net/documents/a09_sgap_redporgyinfodoc_april2018-pdf) B)
-- **How to catch it:** no good source found yet.
+- **How to catch it:**
+  - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
+- **Bigger ones:**
+  - NE: Depth hardly matters: they averaged 1.7 lb in 120-200 ft and 1.5 lb in 200-400 ft in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jan, Feb, Nov, Dec: NE, ECF: Peak spawning on outer live bottom, about 85-190 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)

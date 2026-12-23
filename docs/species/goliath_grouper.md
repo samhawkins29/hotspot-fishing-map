@@ -109,7 +109,8 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 10/12 months; SE: peak a
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
 - **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - **Where by month:**
   - Aug, Sep, Oct: SE, SW: Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A)
   - Jul, Aug, Sep: NE, ECF: Many leave now for spawning wrecks near Jupiter and come back later. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
