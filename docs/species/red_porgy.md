@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Red porgy live on live bottom, rocky outcrops and ledges on the Atlantic shelf. On SE US video they are one of the most common reef fish (41% of videos), and they lean deeper [bacheler2016]. They range from about 59 to 919 ft [safmc2018rp]. The best mid-shelf band is an estimate.
 
+- Food web, 2026-12-23: Crabs, barnacles and clams. Barnacles are the top item in summer. (North Carolina to Florida stomachs.) Follows its food? Stays home. Caught on the same live bottom year after year. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish. [tools/reef_survey_2026_12/README.md]
 - Atlantic: 59-919 ft (18-280 m), on live bottom (rocky outcrops, ledges) [safmc2018rp, citing Manooch & Hassler 1978].
@@ -118,6 +120,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Apr peak, pair spawning on live bottom (safmc2018rp). Proposed Feb not in verified source, dropped. weights {'sst': 0.05, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.45, 'struct': 0.5}; depth {'min': 60, 'opt_min': 80, 'opt_max': 300, 'max': 400} -> {'min': 60, 'opt_min': 100, 'opt_max': 300, 'max': 500}
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 100-300 -> 150-300 ft, ECF 165-300 ft, neither under 100 ft. Why: SERFS traps caught almost none shallower than about 110 ft; Bacheler 2016 agrees it is a deeper fish.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: NE 0.69 -> 0.80. Depth, season and other values unchanged.
 
 ## Where the data lives
 

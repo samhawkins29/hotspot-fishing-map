@@ -101,7 +101,7 @@ const S = packStructures(J('data/structures.json'));
 const dh = J('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
-send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: J('data/closed-areas.json') });
+send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: J('data/closed-areas.json'), survey: J('data/reef-survey.json') });
 const W = GRID.width, N = W * GRID.height;
 const g = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 501, height: 401 };
 const fill = (T, v) => new T(g.width * g.height).fill(v);

@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v74-kingwahoo-1';
+const VERSION = 'v75-foodweb-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -52,6 +52,8 @@ const SHELL_FILES = [
   'css/catchlog.css',
   'js/safety.js',
   'js/hotspot-engine.js',
+  'js/survey.js',
+  'js/foodweb.js',
   'js/modifiers.js',
   'js/inshore.js',
   'js/cobia-run.js',
@@ -120,6 +122,8 @@ const CORE_DATA = [
   'data/fish-rules.json',
   'data/hotspot-rules.json',
   'data/inshore-rules.json',
+  'data/reef-survey.json',
+  'data/food-web.json',
   'data/inshore/index.json',
   'data/ramps.json',
   'data/ramps-sea.bin',

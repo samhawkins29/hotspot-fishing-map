@@ -117,6 +117,39 @@ _REEF = {
 }
 for _sid, _txt in _REEF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
+# Survey catches in the score, 2026-12-23: docs/FOOD-WEB.md, dev/survey-history-check.mjs.
+_SURVEY = {
+    "red_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Depth, season and other values unchanged.",
+    "vermilion_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.53 -> 0.62; East-central 0.55 -> 0.66; Southeast 0.65 -> 0.79. Depth, season and other values unchanged.",
+    "black_sea_bass": "Score now uses survey catches near the spot. Held-back rank: NE 0.87 -> 0.96; East-central 0.55 -> 0.80. Depth, season and other values unchanged.",
+    "red_porgy": "Score now uses survey catches near the spot. Held-back rank: NE 0.69 -> 0.80. Depth, season and other values unchanged.",
+    "bank_sea_bass": "Score now uses survey catches near the spot. Held-back rank: NE 0.40 -> 0.86. Depth, season and other values unchanged.",
+    "sand_perch": "Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Depth, season and other values unchanged.",
+    "tomtate": "Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.75; Southeast 0.44 -> 0.62; Keys 0.42 -> 0.56. Depth, season and other values unchanged.",
+    "lane_snapper": "Score now uses survey catches near the spot. Held-back rank: East-central 0.66 -> 0.76; Southeast 0.49 -> 0.72; Keys 0.46 -> 0.68. Depth, season and other values unchanged.",
+    "mutton_snapper": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.61 -> 0.62; Keys 0.50 -> 0.77. Depth, season and other values unchanged.",
+    "gray_snapper": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.61; Keys 0.30 -> 0.67. Depth, season and other values unchanged.",
+    "gray_triggerfish": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.62 -> 0.66. Depth, season and other values unchanged.",
+    "hogfish": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.61; Keys 0.35 -> 0.66. Depth, season and other values unchanged.",
+    "graysby": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.59 -> 0.65; Keys 0.58 -> 0.66. Depth, season and other values unchanged.",
+    "red_hind": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.52 -> 0.57; Keys 0.46 -> 0.68. Depth, season and other values unchanged.",
+    "rock_hind": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.52 -> 0.77. Depth, season and other values unchanged.",
+    "queen_triggerfish": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.66 -> 0.69. Depth, season and other values unchanged.",
+    "schoolmaster": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.41 -> 0.47; Keys 0.57 -> 0.73. Depth, season and other values unchanged.",
+    "jolthead_porgy": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.55 -> 0.64; Keys 0.43 -> 0.50. Depth, season and other values unchanged.",
+    "white_grunt": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.60; Keys 0.47 -> 0.59. Depth, season and other values unchanged.",
+    "bluestriped_grunt": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.46 -> 0.55; Keys 0.55 -> 0.63. Depth, season and other values unchanged.",
+    "french_grunt": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.45 -> 0.55; Keys 0.60 -> 0.69. Depth, season and other values unchanged.",
+    "atlantic_spadefish": "Score now uses survey catches near the spot. Held-back rank: Southeast 0.38 -> 0.46. Depth, season and other values unchanged.",
+    "yellowtail_snapper": "Score now uses survey catches near the spot. Held-back rank: Keys 0.45 -> 0.68. Depth, season and other values unchanged.",
+    "red_grouper": "Score now uses survey catches near the spot. Held-back rank: Keys 0.53 -> 0.71. Depth, season and other values unchanged.",
+    "black_grouper": "Score now uses survey catches near the spot. Held-back rank: Keys 0.51 -> 0.73. Depth, season and other values unchanged.",
+    "scamp": "Score now uses survey catches near the spot. Held-back rank: Keys 0.65 -> 0.76. Depth, season and other values unchanged.",
+    "margate": "Score now uses survey catches near the spot. Held-back rank: Keys 0.40 -> 0.67. Depth, season and other values unchanged.",
+}
+_SURVEY["gray_triggerfish"] += " Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs."
+for _sid, _txt in _SURVEY.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 92, "open", _txt))
 INSHORE_PR = ("2026-12-18", 13, "merged", "Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).")
 ROUTE_PR = ("2026-12-18", 17, "merged", "Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.")
 

@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** A tropical reef grouper found mostly in the Keys and Dry Tortugas, less often off SE Florida and on SW Florida deep reefs. Look on coral reef and shelf-edge reef from about 40 to 200 ft. Juveniles live in seagrass.
 
+- Food web, 2026-12-23: Almost all reef fish. (West Indies stomachs.) Follows its food? Lives on its reef; not tested with catches. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Spawning aggregations form at 16-164 ft (5-50 m) on reefs, seamounts and shelf edges, often at the same sites as other groupers [gcoos_yfg].
 - Adults use coral reefs and sometimes mud bottom; juveniles use seagrass [gcoos_yfg].

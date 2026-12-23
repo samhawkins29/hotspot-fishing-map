@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Lane snapper are small fish of mixed sand, shell and low hard bottom, most common in south Florida [fwc_keys]. Spawning fish use shelf hard bottom in about 23-85 ft [trejo2021]. Groups gather near the Dry Tortugas in about 56-131 ft, but that figure is secondhand [trejo2021].
 
+- Food web, 2026-12-23: Crabs and shrimp off the bottom. (Yucatan stomachs.) Follows its food? Stays near its reef and feeds over the sand beside it. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: diver counts of fish over 20 cm; held-back rank 0.54 -> 0.60. [tools/reef_survey_2026_12/README.md]
 - Juveniles live inshore over grass beds or shallow reefs. Adults live offshore and are most common in south Florida. No depth is given [fwc_keys].
@@ -118,6 +120,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled Mar-Jul, peaks May/Jul, 7-26 m (trejo2021; Tortugas aggregations secondary). Proposed Aug not in source, dropped. ECF season proposal rejected (anecdote). weights {'sst': 0.15, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.3} -> {'sst': 0.15, 'front': 0.0, 'chl': 0.0, 'depth': 0.5, 'struct': 0.35}; depth {'min': 0, 'opt_min': 20, 'opt_max': 120, 'max': 400} -> {'min': 0, 'opt_min': 20, 'opt_max': 130, 'max': 400}
 - 2026-12-21 [#75](https://github.com/samhawkins29/hotspot-fishing-map/pull/75) **(PR open, not live yet)**: SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 20-130 -> 60-130 ft. Why: diver counts of fish over 20 cm; held-back rank 0.54 -> 0.60.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: East-central 0.66 -> 0.76; Southeast 0.49 -> 0.72; Keys 0.46 -> 0.68. Depth, season and other values unchanged.
 
 ## Where the data lives
 

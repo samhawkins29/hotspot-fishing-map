@@ -11,25 +11,12 @@
 //   --all lists every reef fish with 5+ catch sites, not only the guarded ones.
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { packStructures } from '../js/hotspot-engine.js';
+import { root, json, start, scorer, rank, topFifth } from './reef-survey/score.mjs';
 
-const root = new URL('../', import.meta.url);
 const args = process.argv.slice(2);
-const json = (f) => JSON.parse(readFileSync(new URL(f, root)));
 const at = args.indexOf('--rules');
 const rules = at >= 0 ? JSON.parse(readFileSync(args[at + 1])) : json('data/hotspot-rules.json');
-
-let last = null;
-globalThis.postMessage = (m) => { last = m; };
-globalThis.onmessage = null;
-await import('../js/hotspot-worker.js');
-const send = (data) => { last = null; globalThis.onmessage({ data }); if (last?.type === 'error') throw new Error(last.message); return last; };
-
-const hdr = json('data/depth.json');
-const buf = readFileSync(new URL('data/depth.bin', root));
-const data = Uint16Array.from({ length: hdr.width * hdr.height }, (_, i) => buf.readUInt16LE(i * 2));
-send({ type: 'init', rules, depth: { hdr, data }, structures: packStructures(json('data/structures.json')), closedAreas: json('data/closed-areas.json') });
-send({ type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null });
+start(rules); // habitat only: survey catches in the score are tested in dev/survey-history-check.mjs
 
 // lowest rank value allowed: about 0.03 under the value measured on 2026-12-22, so a later change can't quietly undo it
 const FLOOR = {
@@ -41,35 +28,7 @@ const FLOOR = {
 const MAX_HIDDEN = { KEYS: { gray_triggerfish: 0.05 } };
 const ids = rules.species.filter((s) => s.group === 'reef_bottom').map((s) => s.id);
 
-/** Mann-Whitney rank value with ties counted half. */
-function rank(rows) {
-  const s = [...rows].sort((a, b) => a.score - b.score);
-  let sum = 0, pos = 0;
-  for (let i = 0; i < s.length;) {
-    let j = i;
-    while (j < s.length && s[j].score === s[i].score) j++;
-    for (let k = i; k < j; k++) if (s[k].hit) { sum += (i + j + 1) / 2; pos++; }
-    i = j;
-  }
-  return (sum - pos * (pos + 1) / 2) / (pos * (s.length - pos));
-}
-/** Catch rate in the best fifth; sites tied at the edge share the remaining places. */
-function topFifth(rows) {
-  const n = Math.floor(rows.length / 5), s = [...rows].sort((a, b) => b.score - a.score), edge = s[n - 1].score;
-  const above = s.filter((r) => r.score > edge), tied = s.filter((r) => r.score === edge);
-  const hits = (a) => a.filter((r) => r.hit).length;
-  return (hits(above) + hits(tied) * (n - above.length) / tied.length) / n;
-}
-
-const memo = new Map();
-function explain(lon, lat, month) {
-  const key = `${lon.toFixed(2)},${lat.toFixed(2)},${month}`;
-  if (!memo.has(key)) {
-    const e = send({ type: 'explain', ids, lon, lat, month });
-    memo.set(key, { region: e.region, closed: new Set(e.closed?.ids || []), score: Object.fromEntries(e.results.map((r) => [r.id, r.fine])) });
-  }
-  return memo.get(key);
-}
+const explain = scorer(ids);
 
 const pct = (x) => `${(100 * x).toFixed(1)}%`;
 let bad = 0;

@@ -37,6 +37,10 @@ seasonWeight = 0.7 + 0.3 × (season − 0.4) / 0.6       for season ≥ 0.4; sea
 slow month (season < 0.6): score capped at 74, just under "very good"
 ```
 
+Reef fish near a government survey: the weighted mean (habitat) is then mixed with what crews caught there,
+`habitat^(1-c) × catches^c`, `c` up to 0.75 with many visits. Only fish and areas where it helped on held-back years.
+Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
+
 - **Gates**: season under 0.4 (the fish is not around), depth (`depth_ft.min`/`max`; `gate_max: false` makes deep
   water taper instead of cut off), cold-kill (`sst_c.lethal_min`), the cold-snap shallow-flat zero (`js/modifiers.js`,
   lasting cold-stress water on a flat at or under `cold_refuge_depth_ft`), prohibited species, federal closed areas
@@ -140,6 +144,7 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | Species audit: all species, every region and month in season, ideal and real satellite data (PR #14) | `hotspots/audit-2026-12-18/` |
 | 2026-12-18 | December realism check vs charter reports, FWC, MRIP, tagging (PR #15) | `hotspots/realism-2026-12-18/` |
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
+| 2026-12-23 | Survey catches added to the reef fish score; food web; do reef fish follow food? | [FOOD-WEB.md](FOOD-WEB.md) |
 | 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida, the Keys, and coarsely the Gulf. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run
@@ -148,6 +153,7 @@ reminder (links only), confidence. Text is plain angler language.
 node dev/hotspot-checks.mjs                                  # engine numbers vs README sanity values
 node dev/engine-check.mjs                                    # season gate/badges, cap, rings, tie-break, clouds (real worker)
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
+node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal

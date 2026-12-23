@@ -1,5 +1,6 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
 import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
+import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
@@ -45,6 +46,7 @@ function mapGrid(g) {
 
 function init(msg) {
   C = compileRules(msg.rules);
+  C.survey = compileSurvey(msg.survey); // what survey crews caught, null without the file
   S = msg.structures;
   lonCol = new Float64Array(GRID.width);
   latRow = new Float64Array(GRID.height);

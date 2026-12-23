@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Fish low ledges, live bottom and patch reefs from the nearshore out to mid-shelf, roughly 25-120 ft. By day they hold tight to structure; at night they spread over nearby sand and grass to feed. In north Florida, expect them deeper in winter.
 
+- Food web, 2026-12-23: Crabs, worms, snails and brittle stars. (Caribbean and Keys stomachs.) Follows its food? Stays home. Rests on the reef by day, feeds on grass and sand at night, and is back before dawn. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Spawning fish were found on natural reefs off Tampa Bay at 33-82 ft (10-25 m) [stallings2016].
 - Common at about 10-115 ft (3-35 m), with some on SE US live bottom to about 200 ft (60 m) [darcy1983, not verified this round].
@@ -133,6 +135,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.60; Keys 0.47 -> 0.59. Depth, season and other values unchanged.
 
 ## Where the data lives
 

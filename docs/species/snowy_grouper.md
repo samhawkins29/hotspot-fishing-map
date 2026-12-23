@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Snowy grouper are an upper-slope fish of rocky, high-relief bottom. Spawning females were found at 574-732 ft on the upper slope in the South Atlantic [safmc_spawn]. Little else is confirmed. Wider adult depths and habitat are from unread literature.
 
+- Food web, 2026-12-23: Fish about half, crabs a third, then squid and octopus. (Florida Keys stomachs.) Follows its food? Lives on deep rock. Not tested with catches. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps catch some at 235-300 ft on the shelf edge. Best depth unchanged. [tools/reef_survey_2026_12/README.md]
 - Spawning females at 574-732 ft (175-223 m) on the upper slope off the South Atlantic [safmc_spawn].

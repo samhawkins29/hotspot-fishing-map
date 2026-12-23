@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Cubera are the biggest snapper. They hold on high relief: ledges, wrecks and reef drop-offs. They are mainly a Keys and southeast Florida fish. In Florida, they spawn in June-July around the full moon [gcoos_cub]. Very little Florida science exists, so most numbers here are estimates.
 
+- Food web, 2026-12-23: Fish. South Florida anglers also use live lobster (estimate). (A few West Indies stomachs.) Follows its food? Little tracking data. Gathers at spawning sites in summer. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Juveniles live inshore, often near mangroves. Adults range from inshore mangroves to offshore coral and rocky reefs [gcoos_cub].
 - Florida spawning depth: surface to 66 ft (0-20 m) [gcoos_cub].

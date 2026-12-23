@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Fish live bottom, low ledges and patch reefs in about 30-180 ft. Schools often spread onto nearby sand. Common on nearly every reef trip from NE Florida around to the Panhandle, and a top bait fish.
 
+- Food web, 2026-12-23: Small bottom animals from the sand. (South Atlantic stomachs.) Follows its food? Stays home. On the reef by day, over the sand at night. This is the bait most reef predators live on. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74. [tools/reef_survey_2026_12/README.md]
 - Trawled at 43-300 ft (13-91 m); main range 30-180 ft (9-55 m), most abundant shallower than 180 ft [manooch1982].
@@ -137,6 +139,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 ## Changes made to this fish
 
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE + ECF best 30-180 -> 30-70 ft (10-300). Why: SERFS traps, held-back rank NE 0.61 -> 0.68, ECF 0.55 -> 0.74.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.75; Southeast 0.44 -> 0.62; Keys 0.42 -> 0.56. Depth, season and other values unchanged.
 
 ## Where the data lives
 

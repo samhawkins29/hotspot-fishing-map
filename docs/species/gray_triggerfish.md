@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Triggerfish stay right on natural and artificial reefs deeper than about 33 ft [gsmfc_gtf], and deeper than 80 ft per FWC [fwc_gtf]. Tagged fish stayed within about 150 ft of their reef [herbig2014]. In late spring and summer, they guard nests in the sand at the base of reefs [gsmfc_gtf].
 
+- Food web, 2026-12-23: Barnacles, clams, snails and crabs. More barnacles in spring and summer, more snails and fish in fall. Off north-central Florida, mostly crabs and shrimp. (North Carolina to Florida stomachs.) Follows its food? Mixed. Many stay on one reef, but about half of tagged fish kept switching reefs, so last year's good trigger reef is a weaker clue than it is for snapper. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid. [tools/reef_survey_2026_12/README.md]
 - Adults on natural and artificial shelf reefs deeper than 33 ft (10 m) in the Gulf [gsmfc_gtf]. Hard bottom, reefs and ledges deeper than 80 ft (24 m) [fwc_gtf].
@@ -125,6 +127,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Aug, sand nests by reef heads; forage adds bivalves and barnacles, polychaetes, gastropods (gsmfc_gtf). weights {'sst': 0.1, 'front': 0.05, 'chl': 0.0, 'depth': 0.35, 'struct': 0.4} -> {'sst': 0.05, 'front': 0.0, 'chl': 0.0, 'depth': 0.4, 'struct': 0.55}; depth {'min': 40, 'opt_min': 80, 'opt_max': 200, 'max': 350} -> {'min': 40, 'opt_min': 70, 'opt_max': 220, 'max': 400}
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (Jun-Jul, 160-255 ft). Why: Farmer 2017.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): ECF best 70-220 -> 60-135 ft; Keys from 5 ft, best from 30 ft (was hidden under 40 ft). Why: SERFS traps; Keys divers saw good-sized fish on shallow reefs the app hid.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.62 -> 0.66. Depth, season and other values unchanged. Not used off NE (it got worse, 0.47 -> 0.40) or east-central Florida: tagged triggerfish often switch reefs.
 
 ## Where the data lives
 

@@ -26,7 +26,7 @@ const rules = json('data/hotspot-rules.json'), C = compileRules(rules), S = pack
 const dh = json('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root));
 const dd = new Uint16Array(dh.width * dh.height);
 for (let i = 0; i < dd.length; i++) dd[i] = db.readUInt16LE(i * 2);
-send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: json('data/closed-areas.json') });
+send({ type: 'init', rules, depth: { hdr: dh, data: dd }, structures: S, closedAreas: json('data/closed-areas.json'), survey: json('data/reef-survey.json') });
 
 const inputs = { type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null };
 if (args.sat) {

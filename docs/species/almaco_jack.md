@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Almaco are a deeper-water cousin of the amberjack. They hang around deep wrecks, reefs and drop-offs, and sometimes under Sargassum [gcoos_alm, current_values]. On SE US video they are tied to hard bottom [bacheler2016]. Florida-specific science is thin.
 
+- Food web, 2026-12-23: Bait fish and squid. (Estimate from related jacks.) Follows its food? Partly. In southeast Florida dives it was seen more often on reefs with a history of holding bait. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Mostly oceanic, but also coastal pelagic and around the bottom [gcoos_alm]. The GCOOS page cites no sources, so treat this as weak.
 - SE US video: seen on 17.8% of videos. Substrate and depth are both highly significant; 15.5% of deviance explained [bacheler2016].

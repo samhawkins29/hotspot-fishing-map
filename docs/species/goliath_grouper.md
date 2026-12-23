@@ -10,6 +10,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Adults hold on high-relief rock reefs, wrecks and towers at about 33-164 ft [koenig2017, ellis2023]. In late summer they gather at known sites off Palm Beach/Martin (Jupiter) and Lee County to spawn around the new moons [koenig2017]. Juveniles grow up in mangroves [ellis2023].
 
+- Food web, 2026-12-23: Lobster and crabs first, then slow fish. (West Indies stomachs.) Follows its food? Little data here. It sits on the same wreck or bridge for long spells (estimate). [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - 20 confirmed spawning sites off SE (Palm Beach) and SW (Lee County) Florida: high-relief rocky reefs and artificial reefs (wrecks, towers) at 49-164 ft (15-50 m) [koenig2017].
 - Jupiter-area sites were monitored at 33-131 ft (10-40 m) [ellis2023]. Juveniles live in mangroves [ellis2023]. Adults prefer high-relief overhangs, ledges, bridges, piers and wrecks [fwc_goliath].

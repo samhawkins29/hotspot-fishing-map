@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Wahoo stay in the warm surface layer and hang around steep bottom features: humps, banks, ledges and drop-offs. In Florida that means the Keys humps and wall, the Jupiter point and the shelf-break ledges, in 72-82 °F water. Off Florida's Atlantic coast they spawn in summer, but anglers target them most from fall to early spring.
 
+- Food web, 2026-12-23: Fish are 93% of the diet. Small tunas come first in every season; flyingfish and squid matter more in summer. (North Carolina stomachs (239 fish).) Follows its food? Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Baja tags (108 fish): mean swim depth ~59 ft (18 m) by day and ~56 ft (17 m) at night, max 830 ft (253 m); over 98% of time above the thermocline [sepulveda2011].
 - Florida/Bahamas tags (4 fish): over 90% of time shallower than 656 ft (200 m) swim depth [theisen2012].

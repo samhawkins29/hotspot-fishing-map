@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** Amberjack school around tall structure: wrecks, rigs, towers and big ledges. They are spread across a wide range of depths, roughly 60-240 ft [noaa_aj, harris2007, bacheler2016]. Only the spawning fish off south Florida and the Keys show a clear pull to the deeper shelf break, peaking in April-May [harris2007]. Tall relief matters more than exact depth.
 
+- Food web, 2026-12-23: Mostly fish such as scad and sardines, then squid. (Florida profile and a Mediterranean study.) Follows its food? Partly. It circles big structure and hunts the bait above it, and pushes bait down to grouper. We had too few catches to test it. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Sub-adults and adults around reefs, rocky outcrops and wrecks at 60-240 ft (18-73 m) [noaa_aj].
 - General habitat: 59-236 ft (18-72 m) [harris2007, read in the 2004 SEDAR33-RD12 report version].

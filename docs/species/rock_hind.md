@@ -8,6 +8,8 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 **Bottom line for finding them:** A small grouper of rocky and coral reef and hard bottom, mostly shallower than about 200 ft, found on both Florida coasts. Fish rock piles, ledges and reef edges. There is almost no Florida-specific science on it.
 
+- Food web, 2026-12-23: Crabs, about two thirds of the diet. (West Indies stomachs.) Follows its food? Stays home. Survey divers find them on the same reefs again and again. [docs/FOOD-WEB.md]
+
 ### Habitat and depth
 - Survey check, 2026-12-22: diver counts of good-sized fish; held-back rank 0.65 -> 0.67. [tools/reef_survey_2026_12/README.md]
 - Rocky reef, coral reef and hard bottom at about 7-330 ft (2-100 m), mostly shallower than about 200 ft (60 m) [heemstra1993, not verified this round].
@@ -133,6 +135,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 7/12 months; SE: peak no
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): Keys best 30-180 -> 70-180 ft. Why: diver counts of good-sized fish; held-back rank 0.65 -> 0.67.
+- 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92) **(PR open, not live yet)**: Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.52 -> 0.77. Depth, season and other values unchanged.
 
 ## Where the data lives
 
