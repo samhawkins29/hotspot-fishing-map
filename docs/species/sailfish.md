@@ -17,8 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
-- The app: surface water best at 76.1-84.2 °F, found at 69.8-89.6 °F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+- Tagged fish were mostly in 77-84°F water, and only 5% of readings were below 75°F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
+- The app: surface water best at 76.1-84.2 °F, found at 69.8-89.6 °F. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 
 ### Breaks, color and drop-offs
 
@@ -33,9 +33,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. SE: Spawning. A captain gets a good bite about 6 miles out on calm days off Martin County. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) C; [Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
 - Nov-Feb. KEYS: A captain looks in 25-225 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 - Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-- Jul-Aug. KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+- Jul-Aug. KEYS, SW: A hot spot for tagged fish in summer. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Sep-Oct. ECF: A captain catches them while trolling weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Apr-Jun. PAN: A hot spot for tagged fish. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A)
+- Apr-Jun. PAN: A hot spot for tagged fish. ([Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B)
 - Mar-May. NE: A captain lists billfish in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
@@ -109,7 +109,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) A, from the US Atlantic north of our area, used for sst, season, guide temp, guide year: **not compared with our water yet.**
+- [Lam 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301) B, from elsewhere in the US Atlantic, used for sst, season, guide temp, guide year: matches ours on surface temp f part (All tag surface readings. 72% were 77-84 F.); currents yes (One connected current.). Stock: Same western Atlantic sailfish: some of the tagged fish swam past Florida.
 
 ### Size, bag and season rules
 
@@ -211,7 +211,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 8/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; SW: peak none; shown 2/12 months; BIGBEND: not shown; PAN: peak none; shown 3/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0, structure 0, front 1.0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.86, depth 0, structure 0, front 1.0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

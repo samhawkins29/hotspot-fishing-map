@@ -18,7 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Tagged fish spent most of their time in 75-84°F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- The app: surface water best at 75.2-84.2 °F, found at 71.6-87.8 °F. ([Horodysky 2007](https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf) B; [Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B; Hoolihan 2012 B)
+- The app: surface water best at 75.2-84.2 °F, found at 71.6-87.8 °F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 
 ### Breaks, color and drop-offs
 
@@ -81,10 +81,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- Hoolihan 2012 B, from the US Atlantic north of our area, used for sst: **not compared with our water yet.**
-- [Horodysky 2007](https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf) B, from the US Atlantic north of our area, used for sst: **not compared with our water yet.**
-- [Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B, from the US Atlantic north of our area, used for sst, depth, season, front, slope, spawning, forage, guide wants, guide temp, guide look, guide year: **not compared with our water yet.**
-- Satoh 2004 B, from the US Atlantic north of our area, used for forage: **not compared with our water yet.**
+- Hoolihan 2012 B, from elsewhere in the US Atlantic, used for sst: **not compared with our water yet.**
+- [Horodysky 2007](https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf) B, from elsewhere in the US Atlantic, used for sst: **not compared with our water yet.**
+- Satoh 2004 B, from elsewhere in the US Atlantic, used for forage: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -187,7 +186,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 5/12 months; ECF: peak none; shown 5/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 4/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.85, depth 0.75, structure 0, front 0.95, chlorophyll 0, slope 0.75.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.7, structure 0, front 0.95, chlorophyll 0, slope 0.7.
 
 ### What the card says (why)
 

@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Reef, wreck or ledge close to grass or sand. (Randall 1967 C; Our 2016 A)
+- Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
 ### Depth
@@ -52,12 +52,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, small fish and shrimp. (Randall 1967 C; Our 2016 A)
+- Crabs, small fish and shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
 - Crabs, shrimp and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
 ### Stays put or follows
 
-- The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. (Randall 1967 C; Our 2016 A)
+- The reef keeps producing. Rests on the reef by day and feeds over sand and grass at night, then comes back. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
 
 ## What to look for
 
@@ -99,7 +99,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- None used. Everything above comes from Florida or the southeast.
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

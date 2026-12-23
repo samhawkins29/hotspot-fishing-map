@@ -9,11 +9,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- The app: Gathers on high-relief bottom on the slope (ridges, steep breaks, pinnacles); almost none of it is mapped, so structure adds little. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- The app: Gathers on high-relief bottom on the slope (ridges, steep breaks, pinnacles); almost none of it is mapped, so structure adds little. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Depth
 
-- The app: best in 500-1300 ft, found in 330-1800 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- The app: best in 500-1300 ft, found in 330-1800 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Water temperature
 
@@ -38,7 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ### Stays put or follows
 
@@ -48,7 +48,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- High, steep bottom on the deep slope, about 430-1,475 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- High, steep bottom on the deep slope, about 430-1,475 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
 
 ## How to catch it
 
@@ -80,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A, from the US Atlantic north of our area, used for depth, structure, forage, guide wants, guide look: **not compared with our water yet.**
+- [Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B, from elsewhere in the US Atlantic, used for depth, structure, forage, guide wants, guide look: matches ours on depth ft yes (The fish came from 840 to 1,319 ft.); bottom part (Steep rock in both. We have few seamounts.). Stock: Same species, Puerto Rico fish.
 
 ### Size, bag and season rules
 
@@ -169,7 +169,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.8, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.86, structure 0.86, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

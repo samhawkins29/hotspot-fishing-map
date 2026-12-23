@@ -86,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B, from the US Atlantic north of our area, used for season, guide year: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

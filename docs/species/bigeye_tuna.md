@@ -17,8 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Pacific tags: about 55-75°F by day, down deep, and 75-77°F at night. (Musyl 2003 B)
-- The app: surface water best at 70-82 °F, found at 63-86 °F. (Musyl 2003 B)
+- Pacific tags: about 55-75°F by day, down deep, and 75-77°F at night. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+- The app: surface water best at 70-82 °F, found at 63-86 °F. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
 
 ### Breaks, color and drop-offs
 
@@ -47,7 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. (Musyl 2003 B)
+- Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
 
 ## How to catch it
 
@@ -79,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- Musyl 2003 B, from outside the region, used for sst, guide temp, guide look: **not compared with our water yet.**
+- [Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B, from outside the region, used for sst, guide temp, guide look: matches ours on surface temp f yes (Fish near a buoy spent the day in about 75 F water, and the surface layer is about 77 F.); depth ft no (Bottom depth there is far deeper than off most of Florida.). Stock: Same species, Pacific fish.
 
 ### Size, bag and season rules
 
@@ -172,7 +172,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.83, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

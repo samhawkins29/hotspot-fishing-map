@@ -13,17 +13,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 0.5-6 ft, found in 0-20 ft. (Lombardo 2020 B; [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A)
+- The app: best in 0.5-6 ft, found in 0-20 ft. (Lombardo 2020 B; [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
 
 ### Water temperature
 
 - Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
-- In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A)
-- The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A; [Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+- The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Breaks, color and drop-offs
 
-- The app: Temperature breaks matter little for this fish. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A; [Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- The app: Temperature breaks matter little for this fish. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
 
 ### Where it is by month and area
 
@@ -81,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) A, from the US Atlantic north of our area, used for sst, depth, front, guide temp: **not compared with our water yet.**
+- [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, front, guide temp: matches ours on surface temp f no (Lowest and highest hourly readings in shallow tidal creeks. Ours is open water by month, so it misses the hottest and coldest hours on the flats.); depth ft yes (Loggers sat in 1 to 8 ft.). Stock: Same kind of flats fish, Bahamas.
 
 ### Size, bag and season rules
 
@@ -182,7 +182,7 @@ Sub-areas: Martin and Palm Beach (SE): hidden (rare); Broward and Miami-Dade (SE
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.85, depth 0.85, structure 0, front 0.85, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.88, structure 0, front 0.75, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

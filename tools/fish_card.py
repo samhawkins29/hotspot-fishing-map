@@ -61,7 +61,7 @@ NICKNAMES = {
     "sailfish": ["sail"], "blue_marlin": ["marlin", "billfish"], "white_marlin": ["marlin", "billfish"], "swordfish": ["sword"], "spanish_mackerel": ["spanish"],
     "black_sea_bass": ["sea bass"], "white_grunt": ["grunt"],
 }
-OUTSIDE = {"atlantic": "the US Atlantic north of our area", "elsewhere": "outside the region"}
+OUTSIDE = {"atlantic": "elsewhere in the US Atlantic", "elsewhere": "outside the region"}
 
 
 def load(name, default=None):
@@ -108,6 +108,7 @@ class Cards:
         spec = importlib.util.spec_from_file_location("grade_sources", os.path.join(HERE, "grade_sources.py"))
         grader = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(grader)
+        self.grader = grader
         self.scored = {s["id"]: grader.scored(s, rules["scoring"]["group_default_weights"]) for s in rules["species"]}
         self.fish_rules = load("fish-rules.json")["species"]
         self.match_notes = {(m["source"], m["fish"]): m for m in load("source-match.json", {"matches": []})["matches"]}
@@ -141,6 +142,14 @@ class Cards:
 
     def usable(self, ids):
         return [i for i in ids or [] if self.grades.get(i, {}).get("score", 0) >= USE_AT]
+
+    def backing(self, sid, key):
+        """Sources that back a value here. As in grade_sources.py, a study from elsewhere has to match our water first."""
+        def applies(i):
+            if self.reviews[i]["area"] not in self.grader.AWAY or key not in self.grader.ABOUT:
+                return True
+            return self.grader.match_points(self.matches.get(f"{i} / {sid}", {}), key) is not None
+        return [i for i in self.usable(self.values.get(sid, {}).get(key)) if applies(i)]
 
     def cite_one(self, sid):
         if sid.startswith("tip:"):
@@ -179,13 +188,13 @@ class Cards:
         return {s[4:] for lines in self.guide.get(sid, {}).values() for e in lines for s in e["src"] if s.startswith("tip:")}
 
     def value_line(self, sid, key, text):
-        src = self.usable(self.values.get(sid, {}).get(key))
+        src = self.backing(sid, key)
         return [f"The app: {sentence(text)}" + self.cite(src)] if src and text and not GUESS.search(text) else []
 
     def unsourced(self, sid, keys):
         """Values the score uses that no usable source backs."""
         names = {"sst": "surface temperature", "front": "temperature break", "chlorophyll": "water color", "slope": "drop-off"}
-        miss = [names.get(k, k) for k in keys if k in self.scored[sid] and not self.usable(self.values.get(sid, {}).get(k))]
+        miss = [names.get(k, k) for k in keys if k in self.scored[sid] and not self.backing(sid, k)]
         return [f"**Still missing:** a source for the {' and '.join(miss)} value the score uses."] if miss else []
 
     def food_line(self, sid, key, text=None):
@@ -318,7 +327,7 @@ class Cards:
                 if self.reviews[i]["area"] in OUTSIDE:
                     backs.setdefault(i, []).append("guide " + part)
         if not backs:
-            return OK, ["None used. Everything above comes from Florida or the southeast."]
+            return OK, ["None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range."]
         lines, open_ = [], 0
         for i, keys in sorted(backs.items()):
             m, verdict = self.match_notes.get((i, sid)), self.matches.get(f"{i} / {sid}") or {}

@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Froese](https://fishbase.se/summary/1128) C, from outside the region, used for depth, season, structure, forage: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

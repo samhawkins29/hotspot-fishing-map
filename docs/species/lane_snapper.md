@@ -84,7 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- Brulé 2023 B, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
+- Brulé 2023 B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

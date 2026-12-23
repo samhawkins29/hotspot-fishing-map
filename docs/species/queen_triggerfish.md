@@ -37,7 +37,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Mostly sea urchins, then crabs. (Randall 1967 C)
+- Mostly sea urchins, then crabs (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
 
 ### Stays put or follows
 
@@ -79,8 +79,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- Randall 1967 C, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
-- [Rivera 2019](https://doi.org/10.1002/tafs.10124) B, from the US Atlantic north of our area, used for spawning: **not compared with our water yet.**
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+- [Rivera 2019](https://doi.org/10.1002/tafs.10124) B, from elsewhere in the US Atlantic, used for spawning: **not compared with our water yet.**
 
 ### Size, bag and season rules
 

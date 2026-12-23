@@ -37,6 +37,7 @@ After these come the hand-kept research notes and Notes, then the live values, c
 - **not rated**: there is a source, but it has no grade yet. Add it to `data/source-reviews.json`; a source in `tackle.json` is
   matched by id or by web address.
 - **gap**: nothing usable. Our own notes don't count as a source, nor does text we marked as an estimate.
+- A study from outside the southeast backs a scored value only once its water has been compared with ours and matches ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)).
 - **n/a**: a fish that is protected or can't be kept, so no advice on catching it.
 
 A ✓ means there is a graded source, not that the section is finished. One tip from one area is enough for a ✓ under Bait. A food web

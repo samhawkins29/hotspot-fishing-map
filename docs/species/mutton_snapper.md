@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Reef edges and rubble next to sand. (Randall 1967 C; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Reef edges and rubble next to sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
 
 ### Depth
@@ -47,12 +47,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Crabs, fish and snails. (Randall 1967 C; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
-- Crabs, fish and snails. (Randall 1967 C)
+- Crabs, fish and snails. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. (Randall 1967 C; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
 
 ## What to look for
 
@@ -92,8 +92,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B, from the US Atlantic north of our area, used for sst, depth, spawning, guide temp: **not compared with our water yet.**
-- Randall 1967 C, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
+- [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, spawning, guide temp: matches ours on bottom temp f yes (Bottom water at 80 ft, June to August. Ours is the summer surface in the Keys, because we have no bottom record there.); depth ft yes (Half of the detections were in 60-72 ft. Our reef edge has those depths.); bottom yes (The same kind of reef.); season yes (Same part of the year.). Stock: Same species, US Virgin Islands fish.
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -203,7 +203,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 1.0, structure 0.7, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.7, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

@@ -112,7 +112,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- None used. Everything above comes from Florida or the southeast.
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [FishBase](https://www.fishbase.org/summary/1918) C, from outside the region, used for sst, depth, structure, spawning, forage, guide look: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

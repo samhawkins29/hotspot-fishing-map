@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Wrecks, bridges and caves. (Randall 1967 C)
+- Wrecks, bridges and caves. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and ledges; spots near mapped structure score higher. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
 
 ### Depth
@@ -40,7 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- Lobster and crabs first, then slow fish. (Randall 1967 C)
+- Lobster and crabs first, then slow fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
 - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
 
 ### Stays put or follows
@@ -83,7 +83,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- None used. Everything above comes from Florida or the southeast.
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

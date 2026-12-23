@@ -46,7 +46,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
-- SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) B)
+- SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
 
 ## How to catch it
 
@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) B, from the US Atlantic north of our area, used for season, guide look: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 

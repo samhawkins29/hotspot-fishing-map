@@ -4,6 +4,8 @@
 Reads  data/source-reviews.json   (hand-kept: what kind of source, was it read, where was the study done)
        data/hotspot-rules.json    (fish and factor weights)
        data/value-sources.json    (hand-kept: which sources back each value of each fish)
+       data/source-match.json     (hand-kept: how the water in a study from elsewhere compares with ours)
+       data/florida-waters.json   (built by tools/florida_waters.py: our water temperatures)
 Writes data/source-grades.json    (a grade per source, and how far each value of each fish can be trusted)
 
 Run:   python3 -I tools/grade_sources.py            # write grades, print a summary
@@ -21,13 +23,23 @@ from collections import Counter
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 OUT = os.path.join(DATA, "source-grades.json")
 
-KIND = {"survey": 55, "paper": 50, "report": 45, "agency": 35, "university": 30, "magazine": 10, "charter": 10, "forum": 5}
+KIND = {"survey": 55, "paper": 50, "report": 45, "agency": 35, "university": 30, "maker": 25, "magazine": 10, "charter": 10, "forum": 5}
 READ = {"yes": 20, "part": 10, "no": -15, "unread": -40}
-AREA = {"florida": 20, "southeast": 15, "atlantic": 5, "elsewhere": 0}
+# "range" is a review of the fish everywhere it lives, our waters included. A study from one other place ("atlantic",
+# "elsewhere") gets no area points of its own: it earns up to MATCH_MAX from how well its water matches ours.
+AREA = {"florida": 20, "southeast": 15, "range": 0, "atlantic": 0, "elsewhere": 0}
+AWAY = ("atlantic", "elsewhere")
+MATCH_MAX = 15
 LINK = 5
 GRADES = [(80, "A"), (60, "B"), (40, "C"), (20, "D"), (0, "F")]  # the same cut-offs as tools/grade_tips.py
 USE_AT = 40       # a source under this backs nothing, as with tips
 SECOND = 5        # each further usable source for the same value
+CONDITIONS = ("surface_temp_f", "bottom_temp_f", "depth_ft", "bottom", "season", "currents", "water_color")
+FIT = {"yes": 1, "part": 0.5, "no": 0}
+# the condition a value is about: it has to be compared, and it can't be a "no". Any one of them will do.
+ABOUT = {"sst": ("surface_temp_f", "bottom_temp_f"), "depth": ("depth_ft",), "structure": ("bottom",),
+         "front": ("surface_temp_f", "currents"), "slope": ("depth_ft", "bottom"), "chlorophyll": ("water_color",)}
+MIN_COMPARED = 2
 FACTORS = {"sst": "sst", "depth": "depth", "structure": "struct", "front": "front", "chlorophyll": "chl", "slope": "slope"}
 
 
@@ -44,6 +56,47 @@ def grade_of(p):
     return next(g for cut, g in GRADES if p >= cut)
 
 
+def overlap(there, here):
+    """yes, part or no: how much of the study's range we have too."""
+    lo, hi = max(there[0], here[0]), min(there[1], here[1])
+    if hi < lo:
+        return "no"
+    share = (hi - lo) / (there[1] - there[0]) if there[1] > there[0] else 1
+    return "yes" if share >= 0.75 else "part" if share >= 0.25 else "no"
+
+
+def our_surface(waters, regions, months):
+    rows = [waters["surface_temp_f"]["regions"][r][m - 1] for r in regions for m in months or range(1, 13)]
+    return [min(x[0] for x in rows), max(x[1] for x in rows)]
+
+
+def compare(m, waters):
+    """One study and fish against our water: {condition: yes, part or no}. Stops on a record that contradicts itself."""
+    out, name = {}, f"{m['source']} / {m['fish']}"
+    for k, c in m["conditions"].items():
+        if k not in CONDITIONS:
+            sys.exit(f"{name}: unknown condition {k}")
+        here = c.get("here")
+        if k == "surface_temp_f" and here is None:
+            here = our_surface(waters, m["florida"], c.get("months"))
+        if here is not None and "here" in c and not c.get("here_src"):
+            sys.exit(f"{name}: {k} says what ours is like with no here_src")
+        numbers = isinstance(c["there"], list) and isinstance(here, list)
+        if not numbers and not (c.get("match") and c.get("how") and here):
+            sys.exit(f"{name}: {k} needs here, match and how")
+        out[k] = overlap(c["there"], here) if numbers else c["match"]
+        if numbers and c.get("match", out[k]) != out[k]:
+            sys.exit(f"{name}: {k} says {c['match']}, the numbers say {out[k]}")
+    return out
+
+
+def match_points(fit, value):
+    """Points for a value from a study elsewhere, or None when it hasn't been shown to apply here."""
+    if len(fit) < MIN_COMPARED or not any(fit.get(k, "no") != "no" for k in ABOUT[value]):
+        return None
+    return round(MATCH_MAX * sum(FIT[v] for v in fit.values()) / len(fit))
+
+
 def trust_of(ids, pts):
     """0 to 1: the best usable source, a little more for each further one. No usable source: 0."""
     use = sorted((pts[i] for i in ids if pts[i] >= USE_AT), reverse=True)
@@ -53,13 +106,26 @@ def trust_of(ids, pts):
 def build():
     reviews, rules, values = load("source-reviews.json")["sources"], load("hotspot-rules.json"), load("value-sources.json")["fish"]
     pts = {i: points(s) for i, s in reviews.items()}
+    waters = load("florida-waters.json")
+    fits = {(m["source"], m["fish"]): compare(m, waters) for m in load("source-match.json")["matches"]}
+    for (i, sid) in fits:
+        if reviews[i]["area"] not in AWAY or sid not in values:
+            sys.exit(f"{i} / {sid}: only a study from elsewhere, for a fish in the app, needs a match")
+
+    def value_points(sid, value, i):
+        if reviews[i]["area"] not in AWAY:
+            return pts[i]
+        more = match_points(fits.get((i, sid), {}), value)
+        return 0 if more is None else min(100, pts[i] + more)
+
     fish = {}
     for sp in rules["species"]:
         v = values[sp["id"]]
-        fish[sp["id"]] = {k: round(trust_of(v.get(k, []), pts), 2) for k in FACTORS}
+        fish[sp["id"]] = {k: round(trust_of(v.get(k, []), {i: value_points(sp["id"], k, i) for i in v.get(k, [])}), 2) for k in FACTORS}
     return {
         "about": "Built by tools/grade_sources.py from source-reviews.json and value-sources.json. Do not edit by hand.",
         "sources": {i: {"grade": grade_of(p), "score": p} for i, p in pts.items()},
+        "matches": {f"{i} / {sid}": fit for (i, sid), fit in sorted(fits.items())},
         "trust": fish,
     }
 

@@ -13,7 +13,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Depth
 
-- The app: best in 300-650 ft, found in 200-800 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A)
+- **Gap:** no source graded C or better yet.
 
 ### Water temperature
 
@@ -77,7 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) A, from the US Atlantic north of our area, used for depth: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 
@@ -167,7 +167,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 7/12 months; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0, front 0, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

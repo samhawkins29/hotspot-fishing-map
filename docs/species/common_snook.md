@@ -18,7 +18,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Water temperature
 
 - Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A)
-- The app: surface water best at 75.2-86 °F, found at 60.1-93.2 °F. (Shafland 1983 B; [Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; Howells 1990 B; [Purtlebaugh 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751) A)
+- The app: surface water best at 75.2-86 °F, found at 60.1-93.2 °F. (Shafland 1983 B; [Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Purtlebaugh 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751) A)
 
 ### Breaks, color and drop-offs
 

@@ -9,21 +9,21 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- Patch reef and rubble. (Randall 1967 C; Our 2016 A)
-- The app: Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- Patch reef and rubble. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The app: Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Depth
 
-- The app: best in 30-150 ft, found in 10-330 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- The app: best in 30-150 ft, found in 10-330 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Water temperature
 
-- In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
-- The app: surface water best at 73.9-84.9 °F, found at 68-89.1 °F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+- The app: surface water best at 73.9-84.9 °F, found at 68-89.1 °F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Breaks, color and drop-offs
 
-- The app: Temperature breaks matter little for this fish. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- The app: Temperature breaks matter little for this fish. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ### Where it is by month and area
 
@@ -32,24 +32,24 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Spawning
 
-- The app: Dec-Feb. USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- The app: Dec-Feb. USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ## What it's looking for
 
 ### Food
 
-- Crabs, small fish and mantis shrimp. (Randall 1967 C; Our 2016 A)
-- Crabs, small fish and mantis shrimp. (Randall 1967 C)
+- Crabs, small fish and mantis shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
 
 ### Stays put or follows
 
-- The reef keeps producing. Survey divers find them on the same reefs again and again. (Randall 1967 C; Our 2016 A)
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
 
 ## What to look for
 
 ### Signs to look for
 
-- Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 ## How to catch it
 
@@ -81,8 +81,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A, from the US Atlantic north of our area, used for sst, depth, structure, front, spawning, guide temp, guide look: **not compared with our water yet.**
-- Randall 1967 C, from the US Atlantic north of our area, used for guide wants: **not compared with our water yet.**
+- [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B, from elsewhere in the US Atlantic, used for sst, depth, structure, front, spawning, guide temp, guide look: matches ours on surface temp f part (Bottom water at 130 ft while they spawned, December to February. Ours is the winter surface.); depth ft yes (Spawning reefs at 98-115 and 115-148 ft.); bottom yes (The same kind of reef, with less living coral here.). Stock: Same species, US Virgin Islands fish.
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
 
 ### Size, bag and season rules
 
@@ -182,7 +182,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.8, front 0.8, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.87, depth 1.0, structure 0.87, front 0.87, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

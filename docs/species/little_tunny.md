@@ -80,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf) B, from the US Atlantic north of our area, used for sst, season, structure, front, spawning, forage, guide wants, guide temp, guide look: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 
@@ -173,7 +173,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 4/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.4, structure 0.75, front 0.75, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.4, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

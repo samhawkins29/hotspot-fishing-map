@@ -22,7 +22,7 @@ import { tideHTML } from './conditions.js';
 import { renderMercator, showCanvas, makeLUT } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { rulesFold } from './fishrules.js';
-import { loadGuide, lookHTML, guideHTML } from './fishguide.js';
+import { loadGuide, lookHTML, guideHTML, catchLines } from './fishguide.js';
 
 const LAYER_ID = 'inshore';
 export const INSHORE_MIN_ZOOM = 9;
@@ -688,7 +688,7 @@ export async function initInshore(map, opts) {
   // same extras as the offshore card: what they eat now, how people catch them, releasing
   function cardExtras(raw, region, month, cold = false) {
     const forage = (raw.forage || []).filter((f) => !f.months || f.months.includes(month)).flatMap((f) => f.items || []);
-    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)));
+    const tech = (raw.techniques || []).filter((t) => (!t.months || t.months.includes(month)) && (!t.regions || !region || t.regions.includes(region)) && !catchLines(guide, raw.id, region, month).length);
     let h = '';
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;

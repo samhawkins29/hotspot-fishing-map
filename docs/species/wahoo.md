@@ -10,7 +10,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bottom and structure
 
 - Not a home-reef fish. Ledges and drop-offs with small tuna. (Poland 2014 B; [GCFI 2007](https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf) A)
-- The app: Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A)
+- The app: Often feeds over the same reefs, wrecks and ledges where snapper are caught, so nearby structure in this depth band adds a lot. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
 
 ### Depth
 
@@ -19,10 +19,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- Water of about 68-86°F. Tagged Pacific fish were mostly in 75-79°F. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A)
+- Water of about 68-86°F. Tagged Pacific fish were mostly in 75-79°F. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
 - A captain looks for about 74-80°F. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C)
 - In the Gulf, longline boats had them on 36% of sets when and where the surface averaged above 84°F, 14 to 19% at 72-80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- The app: surface water best at 72-82.4 °F, found at 63.5-87.8 °F. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A; [Theisen 2012](https://link.springer.com/article/10.1007/s00227-012-2010-x) A)
+- The app: surface water best at 72-82.4 °F, found at 63.5-87.8 °F. ([Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B; [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B; [Theisen 2012](https://link.springer.com/article/10.1007/s00227-012-2010-x) A)
 
 ### Breaks, color and drop-offs
 
@@ -74,7 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - SE, KEYS: Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys. (South Atlantic Council B)
-- Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A)
+- Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
 - NE: A Jacksonville club looks for color changes and weed lines near the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) A)
 
 ## How to catch it
@@ -126,9 +126,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Travassos 2021](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf) B, from the US Atlantic north of our area, used for sst, structure, front, slope, spawning, forage, guide temp: **not compared with our water yet.**
-- Oxenford 2003 B, from the US Atlantic north of our area, used for forage: **not compared with our water yet.**
-- [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) A, from the US Atlantic north of our area, used for sst, structure, guide temp, guide look: **not compared with our water yet.**
+- Oxenford 2003 B, from elsewhere in the US Atlantic, used for forage: **not compared with our water yet.**
+- [Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B, from outside the region, used for sst, structure, guide temp, guide look: matches ours on surface temp f yes (The tagged wahoo averaged 25.0 C, give or take 1.1, and stayed above the thermocline 98-99% of the time.); bottom part (Both rise from deeper water next to blue water. Ours is mostly a long drop-off, not lone peaks.). Stock: Same species, Pacific fish.
 
 ### Size, bag and season rules
 
@@ -237,7 +236,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Jan, Feb, Mar, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 9/12 months; SE: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; KEYS: peak Jan, Feb, Mar, Oct, Nov, Dec; shown 8/12 months; SW: peak none; shown 5/12 months; BIGBEND: not shown; PAN: peak none; shown 9/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0.85, front 0.9, chlorophyll 0, slope 0.8.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.96, depth 0, structure 0.91, front 0.9, chlorophyll 0, slope 0.75.
 
 ### What the card says (why)
 

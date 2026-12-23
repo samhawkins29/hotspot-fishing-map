@@ -9,13 +9,20 @@
 
 ## Format
 
-Each fish has up to four lists. Every line has `text` and `src`.
+`why`, `catch`, `when`, `bigger` and `release` are new and still empty: they are being filled fish by fish, black sea bass first.
+
+Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
 
 | List | Meaning | Extra |
 |---|---|---|
+| `why` | Why it's there: what puts it on that spot or in that area | optional `regions` |
 | `wants` | Food and shelter. Left off the card when the food web ([FOOD-WEB.md](FOOD-WEB.md)) already covers the fish | |
 | `temp` | Water temperature it is found in | |
 | `look` | What an angler should look for | optional `regions` |
+| `catch` | How to catch it: bait, method, depth to fish. Replaces the older unrated line on the card | optional `months`, `regions` |
+| `when` | Best time: light, tide, moon | optional `regions` |
+| `bigger` | How to find bigger ones | optional `regions` |
+| `release` | Letting it go in good shape | optional `regions` |
 | `year` | Where it is | `months`, optional `regions` (none = all of Florida) |
 
 `src` is an id from `data/source-reviews.json`, or `tip:` plus a captain or forum tip id. Only sources and tips graded C or

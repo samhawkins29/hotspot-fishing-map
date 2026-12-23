@@ -95,7 +95,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Studies from elsewhere
 
-- [Luo 2020](https://doi.org/10.1111/faf.12430) A, from the US Atlantic north of our area, used for season, front, spawning, guide temp, guide year: **not compared with our water yet.**
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
 
 ### Size, bag and season rules
 
@@ -198,7 +198,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: peak Apr, May, Jun, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun; shown 12/12 months; SW: peak Apr, May, Jun, Jul; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.8, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.9, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

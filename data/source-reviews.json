@@ -153,28 +153,28 @@
    "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "iccat_skj": {
    "title": "ICCAT Manual 2.1.3 Skipjack tuna",
    "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "iccat_lta": {
    "title": "ICCAT Manual 2.1.10.5 Little tunny",
    "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "iccat_kgm": {
    "title": "ICCAT Manual 2.1.10.4 King mackerel",
    "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "safmc_kgm2018": {
    "title": "SAFMC Mackerel Cobia AP king mackerel information document, 2018",
@@ -895,14 +895,14 @@
    "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_10_WAH_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "sepulveda2011": {
    "title": "Sepulveda CA, Aalbers SA, Ortega-Garcia S, Wegner NC, Bernal D. 2011. Depth distribution and temperature preferences of wahoo off Baja California Sur, Mexico. Marine Biology 158(4):917-926",
    "url": "https://doi.org/10.1007/s00227-010-1618-y",
    "kind": "paper",
    "read": "yes",
-   "area": "atlantic"
+   "area": "elsewhere"
   },
   "richardson2009": {
    "title": "Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fisheries Oceanography 18(6):402-418",
@@ -930,7 +930,7 @@
    "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf",
    "kind": "report",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "lerner2013": {
    "title": "Lerner JD, Kerstetter DW, Prince ED, Talaue-McManus L, Orbesen ES, Mariano A, Snodgrass D, Thomas GL. 2013. Swordfish vertical distribution and habitat use in relation to diel and lunar cycles in the western North Atlantic. Transactions of the American Fisheries Society 142(1):95-104",
@@ -958,7 +958,7 @@
    "url": "https://repository.library.noaa.gov/view/noaa/5385",
    "kind": "report",
    "read": "part",
-   "area": "atlantic"
+   "area": "southeast"
   },
   "perkinson2018": {
    "title": "Perkinson M, Darden T, Denson MR, Brenkert K, Reyier E, Whittington J, Young J. 2018. Determining the stock boundary between South Atlantic and Gulf of Mexico managed stocks of cobia through the use of telemetry and population genetics. NOAA CRP final report; SEDAR58-RD22",
@@ -1084,7 +1084,7 @@
    "url": "https://doi.org/10.1111/faf.12430",
    "kind": "paper",
    "read": "yes",
-   "area": "atlantic"
+   "area": "southeast"
   },
   "lombardo2020": {
    "title": "Lombardo et al. 2020 on bonefish spawning depth, as reported in the Florida Atlantic University news release (the page has since moved)",
@@ -1150,7 +1150,7 @@
    "title": "Heemstra PC, Randall JE. 1993. FAO Species Catalogue Vol 16: Groupers of the world (not re-checked)",
    "kind": "report",
    "read": "no",
-   "area": "atlantic"
+   "area": "range"
   },
   "gcoos_yfg": {
    "title": "GCOOS RESTORE species profile: Yellowfin grouper (Mycteroperca venenosa); no references cited on the page",
@@ -1177,7 +1177,7 @@
    "title": "Allen GR. 1985. FAO Species Catalogue Vol 6: Snappers of the world (not re-checked)",
    "kind": "report",
    "read": "no",
-   "area": "atlantic"
+   "area": "range"
   },
   "burton2016": {
    "title": "Burton ML, Potts JC, Carr DR. 2016. Age, growth and natural mortality of blackfin snapper Lutjanus buccanella from the southeastern United States and U.S. Caribbean. Gulf Caribb Res 27(1):66-73",
@@ -1194,10 +1194,11 @@
    "area": "atlantic"
   },
   "randall1967": {
-   "title": "Randall JE. 1967. Food habits of reef fishes of the West Indies. Stud Trop Oceanogr 5:665-847 (not re-checked)",
+   "title": "Randall JE. 1967. Food habits of reef fishes of the West Indies. Stud Trop Oceanogr 5:665-847",
    "kind": "paper",
-   "read": "no",
-   "area": "atlantic"
+   "read": "part",
+   "area": "atlantic",
+   "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf"
   },
   "scdnr_spade": {
    "title": "SC DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990, Fish Bull 88:67-83; Bell 2005)",
@@ -1210,7 +1211,7 @@
    "title": "Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) FAO Living Marine Resources of the Western Central Atlantic, Vol 3 (not re-checked)",
    "kind": "agency",
    "read": "no",
-   "area": "atlantic"
+   "area": "range"
   },
   "fwc_brf": {
    "title": "FWC species profile: Banded rudderfish (not fetched)",
@@ -1243,7 +1244,8 @@
    "title": "Musyl MK, Brill RW, Boggs CH, Curran DS, Kazama TK, Seki MP. 2003. Vertical movements of bigeye tuna (Thunnus obesus) associated with islands, buoys, and seamounts near the main Hawaiian Islands from archival tagging data. Fish Oceanogr 12(3):152-169",
    "kind": "paper",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "elsewhere",
+   "url": "https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf"
   },
   "drymon2010": {
    "title": "Drymon JM, Powers SP, Dindo J, Dzwonkowski B, Henwood TA. 2010. Distributions of sharks across a continental shelf in the northern Gulf of Mexico. Mar Coast Fish 2:440-450",
@@ -1292,7 +1294,7 @@
    "url": "https://doi.org/10.3389/fmars.2017.00003",
    "kind": "paper",
    "read": "part",
-   "area": "atlantic"
+   "area": "florida"
   },
   "fwc2025carolina": {
    "title": "FWC news release (2025-11-05): FWC classifies Carolina hammerhead as a prohibited species",
@@ -1740,7 +1742,7 @@
    "url": "https://www.fishbase.org/summary/1918",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "sefcri_tm550": {
    "title": "SEFCRI: Southeast Florida (Martin-Miami-Dade) reef fish landings 1990-2000, MRFSS and headboat, NOAA TM-550.",
@@ -1803,7 +1805,7 @@
    "url": "https://fishbase.se/summary/12",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "burton2019_graysby": {
    "title": "Burton ML, Potts JC, Ostrowski AD, Shertzer KW. 2019. Age, growth, and natural mortality of graysby, Cephalopholis cruentata, from the southeastern United States. Fishes 4(3):36.",
@@ -1845,7 +1847,7 @@
    "url": "https://fishbase.net.br/summary/1935",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "burton2017": {
    "title": "Burton ML, Potts JC, Page J, Poholek A. 2017. Age, growth, mortality and reproductive seasonality of jolthead porgy, Calamus bajonado, from Florida waters. PeerJ 5:e3774.",
@@ -1859,7 +1861,7 @@
    "url": "https://fishbase.org/summary/1221",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "srhs_2023": {
    "title": "SEFSC Southeast Region Headboat Survey 2023 annual report (South Atlantic landings in numbers).",
@@ -1887,7 +1889,7 @@
    "url": "https://www.fishbase.se/summary/1126",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "flmnh_nurse": {
    "title": "Florida Museum of Natural History, Discover Fishes: nurse shark (Ginglymostoma cirratum).",
@@ -1943,7 +1945,7 @@
    "url": "https://fishbase.se/summary/1404",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "potts2016_schoolmaster": {
    "title": "Potts JC, Burton ML, Myers AR. 2016. Age, growth, and natural mortality of schoolmaster (Lutjanus apodus) from the southeastern United States. PeerJ 4:e2543.",
@@ -1978,7 +1980,7 @@
    "url": "https://nrm-fishbaselinux01.nrm.se/summary/1231",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "manooch1982": {
    "title": "Manooch CS III, Barans CA. 1982. Distribution, abundance, and age and growth of the tomtate, Haemulon aurolineatum, along the southeastern United States coast. Fishery Bulletin 80(1):1-19.",
@@ -1992,7 +1994,7 @@
    "url": "https://fishbase.se/summary/1128",
    "kind": "university",
    "read": "yes",
-   "area": "elsewhere"
+   "area": "range"
   },
   "waltz1982": {
    "title": "Waltz CW, Roumillat WA, Wenner CA. 1982. Biology of the whitebone porgy, Calamus leucosteus, in the South Atlantic Bight. Fishery Bulletin 80(4):863-874.",
@@ -2133,7 +2135,7 @@
    "title": "Review of billfish pop-up satellite tagging, Animal Biotelemetry (probably Braun et al. 2015). doi:10.1186/s40317-014-0020-9",
    "kind": "paper",
    "read": "yes",
-   "area": "atlantic"
+   "area": "range"
   },
   "teo_block2010": {
    "title": "Teo SLH, Block BA. 2010. Comparative influence of ocean conditions on yellowfin and Atlantic bluefin tuna catch from longlines in the Gulf of Mexico. PLoS ONE 5(5):e10756. https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/",
@@ -2509,7 +2511,7 @@
    "url": "https://fisherybulletin.nmfs.noaa.gov/sites/default/files/pdf-content/2003/1012/cordes.pdf",
    "kind": "paper",
    "read": "no",
-   "area": "atlantic"
+   "area": "range"
   },
   "horodysky2007": {
    "title": "Horodysky AZ et al. 2007. White marlin PSAT vertical habitat, W North Atlantic (cited in ICCAT). https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf",
@@ -2779,6 +2781,13 @@
   "fwc_irl_nets": {
    "title": "FWC net hauls, Indian River Lagoon 1997-2017: 12,843 hauls (Troast, Paperno and Cook 2019)",
    "url": "https://doi.org/10.17882/70325",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gulf_trawl": {
+   "title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)",
+   "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631",
    "kind": "survey",
    "read": "yes",
    "area": "florida"
