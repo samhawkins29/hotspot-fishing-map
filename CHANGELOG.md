@@ -34,6 +34,13 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 
+## 2026-12-23
+
+### 10:17 AM — Project goal: for beginners and experienced anglers ([#91](https://github.com/samhawkins29/hotspot-fishing-map/pull/91))
+
+- **What:** CLAUDE.md and docs/STANDARDS.md now say the app is for someone brand new to fishing and grows to serve experienced anglers too, with the advanced material kept from burying the simple view. Docs only, nothing changes in the app.
+- **Why:** Samuel (voice, Dec 23) said building it while he knew nothing put in what a new person wants to see, that he can add what an experienced person wants as he learns, and asked for that as a goal in the markdown files.
+
 ## 2026-12-22
 
 ### 9:13 PM — Kingfish rig or wahoo rig: what's the difference ([#90](https://github.com/samhawkins29/hotspot-fishing-map/pull/90))
