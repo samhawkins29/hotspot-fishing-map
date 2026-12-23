@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22T17:39:08Z",
- "checked_date": "2026-12-22",
+ "generated": "2026-12-23T17:30:46Z",
+ "checked_date": "2026-12-23",
  "disclaimer": "Rules shown here are copied automatically from FWC and NOAA websites once a day and can be wrong, out of date or missing an emergency change. Always confirm in the FWC Fish Rules app, at MyFWC.com, or with NOAA Fisheries before you keep a fish. Fishing aid only; not legal advice.",
  "fish_rules_app": {
   "label": "Fish Rules app (FWC recommends it)",
@@ -126,7 +126,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "wahoo": {
@@ -158,7 +158,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "sailfish": {
@@ -193,7 +193,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "63\" lower jaw fork length",
@@ -231,7 +231,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "99\" lower jaw fork length",
@@ -269,7 +269,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "66\" lower jaw fork length",
@@ -308,7 +308,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "47\" lower jaw fork length",
@@ -342,7 +342,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -376,7 +376,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "27\" curved fork length",
@@ -410,7 +410,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -444,7 +444,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "School 27\" to under 47\", large school/small medium 47\" to under 73\", trophy 73\" or more",
@@ -482,7 +482,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "little_tunny": {
@@ -515,7 +515,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "king_mackerel": {
@@ -566,7 +566,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -610,7 +610,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -664,7 +664,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "cobia": {
@@ -696,7 +696,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -775,7 +775,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "crevalle_jack": {
@@ -809,7 +809,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "tripletail": {
@@ -844,7 +844,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "great_barracuda": {
@@ -899,7 +899,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "rainbow_runner": {
@@ -933,7 +933,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "blue_runner": {
@@ -967,7 +967,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "blacktip_shark": {
@@ -1000,7 +1000,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1037,7 +1037,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1074,7 +1074,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1111,7 +1111,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1148,7 +1148,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "None",
@@ -1182,7 +1182,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1216,7 +1216,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "",
@@ -1250,7 +1250,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "78\" fork length",
@@ -1284,7 +1284,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "hms": {
     "size": "54\" fork length",
@@ -1358,7 +1358,7 @@
      "url": "https://myfwc.com/fishing/saltwater/recreational/atlantic-red-snapper/"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -1458,7 +1458,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1528,7 +1528,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1594,7 +1594,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1660,7 +1660,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1728,7 +1728,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1795,7 +1795,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1858,7 +1858,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1921,7 +1921,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -1984,7 +1984,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2050,7 +2050,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2148,7 +2148,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2247,7 +2247,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2328,7 +2328,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2410,7 +2410,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2485,7 +2485,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2550,7 +2550,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2613,7 +2613,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2694,7 +2694,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2739,7 +2739,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2807,7 +2807,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -2869,7 +2869,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2916,7 +2916,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -2981,7 +2981,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "gulf": [
@@ -3028,7 +3028,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "hogfish": {
@@ -3082,7 +3082,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3151,7 +3151,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -3210,7 +3210,7 @@
      "status_federal_why": "outside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3313,7 +3313,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3426,7 +3426,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "federal": {
     "atlantic": [
@@ -3491,7 +3491,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "atlantic_spadefish": {
@@ -3525,7 +3525,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "lionfish": {
@@ -3559,7 +3559,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "african_pompano": {
@@ -3595,7 +3595,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "common_snook": {
@@ -3788,7 +3788,7 @@
      "status_federal_why": "inside closed dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "red_drum": {
@@ -3961,7 +3961,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "spotted_seatrout": {
@@ -4169,7 +4169,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "tarpon": {
@@ -4199,7 +4199,7 @@
      "status_federal_why": "harvest not allowed"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "bonefish": {
@@ -4229,7 +4229,7 @@
      "status_federal_why": "harvest not allowed"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "permit": {
@@ -4290,7 +4290,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19",
    "notices": [
     {
@@ -4332,7 +4332,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "sheepshead": {
@@ -4368,7 +4368,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "black_drum": {
@@ -4402,7 +4402,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "southern_flounder": {
@@ -4438,7 +4438,7 @@
      "status_federal_why": "outside closed dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "gulf_flounder": {
@@ -4474,7 +4474,7 @@
      "status_federal_why": "outside closed dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "weakfish": {
@@ -4523,7 +4523,7 @@
      "status_federal_why": "no season text"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "sand_seatrout": {
@@ -4558,7 +4558,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "southern_kingfish": {
@@ -4592,7 +4592,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "gulf_kingfish": {
@@ -4626,7 +4626,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "northern_kingfish": {
@@ -4660,7 +4660,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "ladyfish": {
@@ -4694,7 +4694,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "striped_mullet": {
@@ -4729,7 +4729,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "atlantic_croaker": {
@@ -4780,7 +4780,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "spot": {
@@ -4831,7 +4831,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-19"
   },
   "pinfish": {
@@ -4865,7 +4865,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "pigfish": {
@@ -4899,7 +4899,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "spottail_pinfish": {
@@ -4933,7 +4933,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "silver_perch": {
@@ -4967,7 +4967,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "hardhead_catfish": {
@@ -5001,7 +5001,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "gafftopsail_catfish": {
@@ -5035,7 +5035,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "sand_perch": {
@@ -5069,7 +5069,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "tomtate": {
@@ -5104,7 +5104,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "bluestriped_grunt": {
@@ -5139,7 +5139,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "french_grunt": {
@@ -5174,7 +5174,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "margate": {
@@ -5209,7 +5209,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "whitebone_porgy": {
@@ -5244,7 +5244,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "knobbed_porgy": {
@@ -5279,7 +5279,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "jolthead_porgy": {
@@ -5314,7 +5314,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "bank_sea_bass": {
@@ -5349,7 +5349,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "bar_jack": {
@@ -5384,7 +5384,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "horse_eye_jack": {
@@ -5418,7 +5418,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "schoolmaster": {
@@ -5472,7 +5472,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   },
   "graysby": {
@@ -5525,7 +5525,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21",
    "federal": {
     "atlantic": [
@@ -5570,7 +5570,7 @@
      "status_federal_why": "inside open dates"
     }
    ],
-   "checked": "2026-12-22",
+   "checked": "2026-12-23",
    "changed": "2026-12-21"
   }
  },
@@ -5715,6 +5715,13 @@
   },
   "fedreg_622": [
    {
+    "document_number": "2026-26220",
+    "title": "Reef Fish Fishery of the Gulf of America; Amendment 58B",
+    "publication_date": "2026-12-23",
+    "type": "Rule",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26220/reef-fish-fishery-of-the-gulf-of-america-amendment-58b"
+   },
+   {
     "document_number": "2026-26053",
     "title": "Reef Fish Fishery in the Gulf of America; 2027 Recreational Private Angling Component Closure for Red Snapper in Federal Waters Off Texas",
     "publication_date": "2026-12-22",
@@ -5776,18 +5783,14 @@
     "publication_date": "2026-10-16",
     "type": "Proposed Rule",
     "html_url": "https://www.federalregister.gov/documents/2026/10/16/2026-21205/fishery-management-plans-of-st-croix-and-st-thomas-and-st-john-spiny-lobster-management-measures"
-   },
-   {
-    "document_number": "2026-20435",
-    "title": "Reef Fish Fishery of the Gulf of America; Amendment 62",
-    "publication_date": "2026-10-06",
-    "type": "Rule",
-    "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20435/reef-fish-fishery-of-the-gulf-of-america-amendment-62"
    }
   ],
   "ecfr_635": {
-   "latest_change": "",
-   "sections": [],
+   "latest_change": "2026-12-21",
+   "sections": [
+    "635.21",
+    "Appendix A to Part 635"
+   ],
    "url": "https://www.ecfr.gov/current/title-50/part-635"
   },
   "fedreg_635": [
