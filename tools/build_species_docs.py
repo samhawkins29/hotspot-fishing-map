@@ -145,7 +145,7 @@ _BILLFISH = {
     "white_marlin": "ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.",
 }
 for _sid, _txt in _BILLFISH.items():
-    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", "billfish", "open", _txt))
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 108, "open", _txt))
 # Survey catches in the score, 2026-12-23: docs/FOOD-WEB.md, dev/survey-history-check.mjs.
 _SURVEY = {
     "red_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.",

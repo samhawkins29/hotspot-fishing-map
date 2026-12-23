@@ -231,7 +231,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 11/12 months; SE: peak n
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 0/4 before, 4/4 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst 68/73.4/82.4 -> 71.6/75.2/84.2F (SST>22C preference, 24-29C epipelagic; iccatwhm2013); spawning filled Apr-Jul off E Florida/Straits (iccatwhm2013). Season proposals rejected (spawning-only). weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.278, 'front': 0.278, 'chl': 0.167, 'depth': 0.111, 'slope': 0.167, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 330, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35
-- 2026-12-23 [#billfish](https://github.com/samhawkins29/hotspot-fishing-map/pull/billfish) **(PR open, not live yet)**: ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.
+- 2026-12-23 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108) **(PR open, not live yet)**: ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.
 
 ## Where the data lives
 
