@@ -29,7 +29,7 @@ const MAX_TILES = 8000;
 const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
-const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json'];
+const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json'];
 const SAT_BASE = 'data/sat/';
@@ -142,6 +142,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
       await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
       await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
+      await idx('data/bathy/index.json', (j) => (j.tiles || []).map((t) => `data/bathy/${t.f}`));
       const todo = [];
       for (const u of new Set(list)) if (force || await missing(u)) todo.push(u);
       // newest satellite files: again only when the data job has made new ones
