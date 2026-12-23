@@ -37,6 +37,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
+### 5:15 PM — Marine forecast for more days ([#97](https://github.com/samhawkins29/hotspot-fishing-map/pull/97))
+
+- **What:** Tools > Today now shows every day the National Weather Service writes for that water (about 5 days, with dates), not just the next three periods. The full text is still word for word. Under it, **More days (computer model)** opens NOAA's own wave model for the days after that, out to about 16 days: wind, seas and wave period, 6 am to 6 pm. It is kept apart with a warning, because no forecaster checks it and it often reads lower than NWS, and it never counts toward Go / Think twice / Stay in. Bays and Hawk Channel get wind only. A forecast saved at the dock now drops the days that are over, so two days later it no longer calls an old day "Today". All of it works offline. Also reads "Waves 1 foot or less", the way NWS Tallahassee writes it. SW v81-longforecast-1.
+- **Why:** Samuel (voice, Dec 23) asked for as many days of marine forecast as we can get for our areas, straight from NOAA.
+
 ### 4:35 PM — Tide and solunar table ([#96](https://github.com/samhawkins29/hotspot-fishing-map/pull/96))
 
 - **What:** New **Tools > Tides and solunar**. It shows the day's high and low tides with heights, a tide curve you can touch to read, solunar feeding times (major and minor) with what the tide is doing then, sunrise, sunset, moonrise and moonset, and a table of the next two weeks. It opens on the NOAA tide station nearest you or the map, and you can pick any of the 79 in the app. Times are in that place's own time zone (Central in the Panhandle). Works offline. The Today card has a button to it. Short notes say what each is for and how to use it, and that solunar times are not proven: a test on 361 trout trips found they did not predict the catch. The hot spots don't use them. The moon phase everywhere in the app now comes from the moon's real position, so full and new moon dates no longer slip by a day. SW v79-tides-1. Details: docs/TIDES.md.

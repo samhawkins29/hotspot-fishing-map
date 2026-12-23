@@ -156,7 +156,7 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## On the water: Today, Go To, man overboard, anchor alarm, share by link
 
-- **Tools > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, next 3 periods), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Tools > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
 - **Tools > Tides and solunar**: today's high and low tides, a tide curve you can touch, solunar feeding times (major and minor), sun and moon, and a two-week table, for the nearest NOAA tide station or one you pick. Works offline. Solunar times are an old rule of thumb, not proven, and don't change the hot spots. Details: [docs/TIDES.md](docs/TIDES.md).
 - **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
 - **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
@@ -200,6 +200,7 @@ Display only; none of these change a score.
 | `data/land.json` | Roads and towns drawn on land. Built by `tools/build_land.py` from FDOT open data (interstates, US highways, state and toll roads, cities with population) and USGS GNIS place names. Re-run once or twice a year (takes about 3 minutes). |
 | `data/inshore/` | Built by `tools/build_inshore.py` from FWC-FWRI Seagrass, Oyster Beds, Mangrove, Salt Marsh and Inlets and Passes open data (credit FWC-FWRI; not for navigation) and NOAA ENC Direct |
 | `data/inshore-rules.json` | Inshore habitat preferences per species (FWC, ASMFC, USFWS, UF/IFAS and angler reports) |
+| `data/sat/outlook_latest.json` (built in CI) | Wind and seas after the NWS forecast ends, to 16 days, from NOAA's GFS-Wave model, by `tools/fetch_outlook.py` (Today card, More days) |
 | `data/sat/forecast_latest.json` (built in CI) | NWS marine zone forecasts, zone outlines and active marine alerts for Florida from api.weather.gov, by `tools/fetch_forecast.py` every 2 hours (Today card) |
 
 Chart tiles come live from NOAA and are cached as you view them.
