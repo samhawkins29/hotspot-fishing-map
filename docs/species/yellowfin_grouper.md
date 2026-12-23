@@ -110,12 +110,17 @@ NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
-  - Almost all reef fish. (Randall 1967 C)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Almost all fish, a little squid (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- **What to look for:**
   - Coral reef and the shelf edge. Spawning groups form in 16-165 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:** no good source found yet.
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 

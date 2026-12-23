@@ -97,14 +97,16 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Squid, more than half of what bigger fish eat. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-- **Water temperature:**
-  - Mostly 71-80°F, and not much below 68°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-  - In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Look for:**
+- **What to look for:**
   - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
   - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - May, Jun: SE: Peak spawning off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
   - Oct, Nov, Dec: NE: A captain catches 20-30 lb fish from October on. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
@@ -117,8 +119,11 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
   - Jul, Aug: ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
   - Jun, Jul: SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
   - Jul, Aug: PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Water temperature:**
+  - Mostly 71-80°F, and not much below 68°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+  - In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

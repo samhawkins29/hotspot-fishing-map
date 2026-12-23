@@ -113,16 +113,21 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
-  - Crabs, small fish and mantis shrimp. (Randall 1967 C)
-- **Water temperature:**
-  - In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
-- **Look for:**
-  - Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) A)
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- **What to look for:**
+  - Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 4-6% of dives there and almost none shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:**
+  - In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.8, front 0.8, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.87, depth 1.0, structure 0.87, front 0.87, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

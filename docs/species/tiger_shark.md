@@ -113,13 +113,18 @@ NE: peak Jun, Jul, Aug; shown 6/12 months; ECF: peak none; shown 7/12 months; SE
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
   - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jun, Jul, Aug: SW, BIGBEND, PAN: More are on the shelf in summer. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
   - Jan, Feb, Dec: SW, BIGBEND, PAN: They move offshore in winter. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0.9, front 0, chlorophyll 0, slope 0.
 

@@ -90,15 +90,20 @@ NE: peak Sep, Oct, Nov; shown 8/12 months; ECF: peak Sep, Oct, Nov; shown 12/12 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **Water temperature:**
-  - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **Look for:**
+- **What to look for:**
   - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Mar, Apr, May, Jun, Jul, Aug: NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
   - all year: SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- **Water temperature:**
+  - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0.75, chlorophyll 0, slope 0.
 

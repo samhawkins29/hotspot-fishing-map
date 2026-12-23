@@ -91,15 +91,20 @@ NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; s
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Algae and tiny bits off the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **What to look for:**
   - Young ones run far up tidal creeks. Grown fish leave in big schools to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jan, Feb, Sep, Oct, Nov, Dec: SW: Spawning season. Most are landed in late fall and winter. ([FWC](https://sjrda.stuchalk.domains.unf.edu/files/content/sjrda_461.pdf) A)
   - Oct, Nov: ECF: The fall mullet run is on, a captain says. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
   - Jan, Feb, Mar: ECF: In the Indian River Lagoon, FWC nets had them in 47 to 52% of hauls in these months, 27 to 28% in October to November. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

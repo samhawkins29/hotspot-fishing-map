@@ -99,12 +99,15 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - In passes they school thick: small fish near the top, big fish near the bottom. ([FWC](https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf) A)
-- **Water temperature:**
-  - They follow 79°F water north in spring and south in fall. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
-- **Look for:**
+- **What to look for:**
   - Bridges, pilings, rock walls, harbors and flats. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jan, Feb, Mar: SE, KEYS: Winter home, from Fort Lauderdale to the Keys and Everglades. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
   - Apr: KEYS: Gathering in Florida Bay and the Keys. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
@@ -115,8 +118,10 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
   - Jul, Aug: NE: A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B; [Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
   - Sep: NE: Still prime, a captain says. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
   - Jun, Jul: PAN: A captain says they come through now. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
+- **Water temperature:**
+  - They follow 79°F water north in spring and south in fall. ([Luo 2020](https://doi.org/10.1111/faf.12430) A)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.8, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.9, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

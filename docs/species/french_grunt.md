@@ -106,14 +106,19 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Small crabs, shrimp, worms and clams, taken at night on sand and grass. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **What to look for:**
   - Schools under ledges and around coral by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/haemulon-flavolineatum) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Reefs at every depth: survey divers saw them on 30-51% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Inside 40 ft: survey divers saw them on 46% of dives there and under 10% past 60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

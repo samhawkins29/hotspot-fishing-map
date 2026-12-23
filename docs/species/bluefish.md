@@ -91,14 +91,19 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Ap
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Off northern Florida in winter, young ones eat mainly striped anchovy. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
   - Menhaden and other schooling fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
-- **Water temperature:** no good source found yet.
-- **Look for:** no good source found yet.
+- **What to look for:** no good source found yet.
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jan: NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
   - Feb, Mar, Dec: NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

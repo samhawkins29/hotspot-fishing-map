@@ -98,15 +98,20 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:** no good source found yet.
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
   - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Oct, Nov: BIGBEND: Peak spawning (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
   - Jan, Feb, Nov, Dec: PAN: A captain checks the sand beside wrecks 1-3 miles out. Spawning peaks in late October and November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
   - Oct, Nov: ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
   - Apr, May: ECF: In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
 

@@ -1106,11 +1106,7 @@
     "gcoos_yfg"
    ]
   },
-  "silk_snapper": {
-   "depth": [
-    "williams2024"
-   ]
-  },
+  "silk_snapper": {},
   "queen_snapper": {
    "depth": [
     "williams2024"

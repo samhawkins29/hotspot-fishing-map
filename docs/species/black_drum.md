@@ -94,12 +94,15 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - About 54-91°F. They spawn in 64-72°F water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
-- **Look for:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
   - Oyster and shell bottom. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
   - A captain drops just inside the ledge of the river channel they travel. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Feb, Mar: Peak spawning, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
   - Jan, Nov: Spawning season, in deep inshore water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
@@ -109,6 +112,8 @@ NE: peak Jan, Feb, Mar, Apr, Dec; shown 12/12 months; ECF: peak Jan, Feb, Mar, A
   - Apr: NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
   - Oct: SW: A captain catches 20-40 lb fish on cut crab. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
   - Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:**
+  - About 54-91°F. They spawn in 64-72°F water. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 

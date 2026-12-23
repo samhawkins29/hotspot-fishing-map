@@ -109,14 +109,19 @@ NE: peak none; shown 6/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 6/12 month
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:** no good source found yet.
-- **Water temperature:**
-  - Most tag signals from young sharks off Cape Canaveral came at 59-68°F. Below 59°F they moved south. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
-- **Look for:** no good source found yet.
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:** no good source found yet.
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jan, Feb, Dec: ECF: Young sharks winter in the surf off Cape Canaveral. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
   - Mar, Apr: ECF: Young sharks leave between late February and early May. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
   - Jan, Feb, Dec: SE: Grown sharks gather off southeast Florida in winter, every year. ([Kessel 2014](https://doi.org/10.3354/meps10966) A)
+- **Water temperature:**
+  - Most tag signals from young sharks off Cape Canaveral came at 59-68°F. Below 59°F they moved south. ([Reyier 2014](https://doi.org/10.1371/journal.pone.0088470) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

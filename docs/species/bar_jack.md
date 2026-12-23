@@ -106,13 +106,18 @@ NE: not shown; ECF: not shown; SE: peak none; shown 8/12 months; KEYS: peak all 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Fish and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **What to look for:**
   - Clear, shallow reef, mostly inside 72 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B; [FishBase](https://www.fishbase.org/summary/1918) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Feb, Mar, Apr, May, Jun, Jul, Aug: SE, KEYS: Spawning offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bar-jack) B)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.55, depth 0.8, structure 0.8, front 0.75, chlorophyll 0, slope 0.
 

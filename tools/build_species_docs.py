@@ -338,7 +338,7 @@ def guide_lines(sid, ctx):
     fish, names = guide["fish"].get(sid, {}), guide["sources"]
     cite = lambda e: " (" + "; ".join(f"[{names[s]['label']}]({names[s]['url']}) {names[s]['grade']}" if names[s].get("url") else f"{names[s]['label']} {names[s]['grade']}" for s in e["src"]) + ")"
     L = ["### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)", ""]
-    for part, label in [("wants", "Wants"), ("temp", "Water temperature"), ("look", "Look for"), ("year", "Where by month")]:
+    for part, label in [("why", "Why it's there"), ("wants", "What it's looking for"), ("look", "What to look for"), ("catch", "How to catch it"), ("when", "Best time"), ("bigger", "Bigger ones"), ("release", "Letting it go"), ("year", "Where by month"), ("temp", "Water temperature")]:
         rows = fish.get(part)
         if not rows:
             L.append(f"- **{label}:** no good source found yet.")

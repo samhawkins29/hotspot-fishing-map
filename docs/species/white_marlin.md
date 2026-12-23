@@ -101,16 +101,21 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 5/12 months; SE: peak no
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - About half fish and half squid. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- **Water temperature:**
-  - Tagged fish spent most of their time in 75-84°F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- **Look for:**
+- **What to look for:**
   - Deep water past 330 ft, along fronts where bait gathers. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Apr, May: ECF, SE, KEYS: Peak spawning off eastern Florida and in the Straits. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- **Water temperature:**
+  - Tagged fish spent most of their time in 75-84°F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.85, depth 0.75, structure 0, front 0.95, chlorophyll 0, slope 0.75.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.7, structure 0, front 0.95, chlorophyll 0, slope 0.7.
 
 ### What the card says (why)
 

@@ -116,15 +116,20 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Small bottom animals from the sand. They shelter on the reef by day and feed over sand at night. ([Sedberry 1985](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf) A)
-- **Water temperature:**
-  - Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Look for:**
+- **What to look for:**
   - Live bottom with sponge and coral. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Apr, May: NE, ECF: Main spawning months. Survey traps caught them on 3 sets in 4 inside 70 ft. ([Manooch 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/801/manooch.pdf) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
   - Jun, Jul, Aug, Sep: NE, ECF: Shallow reefs: 78% of trap sets inside 70 ft and 20% past 130 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Water temperature:**
+  - Survey traps caught them on 18% of sets in the coldest bottom water and 60% in the warmest. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

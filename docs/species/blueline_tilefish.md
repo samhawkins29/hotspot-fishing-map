@@ -91,16 +91,21 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Crabs, shrimp, snails, worms, urchins and small fish. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
-- **Water temperature:**
-  - Bottom water of about 59-73°F. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
-- **Look for:**
+- **What to look for:**
   - Rough bottom with ledges, boulders or rubble. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - May: Peak spawning. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
   - Apr, Jun, Jul, Aug, Sep: NE, ECF: Past 200 ft: survey traps caught them on 17% of sets there and none inside 160 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
   - all year: KEYS: A captain finds them around 650 ft, and names no season. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+- **Water temperature:**
+  - Bottom water of about 59-73°F. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.75.
 

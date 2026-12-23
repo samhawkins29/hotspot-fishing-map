@@ -90,17 +90,22 @@ NE: peak none; shown 12/12 months; ECF: peak all year; SE: peak none; shown 12/1
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Shrimp, crabs, clams, snails and worms. They feed by day. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
-- **Water temperature:**
-  - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
-- **Look for:**
+- **What to look for:**
   - Soft mud where they can dig a burrow. Avoid rock. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
   - A captain does best from about 10 am to 4 pm, with squid. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Apr, May, Jun: Peak spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/golden-tilefish) B)
   - all year: NE, ECF: In burrows at about 490-950 ft (measured off east-central Florida). ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
   - all year: SE, KEYS, SW: A captain fishes flat, soft mud at about 700 to just over 1,000 ft, and names no season. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B)
+- **Water temperature:**
+  - Cold bottom water, about 48-60°F off east-central Florida. Surface temperature does not matter. ([Able 1993](https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

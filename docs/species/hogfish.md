@@ -102,18 +102,23 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Clams, snails and crabs rooted out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **What to look for:**
   - Wide, flat hard bottom with sand beside it. Bigger fish are on deeper ledges. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
   - A captain catches them on live shrimp on a jig head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Mar, Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
   - Sep, Oct: BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
   - Oct: SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

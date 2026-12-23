@@ -92,16 +92,21 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak no
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Fish, squid and shrimp-like animals. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
-- **Water temperature:**
-  - Surface water of about 68-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
-- **Look for:**
+- **What to look for:**
   - Where warm and cold water meet, and around floating objects. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Nov, Dec: SW: Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Water temperature:**
+  - Surface water of about 68-86°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_3_SKJ_ENG.pdf) B)
 
-**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0.75, front 0.75, chlorophyll 0, slope 0.
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 
 ### What the card says (why)
 

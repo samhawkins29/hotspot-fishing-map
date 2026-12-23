@@ -47,7 +47,7 @@
   },
   "horodysky2004": {
    "grade": "D",
-   "score": 25
+   "score": 20
   },
   "braun2019": {
    "grade": "C",
@@ -67,7 +67,7 @@
   },
   "rooker2016_sailfish": {
    "grade": "C",
-   "score": 45
+   "score": 40
   },
   "utmsi_yellowfin2024": {
    "grade": "D",
@@ -87,19 +87,19 @@
   },
   "iccat_blf": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "iccat_skj": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "iccat_lta": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "iccat_kgm": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "safmc_kgm2018": {
    "grade": "C",
@@ -350,8 +350,8 @@
    "score": 75
   },
   "murchie2011": {
-   "grade": "A",
-   "score": 80
+   "grade": "B",
+   "score": 75
   },
   "um_tarpon2020": {
    "grade": "C",
@@ -391,7 +391,7 @@
   },
   "erddap_murfront": {
    "grade": "D",
-   "score": 30
+   "score": 25
   },
   "fronts_toolbox": {
    "grade": "D",
@@ -511,11 +511,11 @@
   },
   "iccatwah2021": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "sepulveda2011": {
-   "grade": "A",
-   "score": 80
+   "grade": "B",
+   "score": 75
   },
   "richardson2009": {
    "grade": "A",
@@ -531,7 +531,7 @@
   },
   "iccatwhm2013": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "lerner2013": {
    "grade": "A",
@@ -547,7 +547,7 @@
   },
   "sutherland1980": {
    "grade": "B",
-   "score": 65
+   "score": 75
   },
   "perkinson2018": {
    "grade": "A",
@@ -571,7 +571,7 @@
   },
   "heidmann2024": {
    "grade": "B",
-   "score": 70
+   "score": 65
   },
   "trejo2021": {
    "grade": "A",
@@ -619,7 +619,7 @@
   },
   "luo2019": {
    "grade": "A",
-   "score": 80
+   "score": 90
   },
   "lombardo2020": {
    "grade": "B",
@@ -650,16 +650,16 @@
    "score": 45
   },
   "nemeth2007": {
-   "grade": "A",
-   "score": 80
+   "grade": "B",
+   "score": 75
   },
   "sadovy1994": {
-   "grade": "C",
-   "score": 40
+   "grade": "D",
+   "score": 35
   },
   "heemstra1993": {
    "grade": "D",
-   "score": 35
+   "score": 30
   },
   "gcoos_yfg": {
    "grade": "B",
@@ -667,15 +667,15 @@
   },
   "schaerer2012": {
    "grade": "C",
-   "score": 45
+   "score": 40
   },
   "williams2024": {
-   "grade": "A",
-   "score": 80
+   "grade": "B",
+   "score": 75
   },
   "allen1985": {
    "grade": "D",
-   "score": 35
+   "score": 30
   },
   "burton2016": {
    "grade": "A",
@@ -683,11 +683,11 @@
   },
   "rivera2019": {
    "grade": "B",
-   "score": 70
+   "score": 65
   },
   "randall1967": {
-   "grade": "C",
-   "score": 40
+   "grade": "B",
+   "score": 65
   },
   "scdnr_spade": {
    "grade": "B",
@@ -695,7 +695,7 @@
   },
   "smithvaniz2002": {
    "grade": "D",
-   "score": 25
+   "score": 20
   },
   "fwc_brf": {
    "grade": "D",
@@ -715,7 +715,7 @@
   },
   "musyl2003": {
    "grade": "B",
-   "score": 70
+   "score": 75
   },
   "drymon2010": {
    "grade": "A",
@@ -742,8 +742,8 @@
    "score": 55
   },
   "guttridge2017": {
-   "grade": "B",
-   "score": 70
+   "grade": "A",
+   "score": 85
   },
   "fwc2025carolina": {
    "grade": "C",
@@ -806,8 +806,8 @@
    "score": 55
   },
   "lam2016": {
-   "grade": "A",
-   "score": 80
+   "grade": "B",
+   "score": 75
   },
   "asmfc_spm2018": {
    "grade": "C",
@@ -831,7 +831,7 @@
   },
   "sanchez2017": {
    "grade": "C",
-   "score": 45
+   "score": 40
   },
   "sanchez2016_gcfi": {
    "grade": "B",
@@ -851,7 +851,7 @@
   },
   "guttridge2025": {
    "grade": "C",
-   "score": 45
+   "score": 40
   },
   "usgs_ofr2026_1012": {
    "grade": "C",
@@ -1227,7 +1227,7 @@
   },
   "billfishreview2015": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "teo_block2010": {
    "grade": "A",
@@ -1239,7 +1239,7 @@
   },
   "druon2016": {
    "grade": "F",
-   "score": 15
+   "score": 10
   },
   "harris2004bt": {
    "grade": "C",
@@ -1251,7 +1251,7 @@
   },
   "danylchuk2011": {
    "grade": "F",
-   "score": 15
+   "score": 10
   },
   "kroetz2015": {
    "grade": "C",
@@ -1274,8 +1274,8 @@
    "score": 30
   },
   "heyman2005": {
-   "grade": "C",
-   "score": 40
+   "grade": "D",
+   "score": 35
   },
   "morley2021": {
    "grade": "A",
@@ -1451,7 +1451,7 @@
   },
   "oxenford2003": {
    "grade": "B",
-   "score": 65
+   "score": 60
   },
   "brownpeterson2000": {
    "grade": "B",
@@ -1459,19 +1459,19 @@
   },
   "cordes2003": {
    "grade": "C",
-   "score": 45
+   "score": 40
   },
   "horodysky2007": {
    "grade": "B",
-   "score": 70
+   "score": 65
   },
   "hoolihan2012": {
    "grade": "B",
-   "score": 65
+   "score": 60
   },
   "satoh2004": {
    "grade": "B",
-   "score": 65
+   "score": 60
   },
   "sedar85": {
    "grade": "D",
@@ -1539,7 +1539,7 @@
   },
   "brule2023": {
    "grade": "B",
-   "score": 75
+   "score": 70
   },
   "flmnh": {
    "grade": "B",
@@ -1624,6 +1624,43 @@
   "fwc_irl_nets": {
    "grade": "A",
    "score": 100
+  },
+  "gulf_trawl": {
+   "grade": "A",
+   "score": 100
+  }
+ },
+ "matches": {
+  "heidmann2024 / mutton_snapper": {
+   "bottom_temp_f": "yes",
+   "depth_ft": "yes",
+   "bottom": "yes",
+   "season": "yes"
+  },
+  "lam2016 / sailfish": {
+   "surface_temp_f": "part",
+   "currents": "yes"
+  },
+  "murchie2011 / bonefish": {
+   "surface_temp_f": "no",
+   "depth_ft": "yes"
+  },
+  "musyl2003 / bigeye_tuna": {
+   "surface_temp_f": "yes",
+   "depth_ft": "no"
+  },
+  "nemeth2007 / red_hind": {
+   "surface_temp_f": "part",
+   "depth_ft": "yes",
+   "bottom": "yes"
+  },
+  "sepulveda2011 / wahoo": {
+   "surface_temp_f": "yes",
+   "bottom": "part"
+  },
+  "williams2024 / queen_snapper": {
+   "depth_ft": "yes",
+   "bottom": "part"
   }
  },
  "trust": {
@@ -1636,15 +1673,15 @@
    "slope": 0.7
   },
   "wahoo": {
-   "sst": 0.95,
+   "sst": 0.96,
    "depth": 0,
-   "structure": 0.85,
+   "structure": 0.91,
    "front": 0.9,
    "chlorophyll": 0,
-   "slope": 0.8
+   "slope": 0.75
   },
   "sailfish": {
-   "sst": 0.8,
+   "sst": 0.86,
    "depth": 0,
    "structure": 0,
    "front": 1.0,
@@ -1660,12 +1697,12 @@
    "slope": 0.8
   },
   "white_marlin": {
-   "sst": 0.85,
-   "depth": 0.75,
+   "sst": 0.7,
+   "depth": 0.7,
    "structure": 0,
    "front": 0.95,
    "chlorophyll": 0,
-   "slope": 0.75
+   "slope": 0.7
   },
   "swordfish": {
    "sst": 0.95,
@@ -1684,7 +1721,7 @@
    "slope": 0.9
   },
   "blackfin_tuna": {
-   "sst": 0.75,
+   "sst": 0.7,
    "depth": 0,
    "structure": 0,
    "front": 0.95,
@@ -1692,10 +1729,10 @@
    "slope": 0
   },
   "skipjack_tuna": {
-   "sst": 0.75,
+   "sst": 0.7,
    "depth": 0,
-   "structure": 0.75,
-   "front": 0.75,
+   "structure": 0.7,
+   "front": 0.7,
    "chlorophyll": 0,
    "slope": 0
   },
@@ -1772,10 +1809,10 @@
    "slope": 0
   },
   "little_tunny": {
-   "sst": 0.75,
+   "sst": 0.7,
    "depth": 0.4,
-   "structure": 0.75,
-   "front": 0.75,
+   "structure": 0.7,
+   "front": 0.7,
    "chlorophyll": 0,
    "slope": 0
   },
@@ -1828,7 +1865,7 @@
    "slope": 0
   },
   "mutton_snapper": {
-   "sst": 0.7,
+   "sst": 0.8,
    "depth": 1.0,
    "structure": 0.7,
    "front": 0,
@@ -2007,15 +2044,15 @@
    "sst": 0.95,
    "depth": 0.8,
    "structure": 0.8,
-   "front": 0.8,
+   "front": 0.9,
    "chlorophyll": 0,
    "slope": 0
   },
   "bonefish": {
-   "sst": 0.85,
-   "depth": 0.85,
+   "sst": 0.75,
+   "depth": 0.88,
    "structure": 0,
-   "front": 0.85,
+   "front": 0.75,
    "chlorophyll": 0,
    "slope": 0
   },
@@ -2108,10 +2145,10 @@
    "slope": 0
   },
   "red_hind": {
-   "sst": 0.8,
+   "sst": 0.87,
    "depth": 1.0,
-   "structure": 0.8,
-   "front": 0.8,
+   "structure": 0.87,
+   "front": 0.87,
    "chlorophyll": 0,
    "slope": 0
   },
@@ -2133,7 +2170,7 @@
   },
   "silk_snapper": {
    "sst": 0,
-   "depth": 0.8,
+   "depth": 0,
    "structure": 0,
    "front": 0,
    "chlorophyll": 0,
@@ -2141,8 +2178,8 @@
   },
   "queen_snapper": {
    "sst": 0,
-   "depth": 0.8,
-   "structure": 0.8,
+   "depth": 0.86,
+   "structure": 0.86,
    "front": 0,
    "chlorophyll": 0,
    "slope": 0
@@ -2196,7 +2233,7 @@
    "slope": 0
   },
   "bigeye_tuna": {
-   "sst": 0.7,
+   "sst": 0.83,
    "depth": 0,
    "structure": 0,
    "front": 0,

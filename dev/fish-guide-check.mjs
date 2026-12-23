@@ -14,7 +14,8 @@ const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS
 const lines = Object.entries(guide.fish).flatMap(([id, f]) => Object.entries(f).flatMap(([part, list]) => list.map((e) => ({ id, part, ...e }))));
 
 check('every fish in the rules has an entry, and no extras', [...ids.filter((i) => !guide.fish[i]), ...Object.keys(guide.fish).filter((i) => !ids.includes(i))]);
-check('parts are wants, temp, look, year', lines.filter((l) => !['wants', 'temp', 'look', 'year'].includes(l.part)).map((l) => l.id + ' ' + l.part));
+const PARTS = ['why', 'wants', 'look', 'catch', 'when', 'bigger', 'release', 'year', 'temp'];
+check('parts are ' + PARTS.join(', '), lines.filter((l) => !PARTS.includes(l.part)).map((l) => l.id + ' ' + l.part));
 check('every line has text and a source', lines.filter((l) => !l.text || !l.src?.length).map((l) => l.id + ': ' + l.text));
 check('every source is graded C or better', lines.flatMap((l) => l.src.filter((s) => (s.startsWith('tip:') ? !tipGrades[s.slice(4)]?.use : !(grades.sources[s]?.score >= 40))).map((s) => l.id + ' ' + s)));
 check('month lines name real months and regions', lines.filter((l) => (l.part === 'year' && !(l.months?.length && l.months.every((m) => m >= 1 && m <= 12))) || (l.regions && !(l.regions.length && l.regions.every((r) => regions.includes(r))))).map((l) => l.id + ': ' + l.text));

@@ -101,16 +101,21 @@ NE: peak none; shown 6/12 months; ECF: peak none; shown 10/12 months; SE: peak a
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
-- **Water temperature:**
-  - Hard cold snaps and red tide kill them. No exact temperature is known. ([FWC](https://www.myfwc.com/Goliath) A)
-- **Look for:**
+- **What to look for:**
   - Tall wrecks, towers, bridges and high ledges. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Aug, Sep, Oct: SE, SW: Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A)
   - Jul, Aug, Sep: NE, ECF: Many leave now for spawning wrecks near Jupiter and come back later. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
   - Jan, Feb, Mar, Apr, May, Jun, Nov, Dec: NE, ECF: Staying put. More than 9 in 10 tag signals came from the same place. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+- **Water temperature:**
+  - Hard cold snaps and red tide kill them. No exact temperature is known. ([FWC](https://www.myfwc.com/Goliath) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
 

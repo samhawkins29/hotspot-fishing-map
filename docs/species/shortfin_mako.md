@@ -106,13 +106,18 @@ NE: peak none; shown 3/12 months; ECF: peak none; shown 4/12 months; SE: peak no
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Bluefish, tunas, swordfish and squid. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
-- **Water temperature:**
-  - Gulf tags: about 70-75°F water in winter and spring, 82-84°F in summer. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
-- **Look for:** no good source found yet.
+- **What to look for:** no good source found yet.
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Aug, Sep: SW, BIGBEND, PAN: Grown males leave the Gulf in late summer and come back in late fall. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
+- **Water temperature:**
+  - Gulf tags: about 70-75°F water in winter and spring, 82-84°F in summer. ([Gibson 2021](https://doi.org/10.3389/fmars.2021.623104) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -182,7 +182,7 @@
     },
     "mutton_snapper": {
       "wants": [
-        {"text": "Crabs, fish and snails.", "src": ["randall1967"]}
+        {"text": "Crabs and fish, then snails (Caribbean study).", "src": ["randall1967"]}
       ],
       "temp": [
         {"text": "A Virgin Islands spawning site was 83-84°F. No cold limit is known.", "src": ["heidmann2024"]}
@@ -233,7 +233,7 @@
     },
     "cubera_snapper": {
       "wants": [
-        {"text": "Large reef fish and crabs.", "src": ["randall1967"]}
+        {"text": "Fish: nothing else was in the 11 stomachs looked at (Caribbean study).", "src": ["randall1967"]}
       ],
       "look": [
         {"text": "Coral and rocky reef offshore for grown fish.", "src": ["gcoos_cubera"]}
@@ -380,7 +380,7 @@
     },
     "yellowfin_grouper": {
       "wants": [
-        {"text": "Almost all reef fish.", "src": ["randall1967"]}
+        {"text": "Almost all fish, a little squid (Caribbean study).", "src": ["randall1967"]}
       ],
       "look": [
         {"text": "Coral reef and the shelf edge. Spawning groups form in 16-165 ft.", "src": ["gcoos_yfg"]}
@@ -388,7 +388,7 @@
     },
     "red_hind": {
       "wants": [
-        {"text": "Crabs, small fish and mantis shrimp.", "src": ["randall1967"]}
+        {"text": "Crabs, small fish, mantis shrimp and shrimp (Caribbean study).", "src": ["randall1967"]}
       ],
       "temp": [
         {"text": "In the Virgin Islands they spawn as water cools to about 79-81°F.", "src": ["nemeth2007"]}
@@ -402,7 +402,7 @@
     },
     "rock_hind": {
       "wants": [
-        {"text": "Crabs, about two thirds of what they eat.", "src": ["randall1967"]}
+        {"text": "Crabs, about two thirds of what they eat, then fish (Caribbean study).", "src": ["randall1967"]}
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Deeper reef: survey divers saw them on 12% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]},
@@ -423,7 +423,7 @@
     },
     "queen_triggerfish": {
       "wants": [
-        {"text": "Mostly sea urchins, then crabs.", "src": ["randall1967"]}
+        {"text": "Mostly sea urchins, then crabs (Caribbean study).", "src": ["randall1967"]}
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef: survey divers saw them on 11% of dives past 80 ft and 1% inside 40 ft.", "src": ["ncrmp"]},
@@ -432,7 +432,7 @@
     },
     "white_grunt": {
       "wants": [
-        {"text": "Crabs, worms, snails and brittle stars.", "src": ["randall1967"]}
+        {"text": "Crabs and worms, then sea urchins and snails (Caribbean study).", "src": ["randall1967"]}
       ],
       "look": [
         {"text": "Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft.", "src": ["stallings2016"]}
@@ -1425,7 +1425,7 @@
     "gsmfc_kgm": {"label": "GSMFC", "url": "https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf", "grade": "B"},
     "gsmfc_scamp": {"label": "GSMFC", "url": "https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf", "grade": "B"},
     "gsmfc_spm": {"label": "GSMFC", "url": "https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf", "grade": "B"},
-    "guttridge2017": {"label": "Guttridge 2017", "url": "https://doi.org/10.3389/fmars.2017.00003", "grade": "B"},
+    "guttridge2017": {"label": "Guttridge 2017", "url": "https://doi.org/10.3389/fmars.2017.00003", "grade": "A"},
     "hare2012": {"label": "Hare 2012", "url": "https://doi.org/10.1371/journal.pone.0052294", "grade": "A"},
     "heidmann2024": {"label": "Heidmann 2024", "url": "https://int-res.com/articles/meps_oa/m739p207.pdf", "grade": "B"},
     "herbig2014": {"label": "Herbig 2014", "url": "https://etd.auburn.edu/handle/10415/4155", "grade": "A"},
@@ -1446,7 +1446,7 @@
     "kimball2004": {"label": "Kimball 2004", "url": "https://doi.org/10.3354/meps283269", "grade": "A"},
     "koenig2017": {"label": "Koenig 2017", "url": "https://doi.org/10.5343/bms.2016.1013", "grade": "A"},
     "kraus2011": {"label": "Kraus 2011", "url": "https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf", "grade": "A"},
-    "lam2016": {"label": "Lam 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301", "grade": "A"},
+    "lam2016": {"label": "Lam 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301", "grade": "B"},
     "lasg_seacatfish": {"label": "Louisiana Sea Grant", "url": "https://www.laseagrant.org/fisheries/sea-catfish/", "grade": "B"},
     "ldwf_gafftop": {"label": "Louisiana Wildlife and Fisheries", "url": "https://www.wlf.louisiana.gov/species/detail/85", "grade": "B"},
     "lerner2013": {"label": "Lerner 2013", "url": "https://doi.org/10.1080/00028487.2012.720629", "grade": "A"},
@@ -1459,12 +1459,12 @@
     "marmap2007_gaj": {"label": "MARMAP 2007", "url": "https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states", "grade": "A"},
     "matheson1986": {"label": "Matheson 1986", "grade": "A"},
     "muhling2011": {"label": "Muhling 2011", "url": "https://doi.org/10.5343/bms.2010.1101", "grade": "A"},
-    "murchie2011": {"label": "Murchie 2011", "url": "https://goldberglab.wisc.edu/pdf/P072.pdf", "grade": "A"},
-    "musyl2003": {"label": "Musyl 2003", "grade": "B"},
+    "murchie2011": {"label": "Murchie 2011", "url": "https://goldberglab.wisc.edu/pdf/P072.pdf", "grade": "B"},
+    "musyl2003": {"label": "Musyl 2003", "url": "https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf", "grade": "B"},
     "naughton1985": {"label": "Naughton 1985", "url": "https://repository.library.noaa.gov/view/noaa/9139", "grade": "A"},
     "ncdmf_flounder_tags2024": {"label": "White 2020", "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open", "grade": "B"},
     "ncrmp": {"label": "Diver counts 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida", "grade": "A"},
-    "nemeth2007": {"label": "Nemeth 2007", "url": "https://doi.org/10.1007/s10641-006-9161-x", "grade": "A"},
+    "nemeth2007": {"label": "Nemeth 2007", "url": "https://doi.org/10.1007/s10641-006-9161-x", "grade": "B"},
     "noaa_amberjack": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/greater-amberjack", "grade": "B"},
     "noaa_blackgrouper": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/black-grouper", "grade": "B"},
     "noaa_bluelinetile": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/blueline-tilefish", "grade": "B"},
@@ -1481,7 +1481,7 @@
     "perkinson2019": {"label": "Perkinson 2019", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf", "grade": "A"},
     "piraino2011": {"label": "Piraino 2011", "url": "https://etd.auburn.edu/handle/10415/2840", "grade": "B"},
     "poland2014": {"label": "Poland 2014", "grade": "B"},
-    "randall1967": {"label": "Randall 1967", "grade": "C"},
+    "randall1967": {"label": "Randall 1967", "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf", "grade": "B"},
     "reyier2014": {"label": "Reyier 2014", "url": "https://doi.org/10.1371/journal.pone.0088470", "grade": "A"},
     "richardson2009": {"label": "Richardson 2009", "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x", "grade": "A"},
     "rider2021": {"label": "Rider 2021", "url": "https://doi.org/10.1007/s10452-021-09845-6", "grade": "A"},
@@ -1497,7 +1497,7 @@
     "sedberry1985": {"label": "Sedberry 1985", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf", "grade": "A"},
     "sedberry1993": {"label": "Sedberry 1993", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf", "grade": "A"},
     "sedberry2006": {"label": "Sedberry 2006", "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/", "grade": "A"},
-    "sepulveda2011": {"label": "Sepulveda 2011", "url": "https://doi.org/10.1007/s00227-010-1618-y", "grade": "A"},
+    "sepulveda2011": {"label": "Sepulveda 2011", "url": "https://doi.org/10.1007/s00227-010-1618-y", "grade": "B"},
     "serfs": {"label": "Trap survey 2016-2022", "url": "https://gis.myfwc.com/hosting/rest/services/SEAMAP", "grade": "A"},
     "simpfendorfer2005": {"label": "Simpfendorfer 2005", "url": "https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf", "grade": "A"},
     "spanik2021": {"label": "Spanik 2021", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf", "grade": "A"},
@@ -1638,6 +1638,6 @@
     "vecchio2025": {"label": "Vecchio 2025", "url": "https://doi.org/10.3390/fishes10020053", "grade": "A"},
     "wall2014": {"label": "Wall 2014", "url": "https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/", "grade": "A"},
     "waltz1982": {"label": "Waltz 1982", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf", "grade": "A"},
-    "williams2024": {"label": "Williams 2024", "url": "https://doi.org/10.3389/fmars.2024.1409336", "grade": "A"}
+    "williams2024": {"label": "Williams 2024", "url": "https://doi.org/10.3389/fmars.2024.1409336", "grade": "B"}
   }
 }

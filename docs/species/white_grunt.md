@@ -109,15 +109,20 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
-  - Crabs, worms, snails and brittle stars. (Randall 1967 C)
-- **Water temperature:** no good source found yet.
-- **Look for:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Crabs and worms, then sea urchins and snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- **What to look for:**
   - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Apr, May: SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
   - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

@@ -121,19 +121,24 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
 
 ### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
 
-- **Wants:**
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
   - Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A)
-- **Water temperature:**
-  - Survey traps off east Florida caught them on 8% of sets below 64°F on the bottom, 22% at 64-68°F and about 40% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - When cold bottom water moved in, tagged fish rose about 11 ft off the bottom. Fish higher then. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
-- **Look for:**
+- **What to look for:**
   - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
   - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jul: NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
   - Apr, May, Jun, Aug, Sep: NE, ECF: Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
   - Oct: PAN: A captain finds them in about 50 ft near the beach, and again past 100 ft. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
   - Jun, Jul, Aug: SW: A captain finds them from about 120 ft, with bigger ones deeper. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- **Water temperature:**
+  - Survey traps off east Florida caught them on 8% of sets below 64°F on the bottom, 22% at 64-68°F and about 40% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - When cold bottom water moved in, tagged fish rose about 11 ft off the bottom. Fish higher then. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 1.0, front 0.9, chlorophyll 0, slope 0.
 
