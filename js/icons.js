@@ -41,6 +41,7 @@ const P = {
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   wave: '<path d="M2 16c2.5 0 3.5-3 6-3s3.5 3 6 3 3.5-3 6-3M2 10c2.5 0 3.5-3 6-3s3.5 3 6 3 3.5-3 6-3"/>',
   thermo: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.5"/><path d="M3.5 4v5.5H9"/><path d="M4 13a8 8 0 0 0 14.3 4l2.2-2.5"/><path d="M20.5 20v-5.5H15"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',
   checklist: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h2.5M14 15.5h2.5"/>',

@@ -20,6 +20,7 @@ import { loadModInputs } from './modifiers.js';
 import { initCobiaRun } from './cobia-run.js';
 import { showSafetyNote } from './safety.js';
 import { initBasemap, BASEMAP_CHOICES } from './basemap.js';
+import { refreshBtnHTML, clockText, initStamps } from './refresh.js';
 import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
@@ -380,8 +381,10 @@ map.on('load', async () => {
   sat = initSatellite(map, {
     beforeLayerId: 'contours-casing',
     onChange: (why) => { if (why === 'refresh') satSeen = null; hotspots?.refresh?.(); inshore?.refresh?.(); cobiaRun?.refresh(); if (why === 'init' || why === 'refresh') offline?.warm(); },
+    refreshAll, onChecked: () => { if (!$('#maps-menu').hidden) renderMapsMenu(); },
     onGaps: (on) => panel?.updateItem('filled', { on }), // the switch in the top label and the row in Layers agree
   });
+  initStamps(() => sat.inputAge());
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
   gpx = initGPX(map, {});
@@ -460,7 +463,7 @@ map.on('load', async () => {
         const names = ids.filter((id) => closedToKeep(id, sa.region, sa.month)).map((id) => hotspots.speciesName?.(id) || id);
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
-      hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point',
+      hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
         showInfo({ lon, lat });
@@ -474,6 +477,28 @@ map.on('load', async () => {
   }
 });
 
+// Every refresh button ends here: ask the site for newer satellite data, reload what is drawn from it, and
+// score the hot spots again (the trolling line and Top spots follow the scores). With nothing newer, or no
+// signal, it still recalculates from the data on hand. Taps while one is running share it.
+let refreshing = null;
+function refreshAll() {
+  refreshing ||= (async () => {
+    const how = (await sat?.refresh()) || 'fail'; // 'new' | 'same' | 'fail'
+    const m = sat?.manifest;
+    if (m) {
+      satSeen = m.generated;
+      // not forced when nothing is new: that only reloads a file that failed to load earlier
+      await Promise.all([breaks?.refresh(m, how === 'new'), gulfStream?.refresh(m, how === 'new')]);
+      route?.refreshSST();
+    }
+    await Promise.all([hotspots?.refresh?.(), inshore?.refresh?.()]);
+    cobiaRun?.refresh();
+    if (basemap?.mode === 'today') await basemap.set('today'); // a newer day's photo, once NASA has it
+    return { how, age: sat?.inputAge() || '' };
+  })().finally(() => { refreshing = null; });
+  return refreshing;
+}
+
 // Trolling breaks (steep SST edges) and the automatic trolling route
 function initBreaksAndRoute() {
   breaks = initBreaks(map, { beforeLayerId: 'tap-point' });
@@ -486,6 +511,7 @@ function initBreaksAndRoute() {
     getMyPosition: () => myPosition,
     getSST: async () => (await sat.getHotspotInputs()).sst?.grid || null,
     onState: () => syncQuick(),
+    refreshData: refreshAll,
     onShareLink: (plan) => onWater?.share.shareRoute(plan.points, `Trolling route ${plan.totalNm.toFixed(1)} nm`),
   });
   route.renderCard($('#route-card'));
@@ -593,6 +619,12 @@ const MAP_HELP = {
 const MAP_ICONS = { chart: '⚓', photo: '🛰', today: '☁' };
 // Layers that belong with the base map (land context) show in the Maps menu instead of Layers.
 const MAPS_MENU_LAYERS = ['land'];
+let mapsRefreshing = false;
+async function refreshFromMaps() {
+  mapsRefreshing = true; renderMapsMenu();
+  try { await refreshAll(); } catch (e) { console.warn('refresh', e); }
+  mapsRefreshing = false; renderMapsMenu();
+}
 function renderMapsMenu() {
   const mode = basemap?.mode || settings.basemap.mode;
   $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
@@ -607,6 +639,9 @@ function renderMapsMenu() {
     const l = LAYERS.find((x) => x.id === id);
     if (l) extra.push(`<button type="button" class="tm-item" data-layer="${esc(l.id)}" aria-pressed="${!!l.on}"><span class="tm-ico">🛣</span>${esc(l.label)}</button>`);
   }
+  const at = sat?.checkedAt, times = sat?.timesText() || '';
+  extra.push(`<div class="tm-refresh"><span class="tm-txt" role="status">${mapsRefreshing ? 'Checking for newer satellite data…' : at ? `Last refreshed ${esc(clockText(at))}` : 'Not refreshed yet'}` +
+    `${times ? times.split('   |   ').map((t) => `<small>${esc(t)}</small>`).join('') : ''}</span>${refreshBtnHTML({ attrs: 'id="maps-refresh"', tip: 'Refresh the map', busy: mapsRefreshing })}</div>`);
   $('#maps-extra').innerHTML = extra.join('');
   $('#maps-hint').textContent = navigator.onLine === false
     ? 'Offline: the NOAA chart shows where you looked or downloaded (Tools > Download this area). Photo maps need internet.'
@@ -617,7 +652,8 @@ window.addEventListener('offline', renderMapsMenu);
 $('#maps-menu').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.map) setBasemap(b.dataset.map);
+  if (b.id === 'maps-refresh') refreshFromMaps();
+  else if (b.dataset.map) setBasemap(b.dataset.map);
   else if (b.dataset.layer) {
     const l = LAYERS.find((x) => x.id === b.dataset.layer);
     if (!l) return;

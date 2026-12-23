@@ -28,7 +28,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 
 ## Step 3: fishing layers and tools
 
-- Sea surface temperature: Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a Refresh button when the picture is 3 h old or more
+- Sea surface temperature: Latest (GOES-19 hourly composite), Single pass (ACSPO daily) and Cloud-free blend, past 7 days, °F legend with auto range and an "Adjust colors" fold, on-screen water temp label that folds to a small button (always showing the picture's age), opens when tapped and folds with X, with a refresh button and the time it was last refreshed
 - Chlorophyll (NOAA-21 VIIRS, Sentinel-3A backup), same date chips
 - Cloud gaps filled from the newest older clear reading, with a per-spot age and an optional "Cloud gaps and how old they are" layer (gray over cloudy water, darker = older, age written on each patch; also a switch in the water temp label)
 - The app checks for newer data every time it opens or comes back online

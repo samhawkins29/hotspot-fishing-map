@@ -105,6 +105,6 @@ A saved copy looks exactly like "nothing new", so the check for newer data never
 asks with `cache: 'no-store'`, which `sw.js` sends straight to the network. It downloads the whole new set, then saves it and
 switches the map, so a dropped signal leaves the old picture with its own age. It runs on open, on wake, when signal
 returns, and every 10 minutes; after a miss it retries at 15 s, 45 s, 2 min and 5 min. The **Refresh** button on the water
-temp label shows when the hourly picture is 3 h old or more and runs the same check. If a new list is ever paired with an
+temp label is always there and runs the same check, then recalculates (docs/ROUTE.md). If a new list is ever paired with an
 older saved picture on opening, the label keeps the old picture's own time (matched by `Last-Modified`).
 Test: `node dev/freshness-check.mjs`.

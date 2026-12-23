@@ -75,7 +75,7 @@ store/     Play store icon, files for the samhawkins29.github.io repo (Android a
 js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud gaps and their age), hotspots.js + hotspot-engine.js + hotspot-worker.js, survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), tidetable.js + solunar.js (Tools > Tides and solunar)
 css/       app.css, panel.css, route.css, satellite.css, tides.css
 data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell), reef-fill.json (built, mapped reef points for scoring), old-grounds.json (built, 1963 grounds layer), food-web.json (hand-kept), inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
@@ -108,7 +108,7 @@ node dev/toggle-check.mjs                       # turning a tool or map view off
 node dev/offline-check.mjs                      # every data file saved for offline, area download tile addresses
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
 node dev/rig-premium-check.mjs                  # premium version of every rig: brands make the size, matched ratings, titanium knots, wording
-node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, Refresh button (Playwright)
+node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu (Playwright)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)

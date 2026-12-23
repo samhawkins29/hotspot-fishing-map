@@ -12,7 +12,7 @@
 //   Top spots + route card: useful together (pick a spot, see the line), so both stay open when they fit
 //   side by side; when they would overlap (phone, upright tablet), opening one folds the other.
 //   Water temp box (the opened label at the top): folds back to its button when a card or sheet would cover it;
-//   opening it closes a tap card it would sit on.
+//   opening it closes a tap card it would sit on, and folds Top spots where they overlap (phone).
 //
 // initCards({ map, topSpots: () => api, route: () => api, satLabel: () => api, closeSheetsExcept(id), closeTap() })
 
@@ -181,10 +181,11 @@ export function initCards(opts) {
     }).observe(el(TAP));
   }
 
+  document.addEventListener('cardclose', restore); // X on the water temp box: Top spots opens again if the box folded it
   // You opened Top spots or the route card yourself
   document.addEventListener('cardopen', (e) => {
     const id = e.detail?.id;
-    if (id === 'sat-badge') { if (onSatBox(TAP)) closeTap(); return; }
+    if (id === 'sat-badge') { if (onSatBox(TAP)) closeTap(); if (onSatBox('top-card')) fold('top'); return; }
     folded.delete(id === 'top-card' ? 'top' : 'route');
     if (visible(TAP)) closeTap();
     requestAnimationFrame(() => separate(id));

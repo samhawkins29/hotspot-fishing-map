@@ -1,4 +1,4 @@
-// New satellite data reaches an app that is already open: node dev/freshness-check.mjs [--root dir] [--shots dir]
+// New satellite data reaches an app that is already open: node dev/freshness-check.mjs [--root dir] [--shots dir] [--part label|buttons]
 // Serves the app with made-up satellite data whose "site" can publish an update, go slow (weak signal)
 // or drop out, and checks what the label at the top of the map says. Needs Playwright.
 import http from 'node:http';
@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
-const ROOT = arg('--root', '.'), SHOTS = arg('--shots', '');
+const ROOT = arg('--root', '.'), SHOTS = arg('--shots', ''), PART = arg('--part', ''); // --part label (1-5) or buttons (6)
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -75,6 +75,7 @@ const refresh = (page) => page.locator('.sat-badge-refresh');
 const wake = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, `${n}.png`) }); };
 
+if (PART !== 'buttons') {
 // 1. The Dec 22 2026 case: old picture saved, weak signal when the tablet wakes, then signal is fine.
 publish({ built: 23.5 * H, ageH: 25, f: 60 });
 const a = await open();
@@ -88,16 +89,14 @@ await wake(a.page);
 await wait(4500);
 mode = 'good';
 ok(/ 2 h old/.test(await until(a.page, / 2 h old/, 30000)), 'weak signal on waking: the new picture still arrives within 30 s');
-ok(!(await refresh(a.page).count()), 'Refresh is gone once the picture is fresh');
+ok(await refresh(a.page).isVisible(), 'Refresh stays on the label with a fresh picture');
 ok(await temp(a.page) === 70, 'the new picture is saved for offline');
 await shot(a.page, 'fresh');
 
 // 2. The button's answers
-if (await refresh(a.page).count() === 0) {
-  publish({ built: 60000, ageH: 7, f: 71 });
-  await wake(a.page);
-  await until(a.page, / 7 h old/, 15000);
-}
+publish({ built: 60000, ageH: 7, f: 71 });
+await wake(a.page);
+await until(a.page, / 7 h old/, 15000);
 if (await refresh(a.page).count()) {
   await refresh(a.page).click(TAP);
   ok(/Nothing newer yet/.test(await until(a.page, /Nothing newer/, 10000)), 'tap with nothing newer says so');
@@ -150,6 +149,71 @@ const s5 = await until(b.page, /SST \d+ h/, 30000);
 ok(/SST 8 h/.test(s5), `a leftover picture is not passed off as the new one (label "${s5}")`);
 stuck = null;
 ok(/SST 1 h/.test(await until(b.page, /SST 1 h/, 40000)) && await temp(b.page) === 77, 'and it is replaced once signal allows');
+await b.ctx.close();
+}
+
+if (PART !== 'label') {
+// 6. Refresh buttons on the trolling route card, Top spots and the Maps menu: new data is picked up, the scores
+// and the line are worked out again, and each says so. Icon only: no words on the button.
+publish({ built: 2 * H, ageH: 4, f: 75 });
+const c = await open();
+await until(c.page, /4 h old/, 30000);
+await c.page.waitForFunction(() => window.hotspot.getHotspots?.(), null, { timeout: 60000 });
+await c.page.evaluate(() => { window.hotspot.map.jumpTo({ center: [-80.4, 30.2], zoom: 8.2 }); return window.hotspot.getHotspots().setSelected(['wahoo']); });
+await c.page.waitForFunction(() => window.hotspot.route.plan?.stops > 1, null, { timeout: 60000 });
+const text = (sel) => c.page.locator(sel).innerText();
+const textUntil = async (sel, re, ms = 20000) => { const t = Date.now(); let s = ''; while (Date.now() - t < ms) { s = await text(sel); if (re.test(s)) return s; await wait(100); } return `(timed out) ${s}`; };
+const best = () => c.page.evaluate(() => window.hotspot.getHotspots().scoreGrid().score.reduce((a, v) => Math.max(a, v), 0));
+ok(/^Updated .*temps 4 h old/.test(await textUntil('#route-card .rt-upd', /4 h old/)), 'route card says when it was worked out and how old the temps are');
+ok(/temps 4 h old/.test(await textUntil('#top-card .ts-upd', /4 h old/)), 'Top spots says the same');
+await wait(1500); // the line redraws once more when the scores settle
+for (const sel of ['#route-card .refresh-btn', '#top-card .refresh-btn', '#sat-badge .refresh-btn']) {
+  const q = await c.page.locator(sel).evaluate((e) => ({ t: e.textContent.trim(), tip: e.title, w: e.offsetWidth, h: e.offsetHeight }));
+  ok(!q.t && /^Refresh/.test(q.tip) && q.w >= 44 && q.h >= 44, `${sel}: icon only, tooltip "${q.tip}", ${q.w}x${q.h}`);
+}
+await shot(c.page, 'cards');
+await c.page.locator('#route-card .refresh-btn').click(TAP);
+ok(/No newer satellite data yet, water temps 4 h old/.test(await textUntil('#route-card .rt-upd', /^Recalculated/)), 'route: nothing newer says so');
+await shot(c.page, 'route-same');
+const before = await best();
+publish({ built: 0, ageH: 1, f: 60 });
+site.published = Date.now() + 1000;
+await c.page.locator('#route-card .refresh-btn').click(TAP);
+ok(/water temps 1 h old/.test(await textUntil('#route-card .rt-upd', /^New satellite data/)), 'route: newer data is picked up');
+const after = await best();
+ok(after < before, `route: hot spots were scored again on the new water (75 F best ${before}, 60 F best ${after})`);
+publish({ built: 0, ageH: 1, f: 75 });
+site.files['manifest.json'] = site.files['manifest.json'].replace(/"generated":"[^"]+"/, `"generated":"${iso(Date.now() + 5000)}"`);
+site.published = Date.now() + 10000;
+await c.page.locator('#top-card .refresh-btn').click(TAP);
+ok(/water temps 1 h old/.test(await textUntil('#top-card .ts-upd', /^New satellite data/)) && await best() === before, 'Top spots: newer data is picked up and scored');
+ok(await c.page.waitForFunction(() => window.hotspot.route.plan?.stops > 1, null, { timeout: 10000 }).then(() => true, () => false), 'and the trolling line follows');
+// moved map: one tap brings both to the view on screen
+await c.page.evaluate(() => window.hotspot.map.jumpTo({ center: [-79.9, 28.6], zoom: 8.2 }));
+await wait(600);
+await c.page.locator('#top-card .refresh-btn').click(TAP);
+await textUntil('#top-card .ts-upd', /^Recalculated/);
+ok(await c.page.evaluate(() => { const w = window.hotspot.map.getBounds(); const l = [...document.querySelectorAll('#top-card .ts-list li')].length; return l > 0 && !document.querySelector('#top-card .ts-refresh') && w.getSouth() > 27; }), 'Top spots: list is for the view on screen after a tap');
+await c.page.locator('#route-card .refresh-btn').click(TAP);
+await textUntil('#route-card .rt-upd', /^Recalculated/);
+ok(await c.page.evaluate(() => { const b = window.hotspot.map.getBounds(), p = window.hotspot.route.plan; return p && p.points.every((q) => b.contains([q.lon, q.lat])); }), 'route: line is in the view on screen after a tap');
+mode = 'drop';
+await c.page.locator('#route-card .refresh-btn').click(TAP);
+ok(/^(Weak|No) signal\. Recalculated with the saved data/.test(await textUntil('#route-card .rt-upd', /signal/)), 'route: no answer says so and keeps the line');
+mode = 'good';
+// Maps menu and the opened label: last refreshed, next to the picture times
+await c.page.locator('#btn-maps').click(TAP);
+ok(/Last refreshed \d+:\d\d [AP]M[\s\S]*1 h old/.test(await text('.tm-refresh')), `Maps menu: "${(await text('.tm-refresh')).replace(/\n/g, ' / ')}"`);
+await shot(c.page, 'maps-menu');
+await c.page.locator('#maps-refresh').click(TAP);
+ok(/Checking/.test(await textUntil('.tm-refresh', /Checking/, 3000)) && /Last refreshed/.test(await textUntil('.tm-refresh', /Last refreshed/)), 'Maps menu: refresh runs and finishes');
+await c.page.keyboard.press('Escape');
+await c.page.locator('.sat-badge-main').click(TAP);
+ok(/Newest picture\s+1 h old[\s\S]*Last refreshed\s+\d+:\d\d [AP]M/.test(await text('#sat-badge')), 'opened label: picture time and last refreshed');
+await shot(c.page, 'label-open');
+ok(!c.errors.length, `no page errors ${c.errors.join('; ')}`);
+await c.ctx.close();
+}
 await browser.close(); server.close();
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);
