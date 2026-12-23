@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-23
 
-### Pending merge: Sharper depths and a Bottom depth layer
+### Pending merge: Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
 
 **What:** Tapped depths, contour lines and the depth part of the hot spot score now come from NOAA's sonar surveys (BlueTopo), about
 five times finer than before out to 1,200 ft. Against depths survey divers wrote down in the Keys, a tapped depth is now typically 3 ft
