@@ -30,13 +30,13 @@ fairly. No boat and no single position is kept.
 
 | Record | Size | Fish | Limits |
 |---|---|---|---|
-| NOAA longline logbooks 1992-2005 | 34,498 sets off Florida | mahi, wahoo, tunas, swordfish | Offshore: half the sets off NE Florida were in over 2,300 ft. The boats target swordfish and tuna. Sets that caught none of the 19 listed kinds are missing |
+| NOAA longline logbooks 1992-2005 | 34,498 sets | mahi, wahoo, tunas, swordfish | Far offshore. "NE" is mostly off Georgia, half of it in over 2,300 ft; "SW" and "PAN" reach well out into the Gulf, to 88°W. The boats target swordfish and tuna. Few sets after 2000 in SE, ECF and PAN. Sets that caught none of the 19 listed kinds are missing. Temperature is the monthly satellite average near a rounded position, so it is mixed up with season |
 | FWC nets, Indian River Lagoon 1997-2017 | 12,843 hauls | inshore fish, east-central Florida only | No fish sizes, so young fish count the same as keepers |
 
 **What they say about our seasons.** Agree: mahi everywhere, blackfin tuna in the Gulf, snook, gray snapper, permit, spadefish, ladyfish,
 pigfish, hardhead catfish. **Disagree, and not changed yet:**
 
-- **Wahoo.** Longliners caught them most in June to August everywhere: 11-17% of sets off NE and east-central Florida against 2-9% in other
+- **Wahoo.** Longliners caught them most in June to August everywhere: 11-17% of sets off Georgia, NE and east-central Florida against 2-9% in other
   months. The app hides them off NE Florida in July and August, because captains catch them at the Ledge in winter. Both can be true, since these boats
   set far past the Ledge.
 - **Bigeye tuna, east-central.** On 39-51% of sets August to November. The app has them as rare then.
