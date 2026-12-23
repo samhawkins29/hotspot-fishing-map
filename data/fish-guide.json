@@ -17,6 +17,10 @@
         {"months": [9, 10], "regions": ["NE"], "text": "A captain rates these good trigger months.", "src": ["tip:brian_middleton_summer_snapper_fall_triggers"]},
         {"months": [4, 5, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper.", "src": ["serfs"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef is better: survey divers saw them on 16-20% of dives past 60 ft and 3% inside 20 ft.", "src": ["ncrmp"]}
+      ],
+      "bigger": [
+        {"text": "Go deeper: 2.1 lb on average in 120-200 ft against 1.1 to 1.8 lb in 60-120 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Go deeper: 2.4 lb on average in 120-200 ft against 1.5 lb in 60-80 ft, in survey traps.", "src": ["serfs"], "regions": ["ECF"]}
       ]
     },
     "gag": {
@@ -141,6 +145,10 @@
         {"months": [4, 5, 6, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10.", "src": ["serfs"]},
         {"months": [10], "regions": ["PAN"], "text": "A captain finds them in about 50 ft near the beach, and again past 100 ft.", "src": ["tip:mark_hotza_snapper_50_or_100plus"]},
         {"months": [6, 7, 8], "regions": ["SW"], "text": "A captain finds them from about 120 ft, with bigger ones deeper.", "src": ["tip:greg_stamper_red_snapper_depths"]}
+      ],
+      "bigger": [
+        {"text": "Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft.", "src": ["serfs"], "regions": ["ECF"]}
       ]
     },
     "vermilion_snapper": {
@@ -159,6 +167,9 @@
         {"months": [6, 7, 8], "text": "Main spawning months.", "src": ["noaa_vermilion"]},
         {"months": [9], "regions": ["NE", "ECF"], "text": "The best survey month: 34% of trap sets caught them.", "src": ["serfs"]},
         {"months": [4, 5], "regions": ["NE", "ECF"], "text": "From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper.", "src": ["serfs"]}
+      ],
+      "bigger": [
+        {"text": "Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]}
       ]
     },
     "gray_snapper": {
@@ -287,21 +298,55 @@
       ]
     },
     "black_sea_bass": {
+      "why": [
+        {"text": "A reef fish: grown ones live around hard bottom, reefs and wrecks, not open sand.", "src": ["noaa_bsb", "scdnr_bsb"]},
+        {"text": "Our southern fish stay all year. They don't make the long winter move the northern ones do.", "src": ["scdnr_bsb"]},
+        {"text": "Hard bottom inside 100 ft is the heart of it: 81% of survey traps in 60-80 ft caught them, 3% in 120-200 ft.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Numbers thin out south of St. Augustine: 29% of survey traps in 60-80 ft caught them, against 81% farther north.", "src": ["serfs"], "regions": ["ECF"]},
+        {"text": "Some move down to south Florida in cold winters.", "src": ["fwc_bsb"], "regions": ["SE"]}
+      ],
       "wants": [
-        {"text": "Whatever is there: crabs, shrimp, worms, small fish and clams.", "src": ["noaa_bsb"]}
+        {"text": "Whatever is there: crabs, shrimp, worms, small fish and clams.", "src": ["noaa_bsb"]},
+        {"text": "They also pick food off the growth on the reef.", "src": ["scdnr_bsb"]}
       ],
       "temp": [
+        {"text": "Colder bottom water, better bite: in a Carolinas to Florida trap study, how readily they went in the trap fell by about four fifths from the coldest to the warmest water.", "src": ["bacheler2020"]},
         {"text": "A captain finds the best bite off northeast Florida with water around 60°F.", "src": ["tip:rick_ryals_bsb_season_temp"]},
         {"text": "The southern stock does better in cooler years.", "src": ["vecchio2025"]},
         {"text": "Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water.", "src": ["serfs"]}
       ],
       "look": [
-        {"text": "Hard bottom on the shallower part of the shelf.", "src": ["vecchio2025", "bacheler2016"]}
+        {"text": "Hard bottom on the shallower part of the shelf.", "src": ["vecchio2025", "bacheler2016"]},
+        {"text": "Survey traps did best off Nassau and Duval in 60-75 ft, and off Matanzas around 90 ft.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft.", "src": ["serfs"], "regions": ["ECF"]},
+        {"text": "Spawning males turn bright blue with a hump on the head.", "src": ["noaa_bsb"]}
+      ],
+      "catch": [
+        {"text": "Drop squid, shrimp or cut bait to the bottom, or a jig tipped with squid. Light to medium tackle is enough.", "src": ["fwc_bsb"]},
+        {"text": "A Jacksonville captain did well about 11 miles out on squid and frozen sardines.", "src": ["starling2017"], "regions": ["NE"], "months": [12, 1, 2]},
+        {"text": "Another uses pinfish, live or cut in chunks, and one bait can catch several.", "src": ["kell2016"], "regions": ["NE"]},
+        {"text": "In winter they are extra aggressive and may follow or hold the lead all the way up.", "src": ["fwc_bsb"], "months": [12, 1, 2, 3]}
+      ],
+      "when": [
+        {"text": "Daytime. They feed mostly in daylight.", "src": ["scdnr_bsb"]},
+        {"text": "Tagged fish off the mid-Atlantic coast rose off the bottom by day and stayed tight to it at night.", "src": ["secor2021"]}
+      ],
+      "bigger": [
+        {"text": "Go deeper. The average trapped fish was 0.4 lb in 60-80 ft, 0.6 lb in 80-100 ft and 0.7 lb in 100-120 ft. You catch fewer, but bigger.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Past 80 ft helps a little: 0.7 lb on average in 80-100 ft against 0.5 lb in 60-80 ft.", "src": ["serfs"], "regions": ["ECF"]},
+        {"text": "The biggest are mostly males. They start as females and change at about 8 to 13 inches.", "src": ["scdnr_bsb", "noaa_bsb"]},
+        {"text": "Florida's record, 5 lb 1 oz, came from near Panama City.", "src": ["fwc_bsb"], "regions": ["PAN"]}
+      ],
+      "release": [
+        {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
+        {"text": "Have the descending device rigged before you drop.", "src": ["tip:haddad_descend_depths"]}
       ],
       "year": [
         {"months": [12, 1, 2, 3], "regions": ["NE"], "text": "A captain's best season. Most of their spots are in 65-90 ft.", "src": ["tip:rick_ryals_bsb_season_temp", "tip:rick_ryals_bsb_depth"]},
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft.", "src": ["serfs"]},
-        {"months": [10], "regions": ["SW"], "text": "A captain finds them in 10-20 ft.", "src": ["tip:ray_markham_sea_bass_shallow_shad"]}
+        {"months": [10], "regions": ["SW"], "text": "A captain finds them in 10-20 ft.", "src": ["tip:ray_markham_sea_bass_shallow_shad"]},
+        {"text": "They gather to spawn from about January to May.", "src": ["fwc_bsb", "scdnr_bsb"], "months": [1, 2, 3, 4, 5], "regions": ["NE", "ECF"]},
+        {"text": "Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22.", "src": ["serfs", "vecchio2025"], "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["NE", "ECF"]}
       ]
     },
     "red_porgy": {
@@ -1385,7 +1430,9 @@
     "flmnh_nurse": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/nurse-shark/", "grade": "B"},
     "flmnh_sandperch": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sand-perch/", "grade": "B"},
     "friess2021": {"label": "Friess 2021", "url": "https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf", "grade": "A"},
+    "fwc_barotrauma": {"label": "FWC", "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/", "grade": "A"},
     "fwc_bocagrande": {"label": "FWC", "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf", "grade": "A"},
+    "fwc_bsb": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/", "grade": "A"},
     "fwc_duval_guide": {"label": "FWC", "url": "https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html", "grade": "A"},
     "fwc_gag": {"label": "FWC", "url": "https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/", "grade": "A"},
     "fwc_goliath": {"label": "FWC", "url": "https://www.myfwc.com/Goliath", "grade": "A"},
@@ -1441,6 +1488,7 @@
     "kajiura2016": {"label": "Kajiura 2016", "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911", "grade": "A"},
     "kajiura2026": {"label": "Kajiura 2026", "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2026.1938996/full", "grade": "A"},
     "kajiura_sicb": {"label": "Kajiura", "url": "https://sicb.org/?p=15260", "grade": "B"},
+    "kell2016": {"label": "Capt 2016", "url": "https://fishingbooker.com/reports/view/6400", "grade": "C"},
     "kerstetter2011": {"label": "Kerstetter 2011", "url": "https://doi.org/10.1080/19425120.2011.623990", "grade": "A"},
     "kessel2014": {"label": "Kessel 2014", "url": "https://doi.org/10.3354/meps10966", "grade": "A"},
     "kimball2004": {"label": "Kimball 2004", "url": "https://doi.org/10.3354/meps283269", "grade": "A"},
@@ -1491,9 +1539,11 @@
     "safmc_dw_hapc": {"label": "South Atlantic Council", "grade": "B"},
     "safmc_spawning": {"label": "South Atlantic Council", "url": "https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf", "grade": "B"},
     "saloman1983": {"label": "Saloman 1983", "grade": "A"},
+    "scdnr_bsb": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html", "grade": "B"},
     "scdnr_silverperch": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf", "grade": "B"},
     "scdnr_spade": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/atlanticspadefish.html", "grade": "B"},
     "schlenker2021": {"label": "Schlenker 2021", "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full", "grade": "A"},
+    "secor2021": {"label": "Secor 2021", "url": "https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf", "grade": "B"},
     "sedberry1985": {"label": "Sedberry 1985", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf", "grade": "A"},
     "sedberry1993": {"label": "Sedberry 1993", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf", "grade": "A"},
     "sedberry2006": {"label": "Sedberry 2006", "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/", "grade": "A"},
@@ -1504,6 +1554,7 @@
     "spanik2025": {"label": "Spanik 2025", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf", "grade": "A"},
     "srac7210": {"label": "Aquaculture center pinfish profile", "url": "https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf", "grade": "B"},
     "stallings2016": {"label": "Stallings 2016", "url": "https://doi.org/10.5343/bms.2016.1071", "grade": "A"},
+    "starling2017": {"label": "Capt 2017", "url": "https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm", "grade": "C"},
     "stormer2018": {"label": "Stormer 2018", "url": "https://doi.org/10.1007/s12237-018-0370-2", "grade": "A"},
     "sutherland1980": {"label": "Sutherland 1980", "url": "https://repository.library.noaa.gov/view/noaa/5385", "grade": "B"},
     "teo_block2010": {"label": "Teo 2010", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878315/", "grade": "A"},
@@ -1547,6 +1598,7 @@
     "tip:greg_stamper_sheepshead_jigs_rockpiles": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "B"},
     "tip:greg_stamper_tarpon_boca_sanibel": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "A"},
     "tip:greg_stamper_trout_corks_cooling": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "A"},
+    "tip:haddad_descend_depths": {"label": "Nick Haddad", "url": "https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/", "grade": "A"},
     "tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j": {"label": "Hardcore Fishing of Daytona", "url": "https://www.youtube.com/watch?v=Eg4sA3FfJoU", "grade": "C"},
     "tip:jamie_connell_blackfin_deep_squid": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "B"},
     "tip:jamie_connell_gulf_wreck_chum": {"label": "Capt. Jamie Connell", "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041", "grade": "C"},

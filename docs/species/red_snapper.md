@@ -129,7 +129,9 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
   - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
+- **Bigger ones:**
+  - NE: Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jul: NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)

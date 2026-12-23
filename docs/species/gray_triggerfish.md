@@ -108,7 +108,9 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/1
   - Fish tight to the reef. Tagged fish averaged about 150 ft from theirs. (Herbig 2016 A; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
+- **Bigger ones:**
+  - NE: Go deeper: 2.1 lb on average in 120-200 ft against 1.1 to 1.8 lb in 60-120 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: Go deeper: 2.4 lb on average in 120-200 ft against 1.5 lb in 60-80 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Letting it go:** no good source found yet.
 - **Where by month:**
   - May, Jun, Jul, Aug: Nesting. They lay eggs in the sand right beside a reef head, so fish the sand edge too. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B)

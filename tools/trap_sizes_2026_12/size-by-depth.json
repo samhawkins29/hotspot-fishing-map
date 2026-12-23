@@ -1,0 +1,740 @@
+{
+ "about": "Built by build.py in this folder. SERFS chevron traps, east Florida, 2016, 2017, 2019, 2021, 2022.",
+ "fish": {
+  "red_snapper": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 42,
+     "pct": 51,
+     "weighed": 42,
+     "avg_lb": 2.21,
+     "p90_lb": 11.69
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 31,
+     "pct": 46,
+     "weighed": 31,
+     "avg_lb": 1.3,
+     "p90_lb": 3.16
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 92,
+     "pct": 26,
+     "weighed": 92,
+     "avg_lb": 3.82,
+     "p90_lb": 15.69
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 117,
+     "pct": 14,
+     "weighed": 117,
+     "avg_lb": 5.25,
+     "p90_lb": 16.66
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 33,
+     "pct": 43,
+     "weighed": 33,
+     "avg_lb": 8.61,
+     "p90_lb": 15.49
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 143,
+     "pct": 38,
+     "weighed": 143,
+     "avg_lb": 3.74,
+     "p90_lb": 17.32
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 105,
+     "pct": 22,
+     "weighed": 105,
+     "avg_lb": 3.33,
+     "p90_lb": 17.46
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 43,
+     "pct": 41,
+     "weighed": 43,
+     "avg_lb": 3.87,
+     "p90_lb": 15.76
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 172,
+     "pct": 46,
+     "weighed": 172,
+     "avg_lb": 3.82,
+     "p90_lb": 11.89
+    }
+   }
+  },
+  "vermilion_snapper": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 9,
+     "pct": 11
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 19,
+     "pct": 28,
+     "weighed": 19,
+     "avg_lb": 0.51,
+     "p90_lb": 0.81
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 78,
+     "pct": 22,
+     "weighed": 78,
+     "avg_lb": 0.71,
+     "p90_lb": 1.62
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 204,
+     "pct": 24,
+     "weighed": 204,
+     "avg_lb": 0.82,
+     "p90_lb": 1.44
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 21,
+     "pct": 28,
+     "weighed": 21,
+     "avg_lb": 0.94,
+     "p90_lb": 1.5
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 65,
+     "pct": 17,
+     "weighed": 65,
+     "avg_lb": 0.48,
+     "p90_lb": 0.69
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 113,
+     "pct": 24,
+     "weighed": 112,
+     "avg_lb": 0.51,
+     "p90_lb": 0.75
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 14,
+     "pct": 13,
+     "weighed": 14,
+     "avg_lb": 0.48,
+     "p90_lb": 0.79
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 39,
+     "pct": 10,
+     "weighed": 39,
+     "avg_lb": 0.55,
+     "p90_lb": 0.85
+    }
+   }
+  },
+  "lane_snapper": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 5,
+     "pct": 6
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 7,
+     "pct": 10
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 1,
+     "pct": 0
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 4,
+     "pct": 0
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 0,
+     "pct": 0
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 34,
+     "pct": 9,
+     "weighed": 34,
+     "avg_lb": 0.69,
+     "p90_lb": 1.44
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 23,
+     "pct": 5,
+     "weighed": 23,
+     "avg_lb": 0.68,
+     "p90_lb": 1.13
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 5,
+     "pct": 5
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 5,
+     "pct": 1
+    }
+   }
+  },
+  "red_grouper": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 0,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 0,
+     "pct": 0
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 1,
+     "pct": 0
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 8,
+     "pct": 1
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 2,
+     "pct": 3
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 7,
+     "pct": 2
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 6,
+     "pct": 1
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 1,
+     "pct": 1
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 7,
+     "pct": 2
+    }
+   }
+  },
+  "almaco_jack": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 0,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 0,
+     "pct": 0
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 1,
+     "pct": 0
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 40,
+     "pct": 5,
+     "weighed": 40,
+     "avg_lb": 10.36,
+     "p90_lb": 15.18
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 0,
+     "pct": 0
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 0,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 0,
+     "pct": 0
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 0,
+     "pct": 0
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 2,
+     "pct": 1
+    }
+   }
+  },
+  "gray_triggerfish": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 20,
+     "pct": 24,
+     "weighed": 20,
+     "avg_lb": 1.8,
+     "p90_lb": 2.52
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 12,
+     "pct": 18,
+     "weighed": 12,
+     "avg_lb": 1.1,
+     "p90_lb": 2.05
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 81,
+     "pct": 23,
+     "weighed": 81,
+     "avg_lb": 1.57,
+     "p90_lb": 2.78
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 148,
+     "pct": 18,
+     "weighed": 148,
+     "avg_lb": 2.07,
+     "p90_lb": 4.71
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 5,
+     "pct": 7
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 78,
+     "pct": 21,
+     "weighed": 78,
+     "avg_lb": 1.54,
+     "p90_lb": 2.63
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 70,
+     "pct": 15,
+     "weighed": 70,
+     "avg_lb": 1.68,
+     "p90_lb": 3.22
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 11,
+     "pct": 11,
+     "weighed": 11,
+     "avg_lb": 2.18,
+     "p90_lb": 3.09
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 40,
+     "pct": 11,
+     "weighed": 40,
+     "avg_lb": 2.41,
+     "p90_lb": 3.6
+    }
+   }
+  },
+  "black_sea_bass": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 67,
+     "pct": 81,
+     "weighed": 67,
+     "avg_lb": 0.43,
+     "p90_lb": 0.62
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 38,
+     "pct": 57,
+     "weighed": 38,
+     "avg_lb": 0.58,
+     "p90_lb": 1.07
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 74,
+     "pct": 21,
+     "weighed": 74,
+     "avg_lb": 0.73,
+     "p90_lb": 1.17
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 26,
+     "pct": 3,
+     "weighed": 26,
+     "avg_lb": 1.09,
+     "p90_lb": 1.53
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 5,
+     "pct": 7
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 111,
+     "pct": 29,
+     "weighed": 111,
+     "avg_lb": 0.53,
+     "p90_lb": 1.06
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 96,
+     "pct": 20,
+     "weighed": 96,
+     "avg_lb": 0.67,
+     "p90_lb": 1.18
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 15,
+     "pct": 14,
+     "weighed": 15,
+     "avg_lb": 0.59,
+     "p90_lb": 1.29
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 76,
+     "pct": 20,
+     "weighed": 76,
+     "avg_lb": 0.67,
+     "p90_lb": 1.32
+    }
+   }
+  },
+  "red_porgy": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 0,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 0,
+     "pct": 0
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 7,
+     "pct": 2
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 180,
+     "pct": 21,
+     "weighed": 180,
+     "avg_lb": 1.67,
+     "p90_lb": 2.56
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 36,
+     "pct": 47,
+     "weighed": 36,
+     "avg_lb": 1.51,
+     "p90_lb": 2.71
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 0,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 0,
+     "pct": 0
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 0,
+     "pct": 0
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 31,
+     "pct": 8,
+     "weighed": 31,
+     "avg_lb": 1.36,
+     "p90_lb": 2.12
+    }
+   }
+  },
+  "bank_sea_bass": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 3,
+     "pct": 4
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 25,
+     "pct": 37,
+     "weighed": 25,
+     "avg_lb": 0.45,
+     "p90_lb": 0.54
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 39,
+     "pct": 11,
+     "weighed": 39,
+     "avg_lb": 0.43,
+     "p90_lb": 0.54
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 35,
+     "pct": 4,
+     "weighed": 35,
+     "avg_lb": 0.43,
+     "p90_lb": 0.62
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 9,
+     "pct": 12
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 1,
+     "pct": 0
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 12,
+     "pct": 3,
+     "weighed": 12,
+     "avg_lb": 0.44,
+     "p90_lb": 0.53
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 4,
+     "pct": 4
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 33,
+     "pct": 9,
+     "weighed": 33,
+     "avg_lb": 0.41,
+     "p90_lb": 0.53
+    }
+   }
+  },
+  "sand_perch": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 1,
+     "pct": 1
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 18,
+     "pct": 27,
+     "weighed": 18,
+     "avg_lb": 0.43,
+     "p90_lb": 0.51
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 42,
+     "pct": 12,
+     "weighed": 41,
+     "avg_lb": 0.42,
+     "p90_lb": 0.5
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 31,
+     "pct": 4,
+     "weighed": 31,
+     "avg_lb": 0.43,
+     "p90_lb": 0.53
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 0,
+     "pct": 0
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 30,
+     "pct": 8,
+     "weighed": 30,
+     "avg_lb": 0.41,
+     "p90_lb": 0.49
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 32,
+     "pct": 7,
+     "weighed": 32,
+     "avg_lb": 0.42,
+     "p90_lb": 0.49
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 9,
+     "pct": 9
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 10,
+     "pct": 3,
+     "weighed": 10,
+     "avg_lb": 0.38,
+     "p90_lb": 0.45
+    }
+   }
+  },
+  "tomtate": {
+   "NE": {
+    "60-80 ft": {
+     "sets": 83,
+     "caught": 72,
+     "pct": 87,
+     "weighed": 72,
+     "avg_lb": 0.25,
+     "p90_lb": 0.34
+    },
+    "80-100 ft": {
+     "sets": 67,
+     "caught": 35,
+     "pct": 52,
+     "weighed": 35,
+     "avg_lb": 0.27,
+     "p90_lb": 0.34
+    },
+    "100-120 ft": {
+     "sets": 353,
+     "caught": 123,
+     "pct": 35,
+     "weighed": 121,
+     "avg_lb": 0.32,
+     "p90_lb": 0.44
+    },
+    "120-200 ft": {
+     "sets": 841,
+     "caught": 209,
+     "pct": 25,
+     "weighed": 208,
+     "avg_lb": 0.36,
+     "p90_lb": 0.54
+    },
+    "200-400 ft": {
+     "sets": 76,
+     "caught": 1,
+     "pct": 1
+    }
+   },
+   "ECF": {
+    "60-80 ft": {
+     "sets": 379,
+     "caught": 274,
+     "pct": 72,
+     "weighed": 274,
+     "avg_lb": 0.29,
+     "p90_lb": 0.36
+    },
+    "80-100 ft": {
+     "sets": 478,
+     "caught": 241,
+     "pct": 50,
+     "weighed": 240,
+     "avg_lb": 0.29,
+     "p90_lb": 0.35
+    },
+    "100-120 ft": {
+     "sets": 104,
+     "caught": 46,
+     "pct": 44,
+     "weighed": 45,
+     "avg_lb": 0.29,
+     "p90_lb": 0.41
+    },
+    "120-200 ft": {
+     "sets": 374,
+     "caught": 43,
+     "pct": 11,
+     "weighed": 42,
+     "avg_lb": 0.28,
+     "p90_lb": 0.33
+    }
+   }
+  }
+ }
+}

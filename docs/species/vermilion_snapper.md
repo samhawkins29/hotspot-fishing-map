@@ -107,7 +107,8 @@ NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: 
   - A captain keeps one bait halfway up, not only on the bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - **How to catch it:** no good source found yet.
 - **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
+- **Bigger ones:**
+  - NE: Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - **Letting it go:** no good source found yet.
 - **Where by month:**
   - Jun, Jul, Aug: Main spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B)
