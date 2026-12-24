@@ -3,6 +3,7 @@ import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from '.
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
+import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { makeLUT, rgba } from './raster.js';
@@ -29,7 +30,7 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet } from './inlets.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
@@ -131,6 +132,13 @@ function renderDepthShade() {
   if (l) applyLayer(l);
 }
 
+function renderRelief() {
+  if (map.getLayer('relief')) return;
+  addReliefLayer(maplibregl, map, 'relief', map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined);
+  const l = LAYERS.find((x) => x.id === 'relief');
+  if (l) applyLayer(l);
+}
+
 // 1963 fishing grounds (data/old-grounds.json), by the kind of boat that worked them
 const GROUND_KINDS = { party: 'Party boat (headboat)', charter: 'Charter boat', commercial: 'Commercial boat' };
 const GROUND_COLORS = { party: '#8e24aa', charter: '#00838f', commercial: '#6d4c41' };
@@ -166,6 +174,15 @@ const LAYERS = [
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
+  },
+  {
+    id: 'relief', label: 'Shaded relief (ledges and humps)', on: false, opacity: 1,
+    hint: 'Ledges, humps and holes in 3D shading',
+    alert: 'Blank water has no detailed survey. It does not mean flat bottom.',
+    note: 'Light and shadow show the shape of the bottom, as if the sun shone from the top left. A hump or ledge has a light side and a dark side; a faint gray wash is flat bottom that was surveyed. Reefs and ledges are where snapper and grouper live, so look for rough patches and long edges, then check them on your sounder. Works best zoomed in, and over Bottom depth. Marine charts give depths as numbers and lines, not shading. Made from NOAA and USGS sonar and laser surveys since 2000, in squares about 30 to 55 ft wide, and ship sonar passes in squares about 300 ft wide in deeper water. Straight stripes are survey tracks, not bottom. It shows the bottom on the day it was surveyed, and small wrecks may not show.',
+    swatches: [{ label: 'Faces the light, or high', color: '#ffffff' }, { label: 'Flat, surveyed', color: '#d5d9dc' }, { label: 'In shadow, or low', color: '#2a2f33' }],
+    parts: [['relief', 'raster-opacity', 1]],
+    render: renderRelief,
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
@@ -491,6 +508,7 @@ map.on('load', async () => {
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
+      startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
         showInfo({ lon, lat });
@@ -839,7 +857,7 @@ let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
     onToggle: (on) => {
       l.on = on;
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
@@ -1025,6 +1043,8 @@ const ramps = initRamps({
     syncQuick();
     rampUndo = { before, after: viewState() };
   },
+  onFrom: () => topSpots?.startChanged(),
+  goodFrom: (inlet, month) => fishRank.goodFrom(inlet, month),
   // Clear on the ramp banner takes the ramp pick off the map and puts the fish back the way they were
   async onClear() {
     const u = rampUndo;
@@ -1054,6 +1074,7 @@ const fishRank = initFishRank({
     return `${[t && `Water temp from ${t}`, c && `${t ? 'water' : 'Water'} color from ${c}`].filter(Boolean).join(', ')}.`;
   },
   onShow: (r) => ramps.showTrip(r),
+  onFrom: () => topSpots?.startChanged(),
 });
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
@@ -1510,9 +1531,11 @@ $('#btn-follow').addEventListener('click', () => {
 });
 map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); } });
 
+let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
   $('#gps-readout').textContent = 'Finding GPS…';
+  startFix = true;
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
@@ -1521,6 +1544,7 @@ function startGPS() {
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
+  topSpots?.startChanged(); // runs from your inlet again
   $('#btn-gps').setAttribute('aria-pressed', 'false');
   $('#gps-readout').textContent = 'GPS off · tap to start';
   map.getSource('me')?.setData(emptyFC);
@@ -1553,7 +1577,10 @@ function onFix(pos) {
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
   if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
+  const first = !myPosition || startFix;
+  startFix = false;
   myPosition = { lon, lat, acc: accuracy, t: now };
+  if (first) topSpots?.startChanged(); // runs from where you are
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -1634,12 +1661,22 @@ map.on('click', (e) => {
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
+// Which survey the shaded relief comes from at a tapped spot (only while that layer is on)
+function surveyHTML(s) {
+  if (!s) return '';
+  const t = s.kind === 'survey' ? `Surveyed ${s.year} <span class="small muted">(squares about ${s.feet} ft)</span>`
+    : s.kind === 'ship' ? 'Ship sonar passes <span class="small muted">(squares about 300 ft, small ledges do not show)</span>'
+      : 'No detailed survey here <span class="small muted">(ledges may be missing)</span>';
+  return `<dt>Relief</dt><dd>${t}</dd>`;
+}
+
 // Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
 const SHALLOW_SST_FT = 6;
 
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
   const tap = ++infoTap;
-  const { ft: depth, fine: fineDepth } = await depthFine(at.lon, at.lat);
+  const [{ ft: depth, fine: fineDepth }, survey] = await Promise.all([depthFine(at.lon, at.lat),
+    LAYERS.find((l) => l.id === 'relief').on ? surveyAt(at.lon, at.lat) : null]);
   if (tap !== infoTap) return; // another tap, or closed, came first
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null;
   // shallow water with no fine depth: the chart's depth area beats the half-mile grid. (Where there is a fine depth it wins:
@@ -1658,6 +1695,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
       <dt>Depth</dt><dd>${depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
+      ${depth || chartFt != null ? surveyHTML(survey) : ''}
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${bottom.row}
       ${chlTxt}

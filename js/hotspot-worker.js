@@ -4,6 +4,7 @@ import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
+import { pickClose } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 
@@ -45,6 +46,7 @@ function mapGrid(g) {
 }
 
 function init(msg) {
+  runs.clear();
   C = compileRules(msg.rules);
   C.survey = compileSurvey(msg.survey); // what survey crews caught, null without the file
   S = msg.structures;
@@ -442,17 +444,36 @@ function explain(msg) {
   postMessage({ type: 'explained', reqId: msg.reqId, results, closed, region: env.region >= 0 ? C.regions[env.region].id : null, env: { depth: env.depth, sstF: env.sstF, chl: env.chl } });
 }
 
+// Run by water from a start point, or from the closest of several (js/fishrank-engine.js), remembered per start.
+const RUNS_KEPT = 3, runs = new Map(); // key -> { D, from }, last used at the end
+function runFrom(starts, capNm) {
+  const key = JSON.stringify([capNm, starts.map((s) => [s.lat, s.lon])]);
+  let r = runs.get(key);
+  if (r) runs.delete(key);
+  else {
+    const from = starts.length > 1 ? new Uint8Array(depthCell.length) : null;
+    r = { D: waterRun(depthCell, starts, capNm, from), from };
+  }
+  runs.set(key, r);
+  if (runs.size > RUNS_KEPT) runs.delete(runs.keys().next().value);
+  return r;
+}
+// Top spots: the run to every cell (the page keeps its own copy)
+function runField(msg) {
+  const r = runFrom(msg.starts, msg.capNm), D = r.D.slice(), from = r.from ? r.from.slice() : null;
+  postMessage({ type: 'run', reqId: msg.reqId, D, from }, from ? [D.buffer, from.buffer] : [D.buffer]);
+}
+
 // Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
-// and closed areas as the map. Only fish that make the map's cut (minScore) come back.
-let run = null; // { key, D } run by water from the last inlet asked about
+// and closed areas as the map: the shortest run to a spot within 3 points of the best in reach
+// (js/close-calls.js). Only fish that make the map's cut (minScore) come back.
 function rank(msg) {
   const t0 = performance.now();
-  const key = `${msg.start.lat},${msg.start.lon}`;
-  if (run?.key !== key) run = { key, D: waterRun(depthCell, msg.start, MAX_RUN) };
-  const D = run.D, env = {};
+  const { D } = runFrom([msg.start], MAX_RUN), env = {};
   const sps = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly).map((sp) => ({
     sp, p: runParams(sp.group), idx: structIdx(sp, msg.month),
-    closed: CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [], best: null,
+    closed: CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [],
+    near: new Map(), // whole score -> the closest cell with it
   }));
   for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
     const i = y * GRID.width + x, d = D[i];
@@ -461,20 +482,21 @@ function rank(msg) {
     const k = areaCell[i];
     for (const s of sps) {
       if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
-      // even a perfect spot this far out can't beat what we have
-      if (s.best && 100 - d / s.p.k < s.best.total) continue;
+      if (s.near.get(100)?.run <= d) continue; // a perfect spot is already closer
       const r = evalCell(C, s.sp, env, msg.month, s.idx, S);
       if (!r || !(r.score >= C.minScore)) continue;
-      const score = Math.min(100, r.score), total = score - d / s.p.k;
-      if (!s.best || total > s.best.total) {
-        if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
-        s.best = { id: s.sp.id, group: s.sp.group, score, total, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
-          season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id };
-      }
+      const score = Math.min(100, r.score);
+      if (s.near.get(score)?.run <= d) continue;
+      if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+      s.near.set(score, { id: s.sp.id, group: s.sp.group, score, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
+        season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id });
     }
   }
-  for (const { best: b } of sps) if (b) b.shore = shoreNm(depthCell, b.x, b.y);
-  postMessage({ type: 'ranked', reqId: msg.reqId, rows: sps.map((s) => s.best).filter(Boolean), ms: Math.round(performance.now() - t0) });
+  const rows = sps.map((s) => {
+    const all = [...s.near.values()], b = pickClose(all);
+    return b && { ...b, best: Math.max(...all.map((r) => r.score)), shore: shoreNm(depthCell, b.x, b.y) };
+  }).filter(Boolean);
+  postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
 
 onmessage = (e) => {
@@ -486,6 +508,7 @@ onmessage = (e) => {
     else if (m.type === 'explain') explain(m);
     else if (m.type === 'snap') snap(m);
     else if (m.type === 'rank') rank(m);
+    else if (m.type === 'run') runField(m);
   } catch (err) {
     postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
   }

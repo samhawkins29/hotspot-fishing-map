@@ -9,6 +9,11 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
 
 ## How a ramp is picked
 
+**Where it looks** (since 2026-12-24): ramps within 50 nm of the inlet in "Leaving from", the nearest to the map unless you pick one.
+**All of Florida** is a button that lasts until the app closes. It used to be the default, and in December it sent 40 of 75 fish to
+southeast Florida, where deep water is close to shore and runs are short, whatever inlet people had in mind. When the best score near
+your inlet is under 60, the sheet says the fish is slow there and lists what is good from that inlet now.
+
 1. **Best water now.** The hot spot engine scores every 0.01° cell in Florida for the fish this month with today's
    satellite water temp, color and breaks, depth, reefs and the season by region (same scores as the map).
 2. **Distance by water from each ramp.** Built once by `tools/build_ramps.py`: the NOAA chart water outline
@@ -17,14 +22,16 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
    - `exits`: where it reaches open water (water at least ~1 km from land: ocean, Gulf, big bays, wide rivers),
      one per sensible way out. In the app one distance search runs across open water from all good spots at once,
      so a ramp's best spot is min over exits of (ramp to exit + exit to spot).
-3. **Score each ramp** = fish score of the best reachable spot − run charge + ramp quality + washdown.
+3. **Best water first, close calls to the shorter run** (since 2026-12-24, see [SCORING.md](SCORING.md#close-calls)). Ramps that reach
+   water within 3 points of the best in reach come first, then the next 3 points. Inside a group the shortest run wins. A washdown or a
+   better ramp counts as some miles off the run, never as better water.
 
-| Kind of fish | Run charge (nm per point) | Farthest run | Small-boat ramps |
+| Kind of fish | What 1 point of ramp quality is worth | Farthest run | Small-boat ramps |
 |---|---|---|---|
-| Offshore (wahoo, mahi, tunas, sailfish…) | 2 nm = 1 point | 70 nm | left out |
-| Reef and bottom | 1.5 nm = 1 point | 55 nm | left out |
-| Coastal pelagics (kings, cobia, Spanish…) | 1 nm = 1 point | 35 nm | left out |
-| Inshore | 0.3 nm = 1 point | 8 nm | allowed |
+| Offshore (wahoo, mahi, tunas, sailfish…) | 2 nm | 70 nm | left out |
+| Reef and bottom | 1.5 nm | 55 nm | left out |
+| Coastal pelagics (kings, cobia, Spanish…) | 1 nm | 35 nm | left out |
+| Inshore | 0.3 nm | 8 nm | allowed |
 
    These are **estimates** from charter and magazine trip descriptions, back-checked 2026-12-20 (Jax wahoo ~50 nm to the
    Ledge, Florida Sportsman; Tampa snapper/grouper 25–40 nm, Keys and SE Florida blue water 2–15 nm; inshore
@@ -32,12 +39,12 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
    - Ramp quality (0–100, `q`) comes only from FWC's own inspection fields: condition 30%, lanes 20%, trailer
      parking 20%, docks 15%, restrooms 10%, lights 5%; sand/gravel launches × 0.6. Unknowns count as middling.
      Worth 0.12 points per quality point above or below 70.
-   - Washdown known: +6 (Samuel: washdown is a high priority). Fish cleaning station known: +1.5.
+   - Washdown known: +6 points (12 nm for offshore fish; Samuel: washdown is a high priority). Fish cleaning station known: +1.5.
    - Spots worth a trip score 55+. On a weak day the floor steps down (45, 35, 25) and the card says so.
 4. **The card shows** the best water in Florida (up to three separate areas), the ramp closest to that water, and the
    three best trips (best ramp plus two that are at least 4 nm away), each with: fish score and run by water (and
    which inlet), what the ramp has, washdown, warnings, the closed-season note when the fish is closed there, and the
-   points behind its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot. **Clear** on the banner takes the marks off and puts back the fish that were showing before (unless you changed the fish since).
+   reason for its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot. **Clear** on the banner takes the marks off and puts back the fish that were showing before (unless you changed the fish since).
 
 ## Washdown and ratings
 
