@@ -22,6 +22,7 @@ import { initGulfStream } from './gulfstream.js';
 import { initBottomTemp, bottomHTML } from './bottomtemp.js';
 import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRoute } from './route.js';
+import { keepStack, switchPicture, onePicture, PICTURES } from './stack.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
 import { loadModInputs } from './modifiers.js';
@@ -134,7 +135,7 @@ function depthShadeColor(ft, shade) {
 }
 function renderDepthShade() {
   if (map.getLayer('depthshade')) return;
-  addBathyLayer(maplibregl, map, 'depthshade', depthShadeColor, map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined);
+  addBathyLayer(maplibregl, map, 'depthshade', depthShadeColor, 'hardbottom-fill');
   const l = LAYERS.find((x) => x.id === 'depthshade');
   if (l) applyLayer(l);
 }
@@ -167,7 +168,7 @@ const LAYERS = [
       ['land-road-label', 'text-opacity', 1], ['land-town', 'text-opacity', 1]],
   },
   {
-    id: 'contours', label: 'Depth contours', on: true, opacity: 1,
+    id: 'contours', label: 'Depth lines', on: true, opacity: 1,
     hint: 'Find ledges and drop-offs',
     note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
@@ -175,7 +176,7 @@ const LAYERS = [
       ['contours-minor', 'line-opacity', 0.9], ['contours-minor-label', 'text-opacity', 1]],
   },
   {
-    id: 'depthshade', label: 'Bottom depth (bathymetry)', on: false, opacity: 0.7,
+    id: 'depthshade', label: 'Bottom depth', on: false, opacity: 0.7,
     hint: 'The shape of the bottom, in color',
     note: 'Bathymetry is a map of the sea floor, like the hills and valleys on land. Red and yellow are shallow, green is around 100-200 ft, blue and purple are deep, and the shading shows slopes. Use it to spot ledges, humps, holes and the edge of the shelf at a glance. Marine charts show depth so boats do not run aground; they only tint the shallow water blue. This one is made for reading the bottom, not for judging safe water. It comes from NOAA surveys in squares about 200 yards wide out to 1,200 ft and half a mile wide past that, so a small ledge or a single wreck will not show.',
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
@@ -199,8 +200,8 @@ const LAYERS = [
     parts: [['structures-circle', 'circle-opacity', 1], ['structures-circle', 'circle-stroke-opacity', 1], ['structures-label', 'text-opacity', 1]],
   },
   {
-    id: 'hardbottom', label: 'Hard bottom and coral (mapped areas)', on: false, opacity: 0.8,
-    hint: 'Natural rock and coral, where reef fish live',
+    id: 'hardbottom', label: 'Hard bottom and coral', on: false, opacity: 0.8,
+    hint: 'Natural rock where reef fish live',
     note: 'Shaded areas are natural rock, live bottom and coral, where many snapper and grouper live. Marine charts mark the bottom type too, with short letters such as S for sand or Co for coral, because captains need to know it when they pick a place to anchor. Please anchor in sand, not on coral. From FWC-FWRI maps of all Florida. Large file, loads when switched on.',
     lazy: 'data/hardbottom.json',
     parts: [['hardbottom-fill', 'fill-opacity', 0.45], ['hardbottom-line', 'line-opacity', 1]],
@@ -397,6 +398,7 @@ const map = new maplibregl.Map({
 });
 watchReady(map);
 initWaterMask(map); // clip color layers to water (data/water/)
+map.once('style.load', () => keepStack(map)); // every layer in its place, whichever file adds it (js/stack.js)
 
 function contourColorExpr(colors) {
   return ['match', ['get', 'depth_ft'], 100, colors[100], 200, colors[200], 600, colors[600], 1000, colors[1000], 1500, colors[1500], '#333'];
@@ -582,6 +584,7 @@ function initBreaksAndRoute() {
     onShareLink: (plan) => onWater?.share.shareRoute(plan.points, `Trolling route ${plan.totalNm.toFixed(1)} nm`),
   });
   route.renderCard($('#route-card'));
+  keepOnePicture();
   syncQuick();
   // reload breaks whenever the satellite job publishes new data
   const check = () => {
@@ -643,13 +646,14 @@ function persistLayer(l) {
   saveSettings();
 }
 
+let depthDim = 1; // Bottom depth fades while fish hot spots show (setDim)
 function applyLayer(l) {
   if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
     if (!map.getLayer(layerId)) continue;
-    map.setPaintProperty(layerId, prop, l.opacity * factor);
+    map.setPaintProperty(layerId, prop, l.opacity * factor * (l.id === 'depthshade' ? depthDim : 1));
     visible.add(layerId);
   }
   for (const layerId of visible) map.setLayoutProperty(layerId, 'visibility', l.on ? 'visible' : 'none');
@@ -735,44 +739,70 @@ $('#maps-menu').addEventListener('input', (e) => {
   settings.basemap.overlay = Number(e.target.value); saveSettings(); syncChart();
 });
 
-// Water temp legend, satellite dates and color range: a fold right under "Sea surface temperature" in Layers.
-// Open by default; tap its header to hide it (remembered on this device).
-const SAT_FOLD_KEY = 'hotspot.layers.satfold.v1';
+// Satellite legend, dates and color range: a fold right under the satellite picture that is showing in Layers.
+// Folded until you open it, so the list fits on screen (remembered on this device).
+const SAT_FOLD_KEY = 'hotspot.layers.satfold.v2';
 const satFold = document.createElement('details');
 satFold.className = 'sat-fold';
-satFold.innerHTML = '<summary><span class="sat-fold-title">Water temp legend and dates</span></summary><div class="sat-fold-body"></div>';
-try { satFold.open = localStorage.getItem(SAT_FOLD_KEY) !== '0'; } catch { satFold.open = true; }
+satFold.innerHTML = '<summary><span class="sat-fold-title">Colors and dates</span></summary><div class="sat-fold-body"></div>';
+try { satFold.open = localStorage.getItem(SAT_FOLD_KEY) === '1'; } catch { /* private mode: folded */ }
 satFold.addEventListener('toggle', () => { try { localStorage.setItem(SAT_FOLD_KEY, satFold.open ? '1' : '0'); } catch { /* private mode */ } });
 
-/** Fade the water colors while fish hot spots show, so the two color scales don't blend. */
+/** Fade the full-color pictures while fish hot spots show, so the two color scales don't blend. */
 function setDim() {
   const f = hotspots?.selected.length && hotspots.item.on ? 0.45 : 1;
   sat?.setDim?.(f); bottomTemp?.setDim(f);
+  // bottom depth fades less: reef fish spots are rings, which read on it, and the bottom's shape is the point
+  const d = f < 1 ? 0.75 : 1;
+  if (d !== depthDim) { depthDim = d; applyLayer(LAYERS.find((l) => l.id === 'depthshade')); }
 }
 
-// Bottom temperature shares its colors with the surface layers, so only one kind shows at a time.
-// Turning it off puts back what it hid.
-const BOTTOM_HID_KEY = 'hotspot.bottomtemp.hid.v1'; // remembered, so it still works after the app was closed
-function setBottomTemp(on, putBack = true) {
-  let hid = [];
-  if (on) {
-    hid = (sat?.items || []).filter((it) => (it.id === 'sst' || it.id === 'chl') && it.on).map((it) => it.id);
-  } else if (putBack) {
-    try { hid = JSON.parse(localStorage.getItem(BOTTOM_HID_KEY)) || []; } catch { /* nothing remembered */ }
+// Full-color pictures (water temp, water color, bottom temp, bottom depth) cover the map, so one shows at a time
+// (js/stack.js). Turning one off brings back the one it replaced; that is remembered, so it works after a restart.
+const PICTURE_KEY = 'hotspot.picture.before.v1', OLD_PICTURE_KEY = 'hotspot.bottomtemp.hid.v1';
+function pictureMemory() {
+  try {
+    const m = JSON.parse(localStorage.getItem(PICTURE_KEY));
+    if (m) return m;
+    const old = JSON.parse(localStorage.getItem(OLD_PICTURE_KEY)); // from before Dec 24, 2026
+    return old?.length ? { for: 'bottomtemp', back: old[0] } : null;
+  } catch { return null; }
+}
+function rememberPicture(m) {
+  try {
+    localStorage.removeItem(OLD_PICTURE_KEY);
+    if (m) localStorage.setItem(PICTURE_KEY, JSON.stringify(m)); else localStorage.removeItem(PICTURE_KEY);
+  } catch { /* private mode */ }
+}
+const pictureOf = (id) => LAYERS.find((l) => l.id === id) || (id === 'bottomtemp' ? bottomTemp?.item : sat?.items.find((it) => it.id === id));
+const picturesOn = () => PICTURES.filter((id) => pictureOf(id)?.on);
+/** Show this picture and no other (null = none). */
+function showPicture(id) {
+  // the old ones go first, so the map never draws two
+  for (const p of [...PICTURES.filter((x) => x !== id), ...(id ? [id] : [])]) {
+    const it = pictureOf(p), on = p === id;
+    if (!it || !!it.on === on) continue;
+    if (it.setOn) it.setOn(on); else { it.on = on; applyLayer(it); persistLayer(it); }
   }
-  sat?.items.filter((it) => hid.includes(it.id)).forEach((it) => it.setOn(!on));
-  try { localStorage.setItem(BOTTOM_HID_KEY, JSON.stringify(on ? hid : [])); } catch { /* private mode */ }
-  bottomTemp.item.setOn(on);
+}
+function setPicture(id, on) {
+  const r = switchPicture(id, on, picturesOn(), pictureMemory());
+  rememberPicture(r.memory);
+  showPicture(r.show);
   buildPanel(); syncQuick();
+}
+/** Settings from before Dec 24, 2026 can have several pictures on: keep one. */
+function keepOnePicture() {
+  const on = picturesOn();
+  if (on.length > 1) showPicture(onePicture(on));
 }
 
 function satItem(it, extra = {}) {
   return {
     id: it.id, label: it.label, on: it.on, opacity: it.opacity, ...extra,
     onToggle: (on) => {
-      if (it.id === 'bottomtemp') { setBottomTemp(on); return; }
+      if (PICTURES.includes(it.id)) { setPicture(it.id, on); return; }
       it.setOn(on);
-      if (on && (it.id === 'sst' || it.id === 'chl') && bottomTemp?.item.on) setBottomTemp(false, false);
       syncQuick();
     },
     onOpacity: (x) => it.setOpacity(x),
@@ -859,12 +889,37 @@ map.on('moveend', () => {
   if (sa.region !== panelRegion || sa.month !== panelMonth || sa.areaName !== panelArea) buildPanel();
 });
 
+// The Layers list: which group each layer sits in, and the order inside it. A layer that isn't named here lands at the
+// end of its default group (map layers: On the bottom; satellite and ocean layers: Edges and currents).
+// `rare` ones wait behind "More" until they are switched on or searched for, so the list stays short.
+const PANEL_GROUPS = {
+  color: ['sst', 'chl', 'bottomtemp', 'depthshade'],
+  water: ['breaks', 'gulfstream', 'sarg', 'currents', 'height'],
+  map: ['contours', 'relief', 'structures', 'hardbottom', 'gpx', 'reefzones', 'oldgrounds'],
+};
+const PANEL_RARE = new Set(['reefzones', 'oldgrounds']);
+/** Rows sorted into their groups. */
+function panelGroups(mapItems, waterItems) {
+  const out = { color: [], water: [], map: [] };
+  const home = (id, dflt) => Object.keys(PANEL_GROUPS).find((g) => PANEL_GROUPS[g].includes(id)) || dflt;
+  for (const [items, dflt] of [[mapItems, 'map'], [waterItems, 'water']]) {
+    for (const it of items) out[it.parent ? home(it.parent, dflt) : home(it.id, dflt)].push(PANEL_RARE.has(it.id) ? { ...it, rare: true } : it);
+  }
+  for (const [g, items] of Object.entries(out)) {
+    const at = (it) => { const i = PANEL_GROUPS[g].indexOf(it.id); return i < 0 ? 99 : i; };
+    items.sort((a, b) => at(a) - at(b));
+  }
+  return out;
+}
+
 let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
     keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
+    keyOpen: PICTURES.includes(l.id),
     onToggle: (on) => {
+      if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
       l.on = on;
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
       applyLayer(l); persistLayer(l);
@@ -872,29 +927,30 @@ function buildPanel() {
     onOpacity: (x) => { l.opacity = x; applyLayer(l); persistLayer(l); },
   }));
   if (gpx) mapItems.push(gpx.item);
+  const satPicture = ['sst', 'chl'].find((id) => pictureOf(id)?.on); // the satellite picture showing: its legend and cloud gaps sit under it
 
-  const water = sat ? sat.items.map((it) => satItem(it, {
+  const water = sat ? sat.items.filter((it) => it.id !== 'filled' || satPicture || it.on).map((it) => satItem(it, {
     ...(it.id === 'sst' || it.id === 'chl' ? { inlineOpacity: true } : {}),
     keywords: it.id === 'sst' ? 'water temperature sst temp breaks opacity see-through fade' : it.id === 'chl' ? 'chlorophyll water color green blue edge' : it.id === 'sarg' ? 'weedline weed line sargassum seaweed mahi dolphin floating' : 'clouds cloudy gaps filled outline age old',
-    ...(it.id === 'sst' ? { attach: satFold } : {}),
-    ...(it.id === 'sst' ? { hint: 'How warm the surface is, from satellite',
+    ...(it.id === satPicture ? { attach: satFold } : {}),
+    ...(it.id === 'filled' ? { parent: satPicture || 'sst' } : {}),
+    ...(it.id === 'sst' ? { hint: 'How warm the surface is',
       note: 'Satellite water temperature at the surface in °F. Anglers use it to find water in the range a fish likes and breaks, where the color changes fast. This comes from satellites; marine charts have no symbol for water temperature. It fades while fish hot spots are showing, so the two color scales do not blend together; slide the opacity up if you want it stronger.' } : {}),
-    ...(it.id === 'filled' ? { hint: 'Shows which water temps are older readings', note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
-    ...(it.id === 'chl' ? { hint: 'Blue water or green water, and the edge between',
+    ...(it.id === 'filled' ? { hint: 'Which readings are older', note: 'Gray = clouds hid the water, so the color there is an older reading; the darker the gray, the older it is. Light: under 1 day. Medium: 1 to 2 days. Dark: over 2 days. The age is written on each patch. Same switch as the water temp label at the top of the map.' } : {}),
+    ...(it.id === 'chl' ? { hint: 'Blue water, green water, the edge',
       note: 'Chlorophyll is the green in tiny floating plants, which feed the food chain. Low = clearer, bluer water; high = greener water. Many offshore anglers look for clean blue water and work the edge where the color changes. This comes from satellites; marine charts have no symbol for it.' } : {}),
     ...(it.id === 'sarg' ? { hint: 'Floating weed that mahi gather under', note: 'Floating weed seen by satellite (USF/NOAA, about 1 mile pixels). Mahi and jacks gather under it. This comes from satellites; marine charts have no symbol for it. Only big mats show and clouds leave gaps.' } : {}),
   })) : [];
 
-  if (breaks) water.splice(1, 0, satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
+  if (breaks) water.push(satItem(breaks.item, { keywords: 'temperature breaks edge trolling 77 wahoo temp change ledge drop shelf edge', swatches: breaks.swatches,
     hint: 'Sharp temperature edges where bait gathers',
     note: 'A temperature break is where the water temperature changes fast: 3°F or more within about 5 nm. Bait gathers along these edges and draws mahi, tuna and wahoo, so crews troll along the line. Breaks can move miles in hours. They come from satellites; marine charts have no symbol for them. Yellow = 3°F, red = 5°F or more, dashed white = the 77°F line. A magenta glow marks where a break crosses the ledge (the 100-300 ft top of the shelf-edge drop), where wahoo crews like to look. Faded dashed lines are on satellite readings more than a day old (clouds); thin dashed lines are soft breaks, 2°F over about 10 nm, drawn offshore only when the readings are old. Tap a line for details.' }));
-  if (gulfStream) water.splice(breaks ? 2 : 1, 0, satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
+  if (gulfStream) water.push(satItem(gulfStream.item, { keywords: 'gulf stream florida current loop current west wall edge blue water current knots drift', swatches: gulfStream.swatches,
     hint: 'The warm, fast current offshore, and its edge',
     note: "Where the Gulf Stream runs today (the Loop Current in the Gulf). Wahoo and mahi ride along its edges, so crews troll there. Captains also plan for it because it averages about 2.5 knots, up to about 4.5 off Cape Florida, and wind against it builds steep seas. Some marine charts mark roughly where its middle runs, but NOAA's Coast Pilot warns that its speed and position change from day to day. Bold line = a sharp edge where the water warms fast into the stream; dashed = a softer edge placed from satellite currents. Arrows show which way it flows; zoom in for speed in knots. Updated from NOAA satellite data several times a day. Display only: it doesn't change the hot spots. Tap the stream for speed and direction." }));
   if (ocean) {
     const [cur, ssh] = ocean.items;
-    const at = water.findIndex((i) => i.id === 'gulfstream') + 1;
-    water.splice(at, 0,
+    water.push(
       satItem(cur, { attach: cur.attach, keywords: 'current currents drift set knots flow direction speed ocean arrows rtofs',
         hint: 'Which way the water moves, and how fast',
         note: "What it shows: arrows point the way the surface water is moving; longer = faster. Zoom in for knots, or tap the map for speed and direction. How anglers use it: to tell which side of a reef or wreck the current pushes against (Marlin Magazine), to anchor up-current and drop back on a reef (Florida Sportsman), and to find the edges of the Gulf Stream and its eddies, where weed, bait and then gamefish gather (Salt Water Sportsman). On marine charts: nautical charts mark strong currents to warn boats away from them, and current forecasts help ships travel safely (NOAA Ocean Service). Limits: this is NOAA's ocean model (Global RTOFS), averaged over each day, so tide flow at inlets and along the beach is not in it, and water under 40 ft is left blank. On four days we checked against shore radar (Oct to Dec 2026) it was typically 0.2 to 0.5 kt off near Cape Canaveral and 0.6 to 1 kt off from the Keys to Miami. Display only: it doesn't change the hot spots." }),
@@ -902,10 +958,15 @@ function buildPanel() {
         hint: 'Hills and dips in the ocean that show eddies and edges',
         note: "What it shows: the ocean has low hills and dips. Lines join spots of equal height, in inches above or below level, like a hiking map. Higher water tends to be warmer (NOAA). How anglers use it: fish where high and low water meet, and use it to back up a temperature or color edge, even when clouds hide the water temp (Marlin Magazine). Lines packed close together = the strongest current (NASA). A LOW spinning counterclockwise brings up cold, food-rich water from the deep; a HIGH spinning clockwise holds warm water in its middle; both can be productive (NOAA Fisheries). On marine charts: NOAA's guide to nautical charts covers depths, tides and currents, not this. You will see it on offshore fishing charts, usually called altimetry. Limits: this is NOAA's ocean model (Global RTOFS), good for big features well offshore, not for one exact spot. Water under 100 ft is left blank. It is not the tide. Display only: it doesn't change the hot spots." }));
   }
-  if (bottomTemp) water.push(satItem(bottomTemp.item, { keywords: 'bottom temperature temp water on the bottom cold upwelling thermocline reef snapper grouper deep', swatches: bottomTemp.swatches,
-    hint: 'How warm the water is down on the reefs', alert: bottomTemp.alert || undefined,
+  if (bottomTemp) water.push(satItem(bottomTemp.item, { keyOpen: true, keywords: 'bottom temperature temp water on the bottom cold upwelling thermocline reef snapper grouper deep', swatches: bottomTemp.swatches,
+    hint: 'How warm it is down on the reefs', alert: bottomTemp.alert || undefined,
     note: 'Water temperature at the sea floor, 40 to 600 ft deep. This is an estimate from NOAA\'s RTOFS ocean model, not a reading. Use it to spot cold water sliding in under a warm surface, which a satellite can\'t see. Survey traps caught red snapper, vermilion, triggerfish and white grunt more readily in warmer bottom water, and black sea bass in cooler (Bacheler and Shertzer 2020). Nautical charts have no symbol for water temperature. Checked against 142 thermometer drops off northeast Florida in 40 to 200 ft, it was off by 1.5°F on average, but about 3°F too warm when the bottom was cold. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides surface temperature and water color, so the colors don\'t mix.' }));
-  const sections = [{ id: 'water', title: 'Water', limit: 10, items: water }];
+  const groups = panelGroups(mapItems, water);
+  const sections = [
+    { id: 'color', title: 'Color the map', sub: 'one at a time', fixed: true, items: groups.color },
+    { id: 'water', title: 'Edges and currents', fixed: true, items: groups.water },
+    { id: 'map', title: 'Depth, reefs and waypoints', fixed: true, items: groups.map },
+  ];
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
@@ -965,7 +1026,6 @@ function buildPanel() {
     });
   }
   else if (route) sections.push({ id: 'fish', title: 'Fish hot spots', items: [satItem(route.item, { keywords: 'route wahoo line autopilot gpx garmin trolling', onToggle: (on) => setRouteTool(on, { pickFish: false }) })] });
-  sections.push({ id: 'map', title: 'Depth, reefs and waypoints', items: mapItems });
   panelSections = sections;
   if (panel) panel.setSections(sections);
   else panel = createSearchPanel($('#layer-list'), { sections });
@@ -1005,6 +1065,10 @@ async function applyViewState(v, { camera = false, restore = false } = {}) {
     if (l.on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));
     applyLayer(l); persistLayer(l);
   }
+  // one picture at a time, and before the fish are scored so two never show together
+  if (PICTURES.some((id) => L[id])) rememberPicture(null);
+  const picture = onePicture(PICTURES.filter((id) => L[id]?.on));
+  if (picture) showPicture(picture);
   // fish first, so the trolling route plans for the right fish
   if (hotspots && Array.isArray(v.species)) {
     await hotspots.setSelected(Array.isArray(v.picked) ? v.picked : v.species);
@@ -1014,10 +1078,8 @@ async function applyViewState(v, { camera = false, restore = false } = {}) {
     const s = L[it.id];
     if (!s) continue;
     if (typeof s.opacity === 'number' && s.opacity !== it.opacity) it.setOpacity(s.opacity);
-    if ('on' in s && !!s.on !== !!it.on) it.setOn(!!s.on);
+    if ('on' in s && !!s.on !== !!it.on && !(s.on && PICTURES.includes(it.id))) it.setOn(!!s.on);
   }
-  // a view that brings back the surface colors takes the bottom ones off (they share a color scale)
-  if (bottomTemp?.item.on && sat?.items.some((it) => (it.id === 'sst' || it.id === 'chl') && it.on)) setBottomTemp(false, false);
   buildPanel();
   syncQuick();
 }
@@ -1025,6 +1087,14 @@ let rail = null;
 const views = initViews({
   capture: viewState, apply: applyViewState, restore: restoreState, hotspots: () => hotspots, map,
   onChange: () => rail?.renderPins(),
+  // water color is worth showing when at least half the water on screen has a reading (weak signal counts as no)
+  canShow: async (id) => {
+    if (id !== 'chl') return true;
+    const share = sat?.chlShare(map.getBounds()).catch(() => 0);
+    return (await Promise.race([share, new Promise((ok) => { setTimeout(ok, 3000, 0); })])) >= 0.5;
+  },
+  // on a phone the Top spots and route cards cover the map, so a new view starts with them folded to their title lines
+  onUsed: () => { if (window.innerWidth < 700) { topSpots?.setOpen(false); route?.fold(); } },
   pins: { isPinned: (k, id) => !!rail?.isPinned(k, id), toggle: (p) => rail?.togglePin(p) },
 });
 function openViews() {
@@ -1736,7 +1806,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const sstTxt = v?.sstF != null ? `${v.sstF.toFixed(1)} °F <span class="small muted">(${esc(v.sstProduct || '')}${sstAge ? `, ${esc(sstAge)}` : ''})</span>`
     : map.getLayer('sat-sst') && map.getLayoutProperty('sat-sst', 'visibility') !== 'none'
       ? '<span class="muted">No satellite reading for this spot (clouds, land or data not loaded)</span>'
-      : '<span class="muted">No reading (turn on Sea surface temperature)</span>';
+      : '<span class="muted">No reading (water temp not loaded yet)</span>';
   const chlTxt = v?.chl != null && (depth == null || depth >= 66)
     ? `<dt>Chlorophyll</dt><dd>${v.chl < 0.1 ? v.chl.toFixed(3) : v.chl.toFixed(2)} mg/m³ <span class="small muted">${v.chl < 0.15 ? 'blue water' : v.chl < 0.5 ? 'blue-green' : 'green water'}${v.chlAgeH != null ? `, ${fmtAgeH(v.chlAgeH)}` : ''}</span></dd>` : '';
   const bottom = bottomHTML(bottomTemp?.at(at.lon, at.lat));

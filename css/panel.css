@@ -42,7 +42,9 @@
 .sp-opacity { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted); }
 .sp-opacity input { flex: 1; height: 30px; accent-color: var(--accent); }
 .sp-opacity.sp-inline-op { padding: 0 6px 6px var(--sp-indent); }
-.sp-item:not(.on) .sp-inline-op { display: none; }
+.sp-item:not(.on) :is(.sp-inline-op, .sp-key) { display: none; }
+.sp-swatches.sp-key { margin: 0; padding: 0 6px 6px var(--sp-indent); }
+.sp-headsub { font-size: .82rem; font-weight: 400; color: var(--muted); }
 .sp-opacity output { width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
 .sp-swatches { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .85rem; margin-top: 4px; }
 .sp-swatch { display: inline-flex; align-items: center; gap: 5px; }
