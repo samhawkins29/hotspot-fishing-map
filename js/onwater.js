@@ -2,7 +2,7 @@
 // share by link and the first-run tips. js/app.js calls initOnWater(ctx) once, after GPS is set up.
 //
 // ctx: { map, getMyPosition, getMotion, onFix(fn) -> off, holdGPS(tag), releaseGPS(tag), holdWake(tag),
-//        releaseWake(tag), gpsOn(), getManifest(), closeAll(), onChange(), safetyShown }
+//        releaseWake(tag), gpsOn(), getManifest(), closeAll(), onChange(), saveSpot(spot), safetyShown }
 import { initGoTo } from './goto.js';
 import { initMOB } from './mob.js';
 import { initShare } from './share.js';
@@ -58,11 +58,13 @@ export function initOnWater(ctx) {
   $('#btn-tips')?.addEventListener('click', () => { ctx.closeAll(); showTour({ force: true }); });
 
   // ---- tap card buttons ----
-  function cardButtonsHTML() {
-    return '<div class="onw-card-btns"><button type="button" class="wide-btn" data-onw="goto">➜ Go to</button>' +
+  function cardButtonsHTML({ saved = false } = {}) {
+    return `<div class="onw-card-btns"><button type="button" class="wide-btn" data-onw="spot">📌 ${saved ? 'Edit spot' : 'Save spot'}</button>` +
+      '<button type="button" class="wide-btn" data-onw="goto">➜ Go to</button>' +
       '<button type="button" class="wide-btn" data-onw="share">🔗 Share link</button></div>';
   }
   function wireCardButtons(root, spot) {
+    root?.querySelector('[data-onw="spot"]')?.addEventListener('click', () => ctx.saveSpot(spot));
     root?.querySelector('[data-onw="goto"]')?.addEventListener('click', () => {
       ctx.closeAll();
       goTo.start({ ...spot, name: spot.name || 'Map spot' });

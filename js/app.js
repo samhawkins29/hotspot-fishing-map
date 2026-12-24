@@ -12,6 +12,7 @@ import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
+import { initSpots, parseLatLon } from './spots.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { ledgeBreaksForScoring } from './ledge.js';
@@ -402,7 +403,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 whenReady(map, () => {
@@ -430,12 +431,20 @@ map.on('load', async () => {
   initStamps(() => sat.inputAge());
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
-  gpx = initGPX(map, {});
+  gpx = initGPX(map, { onShow: () => panel?.updateItem('gpx', { on: true }) });
+  spots = initSpots({
+    map, gpx, getMyPosition: () => myPosition, depthAt: depthNow,
+    beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
+    show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
+    toast: (t) => onWater?.toast(t),
+  });
+  tripSheets.push(spots);
+  $('#tm-spots')?.addEventListener('click', () => spots.open());
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
-  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load waypoints (GPX file)'; }
   const gr = $('#gpx-slot .gpx-remove');
-  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove waypoints'; }
+  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove all my spots'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
@@ -1097,7 +1106,7 @@ const offline = initOffline({ map, getManifest: () => sat?.manifest || null, bef
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, guides, offline, install];
-function closeTrip() { for (const t of tripSheets) t.close(); }
+function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   closeMenus();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
@@ -1272,6 +1281,13 @@ function railTools() {
       return { id: b.id, label, icon: ico, keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
     });
 }
+// Fly to a place, reef or saved spot and open its card.
+function goToPlace(h) {
+  map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
+  map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
+  const wpt = h.wpt ? { properties: { name: h.wpt.name, desc: h.wpt.desc, uid: h.wpt.uid } } : null;
+  showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
+}
 rail = initRail({
   items: railItems,
   toggleItem: railToggleItem,
@@ -1288,12 +1304,8 @@ rail = initRail({
   ],
   reefs: reefList,
   waypoints: () => gpx?.getWaypoints() || [],
-  goTo: (h) => {
-    map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
-    map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
-    const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
-    showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
-  },
+  coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
+  goTo: goToPlace,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
   showingFish: () => (hotspots?.item.on ? hotspots.selected : []),
   fishName: (id) => { // local name where the map is (e.g. "White trout" in NE), else the common name
@@ -1325,6 +1337,7 @@ initCards({
     shut('views-sheet', () => views.close());
     shut('ramps-sheet', () => ramps.close());
     shut('fishrank-sheet', () => fishRank.close());
+    shut('spots-sheet', () => spots.close());
     shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
     shut('guides-sheet', () => guides.close());
@@ -1604,6 +1617,7 @@ onWater = initOnWater({
   getManifest: () => sat?.manifest || null,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); infoTap++; togglePanel('info-sheet', false); },
   openTides: () => openTrip(tideTable),
+  saveSpot: (s) => (s.uid ? spots?.openEdit(s.uid) : spots?.openNew(s)),
   onChange: syncQuick,
   safetyShown,
 });
@@ -1704,7 +1718,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   }
   html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
-  html += onWater?.cardButtonsHTML() || '';
+  html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid }) || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   if (wpt) {
@@ -1732,7 +1746,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
-  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '' });
+  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '', uid: structure ? null : wpt?.properties?.uid });
   $('#btn-catch-here')?.addEventListener('click', () => {
     const mark = structure?.properties?.name || wpt?.properties?.name || null;
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });
