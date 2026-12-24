@@ -45,6 +45,7 @@
 
 /* ---- Tools rows ---- */
 .tm-item.tm-mob { background: var(--danger); border-color: var(--danger); color: var(--danger-fg); }
+.tm-item.tm-mob .tm-ico .ico { color: inherit; }
 .tm-item.tm-mob small { color: var(--danger-fg); opacity: .9; }
 .tm-item.tm-mob:hover { background: var(--danger); filter: brightness(1.08); }
 .rail-pin[title="Man overboard"] { background: var(--danger); color: var(--danger-fg); }

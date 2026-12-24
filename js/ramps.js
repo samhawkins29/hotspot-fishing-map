@@ -1,4 +1,4 @@
-// Best ramp (Tools > Best ramp): pick a fish, the app finds the best water for it in Florida right
+// Best ramp (Plan > Best ramp): pick a fish, the app finds the best water for it in Florida right
 // now and the boat ramp to launch from. Works offline (ramp file and water distances are cached).
 //
 // initRamps({ map, hotspots, showFish(id), onFrom, goodFrom(inlet, month), beforeLayerId }) -> { open(), close(), toggle() }

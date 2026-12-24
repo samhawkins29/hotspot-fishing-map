@@ -1,5 +1,5 @@
 {
- "about": "Long trips (Tools > Long trip): what to carry, weather, paperwork and fuel for the Dry Tortugas, the Bahamas and other long runs. Hand-kept; grades are filled in by tools/grade_long_trip.py. See docs/LONG-TRIPS.md. 'own' lines are our own plain advice or a gap, with no outside claim in them.",
+ "about": "Long trips (Plan > Long trip): what to carry, weather, paperwork and fuel for the Dry Tortugas, the Bahamas and other long runs. Hand-kept; grades are filled in by tools/grade_long_trip.py. See docs/LONG-TRIPS.md. 'own' lines are our own plain advice or a gap, with no outside claim in them.",
  "checked": "2026-12-24",
  "fuel": {
   "note": "Slow running burns more fuel for each mile. best and slow are miles per gallon at the boat's best speed on plane (20 mph and up) and at its worst speed below 20 mph.",

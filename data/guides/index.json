@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "List of guides shown in Tools > Guides, in this order. One file per guide: data/guides/<id>.json. Format: docs/GUIDES.md.",
+ "note": "List of guides shown in Plan > Guides, in this order. One file per guide: data/guides/<id>.json. Format: docs/GUIDES.md.",
  "guides": [
   {
    "id": "fishing-styles",

@@ -162,11 +162,14 @@ a.tm-item { text-decoration: none; }
   }
   .rail-top { flex: 1; flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 2px; }
   .rail-btn { width: 60px; min-height: 56px; }
-  .rail-top .rail-btn { flex: 1 1 0; width: auto; min-width: 52px; }
+  .rail-top .rail-btn { flex: 1 1 0; width: auto; min-width: 44px; }
   .rail-top .rail-pin { flex: 0 0 56px; }
   .rail-add { display: none; }
   .rail-pin, .rail-pin + .rail-pin { border-top: none; border-radius: var(--radius); }
-  .rail-me { flex: 1 1 0; width: auto; min-width: 52px; max-width: 72px; }
+  .rail-me { flex: 1 1 0; width: auto; min-width: 48px; max-width: 60px; }
+  /* Plan's two columns on a narrow screen: smaller icons and padding so the names stay on one line */
+  .tm-grid .tm-item { gap: 6px; padding: 6px 8px; font-size: .98rem; }
+  .tm-grid .tm-ico { width: 1.2em; font-size: 1.1rem; }
   /* avatar the same height as the other icons so all the labels line up */
   .rail-avatar { width: 1.45rem; height: 1.45rem; font-size: .9rem; }
   .readout { padding: 5px 9px; font-size: .85rem; }
@@ -178,11 +181,13 @@ a.tm-item { text-decoration: none; }
 /* Short screens (phone on its side, about 852 x 393): icons only on the rail (labels hidden, the name stays
    as the button's accessible name and tooltip), and a smaller position box */
 @media (max-height: 500px) {
-  :root { --rail-btn: 48px; --touch-lg: 52px; --rail-size: 60px; }
+  :root { --rail-btn: 44px; --touch-lg: 52px; --rail-size: 60px; }
   .rail-btn { font-size: .66rem; }
   .rail-top .rail-lbl, .rail-me .rail-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .rail-ico { font-size: 1.3rem; }
   .rail-avatar { width: 1.7em; height: 1.7em; font-size: 1rem; }
+  .rail-add { display: none; } /* it is in the Me menu */
+  .rail-top { gap: 2px; }
   #rail { gap: 2px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
   .readout { padding: 3px 8px; min-height: 44px; font-size: .78rem; line-height: 1.15; }
   .readout .ro-pos { font-size: .85rem; }

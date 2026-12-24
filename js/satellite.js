@@ -742,7 +742,7 @@ export function initSatellite(map, opts = {}) {
         ? `<button class="sat-chip sat-chip-off" data-choice="${d}" aria-pressed="false" disabled title="Not saved on this device">${esc(fmtDay(d))}</button>`
         : `<button class="sat-chip" data-choice="${d}" aria-pressed="${state.choice === d}">${esc(fmtDay(d))}</button>`)).join('');
     const offNote = dayNote || anyOff
-      ? `<p class="sat-note">${esc(dayNote)}${dayNote && anyOff ? ' ' : ''}${anyOff ? 'Grey days aren\'t saved on this device. Next time you have signal, save them with Tools &gt; Download this area.' : ''}</p>` : '';
+      ? `<p class="sat-note">${esc(dayNote)}${dayNote && anyOff ? ' ' : ''}${anyOff ? 'Grey days aren\'t saved on this device. Next time you have signal, save them with Plan &gt; Download this area.' : ''}</p>` : '';
     const p = products();
     const hasPass = (p.sst_pass?.items || []).some((x) => x.date === state.choice);
     const hasBlend = (p.sst_blend?.items || []).some((x) => x.date === state.choice);

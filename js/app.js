@@ -711,7 +711,7 @@ function renderMapsMenu() {
     `${times ? times.split('   |   ').map((t) => `<small>${esc(t)}</small>`).join('') : ''}</span>${refreshBtnHTML({ attrs: 'id="maps-refresh"', tip: 'Refresh the map', busy: mapsRefreshing })}</div>`);
   $('#maps-extra').innerHTML = extra.join('');
   $('#maps-hint').innerHTML = navigator.onLine === false
-    ? 'Offline: the NOAA chart shows where you looked or downloaded (Tools &gt; Download this area). Photo maps need internet.'
+    ? 'Offline: the NOAA chart shows where you looked or downloaded (Plan &gt; Download this area). Photo maps need internet.'
     : mode !== 'chart' ? '<help-note>Depth lines, reefs, water temp and hot spots stay on top. Photos are saved as you view them.</help-note>' : '';
 }
 window.addEventListener('online', renderMapsMenu);
@@ -806,7 +806,6 @@ function satItem(it, extra = {}) {
 
 // Tools menu rows for the trolling breaks and the trolling route; a dot on Tools when something in it is on
 function syncQuick() {
-  $('#btn-breaks').setAttribute('aria-pressed', String(!!breaks?.item.on));
   // the route row reads ON only when a line can show; on a fresh start with no fish it says so instead
   const routeShows = !!route?.showing;
   $('#btn-route').setAttribute('aria-pressed', String(routeShows));
@@ -816,19 +815,11 @@ function syncQuick() {
     rh.hidden = !waiting;
     rh.textContent = !waiting ? '' : hotspots.selected.length ? 'Pick a trolled fish (wahoo, mahi, tuna, kings), or tap for wahoo' : 'Pick a fish first, or tap for wahoo';
   }
-  $('#btn-savegpx').disabled = !routeShows;
   const isOn = (sel) => $(sel)?.getAttribute('aria-pressed') === 'true';
-  $('#btn-tools').classList.toggle('has-on', ['#btn-breaks', '#btn-route', '#btn-follow', '.measure-btn', '#tm-anchor'].some(isOn));
+  $('#btn-tools').classList.toggle('has-on', ['#btn-route', '#btn-follow', '.measure-btn', '#tm-anchor'].some(isOn));
   $('#btn-settings').classList.toggle('has-on', ['#btn-wake'].some(isOn));
   rail?.renderPins();
 }
-$('#btn-savegpx').addEventListener('click', () => { route?.openSave(); closeMenus(); });
-$('#btn-breaks').addEventListener('click', () => {
-  if (!breaks) return;
-  breaks.item.setOn(!breaks.item.on);
-  panel?.updateItem('breaks', { on: breaks.item.on });
-  syncQuick();
-});
 // What turning the trolling route on changed (fish picked, hot spots on), so turning it off puts it back.
 // Kept on the device so it still works after the app reloads.
 const ROUTE_UNDO_KEY = 'hotspot.routeUndo.v1';
@@ -1110,7 +1101,7 @@ function openViews() {
 }
 
 let rampUndo = null; // { before, after } map state around the last "Show on map" from Best ramp
-// Best ramp (Tools > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
+// Best ramp (Plan > Best ramp): pick a fish, find the best water in Florida now and the ramp to launch from
 const ramps = initRamps({
   map, hotspots: () => hotspots, beforeLayerId: 'tap-point',
   async showFish(id) {
@@ -1140,7 +1131,7 @@ $('#tm-ramps')?.addEventListener('click', () => {
   ramps.open();
 });
 
-// Fish to target now (Tools): every fish in reach of one inlet, best trip first (js/fishrank.js)
+// Fish to target now (Plan): every fish in reach of one inlet, best trip first (js/fishrank.js)
 const fishRank = initFishRank({
   map, hotspots: () => hotspots, ready: fishRulesReady,
   // today's rules for the water the spot is in; when they are too old, the closed-season notes
@@ -1158,28 +1149,28 @@ const fishRank = initFishRank({
 });
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
-// Tides and solunar (Tools): tide table, tide curve, moon and feeding times, two weeks ahead (js/tidetable.js)
+// Tides and solunar (Plan): tide table, tide curve, moon and feeding times, two weeks ahead (js/tidetable.js)
 const tideTable = initTideTable({ map, getMyPosition: () => myPosition, gpsOn: () => watchId !== null });
 $('#tm-tides')?.addEventListener('click', () => openTrip(tideTable));
 
-// Before you go (Tools): boat checklist and float plan. Both are sheets beside the rail, saved on the device.
+// Before you go (Plan): boat checklist and float plan. Both are sheets beside the rail, saved on the device.
 const floatPlan = initFloatPlan({
   map,
   getMyPosition: () => myPosition,
   getRoute: () => (route?.item?.on ? route.plan : null),
 });
 const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
-// Trip prep (Tools > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
+// Trip prep (Plan > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
 const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
-// Guides (Tools > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
+// Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
-// Download this area (Tools) + the offline pack saved in the background + the Offline badge (js/offline.js)
+// Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-// Rigs (Tools > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
+// Rigs (Plan > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
 const rigs = initRigs({ hotspots: () => hotspots, onTripPrep: () => openTrip(tripPrep) });
-// Long trip (Tools > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
+// Long trip (Plan > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
 const longTrip = initLongTrip({ map, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, rigs, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
@@ -1205,7 +1196,7 @@ $('#me-install')?.addEventListener('click', () => install.open());
 // ---------------------------------------------------------------------------
 // Panels slide out beside the rail (one at a time); menus pop out next to their button.
 const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
-const MENUS = { 'maps-menu': '#btn-maps', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
+const MENUS = { 'maps-menu': '#btn-maps', 'plan-menu': '#btn-plan', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
 
 function togglePanel(id, force) {
   const el = document.getElementById(id);
@@ -1224,6 +1215,7 @@ $('#btn-layers').addEventListener('click', () => togglePanel('layers-panel'));
 $('#btn-search').addEventListener('click', () => togglePanel('search-panel'));
 $('#btn-views').addEventListener('click', () => ($('#views-sheet').hidden ? openViews() : views.close()));
 $('#me-views').addEventListener('click', () => openViews());
+$('#me-catches').addEventListener('click', () => { closeMenus(); catchLog?.openList(); });
 $('#me-pins').addEventListener('click', () => { closeMenus(); toggleMenu('pin-menu'); });
 // keep the Views rail button lit while the views sheet is open
 new MutationObserver(() => $('#btn-views').setAttribute('aria-expanded', String(!$('#views-sheet').hidden)))
@@ -1283,12 +1275,13 @@ function placeMenu(el, btn) {
   const cs = getComputedStyle(document.documentElement);
   const railW = parseFloat(cs.getPropertyValue('--rail-w')) || 0;
   const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
-  el.style.left = el.style.top = el.style.right = el.style.bottom = '';
+  el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.maxHeight = '';
   const w = el.offsetWidth, h = el.offsetHeight;
   let left, top;
   if (btn.id === 'btn-settings') {
     left = Math.max(railW + 8, W - w - 8);
     top = b.bottom + 8;
+    el.style.maxHeight = `${Math.round(H - bottomH - top - 8)}px`; // it starts lower than the others: scroll, never run off the screen
   } else if (railW > 0) {
     left = railW + 8;
     top = Math.max(8, Math.min(b.top, H - bottomH - h - 8));
@@ -1300,6 +1293,7 @@ function placeMenu(el, btn) {
   el.style.top = `${Math.round(top)}px`;
 }
 for (const [id, btn] of Object.entries(MENUS)) $(btn).addEventListener('click', () => toggleMenu(id));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-close-menu]')) closeMenus(); });
 // tapping the map or another button outside a menu closes it
 document.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
@@ -1348,16 +1342,19 @@ function railToggleItem(id) {
     return;
   }
 }
+// Rows of the Plan, Tools, Me and Settings menus, for Search and the pins. `pin: false` = not worth a button on the bar.
+const TOOL_MENUS = { 'plan-menu': 'Plan', 'tools-menu': 'Tools', 'me-menu': 'Me', 'settings-menu': 'Settings' };
+const NO_PIN = new Set(['btn-tips', 'btn-safety', 'btn-gpx-import', 'me-install']);
 function railTools() {
-  return [...document.querySelectorAll('#tools-menu .tm-item[id], #settings-menu .tm-item[id], #me-menu .tm-item[id]')]
+  return Object.entries(TOOL_MENUS).flatMap(([menu, where]) => [...document.querySelectorAll(`#${menu} .tm-item[id]`)]
     .filter((b) => b.id !== 'me-views' && b.id !== 'me-pins' && !(b.id === 'me-install' && install?.installed()))
     .map((b) => {
       const icoEl = b.querySelector('.tm-ico');
       const ico = icoEl?.dataset.ico || icoEl?.textContent || '•';
       const txt = b.querySelector('.tm-txt');
       const label = (txt ? txt.firstChild.textContent : b.textContent.replace(ico, '')).trim();
-      return { id: b.id, label, icon: ico, keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
-    });
+      return { id: b.id, label, icon: ico, where, pin: !NO_PIN.has(b.id), keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
+    }));
 }
 // Fly to a place, reef or saved spot and open its card.
 function goToPlace(h) {

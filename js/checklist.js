@@ -1,4 +1,4 @@
-// Boat checklist (Tools > Before you go > Boat checklist): a pre-departure check you tick off at the
+// Boat checklist (Plan > Boat checklist): a pre-departure check you tick off at the
 // dock. Two lists: "Quick" (the main items, one screen) and "Step by step" (the full sequence from home
 // to the ramp to running out, in order). Both can be edited: add your own items, take items off, move
 // them. Your lists and ticks are saved on this device and work offline.

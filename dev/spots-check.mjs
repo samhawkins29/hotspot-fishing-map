@@ -64,7 +64,7 @@ async function run(name, viewport) {
   await card.locator('.close-btn').click();
 
   // by coordinates
-  const openSpots = async () => { await page.click('#btn-tools'); await page.click('#tm-spots'); await sheet.waitFor(); };
+  const openSpots = async () => { await page.click('#btn-me'); await page.click('#tm-spots'); await sheet.waitFor(); };
   await openSpots();
   await sheet.locator('[data-new]').click();
   await sheet.locator('[type=submit]').click();

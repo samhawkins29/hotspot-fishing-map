@@ -86,7 +86,7 @@ async function open(viewport, { theme, body = raw } = {}) {
   await page.waitForFunction(() => window.hotspot, null, { timeout: 30000 });
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
   if (await page.locator('#today-sheet .close-btn').isVisible()) await page.click('#today-sheet .close-btn');
-  await page.click('#btn-tools');
+  await page.click('#btn-plan');
   await page.click('#tm-tides');
   await page.waitForFunction(() => /\S/.test(document.querySelector('#tides-sheet').innerText));
   return { page, errors };
@@ -120,7 +120,7 @@ const wide = (page) => page.evaluate(() => { const s = document.querySelector('#
   ok(/Tides: NOAA CO-OPS predictions for Pensacola/.test(t), 'picking Pensacola switches to Central time');
   await page.click('#btn-layers');
   ok(await page.locator('#tides-sheet').isHidden(), 'opening Layers closes it (one sheet at a time)');
-  await page.click('#btn-tools'); await page.click('#tm-today');
+  await page.click('#btn-plan'); await page.click('#tm-today');
   await page.click('#today-sheet [data-act="tides"]');
   ok(await page.locator('#tides-sheet').isVisible() && await page.locator('#today-sheet').isHidden(), 'the Today card opens it');
   await page.click('#tides-sheet .close-btn');

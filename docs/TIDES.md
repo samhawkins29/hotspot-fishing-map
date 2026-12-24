@@ -1,6 +1,6 @@
 # Tides and solunar table
 
-**Tools > Tides and solunar** (also from the Today card). High and low tides, a tide curve, solunar feeding times, sun and
+**Plan > Tides and solunar** (also from the Today card). High and low tides, a tide curve, solunar feeding times, sun and
 moon for one day, and a table of the next two weeks. Works offline. Display only: no hot spot score uses any of it.
 
 Code: `js/tidetable.js` (the sheet), `js/solunar.js` (sun, moon, solunar, tide and clock math, no DOM), `css/tides.css`.

@@ -110,7 +110,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 
 - Plain HTML, CSS and JavaScript (ES modules), MapLibre GL JS vendored in `vendor/`. No framework, no bundler, no backend.
 - Hosted on GitHub Pages from the GitHub Actions workflow (Pages source = **GitHub Actions**).
-- Offline: service worker plus Cache API / IndexedDB. Charts are cached as viewed, and Tools > Download this area saves an area on purpose ([OFFLINE.md](OFFLINE.md)).
+- Offline: service worker plus Cache API / IndexedDB. Charts are cached as viewed, and Plan > Download this area saves an area on purpose ([OFFLINE.md](OFFLINE.md)).
 - **Target: Samsung Galaxy Tab S11, Chrome.** Windows Chrome second. Not iPad-first.
 - Heavy scoring runs in a Web Worker (`js/hotspot-worker.js`) so the map stays smooth.
 
