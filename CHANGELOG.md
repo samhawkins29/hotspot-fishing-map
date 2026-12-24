@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Chart numbers keep a readable size when you zoom (#PRNUM)
+### Chart numbers keep a readable size when you zoom ([#125](https://github.com/samhawkins29/hotspot-fishing-map/pull/125))
 
 - **What:** when a piece of the NOAA chart is slow to come, the app now keeps asking until it has the right one, instead of leaving a stretched piece from a wider zoom on screen. Phones and tablets get a chart with twice the pixels, so depths and names are sharp. Empty or broken pieces from NOAA's server are no longer saved, and Download this area waits longer for a slow server. Areas you already downloaded still work; new downloads take roughly 2.4 times the space. New check: `node dev/chart-text-check.mjs`. SW v105-charttext-1.
 - **Why:** Samuel's phone showed huge, blurry, overlapping depths off Jacksonville (Dec 24). NOAA's server was taking 10 to 60 seconds a piece, the app gave up after 5 and never asked again. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
