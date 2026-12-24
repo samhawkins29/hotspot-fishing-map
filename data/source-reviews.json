@@ -1424,9 +1424,9 @@
   },
   "feeley2018": {
    "title": "Feeley MW, Morley D, Acosta A, Barbera P, Hunt J, Switzer T, Burton M. 2018. Spawning migration movements of Mutton Snapper in Tortugas, Florida: spatial dynamics within a marine reserve network. Fisheries Research 204:209-223 (NPS, FWC-FWRI, NOAA)",
-   "url": "https://repository.library.noaa.gov/view/noaa/62684",
+   "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf",
    "kind": "paper",
-   "read": "unread",
+   "read": "yes",
    "area": "florida"
   },
   "binder2021": {
@@ -3401,6 +3401,62 @@
    "title": "Florida Sportsman: Yellowfin tuna tales (Canaveral and Pensacola captains)",
    "url": "https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666",
    "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_lunar_observer": {
+   "title": "NOAA observer trips on Gulf reef fish boats 2006-2015: moon and time of day (NOAA library 59593)",
+   "url": "https://repository.library.noaa.gov/view/noaa/59593",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2019_trigger": {
+   "title": "Bacheler et al. 2019. Fine-scale movement of gray triggerfish off North Carolina. Fisheries Research",
+   "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedar12_dw03": {
+   "title": "SEDAR12-DW03: red grouper age and growth, northeastern Gulf 1979-2005",
+   "url": "https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "koenig_marfin": {
+   "title": "Koenig (FSU) MARFIN final report: gag, scamp and red grouper on the West Florida shelf edge",
+   "url": "https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwc_gag_males": {
+   "title": "FWC research: male gag abundance, Florida Panhandle",
+   "url": "https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gag_tagging": {
+   "title": "SEDAR10-RD04: tag and recapture study of gag off the southeastern US",
+   "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "scamp_growth": {
+   "title": "SEDAR68-RD16: scamp age, growth and spawning, Cape Hatteras to Cape Canaveral 1979-1997",
+   "url": "https://sedarweb.org/documents/s68rd16-age-growth-and-reproduction-of-scamp-mycteroperca-phenax-in-the-southwestern-north-atlantic-1979-1997",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "herbig2019_yellowtail": {
+   "title": "SEDAR64-RD03: yellowtail snapper movement in the Dry Tortugas",
+   "url": "https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida",
+   "kind": "paper",
    "read": "yes",
    "area": "florida"
   }

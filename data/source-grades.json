@@ -818,8 +818,8 @@
    "score": 60
   },
   "feeley2018": {
-   "grade": "D",
-   "score": 35
+   "grade": "A",
+   "score": 95
   },
   "binder2021": {
    "grade": "A",
@@ -1976,6 +1976,38 @@
   "fs_yellowfin": {
    "grade": "C",
    "score": 55
+  },
+  "noaa_lunar_observer": {
+   "grade": "A",
+   "score": 90
+  },
+  "bacheler2019_trigger": {
+   "grade": "A",
+   "score": 90
+  },
+  "sedar12_dw03": {
+   "grade": "A",
+   "score": 95
+  },
+  "koenig_marfin": {
+   "grade": "B",
+   "score": 65
+  },
+  "fwc_gag_males": {
+   "grade": "A",
+   "score": 80
+  },
+  "gag_tagging": {
+   "grade": "A",
+   "score": 90
+  },
+  "scamp_growth": {
+   "grade": "A",
+   "score": 90
+  },
+  "herbig2019_yellowtail": {
+   "grade": "A",
+   "score": 95
   }
  },
  "matches": {

@@ -16,7 +16,7 @@
         {"months": [6, 7], "regions": ["NE", "ECF"], "text": "Nesting peak off the Southeast, on flat sand and hard bottom near the shelf edge, about 160-255 ft.", "src": ["farmer2017"]},
         {"months": [9, 10], "regions": ["NE"], "text": "A captain rates these good trigger months.", "src": ["tip:brian_middleton_summer_snapper_fall_triggers"]},
         {"months": [4, 5, 8, 9], "regions": ["NE", "ECF"], "text": "Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper.", "src": ["serfs"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef is better: survey divers saw them on 16-20% of dives past 60 ft and 3% inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft.", "src": ["ncrmp"]}
       ],
       "bigger": [
         {"text": "Go deeper: 2.1 lb on average in 120-200 ft against 1.1 to 1.8 lb in 60-120 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]},
@@ -31,6 +31,9 @@
         {"regions": ["ECF"], "text": "Small squid and cut bait, a captain says.", "src": ["tip:chris_cameron_bottom_bait_size"]},
         {"regions": ["PAN"], "text": "Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works.", "src": ["tip:td_dat_yat_navarre_cigar_reef", "tip:josh_jorgensen_yt_cut_bonita_for_big_snapper_shrimp_for_ot"]},
         {"regions": ["SE"], "text": "Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers.", "src": ["tip:rich_fishaholic_yt_cast_up_drift_back_down_to_slow_drift"]}
+      ],
+      "when": [
+        {"text": "Daytime. Tagged fish off North Carolina moved over three times as much by day and mostly rested at night.", "src": ["bacheler2019_trigger"]}
       ]
     },
     "gag": {
@@ -57,7 +60,15 @@
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
         {"text": "Have the descending device rigged before you drop.", "src": ["tip:haddad_descend_depths"]},
-        {"text": "About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth.", "src": ["tip:haddad_weight_ratio", "tip:haddad_no_pop_stomach", "fwc_barotrauma"]}
+        {"text": "About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth.", "src": ["tip:haddad_weight_ratio", "tip:haddad_no_pop_stomach", "fwc_barotrauma"]},
+        {"text": "Depth kills: about 14% died after release from 50 ft and about 95% from 310 ft, a tagging study worked out.", "src": ["gag_tagging"]}
+      ],
+      "why": [
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Young fish live in seagrass, females of 1 to 4 years on nearshore hard bottom, and grown fish offshore.", "src": ["fwc_gag"]}
+      ],
+      "bigger": [
+        {"regions": ["PAN"], "text": "Go past 160 ft: that is where males were caught, at 41 in on average. Females averaged 31 in and came from 15 ft out.", "src": ["fwc_gag_males"]},
+        {"regions": ["NE", "ECF"], "text": "Go deeper: tagged fish averaged about 23 in at 50 ft and about 34 in from 150 ft out.", "src": ["gag_tagging"]}
       ]
     },
     "red_grouper": {
@@ -77,7 +88,7 @@
         {"months": [5, 6], "regions": ["KEYS"], "text": "A captain finds them around 30 ft in May.", "src": ["tip:jamie_connell_red_grouper_30ft"]},
         {"months": [7, 8, 11, 12], "regions": ["SW", "BIGBEND", "PAN"], "text": "Their calls peak now. They are heard on the shelf in every month.", "src": ["wall2014"]},
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Scarce. Survey traps caught them on about 1 set in 100.", "src": ["serfs"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw them on 23-33% of dives there and 3% inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft.", "src": ["ncrmp"]}
       ],
       "catch": [
         {"regions": ["SW"], "text": "A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle", "tip:alex_applefield_yt_knocker_rig_4_oz_60_lb_7_0_circle"]},
@@ -86,10 +97,18 @@
         {"regions": ["ECF"], "text": "Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig.", "src": ["tip:hardcore_fishing_of_daytona_yt_slider_rig_with_20_oz_lead_for_current_i"]}
       ],
       "bigger": [
-        {"regions": ["SW"], "text": "From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft.", "src": ["tip:fisher_family_adventures_yt_reds_on_hard_bottom_60_340_ft_bigger_dee"]}
+        {"regions": ["SW"], "text": "From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft.", "src": ["tip:fisher_family_adventures_yt_reds_on_hard_bottom_60_340_ft_bigger_dee"]},
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 18.5 in on average in 60-100 ft, against 13.6 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Head south: commercial fish averaged about 25 in south of Clearwater and 23.5 in north of it. Depth made no difference.", "src": ["sedar12_dw03"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "why": [
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "It digs sand out of holes in the rock and stays there. Tagged fish were caught again within about 1.2 nautical miles.", "src": ["koenig_marfin"]}
+      ],
+      "when": [
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Morning or midday on commercial hook lines, and slightly better between new and full moon than on either one.", "src": ["noaa_lunar_observer"]}
       ]
     },
     "black_grouper": {
@@ -102,10 +121,13 @@
       ],
       "year": [
         {"months": [1, 2, 3, 4], "regions": ["SE", "KEYS"], "text": "Spawning peak, in large groups.", "src": ["noaa_blackgrouper"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw them on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 24 in or more on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft.", "src": ["ncrmp"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 22.9 in on average in 45-60 ft, against 16.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ]
     },
     "scamp": {
@@ -129,6 +151,10 @@
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "why": [
+        {"regions": ["PAN"], "text": "It holds to shelf edge reef. One tagged male was still near the same spot about 23 months later.", "src": ["koenig_marfin"]},
+        {"months": [2, 3, 4, 5, 6, 7], "regions": ["NE", "ECF"], "text": "It gathers on reef in about 100-305 ft to spawn, late February to mid-July and mostly March to May.", "src": ["scamp_growth"]}
       ]
     },
     "snowy_grouper": {
@@ -216,7 +242,8 @@
         {"regions": ["SW"], "text": "A captain uses a bonito strip on a double snell rig.", "src": ["tip:dylan_hubbard_yt_bonita_strip_on_a_double_snell_rig"]}
       ],
       "when": [
-        {"regions": ["PAN"], "text": "Start early: a crew was done by 7 a.m. on an opening day in June.", "src": ["tip:saltwater_mercs_yt_early_start_limits_by_6_30_7_am_on_opene"]}
+        {"regions": ["PAN"], "text": "Start early: a crew was done by 7 a.m. on an opening day in June.", "src": ["tip:saltwater_mercs_yt_early_start_limits_by_6_30_7_am_on_opene"]},
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Morning or midday on commercial hook lines. The moon made no difference.", "src": ["noaa_lunar_observer"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
@@ -242,7 +269,8 @@
         {"months": [4, 5], "regions": ["NE", "ECF"], "text": "From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper.", "src": ["serfs"]}
       ],
       "bigger": [
-        {"text": "Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]}
+        {"text": "Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]},
+        {"text": "Offer squid or small fish. They made up most of what fish over 6 in had eaten, off South Carolina and Georgia.", "src": ["sedberry1993"]}
       ],
       "why": [
         {"regions": ["NE"], "text": "Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft.", "src": ["serfs"]}
@@ -255,6 +283,10 @@
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
         {"text": "Have the descending device rigged before you drop.", "src": ["tip:haddad_descend_depths"]}
+      ],
+      "when": [
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Night was best and evening next on commercial hook lines. The moon made no difference.", "src": ["noaa_lunar_observer"]},
+        {"text": "Evening and night: 43% of fish with food in them were caught from 6 p.m. to midnight, off South Carolina and Georgia.", "src": ["sedberry1993"]}
       ]
     },
     "gray_snapper": {
@@ -272,7 +304,7 @@
         {"months": [6, 7, 8], "text": "Spawning months.", "src": ["fwc_graysnapper"]},
         {"months": [12, 1], "regions": ["KEYS"], "text": "A captain finds many in the shallow backcountry.", "src": ["tip:joel_brandenburg_winter_mangrove_backcountry"]},
         {"months": [9], "regions": ["BIGBEND"], "text": "A captain finds them in 30-40 ft.", "src": ["tip:william_toney_mangrove_snapper_30_40"]},
-        {"months": [5, 9, 10, 11], "regions": ["KEYS"], "text": "On reefs at every depth: survey divers saw them on 15-23% of dives.", "src": ["ncrmp"]},
+        {"months": [5, 9, 10, 11], "regions": ["KEYS"], "text": "On reefs at every depth: survey divers saw one of 11 in or more on 15-23% of dives.", "src": ["ncrmp"]},
         {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
       ],
       "catch": [
@@ -286,7 +318,8 @@
       ],
       "bigger": [
         {"regions": ["ECF"], "text": "Fish the June to August spawn. Off Daytona, grown ones still top 10 lb.", "src": ["tip:john_ellis_big_mangroves", "tip:genoun_mango_summer"]},
-        {"regions": ["NE"], "text": "Big ones show in June and July. In December and January, look around 130 ft.", "src": ["tip:jimmy_laidler_summer_bottom_calendar", "tip:josfc_robert_vermillion_winter_130ft_bottom"]}
+        {"regions": ["NE"], "text": "Big ones show in June and July. In December and January, look around 130 ft.", "src": ["tip:jimmy_laidler_summer_bottom_calendar", "tip:josfc_robert_vermillion_winter_130ft_bottom"]},
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 10 in on average in 30-45 ft, against 8.2 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -306,13 +339,23 @@
         {"months": [5, 6, 7], "regions": ["SE", "KEYS"], "text": "Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first.", "src": ["gcoos_mutton"]},
         {"months": [11, 12, 1, 2, 3], "regions": ["KEYS"], "text": "A captain finds them inside 150 ft as the water cools.", "src": ["tip:joel_brandenburg_mutton_cool_shallow"]},
         {"months": [8, 9], "regions": ["NE"], "text": "A captain lists late summer for them.", "src": ["tip:jimmy_laidler_summer_bottom_calendar"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw them on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]}
       ],
       "catch": [
         {"regions": ["KEYS"], "text": "A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef.", "src": ["tip:joel_brandenburg_mutton_long_leader", "tip:boat_daddy_yt_anchor_up_current_50_ft_off_the_reef"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 17.6 in on average in 60-100 ft, against 14.3 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 12.4 in on average in 60-100 ft, against 10.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+      ],
+      "why": [
+        {"regions": ["KEYS"], "text": "More common on deeper reef: divers saw one of any size on 15% of dives in 0-15 ft and 43% in 60-100 ft.", "src": ["ncrmp"]}
+      ],
+      "when": [
+        {"months": [4, 5, 6, 7, 8], "regions": ["KEYS"], "text": "Around the full moon in the April to August spawn, most active from 1 to 5 p.m. Tagged fish met in a closed Tortugas reserve.", "src": ["feeley2018"]}
       ]
     },
     "yellowtail_snapper": {
@@ -329,8 +372,8 @@
       "year": [
         {"months": [12], "regions": ["KEYS"], "text": "A captain finds them on reefs and wrecks from 20 to 100 ft.", "src": ["tip:joel_brandenburg_december_yellowtail_depth"]},
         {"months": [10], "regions": ["KEYS"], "text": "A captain also fishes the Hawk Channel patch reefs, about 15-35 ft.", "src": ["tip:jamie_connell_hawk_channel_patches"]},
-        {"months": [5, 6, 7, 8, 9, 11], "regions": ["KEYS"], "text": "Survey divers saw them on more than half of dives past 40 ft and 26% inside 20 ft.", "src": ["ncrmp"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw them on 8-17% of dives.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft.", "src": ["ncrmp"]},
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 10 in or more on 8-17% of dives.", "src": ["ncrmp"]}
       ],
       "catch": [
         {"regions": ["KEYS"], "text": "Anchor up-current, chum a while first, then let an unweighted bait drift back at the speed of the chum.", "src": ["tip:jamie_connell_yellowtail_chum_first", "tip:joel_brandenburg_yellowtail_flatline_current_speed"]},
@@ -338,6 +381,17 @@
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+      ],
+      "why": [
+        {"regions": ["SE"], "text": "Most common on the shallower reef: divers saw one of any size on 59% of dives in 15-30 ft and 18% in 60-100 ft.", "src": ["ncrmp"]},
+        {"regions": ["KEYS"], "text": "On most reefs at every depth to 100 ft: divers saw one of any size on 71 to 78% of dives.", "src": ["ncrmp"]}
+      ],
+      "when": [
+        {"regions": ["KEYS"], "text": "Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night.", "src": ["herbig2019_yellowtail"]}
       ]
     },
     "lane_snapper": {
@@ -353,10 +407,14 @@
       "year": [
         {"months": [5, 6, 7, 8], "regions": ["SW", "BIGBEND", "PAN"], "text": "Most Gulf lane snapper are landed now.", "src": ["gmfmc_lane_2023"]},
         {"months": [4, 9], "regions": ["NE", "ECF"], "text": "Reefs of 60-90 ft: survey traps caught few deeper.", "src": ["serfs"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw them on 8-9% of dives past 60 ft and 2-3% shallower.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower.", "src": ["ncrmp"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "bigger": [
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ]
     },
     "cubera_snapper": {
@@ -424,8 +482,8 @@
         {"months": [3, 4], "text": "Peak spawning, late in the afternoon.", "src": ["fwc_hogfish"]},
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "A captain finds them in 18-25 ft.", "src": ["tip:william_toney_hogfish_18_25"]},
         {"months": [10], "regions": ["SW"], "text": "A captain finds them in 60-90 ft, with smaller fish shallower.", "src": ["tip:ray_markham_hogfish_mangroves_deep"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw them on 1 dive in 4 there and 9% inside 20 ft.", "src": ["ncrmp"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw them on 6-8% of dives at any depth.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Past 40 ft: survey divers saw one of 14 in or more on 1 dive in 4 there and 9% inside 20 ft.", "src": ["ncrmp"]},
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 14 in or more on 6-8% of dives at any depth.", "src": ["ncrmp"]}
       ],
       "catch": [
         {"months": [9, 10], "regions": ["BIGBEND"], "text": "Live shrimp on the bottom in 18-25 ft in fall.", "src": ["tip:william_toney_hogfish_18_25"]},
@@ -433,7 +491,8 @@
         {"regions": ["KEYS"], "text": "Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says.", "src": ["tip:td_beerthirty_keys_hogfish_spear"]}
       ],
       "bigger": [
-        {"regions": ["SW"], "text": "Fish 60-90 ft. A captain finds more small ones on shallower spots.", "src": ["tip:ray_markham_hogfish_mangroves_deep"]}
+        {"regions": ["SW"], "text": "Fish 60-90 ft. A captain finds more small ones on shallower spots.", "src": ["tip:ray_markham_hogfish_mangroves_deep"]},
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 11.8 in on average in 60-100 ft, against 9.4 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ]
     },
     "black_sea_bass": {
@@ -532,7 +591,8 @@
         {"regions": ["SE", "KEYS", "SW"], "text": "Whole squid on flat mud in 700-1,000 ft or more, away from rocks.", "src": ["tip:mike_genoun_golden_tile_where", "tip:mike_genoun_golden_tile_timing_bait"]}
       ],
       "when": [
-        {"regions": ["SE", "KEYS", "SW"], "text": "Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m.", "src": ["tip:mike_genoun_golden_tile_timing_bait"]}
+        {"regions": ["SE", "KEYS", "SW"], "text": "Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m.", "src": ["tip:mike_genoun_golden_tile_timing_bait"]},
+        {"regions": ["PAN", "BIGBEND", "SW"], "text": "Just before the full moon: commercial longlines caught up to about 1.4 times as many.", "src": ["noaa_lunar_observer"]}
       ]
     },
     "blueline_tilefish": {
@@ -586,6 +646,9 @@
       "year": [
         {"months": [7, 8], "regions": ["SE", "KEYS"], "text": "Spawning months.", "src": ["fwc_schoolmaster"]},
         {"months": [5, 6, 9, 10, 11], "regions": ["SE", "KEYS"], "text": "The shallowest reefs: Keys survey divers saw them on 30% of dives inside 20 ft and 8% at 40-60 ft.", "src": ["ncrmp"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 11.5 in on average in 60-100 ft, against 8.2 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ]
     },
     "yellowfin_grouper": {
@@ -663,6 +726,10 @@
         {"months": [4, 5], "regions": ["SW", "BIGBEND", "PAN"], "text": "Peak spawning on reefs in 33-82 ft, strongest at the full moon.", "src": ["stallings2016"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Nearly everywhere: survey divers saw them on 74-88% of dives.", "src": ["ncrmp"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft.", "src": ["ncrmp"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 7.9 in on average in 60-100 ft, against 5.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.1 in on average in 60-100 ft, against 5.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
       ]
     },
     "tomtate": {
@@ -1575,6 +1642,7 @@
     "asmfc_trout_habitat2025": {"label": "ASMFC", "url": "https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf", "grade": "B"},
     "auster2013": {"label": "Auster 2013", "url": "https://reef.org/sites/default/files/auster_et_al_2013.pdf", "grade": "A"},
     "bacheler2016": {"label": "Bacheler 2016", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/", "grade": "A"},
+    "bacheler2019_trigger": {"label": "Bacheler 2019", "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677", "grade": "A"},
     "bacheler2020": {"label": "Bacheler 2020", "url": "https://int-res.com/abstracts/meps/v642/p179-190", "grade": "A"},
     "bacheler2021": {"label": "Bacheler 2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871", "grade": "A"},
     "bacheler2025": {"label": "Bacheler 2025", "url": "https://doi.org/10.1016/j.fishres.2024.107200", "grade": "A"},
@@ -1592,6 +1660,7 @@
     "farmer2017": {"label": "Farmer 2017", "url": "https://doi.org/10.1371/journal.pone.0172968", "grade": "A"},
     "farmer_tortugas": {"label": "Dry Tortugas tagging", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/", "grade": "A"},
     "farrell2014": {"label": "Farrell 2014", "url": "https://scholars.duke.edu/individual/pub1020334", "grade": "A"},
+    "feeley2018": {"label": "Feeley 2018", "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf", "grade": "A"},
     "fishbase_barjack": {"label": "FishBase", "url": "https://www.fishbase.org/summary/1918", "grade": "C"},
     "fishbase_graysby": {"label": "FishBase", "url": "https://fishbase.se/summary/12", "grade": "C"},
     "fishbase_horseeye": {"label": "FishBase", "url": "https://fishbase.net.br/summary/1935", "grade": "C"},
@@ -1615,6 +1684,7 @@
     "fwc_bsb": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/", "grade": "A"},
     "fwc_duval_guide": {"label": "FWC", "url": "https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html", "grade": "A"},
     "fwc_gag": {"label": "FWC", "url": "https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/", "grade": "A"},
+    "fwc_gag_males": {"label": "FWC", "url": "https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/", "grade": "A"},
     "fwc_goliath": {"label": "FWC", "url": "https://www.myfwc.com/Goliath", "grade": "A"},
     "fwc_graysnapper": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/", "grade": "A"},
     "fwc_hogfish": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/", "grade": "A"},
@@ -1637,6 +1707,7 @@
     "fwc_tampa_guide": {"label": "FWC", "url": "https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html", "grade": "A"},
     "fwc_tripletail": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/", "grade": "A"},
     "fwc_weakfish": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/", "grade": "A"},
+    "gag_tagging": {"label": "SEDAR10-RD04", "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us", "grade": "A"},
     "gcfi_wahoo2007": {"label": "GCFI 2007", "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf", "grade": "A"},
     "gcoos_cubera": {"label": "GCOOS", "url": "https://geo.gcoos.org/restore/species_profiles/Cubera%20Snapper/", "grade": "B"},
     "gcoos_flounder": {"label": "GCOOS", "url": "https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/", "grade": "B"},
@@ -1657,6 +1728,7 @@
     "heidmann2024": {"label": "Heidmann 2024", "url": "https://int-res.com/articles/meps_oa/m739p207.pdf", "grade": "B"},
     "herbig2014": {"label": "Herbig 2014", "url": "https://etd.auburn.edu/handle/10415/4155", "grade": "A"},
     "herbig2016": {"label": "Herbig 2016", "grade": "A"},
+    "herbig2019_yellowtail": {"label": "SEDAR64-RD03", "url": "https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida", "grade": "A"},
     "iccat_blf": {"label": "ICCAT manual", "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf", "grade": "B"},
     "iccat_kgm": {"label": "ICCAT manual", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf", "grade": "B"},
     "iccat_lta": {"label": "ICCAT manual", "url": "https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_5_LTA_ENG.pdf", "grade": "B"},
@@ -1673,6 +1745,7 @@
     "kessel2014": {"label": "Kessel 2014", "url": "https://doi.org/10.3354/meps10966", "grade": "A"},
     "kimball2004": {"label": "Kimball 2004", "url": "https://doi.org/10.3354/meps283269", "grade": "A"},
     "koenig2017": {"label": "Koenig 2017", "url": "https://doi.org/10.5343/bms.2016.1013", "grade": "A"},
+    "koenig_marfin": {"label": "Koenig", "url": "https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf", "grade": "B"},
     "kraus2011": {"label": "Kraus 2011", "url": "https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf", "grade": "A"},
     "lam2016": {"label": "Lam 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301", "grade": "B"},
     "lasg_seacatfish": {"label": "Louisiana Sea Grant", "url": "https://www.laseagrant.org/fisheries/sea-catfish/", "grade": "B"},
@@ -1699,6 +1772,7 @@
     "noaa_bsb": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/black-sea-bass", "grade": "B"},
     "noaa_goldentile": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/golden-tilefish", "grade": "B"},
     "noaa_longline_log": {"label": "Longline logbooks 1992-2005", "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40", "grade": "A"},
+    "noaa_lunar_observer": {"label": "NOAA", "url": "https://repository.library.noaa.gov/view/noaa/59593", "grade": "A"},
     "noaa_mackerel": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel", "grade": "B"},
     "noaa_redgrouper": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/red-grouper", "grade": "B"},
     "noaa_vermilion": {"label": "NOAA", "url": "https://www.fisheries.noaa.gov/species/vermilion-snapper", "grade": "B"},
@@ -1719,11 +1793,13 @@
     "safmc_dw_hapc": {"label": "South Atlantic Council", "grade": "B"},
     "safmc_spawning": {"label": "South Atlantic Council", "url": "https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf", "grade": "B"},
     "saloman1983": {"label": "Saloman 1983", "grade": "A"},
+    "scamp_growth": {"label": "SEDAR68-RD16 1979", "url": "https://sedarweb.org/documents/s68rd16-age-growth-and-reproduction-of-scamp-mycteroperca-phenax-in-the-southwestern-north-atlantic-1979-1997", "grade": "A"},
     "scdnr_bsb": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html", "grade": "B"},
     "scdnr_silverperch": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/swap/supplemental/marine/silverperch2015.pdf", "grade": "B"},
     "scdnr_spade": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/atlanticspadefish.html", "grade": "B"},
     "schlenker2021": {"label": "Schlenker 2021", "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full", "grade": "A"},
     "secor2021": {"label": "Secor 2021", "url": "https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf", "grade": "B"},
+    "sedar12_dw03": {"label": "SEDAR12-DW03 1979", "url": "https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005", "grade": "A"},
     "sedberry1985": {"label": "Sedberry 1985", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/sedberry.pdf", "grade": "A"},
     "sedberry1993": {"label": "Sedberry 1993", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf", "grade": "A"},
     "sedberry2006": {"label": "Sedberry 2006", "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/", "grade": "A"},
