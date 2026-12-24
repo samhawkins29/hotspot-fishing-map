@@ -28,7 +28,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar-Aug. NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 - all year. SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **Still missing:** NE Sep-Feb; ECF Sep-Feb; SE Sep-Feb; KEYS all year; BIGBEND all year; PAN all year.
+- Jul, Sep-Oct. BIGBEND: Best in Jul and Sep-Oct: anglers caught them on 7% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct-Nov. ECF: Best in Oct-Nov: anglers caught them on 16% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-May, Jul-Sep. NE: Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Oct-Feb; ECF Sep, Dec-Feb; SE Sep-Feb; KEYS all year; BIGBEND Aug, Nov-Jun; PAN Nov-Aug.
 
 ### Spawning
 
@@ -140,7 +145,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: inshore, nearshore) |
-| Overall confidence | medium; season basis: estimate |
+| Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 0-60 / 330; confidence medium |
 | Water temp °F (min / best / max) | 64.4 / 69.8-87.8 / 92.5; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.15, depth 0.2, struct 0.1 |
@@ -162,15 +167,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.2 |
-| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.6 |
+| NE | 0.2 | 0.2 | 0.5 | 0.6 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 0.3 | 0.2 |
+| ECF | 0.6 | 0.6 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.7 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| BIGBEND | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
+| BIGBEND | 0.3 | 0.3 | 0.3 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.3 |
 | PAN | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
 
-NE: peak Sep, Oct, Nov; shown 8/12 months; ECF: peak Sep, Oct, Nov; shown 12/12 months; SE: peak Sep, Oct, Nov; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months; ECF: peak Mar, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Sep, Oct, Nov; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0.75, chlorophyll 0, slope 0.
 
@@ -209,6 +214,7 @@ NE: peak Sep, Oct, Nov; shown 8/12 months; ECF: peak Sep, Oct, Nov; shown 12/12 
 
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit PASS → PASS: fixed seasons, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 65/65 before, 70/70 after).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.5, May 0.75, Jun 0.8, Jul 0.9, Aug 1, Nov 0.3; BIGBEND Apr 0.45, Nov 0.55; ECF Mar 0.75, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

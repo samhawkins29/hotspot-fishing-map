@@ -42,6 +42,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. KEYS: East-coast fish arrive. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - Nov-Dec. SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Apr-Sep. SW, BIGBEND, PAN: Most tagged Gulf fish were caught again now, with the peak in April. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Apr-Jun. BIGBEND: Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. ECF: Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
@@ -52,7 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. NE: Jig cobia on deeper wrecks from early December. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Tip, Sep-Nov. SW: In fall big snook and redfish work the offshore mullet run; permit show up, then cobia nearshore, and sharks are good in the 10,000 Islands at the same time. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
+- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
 
 ### Spawning
 
@@ -215,15 +217,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.3 |
-| ECF | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.5 | 0.6 | 0.6 | 0.3 | 0.4 | 0.6 | 0.8 |
-| SE | 0.6 | 0.7 | 0.8 | 0.8 | 0.7 | 0.3 | 0.2 | 0.2 | 0.2 | 0.3 | 0.5 | 0.6 |
-| KEYS | 0.9 | 0.9 | 0.8 | 0.7 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.3 | 0.6 | 0.8 |
-| SW | 0.3 | 0.3 | 0.6 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.5 | 0.3 |
+| NE | 0.4 | 0.2 | 0.3 | 0.6 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
+| ECF | 0.8 | 0.8 | 0.7 | 0.6 | 0.5 | 0.5 | 0.7 | 0.6 | 0.6 | 0.5 | 0.8 | 0.8 |
+| SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.5 |
+| KEYS | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.2 | 0.2 | 0.2 | 0.4 | 0.5 | 0.6 | 0.6 |
+| SW | 0.3 | 0.3 | 0.4 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 |
 | BIGBEND | 0.1 | 0.1 | 0.2 | 0.7 | 0.9 | 0.8 | 0.6 | 0.5 | 0.6 | 0.7 | 0.2 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.3 | 0.1 | 0.1 |
+| PAN | 0.1 | 0.1 | 0.4 | 0.7 | 0.8 | 0.7 | 0.6 | 0.6 | 0.5 | 0.5 | 0.1 | 0.1 |
 
-NE: peak Jun; shown 7/12 months; ECF: peak Jan, Feb, Dec; shown 9/12 months; SE: peak Mar, Apr; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 7/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 5/12 months.
+NE: peak Jun; shown 9/12 months; ECF: peak Jan, Feb, Nov, Dec; shown 11/12 months; SE: peak none; shown 6/12 months; KEYS: peak none; shown 6/12 months; SW: peak Apr, May; shown 9/12 months; BIGBEND: peak May, Jun; shown 7/12 months; PAN: peak May; shown 6/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.9, structure 0.85, front 0.85, chlorophyll 0, slope 0.
 
@@ -234,7 +236,7 @@ NE: peak Jun; shown 7/12 months; ECF: peak Jan, Feb, Dec; shown 9/12 months; SE:
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Spring 10-60 ft, summer 30-110 ft, fall 40-90 ft, winter deeper (50-150 ft, sometimes much deeper).
 - **structure:** Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher.
-- **season:** Winter off Cape Canaveral and in the Keys, a spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs.
+- **season:** Winter off Cape Canaveral and in the Keys, a small spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs. Anglers catch few off southeast Florida at any time.
 
 **Forage:**
 - all year: crabs, squid, eels, small fish
@@ -263,6 +265,7 @@ NE: peak Jun; shown 7/12 months; ECF: peak Jan, Feb, Dec; shown 9/12 months; SE:
 - 2026-12-18 [#11](https://github.com/samhawkins29/hotspot-fishing-map/pull/11): Species now means cobia on reefs and wrecks; the spring beach run is its own layer (data/cobia-run.json, data/cobia-run.png). Why: the run is a beach-band sight fishery the hot spot grid didn't show.
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, water temp, depth, structure, weights, depth by month, why text, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 23/34 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst 66.2/69.8/80.6/91.4 -> 64.4/68.0/84.2/90.5F (Florida telemetry: most detections 20-30C, range 18.3-32.4C; replaces Chesapeake optimum); ECF/SE/KEYS seasons from Florida acoustic detections (Canaveral Jan-Feb peak, Sep-Oct absence; St Lucie/Jupiter Mar-May peak; Keys Apr-May arrivals) (perkinson2018). weights {'sst': 0.35, 'front': 0.05, 'chl': 0.05, 'depth': 0.15, 'struct': 0.4} -> {'sst': 0.4, 'front': 0.0, 'chl': 0.05, 'depth': 0.1, 'struct': 0.45}
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.4, Nov 0.5, Dec 0.5; ECF Jul 0.7, Sep 0.6, Oct 0.5, Nov 0.8; SE Jan 0.5, Feb 0.5, Mar 0.5, Apr 0.5, May 0.5, Sep 0.4, Oct 0.4, Dec 0.5; KEYS Jan 0.6, Feb 0.5, Mar 0.5, Apr 0.4, May 0.4, Sep 0.4, Oct 0.5, Nov 0.6, Dec 0.6; SW Mar 0.4, Nov 0.7, Dec 0.6; PAN Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 
