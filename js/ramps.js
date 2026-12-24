@@ -10,6 +10,7 @@
 // tools/build_ramps.py from the FWC Florida Boat Ramp Inventory. See docs/RAMPS.md.
 import { GRID } from './hotspot-engine.js';
 import { rankRamps, pickDistinct, decodeSea, distNM } from './ramps-engine.js';
+import { CLOSE } from './close-calls.js';
 import { INLETS } from './inlets.js';
 import { bearingDeg, formatLatLon } from './geo.js';
 import { closedSeasonHTML } from './closed-seasons.js';
@@ -124,8 +125,8 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       ? `<li class="rp-good">💧 Washdown: yes. <a href="${esc(r.extraSrc)}" target="_blank" rel="noopener">source</a>${r.fishClean ? ' Fish cleaning station too.' : ''}</li>`
       : c.washMine ? '<li class="rp-good">💧 Washdown: yes (you marked it on this device).</li>'
         : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
-    const p = c.pts;
-    const sum = p ? `fish ${p.fish} − run ${Math.round(-p.run)}${p.ramp ? ` ${p.ramp >= 0 ? '+' : '−'} ramp ${Math.abs(Math.round(p.ramp))}` : ''}${p.wash ? ` + washdown ${p.wash}` : ''}${p.clean ? ` + fish cleaning ${Math.round(p.clean)}` : ''}` : '';
+    const down = (result?.bestReach ?? 0) - c.score;
+    const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `within ${CLOSE} points of the best in reach (${result.bestReach}), so the shorter run goes first` : `${down} points under the best in reach (${result.bestReach})`}${c.wash ? ', has a washdown' : ''}`;
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
     const marked = marks.has(r.id);
     return `<div class="rp-card">
@@ -142,7 +143,7 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
         ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}</li>` : ''}
       </ul>
       ${closed}
-      ${sum && kind !== 'best' ? `<p class="rp-sum">Why it ranks here: ${esc(sum)} = ${Math.round(c.total)}</p>` : ''}
+      ${sum ? `<p class="rp-sum">Why it ranks here: ${esc(sum)}.</p>` : ''}
       <div class="rp-btns">
         <button type="button" class="rp-btn rp-show" data-show="${kind}:${i}">Show on map</button>
         <a class="rp-btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
@@ -171,7 +172,7 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     const sameAsFirst = b0 && picks[0] && b0.ramp.id === picks[0].ramp.id;
     if (b0 && !sameAsFirst) {
       h += `<h3>Closest ramp to that water</h3>${card(b0, 0, sp, hs, 'best')}`;
-      h += `<h3>Best trips <span class="rp-muted">(good water, shorter run, better ramp)</span></h3>`;
+      h += `<h3>Best trips <span class="rp-muted">(best water first; close calls go to the shorter run)</span></h3>`;
     } else h += '<h3>Best ramps</h3>';
     h += picks.map((c, i) => card(c, i, sp, hs, 'list')).join('');
     return h;

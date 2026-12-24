@@ -153,6 +153,8 @@ body.tap-beside #info-sheet {
 .tm-refresh .tm-txt { flex: 1; min-width: 0; }
 .tm-hint { margin: 2px 6px 0; font-size: .85rem; color: var(--muted); }
 .tm-hint:empty { display: none; }
+.mission { margin: 2px 6px 8px; padding: 10px 12px; font-size: .95rem; color: var(--text-2); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); }
+.mission b { display: block; font-size: 1.1rem; color: var(--text); }
 /* a dot on Tools when something in it is on */
 #btn-tools.has-on::before, #btn-settings.has-on::before {
   content: ''; position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; border-radius: 50%;

@@ -17,14 +17,16 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
    - `exits`: where it reaches open water (water at least ~1 km from land: ocean, Gulf, big bays, wide rivers),
      one per sensible way out. In the app one distance search runs across open water from all good spots at once,
      so a ramp's best spot is min over exits of (ramp to exit + exit to spot).
-3. **Score each ramp** = fish score of the best reachable spot − run charge + ramp quality + washdown.
+3. **Best water first, close calls to the shorter run** (since 2026-12-24, see [SCORING.md](SCORING.md#close-calls)). Ramps that reach
+   water within 5 points of the best in reach come first, then the next 5 points. Inside a group the shortest run wins. A washdown or a
+   better ramp counts as some miles off the run, never as better water.
 
-| Kind of fish | Run charge (nm per point) | Farthest run | Small-boat ramps |
+| Kind of fish | What 1 point of ramp quality is worth | Farthest run | Small-boat ramps |
 |---|---|---|---|
-| Offshore (wahoo, mahi, tunas, sailfish…) | 2 nm = 1 point | 70 nm | left out |
-| Reef and bottom | 1.5 nm = 1 point | 55 nm | left out |
-| Coastal pelagics (kings, cobia, Spanish…) | 1 nm = 1 point | 35 nm | left out |
-| Inshore | 0.3 nm = 1 point | 8 nm | allowed |
+| Offshore (wahoo, mahi, tunas, sailfish…) | 2 nm | 70 nm | left out |
+| Reef and bottom | 1.5 nm | 55 nm | left out |
+| Coastal pelagics (kings, cobia, Spanish…) | 1 nm | 35 nm | left out |
+| Inshore | 0.3 nm | 8 nm | allowed |
 
    These are **estimates** from charter and magazine trip descriptions, back-checked 2026-12-20 (Jax wahoo ~50 nm to the
    Ledge, Florida Sportsman; Tampa snapper/grouper 25–40 nm, Keys and SE Florida blue water 2–15 nm; inshore
@@ -32,12 +34,12 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
    - Ramp quality (0–100, `q`) comes only from FWC's own inspection fields: condition 30%, lanes 20%, trailer
      parking 20%, docks 15%, restrooms 10%, lights 5%; sand/gravel launches × 0.6. Unknowns count as middling.
      Worth 0.12 points per quality point above or below 70.
-   - Washdown known: +6 (Samuel: washdown is a high priority). Fish cleaning station known: +1.5.
+   - Washdown known: +6 points (12 nm for offshore fish; Samuel: washdown is a high priority). Fish cleaning station known: +1.5.
    - Spots worth a trip score 55+. On a weak day the floor steps down (45, 35, 25) and the card says so.
 4. **The card shows** the best water in Florida (up to three separate areas), the ramp closest to that water, and the
    three best trips (best ramp plus two that are at least 4 nm away), each with: fish score and run by water (and
    which inlet), what the ramp has, washdown, warnings, the closed-season note when the fish is closed there, and the
-   points behind its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot. **Clear** on the banner takes the marks off and puts back the fish that were showing before (unless you changed the fish since).
+   reason for its rank. "Show on map" turns on that fish's hot spots and marks the ramp and the spot. **Clear** on the banner takes the marks off and puts back the fish that were showing before (unless you changed the fish since).
 
 ## Washdown and ratings
 

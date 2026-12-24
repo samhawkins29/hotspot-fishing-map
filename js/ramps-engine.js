@@ -2,18 +2,19 @@
 //
 // Idea: the hot spot engine scores every 0.01-degree cell in Florida for the fish this month (today's
 // water temp, color, breaks, depth, structure, season by region). Each ramp is then worth
-//     the best spot it can reach, minus a charge for the run there BY WATER,
-//     plus a little for a better ramp and a washdown.
-// The run charge depends on the kind of fish: offshore boats run 40+ nm for good blue water,
-// inshore anglers fish a few miles from the ramp. See docs/RAMPS.md for every number and why.
+//     the closest spot BY WATER within 5 points of the best water (js/close-calls.js),
+//     with a little credit for a better ramp and a washdown.
+// Ramps that reach that water come first, shortest run first; then ramps whose best is 6 to 10 points lower, and so on.
+// How far counts as in reach depends on the kind of fish. See docs/RAMPS.md for every number and why.
 //
 // Distances by water come from tools/build_ramps.py: each ramp has a "near" list (blocks within
 // 10 nm by water) and "exits" (where it reaches open water: ocean, Gulf, big bays, wide rivers).
-// Across open water we run one distance search from all good spots at once (Dijkstra seeded with
-// each spot's score charge), so a ramp's best spot is: min over its exits of (ramp->exit + field).
+// Across open water we run one distance search from all good spots at once (Dijkstra), so a ramp's
+// closest good spot is: min over its exits of (ramp->exit + field).
+import { CLOSE, callGroup } from './close-calls.js';
 
 export const GROUP_PARAMS = {
-  // k = nm of run that cost 1 point of fish score; maxRun = farthest run considered (nm)
+  // maxRun = farthest run considered (nm); k = nm of run one point of ramp quality or washdown is worth
   offshore_pelagic: { k: 2.0, maxRun: 70, label: 'offshore', allowSmall: false },
   reef_bottom: { k: 1.5, maxRun: 55, label: 'reef', allowSmall: false },
   coastal_pelagic: { k: 1.0, maxRun: 35, label: 'coastal', allowSmall: false },
@@ -168,9 +169,12 @@ export function rampBest(r, ctx) {
 
 const cellPt = (GRID, i) => (i >= 0 ? { lon: GRID.west + (i % GRID.width) * GRID.step, lat: GRID.north - Math.floor(i / GRID.width) * GRID.step } : null);
 
+// score hardly matters inside a group of near-equal water: the closest wins
+const NEAREST_K = 0.001;
+
 /** Rank ramps for a fish. data = ramps.json, sea = decoded areas, score = hot spot grid (GRID cells, 0..100).
  *  opts: { group, center: {lat, lon} | null, nearHereNm, washMarks: Set of ramp ids the user marked }.
- *  Returns { list (best trip first), top (best water in reach of the search), best (ramps closest to that water), params, minSpot }. */
+ *  Returns { list (best trip first), bestReach (best score any of these ramps can reach), top (best water in reach of the search), best (ramps closest to that water), params, minSpot }. */
 export function rankRamps(data, sea, score, GRID, opts) {
   const B = data.blocks;
   const p = { ...(GROUP_PARAMS[opts.group] || GROUP_PARAMS.coastal_pelagic) };
@@ -184,7 +188,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
   if (!opts.center) { for (let i = 0; i < score.length; i++) if (score[i] && (topCell < 0 || score[i] > score[topCell])) topCell = i; }
   // spots worth a trip: 55+; on a weak day (or a fish that is barely around) step down so there is
   // still an answer, and say so on the card
-  let out = [], minSpot = opts.minSpot ?? MIN_SPOT;
+  let out = [], bestReach = 0, minSpot = opts.minSpot ?? MIN_SPOT;
   const floors = [minSpot, 45, 35, 25].filter((v, i, a) => v <= minSpot && a.indexOf(v) === i);
   for (const floor of floors) {
     minSpot = floor;
@@ -192,28 +196,40 @@ export function rankRamps(data, sea, score, GRID, opts) {
     if (out.length) break;
   }
   function scoreAll(floor) {
-    const { F, O } = seaField(sea, bs, B, p.k, floor);
-    const ctx = { score, GRID, bs, at, F, O, p, minSpot: floor };
+    // the closest water scoring `thr` or more, for each ramp that has some in reach
+    const reach = (thr, rs) => {
+      const { F, O } = seaField(sea, bs, B, NEAREST_K, thr);
+      const ctx = { score, GRID, bs, at, F, O, p: { ...p, k: NEAREST_K }, minSpot: thr };
+      return rs.map((r) => [r, rampBest(r, ctx)]).filter(([, b]) => b);
+    };
+    // best score any of these ramps can reach: step down from the best anywhere, then close in on it
+    if (!reach(floor, ramps).length) return [];
+    let hi = bs.reduce((m, v) => Math.max(m, v), 0), lo = hi;
+    for (let step = 1; lo > floor && !reach(lo, ramps).length; step *= 2) { hi = lo - 1; lo = Math.max(floor, lo - step); }
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (reach(mid, ramps).length) lo = mid; else hi = mid - 1; }
+    bestReach = lo;
     const res = [];
-    for (const r of ramps) {
-      const b = rampBest(r, ctx);
-      if (!b) continue;
-      const runPts = b.run / p.k;
-      const qPts = Q_WEIGHT * ((r.q ?? 70) - 70);
-      const wash = r.washdown === true || marks.has(r.id);
-      const washPts = wash ? WASHDOWN_BONUS : 0;
-      const cleanPts = r.fishClean ? FISHCLEAN_BONUS : 0;
-      res.push({
-        ramp: r, score: b.s, run: b.run, via: b.via, exit: b.exit, spot: cellPt(GRID, b.cell),
-        exitAt: b.exit >= 0 ? { lon: B.west + (b.exit % B.width) * B.step, lat: B.north - Math.floor(b.exit / B.width) * B.step } : null,
-        wash, washMine: r.washdown !== true && marks.has(r.id),
-        pts: { fish: b.s, run: -runPts, ramp: qPts, wash: washPts, clean: cleanPts },
-        total: b.s - runPts + qPts + washPts + cleanPts,
-      });
+    let left = ramps;
+    for (let thr = bestReach - CLOSE; left.length; thr -= CLOSE) {
+      const cut = Math.max(floor, thr), got = new Map(reach(cut, left));
+      for (const [r, b] of got) {
+        const qPts = Q_WEIGHT * ((r.q ?? 70) - 70);
+        const wash = r.washdown === true || marks.has(r.id);
+        const extra = qPts + (wash ? WASHDOWN_BONUS : 0) + (r.fishClean ? FISHCLEAN_BONUS : 0);
+        res.push({
+          ramp: r, score: b.s, run: b.run, via: b.via, exit: b.exit, spot: cellPt(GRID, b.cell),
+          exitAt: b.exit >= 0 ? { lon: B.west + (b.exit % B.width) * B.step, lat: B.north - Math.floor(b.exit / B.width) * B.step } : null,
+          wash, washMine: r.washdown !== true && marks.has(r.id),
+          group: callGroup(b.s, bestReach),
+          credit: extra * p.k, // nm the ramp's own quality is worth
+        });
+      }
+      if (cut === floor || pickDistinct(res, 3).length === 3) break; // the card shows three
+      left = left.filter((r) => !got.has(r));
     }
     return res;
   }
-  out.sort((a, b) => b.total - a.total);
+  out.sort((a, b) => a.group - b.group || (a.run - a.credit) - (b.run - b.credit) || b.score - a.score);
   // the best water itself, and which ramps get there with the shortest run (any distance)
   let top = null, best = [];
   const topS = topCell >= 0 ? score[topCell] : Math.max(0, ...out.map((c) => c.score));
@@ -248,7 +264,7 @@ export function rankRamps(data, sea, score, GRID, opts) {
       if (areas.length >= 3) break;
     }
   }
-  return { list: out, top, areas, best, params: p, minSpot };
+  return { list: out, bestReach, top, areas, best, params: p, minSpot };
 }
 
 /** Best ramp plus alternates that are not the same launch area (at least `apartNm` apart). */

@@ -516,6 +516,8 @@ export async function initHotspots(map, opts = {}) {
       const ids = C.species.filter((sp) => !sp.infoOnly).map((sp) => sp.id);
       return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon } })).rows;
     },
+    /** Run by water in nm to every hot spot cell from a point, or from the closest of several: { D, from } (Top spots). */
+    runTo(starts, capNm) { return call({ type: 'run', starts: starts.map((s) => ({ lat: s.lat, lon: s.lon })), capNm }); },
     /** Fish group id (offshore_pelagic, coastal_pelagic, reef_bottom, inshore). */
     groupOf(id) { return C.byId[id]?.group || null; },
     setSelected(ids) { state.selected = new Set(ids.filter((id) => C.byId[id])); if (state.selected.size) state.on = true; return recompute(); },

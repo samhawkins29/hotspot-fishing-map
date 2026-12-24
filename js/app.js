@@ -34,7 +34,7 @@ import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { mountNotesSwitch } from './notes.js'; // the "!" notes and their switch
 import { initRamps } from './ramps.js';
-import { initFishRank } from './fishrank.js';
+import { initFishRank, pickedInlet } from './fishrank.js';
 import { initTideTable } from './tidetable.js';
 import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
@@ -487,6 +487,7 @@ map.on('load', async () => {
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
+      startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
         showInfo({ lon, lat });
@@ -1050,6 +1051,7 @@ const fishRank = initFishRank({
     return `${[t && `Water temp from ${t}`, c && `${t ? 'water' : 'Water'} color from ${c}`].filter(Boolean).join(', ')}.`;
   },
   onShow: (r) => ramps.showTrip(r),
+  onFrom: () => topSpots?.startChanged(),
 });
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
