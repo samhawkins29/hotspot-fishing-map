@@ -39,7 +39,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
 - Reef cards: tap a reef for the fish survey crews caught there, bait for each this month, and bait schools usually around ([docs/FOOD-WEB.md](docs/FOOD-WEB.md))
 - One searchable panel for every layer and species
-- **My spots** (Tools > My spots, or Save spot on any tap card): save, name, edit and delete your own places, type in coordinates, save them all as GPX. Search also reads coordinates
+- **My spots** (Me > My spots, or Save spot on any tap card): save, name, edit and delete your own places, type in coordinates, save them all as GPX. Search also reads coordinates
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
 ## Temperature breaks and trolling route
@@ -73,29 +73,29 @@ stay on the device and work offline. Details: [docs/VIEWS.md](docs/VIEWS.md).
 
 ## Best ramp for a fish
 
-Tools > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the
+Plan > **Best ramp for a fish**: pick any fish and the app finds the best water for it in Florida right now, then the
 ramp to launch from (closest to that water, plus the best trips weighing run by water, ramp quality and washdown). Shows
 the reasons on each card and works offline. 530 saltwater ramps from the FWC Florida Boat Ramp Inventory. Details and
 rebuild: [docs/RAMPS.md](docs/RAMPS.md).
 
-**Fish to target now** (Tools): every fish in reach of your inlet, best bets first, from the season, today's water and the
+**Fish to target now** (Plan): every fish in reach of your inlet, best bets first, from the season, today's water and the
 length of the run. Fish closed to keeping are listed apart. Tap one to see its spot. How it works:
 [docs/SCORING.md](docs/SCORING.md).
 
 ## Guides
 
-Tools > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really
+Plan > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really
 works best (what the studies say), when to use it, where bait is in your area each season and how far out to start,
 sabiki and cast net how-to, keeping bait alive, which bait for your fish (with rigs), and FWC bait rules. More guides
 (fishing styles, jigging, bottom fishing) use the same format. See [docs/GUIDES.md](docs/GUIDES.md).
 
 ## Rigs
 
-Tools > **Rigs**: pick a fish and see every rig for it, what to tie and how, with sizes and step-by-step knots. Works offline.
+Plan > **Rigs**: pick a fish and see every rig for it, what to tie and how, with sizes and step-by-step knots. Works offline.
 
 ## Trip prep
 
-Tools > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
+Plan > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
 through a spot for each fish and why, a plan for the day (order, times, forecast, what to do when it's slow, miles against your
 boat's range) that fills the float plan ([docs/DAY-PLAN.md](docs/DAY-PLAN.md)), and a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
@@ -141,7 +141,7 @@ Gaps: tidal creeks the NOAA chart doesn't draw are left out unless seagrass or o
 
 ## Offline
 
-Works with no signal once data is saved. **Tools > Download this area** saves the NOAA chart for the map on screen
+Works with no signal once data is saved. **Plan > Download this area** saves the NOAA chart for the map on screen
 or a box you draw (Normal detail to zoom 12, or Close-in to zoom 13) plus all 7 days of water temp and water color,
 shows the size first, and lists saved areas with date and size. Hard bottom, fish havens, inshore spots, guides and
 the newest satellite pictures save by themselves after the app opens with signal. With weak signal the app uses saved
@@ -163,13 +163,13 @@ steps on iPhone and iPad. Details: [docs/OFFLINE.md](docs/OFFLINE.md).
 
 ## Before you go: boat checklist and float plan
 
-- **Tools > Boat checklist**: a Quick list (15 main items) or a Step by step sequence (32 steps, home to ramp to running out and back). Tap to tick; edit either list (add, take off, reorder). Gear the USCG or FWC require is marked. Saved on the device.
-- **Tools > Float plan**: fill in your contact, boat and crew once; the trip fills from the trolling route or the map. Email it or Text it opens your own mail or messages app with the plan written out, including what to do if you're late. "We're back safe" sends the all-clear. Nothing is sent by the app itself. Details: [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md). Checks: `node dev/trip-check.mjs`.
+- **Plan > Boat checklist**: a Quick list (15 main items) or a Step by step sequence (32 steps, home to ramp to running out and back). Tap to tick; edit either list (add, take off, reorder). Gear the USCG or FWC require is marked. Saved on the device.
+- **Plan > Float plan**: fill in your contact, boat and crew once; the trip fills from the trolling route or the map. Email it or Text it opens your own mail or messages app with the plan written out, including what to do if you're late. "We're back safe" sends the all-clear. Nothing is sent by the app itself. Details: [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md). Checks: `node dev/trip-check.mjs`.
 
 ## On the water: Today, Go To, man overboard, anchor alarm, share by link
 
-- **Tools > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
-- **Tools > Tides and solunar**: today's high and low tides, a tide curve you can touch, solunar feeding times (major and minor), sun and moon, and a two-week table, for the nearest NOAA tide station or one you pick. Works offline. Solunar times are an old rule of thumb, not proven, and don't change the hot spots. Details: [docs/TIDES.md](docs/TIDES.md).
+- **Plan > Today** (also once a day when the app opens): the NWS marine forecast for the zone at the map center (wind, gusts, seas, wave period, every day NWS writes, about 5), a fold with NOAA's wave model for the days after that (to about 16 days, unchecked by a forecaster), any small craft advisory or marine warning, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call: **Go** (seas 3 ft or less, wind 15 kt or less), **Think twice** or **Stay in** (6 ft, 25 kt or an advisory), with the reason. Change the go numbers under Adjust. Offline it shows the last saved forecast with its age. Data: `tools/fetch_forecast.py` (api.weather.gov) writes `data/sat/forecast_latest.json` every 2 hours.
+- **Plan > Tides and solunar**: today's high and low tides, a tide curve you can touch, solunar feeding times (major and minor), sun and moon, and a two-week table, for the nearest NOAA tide station or one you pick. Works offline. Solunar times are an old rule of thumb, not proven, and don't change the hot spots. Details: [docs/TIDES.md](docs/TIDES.md).
 - **Go to** on any tap card: big bar with distance, bearing, ETA and how far off the line you are, beep on arrival (0.1 nm), keeps the screen on, Stop puts GPS back.
 - **Man overboard** (red Tools row, pinnable): one tap marks your spot and time and steers you back.
 - **Anchor alarm**: set anchor here with a radius (150 ft default); beeps, buzzes and flashes red if GPS puts you outside it. Keeps the screen on.

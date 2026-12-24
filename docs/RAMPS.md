@@ -1,4 +1,4 @@
-# Best ramp for a fish (Tools > Best ramp)
+# Best ramp for a fish (Plan > Best ramp)
 
 Pick a fish. The app finds the best water for it in Florida right now and the boat ramp to launch from.
 Works for any fish in the hot spot rules (85 species), the whole state or near where the map is, and works offline.

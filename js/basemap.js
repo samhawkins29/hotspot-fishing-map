@@ -28,7 +28,7 @@ const fill = (tpl) => tpl.replace('{z}', PROBE.z).replace('{y}', PROBE.y).replac
 export const BASEMAP_CHOICES = [
   { id: 'chart', label: 'Chart' },
   { id: 'photo', label: 'Satellite' },
-  { id: 'today', label: 'Today' },
+  { id: 'today', label: "Today's satellite" },
 ];
 
 /** Latest full day of polar-orbiter imagery over Florida (passes ~1-2 PM local, ~3 h to process). */

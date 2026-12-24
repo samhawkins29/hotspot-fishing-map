@@ -1,4 +1,4 @@
-// Trip prep (Tools > Trip prep), in four steps: 1 Fish (day, where you leave from, up to 4 fish), 2 Spots (a spot for each
+// Trip prep (Plan > Trip prep), in four steps: 1 Fish (day, where you leave from, up to 4 fish), 2 Spots (a spot for each
 // fish and why), 3 My day (order, hours, weather, miles; js/dayplan.js) and 4 Gear, a one-to-two page rundown: rods and
 // reels, rigs to tie (hooks, leaders, weights), bait and lures, what to focus on, common variations, release gear and the
 // rules block. Print it or save it as PDF.
@@ -30,7 +30,7 @@ const DAYS_KEY = 'hotspot.days.v1', MAX_DAYS = 20;
 const TABS = [['fish', 'Fish'], ['spots', 'Spots'], ['day', 'My day'], ['gear', 'Gear']];
 const SIZES_KEY = 'hotspot.tripprep.sizes.v1';
 export const loadSizes = () => { try { return JSON.parse(localStorage.getItem(SIZES_KEY)) || {}; } catch { return {}; } };
-/** Remember a size picked in Tools > Rigs ('fish:rig' or 'book:rig'); Trip prep shows the same one. */
+/** Remember a size picked in Plan > Rigs ('fish:rig' or 'book:rig'); Trip prep shows the same one. */
 export function saveSize(key, id) { try { localStorage.setItem(SIZES_KEY, JSON.stringify({ ...loadSizes(), [key]: id })); } catch { /* storage blocked */ } }
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -38,7 +38,7 @@ const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); retur
 const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
 
 let kbP = null, rulesP = null, tipsP = null, bookP = null, gradesP = null;
-/** The tackle knowledge base, fish rules, tips, Rig Book rigs and the premium parts. Shared with Tools > Rigs (js/rigs.js). */
+/** The tackle knowledge base, fish rules, tips, Rig Book rigs and the premium parts. Shared with Plan > Rigs (js/rigs.js). */
 export function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });

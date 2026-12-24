@@ -1,4 +1,4 @@
-// Tides and solunar (Tools > Tides and solunar): highs and lows for the day at any of the NOAA tide stations in the
+// Tides and solunar (Plan > Tides and solunar): highs and lows for the day at any of the NOAA tide stations in the
 // app, a tide curve, solunar feeding times, sun and moon, and a table of the next two weeks. See docs/TIDES.md.
 //
 // initTideTable({ map, getMyPosition, gpsOn }) -> { open(), close() }

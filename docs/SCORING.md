@@ -120,7 +120,7 @@ trolling fish or in the Gulf.
 
 ## Fish to target now
 
-Tools > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank()` in `js/hotspot-worker.js`) orders every
+Plan > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank()` in `js/hotspot-worker.js`) orders every
 fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
 areas as the map.
 

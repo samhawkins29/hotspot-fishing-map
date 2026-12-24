@@ -1,6 +1,6 @@
 # Before you go: boat checklist and float plan
 
-Two tools at the top of **Tools > Before you go**, next to Trip prep (tackle rundown, built in its own thread).
+Two rows in **Plan > Get ready**, under Trip prep.
 Both open as sheets beside the rail, save on the device and work offline.
 
 Code: `js/checklist.js`, `js/floatplan.js`, `css/trip.css`, wired in `js/app.js` (search "Before you go").

@@ -1,4 +1,4 @@
-# Trip prep (Tools > Before you go > Trip prep)
+# Trip prep (Plan > Trip prep)
 
 Pick the day, where you leave from and up to 4 fish. Steps 2 and 3 plan the day hour by hour: [DAY-PLAN.md](DAY-PLAN.md). This page is about
 step 4, **Gear**: the app builds a rundown for the trip: what to focus on, rods and reels,
@@ -12,7 +12,7 @@ depth, forage, technique notes, release tip) and `data/fish-rules.json` (limits,
 Check: `node dev/tackle-check.mjs`.
 
 
-## Tools > Rigs
+## Plan > Rigs
 
 The same rigs without a trip (`js/rigs.js`). Pick a fish, or **Every rig**, and open one to see its drawing, sizes, parts,
 steps and sources; the knots are listed under them. It opens on the fish shown on the map, else the last one picked.
@@ -192,7 +192,7 @@ smaller with the size, and line gets thicker with its pound test, so changing th
 ## How-to guides
 
 Each fish gets up to 4 **How-to guides** buttons (`guidesFor()` in `js/tripprep-engine.js`) that open guides in
-Tools > Guides (`openGuide(id)` from `js/guides.js`, data in `data/guides/<id>.json`, see docs/GUIDES.md): deep
+Plan > Guides (`openGuide(id)` from `js/guides.js`, data in `data/guides/<id>.json`, see docs/GUIDES.md): deep
 dropping for deep-drop fish, else bottom fishing for reef fish; slow pitch when the Rig Book slow pitch jig fits;
 jigging styles for other jig rigs; trolling for trolled fish; kite fishing for kite rigs; live bait for live-bait
 rigs. Screen only, not in print.
@@ -215,7 +215,7 @@ grades: [TIP-TRUST.md](TIP-TRUST.md).
 
 The planned trip is kept on the device in `localStorage['hotspot.tripprep.v1']`:
 `{ date, region, regionName, fish: [ids], fishNames: [names], kind, saved }`, and a `tripprep` event fires on
-`document` when it changes. The float plan (Tools > Before you go > Float plan) reads it for "Fishing for" and the
+`document` when it changes. The float plan (Plan > Float plan) reads it for "Fishing for" and the
 trip date. A saved trip older than today is ignored and the planner starts on tomorrow.
 
 ## Known gaps

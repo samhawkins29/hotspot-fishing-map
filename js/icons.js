@@ -48,6 +48,15 @@ const P = {
   book: '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8 7h7M8 10.5h5"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   note: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  boat: '<path d="M3 14h18l-3 6H6l-3-6z"/><path d="M7 14V9h6l3 5M10 9V5"/>',
+  fuel: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4v4H7z"/><path d="M14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+  ring: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
+  save: '<path d="M7 17a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a4.5 4.5 0 0 1 .5 9"/><path d="M12 11v9M8.5 16.5 12 20l3.5-3.5"/>',
+  install: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 6v8M9 11.5l3 3 3-3M10.5 18.5h3"/>',
+  chat: '<path d="M4 5h16v11H10l-4 4v-4H4V5z"/><path d="M8 9h8M8 12h5"/>',
+  warn: '<path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v5M12 17.3v.4"/>',
   hook: '<circle cx="15" cy="4.5" r="1.8"/><path d="M15 6.3V15a5 5 0 0 1-10 0v-3l3 3"/>',
   tackle: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
 };
@@ -58,6 +67,7 @@ const BY_SYMBOL = {
   '⚙': 'settings', '〰': 'waves', '➜': 'route', '⬇': 'download', '⇪': 'upload', '⇱': 'follow', '⚖': 'scale',
   '◎': 'gps', '💡': 'screen', '📄': 'file', '📏': 'ruler', '🛣': 'road', '🐟': 'fish', '🐬': 'fish', '👑': 'crown',
   '🪸': 'reef', '🦀': 'crab', '🦈': 'shark', '⚓': 'anchor', '🛰': 'satellite', '☁': 'cloud', '◧': 'square',
+  '🗓': 'calendar', '☀': 'sun', '🚤': 'boat', '⛽': 'fuel', '🆘': 'ring', '⤓': 'save', '📲': 'install', '💬': 'chat', '⚠': 'warn',
   '🪝': 'hook', '★': 'star', '📝': 'note', '✕': 'close', '📌': 'pin', '📍': 'place', '🗑': 'trash', '🌊': 'wave', '🌡': 'thermo', '↶': 'undo', '🎣': 'fish', '📨': 'mail', '☑': 'checklist', '🧾': 'tackle', '📘': 'book', '🌙': 'moon',
 };
 

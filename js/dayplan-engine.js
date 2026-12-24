@@ -1,4 +1,4 @@
-// Day planner engine (Tools > Trip prep): puts the picked fish in order, gives each one its hours, adds up the miles
+// Day planner engine (Plan > Trip prep): puts the picked fish in order, gives each one its hours, adds up the miles
 // and looks up what to do when the bite is slow. No DOM here, so dev/dayplan-check.mjs can test it in Node.
 // How it decides, and where each number comes from: docs/DAY-PLAN.md.
 //

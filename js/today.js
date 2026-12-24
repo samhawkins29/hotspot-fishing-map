@@ -1,4 +1,4 @@
-// Today card (Tools > Today; also once a day on the first open): NWS marine forecast for the zone at the
+// Today card (Plan > Today; also once a day on the first open): NWS marine forecast for the zone at the
 // map center, the nearest buoy now, next tides, moon, how old the water temp is, and a rough small-boat call
 // ("Go", "Think twice", "Stay in") with the reason. The call is a rough guide, not a safety decision.
 //

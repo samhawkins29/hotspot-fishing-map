@@ -1,4 +1,4 @@
-# Day planner (Tools > Trip prep, steps 1 to 4)
+# Day planner (Plan > Trip prep, steps 1 to 4)
 
 Why: Samuel (Dec 24, 2026) asked for "a timetable": wahoo first, then work back toward the dock for snapper, grouper, beeliners,
 triggerfish or cobia, what to do when it's slow, a range check, and all of it sent with the float plan.

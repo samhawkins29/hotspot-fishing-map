@@ -1,4 +1,4 @@
-// Offline: Tools > Download this area, the background "offline pack", and the Offline badge.
+// Offline: Plan > Download this area, the background "offline pack", and the Offline badge.
 //
 // initOffline({ map, getManifest, beforeOpen }) -> { open(), close(), toggle(), warm(), isOpen() }
 //   getManifest() -> data/sat/manifest.json (from the satellite layer) or null

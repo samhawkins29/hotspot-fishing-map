@@ -209,6 +209,8 @@ export function initCards(opts) {
     }
     // the ramp banner steps aside while a side sheet is open (it would cover the sheet's bottom rows)
     document.body.classList.toggle('sheet-open', SIDE.some(visible));
+    // the Measure box waits while any sheet is open, so it never sits on top of one; the points stay on the map
+    document.body.classList.toggle('any-sheet', [...SHEETS].some(visible));
     requestAnimationFrame(stack); // top/route cards show and hide as fish and routes change
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
 

@@ -1,4 +1,4 @@
-// Day planner inside Trip prep (Tools > Trip prep): step 2 "Spots" (where each fish is, and why that spot) and step 3
+// Day planner inside Trip prep (Plan > Trip prep): step 2 "Spots" (where each fish is, and why that spot) and step 3
 // "My day" (the order, the hours, the forecast for that date, miles against the boat's range, what to do when it's slow).
 // The sums are in js/dayplan-engine.js. How it decides: docs/DAY-PLAN.md.
 //

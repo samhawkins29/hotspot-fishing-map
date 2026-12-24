@@ -79,6 +79,7 @@
   background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border); padding: 10px 12px;
 }
+body.any-sheet .measure-box { display: none; }
 .measure-box .m-total { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .measure-box .m-hint { font-size: .9rem; color: var(--muted); }
 .measure-box .m-legs { max-height: 120px; overflow-y: auto; font-size: .9rem; font-variant-numeric: tabular-nums; margin: 4px 0; }

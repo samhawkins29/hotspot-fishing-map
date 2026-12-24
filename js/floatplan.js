@@ -1,4 +1,4 @@
-// Float plan (Tools > Before you go > Float plan): tell someone ashore where you're going, who's aboard
+// Float plan (Plan > Float plan): tell someone ashore where you're going, who's aboard
 // and when you'll be back, and what to do if you're late. There is no server: the app writes the
 // message and opens your own email or text app with it filled in (or Android's share list). You press
 // Send there. "We're back" sends the all-clear the same way.
