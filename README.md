@@ -84,14 +84,18 @@ length of the run. Fish closed to keeping are listed apart. Tap one to see its s
 
 ## Guides
 
-Tools > Before you go > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really
+Tools > **Guides**: how-to guides that work offline. **Live bait** covers whether live bait really
 works best (what the studies say), when to use it, where bait is in your area each season and how far out to start,
 sabiki and cast net how-to, keeping bait alive, which bait for your fish (with rigs), and FWC bait rules. More guides
 (fishing styles, jigging, bottom fishing) use the same format. See [docs/GUIDES.md](docs/GUIDES.md).
 
+## Rigs
+
+Tools > **Rigs**: pick a fish and see every rig for it, what to tie and how, with sizes and step-by-step knots. Works offline.
+
 ## Trip prep
 
-Tools > Before you go > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
+Tools > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
 through a spot for each fish and why, a plan for the day (order, times, forecast, what to do when it's slow, miles against your
 boat's range) that fills the float plan ([docs/DAY-PLAN.md](docs/DAY-PLAN.md)), and a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release

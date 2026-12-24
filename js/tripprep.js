@@ -29,14 +29,17 @@ export const TRIP_KEY = 'hotspot.tripprep.v1';
 const DAYS_KEY = 'hotspot.days.v1', MAX_DAYS = 20;
 const TABS = [['fish', 'Fish'], ['spots', 'Spots'], ['day', 'My day'], ['gear', 'Gear']];
 const SIZES_KEY = 'hotspot.tripprep.sizes.v1';
-const loadSizes = () => { try { return JSON.parse(localStorage.getItem(SIZES_KEY)) || {}; } catch { return {}; } };
+export const loadSizes = () => { try { return JSON.parse(localStorage.getItem(SIZES_KEY)) || {}; } catch { return {}; } };
+/** Remember a size picked in Tools > Rigs ('fish:rig' or 'book:rig'); Trip prep shows the same one. */
+export function saveSize(key, id) { try { localStorage.setItem(SIZES_KEY, JSON.stringify({ ...loadSizes(), [key]: id })); } catch { /* storage blocked */ } }
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
 
 let kbP = null, rulesP = null, tipsP = null, bookP = null, gradesP = null;
-function loadData() {
+/** The tackle knowledge base, fish rules, tips, Rig Book rigs and the premium parts. Shared with Tools > Rigs (js/rigs.js). */
+export function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
   // captain tips are optional: the rundown works without them
@@ -109,7 +112,7 @@ function whoHTML(cmp, key, printing) {
   return printing ? ` [${esc(w.tag)}]` : `<p class="tp-who"><span class="tp-who-tag${w.for.length > 1 ? ' tp-who-both' : ''}">${esc(w.tag)}</span> ${esc(w.note)}</p>`;
 }
 /** The side-by-side table (kingfish rig or wahoo rig). */
-function compareHTML(c, printing) {
+export function compareHTML(c, printing) {
   if (!c) return '';
   if (printing) return `<p class="tp-inline"><b>${esc(c.title)}</b> ${esc(c.short)} ${c.rows.filter((r) => /wire|treble hooks/i.test(r.what)).map((r) => `<b>${esc(r.what)}:</b> ${c.cols.map((n, i) => `${esc(n)} ${esc(r.cells[i])}`).join('; ')}.`).join(' ')}</p>`;
   return `<details class="tp-cmp" open><summary>${esc(c.title)}</summary>
@@ -119,32 +122,35 @@ function compareHTML(c, printing) {
     <p class="tp-cmp-both">${esc(c.both)}</p>${sourcesHTML(c.sources)}</details>`;
 }
 
+/** One Rig Book rig: name, who it's from, drawing, knots, notes. */
+export function bookRigCard(r, cmp) {
+  const who = r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '';
+  const v = view(r);
+  const k = knots(v.art);
+  const more = [
+    r.notes ? `<p>${esc(r.notes)}</p>` : '',
+    r.differ?.length ? `<p><b>Sources differ:</b></p>${list(r.differ)}` : '',
+    r.verified ? `<p class="tp-muted">Checked: ${esc(r.verified)}</p>` : '',
+    sourcesHTML(r.sources || []),
+  ].join('');
+  return `<div class="tp-book">
+      <p class="tp-book-name"><b>${esc(r.name)}</b>${who ? ` <span class="tp-book-who">${who}</span>` : ''}</p>
+      ${whoHTML(cmp, `book:${r.id}`)}
+      ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
+      ${art(v.art, { build: v.build, key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
+      ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
+      ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
+      ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
+      <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
+  </div>`;
+}
+
 /** Rig Book rigs for one fish (diagram, parts, knots, who it's from, link to step through it). */
 function bookRigsHTML(rigs, printing, cmp) {
   if (!rigs?.length) return '';
   // Rig Book rigs with size sets come already drawn with the picked set (tripprep-engine bookRigSized)
   if (printing) return `<p class="tp-inline"><b>From the Rig Book:</b> ${rigs.map((r) => `${esc(r.name)}${whoHTML(cmp, `book:${r.id}`, true)}${r.sizeLabel ? `, ${esc(r.sizeLabel)}` : ''} (${esc(r.parts.map((p) => partLine(p, true)).join('; '))})${swapText(r)}`).join(' · ')}</p>`;
-  const who = (r) => (r.origin === 'samuel' ? 'Samuel\'s rig' : r.captain ? esc(r.captain) : '');
-  const cards = rigs.map((r) => {
-    const v = view(r);
-    const k = knots(v.art);
-    const more = [
-      r.notes ? `<p>${esc(r.notes)}</p>` : '',
-      r.differ?.length ? `<p><b>Sources differ:</b></p>${list(r.differ)}` : '',
-      r.verified ? `<p class="tp-muted">Checked: ${esc(r.verified)}</p>` : '',
-      sourcesHTML(r.sources || []),
-    ].join('');
-    return `<div class="tp-book">
-        <p class="tp-book-name"><b>${esc(r.name)}</b>${who(r) ? ` <span class="tp-book-who">${who(r)}</span>` : ''}</p>
-        ${whoHTML(cmp, `book:${r.id}`)}
-        ${r.summary ? `<p class="tp-muted">${esc(r.summary)}</p>` : ''}
-        ${art(v.art, { build: v.build, key: `book|${r.id}`, sizes: r.sizeSets, size: r.sizeId, sizeFor: r.sizeFor })}
-        ${k.length ? `<p class="tp-inline"><b>Knots:</b> ${esc(k.join(', '))}</p>` : ''}
-        ${r.guessed_fish ? '<p class="tp-muted">The Rig Book doesn\'t name a fish for this rig yet; we matched it.</p>' : ''}
-        ${more ? `<details class="tp-how"><summary>Notes and sources</summary>${more}</details>` : ''}
-        <a class="tp-btn tp-book-link" href="${RIG_BOOK}#/rig/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Step through in Rig Book</a>
-    </div>`;
-  }).join('');
+  const cards = rigs.map((r) => bookRigCard(r, cmp)).join('');
   const capt = rigs.some((r) => r.captain && r.origin !== 'samuel') ? ' Captains are credited for the rig they published; they have not reviewed or endorsed this app.' : '';
   return `<h4>From the Rig Book</h4>${cards}<help-note class="tp-muted">Rigs from Samuel's Rig Book. A part with no size shown isn't pinned down yet.${capt}</help-note>`;
 }
@@ -154,6 +160,16 @@ function anglersHTML(tips, printing) {
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
   return `<h4>What local anglers report</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${t.where ? ` (${esc(t.where)})` : ''}: ${esc(t.claim || t.summary)} <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>${src(t)}</li>`).join('')}</ul>
     <help-note class="tp-muted">Forum, club and shop posts in our own words. Shown only after checking against the app's science and other anglers.</help-note>`;
+}
+
+/** One tackle rig (data/tackle.json, already sized with sizedRig): name, drawing, parts list, how to tie and fish it. */
+export function tackleRigCard(r, { fishId, cmp = null, printing = false }) {
+  // the drawing carries the size drop-down; picking a size redraws the whole matched set (hook, leader, line, weight, hardware)
+  const v = view(r);
+  const drawing = () => (r.art ? art({ ...v.art, name: r.name }, { build: v.build, key: `${fishId}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
+  return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${whoHTML(cmp, `tackle:${r.id}`, printing)}${printing
+    ? `: ${esc(r.parts.join('; '))}.${swapText(r)}`
+    : `${drawing()}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}${sourcesHTML(r.cited || [])}</details>`}</div>`;
 }
 
 /** One fish's section of the rundown. */
@@ -171,11 +187,7 @@ function fishHTML(f, region, printing, showCompare = true) {
   const rods = printing
     ? inline('Rod and reel', f.setups.map((s) => s.name))
     : f.setups.length ? `<h4>Rod and reel</h4><ul class="tp-list">${f.setups.map((s) => `<li><b>${esc(s.name)}</b>${typical(s)}: ${esc(s.rod)}; ${esc(s.reel)}; ${esc(s.line)}; leader ${esc(s.leader)}.</li>`).join('')}</ul>` : '';
-  // the drawing carries the size drop-down; picking a size redraws the whole matched set (hook, leader, line, weight, hardware)
-  const drawing = (r, v) => (r.art ? art({ ...v.art, name: r.name }, { build: v.build, key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
-  const rigs = f.rigs.map((r) => { const v = view(r); return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${whoHTML(f.compare, `tackle:${r.id}`, printing)}${printing
-      ? `: ${esc(r.parts.join('; '))}.${swapText(r)}`
-      : `${drawing(r, v)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}${sourcesHTML(r.cited || [])}</details>`}</div>`; }).join('');
+  const rigs = f.rigs.map((r) => tackleRigCard(r, { fishId: f.id, cmp: f.compare, printing })).join('');
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}
@@ -439,6 +451,7 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
   });
 
   function open() {
+    trip.sizes = { ...(trip.sizes || {}), ...loadSizes() };
     sheet.hidden = false;
     planner.opened();
     tab = trip.fish.length && trip.day?.text ? 'day' : 'fish';

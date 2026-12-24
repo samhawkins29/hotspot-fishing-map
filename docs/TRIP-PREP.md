@@ -11,6 +11,14 @@ Data: `data/tackle.json` (knowledge base), plus `data/hotspot-rules.json` (seaso
 depth, forage, technique notes, release tip) and `data/fish-rules.json` (limits, via `js/fishrules.js`).
 Check: `node dev/tackle-check.mjs`.
 
+
+## Tools > Rigs
+
+The same rigs without a trip (`js/rigs.js`). Pick a fish, or **Every rig**, and open one to see its drawing, sizes, parts,
+steps and sources; the knots are listed under them. It opens on the fish shown on the map, else the last one picked.
+Nothing is stored in it: a rig added to `data/tackle.json` or the Rig Book shows up in both places. Sizes are shared.
+Samuel asked for it on Dec 20: people should be able to "just pull up the app and go to rigs".
+
 ## The knowledge base (`data/tackle.json`)
 
 Seeded once by `tools/tackle_2026_12/build_tackle.py` (2026-12-20). **The JSON is now the source of truth**: edit it

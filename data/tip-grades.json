@@ -221,7 +221,7 @@
   "chris_cockerham": {
    "file": "expert",
    "name": "Capt. Chris Cockerham",
-   "score": 34,
+   "score": 33,
    "grade": "D",
    "tips": 9,
    "usable_tips": 7
@@ -429,7 +429,7 @@
   "greg_stamper": {
    "file": "expert",
    "name": "Capt. Greg Stamper",
-   "score": 49,
+   "score": 50,
    "grade": "C",
    "tips": 15,
    "usable_tips": 13
@@ -840,7 +840,7 @@
    "score": 42,
    "grade": "C",
    "tips": 15,
-   "usable_tips": 12
+   "usable_tips": 13
   },
   "reel_hazardous": {
    "file": "expert",
@@ -885,7 +885,7 @@
   "roger_bump": {
    "file": "expert",
    "name": "Capt. Roger Bump",
-   "score": 49,
+   "score": 50,
    "grade": "C",
    "tips": 8,
    "usable_tips": 8
@@ -2696,18 +2696,19 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.5"
+    "poster's grade from their other tips carries +11.7"
    ]
   },
   "bump_cobia_spoon": {
    "file": "expert",
    "poster": "roger_bump",
-   "own": 49,
-   "score": 61,
+   "own": 59,
+   "score": 71,
    "grade": "B",
    "use": true,
    "label": "checked",
    "why": [
+    "months match app season for cobia +10",
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
@@ -2730,14 +2731,14 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.5"
+    "poster's grade from their other tips carries +11.8"
    ]
   },
   "bump_reds_weedless_grass": {
    "file": "expert",
    "poster": "roger_bump",
    "own": 35,
-   "score": 47,
+   "score": 48,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -2746,7 +2747,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.4"
+    "poster's grade from their other tips carries +12.7"
    ]
   },
   "bump_shrimp_flip": {
@@ -2763,7 +2764,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.2"
+    "poster's grade from their other tips carries +12.4"
    ]
   },
   "bump_tripletail_buoys": {
@@ -2781,14 +2782,14 @@
     "4 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.8"
+    "poster's grade from their other tips carries +11.1"
    ]
   },
   "bump_trout_creek_mouths": {
    "file": "expert",
    "poster": "roger_bump",
    "own": 35,
-   "score": 47,
+   "score": 48,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -2797,7 +2798,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.4"
+    "poster's grade from their other tips carries +12.7"
    ]
   },
   "bump_wahoo_inside_ledge": {
@@ -2814,7 +2815,7 @@
     "3 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.6"
+    "poster's grade from their other tips carries +11.8"
    ]
   },
   "capt_dylan_hog_squad_yt_deep_drop_hard_bottom_in_800_900_ft": {
@@ -3674,8 +3675,8 @@
    "use": true,
    "label": "checked: strong",
    "why": [
-    "depth 250-300 ft inside app core for sailfish (90-600) +15",
-    "months match app season for sailfish +10",
+    "depth 250-300 ft inside app core for dolphinfish (150-1500) +15",
+    "months match app season for dolphinfish +10",
     "hand back-check: agrees +15",
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "2 independent poster(s)/captain(s) say the same +24",
@@ -3755,7 +3756,7 @@
    "file": "expert",
    "poster": "chris_cockerham",
    "own": 35,
-   "score": 44,
+   "score": 43,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -3764,7 +3765,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "cockerham_black_drum_rig": {
@@ -3781,14 +3782,14 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +7.7"
    ]
   },
   "cockerham_circle_no_hookset": {
    "file": "expert",
    "poster": "chris_cockerham",
    "own": 69,
-   "score": 77,
+   "score": 76,
    "grade": "B",
    "use": true,
    "label": "checked",
@@ -3797,14 +3798,14 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +7.7"
+    "poster's grade from their other tips carries +7.5"
    ]
   },
   "cockerham_fall_flounder": {
    "file": "expert",
    "poster": "chris_cockerham",
    "own": 35,
-   "score": 44,
+   "score": 43,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -3813,7 +3814,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "cockerham_flounder_falling_tide": {
@@ -3830,7 +3831,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "cockerham_follow_bait": {
@@ -3847,7 +3848,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "cockerham_school_reds": {
@@ -3862,19 +3863,18 @@
     "months match app season for red_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.8"
+    "poster's grade from their other tips carries +8.6"
    ]
   },
   "cockerham_sheepshead_clear_incoming": {
    "file": "expert",
    "poster": "chris_cockerham",
-   "own": 20,
-   "score": 29,
-   "grade": "D",
+   "own": 10,
+   "score": 19,
+   "grade": "F",
    "use": false,
-   "label": "unverified: one angler's report",
+   "label": "don't use: not verified",
    "why": [
-    "months match app season for sheepshead +10",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +8.8"
@@ -3895,7 +3895,7 @@
     "1 independent poster(s) give matching numbers (months) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.5"
+    "poster's grade from their other tips carries +7.3"
    ]
   },
   "cody_real_guides_yt_10_0_mustad_7691ss_on_a_mahi_belly": {
@@ -6432,18 +6432,19 @@
     "3 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.9"
+    "poster's grade from their other tips carries +12.1"
    ]
   },
   "greg_stamper_cobia_ready_rod": {
    "file": "expert",
    "poster": "greg_stamper",
-   "own": 37,
-   "score": 49,
+   "own": 47,
+   "score": 59,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
    "why": [
+    "months match app season for cobia +10",
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
@@ -6455,7 +6456,7 @@
    "file": "expert",
    "poster": "greg_stamper",
    "own": 41,
-   "score": 53,
+   "score": 54,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -6465,7 +6466,7 @@
     "1 independent poster(s) give matching numbers (months) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.4"
+    "poster's grade from their other tips carries +12.5"
    ]
   },
   "greg_stamper_mangrove_night_chum": {
@@ -6483,7 +6484,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.1"
+    "poster's grade from their other tips carries +12.3"
    ]
   },
   "greg_stamper_nearshore_hooks_light_weight": {
@@ -6498,7 +6499,7 @@
     "months match app season for common_snook +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.7"
+    "poster's grade from their other tips carries +12.8"
    ]
   },
   "greg_stamper_permit_crabs_circle": {
@@ -6516,7 +6517,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.1"
+    "poster's grade from their other tips carries +12.2"
    ]
   },
   "greg_stamper_red_grouper_heavy_weight": {
@@ -6534,7 +6535,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.1"
+    "poster's grade from their other tips carries +12.2"
    ]
   },
   "greg_stamper_red_snapper_depths": {
@@ -6553,7 +6554,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.0"
+    "poster's grade from their other tips carries +12.1"
    ]
   },
   "greg_stamper_redfish_circle_whitebait": {
@@ -6568,7 +6569,7 @@
     "months match app season for red_drum +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.7"
+    "poster's grade from their other tips carries +12.8"
    ]
   },
   "greg_stamper_redfish_oysters_low_mangroves_high": {
@@ -6584,7 +6585,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.5"
+    "poster's grade from their other tips carries +12.6"
    ]
   },
   "greg_stamper_redfish_pine_island_incoming": {
@@ -6602,7 +6603,7 @@
     "1 independent poster(s) give matching numbers (months) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.8"
+    "poster's grade from their other tips carries +12.0"
    ]
   },
   "greg_stamper_reef_snook_sabiki_threadfin": {
@@ -6618,7 +6619,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.5"
+    "poster's grade from their other tips carries +12.6"
    ]
   },
   "greg_stamper_sheepshead_jigs_rockpiles": {
@@ -6635,7 +6636,7 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.1"
+    "poster's grade from their other tips carries +12.2"
    ]
   },
   "greg_stamper_tarpon_boca_sanibel": {
@@ -6653,7 +6654,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +12.0"
+    "poster's grade from their other tips carries +12.1"
    ]
   },
   "greg_stamper_trout_corks_cooling": {
@@ -6671,7 +6672,7 @@
     "3 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +11.7"
+    "poster's grade from their other tips carries +11.9"
    ]
   },
   "groupermvp_yt_careful_with_treble_hooked_plugs": {
@@ -13371,14 +13372,14 @@
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.1"
+    "poster's grade from their other tips carries +10.2"
    ]
   },
   "ray_markham_fall_tarpon_bridges": {
    "file": "expert",
    "poster": "ray_markham",
    "own": 35,
-   "score": 45,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -13387,7 +13388,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.4"
+    "poster's grade from their other tips carries +10.6"
    ]
   },
   "ray_markham_hogfish_mangroves_deep": {
@@ -13405,7 +13406,7 @@
     "1 independent poster(s) give matching numbers (depth) +6",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.1"
+    "poster's grade from their other tips carries +10.2"
    ]
   },
   "ray_markham_hot_water_live_shrimp": {
@@ -13419,7 +13420,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.8"
+    "poster's grade from their other tips carries +10.9"
    ]
   },
   "ray_markham_new_moon_slack": {
@@ -13434,14 +13435,14 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.6"
+    "poster's grade from their other tips carries +10.8"
    ]
   },
   "ray_markham_night_snook_lights": {
    "file": "expert",
    "poster": "ray_markham",
    "own": 35,
-   "score": 45,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -13450,7 +13451,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.4"
+    "poster's grade from their other tips carries +10.6"
    ]
   },
   "ray_markham_offshore_depth_ladder": {
@@ -13468,18 +13469,19 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.3"
+    "poster's grade from their other tips carries +10.5"
    ]
   },
   "ray_markham_pompano_jigs_teasers": {
    "file": "expert",
    "poster": "ray_markham",
-   "own": 25,
-   "score": 36,
-   "grade": "D",
-   "use": false,
-   "label": "unverified: one angler's report",
+   "own": 35,
+   "score": 46,
+   "grade": "C",
+   "use": true,
+   "label": "checked: some support",
    "why": [
+    "months match app season for florida_pompano +10",
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
@@ -13501,7 +13503,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.2"
+    "poster's grade from their other tips carries +10.4"
    ]
   },
   "ray_markham_slow_troll_live": {
@@ -13518,7 +13520,7 @@
     "5 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.2"
+    "poster's grade from their other tips carries +10.3"
    ]
   },
   "ray_markham_snook_cold_leave_alone": {
@@ -13535,14 +13537,14 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.0"
+    "poster's grade from their other tips carries +10.2"
    ]
   },
   "ray_markham_spanish_trolled_spoons": {
    "file": "expert",
    "poster": "ray_markham",
    "own": 35,
-   "score": 45,
+   "score": 46,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -13551,14 +13553,14 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.4"
+    "poster's grade from their other tips carries +10.6"
    ]
   },
   "ray_markham_spare_bilge_pump": {
    "file": "expert",
    "poster": "ray_markham",
    "own": 37,
-   "score": 47,
+   "score": 48,
    "grade": "C",
    "use": true,
    "label": "checked: some support",
@@ -13567,7 +13569,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.4"
+    "poster's grade from their other tips carries +10.5"
    ]
   },
   "ray_markham_tripletail_crab_traps": {
@@ -13585,7 +13587,7 @@
     "3 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +9.5"
+    "poster's grade from their other tips carries +9.6"
    ]
   },
   "ray_markham_trout_doubles_slow_reel": {
@@ -13602,7 +13604,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +10.3"
+    "poster's grade from their other tips carries +10.4"
    ]
   },
   "reel_hazardous_yt_cast_a_metal_jig_while_trolling": {
@@ -14591,7 +14593,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.0"
    ]
   },
   "sea_squatch_fishing_yt_butterfly_jig_gets_instant_bites": {
@@ -14607,7 +14609,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.0"
    ]
   },
   "sea_squatch_fishing_yt_chicken_rig_with_tiny_squid_bits_for_b_l": {
@@ -14624,7 +14626,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.6"
+    "poster's grade from their other tips carries +5.8"
    ]
   },
   "sea_squatch_fishing_yt_do_not_lock_the_drag_down_tight": {
@@ -14640,7 +14642,7 @@
     "hand back-check: differs -5",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.1"
+    "poster's grade from their other tips carries +6.3"
    ]
   },
   "sea_squatch_fishing_yt_flatlined_live_spanish_sardine_drew_snap": {
@@ -14656,7 +14658,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.0"
    ]
   },
   "sea_squatch_fishing_yt_keep_the_dip_net_where_you_can_grab_it": {
@@ -14670,7 +14672,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.2"
+    "poster's grade from their other tips carries +6.3"
    ]
   },
   "sea_squatch_fishing_yt_knocker_rig_with_circle_hook_through_pog": {
@@ -14686,7 +14688,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.6"
+    "poster's grade from their other tips carries +5.8"
    ]
   },
   "sea_squatch_fishing_yt_ledges_were_loaded_with_3_12_lb_red_snap": {
@@ -14702,7 +14704,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.8"
+    "poster's grade from their other tips carries +6.0"
    ]
   },
   "sea_squatch_fishing_yt_live_bait_on_bottom_instant_big_snapper": {
@@ -14719,18 +14721,19 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.6"
+    "poster's grade from their other tips carries +5.8"
    ]
   },
   "sea_squatch_fishing_yt_loosen_drag_when_a_cobia_shows_up": {
    "file": "expert",
    "poster": "sea_squatch_fishing",
-   "own": 10,
-   "score": 16,
-   "grade": "F",
+   "own": 20,
+   "score": 26,
+   "grade": "D",
    "use": false,
-   "label": "don't use: not verified",
+   "label": "unverified: one angler's report",
    "why": [
+    "months match app season for cobia +10",
     "first-hand +5",
     "specific and checkable +5",
     "poster's grade from their other tips carries +6.2"
@@ -14747,7 +14750,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.2"
+    "poster's grade from their other tips carries +6.3"
    ]
   },
   "sea_squatch_fishing_yt_red_snapper_thick_from_9_to_25_miles_out": {
@@ -14764,7 +14767,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +5.6"
+    "poster's grade from their other tips carries +5.8"
    ]
   },
   "sea_squatch_fishing_yt_run_inshore_when_tight_wind_chop_builds": {
@@ -14778,7 +14781,7 @@
    "why": [
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.2"
+    "poster's grade from their other tips carries +6.3"
    ]
   },
   "sea_squatch_fishing_yt_sabiki_sardines_at_the_15_mile_middle_gr": {
@@ -14793,7 +14796,7 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.0"
+    "poster's grade from their other tips carries +6.1"
    ]
   },
   "sea_squatch_fishing_yt_short_king_rig_on_a_flatline_while_botto": {
@@ -14808,7 +14811,7 @@
     "months match app season for king_mackerel +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +6.0"
+    "poster's grade from their other tips carries +6.2"
    ]
   },
   "see_ya_dude_yt_5_0_circle_uni_knot_4_ft_50_60_lb_fluoro": {
@@ -16504,12 +16507,12 @@
    "file": "expert",
    "poster": "tim_altman",
    "own": 0,
-   "score": 8,
+   "score": 9,
    "grade": "F",
    "use": false,
    "label": "don't use: not verified",
    "why": [
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.6"
    ]
   },
   "tim_altman_cobia_live_leader": {
@@ -16524,14 +16527,14 @@
     "months match app season for cobia +10",
     "hand back-check: agrees +15",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tim_altman_cobia_rays_height": {
    "file": "expert",
    "poster": "tim_altman",
    "own": 91,
-   "score": 98,
+   "score": 99,
    "grade": "A",
    "use": true,
    "label": "checked: strong",
@@ -16541,7 +16544,7 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "3 independent poster(s)/captain(s) say the same +36",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.5"
+    "poster's grade from their other tips carries +7.7"
    ]
   },
   "tim_altman_cobia_spring_timing": {
@@ -16557,7 +16560,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s) give matching numbers (months) +6",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.1"
+    "poster's grade from their other tips carries +8.2"
    ]
   },
   "tim_altman_cobia_winter_depth": {
@@ -16575,18 +16578,19 @@
     "1 agency/peer-reviewed/survey source(s) agree +25",
     "1 independent poster(s)/captain(s) say the same +12",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.9"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "tim_altman_cobia_wreck_jig_december": {
    "file": "expert",
    "poster": "tim_altman",
-   "own": 44,
-   "score": 52,
-   "grade": "C",
+   "own": 54,
+   "score": 62,
+   "grade": "B",
    "use": true,
-   "label": "checked: some support",
+   "label": "checked",
    "why": [
+    "months match app season for cobia +10",
     "hand back-check: agrees +15",
     "2 independent poster(s)/captain(s) say the same +24",
     "specific and checkable +5",
@@ -16604,7 +16608,7 @@
    "why": [
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tim_altman_summer_kings_tarpon": {
@@ -16621,7 +16625,7 @@
     "1 independent poster(s)/captain(s) say the same +12",
     "1 independent poster(s) give matching numbers (months) +6",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.0"
+    "poster's grade from their other tips carries +8.1"
    ]
   },
   "tim_altman_wahoo_find_bait": {
@@ -16636,21 +16640,21 @@
     "hand back-check: agrees +15",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.3"
+    "poster's grade from their other tips carries +8.4"
    ]
   },
   "tim_altman_wahoo_gaff_safety": {
    "file": "expert",
    "poster": "tim_altman",
    "own": 17,
-   "score": 25,
+   "score": 26,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.3"
+    "poster's grade from their other tips carries +8.5"
    ]
   },
   "tim_altman_wahoo_highspeed_reels": {
@@ -16664,7 +16668,7 @@
    "why": [
     "hand back-check: agrees +15",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.3"
+    "poster's grade from their other tips carries +8.4"
    ]
   },
   "tim_altman_wahoo_highspeed_rig": {
@@ -16679,7 +16683,7 @@
     "months match app season for wahoo +10",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +8.3"
+    "poster's grade from their other tips carries +8.4"
    ]
   },
   "tim_altman_wahoo_highspeed_speed": {
@@ -16694,7 +16698,7 @@
     "hand back-check: differs -5",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.4"
+    "poster's grade from their other tips carries +8.5"
    ]
   },
   "tim_altman_wahoo_live_baits": {
@@ -16709,7 +16713,7 @@
     "hand back-check: agrees +15",
     "3 independent poster(s)/captain(s) say the same +36",
     "first-hand +5",
-    "poster's grade from their other tips carries +7.9"
+    "poster's grade from their other tips carries +8.0"
    ]
   },
   "tim_altman_wahoo_live_drag": {
@@ -16722,7 +16726,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.6"
    ]
   },
   "tim_altman_wahoo_live_fuel": {
@@ -16735,7 +16739,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.6"
    ]
   },
   "tim_altman_wahoo_live_leader_mainline": {
@@ -16749,7 +16753,7 @@
    "why": [
     "2 independent poster(s)/captain(s) say the same +24",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tim_altman_wahoo_live_spread": {
@@ -16762,7 +16766,7 @@
    "label": "don't use: not verified",
    "why": [
     "first-hand +5",
-    "poster's grade from their other tips carries +8.5"
+    "poster's grade from their other tips carries +8.6"
    ]
   },
   "tim_altman_wahoo_live_wire_rig": {
@@ -16777,7 +16781,7 @@
     "hand back-check: agrees +15",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.2"
+    "poster's grade from their other tips carries +8.3"
    ]
   },
   "tim_altman_wahoo_season": {
@@ -16795,21 +16799,21 @@
     "3 independent poster(s) give matching numbers (months) +18",
     "first-hand +5",
     "specific and checkable +5",
-    "poster's grade from their other tips carries +7.6"
+    "poster's grade from their other tips carries +7.7"
    ]
   },
   "tim_altman_wahoo_sharks_deep": {
    "file": "expert",
    "poster": "tim_altman",
    "own": 17,
-   "score": 25,
+   "score": 26,
    "grade": "D",
    "use": false,
    "label": "unverified: one angler's report",
    "why": [
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
-    "poster's grade from their other tips carries +8.3"
+    "poster's grade from their other tips carries +8.5"
    ]
   },
   "tim_lewis_blackfin_jigs": {
@@ -17350,7 +17354,7 @@
    "use": true,
    "label": "checked: some support",
    "why": [
-    "months match app season for sheepshead +10",
+    "months match app season for gray_snapper +10",
     "1 independent poster(s)/captain(s) say the same +12",
     "first-hand +5",
     "specific and checkable +5",

@@ -54,7 +54,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 | Status bar / nav colors | leave from manifest |
 | Location delegation | **On** (GPS uses the app's own Android permission, foreground only) |
 | Notification delegation | Off (the app sends no notifications) |
-| Google Play billing | On only once the $9.99 subscription is built with Play Billing (see Paid version) |
+| Google Play billing | On only once the $14.99 subscription is built with Play Billing (see Paid version) |
 | Signing key | New: PWABuilder makes one. **Back up the `.keystore` file and `signing-key-info.txt` in two places (not in this repo).** Losing it means asking Google for an upload key reset |
 | Fallback | Custom Tabs |
 
@@ -94,7 +94,7 @@ Without this, the Android app shows a Chrome address bar at the top. Android rea
 - **Location permission**: foreground only (location delegation). No background location, so no Play location declaration form.
 - **Countries**: United States to start (the data and fish rules are Florida only).
 
-### When accounts and the $9.99 monthly subscription ship (thread "Plan user accounts and free vs paid versions")
+### When accounts and the $14.99 monthly subscription ship (thread "Plan user accounts and free vs paid versions")
 
 - **Billing on Android**: in-app subscriptions bought in the Android app go through Google Play Billing (Digital Goods API in a TWA; PWABuilder's "Google Play billing" option) or, in the US, Play's opt-in [alternative billing program](https://support.google.com/googleplay/android-developer/answer/16497028) (enroll in Play Console, report sales, 10% fee on auto-renewing subscriptions; US users only, so other countries would need Play Billing). Play Billing's own fee on subscriptions is 15%. A plain Stripe checkout inside the Android app without either is a policy violation.
 - **Windows**: Microsoft Store lets non-game apps use their own payment system, so the web checkout can stay as is.

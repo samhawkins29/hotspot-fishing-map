@@ -1,10 +1,10 @@
 /* Guides sheet (Tools > Guides). Colors only from css/theme.css tokens. */
-#guides-sheet {
+#guides-sheet, #rigs-sheet {
   left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
   max-height: none; width: min(48em, calc(100% - var(--rail-w) - 16px)); line-height: 1.45;
 }
 @media (max-width: 640px) and (orientation: portrait) {
-  #guides-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+  #guides-sheet, #rigs-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
 .gd-cards { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .gd-card {
@@ -56,3 +56,11 @@
 .gd-muted { color: var(--text-2); font-size: .85rem; }
 .gd-src { font-size: .78rem; color: var(--text-2); margin: 4px 0 0; }
 .gd-src a { color: var(--link); }
+/* Rigs sheet (Tools > Rigs): each rig folds to its name and one line */
+.rg-kind { margin: 14px 0 6px; font-size: 1.05rem; }
+.rg-rig > summary { padding: 8px 12px; }
+.rg-sum { display: flex; flex-direction: column; gap: 2px; }
+.rg-sum small { color: var(--text-2); font-size: .85rem; font-weight: var(--weight-body); }
+.rg-body > .tp-rig, .rg-body > .tp-book { border-top: none; padding-top: 0; }
+/* the folded title already names the rig, so the card inside doesn't say it twice */
+.rg-body > .tp-rig > b:first-child, .rg-body .tp-book-name > b { display: none; }
