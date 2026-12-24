@@ -13,6 +13,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 4:45 PM — Long trip page: how far short your boat is, in the same miles as the range you need ([#124](https://github.com/samhawkins29/hotspot-fishing-map/pull/124))
+
+- **What:** On **Long trip**, when your boat can't make it, the shortfall now matches the figure above it. For the Dry Tortugas with a 200 nm boat, the page said to have 285 nm and then "57 nm short"; it now says "200 nm range is 85 nm short of that". Whether a trip fits was right before and hasn't changed. `dev/longtrip-check.mjs` checks it. SW v106-longtrip-2.
+- **Why:** The 57 left out the third kept in reserve, so someone could have carried too little extra range. Found while checking the live page after the day planner's boat range was connected.
+
 ### 4:34 PM — Chart numbers keep a readable size when you zoom ([#125](https://github.com/samhawkins29/hotspot-fishing-map/pull/125))
 
 - **What:** when a piece of the NOAA chart is slow to come, the app now keeps asking until it has the right one, instead of leaving a stretched piece from a wider zoom on screen. Phones and tablets get a chart with twice the pixels, so depths and names are sharp. Empty or broken pieces from NOAA's server are no longer saved, and Download this area waits longer for a slow server. Areas you already downloaded still work; new downloads take roughly 2.4 times the space. New check: `node dev/chart-text-check.mjs`. SW v105-charttext-1.

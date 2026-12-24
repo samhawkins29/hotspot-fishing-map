@@ -4,10 +4,10 @@
 //
 // initLongTrip({ map, getBoat, checkRange, onFloatPlan, onDownload }) -> { open(), close() }
 //   getBoat() -> { cruiseKn, rangeOn, rangeNm }   the boat saved in the day plan (read only here)
-//   checkRange(dayNm, { addNm, why }) -> { fits, needNm, usableNm, shortNm } or null when the range switch is off
+//   checkRange(dayNm, { addNm, why }) -> { fits, needNm, usableNm } or null when the range switch is off
 import { INLETS } from './inlets.js';
 import { distanceNM } from './geo.js';
-import { longTripExtra, fullTankFor, SLOW_KN } from './longtrip-engine.js';
+import { longTripExtra, fullTankFor, SLOW_KN, RESERVE } from './longtrip-engine.js';
 
 const STORE = 'hotspot.longtrip.v1';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,9 +36,11 @@ const ACTIONS = { floatplan: 'Open the float plan', offline: 'Download this area
 /** Fuel lines: what to plan for, whether the boat covers it, and why. */
 export function fuelHTML(dayNm, extra, check, data) {
   const need = dayNm + extra.addNm;
+  // Both numbers are full-tank range, so the shortfall is the difference between the two the person sees.
+  const range = check && Math.round(check.usableNm / (1 - RESERVE));
   const verdict = !check ? '' : check.fits
     ? `<p class="lt-verdict lt-ok">Your boat's range covers this, with a third of the tank left.</p>`
-    : `<p class="lt-verdict lt-short">Your boat is ${Math.ceil(check.shortNm)} nm short. Don't make this trip on one tank.</p>`;
+    : `<p class="lt-verdict lt-short">Your boat's ${range} nm range is ${Math.max(1, fullTankFor(need) - range)} nm short of that. Don't make this trip on one tank.</p>`;
   return `<div class="lt-fuel">
     <p class="lt-big">Plan on a full-tank range of at least <b>${fullTankFor(need)} nm</b></p>
     ${verdict}
