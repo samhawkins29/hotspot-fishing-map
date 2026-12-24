@@ -1,7 +1,9 @@
 import { whenReady } from './map-ready.js';
 import { IS_IOS } from './geo.js';
-// GPX waypoint import (Garmin ActiveCaptain style), saved in IndexedDB for offline use.
-// initGPX(map, { onChange }) -> { importFile, clear, getWaypoints, item, renderImportButton, ready }
+// My spots: places saved in the app (js/spots.js) and waypoints from GPX files (Garmin ActiveCaptain style), one list
+// in IndexedDB for offline use.
+// initGPX(map, { onChange }) -> { importFile, clear, getWaypoints, features, addSpot, updateSpot, removeSpot, item, renderImportButton, ready }
+// addSpot / updateSpot resolve to { uid, kept }: kept is false when the device refused to store it.
 
 const DB_NAME = 'hotspot-gpx';
 const STORE = 'waypoints';
@@ -123,7 +125,7 @@ function drawIcon(kind) {
   return g.getImageData(0, 0, S, S);
 }
 
-export function initGPX(map, { onChange } = {}) {
+export function initGPX(map, { onChange, onShow } = {}) {
   let data = { type: 'FeatureCollection', features: [] };
   let visible = true;
   let opacity = 1;
@@ -162,8 +164,11 @@ export function initGPX(map, { onChange } = {}) {
     map.setPaintProperty(LAYER_LABEL, 'text-opacity', opacity);
   }
 
+  const newUid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   function setData(fc) {
     data = fc || { type: 'FeatureCollection', features: [] };
+    // every spot has a lasting id, so it can be edited or deleted (files loaded before Dec 24, 2026 had none)
+    for (const f of data.features) f.properties.uid ||= newUid();
     map.getSource(SRC)?.setData(data);
     updateStatus();
     onChange?.(data);
@@ -178,48 +183,81 @@ export function initGPX(map, { onChange } = {}) {
     if (!statusEl) return;
     const files = data.meta?.files || (data.meta?.file ? [data.meta.file] : []);
     statusEl.textContent = n
-      ? `${n} waypoint${n === 1 ? '' : 's'}${files.length === 1 ? ` from ${files[0]}` : files.length > 1 ? ` from ${files.length} files` : ''}`
-      : 'No waypoints yet. Export a GPX file from ActiveCaptain or your Garmin, then import it here.';
+      ? `${n} spot${n === 1 ? '' : 's'} saved${files.length === 1 ? `, some from ${files[0]}` : files.length > 1 ? `, some from ${files.length} files` : ''}`
+      : 'No spots yet. Tap the map to save one, or export a GPX file from ActiveCaptain or your Garmin and load it here.';
   }
 
   whenReady(map, ensureLayers);
 
-  const ready = dbGet().then((saved) => { if (saved?.features?.length) setData(saved); }).catch(() => {});
+  let stored = true; // what's on screen is what's in storage
+  const load = () => dbGet().then((saved) => {
+    if (!saved?.features?.length) { if (data.features.length) setData(null); return; }
+    const old = saved.features.some((f) => !f.properties.uid);
+    setData(saved);
+    return old ? put() : undefined;
+  }).catch(() => {});
+  async function put() {
+    try { await dbPut(data.features.length ? data : null); stored = true; } catch { stored = false; }
+    return stored;
+  }
+  const ready = load();
+  // One change at a time, always after the saved list has loaded, so nothing is written over it.
+  let queue = ready;
+  function change(fn) {
+    const job = queue.then(fn);
+    queue = job.catch(() => {});
+    return job;
+  }
+  // The app can be open twice (installed and in a browser tab): pick up spots saved in the other one.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && stored) change(load); });
+
+  const pack = (features, meta = data.meta) => ({ type: 'FeatureCollection', features: features.map((f, i) => ({ ...f, id: i + 1 })), meta });
+  function showLayer() { visible = true; apply(); if (!api.item.on) { api.item.on = true; onShow?.(); } }
+  const addSpot = (at, props) => change(async () => {
+    const uid = newUid();
+    setData(pack([...data.features, { type: 'Feature', geometry: { type: 'Point', coordinates: [at.lon, at.lat] },
+      properties: { sym: '', icon: 'gpx-default', desc: '', time: new Date().toISOString(), ele_m: null, own: true, ...props, uid } }]));
+    showLayer();
+    navigator.storage?.persist?.().catch(() => {}); // ask the browser not to clear them when space runs low
+    return { uid, kept: await put() };
+  });
+  const updateSpot = (uid, at, props) => change(async () => {
+    setData(pack(data.features.map((f) => (f.properties.uid !== uid ? f
+      : { ...f, geometry: { type: 'Point', coordinates: [at.lon, at.lat] }, properties: { ...f.properties, ...props } }))));
+    showLayer();
+    return { uid, kept: await put() };
+  });
+  const removeSpot = (uid) => change(async () => { setData(pack(data.features.filter((f) => f.properties.uid !== uid))); return put(); });
 
   // A second file ADDS to the saved waypoints; the same name at the same spot (to about 1 m) is skipped.
   const wkey = (f) => `${String(f.properties?.name || '').trim().toLowerCase()}|${f.geometry.coordinates[0].toFixed(5)}|${f.geometry.coordinates[1].toFixed(5)}`;
-  async function importFile(file) {
+  const importFile = (file) => change(async () => {
     const text = await file.text();
     const got = parseGPX(text, file.name);
     const seen = new Set(data.features.map(wkey));
     const add = got.features.filter((f) => { const k = wkey(f); if (seen.has(k)) return false; seen.add(k); return true; });
     const files = [...new Set([...(data.meta?.files || (data.meta?.file ? [data.meta.file] : [])), file.name])];
-    const features = [...data.features, ...add].map((f, i) => ({ ...f, id: i + 1 }));
-    const merged = { type: 'FeatureCollection', features, meta: { file: files.length === 1 ? files[0] : '', files, imported: got.meta.imported } };
-    setData(merged);
-    try { await dbPut(merged); } catch { /* storage blocked: keep in memory */ }
+    const features = [...data.features, ...add];
+    setData(pack(features, { file: files.length === 1 ? files[0] : '', files, imported: got.meta.imported }));
+    const kept = await put();
     const fc = add.length ? { features: add } : got; // fit to what was added (or the file, if all were already saved)
-    visible = true; apply();
-    api.item.on = true;
+    showLayer();
     // fit to the imported points
     const xs = fc.features.map((f) => f.geometry.coordinates[0]);
     const ys = fc.features.map((f) => f.geometry.coordinates[1]);
     if (xs.length === 1) map.easeTo({ center: [xs[0], ys[0]], zoom: Math.max(map.getZoom(), 11) });
     else map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 80, maxZoom: 12, duration: 600 });
-    return { added: add.length, skipped: got.features.length - add.length, total: features.length };
-  }
+    return { added: add.length, skipped: got.features.length - add.length, total: features.length, kept };
+  });
 
-  async function clear() {
-    setData(null);
-    try { await dbPut(null); } catch { /* ignore */ }
-  }
+  const clear = () => change(() => { setData(null); return put(); });
 
   function renderImportButton(el) {
     el.innerHTML = `
       <button type="button" class="tool-btn gpx-import">⇪ Import waypoints (GPX)</button>
       <input type="file"${IS_IOS ? '' : ' accept=".gpx,application/gpx+xml,application/xml,text/xml"'} hidden>
       <button type="button" class="tool-btn gpx-remove" hidden>🗑 Remove waypoints</button>
-      <div class="gpx-confirm" role="group" aria-label="Remove waypoints?" hidden>
+      <div class="gpx-confirm" role="group" aria-label="Remove all spots?" hidden>
         <p class="gpx-confirm-q"></p>
         <div class="gpx-confirm-btns">
           <button type="button" class="gpx-keep">Keep them</button>
@@ -236,8 +274,8 @@ export function initGPX(map, { onChange } = {}) {
     // Remove waypoints: confirm right here in the menu (no browser pop-up)
     const confirmEl = el.querySelector('.gpx-confirm');
     el.querySelector('.gpx-remove').addEventListener('click', () => {
-      const n = data.features.length;
-      confirmEl.querySelector('.gpx-confirm-q').textContent = `Remove all ${n} waypoint${n === 1 ? '' : 's'} from this device? Your GPX files are not touched.`;
+      const n = data.features.length, own = data.features.filter((f) => f.properties.own).length;
+      confirmEl.querySelector('.gpx-confirm-q').textContent = `Remove all ${n} spot${n === 1 ? '' : 's'} from this device? Your GPX files are not touched.${own ? ` ${own === 1 ? '1 was' : `${own} were`} saved in the app: to keep a copy, save a GPX file from Tools > My spots first.` : ''}`;
       confirmEl.hidden = false;
       confirmEl.querySelector('.gpx-keep').focus();
     });
@@ -245,14 +283,14 @@ export function initGPX(map, { onChange } = {}) {
     el.querySelector('.gpx-yes').addEventListener('click', async () => {
       confirmEl.hidden = true;
       await clear();
-      statusEl.textContent = 'Waypoints removed from this device.';
+      statusEl.textContent = 'Spots removed from this device.';
     });
     input.addEventListener('change', async () => {
       const f = input.files?.[0];
       if (!f) return;
       try {
         const r = await importFile(f);
-        statusEl.textContent = `Added ${r.added} waypoint${r.added === 1 ? '' : 's'} from ${f.name}${r.skipped ? ` (${r.skipped} already saved)` : ''}. ${r.total} saved in all.`;
+        statusEl.textContent = `Added ${r.added} waypoint${r.added === 1 ? '' : 's'} from ${f.name}${r.skipped ? ` (${r.skipped} already saved)` : ''}. ${r.kept ? `${r.total} saved in all.` : 'This device would not store them, so they will be gone when you close the app.'}`;
       } catch (e) {
         statusEl.textContent = e.message || 'Could not read that file.';
       }
@@ -263,15 +301,19 @@ export function initGPX(map, { onChange } = {}) {
   const api = {
     importFile,
     clear,
-    getWaypoints: () => data.features.map((f) => ({ name: f.properties.name, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], sym: f.properties.sym })),
+    getWaypoints: () => data.features.map((f) => ({ name: f.properties.name, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], sym: f.properties.sym, desc: f.properties.desc, uid: f.properties.uid })),
+    features: () => data.features,
+    addSpot,
+    updateSpot,
+    removeSpot,
     renderImportButton,
     ready,
     layerIds: [LAYER_ICON, LAYER_LABEL],
     item: {
-      id: 'gpx', label: 'My waypoints (GPX)', keywords: ['waypoints', 'marks', 'gpx', 'garmin', 'activecaptain'],
+      id: 'gpx', label: 'My spots', keywords: ['spots', 'waypoints', 'marks', 'gpx', 'garmin', 'activecaptain'],
       on: true, opacity: 1,
       hint: 'Your own saved spots',
-      note: 'Load them from Me (bottom of the left bar). Saved on this device for offline use.',
+      note: 'Tap the map and choose Save spot, or add one by coordinates in Tools > My spots. Load a GPX file from Me. Saved on this device for offline use.',
       onToggle: (on) => { visible = on; apply(); },
       onOpacity: (x) => { opacity = x; apply(); },
     },

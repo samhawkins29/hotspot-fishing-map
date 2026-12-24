@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/rail.css">
   <link rel="stylesheet" href="css/trip.css">
   <link rel="stylesheet" href="css/tripprep.css">
+  <link rel="stylesheet" href="css/longtrip.css">
   <link rel="stylesheet" href="css/guides.css">
   <link rel="stylesheet" href="css/rig-art.css">
   <link rel="stylesheet" href="css/offline.css">
@@ -70,6 +71,7 @@
       <button id="tm-tides" class="tm-item" data-kw="tide table solunar moon high low major minor feeding times sunrise sunset"><span class="tm-ico">🌙</span><span class="tm-txt">Tides and solunar<help-note>High and low tides, moon and feeding times</help-note></span></button>
       <button id="tm-fishrank" class="tm-item" data-kw="best fish today rank what is biting target"><span class="tm-ico">🐟</span><span class="tm-txt">Fish to target now<help-note>Best bets for today's water, from your inlet</help-note></span></button>
       <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<help-note>Rods, rigs, bait and what to focus on</help-note></span></button>
+      <button id="tm-longtrip" class="tm-item" data-kw="fuel range crossing bahamas bimini dry tortugas gulf stream passport customs permit"><span class="tm-ico">⛽</span><span class="tm-txt">Long trip<help-note>Fuel, gear and permits: Tortugas, Bahamas</help-note></span></button>
       <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<help-note>Live bait, rigs and how-to</help-note></span></button>
       <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
       <button id="tm-floatplan" class="tm-item"><span class="tm-ico">📨</span>Float plan: tell someone ashore</button>
@@ -80,6 +82,7 @@
     <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
       <button id="tm-mob" class="tm-item tm-mob"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
       <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
+      <button id="tm-spots" class="tm-item" data-kw="waypoint mark coordinates numbers gps lat long save spot"><span class="tm-ico">📌</span><span class="tm-txt">My spots<help-note>Save places and type in coordinates</help-note></span></button>
       <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
       <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
       <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
@@ -91,6 +94,7 @@
   </div>
 
   <div id="settings-menu" class="tools-menu" role="menu" aria-label="Settings" hidden>
+    <p class="mission"><b>★ More fish, less time.</b> We use real data to put you on your best shot, fast.</p>
     <!-- Day / Night theme switch goes here (theme redesign work); hidden while empty -->
     <div id="theme-slot" class="tm-group"></div>
     <button id="btn-gps" class="tm-item" aria-pressed="false"><span class="tm-ico">◎</span>GPS position</button>
@@ -118,7 +122,7 @@
       <h2>Search</h2>
       <button class="close-btn" data-close="search-panel" aria-label="Close search">✕</button>
     </div>
-    <div class="srch-box"><input type="search" id="search-input" class="sp-input" placeholder="Fish, layer, tool, view, place, reef, waypoint" aria-label="Search everything" autocomplete="off" enterkeyhint="search"></div>
+    <div class="srch-box"><input type="search" id="search-input" class="sp-input" placeholder="Fish, layer, tool, place, reef, coordinates" aria-label="Search everything" autocomplete="off" enterkeyhint="search"></div>
     <div id="search-results" class="srch-results"></div>
   </aside>
 

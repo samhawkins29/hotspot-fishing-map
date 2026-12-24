@@ -27,6 +27,7 @@
 }
 .ts-list span { display: flex; flex-direction: column; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ts-list small { font-weight: var(--weight-body); color: var(--muted); font-size: .85rem; }
+.ts-list small.ts-why { color: inherit; }
 .ts-n {
   flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface); color: var(--text); border: 2px solid var(--text);

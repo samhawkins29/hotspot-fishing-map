@@ -1,5 +1,7 @@
 # Hotspot Fishing Map
 
+**More fish, less time.** We use real data to put you on your best shot, fast.
+
 Offline-capable offshore fishing map for Florida, built as a Progressive Web App (plain HTML, CSS and JavaScript with MapLibre GL JS). No backend server.
 
 **Fishing aid only. Not for navigation.**
@@ -37,6 +39,7 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
 - Reef cards: tap a reef for the fish survey crews caught there, bait for each this month, and bait schools usually around ([docs/FOOD-WEB.md](docs/FOOD-WEB.md))
 - One searchable panel for every layer and species
+- **My spots** (Tools > My spots, or Save spot on any tap card): save, name, edit and delete your own places, type in coordinates, save them all as GPX. Search also reads coordinates
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
 ## Temperature breaks and trolling route
@@ -194,6 +197,7 @@ Display only; none of these change a score.
 
 | File | Source |
 |---|---|
+| `data/relief/` | NOAA BlueTopo surveys since 2000 and the NCEI multibeam mosaic: `tools/fetch_relief.py`, then `tools/build_relief.py` ([docs/RELIEF.md](docs/RELIEF.md)) |
 | `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |

@@ -3,6 +3,7 @@ import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from '.
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
+import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { makeLUT, rgba } from './raster.js';
@@ -11,6 +12,7 @@ import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
 import { createSearchPanel } from './panel.js';
 import { initGPX } from './gpx.js';
+import { initSpots, parseLatLon } from './spots.js';
 import { initMeasure } from './measure.js';
 import { initBreaks } from './breaks.js';
 import { ledgeBreaksForScoring } from './ledge.js';
@@ -30,7 +32,7 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet } from './inlets.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
@@ -42,6 +44,7 @@ import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
+import { initLongTrip } from './longtrip.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initCards } from './cards.js';
@@ -131,6 +134,13 @@ function renderDepthShade() {
   if (l) applyLayer(l);
 }
 
+function renderRelief() {
+  if (map.getLayer('relief')) return;
+  addReliefLayer(maplibregl, map, 'relief', map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined);
+  const l = LAYERS.find((x) => x.id === 'relief');
+  if (l) applyLayer(l);
+}
+
 // 1963 fishing grounds (data/old-grounds.json), by the kind of boat that worked them
 const GROUND_KINDS = { party: 'Party boat (headboat)', charter: 'Charter boat', commercial: 'Commercial boat' };
 const GROUND_COLORS = { party: '#8e24aa', charter: '#00838f', commercial: '#6d4c41' };
@@ -166,6 +176,15 @@ const LAYERS = [
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
+  },
+  {
+    id: 'relief', label: 'Shaded relief (ledges and humps)', on: false, opacity: 1,
+    hint: 'Ledges, humps and holes in 3D shading',
+    alert: 'Blank water has no detailed survey. It does not mean flat bottom.',
+    note: 'Light and shadow show the shape of the bottom, as if the sun shone from the top left. A hump or ledge has a light side and a dark side; a faint gray wash is flat bottom that was surveyed. Reefs and ledges are where snapper and grouper live, so look for rough patches and long edges, then check them on your sounder. Works best zoomed in, and over Bottom depth. Marine charts give depths as numbers and lines, not shading. Made from NOAA and USGS sonar and laser surveys since 2000, in squares about 30 to 55 ft wide, and ship sonar passes in squares about 300 ft wide in deeper water. Straight stripes are survey tracks, not bottom. It shows the bottom on the day it was surveyed, and small wrecks may not show.',
+    swatches: [{ label: 'Faces the light, or high', color: '#ffffff' }, { label: 'Flat, surveyed', color: '#d5d9dc' }, { label: 'In shadow, or low', color: '#2a2f33' }],
+    parts: [['relief', 'raster-opacity', 1]],
+    render: renderRelief,
   },
   {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
@@ -387,7 +406,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 whenReady(map, () => {
@@ -415,12 +434,20 @@ map.on('load', async () => {
   initStamps(() => sat.inputAge());
   sat.renderControls(satFold.querySelector('.sat-fold-body'));
   sat.renderAgeBadge($('#sat-badge'));
-  gpx = initGPX(map, {});
+  gpx = initGPX(map, { onShow: () => panel?.updateItem('gpx', { on: true }) });
+  spots = initSpots({
+    map, gpx, getMyPosition: () => myPosition, depthAt: depthNow,
+    beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(spots); },
+    show: (p) => { const w = gpx.getWaypoints().find((x) => x.uid === p.uid); goToPlace({ lon: p.lon, lat: p.lat, zoom: 11, wpt: w }); },
+    toast: (t) => onWater?.toast(t),
+  });
+  tripSheets.push(spots);
+  $('#tm-spots')?.addEventListener('click', () => spots.open());
   gpx.renderImportButton($('#gpx-slot'));
   const gb = $('#gpx-slot .gpx-import');
-  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load my waypoints (GPX)'; }
+  if (gb) { gb.className = 'tm-item gpx-import'; gb.id = 'btn-gpx-import'; gb.innerHTML = '<span class="tm-ico">⇪</span>Load waypoints (GPX file)'; }
   const gr = $('#gpx-slot .gpx-remove');
-  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove waypoints'; }
+  if (gr) { gr.className = 'tm-item gpx-remove'; gr.innerHTML = '<span class="tm-ico">🗑</span>Remove all my spots'; }
   measure = initMeasure(map, { getMyPosition: () => myPosition });
   const mb = measure.renderButton($('#measure-slot'));
   mb.className = 'tm-item measure-btn';
@@ -492,6 +519,7 @@ map.on('load', async () => {
         return names.length ? `${closedHint(sa.region, sa.month)} for ${names.join(', ')}. Check the FWC Fish Rules app.` : '';
       },
       hotspots, cardEl: $('#top-card'), beforeLayerId: 'tap-point', refreshData: refreshAll,
+      startFrom: () => ({ me: watchId !== null ? myPosition : null, inlet: pickedInlet() }),
       onPick: (lon, lat) => {
         map.getSource('tap').setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [lon, lat] } });
         showInfo({ lon, lat });
@@ -891,7 +919,7 @@ let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
     id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : '',
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
     keyOpen: PICTURES.includes(l.id),
     onToggle: (on) => {
       if (PICTURES.includes(l.id)) { setPicture(l.id, on); return; }
@@ -1094,6 +1122,8 @@ const ramps = initRamps({
     syncQuick();
     rampUndo = { before, after: viewState() };
   },
+  onFrom: () => topSpots?.startChanged(),
+  goodFrom: (inlet, month) => fishRank.goodFrom(inlet, month),
   // Clear on the ramp banner takes the ramp pick off the map and puts the fish back the way they were
   async onClear() {
     const u = rampUndo;
@@ -1123,6 +1153,7 @@ const fishRank = initFishRank({
     return `${[t && `Water temp from ${t}`, c && `${t ? 'water' : 'Water'} color from ${c}`].filter(Boolean).join(', ')}.`;
   },
   onShow: (r) => ramps.showTrip(r),
+  onFrom: () => topSpots?.startChanged(),
 });
 $('#tm-fishrank')?.addEventListener('click', () => openTrip(fishRank));
 
@@ -1145,8 +1176,10 @@ const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of O
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, guides, offline, install];
-function closeTrip() { for (const t of tripSheets) t.close(); }
+// Long trip (Tools > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
+const longTrip = initLongTrip({ map, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, guides, offline, install];
+function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   closeMenus();
   for (const id of Object.keys(PANELS)) togglePanel(id, false);
@@ -1158,6 +1191,7 @@ function openTrip(sheet) {
 $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
+$('#tm-longtrip')?.addEventListener('click', () => openTrip(longTrip));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
 $('#me-install')?.addEventListener('click', () => install.open());
@@ -1321,6 +1355,13 @@ function railTools() {
       return { id: b.id, label, icon: ico, keywords: b.dataset.kw || '', on: b.hasAttribute('aria-pressed') ? b.getAttribute('aria-pressed') === 'true' : undefined };
     });
 }
+// Fly to a place, reef or saved spot and open its card.
+function goToPlace(h) {
+  map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
+  map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
+  const wpt = h.wpt ? { properties: { name: h.wpt.name, desc: h.wpt.desc, uid: h.wpt.uid } } : null;
+  showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
+}
 rail = initRail({
   items: railItems,
   toggleItem: railToggleItem,
@@ -1337,12 +1378,8 @@ rail = initRail({
   ],
   reefs: reefList,
   waypoints: () => gpx?.getWaypoints() || [],
-  goTo: (h) => {
-    map.flyTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), h.zoom || 11), duration: 1200 });
-    map.getSource('tap')?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [h.lon, h.lat] } });
-    const wpt = h.wpt ? { properties: { name: h.wpt.name } } : null;
-    showInfo({ lon: h.lon, lat: h.lat }, h.reef ? h.reef.feature : null, null, null, wpt, null, null);
-  },
+  coords: (text) => { const p = parseLatLon(text); return p && { ...p, label: formatLatLon(p.lat, p.lon) }; },
+  goTo: goToPlace,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); },
   showingFish: () => (hotspots?.item.on ? hotspots.selected : []),
   fishName: (id) => { // local name where the map is (e.g. "White trout" in NE), else the common name
@@ -1374,6 +1411,7 @@ initCards({
     shut('views-sheet', () => views.close());
     shut('ramps-sheet', () => ramps.close());
     shut('fishrank-sheet', () => fishRank.close());
+    shut('spots-sheet', () => spots.close());
     shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
     shut('guides-sheet', () => guides.close());
@@ -1576,9 +1614,11 @@ $('#btn-follow').addEventListener('click', () => {
 });
 map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); } });
 
+let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
   $('#gps-readout').textContent = 'Finding GPS…';
+  startFix = true;
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
@@ -1587,6 +1627,7 @@ function startGPS() {
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
+  topSpots?.startChanged(); // runs from your inlet again
   $('#btn-gps').setAttribute('aria-pressed', 'false');
   $('#gps-readout').textContent = 'GPS off · tap to start';
   map.getSource('me')?.setData(emptyFC);
@@ -1619,7 +1660,10 @@ function onFix(pos) {
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
   if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
+  const first = !myPosition || startFix;
+  startFix = false;
   myPosition = { lon, lat, acc: accuracy, t: now };
+  if (first) topSpots?.startChanged(); // runs from where you are
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });
@@ -1647,6 +1691,7 @@ onWater = initOnWater({
   getManifest: () => sat?.manifest || null,
   closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); infoTap++; togglePanel('info-sheet', false); },
   openTides: () => openTrip(tideTable),
+  saveSpot: (s) => (s.uid ? spots?.openEdit(s.uid) : spots?.openNew(s)),
   onChange: syncQuick,
   safetyShown,
 });
@@ -1700,12 +1745,22 @@ map.on('click', (e) => {
 
 const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.round(h)} h old` : `${Math.round(h / 24)} days old`);
 
+// Which survey the shaded relief comes from at a tapped spot (only while that layer is on)
+function surveyHTML(s) {
+  if (!s) return '';
+  const t = s.kind === 'survey' ? `Surveyed ${s.year} <span class="small muted">(squares about ${s.feet} ft)</span>`
+    : s.kind === 'ship' ? 'Ship sonar passes <span class="small muted">(squares about 300 ft, small ledges do not show)</span>'
+      : 'No detailed survey here <span class="small muted">(ledges may be missing)</span>';
+  return `<dt>Relief</dt><dd>${t}</dd>`;
+}
+
 // Satellite SST is unreliable in very shallow, murky water (Dec 21 2026 buoy check: Florida Bay +7 to +12 F).
 const SHALLOW_SST_FT = 6;
 
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
   const tap = ++infoTap;
-  const { ft: depth, fine: fineDepth } = await depthFine(at.lon, at.lat);
+  const [{ ft: depth, fine: fineDepth }, survey] = await Promise.all([depthFine(at.lon, at.lat),
+    LAYERS.find((l) => l.id === 'relief').on ? surveyAt(at.lon, at.lat) : null]);
   if (tap !== infoTap) return; // another tap, or closed, came first
   const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null;
   // shallow water with no fine depth: the chart's depth area beats the half-mile grid. (Where there is a fine depth it wins:
@@ -1724,6 +1779,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
       <dt>Depth</dt><dd>${depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
+      ${depth || chartFt != null ? surveyHTML(survey) : ''}
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${bottom.row}
       ${chlTxt}
@@ -1736,7 +1792,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   }
   html += '<div class="buoy-wtmp"></div>'; // nearest buoy thermometer, filled in after the card shows
   if (catchLog) html += '<button class="wide-btn cl-here" id="btn-catch-here">🎣 Log a catch here</button>';
-  html += onWater?.cardButtonsHTML() || '';
+  html += onWater?.cardButtonsHTML({ saved: !structure && !!wpt?.properties?.uid }) || '';
   if (caught && catchLog) html += catchLog.describe(caught.properties);
   const fromYou = () => { const nm = distanceNM(myPosition, at), brg = bearingDeg(myPosition, at); return `From you: ${nm.toFixed(1)} nm at ${String(Math.round(brg) % 360).padStart(3, '0')}°T`; };
   if (wpt) {
@@ -1764,7 +1820,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
   html += `<p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
-  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '' });
+  onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '', uid: structure ? null : wpt?.properties?.uid });
   $('#btn-catch-here')?.addEventListener('click', () => {
     const mark = structure?.properties?.name || wpt?.properties?.name || null;
     catchLog.open({ lon: at.lon, lat: at.lat, source: mark ? 'mark' : 'map', markName: mark });

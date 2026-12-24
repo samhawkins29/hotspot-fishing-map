@@ -34,6 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct. KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - May-Sep, Nov. KEYS: Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 10 in or more on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Sep-Oct. SE: Best in Sep-Oct: anglers caught them on 17% of boat trips inside 3 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
 - **Still missing:** SE Dec-Apr; KEYS Jan-Apr.
@@ -87,6 +88,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- SW: Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

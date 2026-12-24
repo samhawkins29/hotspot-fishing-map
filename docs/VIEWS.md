@@ -47,7 +47,7 @@ grounds and shaded relief layers came in.
 had a reading). When less than half the water on screen has one, the view shows water temp instead and says so
 (`standIn`). Water temp has no gaps, because older readings fill them.
 
-**Shaded relief** is asked for by its id, `relief`, and skipped until that layer is in the app. It only covers surveyed
+**Shaded relief** (docs/RELIEF.md) only covers surveyed
 bottom, so Bottom depth stays on under it.
 
 **Not in any view, on purpose:**

@@ -40,6 +40,8 @@ Not sourced? Leave it out. Checked line by line on 2026-12-23. "Rating" is how s
 |---|---|---|
 | Charts show depths so boats don't run aground; wrecks can be a danger | [NOAA chart tutorial](https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts02_information.html) | Agency |
 | Bottom depth layer: built from NOAA surveys, 200 yard and half-mile squares, colors by depth | [DEPTHS.md](DEPTHS.md), from [NOAA BlueTopo](https://nauticalcharts.noaa.gov/data/bluetopo.html) | Agency |
+| Shaded relief: made from NOAA and USGS surveys since 2000, square sizes, stripes are survey tracks | [RELIEF.md](RELIEF.md), from the survey list inside [NOAA BlueTopo](https://nauticalcharts.noaa.gov/data/bluetopo.html) | Agency |
+| Charts give depths as numbers and lines | [U.S. Chart No. 1](https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf) | Agency |
 | Close contour lines = steep, wide apart = gentle | [NOAA Ocean Exploration lesson](https://www-prod-01.oceanexplorer.woc.noaa.gov/edu/curriculum/section2.pdf) | Agency |
 | Bottom type matters for anchoring | [NOAA Coast Survey FAQ](https://nauticalcharts.noaa.gov/learn/faq.html) | Agency |
 | Blue tint for shallow water; S and Co; fish haven with minimum depth; Gulf Stream axis symbol; no symbol for water temperature, chlorophyll or weed | [U.S. Chart No. 1](https://nauticalcharts.noaa.gov/publications/docs/us-chart-1/ChartNo1.pdf) | Agency |

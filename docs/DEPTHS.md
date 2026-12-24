@@ -81,6 +81,8 @@ rank changes are inside the noise (block bootstrap). The largest single drop is 
   of the best Keys spots. Scoring the Keys on a finer grid would give both; that is the next step if Keys spots matter more.
 - **Score each square on the depth of its best reef.** No gain anywhere.
 
+For sharper shading where NOAA has a modern survey, see [RELIEF.md](RELIEF.md).
+
 ## The Bottom depth layer
 
 `js/bathy.js` draws it on the device as map tiles (depth colors, with slopes lit from the north-west, cut to the shoreline), so it works offline.
