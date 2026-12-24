@@ -69,7 +69,7 @@ element kept under its row through every redraw.
 
 The label at the top of the map (`#sat-badge`, js/satellite.js) shows its full line on opening, slides in to a small
 button after 6 seconds on screen, opens into a box when tapped, and folds with X. The button always keeps the picture's
-age and turns amber at a day old or more; Refresh stays beside it at 3 h. When clouds hid at least half the water, the
+age and turns amber at a day old or more; the refresh button (round arrow) is always beside it. On a phone, opening the box folds Top spots until you close it. When clouds hid at least half the water, the
 button gives the typical age of the older readings, not the picture's. The box has the **Show cloud gaps and their age** switch (the
 same layer as in Layers). An opened box folds when a card or sheet would cover it, and opening it closes a tap card it
 would sit on (phone). Why: Samuel (Dec 23, voice). Test: `node dev/gaps-check.mjs`.

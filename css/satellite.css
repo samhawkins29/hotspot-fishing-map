@@ -45,7 +45,7 @@
 }
 .sat-badge[hidden] { display: none; }
 .sat-badge.is-old { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-line); }
-.sat-badge-main, .sat-badge-refresh, .sat-pop-x { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.sat-badge-main, .sat-pop-x { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
 .sat-badge-main { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 14px; text-align: left; }
 .sat-badge-text { min-width: 0; }
 .sat-badge-chev { flex: none; opacity: .7; }
@@ -57,10 +57,9 @@
   .sat-badge-main { padding: 0 10px; gap: 6px; }
 }
 @media (max-height: 500px) { .sat-badge { font-size: .82rem; top: calc(4px + env(safe-area-inset-top)); } }
-.sat-badge-refresh { flex: none; min-width: 44px; padding: 0 12px; white-space: nowrap; color: var(--link); border-left: var(--border-w) solid var(--border); }
+.sat-badge-refresh { min-width: 48px; min-height: 44px; border-radius: 0; border-left: var(--border-w) solid var(--border); }
 .sat-badge.is-old .sat-badge-refresh { color: inherit; border-color: var(--warn-line); }
-.sat-badge-refresh:disabled { opacity: .5; }
-@media (max-width: 640px), (max-height: 500px) { .sat-badge-refresh { padding: 0; } }
+@media (max-width: 640px), (max-height: 500px) { .sat-badge-refresh { min-width: 44px; } }
 
 .sat-badge.is-open {
   display: block; width: min(24em, calc(100% - var(--rail-w) - var(--ro-w) - 24px)); padding: 4px 6px 12px 16px; border-radius: 16px;
