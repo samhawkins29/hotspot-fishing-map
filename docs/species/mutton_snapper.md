@@ -190,7 +190,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

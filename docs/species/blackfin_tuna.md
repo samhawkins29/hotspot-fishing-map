@@ -183,7 +183,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.056 |
 | Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig, Slow-pitch jig rig (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

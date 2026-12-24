@@ -227,7 +227,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.2 |
 | Spawning | Jun, Jul, Aug |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | High-speed wahoo rig, Live-bait wahoo rig, Rigged ballyhoo (trolling), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | High-speed wahoo rig, Live-bait wahoo rig, Rigged ballyhoo (trolling), Short wire drift rig, Deep-diving plug rig for wahoo (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
