@@ -129,10 +129,12 @@ body.tap-beside #info-sheet {
 .tm-ico { width: 1.6em; flex: none; text-align: center; font-size: 1.25rem; }
 .tm-txt { display: flex; flex-direction: column; }
 .tm-txt small { font-weight: var(--weight-body); font-size: .82rem; color: var(--muted); line-height: 1.25; }
+.tm-txt { flex: 1; min-width: 0; }
+.tm-txt help-note { font-weight: var(--weight-body); font-size: .82rem; color: var(--muted); line-height: 1.25; }
 .tm-item:hover { background: var(--surface-2); }
 .tm-item:focus-visible { outline: none; box-shadow: var(--focus); }
 .tm-item[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-fg); }
-.tm-item[aria-pressed="true"] small { color: var(--accent-soft-fg); }
+.tm-item[aria-pressed="true"] :is(small, help-note) { color: var(--accent-soft-fg); }
 .tm-item[aria-pressed="true"]::after { content: 'ON'; margin-left: auto; font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
 .tm-item[role="menuitemradio"][aria-pressed="true"]::after { content: '✓'; font-size: 1.2rem; background: none; color: var(--accent); }
 .tm-slider { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 0 8px; font-weight: 600; }
@@ -188,7 +190,7 @@ body.tap-beside #info-sheet {
 .vw-card:active { border-color: var(--accent); background: var(--accent-soft); }
 .vw-card.is-on { border-color: var(--accent); background: var(--row-sel, var(--accent-soft)); }
 .vw-on { font-size: .8rem; font-weight: 800; color: var(--accent); }
-.vw-why { font-size: .88rem; }
+.vw-why { font-size: .88rem; margin: 0; }
 .vw-what { font-size: .8rem; color: var(--muted); }
 /* preset cards: the list of layers a view turns on shows only on the view that is on (keeps the cards short) */
 .vw-card[data-preset]:not(.is-on) .vw-what { display: none; }
@@ -258,3 +260,37 @@ body.tap-beside #info-sheet {
 body.sheet-open .rp-banner { display: none; }
 /* in the two card headers: tight side padding, so the title keeps its width */
 .rt-refresh, .ts-again { min-width: 48px; }
+
+/* Helpful notes (js/notes.js). On: a normal paragraph. Off: a small "!" that opens the note on tap. */
+help-note { display: block; margin: 1em 0; }
+.theme-switch help-note { order: 1; margin: 0; }
+.tm-item help-note, .tm-hint help-note { margin: 0; }
+help-note .hn-btn { display: none; }
+.hn-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px;
+  border: 2px solid currentColor; border-radius: 50%; color: var(--accent); font-size: .95rem; font-weight: 800; line-height: 1; cursor: pointer; user-select: none;
+}
+.hn-btn::after { content: ""; position: absolute; inset: -12px; } /* 48 px to tap */
+.hn-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.hn-btn[aria-expanded="true"], .sp-bang[aria-expanded="true"] .hn-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+@media screen {
+  [data-notes="off"] help-note .hn-btn { display: inline-flex; }
+  [data-notes="off"] help-note:not([open]) .hn-text { display: none; }
+  [data-notes="off"] help-note .hn-text { display: block; margin-top: 8px; }
+  /* the "!" sits beside the title it explains */
+  [data-notes="off"] :is(h2, h3, h4):has(+ help-note) { display: inline-block; margin-right: 14px; }
+  [data-notes="off"] :is(h2, h3, h4) + help-note { display: inline; }
+  [data-notes="off"] .theme-hint { position: absolute; top: 6px; right: 12px; }
+  [data-notes="off"] .theme-hint[open] { position: static; }
+  [data-notes="off"] .sheet :is(h2, h3, h4) + help-note + * { clear: right; } /* clear of the round X */
+  [data-notes="off"] .vw-card:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  [data-notes="off"] .vw-card > b { flex: 1; }
+  [data-notes="off"] .vw-card > :is(.vw-on, .vw-what) { width: 100%; }
+  [data-notes="off"] .vw-card > help-note { display: contents; }
+  [data-notes="off"] .vw-card .hn-text { width: 100%; margin-top: 0; }
+  [data-notes="off"] .tm-txt:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  [data-notes="off"] .tm-txt help-note { display: contents; }
+  [data-notes="off"] .tm-txt .hn-btn { margin-left: auto; }
+  [data-notes="off"] .tm-txt .hn-text { width: 100%; margin-top: 4px; }
+}
+@media print { [data-notes="off"] help-note { display: none; } }

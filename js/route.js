@@ -596,9 +596,9 @@ ${pts}
       <div class="rt-set">
         <div class="rt-row">Pattern ${seg('pattern', s.sturns ? 's' : 'straight', [['straight', 'Straight'], ['s', 'S-turns']])}</div>
         ${s.sturns ? `<div class="rt-row">S-turn size ${seg('ssize', s.ssize, Object.entries(S_SIZES).map(([k, z]) => [k, z.label]))}</div>
-        <p class="small muted rt-hint2">${esc(sHint(s.ssize))}. Narrows (or runs straight) where the edge is too thin. Straighten out on a bite.</p>` : ''}
+        <help-note class="small muted rt-hint2">${esc(sHint(s.ssize))}. Narrows (or runs straight) where the edge is too thin. Straighten out on a bite.</help-note>` : ''}
         <div class="rt-row">Home port ${seg('port', s.runout ? 'on' : 'off', [['on', 'On'], ['off', 'Off']])}</div>
-        <p class="small muted rt-hint2">${s.runout ? 'Plans from the inlet and shows the run out (dashed).' : 'Just the line: the best water on screen, no run out. You run to the start yourself.'}</p>
+        <help-note class="small muted rt-hint2">${s.runout ? 'Plans from the inlet and shows the run out (dashed).' : 'Just the line: the best water on screen, no run out. You run to the start yourself.'}</help-note>
         ${s.runout ? `<label class="rt-row">Start near
           <select data-k="start"><option value="auto"${s.start === 'auto' ? ' selected' : ''}>Auto (nearest inlet)</option><option value="gps"${s.start === 'gps' ? ' selected' : ''}>My position</option>${inletOpts}</select></label>` : ''}
         <label class="rt-row">Waypoint depth
@@ -662,7 +662,7 @@ ${pts}
         <ol class="rt-legs">${legs}</ol>
         ${plan && plan.stops > 1 ? `<button type="button" class="rt-settings" data-act="wpts" aria-expanded="${s.wptOpen}">📍 Waypoints (degrees and minutes)</button>
         ${s.wptOpen ? `<ol class="rt-legs rt-wpts">${plan.points.map((p) => `<li><span>${esc(p.name)}</span><b>${esc(toDM(p.lat, true))}  ${esc(toDM(p.lon, false))}</b></li>`).join('')}</ol>
-        <p class="small muted">Same points as the GPX, for typing into a plotter by hand.</p>` : ''}` : ''}
+        <help-note class="small muted">Same points as the GPX, for typing into a plotter by hand.</help-note>` : ''}` : ''}
         <p class="small rt-agree">By saving or sharing this route you agree to the <a href="terms.html">Terms of Use</a>, including that it is not for navigation or autopilot use without checking every leg on an official chart.</p>
         <div class="rt-btns">
           <button class="wide-btn" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>Save GPX route</button>

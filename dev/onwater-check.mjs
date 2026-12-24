@@ -2,7 +2,7 @@
 // share link round trip, Go To math against measure.js / geo.js, anchor drift trigger.
 // node dev/onwater-check.mjs
 import { readFileSync } from 'node:fs';
-import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime } from '../js/forecast.js';
+import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, sstTime, datePeriods, dayLabel, outlookDays, outlookLine } from '../js/forecast.js';
 import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
 import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
 import { anchorCheck, FT_PER_NM } from '../js/mob.js';
@@ -99,6 +99,37 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(limits({ goSeas: 99, goWind: -3 }).goSeas === 10 && limits({ goWind: -3 }).goWind === 5, 'limits clamp to sane values');
   ok(ageLine('2026-12-21T08:00:00Z', false, Date.parse('2026-12-21T14:00:00Z')) === 'Forecast from 6 h ago, no signal.', 'age line offline');
   ok(sstTime({ products: { a: { kind: 'sst', items: [{ time: '2026-12-20T09:00:00Z' }, { time: '2026-12-21T09:00:00Z' }] }, c: { kind: 'chl', items: [{ time: '2026-12-22T00:00:00Z' }] } } }) === '2026-12-21T09:00:00Z', 'newest SST time ignores chlorophyll');
+}
+
+{
+  // every NWS day, with dates (names as NWS wrote them on Dec 23 2026, plus the later days it adds)
+  const P = (names) => names.map((name) => ({ name, text: `${name}: N winds 10 kt. Seas 2 ft.` }));
+  const names = ['Rest Of Today', 'Tonight', 'Thursday', 'Thursday Night', 'Friday', 'Friday Night', 'Saturday', 'Saturday Night', 'Sunday', 'Monday'];
+  const at = '2026-12-23T09:48:00-05:00';
+  const d = datePeriods(P(names), at, Date.parse('2026-12-23T15:00:00Z'));
+  ok(d.map((x) => x.date.slice(8)).join() === '23,23,24,24,25,25,26,26,27,28', `10 periods get their dates (${d.map((x) => x.date.slice(8)).join()})`);
+  const later = datePeriods(P(names), at, Date.parse('2026-12-25T14:00:00Z'));
+  ok(later[0].name === 'Friday' && later.length === 6, 'saved forecast opened two days later starts at Friday, not "Today"');
+  ok(datePeriods(P(names), at, Date.parse('2026-12-25T04:00:00Z'))[0].name === 'Thursday Night', '11 pm Thursday: Thursday Night is still on');
+  ok(datePeriods(P(names), at, Date.parse('2026-12-29T02:00:00Z'))[0]?.name === 'Monday', 'a 24-hour last day lasts through its night');
+  ok(datePeriods(P(names), at, Date.parse('2026-12-30T00:00:00Z')).length === 0, 'a run-out forecast has no periods left');
+  const early = datePeriods(P(['Rest Of Tonight', 'Thursday', 'Thursday Night']), '2026-12-24T03:10:00-05:00', Date.parse('2026-12-24T12:00:00Z'));
+  ok(early[0].name === 'Thursday' && early[0].date === '2026-12-24', 'issued 3 am Thursday: "Rest Of Tonight" is over by 7 am, Thursday is today');
+  const mia = datePeriods(P(['Tonight', 'Thu', 'Thu Night', 'Christmas Day', 'Fri Night', 'Sat Through Sun Night']), '2026-12-23T14:41:00-05:00', Date.parse('2026-12-23T20:00:00Z'));
+  ok(mia.map((x) => x.date.slice(8)).join() === '23,24,24,25,25,27', `short names, a holiday and a range (${mia.map((x) => x.date.slice(8)).join()})`);
+  ok(datePeriods(P(['Today']), null)[0].date === null, 'no issue time: kept, without a date');
+  const w = parsePeriod('Northeast winds 5 to 10 knots. Waves 1 foot or less. Wave Detail: Northwest 1 foot at 3 seconds. Protected waters a light chop.');
+  ok(w.seasHi === 1, 'NWS Tallahassee writes "Waves 1 foot or less"');
+}
+{
+  // NOAA wave model days: only after the NWS forecast ends
+  const o = { zones: { AMZ452: { days: ['27', '28', '29', '30'].map((n) => ({ d: `2026-12-${n}`, w: [6, 14], dir: 'NE', s: [2, 3], p: 8 })) } } };
+  const now = Date.parse('2026-12-27T17:00:00Z');
+  ok(outlookDays(o, 'AMZ452', '2026-12-28', now).map((x) => x.d.slice(8)).join() === '29,30', 'model days start the day after the last NWS day');
+  ok(outlookDays(o, 'AMZ452', null, now).length === 4 && outlookDays(null, 'AMZ452').length === 0, 'no NWS days: from today; no file: none');
+  ok(outlookLine(o.zones.AMZ452.days[0]) === 'NE 6-14 kt · seas 2-3 ft · 8 s apart', `model line: ${outlookLine(o.zones.AMZ452.days[0])}`);
+  ok(outlookLine({ w: [5, 9], dir: 'Variable' }) === 'Variable 5-9 kt', 'sheltered water: wind only');
+  ok(dayLabel('2026-12-29') === 'Tue, Dec 29', 'day label has no time zone shift');
 }
 
 // ---------------------------------------------------------------------------

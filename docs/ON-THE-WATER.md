@@ -32,7 +32,13 @@ Checks: `node dev/onwater-check.mjs`.
   - Seas use the highest number the period gives, including "occasionally to N ft". Bay zones give "light chop",
     "choppy" and so on instead of feet; those count as about 1, 3 ft and so on for the call.
 - **Marine forecast**: the NWS zone the map center is in (point-in-outline), or the nearest zone within 80 nm.
-  The next three periods as one line each (wind, gusts, seas, wave period), and the full NWS text in a fold.
+  Every period NWS writes (through about day 5) as one line each with its date (wind, gusts, seas, wave period), and
+  the full NWS text word for word in a fold. Periods already over are dropped, so a forecast saved at the dock starts
+  at the right day when it is opened offline later, and the call uses that day.
+- **More days (computer model)**: folded under the forecast, the days after NWS stops, out to about 16 days, from
+  NOAA's GFS-Wave model. Never used for the call. The card says no forecaster has checked them and that the model
+  often reads lower than NWS: on Dec 23 2026, over all zones, its top wind for Friday Dec 25 averaged 5.6 kt lower
+  than the NWS text and its top seas 2 ft lower.
 - **Buoy now**, **Tide** (next high and low) and **Moon**: same data as the tap cards (`js/conditions.js`, `js/moon.js`).
 - **Water temp**: how old the newest satellite reading is (from `data/sat/manifest.json`).
 - Moves with the map: pan to the water you plan to fish and the card updates.
@@ -46,7 +52,7 @@ tide steps, `continue-on-error`, 5 minute limit). It asks api.weather.gov for:
 
 - `GET /zones/forecast/{zoneId}/forecast` (falls back to `/zones/coastal/{zoneId}/forecast`) for every Florida
   coastal and offshore zone: Jacksonville AMZ450-474, Melbourne AMZ550-575, Miami AMZ630-671 and GMZ656/657/676,
-  Key West GMZ031-075, Tampa Bay GMZ830-876, Tallahassee GMZ730-775, Mobile GMZ634-675. The seed list is in the script;
+  Key West GMZ031-075, Tampa Bay GMZ830-876, Tallahassee GMZ730-775, Mobile GMZ634-675. The seed list is in the script (GMZ750 was dropped: NWS answers 404, GMZ765 covers that water);
   any AM/GM coastal zone whose NWS name says FL is added from `/zones?type=coastal&area=AM|GM`, so renamed or new
   zones are picked up.
 - `GET /zones/coastal/{zoneId}` once for each zone's outline (simplified to 60 points, kept from the previous file),
@@ -63,6 +69,19 @@ lists them) and fix the seed ids if any are wrong.
 
 The service worker caches `forecast_latest.json` like the other `data/sat` files (network first, cached copy when
 offline) and pre-caches it at install.
+
+### Data: `data/sat/outlook_latest.json`
+
+`tools/fetch_outlook.py` runs right after the forecast step. It reads NOAA's GFS-Wave model (Atlantic 0.16 degree grid,
+every 3 h to 384 h, run 4 times a day) from NOAA Open Data on AWS (`noaa-gfs-bdp-pds`): only the wind speed, wind
+direction, wave height and peak period parts of each file, about 21 MB and 20 s, and only when there is a new model run.
+One sea cell near the middle of each zone, summed up for 6 am to 6 pm local each day. Bays, Florida Bay and Hawk Channel
+get wind only (cells about 10 miles wide can't see sheltered water). Needs `eccodes` (tools/requirements.txt). Fail
+soft: the last good file is kept. Check: `python3 dev/outlook-check.py`.
+
+Looked at and not used: the NWS forecaster grids (NDFD, `noaa-ndfd-pds`). On Dec 23 2026 they ran about 5 days for
+seas and 6 for wind, no further than the text for seas, and were blank on days 4 and up for many zones, Jacksonville
+and Tampa Bay among them. NOAA has no forecaster-written marine forecast past day 5 (NWS directive 10-310).
 
 ## Go To
 

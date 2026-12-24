@@ -176,7 +176,7 @@ export function initTopSpots(map, opts) {
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
     if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
     if (open) {
-      h += '<p class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</p>';
+      h += '<help-note class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</help-note>';
       const hint = opts.extraHint?.();
       if (hint) h += `<p class="ts-note ts-hint">${esc(hint)}</p>`;
       const c0 = map.getCenter();
@@ -197,7 +197,7 @@ export function initTopSpots(map, opts) {
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
           <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''} ${pill(z)}<small>${z.inshore ? esc(z.label || 'inshore habitat') : z.from ? `${z.reef ? `${esc(z.reef)} · ` : ''}${Math.round(z.from.nm)} nm ${String(Math.round(z.from.brg) % 360).padStart(3, '0')}°T from ${esc(z.from.name)}` : ''}</small></span></button></li>`).join('') + '</ol>';
         h += moved() ? '<p class="ts-note">This list is for where the map was. Tap a spot to go there.</p>'
-          : '<p class="ts-note">Best spots for this view. Tap one to go there.</p>';
+          : '<help-note class="ts-note">Best spots for this view. Tap one to go there.</help-note>';
       }
     }
     cardEl.innerHTML = h;

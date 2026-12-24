@@ -90,6 +90,12 @@ jobs:
         timeout-minutes: 10
         run: python tools/fetch_sargassum.py --out data/sat
 
+      # today and the next two days; reuses the last build's files until NOAA posts a new daily model run
+      - name: Fetch currents and sea surface height (NOAA Global RTOFS)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python tools/fetch_ocean.py --out data/sat --cache .sat_cache
+
       - name: Fetch buoy wind and seas (NOAA NDBC)
         continue-on-error: true
         run: python tools/fetch_wind.py --out data/sat
@@ -102,6 +108,17 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: python tools/fetch_forecast.py --out data/sat --cache .sat_cache --site https://samhawkins29.github.io/hotspot-fishing-map/
+
+      - name: Fetch bottom temperature (NOAA RTOFS ocean model)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/fetch_bottom_temp.py --out data/sat
+
+      # after the forecast step: it reads the zone list from forecast_latest.json. Downloads only when NOAA has a new model run.
+      - name: Fetch long-range wind and seas (NOAA GFS-Wave model)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/fetch_outlook.py --out data/sat --cache .sat_cache
 
       - name: Restore any product that failed from the live site
         continue-on-error: true

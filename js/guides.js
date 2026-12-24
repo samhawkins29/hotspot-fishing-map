@@ -164,7 +164,7 @@ export function initGuides({ beforeOpen } = {}) {
 
   const close = '<button type="button" class="close-btn" data-gd-close aria-label="Close">✕</button>';
   async function renderList() {
-    sheet.innerHTML = `${close}<h3>Guides</h3><p class="gd-muted">How-to guides for Florida fishing. Tap one to read it. Works offline.</p><div class="gd-cards">Loading…</div>`;
+    sheet.innerHTML = `${close}<h3>Guides</h3><help-note class="gd-muted">How-to guides for Florida fishing. Tap one to read it. Works offline.</help-note><div class="gd-cards">Loading…</div>`;
     try {
       const idx = await loadIndex();
       if (current) return;

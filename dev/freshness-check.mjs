@@ -50,7 +50,8 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, r));
 const URL0 = `http://localhost:${server.address().port}/`;
 
-const browser = await chromium.launch();
+// no outside servers: a slow NOAA chart server used to hold up the map, and these checks with it
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const TAP = { timeout: 5000 };
 async function open(size = { width: 1280, height: 800 }) {

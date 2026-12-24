@@ -18,6 +18,7 @@ import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate } from './
 import { rulesBlock, rulesFold, keepAt } from './fishrules.js';
 import { compileSurvey, surveyNear } from './survey.js';
 import { foodNow, baitsNow, schoolsNow, sourcesOf } from './foodweb.js';
+import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
 
 const LAYER_ID = 'hotspots';
@@ -252,7 +253,7 @@ export async function initHotspots(map, opts = {}) {
    * "This reef in July": for a tapped reef, wreck or surveyed spot, whatever fish is picked. The reef fish that fit it
    * or were caught here, the bait for each this month, and the bait schools around. '' away from reefs and inside no-take zones.
    */
-  async function reefHTML(lon, lat, depth, onReef) {
+  async function reefHTML(lon, lat, depth, onReef, bottom = null) {
     const region = C.regions[regionOf(C, lon, lat)]?.id;
     if (!region || !web) return '';
     const month = state.month, near = surveyNear(V, region, lon, lat, depth, SURVEY_CARD_NM);
@@ -276,6 +277,8 @@ export async function initHotspots(map, opts = {}) {
       return `<li><strong>${esc(C.byId[r.id].common)}</strong>${ruleTag(r.id)}${count}<br>Bait: ${esc(baitsNow(web, r.id, region, month, depth || r.depth).join('; ') || 'no data for this depth')}</li>`;
     }).join('') + '</ul>';
     if (seen(REEF_BAIT)) h += `<p><strong>Food living on this reef:</strong> tomtates, a small grunt that grouper and snapper eat, ${trap ? 'caught on' : 'seen on'} ${near.fish[REEF_BAIT]} of ${near.visits} ${trap ? 'trap sets' : 'dives'}.</p>`;
+    // today's model estimate says nothing about another month
+    if (bottom && today) h += `<p><strong>Bottom water${bottom.old ? '' : ' now'}:</strong> about ${Math.round(bottom.f)} °F (NOAA model${bottom.old ? `, ${Math.round(bottom.ageH / 24)} days old` : ''}). ${esc(bottomBite(rows.map((r) => r.id)))}</p>`;
     const schools = schoolsNow(web, region, month, depth || rows[0].depth);
     h += schools.length ? `<p><strong>Bait schools usually around:</strong> ${esc(schools.map((s) => s.name + (s.level === 3 ? ' (peak)' : '')).join(', '))}. If you mark or catch them here, a live one is worth a drop.</p>`
       : '<p>No bait school is known to be common at this depth this month.</p>';

@@ -47,6 +47,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/HISTORY.md](docs/HISTORY.md) | The plan, what's in progress, known gaps |
 | [docs/DATA-SOURCES.md](docs/DATA-SOURCES.md) | Endpoints, CORS status, the satellite data job, the structure database, what's blocked |
 | [docs/SCORING.md](docs/SCORING.md) | How hot spots are scored, the rules file, validation and audits |
+| [docs/BOTTOM-TEMP.md](docs/BOTTOM-TEMP.md) | Bottom temperature layer: source, checks against real casts, why it isn't in the score |
 | [docs/FOOD-WEB.md](docs/FOOD-WEB.md) | Survey catches in the reef fish score, the food web (who eats what, where, when), test results and limits |
 | [docs/ASSESSMENT-PAPERS.md](docs/ASSESSMENT-PAPERS.md) | What the red snapper assessment papers say next to our settings, the 1963 fishing grounds layer, mapped reef fill in the score |
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
@@ -55,7 +56,9 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/TIDES.md](docs/TIDES.md) | Tides and solunar table: NOAA tide times, how solunar times are worked out, how weak the evidence is |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
+| [docs/HELP-NOTES.md](docs/HELP-NOTES.md) | Helpful notes: the Settings switch, the "!" button, how to write a note, what must never be hidden |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
+| [docs/CURRENTS.md](docs/CURRENTS.md) | Currents and Sea surface height layers: NOAA RTOFS model, how close it is to radar and satellite readings, sources for the notes |
 | [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
@@ -72,17 +75,17 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 ```
 index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, terms, privacy policy, PWA manifest, service worker
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
-js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud gaps and their age), hotspots.js + hotspot-engine.js + hotspot-worker.js, survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now),
+js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js, raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
-           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), tidetable.js + solunar.js (Tools > Tides and solunar)
+           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Tools > Tides and solunar)
 css/       app.css, panel.css, route.css, satellite.css, tides.css
 data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell), reef-fill.json (built, mapped reef points for scoring), old-grounds.json (built, 1963 grounds layer), food-web.json (hand-kept), inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json,
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-premium.json (premium parts, sizes, brands) + rig-sizing.json (swivel/crimp charts from the Rig Book) + rig-knots.json (how-to-tie drawings from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
            data/sat/ is built in CI (gitignored)
 tools/     Python builders: fetch_satellite.py, sst_breaks.py, build_bathy.py, fetch_chart_soundings.py,
-           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), exact_reefs_2026_12/ (exact reef survey spots off east Florida, applied once), gulf_reef_2026_12/ (Gulf camera stations and reef fish depths, re-runnable), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), reef_survey_2026_12/ (reef fish depths checked against survey catches, re-runnable), food_web_2026_12/ (builds data/reef-survey.json), old_grounds_1963/ + reef_fill_2026_12/ (build data/old-grounds.json and data/reef-fill.json), assessment_papers_2026_12/ (spawning months, re-runnable), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
+           build_inshore.py, build_water_mask.py, build_ramps.py, add_wfs_hardbottom.py (Gulf live bottom, applied once), exact_reefs_2026_12/ (exact reef survey spots off east Florida, applied once), gulf_reef_2026_12/ (Gulf camera stations and reef fish depths, re-runnable), build_cobia_run.py, merge_catches.py (shared catch log), check_expert_tips.py (captain tips checks), grade_tips.py + check_community_tips.py (tip grades, forum/club tips), build_species_docs.py, import_rigbook.py (Rig Book rigs into trip prep), fetch_forecast.py (NWS marine forecast, CI), fetch_outlook.py (NOAA wave model after day 5, CI), rtofs.py + fetch_ocean.py (NOAA ocean model: currents and sea height, CI), fetch_bottom_temp.py (bottom temperature, CI) + bottom_temp_2026_12/ (its checks, re-runnable), needs_update.py (is there anything new to publish, CI), content_fixes_2026_12_21.py + regional_lists_2026_12_21/ (re-runnable patch scripts), reef_survey_2026_12/ (reef fish depths checked against survey catches, re-runnable), food_web_2026_12/ (builds data/reef-survey.json), old_grounds_1963/ + reef_fill_2026_12/ (build data/old-grounds.json and data/reef-fill.json), assessment_papers_2026_12/ (spawning months, re-runnable), rig_art_2026_12/ (rig drawings, applied once), science_2026_12/ (applied once, do not re-run)
 docs/      standards, history, data sources, scoring, route; docs/species/ one file per fish + INDEX.md
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
@@ -110,8 +113,12 @@ node dev/rig-art-check.mjs                      # rig drawings: every part expla
 node dev/rig-premium-check.mjs                  # premium version of every rig: brands make the size, matched ratings, titanium knots, wording
 node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu (Playwright)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
+node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)
+node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)
+node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)
+python3 dev/outlook-check.py                     # long-range wind and seas job (if tools/fetch_outlook.py changed)
 node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files
 python3 -I tools/check_expert_tips.py           # captain tips library (if data/expert-tips.json changed)
