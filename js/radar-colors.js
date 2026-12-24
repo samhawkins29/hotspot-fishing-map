@@ -26,4 +26,4 @@ export function rainWords(dbz) {
   return dbz < 20 ? 'Very light rain' : dbz < 40 ? 'Light rain' : dbz < 50 ? 'Moderate rain' : dbz <= 65 ? 'Heavy rain, maybe hail' : 'Extremely heavy rain with hail';
 }
 const hex = (c) => `#${c.slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('')}`;
-export const RADAR_SWATCHES = [...STEPS.filter((s) => s[2]).map(([, c, label]) => ({ label, color: hex(c) })), { label: 'Radar can\'t see', color: '#8a8a8a' }];
+export const RADAR_SWATCHES = [...STEPS.filter((s) => s[2]).map(([, c, label]) => ({ label, color: hex(c) })), { label: 'No radar here or past the frame', color: '#8a8a8a' }];

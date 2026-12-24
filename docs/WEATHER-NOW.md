@@ -14,15 +14,15 @@ seldom for storms. Neither works without signal, and both say so.
 | Words and colors | Light, moderate, heavy, hail limits, and no rain under 15 dBZ: [NWS JetStream](https://www.noaa.gov/jetstream/reflectivity) |
 | Download | 1.5 MB (quiet August evening) to 3.7 MB (stormy December day) per picture, every 5 min while on and on screen. The replay loads three more |
 
-`js/mrms.js` unzips the file, reads its GRIB2 header and its PNG row by row, and keeps only 23 to 31.5°N, 88.5 to 76.5°W, so
+`js/mrms.js` unzips the file, reads its GRIB2 header and its PNG row by row, and keeps only 23 to 32.5°N, 88.5 to 76.5°W, so
 the tablet never holds the whole country. It refuses any layout it doesn't know. `dev/mrms-reference.py FILE` compares
-it with a separate Python reader: all 1,020,000 Florida cells matched on two radar and two lightning files
+it with a separate Python reader: all 1,140,000 Florida cells matched on two radar and two lightning files
 (Aug 15 and Dec 24, 2026).
 
 **Old pictures.** The picture's own time is always on the map. After 15 minutes it is marked OLD in red, after 60 it comes
 off. Those two limits are our choice, not NOAA's.
 
-**What it can miss.** Gray water is out of radar range. Inside the range, the beam climbs with distance (about 11,600 ft
+**What it can miss.** Gray water is out of radar range; a gray frame marks the edge of what the app loads. Inside the range, the beam climbs with distance (about 11,600 ft
 up at 98 miles in [this NWS example](https://www.noaa.gov/jetstream/radar-beams)), so it can pass over low showers far
 offshore. NOAA's page doesn't say how many ground strikes are caught far offshore, so the app makes no claim.
 

@@ -23,7 +23,7 @@ function makeFile(time, valueAt, { ref = -9990, dec = 1, none = -99 } = {}) {
   for (let x = 0; x < W; x++) blank.writeUInt16BE(Math.round(none * 10 ** dec - ref), x * 2);
   for (let y = 0; y < H; y++) {
     let cur = blank;
-    if (y >= rowOf(31.6) && y <= rowOf(22.9)) { cur = Buffer.from(blank); valueAt(y, (x, v) => cur.writeUInt16BE(Math.round(v * 10 ** dec - ref), x * 2)); }
+    if (y >= rowOf(32.6) && y <= rowOf(22.9)) { cur = Buffer.from(blank); valueAt(y, (x, v) => cur.writeUInt16BE(Math.round(v * 10 ** dec - ref), x * 2)); }
     const f = y % 5, o = y * (W * 2 + 1); raw[o] = f;
     for (let i = 0; i < W * 2; i++) {
       const a = i > 1 ? cur[i - 2] : 0, u = prev[i], c = i > 1 ? prev[i - 2] : 0;
@@ -58,12 +58,12 @@ const storm = (lat, lon) => (y, set) => {
 const t0 = Date.UTC(2026, 7, 15, 22, 58, 41);
 const g = await decodeMRMS(makeFile(t0, storm(29.505, -80.005)));
 const at = (gr, lat, lon) => gr.data[Math.round((gr.north - lat) * 100) * gr.width + Math.round((lon - gr.west) * 100)];
-ok(g.time === t0 && g.width === 1200 && g.height === 850 && Math.abs(g.north - 31.495) < 1e-6 && Math.abs(g.west + 88.495) < 1e-6, 'reads the time and cuts out Florida');
+ok(g.time === t0 && g.width === 1200 && g.height === 950 && Math.abs(g.north - 32.495) < 1e-6 && Math.abs(g.west + 88.495) < 1e-6, 'reads the time and cuts out Florida');
 ok(at(g, 29.505, -80.005) === 55 && at(g, 29.605, -80.005) === 55 && at(g, 29.615, -80.005) === 45 && at(g, 29.505, -79.605) === 25 && at(g, 29.505, -79.595) === -99 && at(g, 23.105, -88.005) === -999, 'every storm edge lands on the right cell');
 let n = 0; for (const v of g.data) n += v > 0;
 ok(n === 81 * 81, `no stray echoes (${n} cells)`);
 const real = await readFile('dev/samples/mrms/lightning-20260815-235900.grib2.gz'), l = await decodeMRMS(real);
-ok(l.time === Date.UTC(2026, 7, 15, 23, 59, 0) && strikes(l).length / 2 === 221, 'a real NOAA lightning file: 221 cells with strikes off and over Florida, same as Python');
+ok(l.time === Date.UTC(2026, 7, 15, 23, 59, 0) && strikes(l).length / 2 === 267, 'a real NOAA lightning file: 267 cells with strikes off and over Florida, same as Python');
 for (const [bad, why] of [[real.subarray(0, 9000), 'half a file'], [gzipSync('<html>busy</html>'), 'an error page']]) ok(await decodeMRMS(bad).then(() => false, () => true), `${why} is refused, not drawn`);
 const midnight = Date.UTC(2026, 11, 25, 0, 10);
 ok(listUrls(RADAR, midnight - 40 * MIN, midnight).length === 2 && /20261224-233000/.test(listUrls(RADAR, midnight - 40 * MIN, midnight)[0]), 'looks in both days around midnight UTC');
@@ -129,11 +129,11 @@ async function run(name, viewport) {
     const m = window.hotspot.map;
     document.querySelector('#layers-panel .close-btn').click();
     for (const l of m.getStyle().layers) if (l.id !== 'radar' && l.id !== 'bg') m.setLayoutProperty(l.id, 'visibility', 'none');
-    m.setPaintProperty('radar', 'raster-opacity', 1);
+    window.hotspot.radar.item.setOpacity(1);
     const cv = m.getCanvas(), c2 = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }).getContext('2d'), k = cv.width / cv.clientWidth;
     await new Promise((r) => { m.once('idle', r); m.triggerRepaint(); });
     await new Promise((r) => { m.once('render', () => { c2.drawImage(cv, 0, 0); r(); }); m.triggerRepaint(); });
-    return [[-80, 29.5], [-80, 29.58], [-80, 29.63], [-80, 29.73], [-80, 29.79], [-80, 29.95], [-79.88, 29.5], [-79.62, 29.5], [-79.57, 29.5]].map((p) => { const q = m.project(p); return [...c2.getImageData(Math.round(q.x * k), Math.round(q.y * k), 1, 1).data].slice(0, 3).join(); });
+    return [[-80.07, 29.57], [-80, 29.58], [-80, 29.63], [-80, 29.73], [-80, 29.79], [-80, 29.95], [-79.88, 29.5], [-79.62, 29.5], [-79.57, 29.5]].map((p) => { const q = m.project(p); return [...c2.getImageData(Math.round(q.x * k), Math.round(q.y * k), 1, 1).data].slice(0, 3).join(); });
   });
   const red = '225,0,0', org = '255,145,0', grn = '40,200,80';
   ok(px.slice(0, 5).join('|') === [red, red, org, org, grn].join('|') && px[6] === org && px[7] === grn && ![red, org, grn].includes(px[5]) && px[5] === px[8], `${name}: the storm is drawn in the right place (${px.join(' ')})`);

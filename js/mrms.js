@@ -6,7 +6,7 @@
 export const BUCKET = 'https://noaa-mrms-pds.s3.amazonaws.com/';
 export const RADAR = 'MergedReflectivityQCComposite_00.50';  // strongest echo at any height, dBZ; -99 nothing, -999 radar can't see here
 export const LIGHTNING = 'NLDN_CG_030min_AvgDensity_00.00';  // cloud-to-ground flashes, last 30 min; -1 or -3 none
-export const WINDOW = { north: 31.5, south: 23, west: -88.5, east: -76.5 };
+export const WINDOW = { north: 32.5, south: 23, west: -88.5, east: -76.5 };
 
 const pad = (n) => String(n).padStart(2, '0');
 const dayOf = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
