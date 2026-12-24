@@ -96,6 +96,26 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 4/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 5/12 months; SW: not shown; BIGBEND: not shown; PAN: peak Jun, Jul, Aug, Sep; shown 6/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - The outer shelf and shelf edge in summer (northern Gulf tags). ([Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
+  - Edges of the Loop Current and its eddies. ([Luo 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep: SE, KEYS: Spawning in the Straits of Florida, with the peak in mid-July. ([Richardson 2009](https://doi.org/10.1111/j.1365-2419.2009.00520.x) A)
+  - Jun, Jul: PAN: Spawning near the Loop Current. Tagged fish used the shelf edge in summer. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A; [Kraus 2011](https://prod.tamug.cloud.tamu.edu/rooker/pdf/Kraus_Wells_Rooker2011.pdf) A)
+  - Mar, Apr: NE: A Jacksonville club heads farther out for temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
+- **Water temperature:**
+  - Their young were thickest in 82-86°F water in the northern Gulf. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.8.
+
 ### What the card says (why)
 
 - **sst:** Likes the warmest water around, about 79°F and up; rarely in water below about 66°F.

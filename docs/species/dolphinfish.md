@@ -101,6 +101,36 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SE: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; KEYS: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SW: peak none; shown 4/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 5/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+- **What to look for:**
+  - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+  - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
+  - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Mar, Apr, May: NE: The spring run. A few show in 400 ft and beyond in late March, and the main push comes in late April and May. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) A; [Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+  - Sep, Oct: ECF: A captain looks for weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+  - May, Jun, Jul: SE: A captain's peak months. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
+  - Jul, Aug: KEYS: A captain finds them around 300 ft, on grass mats and weed lines. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
+  - Apr, May, Jun, Sep, Oct: KEYS: Marathon charters target them heavily from late April through October. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+  - Jan: KEYS: A captain caught some in 250 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+  - Sep, Oct: SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+  - Apr, May, Jun: NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - May, Jun: SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jun, Jul: SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Water temperature:**
+  - Florida-tagged fish spent 95% of their time in 77-84°F water. ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A)
+  - Longline boats off the Atlantic side had them most when and where the surface averaged 78-84°F: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0.8, front 0.85, chlorophyll 0.8, slope 0.7.
+
 ### What the card says (why)
 
 - **sst:** Best in about 77-84°F water; below about 66°F they thin out or move on.

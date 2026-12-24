@@ -105,6 +105,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Small reef fish on natural reef. On artificial reefs, also small bottom fish, jacks, scads, shrimp and crabs. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+- **What to look for:**
+  - Artificial reefs. In the northern Gulf they held about 30 times more lionfish than natural reef. ([Dahl 2014](https://doi.org/10.1371/journal.pone.0105852) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE, KEYS: Past 60 ft: survey divers saw them on 15-24% of dives there and 2% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:**
+  - They stop eating at about 61°F and die near 50°F. ([Kimball 2004](https://doi.org/10.3354/meps283269) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Stops feeding below about 61°F and dies near 50°F (lab study); bottom temperature matters more than the surface, so it counts only a little.

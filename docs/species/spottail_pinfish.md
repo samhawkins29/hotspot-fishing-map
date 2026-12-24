@@ -104,6 +104,22 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 10/12 months; PAN: peak none; shown 8/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Mainly small animals without backbones. ([FishBase](https://nrm-fishbaselinux01.nrm.se/summary/1231) C; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
+- **What to look for:**
+  - Shallow coastal water and bays with plants on the bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/spottail-pinfish/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:** no good source found yet.
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.55, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Water of about 64-82°F suits them (estimate); it counts only a little.

@@ -78,7 +78,15 @@ export function logTrapR(chl, lo, hi) {
   return Math.max(0, (b - x) / (b - a));
 }
 
-/** Compile the rules file into fast per-species objects. */
+// How much a factor counts depends on how good its source is (data/source-grades.json, docs/SOURCE-RATINGS.md):
+// full weight with a perfect source, half with none. The weights are averaged, so the better sourced factors gain.
+const NO_SOURCE_WEIGHT = 0.5;
+const TRUST_KEY = { sst: 'sst', front: 'front', chl: 'chlorophyll', depth: 'depth', struct: 'structure', slope: 'slope' };
+const bySource = (w, trust) => (trust
+  ? Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v * (NO_SOURCE_WEIGHT + (1 - NO_SOURCE_WEIGHT) * (trust[TRUST_KEY[k]] || 0))]))
+  : w);
+
+/** Compile the rules file into fast per-species objects. rules.trust (from data/source-grades.json) is optional. */
 export function compileRules(rules) {
   const sc = rules.scoring;
   const regions = rules.regions.map((r) => ({ id: r.id, name: r.name, bbox: r.bbox }));
@@ -98,7 +106,7 @@ export function compileRules(rules) {
     return {
       id: sp.id, raw: sp, common: sp.common_name, group: sp.group, zones: sp.zones || [],
       inshore: (sp.zones || []).includes('inshore'),
-      w: { sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0, slope: sp.slope?.target ? (w.slope || 0) : 0 },
+      w: bySource({ sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0, slope: sp.slope?.target ? (w.slope || 0) : 0 }, rules.trust?.[sp.id]),
       sst: usesSst ? sp.sst_c : null,
       lethal: sp.sst_c?.lethal_min ?? null,
       coldRule: !!sp.cold_rule,

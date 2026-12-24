@@ -92,6 +92,25 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Jan, Feb, Mar, Dec; shown 7/12 months; KEYS: peak none; shown 8/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:** no good source found yet.
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Jan, Feb, Nov, Dec: SE: Tagged fish stay the most now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+  - Jun, Jul, Aug, Sep, Oct: SE: Tagged fish stay the least now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+  - Apr, May, Jun, Jul, Aug: KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+  - Jun, Jul: SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
+- **Water temperature:**
+  - In Biscayne Bay they like 75-79°F. On the Gulf coast they show up more above about 82°F. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Adults are most common in about 73-86°F water and thin out below about 63°F.

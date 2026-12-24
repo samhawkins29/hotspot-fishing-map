@@ -92,6 +92,31 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: not shown; ECF: not shown; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Small fish, shrimp, squid, snails and worms. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+- **What to look for:**
+  - The reef edge and the sand beside it, about 33-230 ft. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+  - A captain looks for boxy, uneven marks hanging in midwater on the sounder. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- **How to catch it:**
+  - KEYS: Anchor up-current, chum a while first, then let an unweighted bait drift back at the speed of the chum. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
+  - Keep the chum steady, about a 7 lb box an hour, and let a bait drift back with it on 20 lb line. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/tips-for-tails/article_548aa09e-94b4-514a-a7b3-1b0ae27b343d.html) C)
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- **Where by month:**
+  - Dec: KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+  - Oct: KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+  - May, Jun, Jul, Aug, Sep, Nov: KEYS: Survey divers saw them on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:**
+  - They spawn all year, most when the water is warmest. No temperature limit is known. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 64-86°F water; below about 57°F they thin out or move on.

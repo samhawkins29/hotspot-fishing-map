@@ -103,6 +103,52 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 7/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:**
+  - A reef fish: grown ones live around hard bottom, reefs and wrecks, not open sand. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+  - Our southern fish stay all year. They don't make the long winter move the northern ones do. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+  - NE: Hard bottom inside 100 ft is the heart of it: 81% of survey traps in 60-80 ft caught them, 3% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: Numbers thin out south of St. Augustine: 29% of survey traps in 60-80 ft caught them, against 81% farther north. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - SE: Some move down to south Florida in cold winters. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
+- **What it's looking for:**
+  - Whatever is there: crabs, shrimp, worms, small fish and clams. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+  - They also pick food off the growth on the reef. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+- **What to look for:**
+  - Hard bottom on the shallower part of the shelf. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+  - NE: Survey traps did best off Nassau and Duval in 60-75 ft, and off Matanzas around 90 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - Spawning males turn bright blue with a hump on the head. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+- **How to catch it:**
+  - Drop squid, shrimp or cut bait to the bottom, or a jig tipped with squid. Light to medium tackle is enough. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
+  - Jan, Feb, Dec: NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
+  - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
+  - Jan, Feb, Mar, Dec: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
+- **Best time:**
+  - Daytime. They feed mostly in daylight. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+  - Tagged fish off the mid-Atlantic coast rose off the bottom by day and stayed tight to it at night. ([Secor 2021](https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf) B)
+- **Bigger ones:**
+  - NE: Go deeper. The average trapped fish was 0.4 lb in 60-80 ft, 0.6 lb in 80-100 ft and 0.7 lb in 100-120 ft. You catch fewer, but bigger. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - ECF: Past 80 ft helps a little: 0.7 lb on average in 80-100 ft against 0.5 lb in 60-80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - The biggest are mostly males. They start as females and change at about 8 to 13 inches. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B; [NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+  - PAN: Florida's record, 5 lb 1 oz, came from near Panama City. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+  - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- **Where by month:**
+  - Jan, Feb, Mar, Dec: NE: A captain's best season. Most of their spots are in 65-90 ft. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B; [Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) A)
+  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - Oct: SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+  - Jan, Feb, Mar, Apr, May: NE, ECF: They gather to spawn from about January to May. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+  - all year: NE, ECF: Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
+- **Water temperature:**
+  - Colder bottom water, better bite: in a Carolinas to Florida trap study, how readily they went in the trap fell by about four fifths from the coldest to the warmest water. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
+  - A captain finds the best bite off northeast Florida with water around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
+  - The southern stock does better in cooler years. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
+  - Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 61-86°F water; below about 54°F they thin out or move on.

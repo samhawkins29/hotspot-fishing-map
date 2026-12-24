@@ -101,6 +101,23 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Live bottom with sponge and coral, and sandy shelf. Bigger fish are deeper. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Apr, May, Jun, Jul, Aug: NE, ECF: Spawning season, probably peaking in May. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
+- **Water temperature:**
+  - They move to warmer water offshore in winter. No exact temperature is given. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0.9, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** No temperature study found; surface water of about 64-82°F is a best guess.
