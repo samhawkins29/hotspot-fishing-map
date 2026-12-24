@@ -458,8 +458,8 @@
    "score": 20
   },
   "fs_ne_wahoo": {
-   "grade": "D",
-   "score": 20
+   "grade": "C",
+   "score": 55
   },
   "fwc_howtofish": {
    "grade": "C",
@@ -2304,6 +2304,66 @@
   "mrip": {
    "grade": "A",
    "score": 100
+  },
+  "fsf_beeliner": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_fl_cobia": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_cobia_tactics": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_kings_12": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_wahoo_techniques": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsf_wahoo_highway": {
+   "grade": "C",
+   "score": 55
+  },
+  "cam_winter_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_fall_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "yamaha_red_snapper": {
+   "grade": "B",
+   "score": 70
+  },
+  "fs_reef_anchoring": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_spring_dolphin": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_sailfish_depths": {
+   "grade": "C",
+   "score": 55
+  },
+  "dbnj_slow_bite": {
+   "grade": "C",
+   "score": 55
+  },
+  "fb_work_back": {
+   "grade": "C",
+   "score": 50
+  },
+  "pfbc_fueling": {
+   "grade": "B",
+   "score": 60
   }
  },
  "matches": {

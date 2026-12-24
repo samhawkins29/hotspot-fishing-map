@@ -1,6 +1,8 @@
 // "Closed season now" note for the hot spot card, from data/closed-seasons.json.
 // The map keeps showing where the fish live; the note says harvest is closed and
 // always points people to the FWC Fish Rules app (rules change, sometimes mid-season).
+import { keepAt } from './fishrules.js';
+
 let DATA = null;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -39,4 +41,22 @@ export function closedSeasonHTML(speciesId, region, month, now = new Date()) {
   const check = DATA.check_line || 'Check the FWC Fish Rules app before you keep one.';
   return `<p class="hs-warn"><strong>Closed season now</strong> in ${esc(c.waters)}: ${esc(fmt(c.from))} to ${esc(fmt(c.to))} (${esc(c.reason)}). `
     + `Release any you catch, using a descending device if it comes up from deep water. ${esc(check)}</p>`;
+}
+
+const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/**
+ * May this fish be kept at a spot on a date ('YYYY-MM-DD')? For planning ahead (js/dayplan.js):
+ * { state: 'closed' | 'check' | 'open' | null, text }. The daily rules only know today, so another date uses the
+ * closed-season calendar, and a fish that is closed today says so. When in doubt it says check, never open.
+ */
+export function keepOnDate(id, region, inState, date, stateOnly = false, now = new Date()) {
+  const [y, m, d] = date.split('-').map(Number), today = date === isoDate(now);
+  const cal = closureFor(id, region, new Date(y, m - 1, d)), rule = keepAt(id, region, inState);
+  if (stateOnly && !inState) return { state: 'check', text: 'Never kept from federal waters. Make sure this spot is in state waters, or let it go.' };
+  if (cal) return { state: 'closed', text: `Closed on your date in ${cal.waters} (${fmt(cal.from)} to ${fmt(cal.to)}): catch and release only. Check the FWC Fish Rules app.` };
+  if (rule === 'closed') return today ? { state: 'closed', text: 'Closed to keeping today: catch and release only. Check the FWC Fish Rules app.' }
+    : { state: 'check', text: 'Closed to keeping today. Check the FWC Fish Rules app to see if it opens by your date. If not, it is catch and release only.' };
+  if (rule === 'check') return { state: 'check', text: 'Special rules: check FWC and NOAA before you keep one.' };
+  if (rule == null) return { state: null, text: 'We could not check if this fish is open. Look in the FWC Fish Rules app before you keep one.' };
+  return { state: 'open', text: '' };
 }

@@ -5,7 +5,9 @@ import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { addReliefLayer, surveyAt } from './relief.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
-import { closureFor, cardDate } from './closed-seasons.js';
+import { closureFor, cardDate, keepOnDate } from './closed-seasons.js';
+import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
+import { buoyNow, userLimits } from './today.js';
 import { makeLUT, rgba } from './raster.js';
 import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
@@ -45,6 +47,9 @@ import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initLongTrip } from './longtrip.js';
+import { longTripExtra } from './longtrip-engine.js';
+import { loadBoat, check as checkRange } from './boat.js';
+import { setLongTrip } from './dayplan.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initRigs } from './rigs.js';
@@ -1161,7 +1166,30 @@ const floatPlan = initFloatPlan({
 });
 const checklist = initChecklist({ onOpenFloatPlan: () => openTrip(floatPlan) });
 // Trip prep (Plan > Trip prep): pick the day, area and fish; get a rundown of rods, rigs, bait and focus
-const tripPrep = initTripPrep({ map, hotspots: () => hotspots });
+// and plan the day hour by hour (js/dayplan.js)
+const tripPrep = initTripPrep({
+  map, hotspots: () => hotspots, route: () => route, limits: userLimits, buoyAt: buoyNow,
+  keepOn(id, spot, date) {
+    const w = watersOf({ region: spot.region, lon: spot.lon, lat: spot.lat, shore: spot.shore ?? Infinity });
+    return keepOnDate(id, w.region, w.inState, date, STATE_WATERS_ONLY.has(id));
+  },
+  openFloatPlan: () => openTrip(floatPlan),
+  // pick the fish on the map, go to its spot and let the route planner draw: true once a line is there
+  async drawLine(id, spot) {
+    if (!hotspots || !route) return false;
+    map.jumpTo({ center: [spot.lon, spot.lat], zoom: 9 });
+    await hotspots.setSelected([id]);
+    route.item.setOn(true);
+    buildPanel();
+    syncQuick();
+    const t0 = Date.now(), before = route.plan;
+    while (Date.now() - t0 < 12000) {
+      await new Promise((r) => setTimeout(r, 300));
+      if (route.plan && route.plan !== before && route.plan.points.length > 1) return true;
+    }
+    return route.plan?.points.length > 1;
+  },
+});
 // Guides (Plan > Guides): how-to guides kept as data, one file per guide (data/guides/, docs/GUIDES.md)
 const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); } });
 // Download this area (Plan) + the offline pack saved in the background + the Offline badge (js/offline.js)
@@ -1171,7 +1199,8 @@ const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of
 // Rigs (Plan > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
 const rigs = initRigs({ hotspots: () => hotspots, onTripPrep: () => openTrip(tripPrep) });
 // Long trip (Plan > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
-const longTrip = initLongTrip({ map, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
+setLongTrip(longTripExtra); // long days count the extra miles in Trip prep's range check too
+const longTrip = initLongTrip({ map, getBoat: loadBoat, checkRange, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
 tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, rigs, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {

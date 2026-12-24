@@ -78,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan. PAN: In winter a captain trolls big diving plugs 100 ft back, bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - ECF: Big live bait on the bottom, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- If it's slow: BIGBEND, SW: When the bite stops, move, but not far. Swap a tired bait for a lively one. ([Florida](https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Ledges, wrecks and rocky bottom; anchor so the bait sits on the structure. Live pinfish or sardines on a 5/0-9/0 circle with 80-100 lb leader. Lock the drag and turn the fish in the first seconds. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 

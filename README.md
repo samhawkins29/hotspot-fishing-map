@@ -95,7 +95,9 @@ Plan > **Rigs**: pick a fish and see every rig for it, what to tie and how, with
 
 ## Trip prep
 
-Plan > **Trip prep**: pick the day (tomorrow by default), the area and up to 4 fish, and get a rundown
+Plan > **Trip prep**: pick the day (tomorrow by default), where you leave from and up to 4 fish (or let the app pick). Then step
+through a spot for each fish and why, a plan for the day (order, times, forecast, what to do when it's slow, miles against your
+boat's range) that fills the float plan ([docs/DAY-PLAN.md](docs/DAY-PLAN.md)), and a rundown
 of what to focus on, rods and reels, rigs to tie (hooks, leaders, weights), bait and lures, common variations, release
 gear, gear rules and each fish's FWC/NOAA rules block, plus a pack list and a night-before list. Print or save it as a
 PDF (2 pages for 1-2 fish). Built from `data/tackle.json`, a sourced tackle knowledge base for all 85 fish. Each fish

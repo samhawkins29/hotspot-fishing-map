@@ -18,7 +18,7 @@ One list, `STACK` in `js/stack.js`, bottom to top:
 | lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
 | labels | names, depths, arrows (when two collide the higher one in the list is kept; towns give way first) |
 | marks | reef dots, hot spot rings, catches, waypoints, route stops, Top spots numbers |
-| tools | ramp pick, shared spots, download box, measure, the tapped spot |
+| tools | ramp pick, shared spots, day plan stops, download box, measure, the tapped spot |
 | boat | anchor circle, Go To line, your boat, man overboard mark |
 
 `keepStack()` moves any layer that is out of place, so it does not matter which file adds a layer, or when.

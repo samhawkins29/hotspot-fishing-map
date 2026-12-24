@@ -27,7 +27,7 @@ export const STACK = [
   ['marks', ['me-acc', 'structures-circle', 'structures-label', 'hotspot-structs', 'catches-dot', 'gpx-icon', 'gpx-label',
     'route-pts', 'route-s-pts', 'route-pt-label', 'topspots-outline', 'topspots-pts', 'topspots-pts-num']],
   // what you are doing right now
-  ['tools', ['ramp-pick-line', 'ramp-pick-pt', 'ramp-pick-label', 'shared-line-casing', 'shared-line', 'shared-pt', 'shared-num',
+  ['tools', ['ramp-pick-line', 'ramp-pick-pt', 'ramp-pick-label', 'shared-line-casing', 'shared-line', 'shared-pt', 'shared-num', 'dayplan-dot', 'dayplan-n', 'dayplan-who',
     'offline-box-fill', 'offline-box-line', 'measure-line-casing', 'measure-line', 'measure-pts', 'measure-labels', 'tap-point']],
   // your boat, the anchor circle, Go To and the man overboard mark: nothing covers these
   ['boat', ['onw-anchor-fill', 'onw-anchor-line', 'goto-line-casing', 'goto-line', 'goto-pt', 'me-dot', 'me-arrow', 'onw-mark-pt']],

@@ -470,11 +470,11 @@ export async function initHotspots(map, opts = {}) {
      * Hot spot score for any fish at a spot this month, picked on the map or not (catch log).
      * -> { region, month, env: { depth, sstF, chl }, scores: [{ id, score, structName, structDist }] }
      */
-    async scoreAt(lon, lat, ids) {
+    async scoreAt(lon, lat, ids, month = state.month) {
       const ok = (ids || []).filter((id) => C.byId[id]);
-      const res = await call({ type: 'explain', lon, lat, ids: ok, month: state.month });
+      const res = await call({ type: 'explain', lon, lat, ids: ok, month });
       return {
-        region: res.region, month: state.month, env: res.env || null,
+        region: res.region, month, env: res.env || null, closed: res.closed || null,
         scores: (res.results || []).map((r) => ({ id: r.id, score: Math.round(r.score), structName: r.structName || null, structDist: Number.isFinite(r.structDist) ? r.structDist : null })),
       };
     },
@@ -510,12 +510,21 @@ export async function initHotspots(map, opts = {}) {
       const res = await call({ type: 'score', ids: ok, month });
       return { score: res.score, ids: res.ids };
     },
-    /** Fish to target now: each fish's best trip from a start point { lat, lon } (js/fishrank.js), unordered. */
-    async rankFish(start, month) {
+    /** Fish to target now: each fish's best trip from a start point { lat, lon } (js/fishrank.js), unordered.
+     *  limitNm: farthest run to consider (the boat's range), or null. */
+    async rankFish(start, month, limitNm = null) {
       if (!inputsLoaded) await pushInputs();
       const ids = C.species.filter((sp) => !sp.infoOnly).map((sp) => sp.id);
-      return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon } })).rows;
+      return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
     },
+    /** Day planner: spots to choose from for each fish, [{ id, top, pastNm, spots: [{ score, run, lat, lon, name, ... }] }], best pick first.
+     *  limitNm: farthest run to consider (the boat's range), or null. */
+    async daySpots(start, ids, month, limitNm = null) {
+      if (!inputsLoaded) await pushInputs();
+      return (await call({ type: 'dayspots', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
+    },
+    /** Rough miles by water between points: nm[i][j], null where no water route is found. */
+    async legs(nodes) { return (await call({ type: 'legs', nodes: nodes.map(({ lat, lon }) => ({ lat, lon })) })).nm; },
     /** Run by water in nm to every hot spot cell from a point, or from the closest of several: { D, from } (Top spots). */
     runTo(starts, capNm) { return call({ type: 'run', starts: starts.map((s) => ({ lat: s.lat, lon: s.lon })), capNm }); },
     /** Fish group id (offshore_pelagic, coastal_pelagic, reef_bottom, inshore). */

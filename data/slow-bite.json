@@ -1,0 +1,151 @@
+{
+  "about": "What to do when the bite is slow, by fish (slow) and by kind of fishing (general); the hours a fish bites best as clock times for the day planner (hours: HH:MM, sunrise, sunset, or sunset-120 for minutes; day = it feeds by day, no sharper time known); and the order of the day (day). moveMin = minutes on a spot with no bite before the source moves. Every line has a graded source. No source, no line. Used by js/dayplan.js, js/fishguide.js and tools/fish_card.py. Never a size, bag or season limit here.",
+  "slow": {
+    "vermilion_snapper": [
+      {"moveMin": 15, "text": "If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding.", "src": ["fsf_beeliner"]}
+    ],
+    "red_snapper": [
+      {"regions": ["PAN"], "text": "A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower.", "src": ["yamaha_red_snapper"]}
+    ],
+    "red_grouper": [
+      {"regions": ["SW"], "moveMin": 30, "text": "A captain here rarely stays on one spot more than 30 minutes.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle"]}
+    ],
+    "gag": [
+      {"regions": ["BIGBEND", "SW"], "text": "When the bite stops, move, but not far. Swap a tired bait for a lively one.", "src": ["fs_fall_grouper"]}
+    ],
+    "black_sea_bass": [
+      {"regions": ["NE"], "text": "Move once you have caught the biggest ones on a spot. If they won't hit a jig, drop it back a foot or two.", "src": ["fs_seabass"]}
+    ],
+    "yellowtail_snapper": [
+      {"regions": ["KEYS"], "text": "Give the chum 15 to 20 minutes before the lines go in. If they get picky, tie on with no leader, and let the bait drift freely with the chum.", "src": ["fs_yellowtail"]}
+    ],
+    "cobia": [
+      {"regions": ["NE", "ECF", "SE"], "moveMin": 30, "text": "Captains rarely stay more than 30 minutes on a wreck or buoy with no cobia. Try a bait or jig fast, then slower.", "src": ["sws_fl_cobia"]},
+      {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]}
+    ],
+    "king_mackerel": [
+      {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]}
+    ],
+    "wahoo": [
+      {"regions": ["NE"], "moveMin": 60, "text": "After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees.", "src": ["fs_ne_wahoo"]},
+      {"regions": ["SE"], "text": "Speed up to cover more ground, or pick up and move, a captain says. Mix up the lures.", "src": ["sf_wahoo_techniques"]},
+      {"regions": ["SE"], "text": "After a strike, pass over the same place from a different direction before you leave.", "src": ["fsf_wahoo_highway"]},
+      {"regions": ["SE"], "text": "If one lure color gets more than one bite, switch the others to it.", "src": ["cam_winter_wahoo"]}
+    ],
+    "sailfish": [
+      {"regions": ["SE", "KEYS"], "text": "Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits.", "src": ["sf_winter_sails"]},
+      {"regions": ["SE", "KEYS"], "text": "Add a bait set deeper.", "src": ["sws_sailfish_depths"]}
+    ],
+    "dolphinfish": [
+      {"text": "If a weed patch has no small bait under it, move on to the next one.", "src": ["fs_spring_dolphin"]}
+    ]
+  },
+  "general": {
+    "bottom": [
+      {"moveMin": 45, "text": "Off Mayport the best action on a spot lasted 30 to 45 minutes, then slowed. Moving a short distance started it again.", "src": ["fs_reef_anchoring"]}
+    ],
+    "inshore": [
+      {"moveMin": 30, "text": "Daytona-area captains give a spot 5 to 30 minutes with no bites or signs of fish, and longer near a tide change.", "src": ["dbnj_slow_bite"]}
+    ]
+  },
+  "hours": {
+    "wahoo": [
+      {"regions": ["NE"], "from": "sunrise", "to": "09:00", "src": ["tip:josfc_club_wahoo_18kt_timing"]},
+      {"regions": ["NE"], "from": "sunset-120", "to": "sunset", "src": ["tip:josfc_club_wahoo_18kt_timing"]},
+      {"regions": ["SE"], "from": "06:00", "to": "09:00", "src": ["tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6", "tip:gotemongreg_yt_be_out_for_the_sunrise_bite"]}
+    ],
+    "king_mackerel": [
+      {"regions": ["NE", "ECF", "SE"], "months": [6, 7, 8], "from": "sunrise", "to": "10:00", "src": ["tip:mike_genoun_smoker_summer_heat"]}
+    ],
+    "vermilion_snapper": [
+      {"from": "18:00", "to": "24:00", "src": ["sedberry1993"]}
+    ],
+    "golden_tilefish": [
+      {"regions": ["SE", "KEYS", "SW"], "from": "10:00", "to": "16:00", "src": ["tip:mike_genoun_golden_tile_timing_bait"]}
+    ],
+    "swordfish": [
+      {"from": "10:00", "to": "15:00", "src": ["davis2017"]},
+      {"from": "21:00", "to": "23:00", "src": ["davis2017"]}
+    ],
+    "mutton_snapper": [
+      {"regions": ["KEYS"], "months": [4, 5, 6, 7, 8], "from": "13:00", "to": "17:00", "src": ["feeley2018"]}
+    ],
+    "spanish_mackerel": [
+      {"regions": ["KEYS"], "months": [11, 12, 1], "from": "11:00", "to": "15:00", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
+    ],
+    "cero": [
+      {"regions": ["KEYS"], "months": [11, 12, 1], "from": "11:00", "to": "15:00", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
+    ],
+    "tarpon": [
+      {"regions": ["SW"], "months": [6, 7, 8], "from": "sunrise", "to": "10:00", "src": ["tip:greg_stamper_juvenile_tarpon_early"]}
+    ],
+    "gray_triggerfish": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["bacheler2019_trigger"]}
+    ],
+    "black_sea_bass": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["scdnr_bsb"]}
+    ],
+    "hogfish": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["flmnh_hogfish"]}
+    ],
+    "dolphinfish": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["flmnh_dolphinfish"]}
+    ],
+    "sailfish": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["jolley1977"]}
+    ],
+    "blue_marlin": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["orbesen2017"]}
+    ],
+    "yellowfin_tuna": [
+      {"day": true, "from": "sunrise", "to": "sunset", "src": ["flmnh_yellowfin_tuna"]}
+    ]
+  },
+  "day": {
+    "order": [
+      {"text": "Start far out and work back toward the dock, bottom fishing on the way, as one Louisiana captain does.", "src": ["fb_work_back"]}
+    ],
+    "reserve": [
+      {"text": "Use a third of your fuel to get out, a third to get back, and keep a third in reserve. One way can take more than the other because of current, wind or weather.", "src": ["pfbc_fueling"]}
+    ]
+  },
+  "sources": {
+    "bacheler2019_trigger": {"label": "Bacheler 2019", "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677", "grade": "A"},
+    "cam_winter_wahoo": {"label": "Coastal Angler Magazine", "url": "https://coastalanglermag.com/tips-for-winter-wahoo/", "grade": "C"},
+    "davis2017": {"label": "Davis 2017", "url": "https://repository.library.noaa.gov/view/noaa/27171", "grade": "A"},
+    "dbnj_slow_bite": {"label": "Daytona Beach News-Journal", "url": "https://sports.yahoo.com/fishing-report-casting-doubt-fishing-093009491.html", "grade": "C"},
+    "fb_work_back": {"label": "FishingBooker", "url": "https://fishingbooker.com/blog/maximize-offshore-fishing-action/", "grade": "C"},
+    "feeley2018": {"label": "Feeley 2018", "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf", "grade": "A"},
+    "flmnh_dolphinfish": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/", "grade": "B"},
+    "flmnh_hogfish": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hogfish/", "grade": "B"},
+    "flmnh_yellowfin_tuna": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/", "grade": "B"},
+    "fs_cobia_tactics": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152", "grade": "C"},
+    "fs_fall_grouper": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971", "grade": "C"},
+    "fs_ne_wahoo": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319", "grade": "C"},
+    "fs_reef_anchoring": {"label": "Florida Sportsman", "url": "https://floridasportsman.com/2011/12/06/offshore-reef-anchoring", "grade": "C"},
+    "fs_seabass": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977", "grade": "C"},
+    "fs_spring_dolphin": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074", "grade": "C"},
+    "fs_yellowtail": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653", "grade": "C"},
+    "fsf_beeliner": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html", "grade": "C"},
+    "fsf_wahoo_highway": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/wahoo-highway/article_70a5be18-8a73-5729-b1a7-ef49d9e82bc7.html", "grade": "C"},
+    "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
+    "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
+    "pfbc_fueling": {"label": "Pennsylvania Fish and Boat Commission, on the Coast Guard Auxiliary rule", "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf", "grade": "B"},
+    "scdnr_bsb": {"label": "SC DNR", "url": "https://www.dnr.sc.gov/marine/species/blackseabass.html", "grade": "B"},
+    "sedberry1993": {"label": "Sedberry 1993", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf", "grade": "A"},
+    "sf_kings_12": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/?p=47156", "grade": "C"},
+    "sf_wahoo_techniques": {"label": "Sport Fishing", "url": "https://www.sportfishingmag.com/wahoo-fishing-techniques/", "grade": "C"},
+    "sf_winter_sails": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
+    "sws_fl_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
+    "sws_sailfish_depths": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/", "grade": "C"},
+    "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
+    "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
+    "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
+    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "C"},
+    "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
+    "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
+    "tip:mike_genoun_smoker_summer_heat": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html", "grade": "B"},
+    "tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
+    "yamaha_red_snapper": {"label": "Yamaha Outboards", "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell", "grade": "B"}
+  }
+}
