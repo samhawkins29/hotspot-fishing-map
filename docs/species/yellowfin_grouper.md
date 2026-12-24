@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Deep coral and ledges. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- The app: Lives on coral reef, ledges and shelf-edge reef; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+
+### Depth
+
+- The app: best in 40-200 ft, found in 10-450 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- The app: Jan-May. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+
+## What it's looking for
+
+### Food
+
+- Almost all reef fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Almost all fish, a little squid (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Coral reef and the shelf edge. Spawning groups form in 16-165 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowfin_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +108,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Mostly KEYS (incl. Dry Tortugas); less often SE and SW deep reefs; essentially absent from NE, ECF, BIGBEND and PAN (unsourced, from the research agent's memory).
 - Resident year-round; the season weights reflect range, with a small spring bump in the Keys.
 
@@ -40,22 +124,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Keys reef edges and shelf-edge reef in late winter to spring are the most likely spots for concentrations, if the Caribbean timing holds (inference from [gcoos_yfg], [schaerer2012]).
 - Ciguatera risk is reported for large fish in the Caribbean (unsourced).
 - Yellowfin grouper fall under the Atlantic shallow-water grouper seasonal closure and the Gulf deep-water (beyond 20 fathoms) and "The Edges" spawning closures [backcheck2026]. Show "check current rules".
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 66 / opt 73-86 / max 90 (estimate, low).
-- Depth ft: min 10 / opt 40-200 / max 450 (medium; aggregation depth [gcoos_yfg]).
-- Structure: coral_reef, ledge, patch_reef, hardbottom_polygon, rock.
-- Spawning months 1-5, peak 2-4 (medium).
-- Season weights (Jan-Dec; estimates):
-  - NE 0 all months
-  - ECF 0.05 all months
-  - SE 0.3 all months
-  - KEYS 0.8,0.9,0.9,0.9,1,0.8,0.8,0.8,0.8,0.8,0.8,0.8
-  - SW 0.15,0.15,0.15,0.15,0.2,0.2,0.2,0.2,0.2,0.15,0.15,0.15
-  - BIGBEND 0.05 all months
-  - PAN 0.02 all months
-- Regulatory: seasonal closures as above [backcheck2026]; add a ciguatera caveat. (Related: warsaw grouper and speckled hind are not state-prohibited, only federally prohibited in Atlantic waters [backcheck2026].)
 
 ### Sources
 - [gcoos_yfg] GCOOS RESTORE species profile: Yellowfin Grouper (Mycteroperca venenosa). No references cited on the page. https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/. (academic_other; verified this round: yes)
@@ -107,21 +175,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Almost all fish, a little squid (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- **What to look for:**
-  - Coral reef and the shelf edge. Spawning groups form in 16-165 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowfin%20Grouper/) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,96 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It comes up on the flats from channels to dig for food. Big schools also hold on reefs, jetties and wrecks out to about 100 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+- The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and artificial reef modules; spots near mapped structure score higher. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+
+### Depth
+
+- The app: best in 2-100 ft, found in 0-150 ft. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-Oct. KEYS: Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+- Sep-Nov. SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- **Still missing:** ECF Oct-Jun; SE all year; KEYS Nov-Mar; SW Dec-Aug.
+
+### Spawning
+
+- The app: Mar-Oct. Offshore over reefs 33-100 ft; may be year-round in the Keys. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+
+## What it's looking for
+
+### Food
+
+- Crabs, sea urchins, snails and clams. Smaller ones eat mole crabs, clams and barnacles. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
+- A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+
+### Bait and lures
+
+- Bait: Live silver-dollar-size crabs, Shrimp. Lures: Permit jigs, Crab flies. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+
+### How to fish it
+
+- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+
+### Best light, tide and moon
+
+- The incoming tide, when it moves from channels onto the flats. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/permit/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/permit.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -41,7 +131,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Rest of the year: flats, channels and holes nearby.
 - After cold snaps, expect fish off the shallow flats.
 
-
 ### Sources
 - [fwc_permit] FWC FWRI. Permit life history. https://myfwc.com/research/saltwater/fish/permit/life-history/ (agency; verified this round: no, verified 2026-12-17)
 - [fwc_wdr] FWC FWRI. Western Dry Rocks research. https://myfwc.com/research/saltwater/wdr/ (agency; verified this round: no, verified 2026-12-17)
@@ -72,7 +161,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Free-lined crab; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Free-lined crab (permit), Flats jig (bonefish, permit); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -95,23 +184,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: peak none; shown 5/12 months; SE: peak Apr, May, Jun, Jul; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Wrecks and artificial reefs offshore, and flats, channels and holes inshore. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
-  - A captain uses live crabs. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May, Jun, Jul, Aug, Sep, Oct: KEYS: Keys guides call this the prime season, on reefs and flats. They spawn over reefs in 33-100 ft. Check the seasonal closure at Western Dry Rocks. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
-  - Sep, Oct, Nov: SW: A captain says they show up in fall. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-  - Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1 to 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.8, front 0, chlorophyll 0, slope 0.
 

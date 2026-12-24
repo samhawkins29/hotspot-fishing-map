@@ -158,12 +158,15 @@ export function anglerTipsFor(com, grades, id, region, month, max = 2) {
 export const GUIDE_TITLES = {
   'slow-pitch': 'Slow pitch jigging', 'jigging-styles': 'Jigging styles', 'bottom-fishing': 'Bottom fishing',
   'deep-dropping': 'Deep dropping', trolling: 'Trolling', 'kite-fishing': 'Kite fishing', 'live-bait': 'Live bait',
-  'fishing-styles': 'Ways to fish',
+  'fishing-styles': 'Ways to fish', swordfish: 'Swordfish', sailfish: 'Sailfish', marlin: 'Blue and white marlin',
 };
+/** Fish with a guide of their own (data/guides/). The fish card and trip prep link to it. */
+export const FISH_GUIDES = { swordfish: 'swordfish', sailfish: 'sailfish', blue_marlin: 'marlin', white_marlin: 'marlin' };
 export function guidesFor(f) {
   const g = new Set();
   const rigIds = new Set([...(f.rigs || []).map((r) => r.id), ...(f.bookRigs || []).map((r) => r.id)]);
   const kinds = new Set((f.rigs || []).map((r) => r.kind));
+  if (FISH_GUIDES[f.id]) g.add(FISH_GUIDES[f.id]);
   const deep = (f.setups || []).some((s) => s.id === 'deep_drop' || s.id === 'sword') || [...rigIds].some((id) => /deep|sword|tilefish/.test(id));
   if (deep) g.add('deep-dropping');
   else if (f.group === 'reef_bottom' || kinds.has('bottom')) g.add('bottom-fishing');

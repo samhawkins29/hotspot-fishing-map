@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Gathers on high-relief bottom on the slope (ridges, steep breaks, pinnacles); almost none of it is mapped, so structure adds little. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+
+### Depth
+
+- The app: best in 500-1300 ft, found in 330-1800 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- all year. KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+- all year. SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
+- **Still missing:** ECF all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- High, steep bottom on the deep slope, about 430-1,475 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Bait and lures
+
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### How to fish it
+
+- SE: Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
+- High-relief slope bottom; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B, from elsewhere in the US Atlantic, used for depth, structure, forage, guide wants, guide look: matches ours on depth ft yes (The fish came from 840 to 1,319 ft.); bottom part (Steep rock in both. We have few seamounts.). Stock: Same species, Puerto Rico fish.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/queen_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +107,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Juveniles are documented in the Straits of Florida [williams2024]. Adults should be most accessible in SE and KEYS, where the slope is near shore; elsewhere the slope is far offshore (estimate).
 - Resident year-round; season weights reflect range and access.
 
@@ -35,22 +120,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Deep-drop rigs on steep, high-relief slope features in the 500-1,300 ft band fit the evidence best [williams2024].
 - Squid and fish baits match the diet [williams2024].
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: offshore.
-- SST °F: min 66 / opt 72-86 / max 90, uses_sst_for_scoring: false (estimate).
-- Depth ft: min 330 / opt 500-1,300 / max 1,800 (high; [williams2024]).
-- Structure: ledge, rock (high relief or steep slope only).
-- Spawning months: none (unknown).
-- Season weights (Jan-Dec; range and access estimates):
-  - NE 0.2,0.2,0.2,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.2,0.2
-  - ECF 0.3,0.3,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.3,0.3
-  - SE 0.7 all months
-  - KEYS 0.8 all months
-  - SW 0.2 all months
-  - BIGBEND 0.1 all months
-  - PAN 0.2 all months
-- Regulatory: none flagged.
 
 ### Sources
 - [williams2024] Williams SM, Prada C, Beltrán DM. 2024. Prey diversity in the deep ocean: metabarcoding feeding ecology of the commercially important queen snapper in the US Caribbean. Front Mar Sci 11:1409336. https://doi.org/10.3389/fmars.2024.1409336. (peer_reviewed; verified this round: yes)
@@ -99,23 +168,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 
 NE: not shown; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Lanternfish and other small deep-water fish. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
-- **What to look for:**
-  - High, steep bottom on the deep slope, about 430-1,475 ft. ([Williams 2024](https://doi.org/10.3389/fmars.2024.1409336) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - all year: KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
-  - all year: SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.86, structure 0.86, front 0, chlorophyll 0, slope 0.
 

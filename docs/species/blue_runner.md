@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It moves offshore to spawn from January to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Small fish, shrimp and squid. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Grown ones are inshore and near shore. Young ones school by floating objects. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Sabiki (catch your own bait). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Bait and lures
+
+- Lures: Small jigs. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### How to fish it
+
+- Aug. PAN: A 1 1/8 oz casting spoon from the beach in August, a forum report says. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
+- Mostly caught as bait for kings, grouper and wahoo: sabiki around markers and buoys. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blue_runner.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -20,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Juveniles under Sargassum (unsourced). No evidence for adults.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common on both coasts. Year-round in SE and KEYS; mainly spring-fall in NE, BIGBEND and PAN (unsourced estimate).
 
 ### Spawning
@@ -32,22 +116,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Small jigs or sabikis over reef modules, wrecks and buoys are the usual way to catch them, either as a target or as bait (unsourced).
-
-### What the app uses (new entry this round)
-- Group: coastal_pelagic. Zones: nearshore, offshore.
-- SST °F: min 64 / opt 72-86 / max 90 (estimate, low).
-- Depth ft: min 3 / opt 15-120 / max 330 (low).
-- Structure: reef_modules, vessel, charted_wreck, wellhead, obstruction, concrete, patch_reef (medium).
-- Spawning months 3-8 (low).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.2,0.2,0.3,0.6,0.9,1,1,1,0.9,0.7,0.4,0.2
-  - ECF 0.4,0.4,0.5,0.7,0.9,1,1,1,0.9,0.8,0.5,0.4
-  - SE 0.7,0.7,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.7
-  - KEYS 0.8,0.8,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.8
-  - SW 0.4,0.4,0.6,0.8,1,1,1,1,0.9,0.8,0.6,0.4
-  - BIGBEND 0.2,0.2,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.2
-  - PAN 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
-- Regulatory: none flagged.
 
 ### Sources
 - [goodwin1986] Goodwin JM IV, Johnson AG. 1986. Age, growth, and mortality of blue runner, Caranx crysos, from the northern Gulf of Mexico. Northeast Gulf Science 8(2). https://aquila.usm.edu/goms/vol8/iss2/2. (peer_reviewed; verified this round: no)
@@ -97,18 +165,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

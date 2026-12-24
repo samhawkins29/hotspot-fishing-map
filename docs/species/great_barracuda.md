@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and wrecks; spots near mapped structure score higher. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+
+### Depth
+
+- The app: best in 3-100 ft, found in 0-330 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B; Hansen 2015 B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Mar-May. KEYS: Thought to spawn in spring, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+- Jul. ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE all year; ECF Oct-Jun; SE all year; KEYS Jun-Feb; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Mar-May. Believed to breed in spring in the Keys, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+
+## What it's looking for
+
+### Food
+
+- Jacks, grunts, snappers, small tunas, mullet and herrings. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Tube lure on wire (barracuda), Short wire drift rig. Rods: Medium-heavy spinning. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Live pinfish or ballyhoo. Lures: Tube lures, Spoons. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
+
+### How to fish it
+
+- Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/barracuda/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/great_barracuda.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +107,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - KEYS and SE: year-round (app 1.0 and 0.8).
 - Large adults moved at least 293 mi (471 km) and 765 mi (1,231 km) in 15 days [hansen2015], so local presence can change fast.
 - NE, BIGBEND, PAN: summer only in the app; ECF and SW: moderate. All estimates.
@@ -36,7 +122,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Reef edges and wrecks in the Keys and SE Florida, any month.
 - At night, adults may be deeper [hansen2015] (2 fish only).
 - Large barracuda can carry ciguatera toxin (app caveat).
-
 
 ### Sources
 - [hansen2015] Hansen NR, Kerstetter DW. 2015. Habitat utilization and vertical distribution of the great barracuda in the Western North Atlantic using electronic archival tags. Gulf and Caribbean Research 26:SC4-SC9. doi:10.18785/gcr.2601.06 (peer_reviewed; verified this round: yes, abstract)
@@ -64,7 +149,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Mar, Apr, May |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Tube lure or spoon on wire, Short wire drift rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Tube lure on wire (barracuda), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -87,23 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0.5 | 0.5 | 0.5 | 0.5 | 0 | 0 | 0 |
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 6/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 6/12 months; BIGBEND: peak none; shown 4/12 months; PAN: peak none; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Jacks, grunts, snappers, small tunas, mullet and herrings. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
-- **What to look for:**
-  - Reefs, seagrass and mangroves near shore, and near the surface in open water. At times as deep as 325 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Mar, Apr, May: KEYS: Thought to spawn in spring, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
-  - Jul: ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
-  - Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0.75, front 0, chlorophyll 0, slope 0.
 

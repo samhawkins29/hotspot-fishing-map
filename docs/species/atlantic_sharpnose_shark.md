@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It comes inshore in spring to mate and moves to deeper water as winter comes. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
+
+### Depth
+
+- The app: best in 10-100 ft, found in 0-330 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+### Water temperature
+
+- The app: surface water best at 70-86 °F, found at 59-90 °F. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Small fish such as menhaden, eels, silversides and jacks, plus shrimp, crabs and worms. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Northern Gulf surveys caught the most past 98 ft. Inside 33 ft they were mostly males. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Shark cut-bait rig. Rods: Medium-heavy spinning, Surf rod. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Bait and lures
+
+- Bait: Small pieces of cut bait. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### How to fish it
+
+- FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/atlantic_sharpnose_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,11 +106,13 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Strongest along the Gulf coast (SW, BIGBEND, PAN) and in NE and ECF in warm months; lower in SE and KEYS (estimate).
 - Fall peak in abundance [drymon2010]. In winter they shift deeper rather than leave, so winter weights stay above zero (estimate).
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Pups are born nearshore in late May-June (unsourced, low confidence).
 
 ### Forage
@@ -37,22 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Fall is the peak [drymon2010]. Shallow water mostly holds males and young fish; bigger mature females are more likely past about 100 ft [drymon2010].
 - ID caution: Caribbean sharpnose looks similar and is prohibited [fwc2026sharks].
-
-### What the app uses (new entry this round)
-- Group: coastal_pelagic. Zones: nearshore, inshore, offshore.
-- SST °F: min 59 / opt 70-86 / max 90 (low; survey range and memory, not a preference study).
-- Depth ft: min 0 / opt 10-100 / max 330 (medium; [drymon2010]).
-- Structure: none (open bottom).
-- Pupping months 5, 6 (low).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.2,0.2,0.3,0.6,0.9,1,1,1,1,0.8,0.4,0.2
-  - ECF 0.3,0.3,0.5,0.7,0.9,1,1,1,1,0.8,0.5,0.3
-  - SE 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.5,0.4
-  - KEYS 0.3 all months
-  - SW 0.5,0.5,0.7,0.9,1,1,1,1,1,1,0.8,0.6
-  - BIGBEND 0.3,0.3,0.5,0.8,1,1,1,1,1,1,0.7,0.4
-  - PAN 0.3,0.3,0.4,0.7,1,1,0.9,0.9,1,1,0.7,0.4
-- Regulatory: not prohibited (harvestable) [fwc2026sharks; confirmed by backcheck2026]. Shore-based shark fishing requires the FWC shark permit; ID caution for the prohibited Caribbean sharpnose.
 
 ### Sources
 - [drymon2010] Drymon JM, Powers SP, Dindo J, Dzwonkowski B, Henwood TA. 2010. Distributions of sharks across a continental shelf in the northern Gulf of Mexico. Mar Coast Fish 2:440-450. https://doi.org/10.1577/C09-061.1. (peer_reviewed; verified this round: yes)
@@ -104,19 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.4 | 0.7 | 1 | 1 | 0.9 | 0.9 | 1 | 1 | 0.7 | 0.4 |
 
 NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak none; shown 9/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Northern Gulf surveys caught the most past 98 ft. Inside 33 ft they were mostly males. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
 

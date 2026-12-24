@@ -4,6 +4,9 @@
  "about": "What each fish eats, where that food is and when, by area. Source of truth, edit by hand. Format and method: docs/FOOD-WEB.md.",
  "levels": { "0": "not around", "1": "a few", "2": "around", "3": "peak" },
  "sources": {
+  "jolley1977": {"title": "Jolley 1977, Florida Marine Research Publications 28: southeast Florida sailfish stomachs (778 fish)", "url": "https://core.ac.uk/download/11016907.pdf"},
+  "iccatbum": {"title": "ICCAT Manual, chapter 2.1.6: description of blue marlin", "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf"},
+  "iccatwhm2013": {"title": "ICCAT Manual, chapter 2.1.7: description of white marlin", "url": "https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf"},
   "gulf_trawl": {"title": "NOAA SEAMAP Gulf trawls off west Florida, July, August and October 2008-2009 (297 trawls)", "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0150631"},
   "gcfi_wahoo2007": {"title": "Gulf and Caribbean Fisheries Institute 60: wahoo stomachs, northcentral Gulf of Mexico (127 with food)", "url": "https://proceedings.gcfi.org/wp-content/uploads/2015/01/gcfi_60-53.pdf"},
   "spanik2021": { "title": "Spanik et al. 2021, Fishery Bulletin 119: red snapper stomachs, NC to Florida (105 fish)", "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf" },
@@ -50,6 +53,8 @@
   "ncrmp": { "title": "NOAA / FWC / NPS diver counts, Florida reefs 2014-2024", "url": "https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida" },
   "guide": { "title": "This app's live bait guide (sources listed there)" },
   "saloman1983": { "title": "Saloman & Naughton 1983, NOAA Tech Memo: king mackerel stomachs, southeast US and Gulf" },
+  "heemsoth2009": { "title": "Heemsoth 2009, Nova Southeastern University: swordfish stomachs, Straits of Florida (131 fish)", "url": "https://nsuworks.nova.edu/occ_stuetd/132" },
+  "lerner2013": { "title": "Lerner et al. 2013, Transactions of the American Fisheries Society: ten swordfish tagged off southeast Florida", "url": "https://doi.org/10.1080/00028487.2012.720629" },
   "poland2014": { "title": "Poland 2014: wahoo, dolphin and tuna stomachs off North Carolina (239 wahoo)" }
  },
  "prey": {
@@ -862,6 +867,52 @@
    "follows_food": "Travels along the shelf edge. Whether it follows bait or temperature has not been tested here yet.",
    "finds_its_rock": "Not a home-reef fish. Ledges and drop-offs with small tuna.",
    "src": ["poland2014", "gcfi_wahoo2007"]
+  },
+  "sailfish": {
+   "eats": [
+    { "prey": "bullet_tuna", "amount": "main" }, { "prey": "flyingfish", "amount": "main" },
+    { "prey": "blue_runner", "amount": "some" }, { "prey": "ballyhoo", "amount": "some" }, { "prey": "thread_herring", "amount": "some" },
+    { "prey": "squid", "amount": "some" }
+   ],
+   "diet_basis": "southeast Florida stomachs (778 fish)",
+   "diet": "Small tunas and mackerels first, then squid, flyingfish, jacks, needlefish and herrings. About 85% of stomachs with food in them had fish.",
+   "moves": "follows",
+   "follows_food": "Travels along current edges. Most tagged fish were caught again on the same stretch of coast, in the same season. Whether bait alone moves them has not been tested here.",
+   "finds_its_rock": "Not a home-reef fish. It works the edge where the current meets the reef drop-off.",
+   "src": ["jolley1977"]
+  },
+  "blue_marlin": {
+   "eats": [
+    { "prey": "bullet_tuna", "amount": "main" },
+    { "prey": "squid", "amount": "some" }
+   ],
+   "diet_basis": "Atlantic, Bahamas and Gulf stomachs, reviewed by ICCAT",
+   "diet": "About 85% fish. Open Atlantic stomachs held snake mackerels, small tunas and flyingfish; off the Bahamas and in the Gulf, mahi too. Then squid.",
+   "moves": "follows",
+   "follows_food": "Travels far, and spends most of its time along breaks and eddy edges. Whether bait alone moves it has not been tested here.",
+   "finds_its_rock": "Not a home-reef fish. Look over deep water along the shelf edge and canyons.",
+   "src": ["iccatbum"]
+  },
+  "white_marlin": {
+   "eats": [
+    { "prey": "squid", "amount": "main" },
+    { "prey": "bullet_tuna", "amount": "some" }
+   ],
+   "diet_basis": "Atlantic stomachs, reviewed by ICCAT",
+   "diet": "Squid about as much as fish (42% squid, 57% fish).",
+   "moves": "follows",
+   "follows_food": "Passes through on long yearly trips. Whether bait alone moves it has not been tested here.",
+   "finds_its_rock": "Not a home-reef fish. Canyons, humps and steep drop-offs in deep water.",
+   "src": ["iccatwhm2013"]
+  },
+  "swordfish": {
+   "eats": [{ "prey": "squid", "amount": "main" }],
+   "diet_basis": "Straits of Florida stomachs (131 fish, 2007-2008)",
+   "diet": "Squid and their kin are 72% of the food by weight, shortfin squid first. Then chub mackerel, pomfret and royal red shrimp. They eat what is around.",
+   "moves": "follows",
+   "follows_food": "Goes deep by day and up at night, as squid do. Tagged fish off southeast Florida ended up anywhere from 2 to over 1,000 miles away.",
+   "finds_its_rock": "Not a home-reef fish. Captains find them near humps, holes and walls on the slope.",
+   "src": ["heemsoth2009", "lerner2013"]
   }
  }
 }

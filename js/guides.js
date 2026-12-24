@@ -212,6 +212,11 @@ export function initGuides({ beforeOpen } = {}) {
       if (current) renderGuide(current, true);
     },
   });
+  // "Full guide" button on a fish card
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-fish-guide]');
+    if (b) api.open(b.dataset.fishGuide);
+  });
   sheet.addEventListener('toggle', (e) => {
     const s = e.target.dataset?.gdSec;
     if (s) (e.target.open ? openSecs.add(s) : openSecs.delete(s));

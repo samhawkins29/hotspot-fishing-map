@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/rainbow_runner.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +103,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - Strong association with weedlines and floating debris, which form along fronts [smithvaniz2002, not verified]. The app treats it like dolphinfish here.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Offshore SE and KEYS on weedlines and floating debris; deep Gulf platforms off PAN (unsourced).
 - Mainly summer, matching the warm-water preference (estimate).
 
@@ -33,23 +115,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Work weedlines, rips and floating debris in summer, especially where dolphinfish are found [smithvaniz2002].
-
-### What the app uses (new entry this round)
-- Group: offshore_pelagic. Zones: offshore.
-- SST °F: min 70 / opt 76-85 / max 89 (estimate, low).
-- Bottom depth ft: min 100 / opt 200-20,000 / max 25,000 (low).
-- Fronts/Sargassum: high weight, same as dolphinfish (medium).
-- Structure: wellhead, obstruction (buoys).
-- Spawning months: none (unknown).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.05,0.05,0.05,0.1,0.3,0.4,0.5,0.5,0.4,0.2,0.05,0.05
-  - ECF 0.1,0.1,0.1,0.2,0.4,0.5,0.6,0.6,0.5,0.3,0.1,0.1
-  - SE 0.3,0.3,0.4,0.5,0.7,0.8,0.8,0.8,0.7,0.5,0.4,0.3
-  - KEYS 0.4,0.4,0.5,0.6,0.7,0.8,0.8,0.8,0.7,0.6,0.5,0.4
-  - SW 0.05,0.05,0.05,0.1,0.2,0.3,0.3,0.3,0.2,0.1,0.05,0.05
-  - BIGBEND 0.02,0.02,0.02,0.05,0.1,0.15,0.15,0.15,0.1,0.05,0.02,0.02
-  - PAN 0.05,0.05,0.05,0.1,0.3,0.4,0.5,0.5,0.4,0.2,0.05,0.05
-- Regulatory: none flagged.
 
 ### Sources
 - [smithvaniz2002] Smith-Vaniz WF. 2002. Carangidae. In: Carpenter KE (ed) The Living Marine Resources of the Western Central Atlantic, Vol 3. FAO, Rome. No URL. (agency; verified this round: no)
@@ -99,18 +164,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.4 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 | 0.1 |
 
 NE: peak none; shown 2/12 months; ECF: peak none; shown 4/12 months; SE: peak Jun, Jul, Aug; shown 7/12 months; KEYS: peak Jun, Jul, Aug; shown 9/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 2/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

@@ -1,0 +1,644 @@
+{
+ "id": "sailfish",
+ "title": "Sailfish: where, when and how",
+ "icon": "⛵",
+ "kind": "fish",
+ "summary": "The winter run along the southeast reef edge, the summer fish off northeast Florida and the fall run in the Panhandle, with kites, slow trolling and dredges",
+ "updated": "2026-12-23",
+ "sources": {
+  "sf_winter_sails": {
+   "title": "Sport Fishing: Winter sailfish tips from top captains (Dudas, Doll, Dana, Hunt) (grade C)",
+   "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "type": "magazine"
+  },
+  "mm_david_sails": {
+   "title": "Marlin Magazine: South Florida sailfish tactics (Capt. Jimmy David) (grade C)",
+   "url": "https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/",
+   "type": "magazine"
+  },
+  "orbesen2008": {
+   "title": "Orbesen ES, Hoolihan JP, Serafy JE, Snodgrass D, Peel EM, Prince ED. 2008. Transboundary movement of Atlantic istiophorid billfishes among international and U.S. waters inferred from mark-recapture studies. Marine Fisheries Review 70(1) (grade A)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf",
+   "type": "academic"
+  },
+  "noaa_observer_log": {
+   "title": "NOAA SEFSC Pelagic Observer Program, 1992-2005: 1,173 longline sets off Florida watched by trained observers (OBIS). Areas and months worked out in tools/billfish_2026_12 (grade A)",
+   "url": "https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf",
+   "type": "agency"
+  },
+  "fs_sail_north": {
+   "title": "Florida Sportsman: Sailfish North (St. Augustine to Ponce) (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-north/399804",
+   "type": "magazine"
+  },
+  "fs_out_panhandle": {
+   "title": "Florida Sportsman: Out of the Panhandle, Into the Fire (Dave Lear) (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "type": "magazine"
+  },
+  "tip:td_rounder1_stuart_winter_sails": {
+   "title": "Day of Snook Fishing........Stuart Florida (tip, grade B)",
+   "url": "https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/",
+   "type": "magazine"
+  },
+  "tip:wpbfc_tom_twyford_jan_sail_kites": {
+   "title": "Tight Lines 2013 (WPBFC club magazine, Vol 79 No 1) (tip, grade A)",
+   "url": "http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf",
+   "type": "magazine"
+  },
+  "mm_staug": {
+   "title": "Marlin Magazine: St. Augustine's offshore fishing (grade C)",
+   "url": "https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/",
+   "type": "magazine"
+  },
+  "ol_sail_coast": {
+   "title": "Outdoor Life: Sailfish coast, new hot spots (northeast Florida) (grade C)",
+   "url": "https://outdoorlife.com/sailfish-coast-new-hot-spots",
+   "type": "magazine"
+  },
+  "fs_canaveral_offshore": {
+   "title": "Florida Sportsman: Port Canaveral Offshore (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/east-central-offshore-action/397166",
+   "type": "magazine"
+  },
+  "tip:chris_cameron_fall_mahi_weeds": {
+   "title": "Capt. Chris Cameron (tip, grade A)",
+   "url": "https://coastalanglermag.com/?p=236045",
+   "type": "magazine"
+  },
+  "tip:jimbo_kite_season_bait": {
+   "title": "Capt. Jimbo Thomas (tip, grade A)",
+   "url": "https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810",
+   "type": "magazine"
+  },
+  "sws_spring_sails": {
+   "title": "Salt Water Sportsman: Spring sailfish off Miami (George Poveromo) (grade C)",
+   "url": "https://www.saltwatersportsman.com/?p=54631",
+   "type": "magazine"
+  },
+  "jolley1977": {
+   "title": "Jolley JW. 1977. The biology and fishery of Atlantic sailfish from southeast Florida. Florida Marine Research Publications 28 (about 1,300 fish, 778 stomachs) (grade A)",
+   "url": "https://core.ac.uk/download/11016907.pdf",
+   "type": "academic"
+  },
+  "tip:scott_fawcett_summer_sails": {
+   "title": "Capt. Scott Fawcett (tip, grade C)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605",
+   "type": "magazine"
+  },
+  "fs_fathom_sails": {
+   "title": "Florida Sportsman: 100-Fathom Sails (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/regions_so_sr_9702_fathom/401982",
+   "type": "magazine"
+  },
+  "sf_keys_sails": {
+   "title": "Sport Fishing: Keys sailfish (Capt. Ross Early) (grade C)",
+   "url": "https://www.sportfishingmag.com/?p=46607",
+   "type": "magazine"
+  },
+  "tip:joel_brandenburg_sailfish_kite_or_bump": {
+   "title": "Capt. Joel Brandenburg (tip, grade B)",
+   "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/",
+   "type": "magazine"
+  },
+  "lam2016": {
+   "title": "Lam CH, Galuardi B, Mendillo A, Chandler E, Lutcavage ME. 2016. Sailfish migrations connect productive coastal areas in the West Atlantic Ocean. Scientific Reports 6:38163 (UMass Dartmouth Large Pelagics Research Center). This is the paper the rules currently key as rooker2016_sailfish. (grade B)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5131301",
+   "type": "academic"
+  },
+  "richardson2009": {
+   "title": "Richardson DE, Cowen RK, Prince ED, Sponaugle S. 2009. Importance of the Straits of Florida spawning ground to Atlantic sailfish and blue marlin. Fisheries Oceanography 18(6):402-418 (grade A)",
+   "url": "https://doi.org/10.1111/j.1365-2419.2009.00520.x",
+   "type": "academic"
+  },
+  "tip:ray_markham_slow_troll_live": {
+   "title": "Capt. Ray Markham (tip, grade B)",
+   "url": "https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040",
+   "type": "magazine"
+  },
+  "lead_destin": {
+   "title": "Marlin Magazine. Destin offshore fishing (grade C)",
+   "url": "https://www.marlinmag.com/destin-offshore-fishing/",
+   "type": "magazine"
+  },
+  "luo2015": {
+   "title": "Luo et al. 2015. Ocean heat content reveals secrets of fish migrations. PLoS ONE (tagged billfish and tuna, and how much time each spent along water edges) (grade A)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617419",
+   "type": "academic"
+  },
+  "kerstetter2011": {
+   "title": "Kerstetter DW, Bayse SM, Fenton J, Graves JE. 2011. Sailfish habitat utilization and vertical movements in the southern Gulf of Mexico and Florida Straits. Marine and Coastal Fisheries 3(1):353-365 (grade A)",
+   "url": "https://doi.org/10.1080/19425120.2011.623990",
+   "type": "academic"
+  },
+  "tip:mark_lamb_sail_edge_search": {
+   "title": "Capt. Mark Lamb (tip, grade B)",
+   "url": "https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "type": "magazine"
+  },
+  "tip:jamie_connell_reefline_birds_slow_troll": {
+   "title": "Capt. Jamie Connell (tip, grade C)",
+   "url": "https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041",
+   "type": "magazine"
+  },
+  "tip:mark_lamb_sail_cold_front": {
+   "title": "Capt. Mark Lamb (tip, grade C)",
+   "url": "https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "type": "magazine"
+  },
+  "tip:mike_genoun_yt_kite_the_edge_in_100_200_ft_of_clean_blu": {
+   "title": "Capt. Mike Genoun (tip, grade B)",
+   "url": "https://www.youtube.com/watch?v=kGk1aOIFIck",
+   "type": "video"
+  },
+  "tip:george_poveromo_yt_why_kites_work_bait_splashes_leader_stay": {
+   "title": "George Poveromo (tip, grade B)",
+   "url": "https://www.youtube.com/watch?v=IoHg9IheqLk",
+   "type": "video"
+  },
+  "tip:mike_genoun_yt_12_15_ft_of_30_50_lb_fluoro_float_egg_si": {
+   "title": "Capt. Mike Genoun (tip, grade B)",
+   "url": "https://www.youtube.com/watch?v=kGk1aOIFIck",
+   "type": "video"
+  },
+  "tip:skip_dana_sail_kite_bait_order": {
+   "title": "Winter Sailfish Tips from Top Captains (tip, grade C)",
+   "url": "https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "type": "magazine"
+  },
+  "tip:scott_fawcett_sail_slow_troll": {
+   "title": "Capt. Scott Fawcett (tip, grade C)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605",
+   "type": "magazine"
+  },
+  "tip:scott_fawcett_sail_rig": {
+   "title": "Dawn of a New Season? Sailfish Alley in the Summer (tip, grade C)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605",
+   "type": "magazine"
+  },
+  "fs_sail_circle": {
+   "title": "Florida Sportsman: Trolling circle hooks for sailfish (Fritz Grell) (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793",
+   "type": "magazine"
+  },
+  "fs_sail_sight": {
+   "title": "Florida Sportsman: Rig up to sight-fish sailfish (grade C)",
+   "url": "https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342",
+   "type": "magazine"
+  },
+  "andrzejaczek2024": {
+   "title": "Andrzejaczek S et al. 2024. Lunar cycle effects on pelagic predators and fisheries: tuna, billfish, sharks and rays (review) (grade B)",
+   "url": "https://billfish.org/wp-content/uploads/2025/01/Andrzejaczek-2024-Lunar-cycle-effects-on-pelagic-predators-and-fisheries-insights-into-tuna-billfish-sharks-and-rays.pdf",
+   "type": "academic"
+  },
+  "marrari2023": {
+   "title": "Marrari M et al. 2023. Sailfish and water temperature off Pacific Costa Rica. Frontiers in Marine Science (grade B)",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2023.1088006/full",
+   "type": "academic"
+  },
+  "noaa_hms_release": {
+   "title": "NOAA Fisheries: Careful catch and release brochure for tunas, sharks and billfish (grade B)",
+   "url": "https://www.fisheries.noaa.gov/s3//2021-04/cc_brochure_web_042021.pdf",
+   "type": "agency"
+  },
+  "tip:johnnyjigstv_yt_revive_sailfish_in_the_water_wear_gloves": {
+   "title": "JohnnyJigsTV (tip, grade B)",
+   "url": "https://www.youtube.com/watch?v=SexMn-upHwA",
+   "type": "video"
+  }
+ },
+ "sections": [
+  {
+   "id": "short",
+   "title": "The short version",
+   "short": "Short version",
+   "blocks": [
+    {
+     "list": [
+      "**Where:** the edge where the reef drops off and blue water meets green, in about 90 to 250 ft.",
+      "**When:** November to April off southeast and east-central Florida and the Keys. June to December off northeast Florida. Spring to October in the Panhandle.",
+      "**How:** live bait on a kite or slow-trolled, or ballyhoo behind a dredge. Always circle hooks with bait.",
+      "**Look for:** birds, bait spraying on top, a color change, and current running along the edge."
+     ],
+     "src": [
+      "sf_winter_sails",
+      "mm_david_sails",
+      "orbesen2008",
+      "noaa_observer_log",
+      "fs_sail_north",
+      "fs_out_panhandle"
+     ]
+    },
+    {
+     "p": "**New to this?** Start in January off Stuart, Palm Beach or Miami. The edge is only a few miles out and the bite is the best known in the state.",
+     "src": [
+      "tip:td_rounder1_stuart_winter_sails",
+      "tip:wpbfc_tom_twyford_jan_sail_kites"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where",
+   "title": "Where and when, by area",
+   "short": "Where and when",
+   "blocks": [
+    {
+     "pick": {
+      "key": "region",
+      "label": "Your area",
+      "options": [
+       {
+        "id": "NE",
+        "label": "Northeast (Jacksonville, St. Augustine)",
+        "blocks": [
+         {
+          "p": "**June to December.** Captains work the ledge in 100 to 300 ft, about 50 miles off St. Augustine. In fall some come within 25 miles. It used to be a summer fishery, but a 2014 article says fall and December are now good too.",
+          "src": [
+           "fs_sail_north",
+           "mm_staug",
+           "ol_sail_coast"
+          ]
+         },
+         {
+          "p": "Longline boats watched by NOAA observers had sailfish on **67% of sets from June to August**, 14% in fall and none of 12 in December. Those boats set farther out than most anglers go, so they do not settle the winter question.",
+          "src": [
+           "noaa_observer_log"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ECF",
+        "label": "East-central (Daytona to Stuart)",
+        "blocks": [
+         {
+          "p": "**November to April is the main run.** Reports in April and May have them in 90 to 280 ft off Canaveral.",
+          "src": [
+           "orbesen2008",
+           "fs_canaveral_offshore"
+          ]
+         },
+         {
+          "p": "Do not write off summer. Observed longline boats had them on 56% of sets from June to August. A captain also catches them in early fall while trolling weed lines in 250 to 300 ft.",
+          "src": [
+           "noaa_observer_log",
+           "tip:chris_cameron_fall_mahi_weeds"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SE",
+        "label": "Southeast (Stuart to Miami)",
+        "blocks": [
+         {
+          "p": "**The best sailfishing in the state, November to April.** Most Miami fish come from 90 to 180 ft. A captain says April and May can be as good as winter.",
+          "src": [
+           "sf_winter_sails",
+           "mm_david_sails",
+           "tip:jimbo_kite_season_bait"
+          ]
+         },
+         {
+          "p": "From March to May look for a north-running current and 50 to 70 lb fish in 100 to 200 ft.",
+          "src": [
+           "sws_spring_sails"
+          ]
+         },
+         {
+          "p": "In summer they spawn close to shore. A captain gets a good bite about 6 miles out on calm July and August days off Martin County.",
+          "src": [
+           "jolley1977",
+           "tip:scott_fawcett_summer_sails",
+           "noaa_observer_log"
+          ]
+         },
+         {
+          "p": "Do not stop at the reef edge every time. One tournament was won in 600 to 700 ft.",
+          "src": [
+           "fs_fathom_sails"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "KEYS",
+        "label": "Keys",
+        "blocks": [
+         {
+          "p": "**November to January, and into spring.** When a hard current runs in about 120 ft, fish cruise the reef in less than 30 ft and you can cast to them. A captain looks anywhere from 25 to 225 ft.",
+          "src": [
+           "sf_keys_sails",
+           "tip:joel_brandenburg_sailfish_kite_or_bump"
+          ]
+         },
+         {
+          "p": "July and August bring a second group: tagged fish gathered here, and they spawn along the current.",
+          "src": [
+           "lam2016",
+           "richardson2009"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "SW",
+        "label": "Southwest (Tampa Bay to Naples)",
+        "blocks": [
+         {
+          "p": "**A few, far out, April to September.** Observed longline boats had them on 22% of sets in spring and 14% in summer. It is a bonus fish here, not a trip to plan around.",
+          "src": [
+           "noaa_observer_log",
+           "lam2016",
+           "tip:ray_markham_slow_troll_live"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "BIGBEND",
+        "label": "Big Bend",
+        "blocks": [
+         {
+          "p": "**No good source found.** The water here is shallow a long way out. The map leaves sailfish off."
+         }
+        ]
+       },
+       {
+        "id": "PAN",
+        "label": "Panhandle (Destin, Pensacola)",
+        "blocks": [
+         {
+          "p": "**April to October.** Tagged fish gathered here from April to June. In late summer and fall they come close to the beach, and a captain there had steady sailfish from mid-September to mid-October.",
+          "src": [
+           "lam2016",
+           "fs_out_panhandle",
+           "lead_destin"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Why they are there",
+   "short": "Why",
+   "blocks": [
+    {
+     "p": "**Food piles up on edges.** The Florida Current presses against the reef and holds bait there. All 8 sailfish in one tagging study spent over 60% of their time at temperature breaks and eddy edges. About 85% of southeast Florida stomachs with food in them had fish, small tunas and mackerels most of all. Squid came next, then flyingfish, jacks, needlefish and herrings.",
+     "src": [
+      "richardson2009",
+      "luo2015",
+      "jolley1977"
+     ]
+    },
+    {
+     "p": "**They want warm water near the top.** Tagged fish were mostly in 77 to 84°F, with only 5% of readings below 75°F. They spent about 75% of their time in the upper 66 ft.",
+     "src": [
+      "lam2016",
+      "kerstetter2011"
+     ]
+    },
+    {
+     "p": "**In summer they spawn.** Off southeast Florida that runs from late May to early September, with the peak in the Straits in mid-July.",
+     "src": [
+      "jolley1977",
+      "richardson2009"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "What to look for",
+   "short": "Look for",
+   "blocks": [
+    {
+     "list": [
+      "A clean edge where powder blue meets green. Captains start there and work across it.",
+      "Bait on top: spraying ballyhoo, flyingfish, cigar minnow schools.",
+      "Frigate birds.",
+      "A north or northeast current along the edge. The fish swim into it, so get ahead of the ones you see."
+     ],
+     "src": [
+      "mm_david_sails",
+      "tip:mark_lamb_sail_edge_search",
+      "tip:jamie_connell_reefline_birds_slow_troll",
+      "fs_sail_north",
+      "sf_keys_sails",
+      "sws_spring_sails"
+     ]
+    },
+    {
+     "tip": "Two things captains say: fish the northwest wind days of a cold front, and leave green water, which mostly gives kingfish and bonito. Not everyone agrees on that: another captain still gets good bites in green water.",
+     "src": [
+      "tip:mark_lamb_sail_cold_front",
+      "tip:mike_genoun_yt_kite_the_edge_in_100_200_ft_of_clean_blu",
+      "mm_david_sails"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How to catch them",
+   "short": "How",
+   "blocks": [
+    {
+     "h": "Live bait on a kite"
+    },
+    {
+     "steps": [
+      "Set up on the edge in 100 to 200 ft of clean blue water.",
+      "Bridle a goggle-eye, herring or sardine to a 5/0 to 7/0 circle hook on 12 to 15 ft of 30 to 50 lb fluorocarbon, with 20 lb main line.",
+      "Keep each bait splashing right at the surface. Biggest baits go on the far clips.",
+      "On a bite, let the fish eat, then reel until the line comes tight. Do not jerk a circle hook."
+     ],
+     "src": [
+      "sf_winter_sails",
+      "tip:george_poveromo_yt_why_kites_work_bait_splashes_leader_stay",
+      "tip:mike_genoun_yt_12_15_ft_of_30_50_lb_fluoro_float_egg_si",
+      "tip:skip_dana_sail_kite_bait_order"
+     ]
+    },
+    {
+     "rigs": [
+      "kite_bait",
+      "keys-kite-sailfish-giliberti"
+     ]
+    },
+    {
+     "guide": {
+      "id": "kite-fishing",
+      "label": "Kite fishing guide"
+     }
+    },
+    {
+     "h": "Slow-troll live bait"
+    },
+    {
+     "p": "Good on calm days when a kite will not fly. A captain runs one engine, crosses the current at an angle, and stops about every quarter mile to let the baits swim. He uses 40 lb leader and 6/0 circle hooks.",
+     "src": [
+      "tip:scott_fawcett_sail_slow_troll",
+      "tip:scott_fawcett_sail_rig"
+     ]
+    },
+    {
+     "h": "Troll ballyhoo behind a dredge"
+    },
+    {
+     "p": "Covers water, so it suits northeast Florida's long ledge. Pull a dredge, a few rigger baits and two flatlines at about 5 knots (captains run 3 to 7). On a bite, drop back with light drag, then come tight.",
+     "src": [
+      "fs_sail_circle",
+      "fs_sail_north"
+     ]
+    },
+    {
+     "rigs": [
+      "ballyhoo_circle",
+      "dredge"
+     ]
+    },
+    {
+     "h": "Cast to one you can see"
+    },
+    {
+     "p": "In the Keys, keep a spinning rod ready with a live ballyhoo. Put the bait in front of the fish, not on it.",
+     "src": [
+      "sf_keys_sails",
+      "fs_sail_sight"
+     ]
+    },
+    {
+     "rigs": [
+      "pitch_spin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bigger",
+   "title": "Bigger ones",
+   "short": "Bigger",
+   "blocks": [
+    {
+     "list": [
+      "**Big ones are females.** Past about 50 lb there were almost 8 females for every male off southeast Florida.",
+      "**Spring is heavier.** Off Miami, March to May brings 50 to 70 lb fish.",
+      "No study we found says a certain depth or bait picks out the bigger ones."
+     ],
+     "src": [
+      "jolley1977",
+      "sws_spring_sails"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "What the science says, and what we tested",
+   "short": "Science",
+   "blocks": [
+    {
+     "p": "We checked the app against **1,173 longline sets** off Florida that NOAA observers watched from 1992 to 2005. Sailfish were on 258 of them.",
+     "src": [
+      "noaa_observer_log"
+     ]
+    },
+    {
+     "table": {
+      "head": [
+       "Question",
+       "What the sets showed"
+      ],
+      "rows": [
+       [
+        "Bottom depth",
+        "Shallower is better. On the Atlantic side: 42% of sets in 300-600 ft (only 26 sets), 39% in 600-1,000 ft, 24% in 2,500-4,000 ft"
+       ],
+       [
+        "Season",
+        "Late spring and summer offshore were stronger than we had them, so we raised them. Off southeast Florida that was mostly May and June"
+       ],
+       [
+        "Temperature breaks",
+        "Only a weak link. The satellite data for those years is coarse, so a real one could be missed"
+       ],
+       [
+        "Strong current",
+        "No help on the Atlantic side. In the Gulf they were caught less in strong current"
+       ]
+      ]
+     },
+     "src": [
+      "noaa_observer_log"
+     ]
+    },
+    {
+     "p": "**Moon:** in a review of many studies, the most common result for billfish catch was no effect.",
+     "src": [
+      "andrzejaczek2024"
+     ]
+    },
+    {
+     "h": "Does research from other places apply here?"
+    },
+    {
+     "p": "Sailfish tagged off Mexico swim in the same current system as ours, in water as warm as ours, and some swam past Florida, so we use them. In Pacific Costa Rica crews raised more sailfish when the water was warmer, 78 to 86°F by month. The temperature matches our summer, but it is a different ocean and a different group of fish, so nothing in the score rests on it.",
+     "src": [
+      "lam2016",
+      "marrari2023"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sure",
+   "title": "How sure we are, and what is missing",
+   "short": "How sure",
+   "blocks": [
+    {
+     "list": [
+      "**Solid:** water temperature, food, spawning, the winter run.",
+      "**Fair:** the depth of the edge. It rests on captains plus longline sets, and those start at 300 ft.",
+      "**Thin:** the Gulf. Few studies and few reports.",
+      "**Not known:** what water color they like, whether tide matters, and anything for the Big Bend."
+     ]
+    },
+    {
+     "p": "How the grades work: A and B are mostly studies, surveys and agency pages. C is mostly magazines. Captain tips are graded by how well they check out. Anything under C is not used here."
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "title": "Let it go, and the rules",
+   "short": "Release and rules",
+   "blocks": [
+    {
+     "steps": [
+      "Leave it in the water.",
+      "Wear gloves to hold the bill.",
+      "Cut the leader close to the hook if it will not come out easily.",
+      "Idle ahead for at least 5 minutes with the fish beside the boat, so water runs over its gills."
+     ],
+     "src": [
+      "noaa_hms_release",
+      "tip:johnnyjigstv_yt_revive_sailfish_in_the_water_wear_gloves"
+     ]
+    },
+    {
+     "fwc": "Sailfish are a federal highly migratory species. You need a NOAA permit to fish for them from your own boat.",
+     "rules": [
+      "sailfish"
+     ]
+    }
+   ]
+  }
+ ]
+}

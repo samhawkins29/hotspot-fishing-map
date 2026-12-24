@@ -2,6 +2,96 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Young ones live in mangroves near oyster bars. Grown ones hold their own spot by a wreck, ledge or cave. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/) B)
+- Wrecks, bridges and caves. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and ledges; spots near mapped structure score higher. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
+
+### Depth
+
+- The app: best in 5-150 ft, found in 0-250 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [Ellis 2023](https://doi.org/10.3390/fishes8080398) A; [FWC](https://www.myfwc.com/Goliath) A)
+
+### Water temperature
+
+- Hard cold snaps and red tide kill them. No exact temperature is known. ([FWC](https://www.myfwc.com/Goliath) A)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Aug-Oct. SE, SW: Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A)
+- Jul-Sep. NE, ECF: Many leave now for spawning wrecks near Jupiter and come back later. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+- Nov-Jun. NE, ECF: Staying put. More than 9 in 10 tag signals came from the same place. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+- **Still missing:** NE Oct; ECF Oct; SE Nov-Jul; KEYS all year; SW Nov-Jul; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Aug-Oct. High-relief rocky reefs, wrecks and towers at about 50-165 ft off Palm Beach-Martin (Jupiter) and Lee County, at night around the Aug-Oct new moons; east-coast fish migrate in from as far as southern Georgia. No spawning sites known on the Keys reef tract. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
+
+## What it's looking for
+
+### Food
+
+- Lobster and crabs first, then slow fish. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+- Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Tall wrecks, towers, bridges and high ledges. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Not a target: see it and let it be. Protected.
+
+### Bait and lures
+
+- Not a target: see it and let it be. Protected.
+
+### How to fish it
+
+- Not a target: see it and let it be. Protected.
+
+### Best light, tide and moon
+
+- Not a target: see it and let it be. Protected.
+
+### Bigger fish
+
+- Not a target: see it and let it be. Protected.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Tip: Goliath trips are catch and release. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-caught-a-monster-grouper-that-weighed-more-than-the-boat/) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/goliath/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/goliath_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -26,7 +116,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **SE:** main Atlantic aggregation area near Jupiter. Fish migrate south from as far as Cumberland Sound (GA line), Ponce Inlet and Cape Canaveral, more than 250 mi (400 km) a year and up to about 27 mi (44 km) a day [ellis2023].
 - **SW:** Lee County spawning sites [koenig2017]; the core juvenile area is the Ten Thousand Islands [fwc_goliath].
 - **KEYS:** no spawning sites on the Keys reef tract [koenig2017], and no tagged fish moved into the Keys or the Gulf [ellis2023].
@@ -43,7 +133,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Expect goliath on high-relief wrecks off SE and SW Florida, especially in late summer [koenig2017]. Without a permit, release them immediately. Don't target spawning sites.
-
 
 ### Sources
 - [koenig2017] Koenig CC, Bueno LS, Coleman FC, et al. 2017. Diel, lunar, and seasonal spawning patterns of the Atlantic goliath grouper off Florida. Bull Mar Sci 93(2):391-406. https://doi.org/10.5343/bms.2016.1013 (peer_reviewed; verified this round: yes)
@@ -75,7 +164,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Goliath grouper rig (release), Sliding-sinker grouper rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -98,25 +187,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 10/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Mostly crabs and other slow bottom animals, and fish. ([FWC](https://www.myfwc.com/Goliath) A)
-- **What to look for:**
-  - Tall wrecks, towers, bridges and high ledges. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A; [FWC](https://www.myfwc.com/Goliath) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Aug, Sep, Oct: SE, SW: Spawning groups on high wrecks and reefs, about 50-165 ft, at night near the new moon. Leave them alone. ([Koenig 2017](https://doi.org/10.5343/bms.2016.1013) A)
-  - Jul, Aug, Sep: NE, ECF: Many leave now for spawning wrecks near Jupiter and come back later. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
-  - Jan, Feb, Mar, Apr, May, Jun, Nov, Dec: NE, ECF: Staying put. More than 9 in 10 tag signals came from the same place. ([Ellis 2023](https://doi.org/10.3390/fishes8080398) A)
-- **Water temperature:**
-  - Hard cold snaps and red tide kill them. No exact temperature is known. ([FWC](https://www.myfwc.com/Goliath) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
 
