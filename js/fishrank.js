@@ -10,32 +10,19 @@
 //   onShow -> put the fish and the spot on the map (js/ramps.js showTrip)
 //
 // Scoring: rank() in js/hotspot-worker.js and js/fishrank-engine.js. See docs/SCORING.md.
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet, pickInlet, nearestInlet, shortInlet as short } from './inlets.js';
 import { orderFish, watersOf, anglerOdds, SIDE_FISH } from './fishrank-engine.js';
 import { seasonPillHTML } from './hotspots.js';
 import { placeName } from './ramps.js';
-import { distanceNM } from './geo.js';
+import { whyFirst } from './close-calls.js';
 
-const FROM_KEY = 'hotspot.fishrank.from.v1';
 const FIRST = 8; // fish shown before "Show more"
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KINDS = [['all', 'All'], ['offshore_pelagic', 'Offshore'], ['reef_bottom', 'Reef / bottom'], ['coastal_pelagic', 'Nearshore'], ['inshore', 'Inshore']];
-const short = (it) => it.name.replace(/\s*\(.*\)$/, '');
 
 // how often boats after each fish caught one (tools/angler_odds_2026_12); the list works without it
 let oddsJob = null;
 const loadOdds = () => (oddsJob ||= fetch('data/angler-odds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { oddsJob = null; return null; }));
-
-/** The inlet picked in "Leaving from", or null for the nearest one. Top spots measures its runs from here too. */
-export function pickedInlet() {
-  try { return INLETS.find((i) => i.id === localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
-}
-
-export function nearestInlet(lat, lon) {
-  let best = INLETS[0], bd = Infinity;
-  for (const it of INLETS) { const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
-  return best;
-}
 
 export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imageLine = () => '', onShow, onFrom = () => {} }) {
   let from = pickedInlet()?.id || ''; // '' = nearest to the map
@@ -51,15 +38,16 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   const near = () => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); };
   const inlet = () => INLETS.find((i) => i.id === from) || near();
 
-  function row(r, n) {
+  function row(r, n, next) {
     const hs = hotspots();
+    const why = next && whyFirst({ ...r, pct: r.odds?.pct }, { ...next, pct: next.odds?.pct });
     const runTxt = r.run < 1 ? 'right by the inlet' : `${Math.round(r.run)} nm run`;
     return `<li><button type="button" class="fk-row" data-fish="${esc(r.id)}"><b class="rp-rank">${n}</b>
       <span class="fk-main"><b>${esc(hs.speciesName(r.id).replace(/\s*\(.*\)$/, ''))}</b> ${seasonPillHTML(r.season, hs.peakOf(r.id, r.lon, r.lat))}
-      ${result.keep.get(r.id) === 'check' ? '<span class="fk-check">⚠ Special rules: check FWC and NOAA before you keep one</span>' : ''}<small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small>${r.odds ? `<small class="fk-odds">Boats after them caught one on <b>${r.odds.pct}%</b> of trips</small>` : ''}</span>
+      ${result.keep.get(r.id) === 'check' ? '<span class="fk-check">⚠ Special rules: check FWC and NOAA before you keep one</span>' : ''}<small>${esc(runTxt)}${r.run < 1 ? '' : `, ${esc(placeName(r))}`}</small>${r.odds ? `<small class="fk-odds">Boats after them caught one on <b>${r.odds.pct}%</b> of trips</small>` : ''}${why ? `<small class="ts-why">Ahead of the next one: ${esc(why)}</small>` : ''}</span>
       <span class="fk-score">${r.score}<small>/100</small></span></button></li>`;
   }
-  const list = (rows, start = 1) => `<ol class="fk-list" start="${start}">${rows.map((r, i) => row(r, start + i)).join('')}</ol>`;
+  const list = (rows, start = 1) => `<ol class="fk-list" start="${start}">${rows.map((r, i) => row(r, start + i, rows[i + 1])).join('')}</ol>`;
   const fold = (title, note, rows) => (rows.length
     ? `<details class="rp-more"><summary>${esc(title)} (${rows.length})</summary><p class="small muted">${esc(note)}</p>${list(rows)}</details>` : '');
 
@@ -88,16 +76,30 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
-      <help-note class="small muted vw-intro">Best bets first, from the season and today's water. Fish that boats really catch more often go first, and close calls go to the shorter run.</help-note>
+      <help-note class="small muted vw-intro">Best bets first, from the season and today's water. When fish score within 3 points, the one boats really catch more often goes first, or the shorter run.</help-note>
       <label class="fk-from"><span>Leaving from</span><select data-fk-from>
         <option value="">Nearest: ${esc(short(auto))}</option>
         ${INLETS.map((i) => `<option value="${esc(i.id)}"${from === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
       </select></label>
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
-      <help-note class="small muted rp-foot">Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. Where today's water is good (60 or more), fish with a number are put in order by it. No number means too few trips to say. Runs are rough distances by water.</help-note>
+      <help-note class="small muted rp-foot">Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. Numbers settle only close calls (scores within 3 points). No number means too few trips to say. Runs are rough distances by water.</help-note>
       <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Tools &gt; Today. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = scroll;
+  }
+
+  /** Every fish from an inlet: { rows, keep: fish id -> 'closed' | 'check' | 'open' }. */
+  async function rankFrom(start, month) {
+    const hs = hotspots();
+    if (!hs) throw new Error('hot spots not loaded');
+    const [rows, odds] = await Promise.all([hs.rankFish(start.exit || start, month), loadOdds(), ready]);
+    for (const r of rows) r.odds = anglerOdds(odds, r.region, r.id, month);
+    return { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, w.region, w.inState)]; })) };
+  }
+  /** The best open fish from an inlet with good water (60 or more), for Best ramp when the picked fish is slow there. */
+  async function goodFrom(start, month, n = 5) {
+    const { rows, keep: k } = await rankFrom(start, month);
+    return orderFish(rows.filter((r) => r.score >= 60 && !SIDE_FISH.has(r.id)), (id) => k.get(id) !== 'open').open.slice(0, n);
   }
 
   async function run() {
@@ -105,12 +107,9 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
     busy = true; err = ''; render();
     const start = inlet(), month = new Date().getMonth() + 1; // always today, whatever month the map shows
     try {
-      const hs = hotspots();
-      if (!hs) throw new Error('hot spots not loaded');
-      const [rows, odds] = await Promise.all([hs.rankFish(start.exit || start, month), loadOdds(), ready]);
+      const res = await rankFrom(start, month);
       if (my !== seq) return;
-      for (const r of rows) r.odds = anglerOdds(odds, r.region, r.id, month);
-      result = { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, w.region, w.inState)]; })) };
+      result = res;
     } catch (e) {
       if (my !== seq) return;
       console.warn('fish ranking', e);
@@ -133,13 +132,13 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
   sheet.addEventListener('change', (e) => {
     if (!e.target.matches('[data-fk-from]')) return;
     from = e.target.value;
-    try { localStorage.setItem(FROM_KEY, from); } catch { /* storage blocked */ }
+    pickInlet(from);
     more = false;
     onFrom();
     run();
   });
 
-  function open() { more = false; sheet.scrollTop = 0; sheet.hidden = false; run(); }
+  function open() { from = pickedInlet()?.id || ''; more = false; sheet.scrollTop = 0; sheet.hidden = false; run(); }
   function close() { sheet.hidden = true; }
-  return { open, close, get result() { return result; } };
+  return { open, close, goodFrom, get result() { return result; } };
 }

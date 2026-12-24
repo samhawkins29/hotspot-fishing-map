@@ -28,13 +28,13 @@ import { initCatchLog } from './catchlog.js';
 import { conditionsFor, distNM, buoyTempHTML } from './conditions.js';
 import { initViews, PRESET_VIEWS } from './views.js';
 import { initRail } from './rail.js';
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet } from './inlets.js';
 import { mountThemeSwitch, getTheme, startAutoNight } from './theme.js';
 import { themeMap } from './map-theme.js';
 import { hydrateIcons } from './icons.js';
 import { mountNotesSwitch } from './notes.js'; // the "!" notes and their switch
 import { initRamps } from './ramps.js';
-import { initFishRank, pickedInlet } from './fishrank.js';
+import { initFishRank } from './fishrank.js';
 import { initTideTable } from './tidetable.js';
 import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
@@ -1022,6 +1022,8 @@ const ramps = initRamps({
     syncQuick();
     rampUndo = { before, after: viewState() };
   },
+  onFrom: () => topSpots?.startChanged(),
+  goodFrom: (inlet, month) => fishRank.goodFrom(inlet, month),
   // Clear on the ramp banner takes the ramp pick off the map and puts the fish back the way they were
   async onClear() {
     const u = rampUndo;
@@ -1505,9 +1507,11 @@ $('#btn-follow').addEventListener('click', () => {
 });
 map.on('dragstart', () => { if (follow) { follow = false; $('#btn-follow').setAttribute('aria-pressed', 'false'); syncQuick(); } });
 
+let startFix = false; // GPS was just turned on: the next fix is the first
 function startGPS() {
   if (!('geolocation' in navigator)) { $('#gps-readout').textContent = 'No GPS on this device'; return; }
   $('#gps-readout').textContent = 'Finding GPS…';
+  startFix = true;
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
@@ -1516,6 +1520,7 @@ function startGPS() {
 function stopGPS() {
   if (watchId !== null) navigator.geolocation.clearWatch(watchId);
   watchId = null;
+  topSpots?.startChanged(); // runs from your inlet again
   $('#btn-gps').setAttribute('aria-pressed', 'false');
   $('#gps-readout').textContent = 'GPS off · tap to start';
   map.getSource('me')?.setData(emptyFC);
@@ -1548,7 +1553,10 @@ function onFix(pos) {
   if (hdg !== null) lastHeading = hdg;
   const showHdg = kn !== null && kn >= 0.8 ? lastHeading : null;
   if (!lastFix || moved || (now - lastFix.t) > 30000) lastFix = { lon, lat, t: now };
+  const first = !myPosition || startFix;
+  startFix = false;
   myPosition = { lon, lat, acc: accuracy, t: now };
+  if (first) topSpots?.startChanged(); // runs from where you are
 
   const props = showHdg !== null ? { heading: showHdg } : {};
   map.getSource('me')?.setData({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: [lon, lat] } });

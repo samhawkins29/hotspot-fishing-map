@@ -2,7 +2,7 @@
 //
 // Idea: the hot spot engine scores every 0.01-degree cell in Florida for the fish this month (today's
 // water temp, color, breaks, depth, structure, season by region). Each ramp is then worth
-//     the closest spot BY WATER within 5 points of the best water (js/close-calls.js),
+//     the closest spot BY WATER within 3 points of the best water (js/close-calls.js),
 //     with a little credit for a better ramp and a washdown.
 // Ramps that reach that water come first, shortest run first; then ramps whose best is 6 to 10 points lower, and so on.
 // How far counts as in reach depends on the kind of fish. See docs/RAMPS.md for every number and why.

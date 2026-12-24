@@ -465,7 +465,7 @@ function runField(msg) {
 }
 
 // Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
-// and closed areas as the map: the shortest run to a spot within 5 points of the best in reach
+// and closed areas as the map: the shortest run to a spot within 3 points of the best in reach
 // (js/close-calls.js). Only fish that make the map's cut (minScore) come back.
 function rank(msg) {
   const t0 = performance.now();

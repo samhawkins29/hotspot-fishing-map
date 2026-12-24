@@ -256,6 +256,7 @@ body.tap-beside #info-sheet {
   color: var(--text); background: var(--surface); border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); }
 .fk-main { flex: 1; min-width: 0; }
 .fk-main small { display: block; color: var(--text-2); }
+.fk-main .ts-why { font-size: .85rem; }
 .fk-check { display: block; font-size: .85rem; font-weight: var(--weight-strong); color: var(--warn-fg); }
 .fk-score { flex: none; font-weight: 700; font-size: 1.2rem; }
 .fk-score small { font-size: .8rem; font-weight: var(--weight-body); color: var(--text-2); }

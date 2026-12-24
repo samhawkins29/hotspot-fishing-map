@@ -4,6 +4,7 @@
 // Run: node dev/ramps-check.mjs [--sat DIR] [--month 12] [--species wahoo,cobia,...] [--near 30.4,-81.4]
 //   --sat DIR  folder with manifest.json + .bin files from data/sat/ (live water temp/color); without it
 //              the satellite terms are dropped (same as the app with no data yet)
+import { CLOSE } from '../js/close-calls.js';
 import { readFileSync } from 'node:fs';
 import { GRID, compileRules, packStructures } from '../js/hotspot-engine.js';
 import { decodeSea, rankRamps, pickDistinct, GROUP_PARAMS, distNM } from '../js/ramps-engine.js';
@@ -79,13 +80,14 @@ for (const id of want) {
     const ms = Math.round(performance.now() - t0);
     const picks = pickDistinct(r.list, 3);
     console.log(`\n${sp.common} (${sp.group}) ${scope === 'state' ? 'whole state' : 'near ' + near.join(',')}: best water ${r.top ? `${r.top.score} at ${r.top.lat.toFixed(2)},${r.top.lon.toFixed(2)}` : 'none'}  [${ms} ms, ${r.list.length} ramps reach good water]`);
-    if (r.list.length && !(r.list[0].group === 0)) fail('first pick is not within 5 points of the best in reach');
+    if (scope === 'near' && r.list.some((c) => distNM(near[0], near[1], c.ramp.lat, c.ramp.lon) > 50)) fail('a ramp far from the start was offered');
+    if (r.list.length && !(r.list[0].group === 0)) fail('first pick is not within 3 points of the best in reach');
     if (r.best[0]) { const c = r.best[0]; console.log(`  best-water ramp: ${c.ramp.name} (${c.ramp.county}) fish ${c.score} run ${c.run.toFixed(1)} nm ${c.via === 'exit' ? 'via ' + (inletNear(c.exitAt) || 'open water') : '(close by)'}  floor ${r.minSpot}`); }
     for (const c of picks) {
       const R = c.ramp;
       console.log(`  ${String(c.group).padStart(3)}  ${R.name.slice(0, 48).padEnd(48)} ${R.county.padEnd(12)} fish ${c.score} run ${c.run.toFixed(1)} nm ${c.via === 'exit' ? 'via ' + (inletNear(c.exitAt) || 'open water') : '(close by)'}  q${R.q}${c.wash ? ' WASH' : ''}`);
       const P = GROUP_PARAMS[sp.group];
-      if (r.bestReach - c.score > 5 * (c.group + 1)) fail(`${R.name}: ${c.score} is not in group ${c.group} of ${r.bestReach}`);
+      if (r.bestReach - c.score > CLOSE * (c.group + 1)) fail(`${R.name}: ${c.score} is not in group ${c.group} of ${r.bestReach}`);
       if (c.run > P.maxRun + 1e-6) fail(`${R.name}: run ${c.run} > ${P.maxRun}`);
       if (R.closed) fail(`${R.name}: closed ramp picked`);
       if (R.small && !P.allowSmall) fail(`${R.name}: small-boat ramp picked for ${sp.group}`);

@@ -9,6 +9,11 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
 
 ## How a ramp is picked
 
+**Where it looks** (since 2026-12-24): ramps within 50 nm of the inlet in "Leaving from", the nearest to the map unless you pick one.
+**All of Florida** is a button that lasts until the app closes. It used to be the default, and in December it sent 39 of 75 fish to
+southeast Florida, where deep water is close to shore and runs are short, whatever inlet people had in mind. When the best score near
+your inlet is under 60, the sheet says the fish is slow there and lists what is good from that inlet now.
+
 1. **Best water now.** The hot spot engine scores every 0.01° cell in Florida for the fish this month with today's
    satellite water temp, color and breaks, depth, reefs and the season by region (same scores as the map).
 2. **Distance by water from each ramp.** Built once by `tools/build_ramps.py`: the NOAA chart water outline
@@ -18,7 +23,7 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
      one per sensible way out. In the app one distance search runs across open water from all good spots at once,
      so a ramp's best spot is min over exits of (ramp to exit + exit to spot).
 3. **Best water first, close calls to the shorter run** (since 2026-12-24, see [SCORING.md](SCORING.md#close-calls)). Ramps that reach
-   water within 5 points of the best in reach come first, then the next 5 points. Inside a group the shortest run wins. A washdown or a
+   water within 3 points of the best in reach come first, then the next 3 points. Inside a group the shortest run wins. A washdown or a
    better ramp counts as some miles off the run, never as better water.
 
 | Kind of fish | What 1 point of ramp quality is worth | Farthest run | Small-boat ramps |

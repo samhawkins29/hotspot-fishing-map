@@ -9,7 +9,7 @@ ask the owner first.
 Settings says it: "More fish, less time. We use real data to put you on your best shot, fast." (wording still a draft). In practice:
 
 - Judge a feature or a ranking by it: does it get someone on fish sooner? Check rankings against real catches where they exist.
-- A longer run has to buy something: spots within 5 points of each other go by the shorter run ([SCORING.md](SCORING.md#close-calls)).
+- A longer run has to buy something: spots within 3 points of each other go by the shorter run ([SCORING.md](SCORING.md#close-calls)).
 - It is about time and fish, not fuel. Don't ask for fuel prices, burn or boat numbers.
 
 Help people catch fish and learn why fish are where they are, all over Florida: offshore, reef, nearshore and inshore.

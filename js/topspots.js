@@ -1,7 +1,7 @@
 // Top spots: when a fish is picked, outline the best-scoring zones and list the
 // top few on screen so you don't have to tap around to find them.
 //
-// Close calls go to the shorter run: spots within 5 points of each other are listed nearest first (js/close-calls.js).
+// Close calls go to the shorter run: spots within 3 points of each other are listed nearest first (js/close-calls.js).
 // The highest score is always in the list too. The run is by water from your position when GPS is on, else from the
 // inlet picked in Fish to target now, else from the nearest inlet to each spot.
 //
@@ -10,7 +10,7 @@
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS } from './inlets.js';
-import { byCloseCall, CLOSE } from './close-calls.js';
+import { byCloseCall, CLOSE, whyFirst } from './close-calls.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 import { distanceNM, bearingDeg, viewBoxOf, viewMoved } from './geo.js';
 
@@ -71,26 +71,26 @@ export function initTopSpots(map, opts) {
   // Runs by water: { starts: [{ name, lat, lon, start }], D: nm per cell, from: which start }. The whole-coast one is
   // worked out once; yours is redone when the list is made again after you have moved.
   const EVERY = INLETS.map(atInlet);
-  let coast = null, mine = null, runSeq = 0;
+  let coast = null, mine = [], runSeq = 0; // mine: from GPS, then from the picked inlet
   const near = (a, b) => a && b && distanceNM(a, b) < 0.5;
   const field = async (starts) => ({ starts, ...(await hotspots.runTo(starts.map((s) => s.start), RUN_CAP)) });
   async function loadRuns() {
     if (!hotspots.runTo) return;
     const seq = ++runSeq, { me = null, inlet = null } = opts.startFrom?.() || {};
-    const want = me ? { name: 'you', lat: me.lat, lon: me.lon, start: me } : inlet ? atInlet(inlet) : null;
-    const sameStart = want ? mine && mine.starts[0].name === want.name && near(mine.starts[0], want) : !mine;
-    if (coast && sameStart) return;
+    const want = [me && { name: 'you', lat: me.lat, lon: me.lon, start: me }, inlet && atInlet(inlet)].filter(Boolean);
+    const have = want.map((w) => mine.find((m) => m.starts[0].name === w.name && near(m.starts[0], w)));
+    if (coast && have.length === mine.length && have.every(Boolean)) return;
     try {
-      const all = coast || await field(EVERY), own = !want ? null : sameStart ? mine : await field([want]);
+      const all = coast || await field(EVERY), own = [];
+      for (const [k, w] of want.entries()) own.push(have[k] || await field([w]));
       if (seq !== runSeq) return;
       coast = all; mine = own;
     } catch (e) { console.warn('runs by water', e); return; }
     if (shown.length) pickVisible();
   }
-  // your own start when it reaches something in view, else the nearest inlet to each spot (GPS on at home, another coast)
+  // your GPS when it reaches something in view, else your picked inlet, else the nearest inlet to each spot (another coast)
   function runsFor(cand) {
-    if (mine && cand.some(([, x, y]) => mine.D[y * GRID.width + x] < Infinity)) return mine;
-    return coast;
+    return mine.find((m) => cand.some(([, x, y]) => m.D[y * GRID.width + x] < Infinity)) || coast;
   }
   function runAt(R, x, y) {
     if (!R) return { run: Infinity, from: null };
@@ -150,7 +150,10 @@ export function initTopSpots(map, opts) {
         if (shown.length >= MAX_LIST) break;
       }
       // the highest score stays in the list, even when closer spots fill it
-      if (top && !shown.some((z) => z.peak === top.peak)) shown.splice(Math.min(shown.length, MAX_LIST - 1), 1, top);
+      if (top && !shown.some((z) => z.peak === top.peak)) {
+        const far = shown.filter((z) => distanceNM(z, top) >= SEP_NM);
+        shown = [...far.slice(0, MAX_LIST - 1), top].sort(byCloseCall(top.score));
+      }
       why(shown);
     }
     // zoomed in on a bay or river: the detailed inshore spots come first
@@ -163,13 +166,14 @@ export function initTopSpots(map, opts) {
     snapToReefs();
   }
 
-  // Say why a closer spot beats a higher score: on the first spot, and on the highest score.
+  // Say why each spot goes before the next one, and which one has the highest score when that isn't the first.
   function why(list) {
     const best = list.reduce((a, b) => (b.peak > a.peak ? b : a), list[0]), first = list[0];
+    list.forEach((z, k) => { if (list[k + 1]) z.why = `Ahead of the next one: ${whyFirst({ ...z, score: z.peak }, { ...list[k + 1], score: list[k + 1].peak })}`; });
     if (!first || first.peak === best.peak || !(first.run < Infinity)) return;
     const nm = Math.round(best.run - first.run);
     first.why = `${best.peak - first.peak} point${best.peak - first.peak === 1 ? '' : 's'} under the best, ${nm < Infinity ? `${nm} nm closer` : 'much closer'}`;
-    best.why = 'Highest score';
+    best.why = best.why ? `Highest score. ${best.why}` : 'Highest score';
   }
 
   // The refresh button: this view first (instant), then newer satellite data if there is any. New scores

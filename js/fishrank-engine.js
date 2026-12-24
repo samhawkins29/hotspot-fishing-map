@@ -2,9 +2,9 @@
 // dev/fishrank-check.mjs. How it works and why: docs/SCORING.md, "Fish to target now".
 //
 // Every fish is already scored on every cell of the hot spot grid. Here each fish gets the best trip from
-// one inlet: the shortest run by water to a spot within 5 points of the best in reach (js/close-calls.js). The
+// one inlet: the shortest run by water to a spot within 3 points of the best in reach (js/close-calls.js). The
 // longest run is the Best ramp one (js/ramps-engine.js), so the two tools agree.
-import { byCloseCall } from './close-calls.js';
+import { byCloseCall, callGroup } from './close-calls.js';
 import { GRID } from './hotspot-engine.js';
 import { GROUP_PARAMS } from './ramps-engine.js';
 
@@ -119,25 +119,21 @@ export function anglerOdds(odds, region, id, month) {
   return pct == null ? null : { pct, trips: f.trips[month - 1] };
 }
 
-const GOOD = 60;
 /**
  * Order the fish. rows: [{ id, score, run, season, odds, ... }] from the worker, odds from anglerOdds(); closed(id) -> true
  * when keeping that fish is closed today. Returns { open, closed }.
- * 1. Best score first; fish within 5 points of each other go by the shorter run (js/close-calls.js), then the season.
- * 2. A score says how good the water is for a fish, not how often it gets caught, so fish with angler numbers then trade
- *    places among themselves: most often caught first, with the same 5 point rule. Only where today's water is good for
- *    the fish (60 or more, the app's "good" line): an average can't make up for poor water. The rest keep their place.
+ * 1. Best score first; fish within 3 points of each other go by the shorter run (js/close-calls.js), then the season.
+ * 2. A score says how good the water is for a fish, not how often it gets caught. So among fish within 3 points, those with
+ *    angler numbers trade places: most often caught first. Never across groups: people travel for tarpon and sailfish even
+ *    though trout are caught more often, and an average can't make up for poorer water.
  */
 export function orderFish(rows, closed = () => false) {
-  const less = (id) => SPECIAL_TRIP[id] || 0;
-  const by = (list, value) => {
-    const r = list.map((row) => ({ row, run: row.run, score: value(row) - less(row.id) }));
-    const cmp = byCloseCall(Math.max(...r.map((x) => x.score)));
-    return r.sort((a, b) => cmp(a, b) || b.row.season - a.row.season || (a.row.id < b.row.id ? -1 : 1)).map((x) => x.row);
-  };
   const sort = (list) => {
-    const s = by(list, (r) => r.score), counts = (r) => r.odds && r.score >= GOOD, known = by(s.filter(counts), (r) => r.odds.pct);
-    return s.map((r) => (counts(r) ? known.shift() : r));
+    const r = list.map((row) => ({ row, run: row.run, score: row.score - (SPECIAL_TRIP[row.id] || 0) })), best = Math.max(...r.map((x) => x.score));
+    const cmp = byCloseCall(best), group = (x) => callGroup(x.score, best);
+    r.sort((a, b) => cmp(a, b) || b.row.season - a.row.season || (a.row.id < b.row.id ? -1 : 1));
+    const known = r.filter((x) => x.row.odds).sort((a, b) => group(a) - group(b) || b.row.odds.pct - a.row.odds.pct);
+    return r.map((x) => (x.row.odds ? known.shift() : x).row);
   };
   return { open: sort(rows.filter((r) => !closed(r.id))), closed: sort(rows.filter((r) => closed(r.id))) };
 }
