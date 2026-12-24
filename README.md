@@ -1,5 +1,7 @@
 # Hotspot Fishing Map
 
+**More fish, less time.** We use real data to put you on your best shot, fast.
+
 Offline-capable offshore fishing map for Florida, built as a Progressive Web App (plain HTML, CSS and JavaScript with MapLibre GL JS). No backend server.
 
 **Fishing aid only. Not for navigation.**
