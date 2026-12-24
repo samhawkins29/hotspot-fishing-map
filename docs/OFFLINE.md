@@ -17,6 +17,9 @@ Offline badge). Checks: `node dev/offline-check.mjs`.
 | All 7 days of every satellite product | When you press Download | `sat-v1` |
 | Chart tiles and photo tiles you look at | As you look | `charts-v1` (4,000 max), `imagery-v1` (3,000 max), oldest dropped first |
 
+The newest satellite files are always saved first, and if a newer set turns up while the rest is downloading, the rest
+waits for it: they change every few hours, and someone may open the app at the dock and lose signal a minute later.
+
 Satellite days the data job no longer lists (older than about a week) are deleted from `sat-v1` after each pack run.
 The app asks the browser to keep its storage (`navigator.storage.persist()`), so Chrome doesn't clear it when the
 tablet runs low on space (Chrome grants this to installed apps without a prompt).
