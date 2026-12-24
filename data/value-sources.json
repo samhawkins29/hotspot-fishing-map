@@ -8,7 +8,8 @@
    ],
    "season": [
     "safmc_dw_hapc",
-    "safmc2017_dolphin"
+    "safmc2017_dolphin",
+    "mrip"
    ],
    "structure": [
     "farrell2014"
@@ -204,7 +205,8 @@
     "iccat_blf"
    ],
    "season": [
-    "iccat_blf"
+    "iccat_blf",
+    "mrip"
    ],
    "front": [
     "iccat_blf",
@@ -268,7 +270,8 @@
    "season": [
     "sutherland1980",
     "noaa_mackerel",
-    "iccat_kgm"
+    "iccat_kgm",
+    "mrip"
    ],
    "front": [
     "barile2013"
@@ -286,7 +289,8 @@
     "gsmfc_spm"
    ],
    "season": [
-    "sutherland1980"
+    "sutherland1980",
+    "mrip"
    ],
    "spawning": [
     "gsmfc_spm"
@@ -297,7 +301,8 @@
     "flmnh_cero"
    ],
    "season": [
-    "flmnh_cero"
+    "flmnh_cero",
+    "mrip"
    ],
    "structure": [
     "flmnh_cero"
@@ -322,7 +327,8 @@
    "season": [
     "perkinson2018",
     "perkinson2019",
-    "friess2021"
+    "friess2021",
+    "mrip"
    ],
    "structure": [
     "perkinson2018"
@@ -336,7 +342,8 @@
     "asmfc_bluefish"
    ],
    "season": [
-    "stormer2018"
+    "stormer2018",
+    "mrip"
    ],
    "forage": [
     "stormer2018",
@@ -351,7 +358,8 @@
     "flmnh_crevalle"
    ],
    "season": [
-    "flmnh_crevalle"
+    "flmnh_crevalle",
+    "mrip"
    ],
    "front": [
     "flmnh_crevalle"
@@ -366,7 +374,8 @@
   "tripletail": {
    "season": [
     "fwc_tripletail",
-    "gcfi_tripletail"
+    "gcfi_tripletail",
+    "mrip"
    ],
    "structure": [
     "fwc_tripletail"
@@ -378,7 +387,8 @@
     "hansen2015"
    ],
    "season": [
-    "hansen2015"
+    "hansen2015",
+    "mrip"
    ],
    "structure": [
     "flmnh_barracuda"
@@ -398,7 +408,8 @@
     "flmnh_littletunny"
    ],
    "season": [
-    "iccat_lta"
+    "iccat_lta",
+    "mrip"
    ],
    "structure": [
     "iccat_lta"
@@ -511,6 +522,9 @@
    ],
    "forage": [
     "noaa_vermilion"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "gray_snapper": {
@@ -524,7 +538,8 @@
    "season": [
     "trotter2025",
     "hare2012",
-    "morley2021"
+    "morley2021",
+    "mrip"
    ],
    "structure": [
     "bacheler2016",
@@ -545,7 +560,8 @@
    ],
    "season": [
     "gcoos_mutton",
-    "morley2021"
+    "morley2021",
+    "mrip"
    ],
    "structure": [
     "gcoos_mutton"
@@ -581,6 +597,9 @@
    ],
    "spawning": [
     "trejo2021"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "cubera_snapper": {
@@ -733,7 +752,8 @@
     "gcoos_almaco"
    ],
    "season": [
-    "gcoos_almaco"
+    "gcoos_almaco",
+    "mrip"
    ],
    "structure": [
     "bacheler2016",
@@ -774,6 +794,9 @@
    ],
    "forage": [
     "fwc_hogfish"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "black_sea_bass": {
@@ -896,7 +919,8 @@
    ],
    "season": [
     "blewett2014",
-    "adams2012"
+    "adams2012",
+    "mrip"
    ],
    "structure": [
     "fwc_tampa_guide"
@@ -916,7 +940,8 @@
    ],
    "season": [
     "fwc_reddrum_spawn",
-    "asmfc_reddrum"
+    "asmfc_reddrum",
+    "mrip"
    ],
    "structure": [
     "fwc_tampa_guide",
@@ -952,7 +977,8 @@
    ],
    "season": [
     "luo2019",
-    "fwc_bocagrande"
+    "fwc_bocagrande",
+    "mrip"
    ],
    "structure": [
     "fwc_tampa_guide"
@@ -1005,7 +1031,8 @@
     "gilbert1986"
    ],
    "season": [
-    "gilbert1986"
+    "gilbert1986",
+    "mrip"
    ],
    "front": [
     "fwc_tampa_guide",
@@ -1027,6 +1054,9 @@
    ],
    "forage": [
     "fwc_sheepshead"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "black_drum": {
@@ -1037,7 +1067,8 @@
     "asmfc_blackdrum"
    ],
    "season": [
-    "asmfc_blackdrum"
+    "asmfc_blackdrum",
+    "mrip"
    ],
    "structure": [
     "asmfc_blackdrum"
@@ -1088,12 +1119,14 @@
    ],
    "season": [
     "levesque2015",
-    "mcbride2010"
+    "mcbride2010",
+    "mrip"
    ]
   },
   "striped_mullet": {
    "season": [
-    "fwc_mullet2005"
+    "fwc_mullet2005",
+    "mrip"
    ],
    "forage": [
     "fwc_mullet"
@@ -1105,7 +1138,8 @@
     "stallings2016"
    ],
    "season": [
-    "stallings2016"
+    "stallings2016",
+    "mrip"
    ],
    "structure": [
     "stallings2016"
@@ -1220,7 +1254,11 @@
     "drymon2010"
    ]
   },
-  "bonnethead": {},
+  "bonnethead": {
+   "season": [
+    "mrip"
+   ]
+  },
   "tiger_shark": {
    "sst": [
     "vaudo2014"
@@ -1260,9 +1298,21 @@
     "reyier2014"
    ]
   },
-  "blue_runner": {},
-  "atlantic_croaker": {},
-  "sand_seatrout": {},
+  "blue_runner": {
+   "season": [
+    "mrip"
+   ]
+  },
+  "atlantic_croaker": {
+   "season": [
+    "mrip"
+   ]
+  },
+  "sand_seatrout": {
+   "season": [
+    "mrip"
+   ]
+  },
   "gulf_kingfish": {},
   "northern_kingfish": {
    "depth": [
@@ -1365,6 +1415,9 @@
    "spawning": [
     "tpwd_gafftop",
     "ldwf_gafftop"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "graysby": {
@@ -1402,6 +1455,9 @@
    "forage": [
     "lasg_seacatfish",
     "tpwd_hardhead"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "horse_eye_jack": {
@@ -1430,6 +1486,9 @@
    ],
    "forage": [
     "fishbase_jolthead"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "knobbed_porgy": {
@@ -1437,7 +1496,8 @@
     "serfs_trends2025"
    ],
    "season": [
-    "serfs_trends2025"
+    "serfs_trends2025",
+    "mrip"
    ],
    "structure": [
     "fwc_knobbedporgy"
@@ -1502,6 +1562,9 @@
    ],
    "forage": [
     "ifas_fa160"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "pinfish": {
@@ -1516,6 +1579,9 @@
    ],
    "forage": [
     "srac7210"
+   ],
+   "season": [
+    "mrip"
    ]
   },
   "sand_perch": {
@@ -1525,7 +1591,8 @@
    ],
    "season": [
     "flmnh_sandperch",
-    "serfs_trends2025"
+    "serfs_trends2025",
+    "mrip"
    ],
    "structure": [
     "flmnh_sandperch"
@@ -1579,7 +1646,8 @@
     "fishbase_spottail"
    ],
    "season": [
-    "fishbase_spottail"
+    "fishbase_spottail",
+    "mrip"
    ],
    "forage": [
     "fishbase_spottail",

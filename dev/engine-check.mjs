@@ -15,6 +15,8 @@ const root = new URL('../', import.meta.url);
 const J = (f) => JSON.parse(readFileSync(new URL(f, root)));
 const rules = J('data/hotspot-rules.json');
 rules.trust = J('data/source-grades.json').trust; // as the app loads them
+// fixed season for the gate and badge checks, so a season correction in the data can't break them
+rules.species.find((s) => s.id === 'dolphinfish').season.SE = [0.3, 0.3, 0.7, 1, 1, 1, 0.8, 0.8, 0.5, 0.4, 0.3, 0.3];
 const C = compileRules(rules);
 const reg = (id) => C.regions.findIndex((r) => r.id === id);
 let fails = 0;

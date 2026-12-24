@@ -36,11 +36,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. NE: A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B; [Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Sep. NE: Still prime, a captain says. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Jun-Jul. PAN: A captain says they come through now. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
+- Sep. ECF: Best in Sep: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Sep. KEYS: Best in May and Sep: anglers caught them on 13% of boat trips inside 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Jul. SW: Best in May-Jul: anglers caught them on 1% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
-- **Still missing:** NE Oct-Jun; ECF all year; SE Apr-Dec; KEYS Jun-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Oct-Jun; ECF Oct-Aug; SE Apr-Dec; KEYS Jun-Aug, Oct-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
 
 ### Spawning
 
@@ -199,12 +202,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0 | 0 | 0 | 0 | 0.4 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0 | 0 |
 | ECF | 0.2 | 0.2 | 0.2 | 0.2 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.2 | 0.2 |
 | SE | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.5 |
-| KEYS | 0.6 | 0.6 | 0.8 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
-| SW | 0.2 | 0.2 | 0.2 | 0.8 | 1 | 1 | 0.9 | 0.6 | 0.6 | 0.6 | 0.2 | 0.2 |
+| KEYS | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
+| SW | 0.2 | 0.2 | 0.4 | 0.8 | 1 | 1 | 0.9 | 0.6 | 0.6 | 0.6 | 0.5 | 0.2 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0.3 | 0.6 | 0.6 | 0.6 | 0.6 | 0.3 | 0 | 0 |
 
-NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: peak Apr, May, Jun, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun; shown 12/12 months; SW: peak Apr, May, Jun, Jul; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
+NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: peak Apr, May, Jun, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Apr, May, Jun; shown 12/12 months; SW: peak Apr, May, Jun, Jul; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.8, structure 0.8, front 0.9, chlorophyll 0, slope 0.
 
@@ -254,6 +257,7 @@ NE: peak none; shown 4/12 months; ECF: peak Sep, Oct; shown 6/12 months; SE: pea
 - 2026-12-18 [#13](https://github.com/samhawkins29/hotspot-fishing-map/pull/13): Inshore grid scoring (~200 m cells, zoom 9+) on seagrass, oysters, marsh and mangrove edges, docks, bridges, drop-offs and chart depth, shifted by season and water temperature (data/inshore-rules.json).
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed seasons, depth, why text, techniques, caveats, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 41/42 before, 50/50 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): sst opt_min 75.2->71.6F, max 93.2->95.0F (Nov-Apr 20-26C, max 35C); spawning May-Sep -> Apr-Jul, slope 100-200 m S of Keys and W of Boca Grande (luo2019, replacing press release um_tarpon2020).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Mar 0.6; SW Mar 0.4, Nov 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

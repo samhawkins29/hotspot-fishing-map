@@ -34,8 +34,8 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 
 ## In progress (as of 2026-12-24)
 
-- Shaded relief of the bottom; simpler Layers panel and updated fishing views; own spots, depth highlight and radar; shorter
-  runs first in close calls plus a mission statement in Settings; best months from NOAA's angler survey (#113).
+- Simpler Layers panel and updated fishing views; depth highlight and radar; hour-by-hour day plan; long trips to the Tortugas
+  and Bahamas (#117); a mission statement in Settings.
 - Waiting on the owner: modern chart test page (#26). #25 and #27 are older versions of fixes that mostly went live in other PRs.
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 
@@ -45,7 +45,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
   NOAA Coastal Relief Model, whose server times out from the build environment). Tap-to-read uses inshore chart depth there,
   and color layers are cut to water by the water outline (`data/water/`), so this no longer shows on the map.
 - Hard bottom polygons and the Jacksonville Ledge are not in structure scoring; no free list of NE Florida natural ledges exists.
-- Many season values are estimates. NOAA's angler survey is now used to check them (#113, waiting on the owner). The catch log (2026-12-20) starts collecting Samuel's and Ben's catches for this; see [CATCH-LOG.md](CATCH-LOG.md).
+- Many season values are estimates; checked against NOAA's angler survey and corrected for 38 fish on 2026-12-24 (see [FISH-GUIDE.md](FISH-GUIDE.md#angler-survey)). The catch log (2026-12-20) starts collecting Samuel's and Ben's catches for this; see [CATCH-LOG.md](CATCH-LOG.md).
 - **Before a public launch: collecting catches from other users** is not built. Open questions (consent, privacy, where data lives) are listed in [CATCH-LOG.md](CATCH-LOG.md#open-item-catches-from-other-users-before-a-public-launch).
 - Summer not tested with real summer satellite data.
 - Single-pass SST (ACSPO) dataset is gone since the S-NPP retirement; Latest (GOES) and the blend still work.
