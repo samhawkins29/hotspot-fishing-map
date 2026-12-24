@@ -612,14 +612,14 @@ function persistLayer(l) {
   saveSettings();
 }
 
-let pictureDim = 1; // full-color pictures fade while fish hot spots show (setDim)
+let depthDim = 1; // Bottom depth fades while fish hot spots show (setDim)
 function applyLayer(l) {
   if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
     if (!map.getLayer(layerId)) continue;
-    map.setPaintProperty(layerId, prop, l.opacity * factor * (PICTURES.includes(l.id) ? pictureDim : 1));
+    map.setPaintProperty(layerId, prop, l.opacity * factor * (l.id === 'depthshade' ? depthDim : 1));
     visible.add(layerId);
   }
   for (const layerId of visible) map.setLayoutProperty(layerId, 'visibility', l.on ? 'visible' : 'none');
@@ -718,7 +718,9 @@ satFold.addEventListener('toggle', () => { try { localStorage.setItem(SAT_FOLD_K
 function setDim() {
   const f = hotspots?.selected.length && hotspots.item.on ? 0.45 : 1;
   sat?.setDim?.(f); bottomTemp?.setDim(f);
-  if (f !== pictureDim) { pictureDim = f; applyLayer(LAYERS.find((l) => l.id === 'depthshade')); }
+  // bottom depth fades less: reef fish spots are rings, which read on it, and the bottom's shape is the point
+  const d = f < 1 ? 0.75 : 1;
+  if (d !== depthDim) { depthDim = d; applyLayer(LAYERS.find((l) => l.id === 'depthshade')); }
 }
 
 // Full-color pictures (water temp, water color, bottom temp, bottom depth) cover the map, so one shows at a time

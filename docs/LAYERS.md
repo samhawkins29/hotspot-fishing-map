@@ -29,7 +29,7 @@ Before this, hot spot colors covered the depth lines, and reef dots and Top spot
 Water temperature, water color, bottom temperature and Bottom depth each color the whole map, so two at once only make
 mud. Turning one on turns the others off (`PICTURES`, `switchPicture()`). Turning it off brings back the picture you had
 before the first switch; turn that one off too and there is none. This is remembered after a restart. Shaded relief,
-lines, areas and dots can be on with any of them. The picture fades to 45% while fish hot spots show.
+lines, areas and dots can be on with any of them. While fish hot spots show, the picture fades to 45% (Bottom depth to 75%).
 
 A saved view or old setting with two pictures on keeps one: the first that is on of bottom temperature, Bottom depth,
 water color, water temperature (water temperature is on by default, so any other was picked on purpose).
