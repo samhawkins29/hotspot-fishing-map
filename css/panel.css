@@ -122,3 +122,35 @@ body.any-sheet .measure-box { display: none; }
 .sp-seg-btn:first-child { border-left: none; }
 .sp-seg-btn[aria-checked="true"] { background: var(--seg-on); color: var(--text); font-weight: 700; box-shadow: var(--shadow-1); }
 :root[data-theme="sun"] .sp-seg-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
+
+/* Highlight a depth range: controls under its row (js/depthband.js) */
+.db-box { padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+.db-box[hidden] { display: none; }
+.db-box p { margin: 0; }
+.db-top { display: flex; flex-direction: column; gap: 8px; }
+.db-chip { display: inline-block; width: 1em; height: 1em; margin-right: 6px; vertical-align: -.12em; border-radius: 3px; background: #00c853; border: 1px solid var(--border-strong); }
+.db-fish { display: flex; flex-wrap: wrap; gap: 6px; }
+.db-end { display: flex; align-items: center; gap: 8px; }
+.db-end > span { min-width: 3em; font-weight: var(--weight-strong); }
+.db-end input {
+  flex: 1; min-width: 0; width: 5em; min-height: var(--touch); text-align: center; font: inherit; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); appearance: textfield; -moz-appearance: textfield;
+}
+.db-end input::-webkit-inner-spin-button { display: none; }
+.db-step { width: var(--touch); height: var(--touch); flex: none; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
+
+/* Rain radar and lightning (js/radar.js): how old the picture is, on the map and under the row */
+/* clear of the left rail (0 wide on a phone) */
+.maplibregl-ctrl-bottom-left { left: calc(var(--rail-w) + env(safe-area-inset-left)); }
+.map-chip { padding: 6px 10px; border-radius: var(--radius); background: var(--surface-glass); color: var(--text); font-size: .95rem; font-weight: 600; max-width: min(24em, calc(100vw - var(--rail-w) - 90px)); box-shadow: var(--shadow-1); pointer-events: none; }
+.map-chip[hidden] { display: none; }
+.map-chip.bad { background: var(--danger); color: var(--danger-fg); }
+.rd-box { padding: 4px 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rd-box[hidden], .rd-play[hidden] { display: none; }
+.rd-box p { margin: 0; }
+.rd-now { font-weight: 600; }
+.rd-now.bad, .rd-old { color: var(--danger); font-weight: 700; }
+.wx-alert details { margin-top: 4px; }
+.wx-alert summary { cursor: pointer; padding: 6px 0; font-size: .9rem; }
+.wx-text { white-space: pre-line; margin: 4px 0; }
+.wx-storm { background: var(--danger); color: var(--danger-fg); border-left-color: var(--danger-fg); }

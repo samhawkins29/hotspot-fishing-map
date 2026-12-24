@@ -62,8 +62,8 @@ tide steps, `continue-on-error`, 5 minute limit). It asks api.weather.gov for:
 
 Generic User-Agent (no personal contact). Fail soft: zones that fail keep their previous forecast (marked `stale`,
 age shown from its own issue time); if NWS can't be reached at all the last good file is kept (from `data/sat`,
-the build cache, then the live site) and the step only warns. api.weather.gov can't be reached from the Claude
-cloud sandbox, so the parser was built against saved replies in the documented format in
+the build cache, then the live site) and the step only warns. api.weather.gov couldn't be reached from the Claude
+cloud sandbox then, so the parser was built against saved replies in the documented format in
 `dev/samples/forecast/` (`python3 -I tools/fetch_forecast.py --out /tmp/x --from-dir dev/samples/forecast`); the
 result is `dev/samples/forecast_latest.json`. **Check the first live Actions run** for zones that 404 (the log
 lists them) and fix the seed ids if any are wrong.

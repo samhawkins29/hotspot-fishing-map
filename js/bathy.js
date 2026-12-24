@@ -128,7 +128,7 @@ function coarseBlock(x0, y0, w, h, g) {
   return out;
 }
 
-async function drawTile(z, tx, ty, colorOf) {
+async function drawTile(z, tx, ty, colorOf, onRough) {
   const g = await loadDepthGrid();
   const west = tileLon(tx, z), east = tileLon(tx + 1, z), north = tileLat(ty, z), south = tileLat(ty + 1, z);
   if (east < g.west || west > g.east || south > g.north || north < g.south) return null;
@@ -145,7 +145,7 @@ async function drawTile(z, tx, ty, colorOf) {
       await loadIndex();
       q = pick(true); box = span(q);
       d = await block(...box, (lon, lat) => depthAt(lon, lat) || 0);
-    } catch { q = null; rough = true; }
+    } catch { q = null; onRough(); }
   }
   if (!q) { q = pick(false); box = span(q); d = coarseBlock(...box, g); }
   const [x0, y0, w, h] = box;
@@ -181,21 +181,24 @@ async function drawTile(z, tx, ty, colorOf) {
 }
 
 let blank = null;
-let rough = false; // a tile was drawn from the coarse grid because the fine depths would not load
-/** Add the layer to the map once. colorOf(ft, shade -1..1) returns a packed pixel (js/raster.js rgba). */
+/** Add the layer to the map once. colorOf(ft, shade -1..1) returns a packed pixel (js/raster.js rgba).
+ *  -> { redraw(key) }: draw every tile again after what colorOf returns has changed. */
 export function addBathyLayer(maplibregl, map, id, colorOf, beforeId) {
-  maplibregl.addProtocol('bathy', async ({ url }) => {
-    const [z, x, y] = url.slice('bathy://'.length).split('/').map(Number);
-    const canvas = await drawTile(z, x, y, colorOf);
+  const scheme = `bathy-${id}`; // each layer draws its own colors
+  maplibregl.addProtocol(scheme, async ({ url }) => {
+    const [z, x, y] = url.slice(scheme.length + 3).split('?')[0].split('/').map(Number);
+    const canvas = await drawTile(z, x, y, colorOf, () => { missed = true; });
     if (canvas) return { data: await createImageBitmap(canvas) };
     blank ||= new ImageData(1, 1);
     return { data: await createImageBitmap(blank) };
   });
-  const template = 'bathy://{z}/{x}/{y}';
+  let missed = false; // a tile was drawn from the coarse grid because the fine depths would not load
+  let template = `${scheme}://{z}/{x}/{y}`;
   map.addSource(id, { type: 'raster', tiles: [template], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Depths: NOAA BlueTopo, NCEI' });
   map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, beforeId);
   // signal came back: draw the coarse tiles again
-  const again = () => { if (rough && !tooSoon('index') && ![...failedAt.keys()].some(tooSoon)) { rough = false; map.getSource(id)?.setTiles([template]); } };
+  const again = () => { if (missed && !tooSoon('index') && ![...failedAt.keys()].some(tooSoon)) { missed = false; map.getSource(id)?.setTiles([template]); } };
   map.on('moveend', again);
   window.addEventListener('online', () => { failedAt.clear(); again(); });
+  return { redraw(key) { template = `${scheme}://{z}/{x}/{y}?${key}`; map.getSource(id)?.setTiles([template]); } };
 }

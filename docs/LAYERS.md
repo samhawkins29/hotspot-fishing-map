@@ -14,8 +14,8 @@ One list, `STACK` in `js/stack.js`, bottom to top:
 | relief | Shaded relief, depth highlight: no full color of their own, so they can lie over any picture |
 | areas | hard bottom, fish havens, 1963 grounds, Gulf Stream tint, closed areas |
 | fish | hot spot colors, cobia band, weed |
-| weather | radar |
-| lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, warning outlines |
+| weather | rain radar |
+| lines | depth lines, area outlines, sea height, Gulf Stream edge, breaks, trolling route, storm warning areas, lightning bolts |
 | labels | names, depths, arrows (when two collide the higher one in the list is kept; towns give way first) |
 | marks | reef dots, hot spot rings, catches, waypoints, route stops, Top spots numbers |
 | tools | ramp pick, shared spots, day plan stops, download box, measure, the tapped spot |
@@ -38,7 +38,7 @@ A tap still reads the water temperature and the bottom temperature, whichever pi
 
 ## The Layers list
 
-`PANEL_GROUPS` in `js/app.js`: **Color the map** (the four pictures, one at a time), **Edges and currents**,
+`PANEL_GROUPS` in `js/app.js`, under **Weather now** (rain radar and storm warnings, always first): **Color the map** (the four pictures, one at a time), **Edges and currents**,
 **Depth, reefs and waypoints**, **Fish hot spots**. Rows stay where they are when you switch them. Fish havens and the
 1963 grounds wait behind **More** (`PANEL_RARE`) until they are on or you search for them. A picture that is on shows its
 color key under its row; satellite dates and colors are in the **Colors and dates** fold.

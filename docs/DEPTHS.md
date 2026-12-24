@@ -87,3 +87,11 @@ For sharper shading where NOAA has a modern survey, see [RELIEF.md](RELIEF.md).
 
 `js/bathy.js` draws it on the device as map tiles (depth colors, with slopes lit from the north-west, cut to the shoreline), so it works offline.
 The old Rainbow depth shading had the same colors on the half-mile grid; it keeps the id `depthshade`, so saved views still work.
+
+## Highlight a depth range
+
+`js/depthband.js`, a second layer drawn by `addBathyLayer()` in `js/bathy.js` with its own colors (green inside the range,
+clear outside). The range is the fish's `opt_min` to `opt_max` in `data/hotspot-rules.json` (its regional band when there is
+one), following the map's region and the fish that is on, until the angler sets their own. `depth_confidence: low` shows as
+"(rough estimate)". Same accuracy as the depths above, so the edges can be off by a cell (about 200 yards) and more where the
+survey is old. Test: `node dev/depthband-check.mjs` compares lit pixels with tapped depths on a grid of spots.

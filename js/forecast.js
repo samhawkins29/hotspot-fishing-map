@@ -21,7 +21,7 @@ function distNM(lat1, lon1, lat2, lon2) {
   return 2 * Math.asin(Math.min(1, Math.sqrt(h))) * (180 / Math.PI) * NM_PER_DEG;
 }
 
-function inRing(lon, lat, ring) {
+export function inRing(lon, lat, ring) {
   let c = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [x1, y1] = ring[i], [x2, y2] = ring[j];

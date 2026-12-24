@@ -39,6 +39,9 @@ Project docs: [CLAUDE.md](CLAUDE.md) (start here), [CHANGELOG.md](CHANGELOG.md),
 - Fish hot spots: per-species habitat scores from `data/hotspot-rules.json` (59 species), with a tap-to-explain card (why here, what's holding it back, forage, technique, release tip, rules reminder)
 - Reef cards: tap a reef for the fish survey crews caught there, bait for each this month, and bait schools usually around ([docs/FOOD-WEB.md](docs/FOOD-WEB.md))
 - One searchable panel for every layer and species
+- **Highlight a depth range** (Layers): only water between two depths lights up, from the best depth of the fish on the map or a range you set
+- **Rain radar and lightning** (Layers > Weather now, off until you turn it on): NOAA radar about every 5 minutes, ground strikes in the last 30 minutes, a 30-minute replay, and the picture's age always on the map ([docs/WEATHER-NOW.md](docs/WEATHER-NOW.md))
+- **Storm warnings** (on by default): National Weather Service storm and gale warnings drawn live, a banner when GPS says you are inside one; tap to read them
 - **My spots** (Me > My spots, or Save spot on any tap card): save, name, edit and delete your own places, type in coordinates, save them all as GPX. Search also reads coordinates
 - GPX waypoint import (saved on the device) and a measure tool (nm and true bearing, from your position or between taps)
 
