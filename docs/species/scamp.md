@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN: It holds to shelf edge reef. One tagged male was still near the same spot about 23 months later. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
+- Feb-Jul. NE, ECF: It gathers on reef in about 100-305 ft to spawn, late February to mid-July and mostly March to May. ([SEDAR68-RD16 1979](https://sedarweb.org/documents/s68rd16-age-growth-and-reproduction-of-scamp-mycteroperca-phenax-in-the-southwestern-north-atlantic-1979-1997) A)
 - Shelf-edge ledges and high relief, most in about 130-260 ft. (Matheson 1986 A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - The app: Sticks close to ledges, hard bottom, rock piles, wrecks and deep artificial reefs; spots near mapped structure score higher. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/scamp.pdf) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
 

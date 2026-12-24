@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It follows warm water and schooling bait along the outer reefs, mostly in 75-112 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/king-mackerel/) B)
 - Not a home-reef fish. Look for bait over reefs, wrecks and off inlets. (Saloman 1983 A)
 - **Still missing:** a source for the structure value the score uses.
 
@@ -44,11 +45,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. PAN: A captain trolls cigar minnows around offshore structure. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Oct. PAN: A captain keeps a bait out for them while bottom fishing. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
-- Tip, Jun-Aug. NE: Troll circles around hard structure, not open beach. ([Salt Strong](https://www.youtube.com/watch?v=eKHDB95QbAY) B)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
 - Tip, Jun-Aug. NE: Kings biting a couple miles off the beach. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) C)
 - Tip, Jul. PAN: Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft. ([Tiger Prawn, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
+- Tip, Jun-Aug. SE: Summer bonito run with the kings. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Tip, Jun-Aug. ECF: Cold water moves bait and fish oddly. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
@@ -84,11 +85,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Rigs: Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait). Rods: 20 lb live bait conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
 - Tip, Jun-Jul. ECF: #4 trebles on about 8 in of #4 wire. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) B)
-- Tip, Jun. PAN: Kings: 8-in wire, 6/0 hook, live pinfish or cigar minnow on a flat line. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
-- Tip, Mar-May. SE: For big kings add only 6-8 in of wire. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, SE: 20 lb line, fluoro leaders, wire; mark kite baits. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) B)
 - Tip: Kings: about 10-12 in of light single-strand wire. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=PONHigOrArQ) B)
 - Tip, SE: Kite rig: 50 lb fluoro, 50 lb titanium, 5/0. ([Josh Jorgensen](https://www.youtube.com/watch?v=tqTH8mNmRWU) C)
+- Tip, NE, ECF, SE: Stinger: 18 in of #4-5 coffee wire, 4/0-6/0 hook, treble trailer. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) C)
+- Tip, SE, ECF, NE: Lightest wire you can: #3-4; 80-100 lb fluoro if wire-shy. ([Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/the-art-of-casting-slow-pitch-jigs-and-deploying-metal-spoons-for-king-mackerel-fishing/article_c145ac66-ec5e-11ee-819d-2f29460df57c.html) C)
 
 ### Bait and lures
 
@@ -102,25 +103,31 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- NE, ECF: Slow-troll live baits over wrecks and ledges, slow enough that they swim naturally. Net pogies by the beach, or jig up cigar minnows and sardines. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A; [Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
+- Jun-Aug. NE: Troll circles around wrecks and reefs, not random stretches of beach. ([Salt Strong](https://www.youtube.com/watch?v=eKHDB95QbAY) B)
+- Jun. PAN: Live pinfish or cigar minnow on 8 in of wire and a 6/0 hook, out behind the boat with no weight. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Sep-Nov. SW: Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
+- Jun-Aug. SE: Fish live goggle eyes under a kite, or let sardines drift back with no weight. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
+- Nov-Dec. KEYS: Slow-troll live ballyhoo or pilchards along the reef line, where birds are working and bait is jumping. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
-- Tip, ECF: Slow-troll pogies just fast enough to cover ground. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-- Tip, Sep-Nov. SW: Bump troll live bait around 1.5 mph. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Tip, Jun-Aug. ECF: Never give a king slack. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
+- Tip, Jun-Aug. ECF: Slow troll with the trolling motor on 5. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
 - Catch bait first, then slow-troll at idle (bump the motor in and out of gear). Brown or coffee wire: kings bite through mono. Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
 
 ### Best light, tide and moon
 
-- Tip, Jun-Aug. NE, ECF, SE: In 90 F summer water kings go deep and quit by 10 a.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
+- Jun-Aug. NE, ECF, SE: In summer heat the bite fades by about 10 a.m. and comes back late in the afternoon. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Jun-Aug. ECF: In summer the big females move in close to the beach to spawn, in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
+- Mar-May. SE: Add only 6-8 in of light wire when you are after big spring kings. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

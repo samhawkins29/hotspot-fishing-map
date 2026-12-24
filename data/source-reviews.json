@@ -838,7 +838,7 @@
    "title": "FWC: Fish handling (catch-and-release best practices)",
    "url": "https://myfwc.com/fishing/saltwater/recreational/fish-handling/",
    "kind": "agency",
-   "read": "no",
+   "read": "yes",
    "area": "florida"
   },
   "fwc_barotrauma": {
@@ -1217,7 +1217,7 @@
    "title": "FWC species profile: Banded rudderfish (not fetched)",
    "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish",
    "kind": "agency",
-   "read": "unread",
+   "read": "yes",
    "area": "florida"
   },
   "kimball2004": {
@@ -1424,9 +1424,9 @@
   },
   "feeley2018": {
    "title": "Feeley MW, Morley D, Acosta A, Barbera P, Hunt J, Switzer T, Burton M. 2018. Spawning migration movements of Mutton Snapper in Tortugas, Florida: spatial dynamics within a marine reserve network. Fisheries Research 204:209-223 (NPS, FWC-FWRI, NOAA)",
-   "url": "https://repository.library.noaa.gov/view/noaa/62684",
+   "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf",
    "kind": "paper",
-   "read": "unread",
+   "read": "yes",
    "area": "florida"
   },
   "binder2021": {
@@ -3401,6 +3401,342 @@
    "title": "Florida Sportsman: Yellowfin tuna tales (Canaveral and Pensacola captains)",
    "url": "https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666",
    "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "noaa_lunar_observer": {
+   "title": "NOAA observer trips on Gulf reef fish boats 2006-2015: moon and time of day (NOAA library 59593)",
+   "url": "https://repository.library.noaa.gov/view/noaa/59593",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "bacheler2019_trigger": {
+   "title": "Bacheler et al. 2019. Fine-scale movement of gray triggerfish off North Carolina. Fisheries Research",
+   "url": "https://research-repository.st-andrews.ac.uk/handle/10023/19677",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sedar12_dw03": {
+   "title": "SEDAR12-DW03: red grouper age and growth, northeastern Gulf 1979-2005",
+   "url": "https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "koenig_marfin": {
+   "title": "Koenig (FSU) MARFIN final report: gag, scamp and red grouper on the West Florida shelf edge",
+   "url": "https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf",
+   "kind": "university",
+   "read": "part",
+   "area": "florida"
+  },
+  "fwc_gag_males": {
+   "title": "FWC research: male gag abundance, Florida Panhandle",
+   "url": "https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "gag_tagging": {
+   "title": "SEDAR10-RD04: tag and recapture study of gag off the southeastern US",
+   "url": "https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "scamp_growth": {
+   "title": "SEDAR68-RD16: scamp age, growth and spawning, Cape Hatteras to Cape Canaveral 1979-1997",
+   "url": "https://sedarweb.org/documents/s68rd16-age-growth-and-reproduction-of-scamp-mycteroperca-phenax-in-the-southwestern-north-atlantic-1979-1997",
+   "kind": "paper",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "herbig2019_yellowtail": {
+   "title": "SEDAR64-RD03: yellowtail snapper movement in the Dry Tortugas",
+   "url": "https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida",
+   "kind": "paper",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_red_drum": {
+   "title": "Florida Museum species profile: red drum",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_spotted_seatrout": {
+   "title": "Florida Museum species profile: spotted seatrout",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_common_snook": {
+   "title": "Florida Museum species profile: common snook",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_cobia": {
+   "title": "Florida Museum species profile: cobia",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_permit": {
+   "title": "Florida Museum species profile: permit",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_bonefish": {
+   "title": "Florida Museum species profile: bonefish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_spanish_mackerel": {
+   "title": "Florida Museum species profile: Spanish mackerel",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spanish-mackerel/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_tripletail": {
+   "title": "Florida Museum species profile: tripletail",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_bull_shark": {
+   "title": "Florida Museum species profile: bull shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_blacktip_shark": {
+   "title": "Florida Museum species profile: blacktip shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/blacktip-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_yellowfin_tuna": {
+   "title": "Florida Museum species profile: yellowfin tuna",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_bonnethead": {
+   "title": "Florida Museum species profile: bonnethead",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_ladyfish": {
+   "title": "Florida Museum species profile: ladyfish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_goliath_grouper": {
+   "title": "Florida Museum species profile: goliath grouper",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/goliath-grouper/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_king_mackerel": {
+   "title": "Florida Museum species profile: king mackerel",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/king-mackerel/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_lemon_shark": {
+   "title": "Florida Museum species profile: lemon shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lemon-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_tiger_shark": {
+   "title": "Florida Museum species profile: tiger shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_great_hammerhead": {
+   "title": "Florida Museum species profile: great hammerhead",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_atlantic_sharpnose_shark": {
+   "title": "Florida Museum species profile: Atlantic sharpnose shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/atlantic-sharpnose-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_shortfin_mako": {
+   "title": "Florida Museum species profile: shortfin mako",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/shortfin-mako/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_spinner_shark": {
+   "title": "Florida Museum species profile: spinner shark",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spinner-shark/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_dolphinfish": {
+   "title": "Florida Museum species profile: dolphinfish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_sheepshead": {
+   "title": "Florida Museum species profile: sheepshead",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sheepshead/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_tarpon": {
+   "title": "Florida Museum species profile: tarpon",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_greater_amberjack": {
+   "title": "Florida Museum species profile: greater amberjack",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "flmnh_hogfish": {
+   "title": "Florida Museum species profile: hogfish",
+   "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hogfish/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_southern_flounder": {
+   "title": "FWC species profile: southern flounder",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_black_drum": {
+   "title": "FWC species profile: black drum",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_southern_kingfish": {
+   "title": "FWC species profile: southern kingfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_gulf_kingfish": {
+   "title": "FWC species profile: gulf kingfish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/gulf-kingfish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_florida_pompano": {
+   "title": "FWC species profile: Florida pompano",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_spot": {
+   "title": "FWC species profile: spot",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/spot/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_atlantic_croaker": {
+   "title": "FWC species profile: Atlantic croaker",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/atlantic-croaker/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_sand_seatrout": {
+   "title": "FWC species profile: sand seatrout",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/sand-seatrout/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_african_pompano": {
+   "title": "FWC species profile: African pompano",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/african-pompano/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_blue_runner": {
+   "title": "FWC species profile: blue runner",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_silk_snapper": {
+   "title": "FWC species profile: silk snapper",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_blackfin_snapper": {
+   "title": "FWC species profile: blackfin snapper",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/blackfin-snapper/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_bluefish": {
+   "title": "FWC species profile: bluefish",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwcp_snook": {
+   "title": "FWC species profile: snook",
+   "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook/",
+   "kind": "agency",
    "read": "yes",
    "area": "florida"
   }

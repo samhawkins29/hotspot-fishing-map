@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
 - The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
 
 ### Depth
@@ -40,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Crustaceans and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
 
 ### Stays put or follows
 
@@ -57,16 +58,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
-- Tip, Nov-Feb. PAN: Flounder: bull minnow, 18-in 20-lb leader, 2 oz, 2/0 Kahle. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Bait and lures
 
 - Bait: Mud minnows, Finger mullet. Lures: Soft plastics on 1/4-3/8 oz jigs. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
-- Tip, Oct-Nov. ECF: Cast-net finger mullet for wreck flounder. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 
 ### How to fish it
 
-- Tip, Oct-Nov. ECF: Open the bail on a bite, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Saltier, clearer water than southern flounder: jetties, nearshore reefs and inlets. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
 ### Best light, tide and moon
@@ -79,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

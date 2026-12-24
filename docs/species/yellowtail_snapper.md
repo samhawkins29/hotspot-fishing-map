@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- SE: Most common on the shallower reef: divers saw one of any size on 59% of dives in 15-30 ft and 18% in 60-100 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- KEYS: On most reefs at every depth to 100 ft: divers saw one of any size on 71 to 78% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Outer reef edges and patch reefs with current. (Brulé 2023 B; [Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/yellowtail-snapper) B)
 
@@ -30,8 +32,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec. KEYS: A captain finds them on reefs and wrecks from 20 to 100 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Oct. KEYS: A captain also fishes the Hawk Channel patch reefs, about 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- May-Sep, Nov. KEYS: Survey divers saw them on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- May-Nov. SE: Survey divers saw them on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Sep, Nov. KEYS: Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Survey divers saw one of 10 in or more on 8-17% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Tip, KEYS: Grid-search, verify marks, then anchor. ([Capt. Matt (Marathon Sport Fishing)](https://www.youtube.com/watch?v=VhIEUBWXXN0) C)
 - **Still missing:** SE Dec-Apr; KEYS Jan-Apr.
@@ -79,11 +81,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Dawn and daytime: tagged Dry Tortugas fish were on the reef edge most then, and least at night. ([SEDAR64-RD03](https://sedarweb.org/documents/sedar-64-rd-03-examining-movement-patterns-of-yellowtail-snapper-ocyurus-chrysurus-in-the-dry-tortugas-florida) A)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- SE: Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 ### Letting it go
 

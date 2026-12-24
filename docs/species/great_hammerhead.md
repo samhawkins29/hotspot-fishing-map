@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- A warm-water coastal shark, mostly inside about 260 ft. Some move toward cooler water in summer. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
 
 ### Depth
 
@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Stingrays first, then fish and other sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
 
 ### Stays put or follows
 
@@ -72,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

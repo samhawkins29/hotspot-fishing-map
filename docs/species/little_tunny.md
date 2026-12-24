@@ -59,10 +59,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live sardines. Lures: Small metal jigs. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
-- Tip, Jul. PAN: Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
 
 ### How to fish it
 
+- Jul. PAN: Topwater plugs took them off the beach in July, a forum report says. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
 - Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 
 ### Best light, tide and moon
@@ -75,7 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

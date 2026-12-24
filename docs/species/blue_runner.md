@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It moves offshore to spawn from January to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -35,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Small fish, shrimp and squid. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
 
 ### Stays put or follows
 
@@ -45,7 +46,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Grown ones are inshore and near shore. Young ones school by floating objects. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/blue-runner/) A)
 
 ## How to catch it
 
@@ -59,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. PAN: A 1 1/8 oz casting spoon from the beach in August, a forum report says. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 - Mostly caught as bait for kings, grouper and wahoo: sabiki around markers and buoys. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
@@ -71,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

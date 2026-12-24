@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN, BIGBEND, SW: Young fish live in seagrass, females of 1 to 4 years on nearshore hard bottom, and grown fish offshore. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
 - High ledges, holes and wrecks with bait schools overhead. More hiding places beats more bait. ([Naughton 1985](https://repository.library.noaa.gov/view/noaa/9139) A; [Lindberg 2006](https://pesquisa.bvsalud.org/portal/resource/en/mdl-16711059) A; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; [McGovern 2005](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
 - The app: Sticks close to bottom structure such as ledges, hard bottom, rock piles and artificial reef modules; spots near mapped structure score higher. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
 
@@ -86,13 +87,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: Go past 160 ft: that is where males were caught, at 41 in on average. Females averaged 31 in and came from 15 ft out. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gag-male-abundance/) A)
+- NE, ECF: Go deeper: tagged fish averaged about 23 in at 50 ft and about 34 in from 150 ft out. ([SEDAR10-RD04](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
 
 ### Letting it go
 
 - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
 - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Depth kills: about 14% died after release from 50 ft and about 95% from 310 ft, a tagging study worked out. ([SEDAR10-RD04](https://sedarweb.org/documents/s10rd04-a-tag-and-recapture-study-of-gag-off-the-southeastern-us) A)
 
 ## Checks
 

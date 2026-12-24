@@ -62,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jul. ECF: Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 
 ### Best light, tide and moon
@@ -74,7 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

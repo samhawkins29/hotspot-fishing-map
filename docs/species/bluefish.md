@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It follows schools of baitfish. Grown ones are offshore in fall and winter, and fish from the northeast come down to Florida's east coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -75,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

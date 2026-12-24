@@ -100,27 +100,31 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jan. NE: Two ways: ballyhoo at about 7 knots, or big lures with heavy weights at 15 to 18 knots. ([Scott Stanley, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=141865) B)
+- SE: High-speed troll at 14 to 15 knots, faster when it is calm. When one hits, keep the boat moving. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) B)
+- Nov-Feb. KEYS: Small live bonito with no weight over a wreck in 90-300 ft, or troll at 6 knots. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
+- May. PAN: High-speed troll at 14 to 18 mph with large, heavy baits in May. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Sep-Oct. SW: Slow-troll live baits as slowly as you can. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Tip, Nov. NE: Late fall: high-speed troll skirted lures just inside the ledge. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Tip, Jan. NE: Wahoo two ways: 7 kt ballyhoo or 15-18 kt big lures. ([Scott Stanley, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=141865) B)
-- Tip, NE: Wahoo: speed matters more than depth, about 18 knots. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) B)
-- Tip, SE: High-speed troll 14-15 kt; faster when calm. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) B)
-- Tip, SE: On a strike, don't touch the throttle. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) B)
-- Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Tip, NE: 16.5 kn straight line, five lures at 50-250 ft. ([Corey Maire (team Florida Girl)](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C)
+- Tip, SE: High-speed troll around 18 knots. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
+- Tip, SE: Label reels with distances; use line markers. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
+- Tip, SE: Wahoo: 10-15 kn, subsurface lures, bent-butt rods. ([George Poveromo](https://www.saltwatersportsman.com/?p=56550) C)
 - Steep bottom: the ledge, humps, wrecks and live bottom; a 0.5-3 °F break over structure. First light to about 9 am and the evening; calm days just before a cold front. Wire or cable everywhere: wahoo cut mono. ([Florida](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html) C)
 
 ### Best light, tide and moon
 
-- Tip, NE: Same article: trolling speed matters more than lure depth, about 18 knots with weights to keep lures in; best at first light to about 9 am, late afternoon near sunset, and an afternoon tide change. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) B)
-- Tip, SE: Be out for the sunrise bite. ([Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
-- Tip, SE: Lures in the water before sunrise; best 6-9 am. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C)
+- NE: First light to about 9 a.m., late afternoon to sunset, and an afternoon tide change. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) B)
+- SE: About 6 to 9 a.m. Have lures out before the sun is up. Late afternoon is next best. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=hO7BpVHZ7cA) C; [Greg (GotEmOnGreg)](https://www.youtube.com/watch?v=felec-Ctz_w) C)
+- Nov-Feb. KEYS: Early or late in the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Mar. NE: The biggest tend to come around the March full moon. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/how-a-few-center-console-pioneers-in-northeast-florida-revolutionized-wahoo-fishing/article_f3fdfdda-6101-56de-8576-b843173a3e6d.html) A)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

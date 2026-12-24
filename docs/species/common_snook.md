@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It holds near shore by mangroves, seagrass, beaches and structure. It can't handle water colder than about 60°F. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -44,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Fish, shrimp and crabs, from the time it is about 2 in long. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/) B)
 
 ### Stays put or follows
 
@@ -62,7 +63,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
-- Tip, Jun. SW: Reef snook: sabiki threadfins, drop on a 4/0 circle. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 
 ### Bait and lures
 
@@ -70,19 +70,25 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Aug. SE: Live sardines at the inlet on strong moving tides, in or out, a forum report says. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
+- Jun. SW: A live threadfin on a 4/0 circle hook around nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Aug. SW: At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Sep-Oct. BIGBEND: Topwater at creek mouths, at first light and on the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Aug. SE: Strong moving tides, in or out. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
+- Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Jun. SW: Nearshore reefs held fish of 30-40 in in June. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 
 ### Letting it go
 
-- Tip, Nov-Feb. SW: Leave snook alone when water drops into the low 60s. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- 98% lived in a Florida study. If the hook is deep, cut the line and leave it in. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Nov-Feb. SW: When the water drops into the low 60s they are weak. A captain leaves them alone. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 
 ## Checks
 

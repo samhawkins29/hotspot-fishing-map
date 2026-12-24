@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It follows warm currents such as the Gulf Stream: north in the warm months, back to the tropics in winter. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/) B)
 - The app: Larger sharks use shelf-edge banks and oil platforms in the Gulf. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
 
 ### Depth
@@ -37,7 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Almost anything: turtles, rays, other sharks, fish, birds and squid. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tiger-shark/) B)
 
 ### Stays put or follows
 
@@ -73,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 - Tip: Quick release, and look for research tags. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-a-tiger-shark-tale/) C)
 
 ## Checks

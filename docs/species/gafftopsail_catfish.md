@@ -52,15 +52,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Fish-finder (Carolina) rig, Two-hook surf (pompano) rig. Rods: Inshore spinning, Surf rod. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Rigs: Fish-finder (Carolina) rig, Two-hook surf (pompano) rig. Rods: Inshore spinning, Surf rod. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### Bait and lures
 
-- Bait: Live shrimp, Cut bait, Small crabs. Lures: Spoons, Soft plastics. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Bait: Live shrimp, Cut bait, Small crabs. Lures: Spoons, Soft plastics. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### How to fish it
 
-- Passes, channels, the surf and piers; they fight hard. Sharp, venomous spines and slime: hold the fish with a towel or lip gripper. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Passes, channels, the surf and piers; they fight hard. Sharp, venomous spines and slime: hold the fish with a towel or lip gripper. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### Best light, tide and moon
 
@@ -72,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 
