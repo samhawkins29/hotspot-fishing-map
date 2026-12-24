@@ -65,6 +65,7 @@ async function run(name, width, height, full) {
   await page.waitForTimeout(600);
   await page.mouse.click(c.x + c.width / 2 + 20, c.y + c.height * 0.4);
   await page.locator('#info-sheet button:has-text("Go to")').first().click({ timeout: 15000 });
+  await page.waitForFunction(() => /\d/.test(document.querySelector('#gps-readout .ro-nav')?.textContent || ''), null, { timeout: 15000 }); // GPS on: the position box has its full height
   await page.waitForTimeout(400);
   bad = [];
   for (const id of [...SHEETS, 'btn-measure']) {
