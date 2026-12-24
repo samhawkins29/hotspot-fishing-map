@@ -33,7 +33,7 @@ Keep this stable: the shared log merges files by `id`, and old files must keep w
 | `position_source`, `mark_name`, `gps_accuracy_m` | `gps`, `mark` (a named reef, wreck or waypoint) or `map`; mark name; GPS accuracy |
 | `species_id`, `species_name` | Id from `data/hotspot-rules.json`, or `other:<name>` |
 | `count`, `kept`, `length_in`, `notes` | Optional details (`kept`: true, false or null) |
-| `conditions.depth_ft`, `depth_source` | Depth grid (~500 m) or chart depth at low tide in bays and rivers. An estimate, not your sounder |
+| `conditions.depth_ft`, `depth_source` | NOAA depth surveys (~200 yd grid), the half-mile grid in deep water, or chart depth at low tide in bays and rivers. An estimate, not your sounder |
 | `conditions.sst_f`, `sst_source`, `sst_age_h`, `chl_mg_m3` | Satellite water temp and chlorophyll at the spot (from the hot spot inputs when the SST layer is off) |
 | `conditions.moon_phase`, `moon_lit_pct` | Worked out on the device |
 | `conditions.tide_stage`, `tide`, `wind` | Nearest NOAA tide station within 25 nm and buoy within 60 nm, from the 2-hour data files |

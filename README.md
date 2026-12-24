@@ -194,7 +194,7 @@ Display only; none of these change a score.
 
 | File | Source |
 |---|---|
-| `data/contours.json`, `data/depth.bin` | Built by `tools/build_bathy.py` from SRTM15+ (NOAA CoastWatch ERDDAP `srtm15plus`). Will be rebuilt from the NCEI Coastal Relief Model when NCEI's server is back up. |
+| `data/contours.json`, `data/depth.bin`, `data/bathy/` | NOAA BlueTopo and 2023 Coastal Relief Model, set to chart soundings: `tools/fetch_bathy.py`, then `tools/build_bathy.py` and `tools/apply_fine_depths.py` ([docs/DEPTHS.md](docs/DEPTHS.md)) |
 | `data/structures.json`, `data/hardbottom.json`, `data/reef_zones.json` | Florida structure database (FWC, FWRI, NOAA ENC, NOAA FKNMS, NPS, FL DEP) |
 | `data/regulations.json` | Rules reminder text and links |
 | `data/guides/` | Guides: `index.json` plus one JSON file per guide, each fact with its source. Check with `node dev/guides-check.mjs` |

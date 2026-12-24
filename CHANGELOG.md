@@ -37,6 +37,23 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 8:26 AM — Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
+
+**What:** Tapped depths, contour lines and the depth part of the hot spot score now come from NOAA's sonar surveys (BlueTopo), about
+five times finer than before out to 1,200 ft. Against depths survey divers wrote down in the Keys, a tapped depth is now typically 3 ft
+off (was 8). **Bottom depth (bathymetry)** in Layers replaces Rainbow depth shading: same colors, but you can see ledges, holes and
+channels, and it works offline. Zoomed in, thin 30, 60, 150, 300 and 400 ft lines appear. Each layer's note says what it is, how anglers
+use it and why charts have it. Reefs and wrecks nobody measured get better estimated depths.
+
+**Hot spots:** reefs where survey crews really caught the fish, but the app scored 0 because it had the wrong depth, are about half as
+common. How well spots are ranked barely changed (small moves both ways, inside the noise). Two Keys test limits were
+lowered because the scores slipped by about the size of the noise: gray triggerfish (0.52 to 0.48, limit now 0.45) and lane snapper
+(0.58 to 0.56, limit now 0.54). The trolling route tries finer turns off Jupiter, where the sharper ledge left it stuck too deep.
+
+**Why:** Samuel asked what map data was still missing (voice, Dec 23), said yes to finer depths, and asked for bathymetry as its own layer
+with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v88-depth-1.
+=======
+<<<<<<< HEAD
 ### 8:15 AM — Refresh buttons that recalculate ([#102](https://github.com/samhawkins29/hotspot-fishing-map/pull/102))
 
 - **What:** A small round-arrow button on the **trolling route** card, the **Top spots** card, the water temp label at the top of the map and the **Maps** menu. Tap it and the app checks for newer satellite data, scores the hot spots again and redraws the trolling line. On the route and Top spots cards it also does it for the part of the map you are looking at. Each card now says when it was last worked out and how old its water temps are ("Updated 5:20 PM · temps 2 h old"), and tells you when there is nothing newer yet or no signal. The opened water temp label and the Maps menu show **Last refreshed** next to the picture times. The label's button used to show only when the picture was 3 h old; it is always there now. On a phone, opening the water temp box now folds Top spots, which used to cover it. SW v87-refresh-1.
@@ -50,6 +67,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 - What to look for, for all 105 fish, and every source graded. **Fish cards** now say where the fish is this month in your area ("June here") and what to look for. The water temperature, what it wants and the sources open under "Season, food and how to fish". Every one of the 558 lines has a source, graded A to C. Where nobody has published an answer, the card says so instead of guessing. **Source grades count in the score:** each source is graded A to F by what kind it is, whether we read it and where the work was done, and a setting with no good source now counts half as much. Tested on survey catches, reef fish ranks moved up very slightly (by 0.001 to 0.002) and no fish got clearly worse, so this makes the score fairer, not much more accurate. **New catch records:** 34,498 NOAA longline sets far off Florida and Georgia and in the eastern Gulf, 1992-2005 (mahi, wahoo, tunas, swordfish) and 12,843 FWC net hauls in the Indian River Lagoon, month by month. They agree with our mahi, snook and permit seasons. They disagree on summer wahoo and fall bigeye tuna, which are listed in docs/FISH-GUIDE.md and not changed. **Studies from elsewhere** now have to be shown to apply here before they count: the study's water temperature, depth, bottom and currents are set next to ours, and how much matches sets how much it counts. First pass covers 7 studies. It also caught two mistakes: silk snapper depth rested on a study that gives none, and cubera snapper stomachs held only fish, not crabs. **Food web:** Gulf trawl counts for July to October bait, and Gulf wahoo stomachs. New: `js/fishguide.js`, `data/fish-guide.json`, `data/source-reviews.json`, `data/value-sources.json`, `data/source-match.json`, `data/florida-waters.json`, `data/source-grades.json`, `tools/florida_waters.py`, `tools/grade_sources.py`, `tools/build_fish_guide.py`, `tools/catch_records_2026_12/`, `dev/fish-guide-check.mjs`, docs/FISH-GUIDE.md, docs/SOURCE-RATINGS.md. Terms credits updated. SW v85-fish-guide-1. Why: Samuel (Dec 23) asked, for every fish, where it is by month and region, the temperature and bait behind it, what it wants and what to look for; to never fill in anything without a cited source; for every source to be rated and the rating to count in the algorithm; and to use research from anywhere in the world as long as it applies in our area.
 - Black sea bass, the full card: why they're there, how to catch them, best time, bigger ones, letting them go, and which stretches of coast survey traps did best on. Main finding: off NE Florida you catch the most in 60-80 ft (81% of survey traps, 0.4 lb average) and bigger ones deeper (0.7 lb average in 100-120 ft). Bite is better in cold bottom water. The same parts were started for 30 or so snappers, groupers, triggerfish, amberjack, hogfish and tilefish, from the same traps and from captain and crew tips graded C or better. New: `tools/trap_sizes_2026_12/` (size by depth from 2,800 survey trap sets). Scores unchanged. Why: Samuel (Dec 23) asked for black sea bass to get the full treatment.
+>>>>>>> origin/main
 
 ### 7:54 AM — Keys, Florida Bay and Biscayne Bay forecasts read in full ([#105](https://github.com/samhawkins29/hotspot-fishing-map/pull/105))
 

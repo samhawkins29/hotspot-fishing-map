@@ -1,0 +1,201 @@
+// Finer depths near shore and across the shelf (data/bathy/, built by tools/build_bathy.py): ~0.1 nm cells out to
+// 1,200 ft, in 1 degree tiles loaded as they are needed. Two uses:
+//   depthFine(lon, lat)      tapped depths (falls back to the ~0.5 nm grid in js/depth.js)
+//   addBathyLayer(map, ...)  the Bottom depth layer: depth colors with the bottom's shape shaded in
+// Without the tiles (first visit offline, very old browser) everything falls back to the coarse grid.
+import { depthAt, loadDepthGrid } from './depth.js';
+import { clipTile } from './watermask.js';
+
+const BASE = 'data/bathy/';
+const FINE_ZOOM = 9;       // below this a screen pixel is bigger than a fine cell, so the coarse grid is enough
+const MAX_TILES = 16;      // about 0.7 MB of memory each
+const SIZE = 256;
+const RETRY_MS = 20000;    // after a tile could not be loaded, wait this long before asking again
+
+let index = null, indexLoading = null;
+const failedAt = new Map(); // file -> when it last could not be loaded
+const tooSoon = (f) => Date.now() - (failedAt.get(f) ?? -Infinity) < RETRY_MS;
+const tiles = new Map();   // 'r_c' -> { p: promise, d: Uint16Array | null }, oldest use first
+
+function loadIndex() {
+  if (!indexLoading) {
+    if (tooSoon('index')) return Promise.reject(new Error('depth tiles: waiting to retry'));
+    indexLoading = fetch(BASE + 'index.json')
+      .then((r) => { if (!r.ok) throw new Error('depth tiles ' + r.status); return r.json(); })
+      .then((j) => { index = { ...j, files: new Map(j.tiles.map((t) => [`${t.r}_${t.c}`, t.f])) }; return index; })
+      .catch((e) => { indexLoading = null; failedAt.set('index', Date.now()); throw e; });
+  }
+  return indexLoading;
+}
+
+/** (N+2)^2 depths from a tile: gzip, low bytes then high bytes, differences down then across. */
+async function unpack(res, w) {
+  const u = new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const n = w * w;
+  if (u.length !== n * 2) throw new Error('depth tile size');
+  const v = new Uint16Array(n);
+  for (let i = 0; i < n; i++) v[i] = u[i] | (u[n + i] << 8);
+  for (let i = w; i < n; i++) v[i] += v[i - w];
+  for (let i = 0; i < n; i++) if (i % w) v[i] += v[i - 1];
+  return v;
+}
+
+/** Depths of tile row r, column c, or null where there is no tile. Rejects when it could not be loaded. */
+async function tile(r, c) {
+  const ix = index || await loadIndex();
+  const key = `${r}_${c}`, f = ix.files.get(key);
+  if (!f) return null;
+  if (tooSoon(f)) throw new Error(`${f}: waiting to retry`);
+  let t = tiles.get(key);
+  if (t) tiles.delete(key);
+  else {
+    t = { d: null };
+    t.p = fetch(BASE + f).then((res) => { if (!res.ok) throw new Error(`${f}: ${res.status}`); return unpack(res, ix.cells + 2); })
+      .then((d) => (t.d = d)).catch((e) => { if (tiles.get(key) === t) tiles.delete(key); failedAt.set(f, Date.now()); throw e; });
+  }
+  tiles.set(key, t);
+  while (tiles.size > MAX_TILES) tiles.delete(tiles.keys().next().value);
+  return t.p;
+}
+
+/** Depth from one loaded tile, between cells: feet, 0 on land, null where there is no fine depth. */
+function sample(d, r, c, lon, lat) {
+  const n = index.cells, w = n + 2;
+  const fx = (lon - index.west - c) * n + 0.5, fy = (index.north - lat - r) * n + 0.5; // the spare edge cell is column 0
+  const x = Math.min(n, Math.floor(fx)), y = Math.min(n, Math.floor(fy)), tx = fx - x, ty = fy - y;
+  const q = [d[y * w + x], d[y * w + x + 1], d[(y + 1) * w + x], d[(y + 1) * w + x + 1]];
+  if (q.includes(index.deep)) return null;
+  const near = q[(ty >= 0.5 ? 2 : 0) + (tx >= 0.5 ? 1 : 0)];
+  if (!near) return 0;
+  const k = [(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty];
+  let s = 0, t = 0;
+  for (let i = 0; i < 4; i++) if (q[i]) { s += q[i] * k[i]; t += k[i]; }
+  return Math.max(1, Math.round(s / t));
+}
+const at = (lon, lat) => [Math.floor(index.north - lat), Math.floor(lon - index.west)];
+
+const FINE_WAIT_MS = 800; // on a weak signal a tapped card opens with the coarse depth rather than wait for the tile
+
+/** { ft, fine } at a spot. ft is null on land or outside the map. */
+export async function depthFine(lon, lat) {
+  const load = loadIndex().then(() => { const [r, c] = at(lon, lat); return tile(r, c).then((d) => (d ? sample(d, r, c, lon, lat) : null)); })
+    .catch(() => null); // not saved for offline yet
+  const v = await Promise.race([load, new Promise((ok) => { setTimeout(ok, FINE_WAIT_MS, null); })]);
+  if (v != null) return { ft: v || null, fine: true };
+  return { ft: depthAt(lon, lat), fine: false };
+}
+
+/** Depth right now for the position box: the fine depth when its tile is loaded (asks for it when not), else the coarse grid. */
+export function depthNow(lon, lat) {
+  if (!index) loadIndex().catch(() => {});
+  else {
+    const [r, c] = at(lon, lat), t = tiles.get(`${r}_${c}`);
+    if (t?.d) { const v = sample(t.d, r, c, lon, lat); if (v != null) return v || null; }
+    else if (!t) tile(r, c).catch(() => {});
+  }
+  return depthAt(lon, lat);
+}
+
+// ---------------------------------------------------------------------------
+// The layer: map tiles drawn on the device, so it works offline and stays sharp when zoomed in
+// ---------------------------------------------------------------------------
+const RAD = Math.PI / 180;
+const tileLon = (x, z) => x / 2 ** z * 360 - 180;
+const tileLat = (y, z) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / 2 ** z))) / RAD;
+
+/** Depths for a block of fine cells from (x0, y0): coarse grid where there is no fine depth, 0 on land. */
+async function block(x0, y0, w, h, coarse) {
+  const n = index.cells, tw = n + 2, out = new Float32Array(w * h);
+  const lonOf = (x) => index.west + (x + 0.5) / n, latOf = (y) => index.north - (y + 0.5) / n;
+  for (let r = Math.floor(y0 / n); r <= Math.floor((y0 + h - 1) / n); r++) {
+    for (let c = Math.floor(x0 / n); c <= Math.floor((x0 + w - 1) / n); c++) {
+      const d = await tile(r, c);
+      for (let y = Math.max(y0, r * n); y < Math.min(y0 + h, (r + 1) * n); y++) {
+        for (let x = Math.max(x0, c * n); x < Math.min(x0 + w, (c + 1) * n); x++) {
+          const v = d ? d[(y - r * n + 1) * tw + x - c * n + 1] : index.deep;
+          out[(y - y0) * w + x - x0] = v === index.deep ? coarse(lonOf(x), latOf(y)) : v;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Same, from the coarse grid alone. */
+function coarseBlock(x0, y0, w, h, g) {
+  const out = new Float32Array(w * h);
+  for (let y = Math.max(0, -y0); y < h && y0 + y < g.height; y++) for (let x = Math.max(0, -x0); x < w && x0 + x < g.width; x++) out[y * w + x] = g.values[(y0 + y) * g.width + x0 + x];
+  return out;
+}
+
+async function drawTile(z, tx, ty, colorOf) {
+  const g = await loadDepthGrid();
+  const west = tileLon(tx, z), east = tileLon(tx + 1, z), north = tileLat(ty, z), south = tileLat(ty + 1, z);
+  if (east < g.west || west > g.east || south > g.north || north < g.south) return null;
+  // cells per degree, and the position of cell (0, 0)
+  const pick = (fine) => fine ? { n: index.cells, w: index.west + 0.5 / index.cells, nn: index.north - 0.5 / index.cells }
+    : { n: (g.width - 1) / (g.east - g.west), w: g.west, nn: g.north };
+  const span = (q) => {
+    const x0 = Math.floor((west - q.w) * q.n) - 2, y0 = Math.floor((q.nn - north) * q.n) - 2;
+    return [x0, y0, Math.ceil((east - q.w) * q.n) + 3 - x0, Math.ceil((q.nn - south) * q.n) + 3 - y0];
+  };
+  let q = null, box, d;
+  if (z >= FINE_ZOOM) {
+    try {
+      await loadIndex();
+      q = pick(true); box = span(q);
+      d = await block(...box, (lon, lat) => depthAt(lon, lat) || 0);
+    } catch { q = null; rough = true; }
+  }
+  if (!q) { q = pick(false); box = span(q); d = coarseBlock(...box, g); }
+  const [x0, y0, w, h] = box;
+  const canvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(SIZE, SIZE) : Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
+  const ctx = canvas.getContext('2d'), img = ctx.createImageData(SIZE, SIZE), px = new Uint32Array(img.data.buffer);
+  const cellFt = 364800 / q.n; // north-south size of a cell in feet
+  let drew = false;
+  for (let py = 0; py < SIZE; py++) {
+    const lat = tileLat(ty + (py + 0.5) / SIZE, z), fy = (q.nn - lat) * q.n - y0, y = Math.floor(fy), v = fy - y;
+    const cos = Math.cos(lat * RAD);
+    for (let i = 0; i < SIZE; i++) {
+      const fx = (west + (i + 0.5) / SIZE * (east - west) - q.w) * q.n - x0, x = Math.floor(fx), u = fx - x;
+      const o = y * w + x;
+      if (!d[(v >= 0.5 ? o + w : o) + (u >= 0.5 ? 1 : 0)]) continue; // land
+      const a = d[o], b = d[o + 1], c = d[o + w], e = d[o + w + 1];
+      const ka = a ? (1 - u) * (1 - v) : 0, kb = b ? u * (1 - v) : 0, kc = c ? (1 - u) * v : 0, ke = e ? u * v : 0;
+      const ft = (a * ka + b * kb + c * kc + e * ke) / (ka + kb + kc + ke);
+      // Light from the north-west. The shelf is nearly flat, so slopes are exaggerated: a 5 ft rise across a fine cell shows clearly.
+      let shade = 0;
+      const l = d[o - 1], r = d[o + 2], t = d[o - w], s = d[o + 2 * w];
+      if (a && b && c && e && l && r && t && s) {
+        const gx = ((b - l) * (1 - u) + (r - a) * u) / (2 * cellFt * cos), gy = ((c - t) * (1 - v) + (s - a) * v) / (2 * cellFt);
+        shade = -Math.tanh((gx + gy) * 90 * Math.min(1, 150 / ft)); // deep slopes are far steeper, so they get less
+      }
+      px[py * SIZE + i] = colorOf(ft, shade);
+      drew = true;
+    }
+  }
+  if (!drew) return null;
+  ctx.putImageData(img, 0, 0);
+  await clipTile(ctx, SIZE, z, west, south, east, north);
+  return canvas;
+}
+
+let blank = null;
+let rough = false; // a tile was drawn from the coarse grid because the fine depths would not load
+/** Add the layer to the map once. colorOf(ft, shade -1..1) returns a packed pixel (js/raster.js rgba). */
+export function addBathyLayer(maplibregl, map, id, colorOf, beforeId) {
+  maplibregl.addProtocol('bathy', async ({ url }) => {
+    const [z, x, y] = url.slice('bathy://'.length).split('/').map(Number);
+    const canvas = await drawTile(z, x, y, colorOf);
+    if (canvas) return { data: await createImageBitmap(canvas) };
+    blank ||= new ImageData(1, 1);
+    return { data: await createImageBitmap(blank) };
+  });
+  const template = 'bathy://{z}/{x}/{y}';
+  map.addSource(id, { type: 'raster', tiles: [template], tileSize: SIZE, minzoom: 4, maxzoom: 12, bounds: [-88.5, 23.5, -78.5, 31.5], attribution: 'Depths: NOAA BlueTopo, NCEI' });
+  map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } }, beforeId);
+  // signal came back: draw the coarse tiles again
+  const again = () => { if (rough && !tooSoon('index') && ![...failedAt.keys()].some(tooSoon)) { rough = false; map.getSource(id)?.setTiles([template]); } };
+  map.on('moveend', again);
+  window.addEventListener('online', () => { failedAt.clear(); again(); });
+}
