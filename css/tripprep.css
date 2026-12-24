@@ -39,6 +39,7 @@
 .tp-rig { border-top: var(--border-w) solid var(--border); padding: 6px 0 2px; }
 .tp-parts { font-size: .92rem; }
 .tp-how summary { min-height: var(--touch-sm); display: flex; align-items: center; cursor: pointer; color: var(--link); font-weight: var(--weight-strong); }
+.tp-grade { font-size: .72rem; font-weight: 700; padding: 0 5px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
 .tp-typ { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
 .tp-muted { color: var(--text-2); font-size: .85rem; }
 .tp-gear { color: var(--warn-fg); background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: 4px 8px; margin: 4px 0; }

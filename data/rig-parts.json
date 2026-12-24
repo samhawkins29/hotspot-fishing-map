@@ -22,7 +22,14 @@
   "fs_grouper_pros": { "title": "Florida Sportsman: Grouper bottom rigs and baits by the pros", "url": "https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790" },
   "fs_cobia_jig": { "title": "Florida Sportsman: The jig and switch for cobia", "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296" },
   "fs_pompano_jigs": { "title": "Florida Sportsman: Pompano fishing with jigs", "url": "https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821" },
-  "ist_mahi": { "title": "In The Spread: Complete mahi-mahi fishing tackle guide", "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168" }
+  "ist_mahi": { "title": "In The Spread: Complete mahi-mahi fishing tackle guide", "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168" },
+  "fs_sword_easier": { "title": "Florida Sportsman: Slightly easier sword rigs (night rigs, Capt. Pat Price, Stuart)", "url": "https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224" },
+  "mm_dredge": { "title": "Marlin Magazine: Tournament dredge rigging tips (Capts. Fawcett, Pagano, Yates)", "url": "https://www.marlinmag.com/howto/tournament-dredge-rigging-tips/" },
+  "tackleroom_dredge": { "title": "The Tackle Room: How to rig a dredge (setup, hardware and retrieval)", "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-setup-hardware-retrieval-systems" },
+  "sws_cubera": { "title": "Salt Water Sportsman: How to catch cubera snapper (Capts. Jeffries and Bouncer Smith, Key Largo)", "url": "https://www.saltwatersportsman.com/how-to-catch-cuber-snapper" },
+  "mm_stanczyk": { "title": "Marlin Magazine: Popular daytime swordfish baits (Capt. Nick Stanczyk, Islamorada)", "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/" },
+  "fs_spadefish": { "title": "Florida Sportsman: Fishing for spadefish (off Mayport)", "url": "https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143" },
+  "fs_seabass": { "title": "Florida Sportsman: Black sea bass fishing off Northeast Florida (Rick Ryals)", "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977" }
  },
  "types": {
   "braid": {
@@ -188,7 +195,14 @@
    "what": "A loop tied so it stands out from the main line, with a hook (or a hook leader) hung from it.",
    "why": "It puts several baits at different heights off the bottom without any hardware, which matters on a chicken rig fished for mixed reef fish.",
    "tip": "Keep droppers shorter than the space between them so the hooks don't wrap each other.",
-   "src": ["fs_top10rigs"]
+   "src": ["fs_top10rigs"],
+   "variants": [
+    { "match": "floss|top of the wind-on", "name": "Weight station on the leader",
+      "what": "Loops of waxed rigging floss tied tightly around the wind-on leader.",
+      "why": "It gives the weight a fixed spot on the leader without cutting or knotting it.",
+      "tip": "With light mono between two loops, the weight snaps off when a fish bites.",
+      "src": ["mm_stanczyk"] }
+   ]
   },
   "hook": {
    "name": "Hook",
@@ -305,6 +319,23 @@
    "tip": "Use circle hooks with natural bait where the rules call for them (reef fish and sharks).",
    "src": ["fwc_basics", "fwc_gear"],
    "variants": [
+    { "match": "lobster", "name": "Live lobster",
+      "what": "A whole live lobster with one hook in the head and one in the tail.",
+      "why": "It is the bait captains name first for big cubera snapper. A second hook catches fish that only grab the tail.",
+      "tip": "Use only lobster that is legal to have on board. Blue crab works before the season.",
+      "src": ["sws_cubera"] },
+    { "match": "jellyfish", "name": "Jellyfish strip",
+      "what": "A strip cut from a cannonball jellyfish (jelly ball).",
+      "why": "Spadefish eat jellyfish, and a strip is the easiest bait to fool them with.",
+      "src": ["fs_spadefish"] },
+    { "match": "fishbites|gulp", "name": "Scented strip",
+      "what": "A tough man-made strip soaked in scent.",
+      "why": "It stays on the hook when grunts and small fish peck at it.",
+      "src": ["fs_seabass"] },
+    { "match": "belly strip", "name": "Belly strip",
+      "what": "A long strip of tough belly skin and meat, trimmed to a point.",
+      "why": "It flutters like a live fish, and the tough skin holds up when a swordfish slashes it.",
+      "src": ["mm_stanczyk"] },
     { "match": "ballyhoo", "name": "Rigged ballyhoo",
       "what": "A whole ballyhoo rigged on a hook so it swims or skips when trolled.",
       "why": "The classic trolling bait for sailfish, mahi, kings and wahoo.",
@@ -374,6 +405,13 @@
    "what": "A string of six or more tiny hooks dressed with flashy skin or fish skin, with a weight on the bottom.",
    "why": "Jigged up and down in a bait school it catches several baitfish at once: the easiest way to fill the livewell.",
    "src": ["fs_rig_baitfish"]
+  },
+  "dredge": {
+   "name": "Dredge",
+   "what": "A bar with arms like an umbrella frame. Each arm pulls fish or rubber baits. It has no hooks.",
+   "why": "Under water it looks like a tight school of bait. Billfish come up to it, then see your hooked baits right behind.",
+   "tip": "Keep it all the way under water. Heavier lead takes it deeper.",
+   "src": ["mm_dredge", "tackleroom_dredge"]
   }
  },
  "joins": {
@@ -402,50 +440,6 @@
    "why": "Lets you change this part quickly.",
    "src": ["fwc_basics"]
   },
-  "named": [
-   { "match": "small crimped loop", "name": "Small crimped loop (titanium)", "what": "A tiny crimp sleeve that closes a small loop of titanium wire around the eye.", "why": "Slimmer than a knot, and the small loop lets the hook swing so the bait swims freely. A haywire twist does not hold in titanium.", "src": ["fsf_kings_ti"] },
-   { "match": "bimini", "name": "Bimini twist",
-     "what": "A long doubled loop held by a row of twists.",
-     "why": "Keeps nearly full line strength and gives a double line to tie the leader to.", "src": ["fs_kite"] },
-   { "match": "\\bfg\\b", "name": "FG knot",
-     "what": "A slim knot that wraps braid around the leader many times.",
-     "why": "The thinnest, strongest way to join braid to a leader; it slides through the rod guides when casting.", "src": ["fwc_basics"] },
-   { "match": "double uni|uni to uni|uni-to-uni", "name": "Double uni knot",
-     "what": "Two uni knots, one in each line, pulled together.",
-     "why": "An easy way to join braid to a leader or two lines of different sizes.", "src": ["fwc_basics"] },
-   { "match": "uni", "name": "Uni knot",
-     "what": "A simple wrapped knot that works with braid, mono and fluorocarbon.",
-     "why": "One knot that works for almost everything; FWC names it as a good knot for braid.", "src": ["fwc_basics"] },
-   { "match": "palomar", "name": "Palomar knot",
-     "what": "A knot tied with the line doubled through the eye.",
-     "why": "Very strong and simple, and holds well in braid.", "src": ["fwc_basics"] },
-   { "match": "clinch", "name": "Improved clinch knot",
-     "what": "A knot wrapped around the line and tucked back through.",
-     "why": "Quick to tie for hooks and swivels in light to medium mono.", "src": ["fwc_basics"] },
-   { "match": "albright|slim beauty", "name": "Albright knot",
-     "what": "A knot that wraps the lighter line around a folded loop of heavier line.",
-     "why": "Joins lines of very different sizes, or mono to wire.", "src": ["fwc_basics"] },
-   { "match": "haywire", "name": "Haywire twist",
-     "what": "Single-strand wire twisted around itself, then wrapped tight.",
-     "why": "The only safe way to join single-strand wire. Wire is not crimped.", "src": ["rig_sizing", "fs_stinger"] },
-   { "match": "non[- ]slip|kreh|perfection|loop knot", "name": "Loop knot",
-     "what": "A knot that leaves a small fixed loop at the lure or hook.",
-     "why": "The lure swings freely on the loop, so it swims better than on a tight knot.", "src": ["fwc_basics"] },
-   { "match": "dropper", "name": "Dropper loop knot",
-     "what": "A knot that makes a loop standing out from the line.",
-     "why": "Hangs a hook off the main line without any hardware.", "src": ["fs_top10rigs"] },
-   { "match": "surgeon", "name": "Surgeon's loop",
-     "what": "A quick loop made by tying an overhand knot twice in doubled line.",
-     "why": "A fast loop for hanging a sinker you may need to change.", "src": ["fwc_basics"] },
-   { "match": "snell", "name": "Snell knot",
-     "what": "Line wrapped around the hook shank.",
-     "why": "Pulls the hook straight in line with the leader. Good with circle hooks.", "src": ["fwc_basics"] },
-   { "match": "crimp", "name": "Crimp",
-     "what": "A crimp sleeve squeezed around heavy leader or cable.",
-     "why": "In heavy leader and cable a crimp holds better than a knot.", "src": ["rig_sizing"] },
-   { "match": "thread|slide|sliding", "name": "Threaded on",
-     "what": "The line runs through this part, so it slides.",
-     "why": "A sliding sinker or bead lets a fish take the bait without feeling the weight.", "src": ["fs_top10rigs"] }
-  ]
+  "named": [{"match": "small crimped loop", "name": "Small crimped loop (titanium)", "what": "A tiny crimp sleeve that closes a small loop of titanium wire around the eye.", "why": "Slimmer than a knot, and the small loop lets the hook swing so the bait swims freely. A haywire twist does not hold in titanium.", "src": ["fsf_kings_ti"]}, {"match": "bimini", "name": "Bimini twist", "what": "A long doubled loop held by a row of twists.", "why": "Keeps nearly full line strength and gives a double line to tie the leader to.", "src": ["fs_kite"]}, {"match": "\\bfg\\b", "name": "FG knot", "what": "A slim knot that wraps braid around the leader many times.", "why": "The thinnest, strongest way to join braid to a leader; it slides through the rod guides when casting.", "src": ["fwc_basics"]}, {"match": "double uni|uni to uni|uni-to-uni", "name": "Double uni knot", "what": "Two uni knots, one in each line, pulled together.", "why": "An easy way to join braid to a leader or two lines of different sizes.", "src": ["fwc_basics"]}, {"match": "uni", "name": "Uni knot", "what": "A simple wrapped knot that works with braid, mono and fluorocarbon.", "why": "One knot that works for almost everything; FWC names it as a good knot for braid.", "src": ["fwc_basics"]}, {"match": "palomar", "name": "Palomar knot", "what": "A knot tied with the line doubled through the eye.", "why": "Very strong and simple, and holds well in braid.", "src": ["fwc_basics"]}, {"match": "clinch", "name": "Improved clinch knot", "what": "A knot wrapped around the line and tucked back through.", "why": "Quick to tie for hooks and swivels in light to medium mono.", "src": ["fwc_basics"]}, {"match": "albright|slim beauty", "name": "Albright knot", "what": "A knot that wraps the lighter line around a folded loop of heavier line.", "why": "Joins lines of very different sizes, or mono to wire.", "src": ["fwc_basics"]}, {"match": "haywire", "name": "Haywire twist", "what": "Single-strand wire twisted around itself, then wrapped tight.", "why": "The only safe way to join single-strand wire. Wire is not crimped.", "src": ["rig_sizing", "fs_stinger"]}, {"match": "non[- ]slip|kreh|perfection|loop knot", "name": "Loop knot", "what": "A knot that leaves a small fixed loop at the lure or hook.", "why": "The lure swings freely on the loop, so it swims better than on a tight knot.", "src": ["fwc_basics"]}, {"match": "dropper", "name": "Dropper loop knot", "what": "A knot that makes a loop standing out from the line.", "why": "Hangs a hook off the main line without any hardware.", "src": ["fs_top10rigs"]}, {"match": "surgeon", "name": "Surgeon's loop", "what": "A quick loop made by tying an overhand knot twice in doubled line.", "why": "A fast loop for hanging a sinker you may need to change.", "src": ["fwc_basics"]}, {"match": "snell", "name": "Snell knot", "what": "Line wrapped around the hook shank.", "why": "Pulls the hook straight in line with the leader. Good with circle hooks.", "src": ["fwc_basics"]}, {"match": "crimp", "name": "Crimp", "what": "A crimp sleeve squeezed around heavy leader or cable.", "why": "In heavy leader and cable a crimp holds better than a knot.", "src": ["rig_sizing"]}, {"match": "thread|slide|sliding", "name": "Threaded on", "what": "The line runs through this part, so it slides.", "why": "A sliding sinker or bead lets a fish take the bait without feeling the weight.", "src": ["fs_top10rigs"]}]
  }
 }

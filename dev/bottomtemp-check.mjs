@@ -56,7 +56,7 @@ const server = http.createServer(async (req, res) => {
   } catch { res.writeHead(404); res.end(); }
 }).listen(0);
 await new Promise((r) => server.once('listening', r));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 async function run(name, viewport) {
   const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', deviceScaleFactor: SHOTS ? 2 : 1 });
   await ctx.addInitScript(() => { localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA')); });

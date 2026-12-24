@@ -112,3 +112,16 @@ closed area 5 → 0, lines doubling back 2 → 0, dead-end inlets handled 1/9 �
 
 Then check in headless Chrome off Mayport with live data. Bump the settings key in `js/route.js` if saved slider values
 would no longer make sense.
+
+## Refresh button and "Updated" line
+
+The round arrow on the route card (and on Top spots, the top label and the Maps menu) is one shared action, `refreshAll()`
+in `js/app.js`: ask the site for newer satellite data, reload breaks and the Gulf Stream, score the hot spots again, and
+re-plan. On the route card and Top spots the tap also moves the line or list to the view on screen; from the label and
+the Maps menu they stay where they were. The button is icon only with a tooltip. The card then says what happened (new data, nothing newer
+yet, or no signal and recalculated from saved data). Under the title, "Updated 5:20 PM · temps 2 h old" gives when it was
+last worked out and the age of the water temps used (the age of the cloud fill when that is most of the picture).
+"Last refreshed" (opened label, Maps menu) is the last time the site itself answered, by a tap or the 10-minute check.
+
+A refresh can only get what the data job has published. GitHub skips many of its runs, so gaps of several hours happen
+(Dec 23, 2026: nothing between 1:16 AM and 9:01 AM Eastern). Check: `node dev/freshness-check.mjs --part buttons`.

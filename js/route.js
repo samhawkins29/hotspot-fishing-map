@@ -20,6 +20,7 @@ import { buildLedge } from './ledge.js';
 import { getDepthGrid } from './depth.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { toDM, viewMoved } from './geo.js';
+import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 
 const SRC = 'route';
 const STORE = 'hotspot.route.v2';
@@ -97,6 +98,7 @@ export function initRoute(map, opts) {
   let plan = null, lastInfo = null, sst = null, cardEl = null, timer = null, lastGpsPlan = null, note = '';
   // the view the line was planned for: new data (breaks, SST, GPS) re-plans inside it, panning doesn't
   let planBox = null, fishKey = null;
+  let plannedAt = 0, refreshing = false, flash = '', flashTimer = null; // refresh button on the card
   const replanHere = () => { planBox = null; };
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
@@ -380,6 +382,7 @@ export function initRoute(map, opts) {
     if (key !== fishKey) { fishKey = key; planBox = null; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
     ex = await loadExtras();
+    plannedAt = Date.now();
     const bx = planBox || (planBox = viewBox());
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || autoLen(diag);
@@ -498,6 +501,22 @@ export function initRoute(map, opts) {
     note = [main, sNote].filter(Boolean).join(' ');
     draw();
     renderCard();
+  }
+  // The refresh button: this view first (instant), then again once we know if there is newer satellite data.
+  async function refreshNow() {
+    if (refreshing) return;
+    refreshing = true; clearTimeout(flashTimer); flash = 'Checking for newer satellite data…';
+    const plan1 = async () => { clearTimeout(timer); await replan(); };
+    let res = { how: 'fail', age: '' };
+    try {
+      replanHere(); renderCard(null, true);
+      await plan1();
+      res = (await opts.refreshData?.()) || res;
+      await plan1();
+    } catch (e) { console.warn('route refresh', e); }
+    refreshing = false; flash = resultText(res, navigator.onLine !== false);
+    renderCard();
+    flashTimer = setTimeout(() => { flash = ''; renderCard(); }, 8000);
   }
   function schedule(ms = 450) { clearTimeout(timer); timer = setTimeout(replan, ms); }
 
@@ -629,9 +648,11 @@ ${pts}
     cardEl.innerHTML = `
       <div class="rt-head">
         <button class="rt-toggle" data-act="toggle" aria-expanded="${s.open}">${summary}</button>
+        ${refreshBtnHTML({ cls: 'rt-refresh', attrs: 'data-act="refresh"', tip: 'Refresh the trolling line', busy: refreshing })}
         <button class="rt-gear" data-act="gear" aria-expanded="${s.open && s.setOpen}" aria-label="Line settings" title="Line settings">⚙${changed() ? '<span class="rt-gear-dot" aria-hidden="true"></span>' : ''}</button>
         <button class="rt-gpx" data-act="gpx" ${plan && plan.stops > 1 ? '' : 'disabled'}>⬇ GPX</button>
       </div>
+      <p class="rt-note rt-upd" role="status">${flash ? esc(flash) : stampHTML(plannedAt)}</p>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
       ${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
@@ -666,6 +687,7 @@ ${pts}
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
     else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); replanHere(); renderCard(null, true); replan(); }
     else if (act === 'replan') { replanHere(); replan(); }
+    else if (act === 'refresh') refreshNow();
     else if (act === 'gpx') download();
     else if (act === 'share') share();
     else if (act === 'sharelink' && plan) opts.onShareLink?.(plan);

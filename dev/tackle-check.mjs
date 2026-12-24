@@ -6,7 +6,7 @@
 // - circle-hook wording for sharks and reef fish; descending device for reef fish
 // - a sample rundown for every fish in every region builds, with rods, rigs and release gear
 import { readFileSync } from 'node:fs';
-import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, MAX_FISH } from '../js/tripprep-engine.js';
+import { buildRundown, resolveFish, fishForKind, tipsFor, anglerTipsFor, rigBookFor, pickSize, gradedRig, MAX_FISH } from '../js/tripprep-engine.js';
 import { rigArtHTML } from '../js/rig-art.js';
 
 const kb = JSON.parse(readFileSync(new URL('../data/tackle.json', import.meta.url)));
@@ -20,6 +20,14 @@ for (const id of Object.keys(kb.species)) if (!ruleIds.includes(id)) fail(`tackl
 
 const src = new Set(kb.sources.map((s) => s.id));
 for (const s of kb.sources) if (!s.type || !s.title) fail(`source ${s.id} missing type/title`);
+// every outside source is rated (docs/SOURCE-RATINGS.md)
+const grades = JSON.parse(readFileSync(new URL('../data/source-grades.json', import.meta.url))).sources;
+for (const s of kb.sources) if (s.type !== 'project' && !grades[s.id]) fail(`source ${s.id} has no grade: add it to data/source-reviews.json and run tools/grade_sources.py`);
+{
+  const g = { source_grades: { good: { grade: 'C', score: 55 }, poor: { grade: 'D', score: 30 } }, sources: [{ id: 'good' }, { id: 'poor' }, { id: 'own' }] };
+  const weak = (sources, basis = 'sourced') => gradedRig(g, { basis, sources }).weak;
+  if (!weak(['poor']) || weak(['poor', 'good']) || weak(['poor', 'own']) || weak(['poor'], 'estimate')) fail('gradedRig: a rig is weak only when every source is graded under C');
+}
 const checkRefs = (where, o) => {
   for (const r of o.rigs || []) if (!kb.rigs[r]) fail(`${where}: unknown rig ${r}`);
   for (const s of o.setups || []) if (!kb.setups[s]) fail(`${where}: unknown setup ${s}`);
