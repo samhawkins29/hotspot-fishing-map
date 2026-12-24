@@ -31,8 +31,8 @@ The NOAA chart is drawn from 256 px tiles on MapLibre's 512 px grid, so the map 
 `{bbox-epsg-3857}` text MapLibre builds (`tileBBox()`, checked to the digit in `dev/offline-check.mjs`), so the
 service worker finds a downloaded tile with a plain `caches.match()`.
 
-Size: about 13 KB per chart tile (measured Dec 2026). A 45 x 28 nm box off Mayport is about 435 tiles (5.4 MB)
-at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
+Size: about 13 KB per plain chart tile (measured Dec 2026), about 31 KB for the sharp ones phones and tablets use. A
+45 x 28 nm box off Mayport is about 435 tiles (5.4 MB plain, about 13 MB sharp) at Normal and about 1,700 tiles at Close-in. Boxes over 8,000 tiles are refused with a message.
 
 ## Weak signal
 
@@ -44,10 +44,11 @@ screen that needs 20 files doesn't wait 3.5 s for each. A fast answer ends that.
 Measured (Dec 21, headless Chrome, server that accepts connections but never answers): reefs, contours and depth
 show in about 5 s and water temp in about 6.5 s. Before: nothing but the chart after 90 s.
 
-Chart and photo tiles that aren't saved give up after `TILE_WAIT_MS` (5 s). After one tile times out, tiles that
-aren't saved answer "not here" at once for 30 s, with one tile per wave still trying the network: MapLibre asks for
-tiles 16 at a time and waits for its first view before the app draws its layers, so waiting 5 s per wave kept the
-whole map empty for 15 s or more. A data file with no saved copy gives up after `NET_GIVE_UP_MS` (20 s) so the app can
+Chart and photo tiles that aren't saved answer "not here" after `TILE_WAIT_MS` (5 s), while the request itself goes on
+for up to a minute and is saved when it lands. After one tile times out, tiles that aren't saved answer at once for 30 s,
+with one tile per wave still trying the network: MapLibre asks for tiles 16 at a time, so slow ones hold up the rest.
+What happens next with a missing chart tile is under "Chart pictures" below.
+A data file with no saved copy gives up after `NET_GIVE_UP_MS` (20 s) so the app can
 say it isn't saved. The background refresh after serving a saved copy is kept alive with `event.waitUntil`.
 
 Measured again after the back-check (Dec 21, no start-view tiles saved, nothing answering): map up in 5.7 s, reefs,
@@ -55,10 +56,31 @@ contours and depth at 6.5 s, water temp at 7.2 s.
 
 The base map server check (`basemap.js` `firstThatLoads`) gives up after 5 s.
 
+### Chart pictures
+
+Code: `js/chart-tiles.js` and `chartTile()` in `sw.js`. Check: `node dev/chart-text-check.mjs`.
+
+NOAA's chart is a picture with the numbers drawn into it, so text only has the right size when the picture was made for
+the zoom on screen. When a piece is missing, MapLibre stretches one from a wider zoom over the hole and never asks again.
+On Dec 24, with NOAA's server taking 10 to 60 s a piece, that left Samuel's phone with depths about twice as big as
+they should be, blurry, with a seam at the edge of the wider piece. Now:
+
+- **Missing pieces are asked for again** (after 1, 5, 15, 30, 60, then every 120 s, 4 at a time) while they are on screen.
+  That request carries `cache: 'reload'`, which tells `sw.js` to wait up to a minute for it. The stretched piece stays up
+  until the right one is ready.
+- **Sharp screens** (pixel ratio 1.5 or more) ask for 512 px pieces with `DPI=192`, so NOAA draws text and lines at twice
+  the size and they keep their size on screen. Checked against the plain piece for the same place; NOAA doesn't list `DPI`
+  in the service description, so if text ever turns up half size, look there first.
+- **Error pages and empty pictures are never saved.** Overloaded, the server also answers with a see-through empty picture
+  (363 or 1,125 bytes) for places that do have a chart. Ones saved by an earlier version are ignored.
+- **Areas downloaded before Dec 24** hold plain pieces. They still show when the sharp one can't be had.
+
+Text still grows and shrinks a little between zoom steps (0.7 to 1.4 times), because the picture is made for whole zoom steps.
+
 ### Download on weak signal
 
-Each tile or file gets 10 s; Stop aborts everything at once. The download stops by itself and says "the signal is
-too weak" after 12 failures in a row, or if nothing at all came down in 30 s. It checks free space first, keeps only
+Each tile or file gets 30 s (NOAA's server took over 10 s a tile on Dec 24); Stop aborts everything at once. The download stops by itself and says "the signal is
+too weak" after 12 failures in a row, or if nothing at all came down in 45 s. It checks free space first, keeps only
 real pictures (the chart server can answer 200 with an error page), and if the sheet is closed when it ends, a
 short note pops up with the result. The box and detail are fixed when you press Download, so closing the sheet and
 panning away doesn't change what is saved.

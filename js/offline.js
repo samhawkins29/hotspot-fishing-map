@@ -17,6 +17,7 @@
 // See docs/OFFLINE.md.
 import { placeName } from './ramps.js';
 import { isInstalled } from './install.js';
+import { isSharp } from './chart-tiles.js';
 
 const AREAS_KEY = 'hotspot.areas.v1';
 const WARM_KEY = 'hotspot.offlinePack.v1';
@@ -26,7 +27,9 @@ const AREA_ZMIN = 6;
 const DETAIL = { normal: 12, high: 13 };
 const tileZ = (d) => DETAIL[d] + 1;
 const MAX_TILES = 8000;
-const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
+// Average NOAA chart tile off NE Florida: 13 KB measured (Dec 2026: 435 tiles, 5.4 MB). The sharp ones for phones and
+// tablets (js/chart-tiles.js) came out about 2.4 times that on the tiles measured both ways.
+const tileKB = () => (isSharp() ? 31 : 13);
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
 const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/relief/index.json'];
@@ -48,6 +51,15 @@ const R = 6378137, ORIGIN_X = -Math.PI * R, EXTENT = 2 * Math.PI * R, ORIGIN_Y =
 export function tileBBox(x, y, z) {
   const n = 2 ** z, a = EXTENT / n, l = n - y - 1;
   return `${ORIGIN_X + x * a},${ORIGIN_Y + l * a},${ORIGIN_X + (x + 1) * a},${ORIGIN_Y + (l + 1) * a}`;
+}
+/** The see-through empty picture NOAA's chart server sends when it is overloaded (sw.js has the same test). */
+async function isEmpty(blob) {
+  if (blob.size > 1500) return false;
+  try {
+    const g = new OffscreenCanvas(8, 8).getContext('2d');
+    g.drawImage(await createImageBitmap(blob), 0, 0, 8, 8);
+    return g.getImageData(0, 0, 8, 8).data.every((v) => v === 0);
+  } catch { return false; }
 }
 const lonToX = (lon, z) => Math.floor((lon + 180) / 360 * 2 ** z);
 const latToY = (lat, z) => { const r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z); };
@@ -268,7 +280,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const tiles = countTiles(box, AREA_ZMIN, tileZ(detail));
     const m = getManifest();
     const sat = m ? satFiles(m).reduce((s, f) => s + satBytes(m, f), 0) : 0;
-    return { tiles, chartBytes: tiles * TILE_KB * 1e3, satBytes: sat, bytes: tiles * TILE_KB * 1e3 + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: tiles > MAX_TILES };
+    return { tiles, chartBytes: tiles * tileKB() * 1e3, satBytes: sat, bytes: tiles * tileKB() * 1e3 + sat, satDays: m?.products?.sst_blend?.items?.length || 0, tooBig: tiles > MAX_TILES };
   }
 
   async function refreshStorage() {
@@ -441,7 +453,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   }
 
   // ---------- download ----------
-  const FETCH_WAIT_MS = 10000;   // one tile or file that doesn't answer in this long counts as failed
+  const FETCH_WAIT_MS = 30000;   // one tile or file that doesn't answer in this long counts as failed
   const GIVE_UP_AFTER = 12;      // this many failures in a row: the signal is too weak, stop and say so
   let lastResult = '';           // shown once after a download ends
   function toast(text) {
@@ -475,10 +487,10 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
     lastResult = '';
     const signal = () => (AbortSignal.any && AbortSignal.timeout ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(FETCH_WAIT_MS)]) : ctrl.signal);
-    // too many failures in a row, or nothing downloaded at all after 30 s: the signal is too weak
+    // too many failures in a row, or nothing downloaded at all after 45 s: the signal is too weak
     const giveUp = () => { job.weak = true; job.stop = true; ctrl.abort(); renderProgress(); };
     const failed = () => { job.failed++; if (++job.inARow >= GIVE_UP_AFTER) giveUp(); };
-    const watchdog = setTimeout(() => { if (job && job.id === id && !job.netOK) giveUp(); }, 30000);
+    const watchdog = setTimeout(() => { if (job && job.id === id && !job.netOK) giveUp(); }, 45000);
     const wake = await navigator.wakeLock?.request?.('screen').catch(() => null);
     render();
     const cache = await caches.open(cacheName);
@@ -486,20 +498,26 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       const url = tileURL(template, t);
       try {
         // a tile another area already saved: copy it, no download
-        let res = await caches.match(url);
-        const isImage = (r) => r.ok && (r.headers.get('Content-Type') || '').startsWith('image/');
+        let res = await caches.match(url), empty = false;
+        const isImage = async (r) => {
+          if (!r.ok || !(r.headers.get('Content-Type') || '').startsWith('image/')) return false;
+          empty = await isEmpty(await r.clone().blob());
+          return !empty;
+        };
+        if (res && !await isImage(res)) res = null;
         const fromNet = !res;
         if (!res) {
           res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() });
-          if (!isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() }); // one retry
+          if (!await isImage(res) && !job.stop) res = await fetch(url, { cache: 'no-store', mode: 'cors', signal: signal() }); // one retry
         }
         // the chart server sometimes answers 200 with an error page: only keep real pictures
-        if (isImage(res)) {
+        if (await isImage(res)) {
           const blob = await res.blob();
           await cache.put(url, new Response(blob, { headers: { 'Content-Type': res.headers.get('Content-Type') } }));
           job.bytes += blob.size;
           if (fromNet) { job.netOK = true; job.inARow = 0; }
-        } else failed();
+        } else if (empty) { job.netOK = true; job.failed++; } // the server answered: not a weak signal
+        else failed();
       } catch (e) {
         if (e?.name === 'QuotaExceededError') { job.full = true; job.stop = true; ctrl.abort(); }
         else if (!job.stop) failed();

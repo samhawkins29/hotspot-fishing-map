@@ -1,0 +1,166 @@
+// Chart text keeps its size when you zoom, even when NOAA's chart server is slow: node dev/chart-text-check.mjs [--root dir] [--part zooms|slow]
+// A made-up chart server draws each piece in one color per zoom, so the color on screen says which zoom's picture is
+// shown: a piece from a wider zoom is a stretched one, with huge text. Needs Playwright. Run the two parts side by side.
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join } from 'node:path';
+import { createRequire } from 'node:module';
+import { deflateSync, crc32 } from 'node:zlib';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const at = process.argv.indexOf('--root'), ROOT = at > 0 ? process.argv[at + 1] : '.';
+const pa = process.argv.indexOf('--part'), PART = pa > 0 ? process.argv[pa + 1] : '';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/json' };
+const NOAA = 'https://gis.charttools.noaa.gov', wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let fails = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+const port = (s) => new Promise((r) => { s.listen(0, '127.0.0.1', () => r(s.address().port)); });
+
+// ---- the made-up chart server: red = 15 x zoom, green = 255 for the sharp picture ----
+function png(size, [r, g, b], clear = false) {
+  const chunk = (t, d) => { const b1 = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(b1.length + 8); o.writeUInt32BE(d.length); b1.copy(o, 4); o.writeUInt32BE(crc32(b1) >>> 0, b1.length + 4); return o; };
+  const head = Buffer.alloc(13); head.writeUInt32BE(size); head.writeUInt32BE(size, 4); head[8] = 8; head[9] = clear ? 6 : 2;
+  const row = Buffer.alloc(1 + size * (clear ? 4 : 3)); if (!clear) for (let i = 0; i < size; i++) row.set([r, g, b], 1 + i * 3);
+  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', head), chunk('IDAT', deflateSync(Buffer.concat(Array(size).fill(row)))), chunk('IEND', Buffer.alloc(0))]);
+}
+let mode = 'fast', asked = [];
+const SLOW_MS = 12000; // longer than sw.js waits for a piece
+const chart = http.createServer(async (req, res) => {
+  const q = new URL(req.url, 'http://x').searchParams, [w, , e] = q.get('BBOX').split(',').map(Number);
+  const z = Math.round(Math.log2(40075016.685578488 / (e - w))), size = +q.get('WIDTH');
+  asked.push({ z, size, dpi: q.get('DPI'), key: q.get('BBOX') });
+  const m = mode, cors = { 'access-control-allow-origin': '*' };
+  if (m === 'down') { req.socket.destroy(); return; }
+  if (m === 'slow') await wait(SLOW_MS);
+  if (m === 'empty') { res.writeHead(200, { ...cors, 'content-type': 'image/png' }).end(png(size, [0, 0, 0], true)); return; } // what NOAA sends when overloaded
+  if (m === 'errorpage') { res.writeHead(200, { ...cors, 'content-type': 'text/xml' }).end('<ServiceException/>'); return; }
+  res.writeHead(200, { ...cors, 'content-type': 'image/png' }).end(png(size, [z * 15, size === 512 ? 255 : 0, 0]));
+});
+const chartPort = await port(chart);
+const app = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  try {
+    let b = await readFile(join(ROOT, p));
+    // point the app and the service worker at the made-up server
+    if (/\.js$/.test(p)) b = b.toString().replaceAll(NOAA, `http://127.0.0.1:${chartPort}`).replaceAll("'gis.charttools.noaa.gov'", "'127.0.0.1'");
+    res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b);
+  } catch { res.writeHead(404).end(); }
+});
+const url = `http://localhost:${await port(app)}/`;
+
+const browser = await chromium.launch();
+/** Open the app with the chart alone on screen, the service worker in charge, and nothing but wide zooms saved. */
+async function open(opts) {
+  mode = 'fast';
+  const ctx = await browser.newContext(opts);
+  await ctx.addInitScript(() => {
+    localStorage.setItem('hotspot.tour.v1', 'done');
+    localStorage.setItem('hotspot.settings.v1', JSON.stringify({ layers: { land: { on: false }, contours: { on: false }, structures: { on: false } } }));
+  });
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => window.hotspot?.map?.getSource('chart')?.tiles?.[0]?.startsWith('http') && navigator.serviceWorker.controller, null, { timeout: 30000 });
+  // only the chart: hide everything the app draws over it
+  await page.evaluate(() => { const m = window.hotspot.map, hide = () => { for (const l of m.getStyle().layers) if (l.id !== 'chart' && l.id !== 'bg' && l.layout?.visibility !== 'none') m.setLayoutProperty(l.id, 'visibility', 'none'); }; hide(); window.__hide = hide; });
+  return { ctx, page, errors };
+}
+const go = (page, z, lon = -80.8) => page.evaluate(([zoom, x]) => window.hotspot.map.jumpTo({ center: [x, 30.3], zoom }), [z, lon]);
+/** Share of the map showing each zoom's picture, { 8: 0.4, 7: 0.6 }, and whether it is the sharp one. */
+const seen = (page) => page.evaluate(() => new Promise((done) => {
+  const m = window.hotspot.map; window.__hide();
+  m.once('render', () => {
+    const gl = m.getCanvas().getContext('webgl2'), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, n = {}, px = new Uint8Array(4);
+    let sharp = 0, all = 0;
+    for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) {
+      gl.readPixels(Math.floor(W * i / 20), Math.floor(H * j / 20), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      const z = px[2] < 40 ? Math.round(px[0] / 15) : 'none';
+      n[z] = (n[z] || 0) + 1; all++; if (px[1] > 200 && px[2] < 40) sharp++;
+    }
+    for (const k in n) n[k] = +(n[k] / all).toFixed(2);
+    done({ n, sharp: sharp / all });
+  });
+  m.triggerRepaint();
+}));
+async function until(page, z, ms) {
+  const end = Date.now() + ms; let s;
+  do { s = await seen(page); if (s.n[z] === 1) return s; await wait(400); } while (Date.now() < end);
+  return s;
+}
+const str = (s) => JSON.stringify(s.n);
+
+const PHONE = { viewport: { width: 360, height: 800 }, deviceScaleFactor: 3 };
+const TABLET = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
+const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
+
+// 1. every zoom shows the picture made for it, at the right pixel size
+if (PART !== 'slow') for (const [name, dev, size] of [['phone', PHONE, 512], ['tablet', TABLET, 512], ['desktop', DESKTOP, 256]]) {
+  const { ctx, page, errors } = await open(dev);
+  for (const z of [6, 7.4, 8.7, 10.2, 12]) {
+    asked = [];
+    await go(page, z);
+    const want = Math.round(z + 1), s = await until(page, want, 8000);
+    ok(s.n[want] === 1 && (s.sharp === 1) === (size === 512), `${name}, zoom ${z}: the whole screen is the zoom ${want} picture, ${size} px ${str(s)}`);
+    if (z === 8.7) ok(asked.every((a) => a.size === size && (a.dpi === '192') === (size === 512)), `${name}: sharp pictures ask NOAA for double-size text`);
+  }
+  ok(!errors.length, `${name}: no page errors ${errors.join('; ')}`);
+  await ctx.close();
+}
+
+// 2. Samuel's screenshot: zoomed in while the server is slow
+if (PART !== 'zooms') {
+  const { ctx, page } = await open(PHONE);
+  await go(page, 6.2); await until(page, 7, 8000);
+  mode = 'slow';
+  await go(page, 7.42);
+  await wait(6500); // past the wait in sw.js
+  const early = await seen(page);
+  ok(!early.n[8] && !early.n.none, `slow server: the stretched picture stands in at first, no holes ${str(early)}`);
+  const s = await until(page, 8, 30000);
+  ok(s.n[8] === 1, `slow server: the right picture replaces it by itself ${str(s)}`);
+
+  // 3. the server drops out, then comes back
+  mode = 'down'; await go(page, 9.4); await wait(2500);
+  mode = 'fast';
+  const b = await until(page, 10, 20000);
+  ok(b.n[10] === 1, `server back after an outage: right picture without touching the map ${str(b)}`);
+
+  // 4. an error page is never saved as if it were the chart
+  mode = 'errorpage'; await go(page, 11.4); await wait(2500);
+  const bad = await page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).matchAll()) if (r.url.includes('WMSServer') && !(r.headers.get('Content-Type') || '').startsWith('image/')) n++; return n; });
+  ok(bad === 0, `error pages saved as chart pieces: ${bad}`);
+  mode = 'fast';
+  const c = await until(page, 12, 20000);
+  ok(c.n[12] === 1, `after an error page: right picture ${str(c)}`);
+
+  // 4b. nor an empty picture
+  mode = 'empty'; await go(page, 13.4); await wait(2500);
+  const gap = await seen(page);
+  ok(!gap.n.none, `empty pictures leave no holes in the chart ${str(gap)}`);
+  mode = 'fast';
+  const g = await until(page, 14, 20000);
+  ok(g.n[14] === 1, `after an empty picture: right picture ${str(g)}`);
+
+  // 5. an outage does not hammer the server
+  mode = 'down'; await go(page, 12.4, -80.3); await wait(1000); asked = []; await wait(9000);
+  const tiles = new Set(asked.map((a) => a.key)).size, most = Math.max(...[...new Set(asked.map((a) => a.key))].map((k) => asked.filter((a) => a.key === k).length));
+  ok(asked.length > 0 && most <= 6, `10 s outage: ${asked.length} tries for ${tiles} pieces, at most ${most} each`);
+
+  // 6. an area saved before the sharp chart still shows with no answer from NOAA
+  await page.evaluate(async (host) => {
+    const cache = await caches.open('area-1'), { tilesFor, tileURL } = await import('./js/offline.js'), { CHART_PLAIN } = await import('./js/chart-tiles.js');
+    for (const t of tilesFor([-80.75, 29.9, -80.25, 30.7], 11, 11)) {
+      const r = await fetch(`${host}/?WIDTH=256&BBOX=0,0,${40075016.685578488 / 2 ** t.z},0`, { cache: 'no-store' }).catch(() => null);
+      if (r) await cache.put(tileURL(CHART_PLAIN, t), r);
+    }
+  }, (mode = 'fast', `http://127.0.0.1:${chartPort}`));
+  mode = 'down'; await go(page, 9.9, -80.5);
+  const old = await until(page, 11, 8000);
+  ok(old.n[11] === 1 && old.sharp === 0, `area saved with the plain chart still shows offline, right size ${str(old)}`);
+  await ctx.close();
+}
+await browser.close(); chart.close(); app.close();
+console.log(fails ? `${fails} failed` : 'all passed');
+process.exit(fails ? 1 : 0);
