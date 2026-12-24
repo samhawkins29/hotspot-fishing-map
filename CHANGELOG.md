@@ -39,8 +39,13 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### Pending merge: Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
 
-- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. SW v89-chartwait-1.
+- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. Also removed leftover merge markers from CLAUDE.md. SW v90-chartwait-1.
 - **Why:** On the morning of Dec 24 NOAA's chart server took 20 to 40 seconds a picture or never answered, and the app sat empty waiting for it.
+
+### 8:43 AM — Forecasts issued just after midnight get the right time ([#109](https://github.com/samhawkins29/hotspot-fishing-map/pull/109))
+
+- **What:** Tools > Today no longer keeps last night's forecast in the list, or counts it in Go / Think twice / Stay in, for a day too long when NWS issues a forecast just after midnight. The forecast's age is right too. Keys lines also show the seas when NWS writes "Seas subsiding to 6 to 9 feet". SW v89-seaswords-1.
+- **Why:** NWS sent Jacksonville's 12:20 am forecast on Dec 24 stamped 12:20 pm, so "Rest Of Tonight" would have stayed up until Friday morning. Found while checking the live forecast.
 
 ### 8:26 AM — Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
 
@@ -56,8 +61,7 @@ lowered because the scores slipped by about the size of the noise: gray triggerf
 (0.58 to 0.56, limit now 0.54). The trolling route tries finer turns off Jupiter, where the sharper ledge left it stuck too deep.
 
 **Why:** Samuel asked what map data was still missing (voice, Dec 23), said yes to finer depths, and asked for bathymetry as its own layer
-with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v88-depth-1. (Follow-up: leftover merge markers
-from this change removed from this file and CLAUDE.md. Nothing in the app was affected.)
+with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v88-depth-1.
 
 ### 8:15 AM — Refresh buttons that recalculate ([#102](https://github.com/samhawkins29/hotspot-fishing-map/pull/102))
 
@@ -200,6 +204,7 @@ from this change removed from this file and CLAUDE.md. Nothing in the app was af
 ### 12:57 PM — Captain tips from YouTube videos ([#77](https://github.com/samhawkins29/hotspot-fishing-map/pull/77))
 
 Trip prep's "What the captains say" now draws on 72 Florida fishing videos. Their captions were pulled on Samuel's computer (YouTube blocks the cloud) and turned into 541 short, credited tips with the moment in the video: Capt. Mike Genoun's seminars (wahoo high-speed trolling, kite fishing, dolphin, deep dropping for queens and snowy grouper, wreck and reef fishing, terminal tackle), BlacktipH, Blair Wiggins, Dylan Hubbard, Keys party boats and 50 local captains and channels from Jacksonville to Pensacola. Every tip was checked like the others (app science, tackle.json, other captains, FWC/NOAA/Sea Grant pages; a strict audit dropped 131 of 361 agreement links), and 130 pass the zero-trust grade. Captain tips that pass went from 211 to 359 of 1,006, and from 35 to 55 for NE Florida in December. Ponce Inlet videos are filed under east-central Florida (Volusia County), and Hubbard's Marina under Tampa Bay. One tip is hidden because it breaks a federal rule (lifting a sailfish out of the water to release it). Grader fix: two different YouTube videos no longer count as the same web page (`tools/grade_tips.py`). Leads for the rules back-check (Panhandle red snapper and Tampa red grouper shallower than the app, NE winter kings, swordfish and tarpon leaders, queen snapper off SE Florida) are in docs/expert-tips-research/2026-12-21-youtube.md; nothing in the scoring changed. SW v58-yttips-1. Why: Samuel asked (voice, Dec 20) to mine local captains' and Florida YouTube creators' video transcripts region by region, back-check them against the app's science and keep them in the one captain tips file.
+
 ### 12:55 PM — Gulf live bottom on the map; Guana Lake ramp kept ([#70](https://github.com/samhawkins29/hotspot-fishing-map/pull/70))
 
 **Hard bottom** now shows 4,958 patches of live bottom (flat rock pavement) offshore Pinellas to Sarasota, about 1 to 15 nm out in 10 to 70 ft. They were mapped from satellite images and checked by divers (FWC-FWRI and Nova Southeastern University, West Florida Shelf Benthic Habitats, images 2011-2016). Before this, the Gulf side had almost no hard bottom in the app. Tapping a patch says it's live-bottom pavement, its size, whether it's high-cover, and where the data comes from. 316 new green **Mapped live bottom** dots (one per 2 km square that has patches, 1 nm or more from shore) show up with Reefs & wrecks and count as hard bottom in the hot spot scores. Each dot sits on a mapped patch, not on sand next to it. In December this adds hot spot cells off Tampa to Sarasota for gag (616 to 1,081 cells in SW, 1,027 to 1,175 in Big Bend, whose box takes in the north end off Clearwater), hogfish, mutton, lane snapper, red grouper, sea bass and grunts. Top scores didn't change. The dots have no map labels, so a dense patch doesn't bury the chart. Hard bottom cards now give patch size in acres (small patches used to read "0.0012 km²"). Reef dot cards say "Mapped hard bottom / live bottom" instead of the raw type name. Hard bottom file 6.7 to 9.2 MB (0.76 to 1.17 MB as sent), and it only loads when the layer is on. Built by `tools/add_wfs_hardbottom.py`, which refuses to run twice. **Guana Lake ramp** (GTM Guana River Dam, Lake Access, 10 HP max) stays in Best ramp as an inshore lake ramp, but no longer gets a route to the ocean. Its card now warns that it launches above the dam with no way to the river, ICW or ocean, and points to the River Access Ramp next to it. That River Access Ramp no longer counts lake spots it can't reach through the dam. `build_ramps.py` keeps this on rebuilds (`no_sea_route`, `near_box`, `small_boats` in `ramp-extras.json`). SW v55-gulf-livebottom-1. Why: the Dec 21 content back-check found the Gulf live bottom built but never added to the app, and the routing grid couldn't see the Guana dam. Samuel said to merge the live bottom and keep Guana Lake as an inshore oddity.
@@ -570,6 +575,7 @@ Keep the last good satellite image (PR pending): when a NOAA download fails, eve
 Add at the top of the right date (create the date heading if needed). Use the merge time in Eastern time.
 
 ```
+
 ### H:MM AM/PM — Short title ([#N](https://github.com/samhawkins29/hotspot-fishing-map/pull/N))
 - **What:** What changed, in plain words, as the person on the boat sees it.
 - **Why:** The reason: owner feedback, a bug, a science finding, a data source change.

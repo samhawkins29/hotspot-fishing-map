@@ -127,6 +127,8 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(fb.bay === 'extremely rough' && fb.seasHi === 8, `Florida Bay: the worst water in the period counts (${periodLine(fb)})`);
   const bb = parsePeriod('S winds 10 to 15 kt with gusts up to 20 kt. A moderate chop.');
   ok(bb.bay === 'moderate chop' && bb.seasHi === 2, `Biscayne Bay: "A moderate chop." alone (${periodLine(bb)})`);
+  const sub = parsePeriod('Northeast to east winds 20 to 25 knots, decreasing to near 20 knots. Seas subsiding to 6 to 9 feet, occasionally to 11 feet. A chance of showers.');
+  ok(sub.seasLo === 6 && sub.seasHi === 9 && sub.seasOcc === 11, `"Seas subsiding to 6 to 9 feet" (${periodLine(sub)})`);
   const w = parsePeriod('Northeast winds 5 to 10 knots. Waves 1 foot or less. Wave Detail: Northwest 1 foot at 3 seconds. Protected waters a light chop.');
   ok(w.seasHi === 1, 'NWS Tallahassee writes "Waves 1 foot or less"');
 }
