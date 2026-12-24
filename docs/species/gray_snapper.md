@@ -66,11 +66,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida Sportsman: Catch the biggest mangrove snappers](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066); [Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida Sportsman: Catch the biggest mangrove snappers](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066); [Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Bait: Cut fresh ballyhoo or pilchard halves, Live shrimp inshore, Small live pilchards. Lures: Small jigs. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
-- **Source not rated yet:** Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida Sportsman: Catch the biggest mangrove snappers](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066); [Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 

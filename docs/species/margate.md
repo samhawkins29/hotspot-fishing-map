@@ -52,15 +52,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Bait: Shrimp, Squid, Cut fish. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Anchor near the sand edge of a patch reef or wreck and chum; late afternoon into night is best. ([Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C)
 
 ### Best light, tide and moon
 
@@ -145,7 +145,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck, unverified_reef_site; reach 0.5 nm |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

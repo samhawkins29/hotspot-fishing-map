@@ -64,12 +64,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Tip, NE: Use small rigs with 2/0 to 4/0 hooks for triggerfish and vermilion; not ideal if targeting bigger snapper and grouper. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it
@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- **Source not rated yet:** Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 

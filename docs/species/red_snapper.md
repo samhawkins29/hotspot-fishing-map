@@ -71,7 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Knocker rig (heavy), Fish-finder (Carolina) rig, Sabiki (catch your own bait). Rods: Heavy bottom conventional, Medium bottom conventional. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
+- Rigs: Knocker rig (heavy), Fish-finder (Carolina) rig, Sabiki (catch your own bait). Rods: Heavy bottom conventional, Medium bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 - Tip, PAN: Snapper rig: 50 lb braid, 4 oz egg, 60 lb fluoro. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) B)
 - Tip, BIGBEND: Frozen squid on circle-hook fish finder rig. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - Tip, PAN: Big snapper rig: 65 lb braid, 3 oz egg, 40 lb fluoro. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
@@ -79,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
+- Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 - Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
 - Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
@@ -98,7 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Tip, BIGBEND: Get snapper up quickly before sharks. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
-- **Source not rated yet:** Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
+- Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon
 

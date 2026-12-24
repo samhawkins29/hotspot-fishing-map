@@ -54,15 +54,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Gap:** no source graded C or better yet.
+- Rigs: Vertical (metal) jig, Live bait flat line. Rods: Light spinning, Medium-heavy spinning. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 
 ### Bait and lures
 
+- Bait: Live sardines. Lures: Small metal jigs. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 - Tip, Jul. PAN: Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Cast to surface-feeding schools; great kingfish and tuna bait. ([Bass](https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito) C)
 
 ### Best light, tide and moon
 
@@ -149,7 +150,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water color (chlorophyll) | prefers [0.15, 1.5] mg/m³, edge weight 0.6 |
 | Spawning | Apr, May, Jun, Jul, Aug, Sep, Oct, Nov |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Vertical (metal) jig, Live bait flat line; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Vertical (metal) jig, Live bait flat line; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

@@ -27,7 +27,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return iso(d); };
 const DOT = { peak: 'tp-dot-peak', fair: 'tp-dot-fair', off: 'tp-dot-off' };
 
-let kbP = null, rulesP = null, tipsP = null, bookP = null;
+let kbP = null, rulesP = null, tipsP = null, bookP = null, gradesP = null;
 function loadData() {
   if (!kbP) kbP = fetch('data/tackle.json').then((r) => { if (!r.ok) throw new Error('tackle ' + r.status); return r.json(); }).catch((e) => { kbP = null; throw e; });
   if (!rulesP) rulesP = fetch('data/hotspot-rules.json').then((r) => { if (!r.ok) throw new Error('rules ' + r.status); return r.json(); }).catch((e) => { rulesP = null; throw e; });
@@ -38,7 +38,10 @@ function loadData() {
     .then(([e, community, grades]) => (e || community ? { ...(e || {}), community, grades } : null));
   // Rig Book rigs (Samuel's rig diagrams) are optional too
   if (!bookP) bookP = opt('data/rigbook.json');
-  return Promise.all([kbP, rulesP, tipsP, bookP, fishRulesReady, loadPremium()]);
+  // source grades (docs/SOURCE-RATINGS.md) are optional: without them the links show with no letter
+  if (!gradesP) gradesP = opt('data/source-grades.json');
+  const graded = Promise.all([kbP, gradesP]).then(([kb, g]) => { if (g) kb.source_grades = g.sources; return kb; });
+  return Promise.all([graded, rulesP, tipsP, bookP, fishRulesReady, loadPremium()]);
 }
 
 function loadTrip() {
@@ -50,11 +53,11 @@ function loadTrip() {
 }
 
 const list = (arr, cls = '') => (arr && arr.length ? `<ul class="tp-list ${cls}">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
-const typical = (o) => (o.basis === 'estimate' ? ' <span class="tp-typ">typical</span>' : '');
+const typical = (o) => (o.basis === 'estimate' ? ' <span class="tp-typ">typical</span>' : o.weak ? ' <span class="tp-typ" title="Every source for this rig is graded under C">thin source</span>' : '');
 
 function sourcesHTML(srcs) {
   if (!srcs.length) return '';
-  return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title))).join(' · ')}</p>`;
+  return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) + (s.grade ? ` <span class="tp-grade" title="Source grade, A best to F">${esc(s.grade)}</span>` : '')).join(' · ')}</p>`;
 }
 
 function tipsHTML(tips, printing) {
@@ -154,7 +157,7 @@ function fishHTML(f, region, printing, showCompare = true) {
   const drawing = (r, v) => (r.art ? art({ ...v.art, name: r.name }, { build: v.build, key: `${f.id}|${r.id}`, sizes: r.sizes, size: r.size, sizeFor: r.sizeFor }) : '');
   const rigs = f.rigs.map((r) => { const v = view(r); return `<div class="tp-rig"><b>${esc(r.name)}</b>${printing && r.sizeLabel ? ` (${esc(r.sizeLabel)})` : ''}${typical(r)}${whoHTML(f.compare, `tackle:${r.id}`, printing)}${printing
       ? `: ${esc(r.parts.join('; '))}.${swapText(r)}`
-      : `${drawing(r, v)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}</details>`}</div>`; }).join('');
+      : `${drawing(r, v)}<details class="tp-how"><summary>Parts list, how to tie and fish it</summary>${v.build?.swaps ? '<p class="tp-muted">This is the everyday list. Swap in the ★ parts shown under the drawing.</p>' : ''}${list(r.parts, 'tp-parts')}${list(r.steps)}${v.build?.titanium ? '<p class="tp-muted">With titanium, tie a 4-turn clinch knot wherever these steps say haywire twist.</p>' : ''}${r.when ? `<p class="tp-muted">${esc(r.when)}</p>` : ''}${sourcesHTML(r.cited || [])}</details>`}</div>`; }).join('');
   return `<section class="tp-fish">
     <h3><span class="tp-dot ${DOT[f.seasonWord.key]}" aria-hidden="true"></span>${esc(f.name)} <span class="tp-season">${esc(f.seasonWord.text)}</span></h3>
     ${facts.length ? `<p class="tp-facts">${facts.join(' · ')}</p>` : ''}

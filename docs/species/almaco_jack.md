@@ -56,16 +56,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Vertical (metal) jig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig. Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
 - NE: A crew got bites right away on a butterfly jig. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
-- **Source not rated yet:** Mixed with amberjack on deep wrecks; jigs work well. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+- Mixed with amberjack on deep wrecks; jigs work well. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
 

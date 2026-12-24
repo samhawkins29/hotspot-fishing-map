@@ -5,6 +5,7 @@
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS } from './inlets.js';
+import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 import { distanceNM, bearingDeg, viewBoxOf, viewMoved } from './geo.js';
 
 const OUTLINE = 'topspots-outline';
@@ -65,7 +66,9 @@ export function initTopSpots(map, opts) {
   let listBox = null, seenBox = null, listKey = '', flying = false;
   const fishKey = () => hotspots.selected.slice().sort().join(',');
   const moved = () => !!(shown.length && seenBox && viewMoved(seenBox, viewBoxOf(map)));
+  let pickedAt = 0, refreshing = false, flash = '', flashTimer = null; // refresh button on the card
   function pickVisible(fresh = false) {
+    pickedAt = Date.now();
     if (fresh || !listBox) { listBox = viewBoxOf(map); seenBox = listBox; listKey = fishKey(); }
     const g = hotspots.scoreGrid();
     shown = [];
@@ -116,6 +119,19 @@ export function initTopSpots(map, opts) {
     snapToReefs();
   }
 
+  // The refresh button: this view first (instant), then newer satellite data if there is any. New scores
+  // come back through hotspots.onChange -> update().
+  async function refreshNow() {
+    if (refreshing) return;
+    refreshing = true; clearTimeout(flashTimer); flash = 'Checking for newer satellite data…';
+    pickVisible(true);
+    let res = { how: 'fail', age: '' };
+    try { res = (await opts.refreshData?.()) || res; } catch (e) { console.warn('top spots refresh', e); }
+    refreshing = false; flash = resultText(res, navigator.onLine !== false);
+    renderCard();
+    flashTimer = setTimeout(() => { flash = ''; renderCard(); }, 8000);
+  }
+
   function setPins() {
     map.getSource(PTS)?.setData({ type: 'FeatureCollection', features: shown.map((z) => ({
       type: 'Feature', geometry: { type: 'Point', coordinates: [z.lon, z.lat] }, properties: { n: String(z.n) } })) });
@@ -154,9 +170,11 @@ export function initTopSpots(map, opts) {
     }
     const grad = HEAT_STOPS.map(([t, c]) => `${c} ${Math.round(t * 100)}%`).join(', ');
     let h = `<div class="ts-head"><button type="button" class="ts-toggle" aria-expanded="${open}">★ Top spots: ${esc(title)}</button>
+      ${refreshBtnHTML({ cls: 'ts-again', tip: 'Refresh the top spots', busy: refreshing })}
       <button type="button" class="close-btn ts-close" aria-label="Close top spots">✕</button></div>
       <div class="ts-legend"><span>${hotspots.minScore ?? 40}</span><i style="background:linear-gradient(90deg, ${grad})"></i><span>100</span></div>
       <div class="ts-legend-cap"><span>Fair</span><span>Good</span><span>Best</span></div>`;
+    if (open || flash) h += `<p class="ts-note ts-upd" role="status">${flash ? esc(flash) : stampHTML(pickedAt)}</p>`;
     if (open) {
       h += '<help-note class="ts-note ts-key">Striped water = low confidence (thin research or old satellite data there): treat it as a rough guide.</help-note>';
       const hint = opts.extraHint?.();
@@ -192,6 +210,7 @@ export function initTopSpots(map, opts) {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
+    if (e.target.closest('.ts-again')) { refreshNow(); return; }
     if (e.target.closest('.ts-refresh')) { pickVisible(true); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;

@@ -1,0 +1,46 @@
+// Finer depths (data/bathy, js/bathy.js) against depths measured by others: node dev/bathy-check.mjs
+// Keys divers (Reef Visual Census) and SERFS trap crews wrote their own depth down at each site. Neither was used to build the
+// depths, except that the divers' depths at the Dry Tortugas showed which of NOAA's two depth models to use there.
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+
+const ROOT = new URL('../', import.meta.url);
+globalThis.fetch = async (u) => new Response(readFileSync(new URL(String(u), ROOT)));
+const { loadDepthGrid, depthAt } = await import('../js/depth.js');
+const { depthFine, depthNow } = await import('../js/bathy.js');
+await loadDepthGrid();
+let fails = 0;
+const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) fails++; };
+const mid = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+
+for (const [name, file, floor] of [['Keys divers', 'rvc', 0.8], ['east Florida trap crews', 'serfs', 0.8]]) {
+  const seen = new Map();
+  for (const [, , lat, lon, ft] of JSON.parse(gunzipSync(readFileSync(new URL(`dev/reef-survey/${file}.json.gz`, ROOT)))).rows) if (ft) seen.set(`${lat},${lon},${ft}`, [lon, lat, ft]);
+  const fine = [], coarse = [];
+  for (const [lon, lat, ft] of [...seen.values()].sort((a, b) => a[0] - b[0])) {
+    const d = await depthFine(lon, lat), c = depthAt(lon, lat);
+    if (d.fine && d.ft && c) { fine.push(Math.abs(d.ft - ft)); coarse.push(Math.abs(c - ft)); }
+  }
+  const within = (a) => a.filter((v) => v <= 10).length / a.length;
+  ok(fine.length > 0.95 * seen.size, `${name}: fine depth at ${fine.length} of ${seen.size} spots`);
+  ok(within(fine) >= floor, `${name}: within 10 ft at ${(100 * within(fine)).toFixed(0)}% of spots, typically ${mid(fine)} ft off (half-mile grid: ${(100 * within(coarse)).toFixed(0)}%, ${mid(coarse)} ft)`);
+}
+
+ok((await depthFine(-81.9, 28.5)).ft === null, 'land near Orlando has no depth');
+const deep = await depthFine(-79.6, 30.2);
+ok(!deep.fine && deep.ft > 1200, `past 1,200 ft the half-mile grid answers (${deep.ft} ft)`);
+ok((await depthFine(-95, 27)).ft === null, 'outside the map there is no depth');
+const here = await depthFine(-81.2, 30.35);
+ok(depthNow(-81.2, 30.35) === here.ft, `the position box reads the same depth as a tap off Mayport (${here.ft} ft)`);
+// no step where two tiles meet (30.5 N, 81.5 W and so on)
+let worst = 0;
+for (let lon = -81.2; lon < -80.6; lon += 0.013) {
+  const [a, b] = [await depthFine(lon, 30.50001), await depthFine(lon, 30.49999)];
+  if (a.ft && b.ft) worst = Math.max(worst, Math.abs(a.ft - b.ft));
+}
+ok(worst <= 1, `tiles meet without a step (${worst} ft)`);
+const minor = JSON.parse(readFileSync(new URL('data/contours.json', ROOT))).features;
+ok([100, 200, 600, 1000, 1500].every((ft) => minor.some((f) => f.properties.depth_ft === ft && !f.properties.minor)), 'the five main depth lines are there');
+
+console.log(fails ? `\n${fails} depth check(s) failed` : '\nAll depth checks passed');
+process.exit(fails ? 1 : 0);

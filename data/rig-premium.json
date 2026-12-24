@@ -1162,7 +1162,32 @@
    "src": [
     "bh_kite"
    ],
-   "note": "When kings or wahoo keep cutting you off, BlacktipH adds a piece of 50 lb titanium between the swivel and the hook."
+   "note": "When kings or wahoo keep cutting you off, BlacktipH adds a piece of 50 lb titanium between the swivel and the hook.",
+   "sizes": {
+    "light": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "kitering",
+       "label": "Kite release clip, with a ring for the line"
+      },
+      {
+       "at": [
+        "2"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "3"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
   },
   "tackle:live_flatline": {
    "swap": [
@@ -1368,25 +1393,104 @@
    "swap": [
     {
      "at": [
-      "3"
+      "2"
      ],
      "use": "hardmono"
+    },
+    {
+     "at": [
+      "7"
+     ],
+     "use": "biggame"
     }
-   ],
-   "src": [
-    "its_sword"
    ],
    "joints": [
     {
      "at": [
-      "3"
+      "6"
      ],
      "use": "chafecrimp",
      "type": "crimp",
      "name": "Crimp with chafe tubing"
     }
    ],
-   "note": "Many top South Florida daytime crews use a 7/0-12/0 southern tuna hook here instead of the circle. The circle is easier on fish you let go."
+   "src": [
+    "its_sword"
+   ],
+   "sizes": {
+    "electric": {
+     "swap": [
+      {
+       "at": [
+        "4"
+       ],
+       "use": "hardmono"
+      },
+      {
+       "at": [
+        "5"
+       ],
+       "use": "biggame"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "4"
+       ],
+       "use": "chafecrimp",
+       "type": "crimp",
+       "name": "Crimp with chafe tubing"
+      }
+     ]
+    },
+    "hand": {
+     "swap": [
+      {
+       "at": [
+        "5"
+       ],
+       "use": "hardmono"
+      },
+      {
+       "at": [
+        "6"
+       ],
+       "use": "biggame"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "5"
+       ],
+       "use": "chafecrimp",
+       "type": "crimp",
+       "name": "Crimp with chafe tubing"
+      }
+     ]
+    },
+    "circle": {
+     "swap": [
+      {
+       "at": [
+        "3"
+       ],
+       "use": "hardmono"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "3"
+       ],
+       "use": "chafecrimp",
+       "type": "crimp",
+       "name": "Crimp with chafe tubing"
+      }
+     ]
+    }
+   }
   },
   "tackle:shark_circle": {
    "swap": [
@@ -1431,10 +1535,15 @@
    "swap": [
     {
      "at": [
-      "2"
+      "1"
      ],
-     "use": "circle",
-     "label": "In-line circle hook"
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
     }
    ]
   },
@@ -1481,7 +1590,8 @@
       "1"
      ],
      "use": "swivelbb",
-     "label": "Ball-bearing swivel"
+     "label": "Ball-bearing swivel",
+     "size": "Rated above 90 lb, e.g. SPRO #3 ball-bearing (100 lb)"
     },
     {
      "at": [
@@ -1517,33 +1627,6 @@
       "4"
      ],
      "use": "circle"
-    }
-   ]
-  },
-  "tackle:big_game_troll": {
-   "swap": [
-    {
-     "at": [
-      "1"
-     ],
-     "use": "hardmono"
-    },
-    {
-     "at": [
-      "3"
-     ],
-     "use": "biggame",
-     "label": "Big-game J hook (circle hooks on natural baits)"
-    }
-   ],
-   "joints": [
-    {
-     "at": [
-      "2"
-     ],
-     "use": "chafecrimp",
-     "type": "crimp",
-     "name": "Crimp with chafe tubing"
     }
    ]
   },
@@ -2288,6 +2371,353 @@
      "use": "bucktail"
     }
    ]
+  },
+  "tackle:sword_night": {
+   "swap": [
+    {
+     "at": [
+      "5"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "9"
+     ],
+     "use": "biggame"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "8"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:ballyhoo_circle": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ],
+   "sizes": {
+    "white": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "4"
+       ],
+       "use": "circle"
+      }
+     ]
+    },
+    "heavy": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "swivelbb",
+       "size": "Rated above 80 lb, e.g. SPRO #3 ball-bearing (100 lb)",
+       "label": "Ball-bearing swivel"
+      },
+      {
+       "at": [
+        "5"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:pitch_spin": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:dredge": {
+   "same": "We found no sourced upgrade for this one. The dredge swivel is already the ball-bearing kind the makers tell you not to skimp on."
+  },
+  "tackle:marlin_lure": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "biggame"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ],
+   "sizes": {
+    "gulf": {
+     "swap": [
+      {
+       "at": [
+        "1"
+       ],
+       "use": "hardmono"
+      }
+     ],
+     "joints": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "chafecrimp",
+       "type": "crimp",
+       "name": "Crimp with chafe tubing"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:marlin_pitch": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "hardmono"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ],
+   "sizes": {
+    "ballyhoo": {
+     "swap": [
+      {
+       "at": [
+        "2"
+       ],
+       "use": "fluoro"
+      },
+      {
+       "at": [
+        "4"
+       ],
+       "use": "circle"
+      }
+     ]
+    }
+   }
+  },
+  "tackle:marlin_live": {
+   "swap": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "hardmono"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "1",
+      "2"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:seabass_dropper": {
+   "swap": [
+    {
+     "at": [
+      "2b0",
+      "4b0"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:seabass_jig": {
+   "same": "We found no sourced upgrade for this one."
+  },
+  "tackle:cubera_lobster": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "threeway",
+     "size": "230 lb"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "hardmono"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:spadefish_jelly": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "livebait"
+    }
+   ]
+  },
+  "tackle:flats_jig": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:tuna_live": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    },
+    {
+     "at": [
+      "2"
+     ],
+     "use": "circle"
+    }
+   ]
+  },
+  "tackle:african_chunk": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "fluoro"
+    }
+   ]
+  },
+  "tackle:goliath_spin": {
+   "swap": [
+    {
+     "at": [
+      "1"
+     ],
+     "use": "hardmono"
+    },
+    {
+     "at": [
+      "3"
+     ],
+     "use": "circle"
+    }
+   ],
+   "joints": [
+    {
+     "at": [
+      "2"
+     ],
+     "use": "chafecrimp",
+     "type": "crimp",
+     "name": "Crimp with chafe tubing"
+    }
+   ]
+  },
+  "tackle:jack_live": {
+   "swap": [
+    {
+     "at": [
+      "3"
+     ],
+     "use": "swivelbb",
+     "size": "Rated above 30 lb, e.g. SPRO #2 ball-bearing (65 lb)",
+     "label": "Ball-bearing swivel"
+    },
+    {
+     "at": [
+      "5"
+     ],
+     "use": "livebait"
+    }
+   ],
+   "sizes": {
+    "float": {
+     "swap": [
+      {
+       "at": [
+        "4"
+       ],
+       "use": "livebait"
+      }
+     ]
+    }
+   }
   }
  },
  "sources": {

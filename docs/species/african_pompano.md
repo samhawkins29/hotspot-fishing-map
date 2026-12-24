@@ -51,15 +51,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Vertical (metal) jig, Live bait flat line. Rods: Heavy bottom conventional. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: African pompano cut-bait jig, Live bait flat line, Vertical (metal) jig. Rods: Heavy bottom conventional. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Live baits near deep wrecks and ledges, sometimes at night. ([Florida](https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html) C; [Coastal](https://coastalanglermag.com/islamorada-african-pompano/) C)
 
 ### Best light, tide and moon
 
@@ -140,7 +140,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Structure | prefers vessel, charted_wreck, metal, ledge, reef_modules, wellhead, rock; reach 0.75 nm |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Vertical (metal) jig, Live bait flat line; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | African pompano cut-bait jig, Live bait flat line, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

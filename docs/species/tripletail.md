@@ -55,17 +55,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Shrimp under a float (tripletail), Live bait under a small float. Rods: Inshore spinning, Fly rod (optional). ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+- Rigs: Shrimp under a float (tripletail), Live bait under a small float. Rods: Inshore spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 - Tip, ECF: On weed lines use a 1/16 oz jig under a popping cork. ([Travis Tanner](https://www.floridasportsman.com/editorial/destination-prime-time-in-the-canaveral-bight/492214) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live shrimp. Lures: Jig tipped with a bit of white rag or shrimp, Shrimp fly (7-8 wt). ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+- Bait: Live shrimp. Lures: Jig tipped with a bit of white rag or shrimp, Shrimp fly (7-8 wt). ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### How to fish it
 
 - Tip, SE: Pitch a small bait right in front of tripletail. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
-- **Source not rated yet:** Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida Sportsman: Tripletail fishing](https://www.floridasportsman.com/editorial/tripletail-fishing/399369); [UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/))
+- Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### Best light, tide and moon
 

@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling, Medium-heavy spinning. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693))
+- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 - Tip, SE: 12-15 ft of 30-50 lb fluoro; float, egg sinker. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, Mar-Jun. ECF, SE: Live-chum pilchards; nose-hook on a 2/0-4/0 J and 30 lb fluoro. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 - Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
@@ -78,11 +78,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693))
+- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693))
+- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Best light, tide and moon
 

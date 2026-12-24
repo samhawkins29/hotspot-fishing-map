@@ -73,11 +73,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- Rigs: Sea bass dropper rig (Rick Ryals), Sea bass jig and strip, Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- Bait: Squid strips, Scented Fishbites or Gulp! strips. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, NE: Cut squid gets bit as soon as it hits bottom. ([Freedom Fishing](https://www.youtube.com/watch?v=DsGNTtnPfpg) C)
 
 ### How to fish it
@@ -86,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
 - NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
 - Dec-Mar: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
-- **Source not rated yet:** Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Off Northeast Florida: December to mid April, mostly in 65-90 ft, when the water is about 60°F. Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida](https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757) C; [Florida](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) C; [Florida](https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
@@ -190,7 +190,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Feb, Mar, Apr, May |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Sea bass dropper rig (Rick Ryals), Sea bass jig and strip, Chicken (two-hook dropper) rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

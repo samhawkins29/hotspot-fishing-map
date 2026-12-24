@@ -54,15 +54,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Gap:** no source graded C or better yet.
+- **Source not rated yet:** Rigs: Tube lure on wire (barracuda), Short wire drift rig. Rods: Medium-heavy spinning. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- **Source not rated yet:** Bait: Live pinfish or ballyhoo. Lures: Tube lures, Spoons. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- **Source not rated yet:** Reel fast; wire leader. ([The Tackle Room: Barracuda fishing guide (wire leader lengths)](https://thetackleroom.com/blogs/news/barracuda-fishing-guide))
 
 ### Best light, tide and moon
 
@@ -148,7 +148,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Mar, Apr, May |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Tube lure or spoon on wire, Short wire drift rig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Tube lure on wire (barracuda), Short wire drift rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

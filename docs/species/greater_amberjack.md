@@ -63,11 +63,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+- Rigs: Vertical (metal) jig, Sliding-sinker grouper rig, Topwater plug. Rods: Heavy bottom conventional, Heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+- Bait: Jumbo pinfish, blue runners, grunts, mullet. Lures: Butterfly and slow-pitch jigs, 4 oz jigs with big paddletails, Big poppers. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### How to fish it
 
@@ -76,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
-- **Source not rated yet:** Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
+- Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
 

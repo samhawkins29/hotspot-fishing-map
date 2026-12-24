@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait). Rods: 20 lb live bait conventional, Medium-heavy spinning. ([Florida Sportsman: Easy stinger rigs (kingfish)](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095))
+- Rigs: Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait). Rods: 20 lb live bait conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
 - Tip, Jun-Jul. ECF: #4 trebles on about 8 in of #4 wire. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) B)
 - Tip, Jun. PAN: Kings: 8-in wire, 6/0 hook, live pinfish or cigar minnow on a flat line. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - Tip, Mar-May. SE: For big kings add only 6-8 in of wire. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
@@ -92,7 +92,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live pogies (menhaden), blue runners, threadfins, goggle-eyes, pilchards. Lures: Trolled spoons, Rigged cigar minnows on planers. ([Florida Sportsman: Easy stinger rigs (kingfish)](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095))
+- Bait: Live pogies (menhaden), blue runners, threadfins, goggle-eyes, pilchards. Lures: Trolled spoons, Rigged cigar minnows on planers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
 - Tip, Aug. NE: Summer bait: cast-net pogies, sabiki the wrecks. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Net pogies and bring pre-made wire king rigs. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=fZOMGozBAIQ) A)
 - Tip, Jul. NE: July: kings in full swing, net pogies; 87 lb wahoo 15 mi off St. Augustine. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=99072) B)
@@ -108,7 +108,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Sep-Nov. SW: Bump troll live bait around 1.5 mph. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Tip, Jun-Aug. ECF: Never give a king slack. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
-- **Source not rated yet:** Catch bait first, then slow-troll at idle (bump the motor in and out of gear). Brown or coffee wire: kings bite through mono. Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers. ([Florida Sportsman: Easy stinger rigs (kingfish)](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095))
+- Catch bait first, then slow-troll at idle (bump the motor in and out of gear). Brown or coffee wire: kings bite through mono. Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
 
 ### Best light, tide and moon
 

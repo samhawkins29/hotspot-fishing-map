@@ -59,12 +59,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Nov-Feb. PAN: Flounder: bull minnow, 18-in 20-lb leader, 2 oz, 2/0 Kahle. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684))
+- Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 - Tip, Oct-Nov. ECF: Cast-net finger mullet for wreck flounder. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
@@ -73,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
 - Tip, Oct-Nov. ECF: Open the bail on a bite, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
-- **Source not rated yet:** Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida Sportsman: Flounder rigs](https://www.floridasportsman.com/editorial/flounder-rigs/401684))
+- Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
 ### Best light, tide and moon
 

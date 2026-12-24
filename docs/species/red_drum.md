@@ -66,7 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Apr. PAN: Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Sep-Dec. NE: Fall bull reds: three-way rig on river drop-offs. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) B)
@@ -76,7 +76,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live or fresh shrimp, Blue crab (whole 4-5 in crab for bull reds), Fiddler crabs, Cut mullet or ladyfish. Lures: 1/8 oz gold weedless spoon, 1/4 oz D.O.A. shrimp, 1/4-3/8 oz jig with soft plastic, 3-5 in jerkbait (rigged weedless). ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Bait: Live or fresh shrimp, Blue crab (whole 4-5 in crab for bull reds), Fiddler crabs, Cut mullet or ladyfish. Lures: 1/8 oz gold weedless spoon, 1/4 oz D.O.A. shrimp, 1/4-3/8 oz jig with soft plastic, 3-5 in jerkbait (rigged weedless). ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - Tip, Sep-Oct. NE: Weedless plastics of at least 1/4 oz for reds in the grass. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - Tip, NE: Cast past grass points with a 1/4-oz weedless spoon. ([Capt. John Eggers](https://www.floridasportsman.com/editorial/redfish-in-jacksonville/401787) C)
@@ -86,7 +86,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Oct-Nov. SW: Reds: oyster bars on low water, mangroves on high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- **Source not rated yet:** Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides. Loop knot on jigs, snap swivel on spoons. Bull reds: heavier tackle and a big circle hook in the surf and inlets. ([Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides. Loop knot on jigs, snap swivel on spoons. Bull reds: heavier tackle and a big circle hook in the surf and inlets. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### Best light, tide and moon
 

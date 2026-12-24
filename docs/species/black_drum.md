@@ -61,7 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Apr-May. NE: Big black drum: fish-finder rig, blue crab, 6/0-8/0 circle. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
@@ -70,12 +70,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589))
+- Bait: Halved or quartered blue crab, Shrimp with the tail clipped, Clams, oysters. Lures: Gulp shrimp on a 1/8-1/4 oz jig. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida Sportsman: How to fish for black drum (baits, lures, rigs)](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589))
+- Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 
 ### Best light, tide and moon
 

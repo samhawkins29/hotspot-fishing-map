@@ -45,7 +45,8 @@ const server = http.createServer(async (req, res) => {
   try { res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(await readFile(join(ROOT, p))); } catch { res.writeHead(404).end(); }
 });
 await new Promise((r) => server.listen(0, r));
-const browser = await chromium.launch();
+// no outside servers: a slow NOAA chart server used to hold up the map, and these checks with it
+const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } });
 async function open(viewport, files) {
   const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.addInitScript(() => {

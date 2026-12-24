@@ -32,6 +32,7 @@ for (const f of readdirSync('data')) {
 // guides and inshore tiles come from their index files
 ok(/data\/guides\/\$\{/.test(off) && pack.has('data/guides/index.json'), 'every guide in data/guides/index.json is saved');
 ok(/data\/inshore\/\$\{/.test(off) && pack.has('data/inshore/index.json'), 'every inshore tile in data/inshore/index.json is saved');
+ok(/data\/bathy\/\$\{/.test(off) && pack.has('data/bathy/index.json'), 'every depth tile in data/bathy/index.json is saved');
 
 // 2. shell files
 for (const dir of ['js', 'css']) {

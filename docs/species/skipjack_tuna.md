@@ -54,15 +54,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693); [In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Rigs: Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Lures: Small feathers, Spoons, Small metal jigs. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693); [In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Lures: Small feathers, Spoons, Small metal jigs. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida Sportsman: Blackfin tuna fishing strategies](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693))
+- Birds and breaking fish. Great bait for bigger fish: keep a few. ([Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
 
 ### Best light, tide and moon
 

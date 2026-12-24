@@ -56,19 +56,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman: Best Spanish mackerel rigs](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265))
+- Rigs: Spoon on light wire (Spanish), Short wire drift rig. Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 - Tip, Mar-Apr. PAN: Spanish: Coho Killer spoon with 1/4-1/2 oz ahead, 20-lb fluoro. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Tip, Aug. PAN: Kastmaster spoon in the Navarre surf for Spanish and hardtails in August. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
 - Tip, Aug-Oct. SW: Spanish: troll small Drone or Clark spoons on 40-lb mono or wire. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida Sportsman: Best Spanish mackerel rigs](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265))
+- Bait: Live threadfins or glass minnows, Shrimp. Lures: 5/8 oz Kastmaster or Krocodile spoon, Clarkspoons (size 0-1) under a popping cork, Gotcha plugs from piers. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 
 ### How to fish it
 
 - Tip: With a charter captain he flatlined live baits and slow-trolled three more behind the boat, catching tarpon (released), kingfish, Spanish mackerel and small sharks. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
-- **Source not rated yet:** Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida Sportsman: Best Spanish mackerel rigs](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265))
+- Jumping bait and diving birds off beaches, piers and inlets. A short bit of light wire (or 30-40 lb mono) and no swivels. Steady fast retrieve. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C)
 
 ### Best light, tide and moon
 

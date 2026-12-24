@@ -62,11 +62,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Rigs: Free-line in the chum slick. Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Bait: Ballyhoo strips 3/4 in wide, Shelled shrimp, Bonito or sardine strips, Glass minnows. Lures: 1/16-1/4 oz chartreuse or pink jig heads tipped with bait. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
@@ -75,7 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SE: Free-spool the bait at the same speed as the chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, KEYS: Feel line through your fingers; faster than current means a bite. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/) C)
-- **Source not rated yet:** Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Anchor up-current of the reef in 70-120 ft with a fast current; four chum blocks or more. No. 1-2 hook on 15-20 lb fluorocarbon (no leader when they're finicky). Drop baits far back: the bigger fish trail the small ones. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 

@@ -55,15 +55,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Free-lined crab. Rods: Light spinning, Fly rod (optional). ([FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### How to fish it
 
-- **Source not rated yet:** Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
@@ -156,7 +156,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4 |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Free-lined crab; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Flats jig (bonefish, permit); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

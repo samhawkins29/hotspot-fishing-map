@@ -52,15 +52,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Rigs: Free-line in the chum slick, Short wire drift rig, Spoon on light wire (Spanish). Rods: Light spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Bait: Small live baits, Ballyhoo strips in the chum. Lures: Small spoons. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Keys reef edge in the chum slick; a short light wire trace. ([Florida Sportsman: Florida Keys yellowtail snapper fishing](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653))
+- Keys reef edge in the chum slick; a short light wire trace. ([Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
