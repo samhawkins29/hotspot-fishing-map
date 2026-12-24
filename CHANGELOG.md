@@ -11,11 +11,23 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-- Back-check of every feature asked for (2026-12-24):
-  - **What:** new **Tools > Rigs**: pick a fish and see every rig for it (93 in all), what to tie, the sizes, and every knot step by step, without planning a trip first. They stay in Trip prep too, and a size picked in one shows in the other. **Today** and **Anchor alarm** no longer open on top of another card, and Today no longer pops up over something you already opened. While **Go To** or man overboard is running, panels open below its bar, so their X stays in reach. The **buoy** line on the tap card now compares the satellite map with the buoy at the buoy itself, not at the spot you tapped up to 30 miles away, so it stops warning about a 10 °F difference that is real water. Out-of-date docs fixed. New `js/rigs.js`, `node dev/cards-rigs-check.mjs`. SW v94-backcheck-1.
-  - **Why:** Samuel (Dec 24, voice) asked to check that everything asked for is in the app and that nothing conflicts. The Rigs section was asked for on Dec 20 ("have a whole separate section for rigs so people can actually just pull up the app and go to rigs") and had been folded into Trip prep and Guides instead.
 
 ## 2026-12-24
+
+### 12:25 PM — Rigs section, and cards that no longer pile up ([#116](https://github.com/samhawkins29/hotspot-fishing-map/pull/116))
+
+- **What:** new **Tools > Rigs**: pick a fish and see every rig for it (93 in all), what to tie, the sizes, and every knot step by step, without planning a trip first. They stay in Trip prep too, and a size picked in one shows in the other. **Today** and **Anchor alarm** no longer open on top of another card, and Today no longer pops up over something you already opened. While **Go To** or man overboard is running, panels open below its bar, so their X stays in reach. The **buoy** line on the tap card now compares the satellite map with the buoy at the buoy itself, not at the spot you tapped up to 30 miles away, so it stops warning about a 10 °F difference that is real water. Out-of-date docs fixed. New `js/rigs.js`, `node dev/cards-rigs-check.mjs`. SW v97-rigs-1.
+- **Why:** Samuel (Dec 24, voice) asked to check that everything asked for is in the app and that nothing conflicts. The Rigs section was asked for on Dec 20 ("have a whole separate section for rigs so people can actually just pull up the app and go to rigs") and had been folded into Trip prep and Guides instead.
+
+### 12:09 PM — Shaded relief of the bottom ([#120](https://github.com/samhawkins29/hotspot-fishing-map/pull/120))
+
+- **What:** new layer **Shaded relief (ledges and humps)** in Layers, off to start with. Light and shadow show ledges, humps, holes and patch reefs in squares about 28 to 55 ft wide, up to 20 times finer than Bottom depth. It has no color of its own, so it lies over the chart, Bottom depth or water temperature. Only places with a sonar or laser survey since 2000 (plus ship sonar passes in deeper water) are shaded; the rest stays blank and the layer says blank is not flat bottom. Tap the map for the survey year. Works offline for the whole state at 55 ft squares; the closest-in level is saved as you look or with Download this area. Display only: hot spots don't change. New `js/relief.js`, `data/relief/` (40 MB), `tools/fetch_relief.py`, `tools/build_relief.py`, `dev/relief-check.mjs`, [docs/RELIEF.md](docs/RELIEF.md). SW v96-relief-1.
+- **Why:** Samuel asked (voice, Dec 24) for open data relief like the premium charts from Garmin and others have.
+
+### 12:10 PM — More fish, less time: picks start from your inlet and say why ([#118](https://github.com/samhawkins29/hotspot-fishing-map/pull/118))
+
+- **What:** **Best ramp for a fish now starts from your inlet.** It used to search all of Florida unless told otherwise, so in December it sent 40 of 75 fish to southeast Florida. If the fish is slow near your inlet it says so and lists what is good there now. "All of Florida" is still one tap. **Top spots**, **Fish to target now** and **Best ramp** treat spots within 3 points of each other as equal and send you to the closer one, and **every pick says why it is ahead of the next one**. **Fish to target now** also shows how often boats after that fish caught one, from NOAA's dockside interviews (2015 to 2025), and uses it to settle close calls. Settings opens with the app's aim: "More fish, less time." (draft wording). Hot spot scores, seasons and the heat map are unchanged. SW v95-close-calls-1.
+- **Why:** Samuel (Dec 24) wants the app to save people time, catch more fish and say why, and noticed that a cobia search pointed at southeast Florida. On trap catches the score had not seen, the new rule caught the fish 34.8% of the time with a 32 nm run, against 31.0% with the old per-mile charge and 35.3% at 36.5 nm for always taking the highest score. On short lists it gives up more (36.7% against 41.2%). Limits: the margin was chosen on those same traps, off northeast and east-central Florida only; trolling fish are not tested. Details: docs/SCORING.md, "Close calls".
 
 ### 9:22 AM — Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
 

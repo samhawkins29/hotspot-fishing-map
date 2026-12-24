@@ -49,6 +49,7 @@ export const MAP_THEME = {
   'base-naip': PHOTO,
   'base-today': PHOTO,
   depthshade: OVERLAY,
+  relief: OVERLAY,
   // water temp: calmer at night (it covers most of the screen), punchier in direct sun
   'sat-sst': { 'raster-brightness-max': T(1, 0.62, 1), 'raster-saturation': T(0, -0.2, 0.25), 'raster-contrast': T(0, 0, 0.15) },
   'sat-chl': OVERLAY,

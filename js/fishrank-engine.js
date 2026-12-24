@@ -2,8 +2,9 @@
 // dev/fishrank-check.mjs. How it works and why: docs/SCORING.md, "Fish to target now".
 //
 // Every fish is already scored on every cell of the hot spot grid. Here each fish gets the best trip from
-// one inlet: the score of a spot minus a charge for the run there by water. The run charge and the longest
-// run are the Best ramp ones (js/ramps-engine.js), so the two tools agree.
+// one inlet: the shortest run by water to a spot within 3 points of the best in reach (js/close-calls.js). The
+// longest run is the Best ramp one (js/ramps-engine.js), so the two tools agree.
+import { byCloseCall, callGroup } from './close-calls.js';
 import { GRID } from './hotspot-engine.js';
 import { GROUP_PARAMS } from './ramps-engine.js';
 
@@ -13,23 +14,29 @@ export const MAX_RUN = Math.max(...Object.values(GROUP_PARAMS).map((p) => p.maxR
 /**
  * Run in nm by water from a start point to every grid cell within capNm (Infinity elsewhere).
  * depth: feet per GRID cell, NaN = land. Goes around land, so a boat out of Mayport never "reaches" the Gulf.
+ * start: one point, or a list (then each cell gets the run from the closest one, and `from`, a Uint8Array per
+ * cell, is filled with which one: 255 = none).
  */
-export function waterRun(depth, start, capNm = MAX_RUN) {
+export function waterRun(depth, start, capNm = MAX_RUN, from = null) {
   const W = GRID.width, H = GRID.height, D = new Float32Array(W * H).fill(Infinity);
   const dy = GRID.step * 60;
-  const x0 = Math.round((start.lon - GRID.west) / GRID.step), y0 = Math.round((GRID.north - start.lat) / GRID.step);
-  // the inlet point can round onto a land cell: start from the nearest water within 3 cells
-  let s = -1, sd = Infinity;
-  for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
-    const x = x0 + i, y = y0 + j;
-    if (x < 0 || y < 0 || x >= W || y >= H || !(depth[y * W + x] > 0)) continue;
-    const d = Math.hypot(i, j);
-    if (d < sd) { sd = d; s = y * W + x; }
-  }
-  if (s < 0) return D;
   // buckets of 0.1 nm (distances only grow, so this is Dijkstra without a heap)
-  const B = 0.1, buckets = [[s]], done = new Uint8Array(W * H);
-  D[s] = 0;
+  const B = 0.1, buckets = [[]], done = new Uint8Array(W * H);
+  from?.fill(255);
+  (Array.isArray(start) ? start : [start]).forEach((st, n) => {
+    const x0 = Math.round((st.lon - GRID.west) / GRID.step), y0 = Math.round((GRID.north - st.lat) / GRID.step);
+    // the inlet point can round onto a land cell: start from the nearest water within 3 cells
+    let s = -1, sd = Infinity;
+    for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
+      const x = x0 + i, y = y0 + j;
+      if (x < 0 || y < 0 || x >= W || y >= H || !(depth[y * W + x] > 0)) continue;
+      const d = Math.hypot(i, j);
+      if (d < sd) { sd = d; s = y * W + x; }
+    }
+    if (s < 0 || D[s] === 0) return;
+    D[s] = 0; buckets[0].push(s);
+    if (from) from[s] = n;
+  });
   for (let b = 0; b < buckets.length; b++) {
     const q = buckets[b];
     if (!q) continue;
@@ -47,6 +54,7 @@ export function waterRun(depth, start, capNm = MAX_RUN) {
         const v = Math.fround(f + (i && j ? dd : i ? dx : dy)); // same rounding as D, or ties would requeue for ever
         if (v >= D[e] || v > capNm) continue;
         D[e] = v;
+        if (from) from[e] = from[c];
         const k = Math.max(b, Math.floor(v / B));
         (buckets[k] ||= []).push(e);
       }
@@ -99,13 +107,33 @@ export const STATE_WATERS_ONLY = new Set(['red_drum']);
 // list doesn't send someone new to fishing after one first. The spot's own score is not changed.
 export const SPECIAL_TRIP = { swordfish: 15 };
 
+// Sharks, bait and small or nuisance fish: they score fine but few people plan a trip around them, so they
+// sit in their own fold instead of pushing the usual targets down. Lionfish are speared, not hooked.
+export const SIDE_FISH = new Set(['atlantic_sharpnose_shark', 'bank_sea_bass', 'banded_rudderfish', 'blacktip_shark', 'blue_runner', 'bluestriped_grunt',
+  'bonnethead', 'bull_shark', 'french_grunt', 'gafftopsail_catfish', 'great_hammerhead', 'hardhead_catfish', 'ladyfish', 'lemon_shark', 'lionfish',
+  'nurse_shark', 'knobbed_porgy', 'pigfish', 'pinfish', 'sand_perch', 'silver_perch', 'spinner_shark', 'spottail_pinfish', 'striped_mullet', 'tiger_shark', 'tomtate', 'whitebone_porgy', 'bar_jack']);
+
+/** How often boats after this fish caught one, around this month: { pct, trips } or null. odds = data/angler-odds.json. */
+export function anglerOdds(odds, region, id, month) {
+  const f = odds?.regions?.[region]?.[id], pct = f?.pct[month - 1];
+  return pct == null ? null : { pct, trips: f.trips[month - 1] };
+}
+
 /**
- * Order the fish. rows: [{ id, total, score, season, ... }] from the worker; closed(id) -> true when keeping
- * that fish is closed today. Returns { open, closed }, best trip first; ties go to the fish more in season.
+ * Order the fish. rows: [{ id, score, run, season, odds, ... }] from the worker, odds from anglerOdds(); closed(id) -> true
+ * when keeping that fish is closed today. Returns { open, closed }.
+ * 1. Best score first; fish within 3 points of each other go by the shorter run (js/close-calls.js), then the season.
+ * 2. A score says how good the water is for a fish, not how often it gets caught. So among fish within 3 points, those with
+ *    angler numbers trade places: most often caught first. Never across groups: people travel for tarpon and sailfish even
+ *    though trout are caught more often, and an average can't make up for poorer water.
  */
 export function orderFish(rows, closed = () => false) {
-  const worth = (r) => r.total - (SPECIAL_TRIP[r.id] || 0);
-  const by = (a, b) => worth(b) - worth(a) || b.season - a.season || b.score - a.score || (a.id < b.id ? -1 : 1);
-  const s = rows.slice().sort(by);
-  return { open: s.filter((r) => !closed(r.id)), closed: s.filter((r) => closed(r.id)) };
+  const sort = (list) => {
+    const r = list.map((row) => ({ row, run: row.run, score: row.score - (SPECIAL_TRIP[row.id] || 0) })), best = Math.max(...r.map((x) => x.score));
+    const cmp = byCloseCall(best), group = (x) => callGroup(x.score, best);
+    r.sort((a, b) => cmp(a, b) || b.row.season - a.row.season || (a.row.id < b.row.id ? -1 : 1));
+    const known = r.filter((x) => x.row.odds).sort((a, b) => group(a) - group(b) || b.row.odds.pct - a.row.odds.pct);
+    return r.map((x) => (x.row.odds ? known.shift() : x).row);
+  };
+  return { open: sort(rows.filter((r) => !closed(r.id))), closed: sort(rows.filter((r) => closed(r.id))) };
 }

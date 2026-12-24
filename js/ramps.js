@@ -1,7 +1,8 @@
 // Best ramp (Tools > Best ramp): pick a fish, the app finds the best water for it in Florida right
 // now and the boat ramp to launch from. Works offline (ramp file and water distances are cached).
 //
-// initRamps({ map, hotspots, showFish(id), beforeLayerId }) -> { open(), close(), toggle() }
+// initRamps({ map, hotspots, showFish(id), onFrom, goodFrom(inlet, month), beforeLayerId }) -> { open(), close(), toggle() }
+//   onFrom -> a different "Leaving from" was picked; goodFrom -> the best open fish from an inlet, for when the picked one is slow
 //   hotspots() -> hot spot controller (scoreOnly, species, seasonAt, speciesName, groupOf)
 //   showFish(id) -> turns the hot spot layer on for that fish (keeps the Layers panel in step)
 //   onClear()    -> Clear on the banner: puts back the fish that were showing before (app.js)
@@ -10,13 +11,14 @@
 // tools/build_ramps.py from the FWC Florida Boat Ramp Inventory. See docs/RAMPS.md.
 import { GRID } from './hotspot-engine.js';
 import { rankRamps, pickDistinct, decodeSea, distNM } from './ramps-engine.js';
-import { INLETS } from './inlets.js';
+import { CLOSE, whyFirst } from './close-calls.js';
+import { INLETS, pickedInlet, pickInlet, nearestInlet, shortInlet } from './inlets.js';
 import { bearingDeg, formatLatLon } from './geo.js';
 import { closedSeasonHTML } from './closed-seasons.js';
 
 const WASH_KEY = 'hotspot.rampWash.v1';
-const SCOPE_KEY = 'hotspot.rampScope.v1';
 const SRC = 'ramp-pick';
+const SLOW = 60; // best score near the inlet under this: say the fish is slow there and offer others
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
@@ -60,10 +62,11 @@ export function rampFacts(r) {
   return f;
 }
 
-export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
+export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, beforeLayerId }) {
   let data = null, sea = null, loading = null;
   let marks = loadMarks();
-  let scope = (() => { try { return localStorage.getItem(SCOPE_KEY) || 'state'; } catch { return 'state'; } })();
+  // Starts near the inlet you leave from. "All of Florida" lasts until the app closes: as a default it sent people across the state.
+  let scope = 'near', from = null, instead = null; // instead: what is good from there when the picked fish is slow
   let fish = null, query = '', result = null, busy = false, err = '';
 
   const sheet = document.createElement('section');
@@ -113,7 +116,9 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     return hit ? hit.text : '';
   }
 
-  function card(c, i, sp, hs, kind) {
+  const start = () => { const c = map.getCenter(); return pickedInlet() || nearestInlet(c.lat, c.lng); };
+
+  function card(c, i, sp, hs, kind, next) {
     const r = c.ramp;
     const inlet = c.via === 'exit' ? inletAt(c.exitAt) : '';
     const runTxt = c.run < 1 ? 'right by the ramp' : `about ${Math.round(c.run)} nm by water${inlet ? `, out ${inlet}` : ''}`;
@@ -124,8 +129,9 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       ? `<li class="rp-good">💧 Washdown: yes. <a href="${esc(r.extraSrc)}" target="_blank" rel="noopener">source</a>${r.fishClean ? ' Fish cleaning station too.' : ''}</li>`
       : c.washMine ? '<li class="rp-good">💧 Washdown: yes (you marked it on this device).</li>'
         : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
-    const p = c.pts;
-    const sum = p ? `fish ${p.fish} − run ${Math.round(-p.run)}${p.ramp ? ` ${p.ramp >= 0 ? '+' : '−'} ramp ${Math.abs(Math.round(p.ramp))}` : ''}${p.wash ? ` + washdown ${p.wash}` : ''}${p.clean ? ` + fish cleaning ${Math.round(p.clean)}` : ''}` : '';
+    const down = (result?.bestReach ?? 0) - c.score;
+    const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `within ${CLOSE} points of the best in reach (${result.bestReach}), a close call` : `${down} points under the best in reach (${result.bestReach})`}`;
+    const beat = next ? whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q }) : '';
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
     const marked = marks.has(r.id);
     return `<div class="rp-card">
@@ -142,13 +148,19 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
         ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}</li>` : ''}
       </ul>
       ${closed}
-      ${sum && kind !== 'best' ? `<p class="rp-sum">Why it ranks here: ${esc(sum)} = ${Math.round(c.total)}</p>` : ''}
+      ${sum ? `<p class="rp-sum">Why it ranks here: ${esc(sum)}.${beat ? ` Ahead of the next one: ${esc(beat)}.` : ''}</p>` : ''}
       <div class="rp-btns">
         <button type="button" class="rp-btn rp-show" data-show="${kind}:${i}">Show on map</button>
         <a class="rp-btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
         ${r.washdown === true ? '' : `<button type="button" class="rp-btn rp-wash" data-wash="${esc(r.id)}" aria-pressed="${marked}">${marked ? '✓ Has washdown' : 'It has a washdown'}</button>`}
       </div>
     </div>`;
+  }
+
+  // the picked fish is slow from here: what is good from the same inlet now
+  function insteadHTML() {
+    if (scope !== 'near' || !instead?.length) return '';
+    return `<p class="rp-sum">Good from ${esc(shortInlet(from))} now:</p><div class="rp-fishes">${instead.map((r) => `<button type="button" class="rp-fish" data-fish="${esc(r.id)}">${esc(hotspots().speciesName(r.id).replace(/\s*\(.*\)$/, ''))} ${r.score}</button>`).join('')}</div>`;
   }
 
   function resultsHTML() {
@@ -159,21 +171,22 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
     const sp = { id: fish, name: hs.speciesName(fish).replace(/\s*\(.*\)$/, ''), group: hs.groupOf(fish) };
     const { top, list, best, minSpot } = result;
     if (!top || !list.length) {
-      return `<p class="rp-none">${esc(sp.name)} ${scope === 'near' ? 'are not scoring near the map' : 'are not scoring anywhere in Florida'} this month with today's water. Try ${scope === 'near' ? 'All of Florida or ' : ''}another fish.</p>`;
+      return `<p class="rp-none">${esc(sp.name)}: ${scope === 'near' ? `slow near ${esc(shortInlet(from))}` : 'nothing scores anywhere in Florida'} this month with today's water.${scope === 'near' ? ' Tap All of Florida to see where they are good.' : ''}</p>${insteadHTML()}`;
     }
     const picks = pickDistinct(list, 3);
     const areas = (result.areas?.length ? result.areas : [top]).map((a) => `${a.score}/100 ${placeName(a)}`);
     const where = areas.length > 1 ? `${areas.slice(0, -1).join('; ')} and ${areas.at(-1)}` : areas[0];
-    let h = `<div class="rp-top"><b>Best ${esc(sp.name)} water ${scope === 'near' ? 'near the map' : 'in Florida'} right now:</b> ${esc(where)}.`;
+    let h = `<div class="rp-top"><b>Best ${esc(sp.name)} water ${scope === 'near' ? `near ${esc(shortInlet(from))}` : 'in Florida'} right now:</b> ${esc(where)}.`;
     if (minSpot < 55) h += ` <span class="rp-muted">Nothing scores high today, so fair water (${minSpot}+) is shown.</span>`;
     h += '</div>';
+    if (scope === 'near' && result.bestReach < SLOW) h += `<p class="rp-none">${esc(sp.name)} are slow near ${esc(shortInlet(from))} right now.</p>${insteadHTML()}`;
     const b0 = best[0];
     const sameAsFirst = b0 && picks[0] && b0.ramp.id === picks[0].ramp.id;
     if (b0 && !sameAsFirst) {
       h += `<h3>Closest ramp to that water</h3>${card(b0, 0, sp, hs, 'best')}`;
-      h += `<h3>Best trips <span class="rp-muted">(good water, shorter run, better ramp)</span></h3>`;
+      h += `<h3>Best trips <span class="rp-muted">(best water first; close calls go to the shorter run)</span></h3>`;
     } else h += '<h3>Best ramps</h3>';
-    h += picks.map((c, i) => card(c, i, sp, hs, 'list')).join('');
+    h += picks.map((c, i) => card(c, i, sp, hs, 'list', picks[i + 1])).join('');
     return h;
   }
 
@@ -185,9 +198,13 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       <h2>Best ramp for a fish</h2>
       <help-note class="small muted vw-intro">Pick a fish. The app finds the best water for it right now (today's water temp, color, breaks, depth, reefs and the season), then the ramp to launch from.</help-note>
       <div class="rp-scope" role="group" aria-label="Where to look">
+        <button type="button" data-scope="near" aria-pressed="${scope === 'near'}">Near ${esc(shortInlet(start()))}</button>
         <button type="button" data-scope="state" aria-pressed="${scope === 'state'}">All of Florida</button>
-        <button type="button" data-scope="near" aria-pressed="${scope === 'near'}">Near the map</button>
       </div>
+      ${scope === 'near' ? `<label class="fk-from"><span>Leaving from</span><select data-rp-from>
+        <option value="">Nearest to the map</option>
+        ${INLETS.map((i) => `<option value="${esc(i.id)}"${pickedInlet()?.id === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
+      </select></label>` : ''}
       <input type="search" class="vw-name rp-search" placeholder="Search fish (cobia, grouper, tuna…)" value="${esc(query)}" aria-label="Search fish">
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
       ${rest.length ? `<details class="rp-more"${query ? ' open' : ''}><summary>${now.length ? 'Fish that are scarce this month' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
@@ -205,8 +222,9 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       await load();
       const s = await hs.scoreOnly([fish]);
       if (!s) throw new Error('This fish has no hot spot rules.');
-      const c = map.getCenter();
-      result = rankRamps(data, sea, s.score, GRID, { group: hs.groupOf(fish), center: scope === 'near' ? { lat: c.lat, lon: c.lng } : null, washMarks: marks });
+      from = start(); instead = null;
+      result = rankRamps(data, sea, s.score, GRID, { group: hs.groupOf(fish), center: scope === 'near' ? { lat: from.lat, lon: from.lon } : null, washMarks: marks });
+      if (scope === 'near' && !(result.bestReach >= SLOW)) instead = (await goodFrom?.(from, hs.month).catch(() => null))?.filter((r) => r.id !== fish);
     } catch (e) {
       console.error(e);
       err = 'Could not load the ramp data. Open the app once with signal so it can save it for offline use.';
@@ -277,7 +295,7 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
   sheet.addEventListener('click', (e) => {
     if (e.target.closest('[data-rp-close]')) { close(); return; }
     const sc = e.target.closest('[data-scope]');
-    if (sc) { scope = sc.dataset.scope; try { localStorage.setItem(SCOPE_KEY, scope); } catch { /* */ } if (fish) run(); else render(); return; }
+    if (sc) { scope = sc.dataset.scope; if (fish) run(); else render(); return; }
     const f = e.target.closest('[data-fish]');
     if (f) { fish = f.dataset.fish; run(); return; }
     const w = e.target.closest('[data-wash]');
@@ -294,6 +312,12 @@ export function initRamps({ map, hotspots, showFish, onClear, beforeLayerId }) {
       const c = kind === 'best' ? result.best[0] : pickDistinct(result.list, 3)[+i];
       if (c) show(c);
     }
+  });
+  sheet.addEventListener('change', (e) => {
+    if (!e.target.matches('[data-rp-from]')) return;
+    pickInlet(e.target.value);
+    onFrom?.();
+    if (fish) run(); else render();
   });
   sheet.addEventListener('input', (e) => {
     if (!e.target.classList.contains('rp-search')) return;
