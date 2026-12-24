@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It ambushes bait in the shallows. Grass beds in warm months, deeper pockets in the estuary when it is cool. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -46,7 +47,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Anchovies, pinfish, mullet, menhaden and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
 
 ### Stays put or follows
 
@@ -65,9 +66,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Popping cork rig, Jig head and soft plastic, Topwater plug. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
-- Tip, Sep-Nov. BIGBEND: Popping cork with jig 18-24 in under it. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
-- Tip, Jul-Nov. BIGBEND: Trout: 1/8-oz jighead, 18-24 in leader, outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
-- Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
 - Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - Tip, May-Jun, Aug. BIGBEND: Summer trout move to 8-10 ft: MirrOlure Lil John on 1/8-oz red head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 
@@ -80,23 +78,28 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Oct-May. NE: Live shrimp under a float, drifted with the tide along structure. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
+- Jun. NE: Topwater at first light around docks. An hour after sunrise, go lower with a jerkbait or soft plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+- Jan-Feb. ECF: In cold water, work a plastic shrimp or small jig slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
+- Nov-Dec. SW: Live shrimp under a popping cork over grass in 2-4 ft as the water cools. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Sep-Nov. BIGBEND: A jig and soft plastic 18-24 in under a popping cork, over broken bottom in 3-5 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-- Tip, Oct-Nov. SW: Reel a hooked trout slowly to pull in a second fish. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-- Tip, Jun. NE: An hour after sunrise, go deeper with a jerkbait or big plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
 - Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down. Spring: big trout on spartina edges and oyster bars at a sunrise high tide. Summer: lighted docks at night, shrimp under a float. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
-- Tip, Jun. NE: An hour after sunrise, go deeper with a jerkbait or big plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+- Jul-Nov. BIGBEND: The outgoing tide, over rock and grass in 3-6 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Often on an incoming tide, when it feeds in the shallows. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/spotted-seatrout/) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- ECF: First light, sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
+- Oct-Nov. SW: Channels to 10 ft held fish of 20 in and more. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- 95% lived in a Tampa Bay study. Fish hooked in the gut or gills did worse, so set the hook early with bait. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ## Checks
 

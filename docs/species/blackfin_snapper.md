@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/blackfin-snapper/) A)
 
 ### Stays put or follows
 

@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It feeds on the bottom by oyster beds, docks and bridge pilings, and spawns near shore in winter and early spring. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 - The app: Not tied to bottom structure in this map. ([ASMFC](https://archive.asmfc.org/uploads/file/58d929b5AtlanticSciaenidHabitat_BlackDrum.pdf) B)
 
 ### Depth
@@ -44,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Oysters, mussels, crabs and shrimp. It crushes the shells with strong throat teeth. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/black-drum/) A)
 
 ### Stays put or follows
 
@@ -64,7 +65,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rigs: Cut bait on the bottom (drum), Jig head and soft plastic. Rods: Inshore spinning. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Apr. PAN: In April shallow reds and black drum took 1/2-oz silver or gold spoons, and pompano ate sand fleas and shrimp, with inshore water in the low 70s. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Tip, Apr-May. NE: Big black drum: fish-finder rig, blue crab, 6/0-8/0 circle. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
 - Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
@@ -75,6 +75,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr-May. NE: Half a large blue crab on a 6/0 to 8/0 circle hook, with up to 12 oz of lead for the big spring fish. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
+- Dec. NE: Fresh shrimp, cut clam or blue crab on the bottom in December. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
+- Oct. SW: A third of a blue crab, or a large shrimp on a 1/2 oz jig. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Dec-Jan. PAN: Oysters or sand fleas off the beach in early winter. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Soak bait on the bottom in channels, docks, jetties and oyster bars. Circle hooks; reel down before lifting. Skip the popping cork: drum feed low. ([Florida](https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589) C)
 
 ### Best light, tide and moon
@@ -83,10 +87,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- May-Jun. NE: Deep water at the rocks, with a quarter of a crab on the bottom. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 
 ### Letting it go
 
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 - Tip, NE: Don't set a circle hook; keep the fight short and revive. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) B)
 
 ## Checks

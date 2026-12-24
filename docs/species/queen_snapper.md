@@ -27,7 +27,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - all year. KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
 - all year. SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
-- Tip, SE: Try ~1,000 ft canyons for barrelfish/queens. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
 - **Still missing:** ECF all year.
 
 ### Spawning
@@ -62,6 +61,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SE: Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
 - High-relief slope bottom; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon

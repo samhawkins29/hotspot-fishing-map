@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It likes anything that breaks up open water: buoys, pilings, platforms, anchored boats and floating debris. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/) B)
 - The app: Stick close to sunken ships, wrecks, reef modules, markers and rigs; spots near mapped structure score higher. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 
 ### Depth
@@ -61,7 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Crabs first. Also mullet, eels, jacks, herring and squid. It follows rays, turtles and sharks for leftovers. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/cobia/) B)
 
 ### Stays put or follows
 
@@ -81,37 +82,39 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rigs: Bucktail jig, Live eel on a circle hook, Fish-finder (Carolina) rig. Rods: Heavy spinning, Heavy bottom conventional, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 - Tip, ECF: Live menhaden, croaker or mullet on a 6/0 circle. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
 - Tip, Mar. ECF: 7 ft medium rod, 40 lb braid, 50 lb leader, 8/0 circle; lead the fish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
-- Tip, Mar-Apr. ECF: Bucktail with a plastic eel or curly tail, retrieved fast. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
 - Tip, Mar-Apr. ECF: Fly: 11-12 weight, 6-8 ft of 60 lb mono. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
 
 ### Bait and lures
 
 - Bait: Live eels (Panhandle), Live pinfish, menhaden, crabs, Dead bait in the chum when anchored. Lures: 2-4 oz bucktail jigs, Plastic eels. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
-- Tip, Mar-Apr. ECF: Cobia baits: croaker, jumbo shrimp, pogy, blue crab, finger mullet. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) B)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
-- Tip, Nov. NE: Drop a jigging spoon on wrecks for cobia. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Tip, Mar. ECF: Bucktail with a whole squid; live bunker or pinfish. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) C)
 - Tip: No live well? Keep small baits and crabs in a bucket. ([Josh Jorgensen](https://www.tomrowlandpodcast.com/episodes/tom-rowland-podcast-blacktiph) C)
 
 ### How to fish it
 
+- Mar-May. ECF: Sight-cast. When a ray carries cobia, cast 10 to 20 yards ahead, across its nose, not over it. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
+- Mar-Apr. ECF: Bucktail jig with a soft-plastic eel, worked fast, or live croaker, pogy, mullet or crab. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C; [Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) B)
+- Nov. NE: Drop a jigging spoon on offshore wrecks in November. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
+- Nov. KEYS: On Gulf wrecks, anchor up-current and chum back to the wreck. Live or dead bait both work. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
-- Tip, Mar-May. ECF: Cast 10-20 yd ahead across a ray's nose; 5 yd off the wingtips. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) B)
 - Tip, Mar-May. ECF: When the ray sounds, drop a bucktail, count five, sweep. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Tip, Mar-Apr. ECF: Cast 10 ft to the side of a ray or turtle, never over it. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
 - Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mar. ECF: Sunny days, so you can see into the water, from as high up as you can get. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=238743) A)
+- Nov-Feb. KEYS: Around slack tide in the middle of the day. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Apr-May. NE: The first week of May usually brings the biggest ones. ([Capt. Tim Altman](https://www.floridasportfishing.com/inshore/cobia-cowboys-targeting-jacksonville-s-wild-spring-cobia/article_47f39e8a-28f0-54f8-80a6-8151e6390c5f.html) C)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

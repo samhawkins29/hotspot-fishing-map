@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It lies flat on the bottom of bays, creeks and even fresh water, matching its color, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
 - The app: Often feeds around concrete rubble and bridge spans, rock piles and artificial reef modules, so nearby structure adds a little. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Southern%20Flounder/) B; [FWC](https://gis.myfwc.com/boating_guides/duval/pages/sport_fish.html) A)
 
 ### Depth
@@ -42,7 +43,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/southern-flounder/) A)
 
 ### Stays put or follows
 
@@ -60,23 +61,24 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
-- Tip, Nov-Feb. PAN: Flounder: bull minnow, 18-in 20-lb leader, 2 oz, 2/0 Kahle. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Bait and lures
 
 - Bait: Mud minnows, Finger mullet, Live shrimp. Lures: 1/4-3/8 oz jig with a 3-5 in Gulp (chartreuse/white). ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
-- Tip, Oct-Nov. ECF: Cast-net finger mullet for wreck flounder. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
 ### How to fish it
 
+- Aug. NE: Finger mullet, mud minnows or a soft plastic at docks and creek mouths on the falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
+- Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-- Tip, Oct-Nov. ECF: Open the bail on a bite, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
 - Jetties, creek mouths and drop-offs; drag baits slowly on the bottom. Fish-finder with 18 in of 20 lb leader, Kahle hook (No. 4-6 for shrimp and minnows). Wait a few seconds after the thump before setting. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
 
 ### Best light, tide and moon
 
+- Aug. NE: The falling tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) C)
 - Tip, Dec-Feb. BIGBEND: Winter negative low tides: reach the deep holes by airboat. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 
 ### Bigger fish
@@ -85,7 +87,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

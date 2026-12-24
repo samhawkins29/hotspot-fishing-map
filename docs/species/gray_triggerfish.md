@@ -36,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Jul. NE, ECF: Nesting peak off the Southeast, on flat sand and hard bottom near the shelf edge, about 160-255 ft. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A)
 - Sep-Oct. NE: A captain rates these good trigger months. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
 - Apr-May, Aug-Sep. NE, ECF: Reefs of about 60-160 ft. Survey traps caught them on about 1 set in 5 there, half as often deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- May-Nov. SE: Deeper reef is better: survey divers saw them on 16-20% of dives past 60 ft and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Deeper reef is better: survey divers saw one of 11 in or more on 16-20% of dives past 60 ft and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - **Still missing:** NE Nov-Mar; ECF Oct-Mar; SE Dec-Apr; KEYS Sep-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
@@ -82,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Daytime. Tagged fish off North Carolina moved over three times as much by day and mostly rested at night. ([Bacheler 2019](https://research-repository.st-andrews.ac.uk/handle/10023/19677) A)
 
 ### Bigger fish
 
@@ -91,7 +91,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

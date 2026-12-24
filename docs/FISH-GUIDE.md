@@ -9,7 +9,8 @@
 
 ## Format
 
-`why`, `catch`, `when`, `bigger` and `release` are new and still empty: they are being filled fish by fish, black sea bass first.
+`why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. As of Dec 24, 2026 the biggest gaps are `bigger` (80 of 105 fish), `when` (78), `catch` (63), `why` (57) and `temp` (55).
+Size by depth comes from survey traps (`tools/trap_sizes_2026_12/build.py`) off northeast and east-central Florida, and from diver counts (`divers.py`, same folder) in the Keys and southeast Florida. Divers work in summer daylight down to about 100 ft and guess each length, so those lines compare depths; they don't say what you will catch. `year` lines from diver counts name the smallest fish counted.
 
 Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
 

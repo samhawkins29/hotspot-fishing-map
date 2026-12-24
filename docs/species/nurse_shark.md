@@ -72,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

@@ -82,11 +82,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Night was best and evening next on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+- Evening and night: 43% of fish with food in them were caught from 6 p.m. to midnight, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 
 ### Bigger fish
 
 - NE: Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Offer squid or small fish. They made up most of what fish over 6 in had eaten, off South Carolina and Georgia. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
 
 ### Letting it go
 

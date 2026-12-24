@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It gathers at buoys, markers, pilings and wrecks, and in summer moves into bays and near inlets. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 - The app: Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
 
 ### Depth
@@ -38,7 +39,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Small fish such as menhaden and anchovies, plus crabs and shrimp. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tripletail/) B)
 
 ### Stays put or follows
 
@@ -64,7 +65,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Tip, SE: Pitch a small bait right in front of tripletail. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- Sep-Oct. NE: Live shrimp under a popping cork, cast to the buoys off Mayport and the St. Johns River. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
+- ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### Best light, tide and moon
@@ -77,7 +81,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

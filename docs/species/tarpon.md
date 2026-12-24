@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It moves with warm water and goes offshore to spawn from May to July. The main Keys run is April through June. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 - The app: Often feeds around concrete rubble and bridge spans and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
 
 ### Depth
@@ -75,13 +76,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jul-Aug. NE: Drift behind a shrimp boat while it culls its catch, with a pogy out in the scraps. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B)
+- May. KEYS: Pinfish around Key West, blue crab at Bahia Honda. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Sep. SW: Threadfin herring, live mullet or ladyfish along the beach from Boca Grande to Sanibel. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Sep. SW: Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 
-- Tip, Jun-Aug. SW: Summer juvenile tarpon: before 10 a.m. or at night. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Jun-Aug. SW: Smaller fish feed at night and until about 10 a.m. The hardest hours are 11 a.m. to 4 p.m. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Both day and night. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/tarpon/) B)
 
 ### Bigger fish
 
@@ -89,6 +95,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
+- 26 of 27 lived in Boca Grande Pass. The one that died had been lifted out for a photo, so keep it in the water. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Have it beside the boat within 20 minutes. If they keep coming up worn out, use heavier tackle. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 - Tip, SW: Revive tarpon by moving water over gills. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 
 ## Checks
