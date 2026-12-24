@@ -37,6 +37,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 12:10 PM — More fish, less time: picks start from your inlet and say why ([#118](https://github.com/samhawkins29/hotspot-fishing-map/pull/118))
+
+- **What:** **Best ramp for a fish now starts from your inlet.** It used to search all of Florida unless told otherwise, so in December it sent 40 of 75 fish to southeast Florida. If the fish is slow near your inlet it says so and lists what is good there now. "All of Florida" is still one tap. **Top spots**, **Fish to target now** and **Best ramp** treat spots within 3 points of each other as equal and send you to the closer one, and **every pick says why it is ahead of the next one**. **Fish to target now** also shows how often boats after that fish caught one, from NOAA's dockside interviews (2015 to 2025), and uses it to settle close calls. Settings opens with the app's aim: "More fish, less time." (draft wording). Hot spot scores, seasons and the heat map are unchanged. SW v95-close-calls-1.
+- **Why:** Samuel (Dec 24) wants the app to save people time, catch more fish and say why, and noticed that a cobia search pointed at southeast Florida. On trap catches the score had not seen, the new rule caught the fish 34.8% of the time with a 32 nm run, against 31.0% with the old per-mile charge and 35.3% at 36.5 nm for always taking the highest score. On short lists it gives up more (36.7% against 41.2%). Limits: the margin was chosen on those same traps, off northeast and east-central Florida only; trolling fish are not tested. Details: docs/SCORING.md, "Close calls".
+
 ### 9:22 AM — Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
 
 - **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. Also removed leftover merge markers from CLAUDE.md. SW v93-chartwait-1.
