@@ -285,9 +285,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, rout
     const cut = c.fits ? [] : cuts(plan.spec, plan, extra || {}, b);
     const fit = cut.find((x) => x.fits);
     const what = c.fits ? '' : !cut.length ? ' Pick a closer spot.' : fit ? ` Dropping ${name(plan.list[fit.k].id).toLowerCase()} makes it fit.` : ` Dropping ${name(plan.list[cut[0].k].id).toLowerCase()} saves the most, ${nm(cut[0].savesNm)}, but it still would not fit. Pick closer spots too.`;
-    const why = [].concat(c.why || []).filter(Boolean);
     return `<div class="dp-range ${c.fits ? 'dp-fits' : 'dp-short'}" role="status"><b>${c.fits ? 'Within your range' : `Too far by ${nm(c.shortNm)}`}</b>
-      <span>${c.fits ? '' : 'Don\'t run this day as planned.'}${esc(what)} You need ${nm(c.needNm)} and can plan on ${nm(c.usableNm)}, two thirds of your full-tank range. The last third stays in reserve.${c.addNm ? ` That includes ${nm(c.addNm)} extra${why.length ? ` (${esc(why.join('; '))})` : ''}.` : ''}</span></div>
+      <span>${c.fits ? '' : 'Don\'t run this day as planned.'}${esc(what)} You need ${nm(c.needNm)} and can plan on ${nm(c.usableNm)}, two thirds of your full-tank range. The last third stays in reserve.${c.addNm ? ` That includes ${nm(c.addNm)} extra for a long trip, explained below.` : ''}</span></div>
       ${slot}${miles}${gaps}
       <p class="small">This is a check, not a guarantee. Wind, current and weather all shorten a boat's real range. <a href="${esc(BOAT_SOURCE.url)}" target="_blank" rel="noopener">The one-third rule</a></p>`;
   }

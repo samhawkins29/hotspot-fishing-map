@@ -1,0 +1,28 @@
+/* Long trip sheet and its card in the day plan (js/longtrip.js). Colors only from css/theme.css tokens. */
+#longtrip-sheet {
+  left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
+  max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  #longtrip-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+}
+.lt-places { flex-wrap: wrap; }
+.lt-places button { flex: 1 1 5em; }
+.lt-row { margin-top: 8px; }
+.lt-warn { margin: 10px 0; padding: 4px 12px; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-fg); border: 2px solid var(--warn-line); font-weight: 600; }
+.lt-warn p { margin: 8px 0; }
+.lt-warn .lt-src { color: inherit; }
+.lt-fuel { margin: 12px 0; padding: 10px 12px; border-radius: var(--radius); background: var(--info-bg); border-left: 5px solid var(--info-line); }
+.lt-fuel p { margin: 6px 0; }
+.lt-big { font-size: 1.15rem; }
+.lt-big b { font-size: 1.5rem; white-space: nowrap; }
+.lt-verdict { font-weight: 700; padding: 8px 12px; border-radius: var(--radius); }
+.lt-ok { background: var(--success); color: var(--success-fg); }
+.lt-short { background: var(--warn-bg); color: var(--warn-fg); border: 2px solid var(--warn-line); }
+.lt-src, .lt-srcs, .lt-checked { font-size: .82rem; }
+.lt-src { font-weight: 400; color: var(--link); }
+.lt-sec > summary::after { content: ' ▾'; color: var(--muted); }
+.lt-sec[open] > summary::after { content: ' ▴'; }
+.lt-sec li { margin: 8px 0; }
+.lt-act { display: block; margin: 6px 0; }
+.lt-card { margin: 12px 0; }

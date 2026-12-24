@@ -45,6 +45,10 @@ import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
+import { initLongTrip } from './longtrip.js';
+import { longTripExtra } from './longtrip-engine.js';
+import { loadBoat, check as checkRange } from './boat.js';
+import { setLongTrip } from './dayplan.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initCards } from './cards.js';
@@ -1130,7 +1134,10 @@ const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of O
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, guides, offline, install];
+// Long trip (Tools > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
+setLongTrip(longTripExtra); // long days count the extra miles in Trip prep's range check too
+const longTrip = initLongTrip({ map, getBoat: loadBoat, checkRange, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1143,6 +1150,7 @@ function openTrip(sheet) {
 $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
+$('#tm-longtrip')?.addEventListener('click', () => openTrip(longTrip));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
 $('#me-install')?.addEventListener('click', () => install.open());
