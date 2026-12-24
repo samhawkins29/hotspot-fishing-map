@@ -15,6 +15,7 @@ import { orderFish, watersOf, anglerOdds, SIDE_FISH } from './fishrank-engine.js
 import { seasonPillHTML } from './hotspots.js';
 import { placeName } from './ramps.js';
 import { whyFirst } from './close-calls.js';
+import { usableNm } from './boat.js';
 
 const FIRST = 8; // fish shown before "Show more"
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +23,7 @@ const KINDS = [['all', 'All'], ['offshore_pelagic', 'Offshore'], ['reef_bottom',
 
 // how often boats after each fish caught one (tools/angler_odds_2026_12); the list works without it
 let oddsJob = null;
-const loadOdds = () => (oddsJob ||= fetch('data/angler-odds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { oddsJob = null; return null; }));
+export const loadOdds = () => (oddsJob ||= fetch('data/angler-odds.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { oddsJob = null; return null; }));
 
 export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imageLine = () => '', onShow, onFrom = () => {} }) {
   let from = pickedInlet()?.id || ''; // '' = nearest to the map
@@ -72,7 +73,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
 
   function render() {
     const auto = near(), scroll = sheet.scrollTop;
-    const img = imageLine();
+    const img = imageLine(), lim = reach();
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-fk-close aria-label="Close">✕</button>
       <h2>Fish to target now</h2>
@@ -82,17 +83,21 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
         ${INLETS.map((i) => `<option value="${esc(i.id)}"${from === i.id ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}
       </select></label>
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
+      ${lim == null ? '' : `<p class="small muted">Only spots within ${Math.floor(lim)} nm: your boat's range out and back with a third kept in reserve. It leaves out wind, seas and current. Change it in Trip prep.</p>`}
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
       <help-note class="small muted rp-foot">Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. Numbers settle only close calls (scores within 3 points). No number means too few trips to say. Runs are rough distances by water.</help-note>
       <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Plan &gt; Today. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = scroll;
   }
 
+  /** Farthest run out and back that the boat's range allows, or null when the range check is off (Trip prep, js/boat.js). */
+  const reach = () => { const u = usableNm(); return u == null ? null : u / 2; };
+
   /** Every fish from an inlet: { rows, keep: fish id -> 'closed' | 'check' | 'open' }. */
   async function rankFrom(start, month) {
     const hs = hotspots();
     if (!hs) throw new Error('hot spots not loaded');
-    const [rows, odds] = await Promise.all([hs.rankFish(start.exit || start, month), loadOdds(), ready]);
+    const [rows, odds] = await Promise.all([hs.rankFish(start.exit || start, month, reach()), loadOdds(), ready]);
     for (const r of rows) r.odds = anglerOdds(odds, r.region, r.id, month);
     return { from: start, rows, keep: new Map(rows.map((r) => { const w = watersOf(r); return [r.id, keep(r.id, w.region, w.inState)]; })) };
   }

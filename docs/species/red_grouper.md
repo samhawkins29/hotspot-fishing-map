@@ -75,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
 - BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) C)
+- If it's slow: SW: A captain here rarely stays on one spot more than 30 minutes. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B)
 - Low ledges, holes and rocky bottom. Cut bait works better for reds than for gag. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { compileRules } from '../js/hotspot-engine.js';
-import { lookHTML, guideHTML, nowLines } from '../js/fishguide.js';
+import { lookHTML, guideHTML, nowLines, withSlow } from '../js/fishguide.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
@@ -25,6 +25,7 @@ check('no long dashes', lines.filter((l) => /[\u2014\u2192]/.test(l.text)).map((
 check('lines are short enough for the card', lines.filter((l) => l.text.length > 220).map((l) => l.id + ' ' + l.text.length));
 check('every value source is on file', Object.entries(values).flatMap(([i, v]) => Object.values(v).flat().filter((s) => !reviews[s]).map((s) => i + ' ' + s)));
 
+withSlow(guide, json('slow-bite.json')); // the cards carry the slow-bite lines too (checked in dev/dayplan-check.mjs)
 // the card: every fish, region and month gives clean text, and says so where nothing is known
 const broken = [];
 for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++) {
@@ -36,6 +37,7 @@ for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);
+check('the card says what to do when it is slow', /If it's slow:<\/strong> If nothing bites after 15 minutes/.test(guideHTML(guide, 'vermilion_snapper', 'NE', 12)) ? [] : ['vermilion snapper line missing']);
 
 // the score: an unsourced value counts less, never more, and no trust at all leaves the rules as they are
 const plain = compileRules(rules), rated = compileRules({ ...rules, trust: grades.trust });

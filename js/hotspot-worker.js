@@ -467,6 +467,7 @@ function runField(msg) {
 // Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
 // and closed areas as the map: the shortest run to a spot within 3 points of the best in reach
 // (js/close-calls.js). Only fish that make the map's cut (minScore) come back.
+// limitNm: farthest run to consider (the boat's range check, js/boat.js), Infinity when it is off.
 function rank(msg) {
   const t0 = performance.now();
   const { D } = runFrom([msg.start], MAX_RUN), env = {};
@@ -477,7 +478,7 @@ function rank(msg) {
   }));
   for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
     const i = y * GRID.width + x, d = D[i];
-    if (!(d <= MAX_RUN) || regionCell[i] < 0) continue;
+    if (!(d <= MAX_RUN) || d > msg.limitNm || regionCell[i] < 0) continue;
     envAt(i, x, y, env);
     const k = areaCell[i];
     for (const s of sps) {
@@ -499,6 +500,71 @@ function rank(msg) {
   postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
 
+// Day planner (js/dayplan.js): for each fish, the spot to run to from one inlet, the best-scoring spot in reach and other
+// choices well apart from both. Same scores and closed areas as the map; the pick is the close-call rule (js/close-calls.js).
+const APART_NM = 3;
+function daySpots(msg) {
+  const { D } = runFrom([msg.start], MAX_RUN), env = {};
+  const rows = msg.ids.map((id) => C.byId[id]).filter((sp) => sp && !sp.infoOnly).map((sp) => {
+    const p = runParams(sp.group), idx = structIdx(sp, msg.month);
+    const closed = CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [];
+    const cells = [];
+    let past = null; // nearest good spot that is past the boat's range
+    for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
+      const i = y * GRID.width + x, d = D[i];
+      if (!(d <= p.maxRun) || regionCell[i] < 0 || (areaCell[i] >= 0 && closed[areaCell[i]])) continue;
+      const r = evalCell(C, sp, envAt(i, x, y, env), msg.month, idx, S);
+      if (!r || !(r.score >= C.minScore)) continue;
+      if (d > msg.limitNm) { past = past == null ? d : Math.min(past, d); continue; }
+      if (STATE_WATERS_ONLY.has(sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+      cells.push({ score: Math.min(100, r.score), run: d, x, y });
+    }
+    const away = (c, o) => Math.hypot((c.x - o.x) * Math.cos(latRow[o.y] * Math.PI / 180), c.y - o.y) * GRID.step * 60 >= APART_NM;
+    const picks = [];
+    const add = (c) => { if (c && picks.every((o) => away(c, o))) picks.push(c); };
+    add(pickClose(cells));
+    const top = cells.reduce((a, b) => (!a || b.score > a.score || (b.score === a.score && b.run < a.run) ? b : a), null);
+    if (top) add(top);
+    while (picks.length && picks.length < 4) {
+      const next = pickClose(cells.filter((c) => picks.every((o) => away(c, o))));
+      if (!next) break;
+      picks.push(next);
+    }
+    return { id: sp.id, group: sp.group, pastNm: past, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
+      const i = c.y * GRID.width + c.x, e = envAt(i, c.x, c.y, {}), r = evalCell(C, sp, e, msg.month, idx, S, true);
+      // on the reef or wreck behind the score when it is close and open to this fish
+      const b = sp.w.struct > 0 && r?.structBest >= 0 && r.structDist <= SNAP_NM ? r.structBest : -1;
+      const reef = b >= 0 && !(areaStruct[b] >= 0 && areaCloses(CA, areaStruct[b], sp.id, msg.month));
+      return { score: Math.round(c.score), run: c.run, lon: reef ? S.lon[b] : lonCol[c.x], lat: reef ? S.lat[b] : latRow[c.y], name: reef ? S.names?.[b] || '' : '', onReef: reef,
+        depth: e.depth, region: C.regions[e.region].id, season: sp.season[e.region][msg.month - 1] || 0, shore: shoreNm(depthCell, c.x, c.y) };
+    }) };
+  });
+  postMessage({ type: 'dayspots', reqId: msg.reqId, rows });
+}
+
+// Rough miles by water between the stops of a day: nodes [{ lat, lon }] -> nm[i][j], null where no water route is found.
+const LEG_CAP = 200;
+function legs(msg) {
+  const cell = (n) => {
+    const x = Math.round((n.lon - GRID.west) / GRID.step), y = Math.round((GRID.north - n.lat) / GRID.step);
+    return x >= 0 && y >= 0 && x < GRID.width && y < GRID.height ? y * GRID.width + x : -1;
+  };
+  const nm = msg.nodes.map(() => []);
+  msg.nodes.forEach((a, i) => {
+    if (i === msg.nodes.length - 1) return;
+    const D = waterRun(depthCell, a, LEG_CAP);
+    for (let j = i + 1; j < msg.nodes.length; j++) {
+      const c = cell(msg.nodes[j]);
+      let d = Infinity;
+      // a point beside the shore can round onto land: take the nearest water cell around it
+      if (c >= 0) for (let r = 0; r <= 3 && d === Infinity; r++) for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) d = Math.min(d, D[c + y * GRID.width + x] ?? Infinity);
+      nm[i][j] = nm[j][i] = Number.isFinite(d) ? d : null;
+    }
+  });
+  msg.nodes.forEach((_, i) => { nm[i][i] = 0; });
+  postMessage({ type: 'legs', reqId: msg.reqId, nm });
+}
+
 onmessage = (e) => {
   const m = e.data;
   try {
@@ -508,6 +574,8 @@ onmessage = (e) => {
     else if (m.type === 'explain') explain(m);
     else if (m.type === 'snap') snap(m);
     else if (m.type === 'rank') rank(m);
+    else if (m.type === 'dayspots') daySpots(m);
+    else if (m.type === 'legs') legs(m);
     else if (m.type === 'run') runField(m);
   } catch (err) {
     postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
