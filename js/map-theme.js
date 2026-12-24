@@ -72,6 +72,8 @@ export const MAP_THEME = {
   'structures-label': {
     'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16),
   },
+  'piers-circle': { 'circle-stroke-color': T('#ffffff', '#0d1418', '#000000') },
+  'piers-label': { 'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16) },
   'tap-point': { 'circle-stroke-color': T('#000000', '#ffffff', '#000000') },
   'me-dot': { 'circle-color': T('#1e88e5', '#4da3ff', '#0047c2'), 'circle-stroke-color': T('#ffffff', '#0d1418', '#ffffff') },
   'me-acc': { 'fill-color': T('#1e88e5', '#4da3ff', '#0047c2') },

@@ -20,7 +20,7 @@ await new Promise((r) => server.listen(0, r));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ proxy: { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' } }); // no outside servers
 
-const SHEETS = ['btn-search', 'btn-layers', 'btn-views', 'tm-today', 'tm-spots', 'tm-tides', 'tm-fishrank', 'tm-trip', 'tm-longtrip', 'tm-rigs', 'tm-guides', 'tm-checklist', 'tm-floatplan', 'tm-ramps', 'tm-offline', 'tm-anchor', 'btn-rules'];
+const SHEETS = ['btn-search', 'btn-layers', 'btn-views', 'tm-today', 'tm-spots', 'tm-tides', 'tm-fishrank', 'tm-trip', 'tm-longtrip', 'tm-piers', 'tm-rigs', 'tm-guides', 'tm-checklist', 'tm-floatplan', 'tm-ramps', 'tm-offline', 'tm-anchor', 'btn-rules'];
 async function run(name, width, height, full) {
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', reducedMotion: 'reduce', geolocation: { latitude: 30.4, longitude: -81.38 }, permissions: ['geolocation'] });
   // no 'hotspot.today.seen': the Today card would like to open by itself

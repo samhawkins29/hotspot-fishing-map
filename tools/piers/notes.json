@@ -1,0 +1,1816 @@
+{
+ "about": "Hand-kept notes for the pier pages (Plan > Fishing piers): which piers are really open, prices, hours, how to fish a pier and the rules that matter there. Merged with FWC's pier list by tools/piers/build.py. Every line names its source. See docs/PIERS.md.",
+ "checked": "2026-12-24",
+ "sources": {
+  "fwc_piers": {
+   "title": "FWC pier finder: public fishing piers, jetties and bridges in Florida",
+   "url": "https://myfwc.com/research/gis/regional-projects/pier-finder",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "noaa_anglers": {
+   "title": "NOAA angler survey (MRIP): dockside interviews in Florida, 2015-2025",
+   "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/",
+   "kind": "survey",
+   "read": "yes"
+  },
+  "video": {
+   "title": "Florida Sport Fishing TV: Pier, bridge and surf seminar, Capt. Mike Genoun (video)",
+   "url": "https://www.youtube.com/watch?v=0VlYi1rXeR4",
+   "kind": "charter",
+   "read": "yes"
+  },
+  "snook_video": {
+   "title": "Florida Sport Fishing TV: Snook seminar, Capt. Mike Genoun, 2020 (video)",
+   "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA",
+   "kind": "charter",
+   "read": "yes"
+  },
+  "fwc_license": {
+   "title": "FWC: Do I need a license?",
+   "url": "https://myfwc.com/license/recreational/do-i-need-a-license/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fwc_shoreline": {
+   "title": "FWC: Shoreline license questions",
+   "url": "https://myfwc.com/license/recreational/saltwater-fishing/shoreline-faqs/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fwc_sharks": {
+   "title": "FWC: Sharks, and the shore fishing permit",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/sharks/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fwc_skyway": {
+   "title": "FWC: Skyway pier rules",
+   "url": "https://myfwc.com/news/all-news/skyway-rules/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fwc_unhook": {
+   "title": "FWC: Hooked a bird? How to free it",
+   "url": "https://myfwc.com/education/wildlife/unhook/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fwc_birds": {
+   "title": "FWC: Protect seabirds while you fish",
+   "url": "https://myfwc.com/education/wildlife/unhook/protect-seabirds/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "jaxbeach": {
+   "title": "City of Jacksonville Beach: Fishing pier",
+   "url": "https://www.jacksonvillebeach.org/Facilities/Facility/Details/Jacksonville-Beach-Fishing-Pier-13",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "sjc": {
+   "title": "St. Johns County: Fishing piers",
+   "url": "https://www.sjcfl.us/fishing-piers/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "flagler_news": {
+   "title": "Yahoo News: Flagler Beach pier schedule to open",
+   "url": "https://www.yahoo.com/news/articles/flagler-beach-pier-schedule-open-100630213.html",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "daytona_pier": {
+   "title": "Daytona Beach visitor bureau: Daytona Beach Pier",
+   "url": "https://www.daytonabeach.com/listings/daytona-beach-pier/1261/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "sunglow": {
+   "title": "Daytona Beach visitor bureau: Sunglow Pier",
+   "url": "https://www.daytonabeach.com/listings/sunglow-pier/569/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "jettypark": {
+   "title": "Port Canaveral: Jetty Park beach and pier",
+   "url": "https://portcanaveral.com/recreation/jetty-park/beach-and-pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "sebastian": {
+   "title": "Florida State Parks: Sebastian Inlet",
+   "url": "https://www.floridastateparks.org/Sebastian-Inlet",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "juno": {
+   "title": "Loggerhead Marinelife Center: Juno Beach Pier",
+   "url": "https://marinelife.org/juno-beach-pier/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "deerfield": {
+   "title": "City of Deerfield Beach: International Fishing Pier",
+   "url": "https://www.deerfield-beach.com/1420/International-Fishing-Pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fisher": {
+   "title": "City of Pompano Beach: Fisher Family Pier",
+   "url": "https://parks.pompanobeachfl.gov/fisher-family-pier/pier-information",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "anglins": {
+   "title": "New Pelican: Lauderdale-by-the-Sea pier unlikely to reopen before 2028",
+   "url": "https://www.newpelican.com/articles/update-lauderdale-by-the-seas-pier-looks-unlikely-to-reopen-before-2028/",
+   "kind": "magazine",
+   "read": "no"
+  },
+  "newport": {
+   "title": "City of Sunny Isles Beach: Newport Fishing Pier",
+   "url": "https://www.sibfl.gov/Parks-Recreation/Beach/Newport-Fishing-Pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "keys_trail": {
+   "title": "Florida State Parks: Florida Keys Overseas Heritage Trail",
+   "url": "https://www.floridastateparks.org/parks-and-trails/florida-keys-overseas-heritage-trail",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "naples": {
+   "title": "City of Naples: Naples Pier",
+   "url": "https://www.naplesgov.com/parksrec/park/naples-pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "fmb": {
+   "title": "Town of Fort Myers Beach: pier news",
+   "url": "https://fortmyersbeachfl.gov/m/newsflash/Home/Detail/1557?arc=4115",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "sanibel": {
+   "title": "City of Sanibel: Lighthouse Beach Park",
+   "url": "https://www.mysanibel.com/543/Lighthouse-Beach-Park-Information",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "bocagrande": {
+   "title": "Charlotte County: Boca Grande Fishing Pier",
+   "url": "https://www.charlottecountyfl.gov/departments/community-services/parks/all-parks/boca-grande-fishing-pier.stml",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "placida": {
+   "title": "Charlotte County: Placida Fishing Pier",
+   "url": "https://www.charlottecountyfl.gov/departments/community-services/parks/all-parks/placida-fishing-pier.stml",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "eljobean": {
+   "title": "Charlotte County: El Jobean Fishing Pier",
+   "url": "https://www.charlottecountyfl.gov/departments/community-services/parks/all-parks/el-jobean-fishing-pier.stml",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "venice_news": {
+   "title": "Suncoast News: Venice Fishing Pier fully reopens",
+   "url": "https://www.mysuncoast.com/2025/09/30/venice-fishing-pier-fully-reopens-after-several-years-hurricane-damage/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "venice": {
+   "title": "City of Venice: Fishing pier",
+   "url": "https://www.venicegov.com/visiting/fishing-pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "annamaria": {
+   "title": "Pulse of Manatee: Anna Maria City Pier reopening delayed",
+   "url": "https://www.pulseofmanatee.com/p/anna-maria-city-pier-reopening-delayed",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "ami": {
+   "title": "Anna Maria Island guide: Piers",
+   "url": "https://anna-maria-island.org/piers/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "skyway": {
+   "title": "Florida State Parks: Skyway Fishing Pier",
+   "url": "https://www.floridastateparks.org/parks-and-trails/skyway-fishing-pier-state-park",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "pinellas": {
+   "title": "Pinellas County: Parks, know before you go",
+   "url": "https://pinellas.gov/county-parks-know-before-you-go/",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "pier60_news": {
+   "title": "Bay News 9: Fishing returns to Pier 60",
+   "url": "https://baynews9.com/fl/tampa/news/2025/09/01/fishing-returns-to-clearwater-s-pier-60",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "pier60": {
+   "title": "City of Clearwater: Pier 60",
+   "url": "https://myclearwater.com/government/city-departments/marine-aviation/pier-60",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "stpete": {
+   "title": "St. Pete Pier: fishing",
+   "url": "https://stpetepier.org/?p=139",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "ballast": {
+   "title": "That's So Tampa: Ballast Point Pier",
+   "url": "https://thatssotampa.com/ballast-point-pier-tampa/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "cedarkey": {
+   "title": "Living Cedar Key: Fishing piers",
+   "url": "https://livingcedarkey.com/cedar-key-fishing-pier/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "miller": {
+   "title": "Bay County: M.B. Miller County Pier",
+   "url": "https://www.baycountyfl.gov/Facilities/Facility/Details/MB-Miller-County-Pier-5",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "pcb": {
+   "title": "Visit Panama City Beach: Piers",
+   "url": "https://www.visitpanamacitybeach.com/things-to-do/piers/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "russell": {
+   "title": "City of Panama City Beach: Russell-Fields Pier",
+   "url": "https://pcbfl.gov/departments/parks-recreation-department/city-pier-beach",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "navarre": {
+   "title": "Navarre Beach Pier",
+   "url": "https://navarrebeachpier.com/info/",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "navarre_co": {
+   "title": "Santa Rosa County: Navarre Beach Pier",
+   "url": "https://www.santarosa.fl.gov/248/Navarre-Beach-Pier",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "okaloosa": {
+   "title": "Okaloosa County: The Island Pier",
+   "url": "https://myokaloosa.gov/node/353",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "pcola": {
+   "title": "Pensacola Beach Gulf Pier: Prices",
+   "url": "https://www.fishpensacolabeachpier.com/prices.html",
+   "kind": "magazine",
+   "read": "yes"
+  },
+  "nps_guis": {
+   "title": "National Park Service: Fishing at Gulf Islands",
+   "url": "https://www.nps.gov/guis/planyourvisit/fishing-in-florida.htm",
+   "kind": "agency",
+   "read": "yes"
+  },
+  "crady": {
+   "title": "Florida State Parks: George Crady Bridge",
+   "url": "https://www.floridastateparks.org/learn/view-george-crady-bridge",
+   "kind": "agency",
+   "read": "yes"
+  }
+ },
+ "fish": {
+  "whiting": {
+   "name": "Whiting",
+   "noaa": [
+    "KINGFISH GENUS",
+    "SOUTHERN KINGFISH",
+    "GULF KINGFISH",
+    "NORTHERN KINGFISH"
+   ],
+   "kind": "go",
+   "app": "southern_kingfish"
+  },
+  "pompano": {
+   "name": "Pompano",
+   "noaa": [
+    "FLORIDA POMPANO"
+   ],
+   "kind": "go",
+   "app": "florida_pompano",
+   "how": "Fish the first half of the pier, over the troughs by the surf. Use a two-hook bottom rig with shrimp or sand fleas, or a small pompano jig.",
+   "src": [
+    "video"
+   ]
+  },
+  "snook": {
+   "name": "Snook",
+   "noaa": [
+    "COMMON SNOOK",
+    "SNOOK GENUS"
+   ],
+   "kind": "go",
+   "app": "common_snook",
+   "how": "Try after dark, close to the pilings and the edge of the light. Drift a live bait past them, or creep a jig along the bottom. Big snook at Juno and Sebastian sit straight down under the pier and take big live baits. Use a heavy rod and an 80 to 100 lb leader, stop the fish before it reaches a piling, and lift it with a drop net, never a gaff.",
+   "src": [
+    "video",
+    "snook_video"
+   ]
+  },
+  "redfish": {
+   "name": "Redfish",
+   "noaa": [
+    "RED DRUM"
+   ],
+   "kind": "go",
+   "app": "red_drum",
+   "how": "Fish the surf troughs near the beach end. After dark, creep a jig slowly along the bottom.",
+   "src": [
+    "video"
+   ]
+  },
+  "black_drum": {
+   "name": "Black drum",
+   "noaa": [
+    "BLACK DRUM"
+   ],
+   "kind": "go",
+   "app": "black_drum"
+  },
+  "sheepshead": {
+   "name": "Sheepshead",
+   "noaa": [
+    "SHEEPSHEAD"
+   ],
+   "kind": "go",
+   "app": "sheepshead"
+  },
+  "trout": {
+   "name": "Speckled trout",
+   "noaa": [
+    "SPOTTED SEATROUT"
+   ],
+   "kind": "go",
+   "app": "spotted_seatrout"
+  },
+  "white_trout": {
+   "name": "White trout and weakfish",
+   "noaa": [
+    "SAND SEATROUT",
+    "WEAKFISH",
+    "SILVER SEATROUT"
+   ],
+   "kind": "go",
+   "app": "sand_seatrout"
+  },
+  "flounder": {
+   "name": "Flounder",
+   "noaa": [
+    "LEFTEYE FLOUNDER FAMILY",
+    "GULF FLOUNDER",
+    "SOUTHERN FLOUNDER",
+    "PARALICHTHYS GENUS",
+    "SUMMER FLOUNDER"
+   ],
+   "kind": "go",
+   "app": "southern_flounder"
+  },
+  "spanish": {
+   "name": "Spanish mackerel",
+   "noaa": [
+    "SPANISH MACKEREL"
+   ],
+   "kind": "go",
+   "app": "spanish_mackerel",
+   "how": "Cast a shiny spoon or plug, with a short piece of wire or heavy leader because of their teeth.",
+   "src": [
+    "video"
+   ]
+  },
+  "king": {
+   "name": "Kingfish",
+   "noaa": [
+    "KING MACKEREL"
+   ],
+   "kind": "go",
+   "app": "king_mackerel",
+   "how": "Work the deep end of the pier with a live bait.",
+   "src": [
+    "video"
+   ]
+  },
+  "bluefish": {
+   "name": "Bluefish",
+   "noaa": [
+    "BLUEFISH"
+   ],
+   "kind": "go",
+   "app": "bluefish",
+   "how": "Cast a shiny spoon or plug, with a short piece of wire or heavy leader because of their teeth.",
+   "src": [
+    "video"
+   ]
+  },
+  "cobia": {
+   "name": "Cobia",
+   "noaa": [
+    "COBIA"
+   ],
+   "kind": "go",
+   "app": "cobia"
+  },
+  "jack": {
+   "name": "Jack crevalle",
+   "noaa": [
+    "CREVALLE JACK"
+   ],
+   "kind": "go",
+   "app": "crevalle_jack",
+   "how": "Look near the end of the pier. Big ones need a heavier outfit, about 50 lb line.",
+   "src": [
+    "video"
+   ]
+  },
+  "yellow_jack": {
+   "name": "Yellow jack",
+   "noaa": [
+    "YELLOW JACK"
+   ],
+   "kind": "go"
+  },
+  "tarpon": {
+   "name": "Tarpon",
+   "noaa": [
+    "ATLANTIC TARPON",
+    "TARPON"
+   ],
+   "kind": "go",
+   "app": "tarpon",
+   "how": "After dark, around bridge shadow lines and with a heavy outfit.",
+   "src": [
+    "video"
+   ]
+  },
+  "permit": {
+   "name": "Permit",
+   "noaa": [
+    "PERMIT"
+   ],
+   "kind": "go",
+   "app": "permit"
+  },
+  "mangrove": {
+   "name": "Mangrove snapper",
+   "noaa": [
+    "GRAY SNAPPER"
+   ],
+   "kind": "go",
+   "app": "gray_snapper",
+   "how": "Drop a live shrimp on a small jig head close to the bridge. Use just enough weight to hold in the current.",
+   "src": [
+    "video"
+   ]
+  },
+  "mutton": {
+   "name": "Mutton snapper",
+   "noaa": [
+    "MUTTON SNAPPER"
+   ],
+   "kind": "go",
+   "app": "mutton_snapper",
+   "how": "Drop a live shrimp on a small jig head close to the bridge. Use just enough weight to hold in the current.",
+   "src": [
+    "video"
+   ]
+  },
+  "yellowtail": {
+   "name": "Yellowtail snapper",
+   "noaa": [
+    "YELLOWTAIL SNAPPER"
+   ],
+   "kind": "go",
+   "app": "yellowtail_snapper",
+   "how": "Drop a live shrimp on a small jig head close to the bridge. Use just enough weight to hold in the current.",
+   "src": [
+    "video"
+   ]
+  },
+  "lane": {
+   "name": "Lane snapper",
+   "noaa": [
+    "LANE SNAPPER"
+   ],
+   "kind": "go",
+   "app": "lane_snapper"
+  },
+  "grunts": {
+   "name": "Grunts",
+   "noaa": [
+    "GRUNT FAMILY",
+    "WHITE GRUNT",
+    "BLUESTRIPED GRUNT",
+    "FRENCH GRUNT",
+    "PORKFISH"
+   ],
+   "kind": "go",
+   "app": "white_grunt"
+  },
+  "hogfish": {
+   "name": "Hogfish",
+   "noaa": [
+    "HOGFISH"
+   ],
+   "kind": "go",
+   "app": "hogfish"
+  },
+  "seabass": {
+   "name": "Black sea bass",
+   "noaa": [
+    "BLACK SEA BASS"
+   ],
+   "kind": "go",
+   "app": "black_sea_bass"
+  },
+  "ladyfish": {
+   "name": "Ladyfish",
+   "noaa": [
+    "LADYFISH"
+   ],
+   "kind": "go",
+   "app": "ladyfish"
+  },
+  "runner": {
+   "name": "Blue runner",
+   "noaa": [
+    "BLUE RUNNER"
+   ],
+   "kind": "go",
+   "app": "blue_runner"
+  },
+  "bonito": {
+   "name": "False albacore",
+   "noaa": [
+    "LITTLE TUNNY"
+   ],
+   "kind": "go",
+   "app": "little_tunny"
+  },
+  "croaker": {
+   "name": "Croaker",
+   "noaa": [
+    "ATLANTIC CROAKER"
+   ],
+   "kind": "go",
+   "app": "atlantic_croaker"
+  },
+  "spot": {
+   "name": "Spot",
+   "noaa": [
+    "SPOT"
+   ],
+   "kind": "go",
+   "app": "spot"
+  },
+  "spadefish": {
+   "name": "Spadefish",
+   "noaa": [
+    "ATLANTIC SPADEFISH"
+   ],
+   "kind": "go",
+   "app": "atlantic_spadefish"
+  },
+  "sharks": {
+   "name": "Sharks",
+   "noaa": [
+    "REQUIEM SHARK FAMILY",
+    "BONNETHEAD",
+    "BLACKTIP SHARK",
+    "HAMMERHEAD SHARK GENUS",
+    "ATLANTIC SHARPNOSE SHARK",
+    "NURSE SHARK",
+    "BULL SHARK",
+    "LEMON SHARK",
+    "SPINNER SHARK",
+    "SHARK ORDER"
+   ],
+   "kind": "shark"
+  },
+  "catfish": {
+   "name": "saltwater catfish",
+   "noaa": [
+    "HARDHEAD CATFISH",
+    "GAFFTOPSAIL CATFISH",
+    "SEA CATFISH FAMILY"
+   ],
+   "kind": "also"
+  },
+  "rays": {
+   "name": "stingrays",
+   "noaa": [
+    "STINGRAY GENUS",
+    "STINGRAY FAMILY",
+    "SOUTHERN STINGRAY",
+    "ATLANTIC STINGRAY"
+   ],
+   "kind": "also"
+  },
+  "puffer": {
+   "name": "puffers",
+   "noaa": [
+    "PUFFER GENUS",
+    "PUFFER FAMILY",
+    "SOUTHERN PUFFER"
+   ],
+   "kind": "also"
+  },
+  "pinfish": {
+   "name": "pinfish",
+   "noaa": [
+    "PINFISH"
+   ],
+   "kind": "also"
+  },
+  "pigfish": {
+   "name": "pigfish",
+   "noaa": [
+    "PIGFISH"
+   ],
+   "kind": "also"
+  },
+  "remora": {
+   "name": "remoras",
+   "noaa": [
+    "REMORA FAMILY"
+   ],
+   "kind": "also"
+  },
+  "mullet": {
+   "name": "mullet",
+   "noaa": [
+    "MULLET GENUS",
+    "STRIPED MULLET",
+    "WHITE MULLET"
+   ],
+   "kind": "also"
+  },
+  "baitfish": {
+   "name": "herring and scad",
+   "noaa": [
+    "HERRING FAMILY",
+    "ROUND SCAD"
+   ],
+   "kind": "also"
+  }
+ },
+ "sections": [
+  {
+   "id": "start",
+   "title": "How to fish a pier",
+   "lines": [
+    {
+     "text": "Walk the pier before you set up. See where the fish are coming up, and which way the wind and current run.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "A pier is a big piece of cover on a bare beach, so fish hold close to it. A long cast is usually a mistake.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "The first half of the pier crosses the surf troughs: pompano, redfish and snook. The deep end is for kingfish and jacks.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "Live shrimp is the best all-round bait. Sand fleas, crab, clams and cut mullet work too.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "Moving water beats slack water, on either tide. Dawn, dusk and night beat the middle of the day.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "A windy, choppy day often beats a flat calm one. Try the windward side too.",
+     "src": [
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bring",
+   "title": "What to bring",
+   "lines": [
+    {
+     "text": "A cart, so you can carry it all in one trip.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "A light rod with a sabiki rig to catch bait, where the pier allows sabikis.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "A medium outfit with a two-hook bottom rig: small circle hooks, 20 lb leader and a 2 to 4 oz pyramid weight, so it does not roll into the next line.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "A drop net to lift fish. Without one: reel down to the fish, look behind you, hold the rod above the reel and swing it up in one smooth move.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "Spare rigs. You will lose some.",
+     "src": [
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bridges",
+   "title": "Fishing from a bridge",
+   "lines": [
+    {
+     "text": "Only fish bridges where it is allowed, and watch for traffic.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "At night, fish the shadow line that the bridge lights make. Snook, redfish and tarpon wait there.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "Drift a live bait close to the bridge, or cast a jig up-current and bring it back with the flow.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "On the Keys bridges, a live shrimp on a jig head is the one to start with for snapper.",
+     "src": [
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manners",
+   "title": "Be a good neighbor",
+   "lines": [
+    {
+     "text": "Stay with your rods. A fish can pull one over the rail.",
+     "src": [
+      "video"
+     ]
+    },
+    {
+     "text": "Call the pier or look at its webcam before you drive.",
+     "src": [
+      "video"
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "license",
+   "title": "Do you need a license?",
+   "lines": [
+    {
+     "text": "Some piers hold a license that covers everyone who fishes there. Others do not. Ask when you arrive.",
+     "src": [
+      "fwc_license"
+     ]
+    },
+    {
+     "text": "Florida residents can get a free license for fishing from shore and from piers attached to shore.",
+     "src": [
+      "fwc_shoreline"
+     ]
+    },
+    {
+     "text": "Visitors need to buy a license unless the pier has one that covers them.",
+     "src": [
+      "fwc_shoreline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sharks",
+   "title": "Sharks: read this first",
+   "lines": [
+    {
+     "text": "To fish for sharks from a pier, bridge or shore, anyone 16 or older needs the free shore fishing permit and its course. That includes people over 65.",
+     "src": [
+      "fwc_sharks"
+     ]
+    },
+    {
+     "text": "Some shark species must stay in the water and never be lifted onto a pier or bridge.",
+     "src": [
+      "fwc_sharks"
+     ]
+    },
+    {
+     "text": "Some piers ban shark fishing altogether, such as Newport and Fisher Family.",
+     "src": [
+      "newport",
+      "fisher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "birds",
+   "title": "If you hook a pelican or another bird",
+   "lines": [
+    {
+     "text": "Do not jerk the line, and do not cut it and let the bird fly off.",
+     "src": [
+      "fwc_unhook"
+     ]
+    },
+    {
+     "text": "Reel it in slowly. Leave it on the water until someone can lift it with a net.",
+     "src": [
+      "fwc_unhook"
+     ]
+    },
+    {
+     "text": "Hold the head, wings and legs and cover the head. Push the hook through, cut the barb off and back it out. Let it go facing the water.",
+     "src": [
+      "fwc_unhook"
+     ]
+    },
+    {
+     "text": "Never feed pelicans. It is against the law. Cover your bait and put old line in the bin.",
+     "src": [
+      "fwc_birds"
+     ]
+    }
+   ]
+  }
+ ],
+ "piers": {
+  "13": {
+   "status": "permit",
+   "text": "On a military base. FWC's list says you need a permit.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "15": {
+   "name": "Anglins",
+   "status": "closed",
+   "text": "Closed. A local paper says it is unlikely to reopen before 2028. We could only read the headline.",
+   "src": [
+    "anglins"
+   ]
+  },
+  "17": {
+   "name": "Anna Maria",
+   "status": "closed",
+   "text": "Closed through the end of 2026.",
+   "src": [
+    "annamaria"
+   ]
+  },
+  "26": {
+   "name": "Ballast",
+   "status": "closed",
+   "text": "Closed for repairs in September 2025 with no reopening date. We found nothing newer.",
+   "src": [
+    "ballast"
+   ]
+  },
+  "40": {
+   "status": "private",
+   "text": "Military only, by FWC's list.",
+   "src": [
+    "fwc_piers"
+   ],
+   "fix": {
+    "salt": false
+   }
+  },
+  "61": {
+   "name": "Boca Grande",
+   "status": "closed",
+   "text": "The county says it remains closed.",
+   "src": [
+    "bocagrande"
+   ]
+  },
+  "64": {
+   "name": "Bradenton Beach",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "ami"
+   ],
+   "fix": {
+    "water": "Sarasota Bay"
+   }
+  },
+  "81": {
+   "name": "Centennial",
+   "status": "call",
+   "text": "The county says Placida Fishing Pier, on Pier Road, is closed. There are two piers here and we could not tell which one it means.",
+   "src": [
+    "placida"
+   ]
+  },
+  "85": {
+   "name": "Channel Five",
+   "status": "part",
+   "text": "Since November 4, 2026 only the south end is open, because of bridge work.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "86": {
+   "name": "Channel Five",
+   "status": "part",
+   "text": "Since November 4, 2026 only the south end is open, because of bridge work.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "101": {
+   "name": "Cocoa Beach",
+   "status": "call",
+   "text": "We could not confirm that fishing is still allowed here. Call first.",
+   "src": []
+  },
+  "107": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "113": {
+   "name": "Dania",
+   "status": "call",
+   "text": "We found no official page that says whether it is open. Call first.",
+   "src": []
+  },
+  "114": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "115": {
+   "name": "Daytona",
+   "status": "open",
+   "text": "The east end is normally open for fishing.",
+   "src": [
+    "daytona_pier"
+   ],
+   "facts": [
+    {
+     "text": "No charge to fish.",
+     "src": [
+      "daytona_pier"
+     ]
+    }
+   ],
+   "hours": "Dawn to dusk",
+   "license": [
+    "yes",
+    "daytona_pier"
+   ]
+  },
+  "117": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "119": {
+   "name": "Deerfield",
+   "status": "open",
+   "text": "Open. It closes for lightning, high wind and big seas.",
+   "src": [
+    "deerfield"
+   ],
+   "facts": [
+    {
+     "text": "$4 to fish, $2 to watch.",
+     "src": [
+      "deerfield"
+     ]
+    }
+   ],
+   "hours": "6 AM to 11 PM"
+  },
+  "124": {
+   "name": "Dock Street",
+   "status": "open",
+   "text": "Open in 2025, by a local guide.",
+   "src": [
+    "cedarkey"
+   ]
+  },
+  "126": {
+   "status": "permit",
+   "text": "On a military base. FWC's list says you need a permit.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "136": {
+   "fix": {
+    "county": "Wakulla"
+   }
+  },
+  "141": {
+   "status": "permit",
+   "text": "On a military base. FWC's list says you need a permit.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "144": {
+   "fix": {
+    "county": "Marion"
+   }
+  },
+  "145": {
+   "fix": {
+    "name": "Faver-Dykes State Park",
+    "salt": true
+   }
+  },
+  "147": {
+   "fix": {
+    "county": "Lake"
+   }
+  },
+  "150": {
+   "name": "Flagler Beach",
+   "status": "closed",
+   "text": "Closed while it is rebuilt. In early December 2026 the finish was expected in February 2027.",
+   "src": [
+    "flagler_news"
+   ]
+  },
+  "155": {
+   "name": "Fort De Soto",
+   "status": "part",
+   "text": "Partly open. The far end is closed for hurricane repairs, which pick up again in early 2027.",
+   "src": [
+    "pinellas"
+   ]
+  },
+  "156": {
+   "name": "Fort De Soto",
+   "status": "call",
+   "text": "The county lists no closure for this pier, but we found nothing that says it is open. Check the park page.",
+   "src": [
+    "pinellas"
+   ]
+  },
+  "160": {
+   "name": "Gulf Islands",
+   "status": "call",
+   "text": "A travel site reported the Fort Pickens area closed from December 21, 2026. Check the park before you drive out.",
+   "src": [
+    "nps_guis"
+   ],
+   "facts": [
+    {
+     "text": "Two rods or other devices each at most.",
+     "src": [
+      "nps_guis"
+     ]
+    }
+   ],
+   "license": [
+    "yes",
+    "nps_guis"
+   ],
+   "fix": {
+    "county": "Escambia"
+   }
+  },
+  "162": {
+   "fix": {
+    "county": "Okaloosa"
+   }
+  },
+  "176": {
+   "name": "George Crady",
+   "status": "part",
+   "text": "The middle of the bridge is closed. The ends are open.",
+   "src": [
+    "crady"
+   ]
+  },
+  "178": {
+   "fix": {
+    "water": "Peace River"
+   }
+  },
+  "187": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "201": {
+   "status": "private",
+   "text": "Private. FWC's list says it is for residents or renters.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "209": {
+   "name": "Hodges",
+   "status": "call",
+   "text": "We found no official page that says whether it is open. Call first.",
+   "src": []
+  },
+  "219": {
+   "name": "Jacksonville Beach",
+   "status": "open",
+   "text": "Open. It closes in dangerous weather.",
+   "src": [
+    "jaxbeach"
+   ],
+   "facts": [
+    {
+     "text": "$5.50 to fish, $4.50 for locals.",
+     "src": [
+      "jaxbeach"
+     ]
+    }
+   ],
+   "hours": "6 AM to 10:30 PM",
+   "license": [
+    "yes",
+    "jaxbeach"
+   ],
+   "fix": {
+    "salt": true
+   }
+  },
+  "220": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "225": {
+   "name": "Jetty Park",
+   "status": "call",
+   "text": "It was closed for repairs on December 17, 2026. We could not confirm it is open again.",
+   "src": [
+    "jettypark"
+   ],
+   "facts": [
+    {
+     "text": "You need a prepaid parking pass.",
+     "src": [
+      "jettypark"
+     ]
+    }
+   ],
+   "hours": "6 AM to 9 PM"
+  },
+  "230": {
+   "name": "Juno Beach",
+   "status": "part",
+   "text": "Open, but the T at the end is closed for repairs. More work is planned for early 2027.",
+   "src": [
+    "juno"
+   ],
+   "facts": [
+    {
+     "text": "$5 to fish, $3 for youth and veterans, $2 to watch.",
+     "src": [
+      "juno"
+     ]
+    }
+   ],
+   "hours": "Sunrise to sunset",
+   "license": [
+    "yes",
+    "juno"
+   ]
+  },
+  "280": {
+   "name": "Lake Worth",
+   "status": "call",
+   "text": "We found no official page that says whether it is open. Call first.",
+   "src": []
+  },
+  "287": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "288": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "292": {
+   "name": "Little Duck",
+   "status": "closed",
+   "text": "Closed for safety, with no reopening date.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "294": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "305": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "307": {
+   "name": "Lynn Hall",
+   "status": "closed",
+   "text": "The pier is gone and not rebuilt yet. The town is aiming for 2027.",
+   "src": [
+    "fmb"
+   ]
+  },
+  "309": {
+   "name": "Miller",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "miller"
+   ],
+   "facts": [
+    {
+     "text": "$6 to fish, $3 to watch. Parking is $2 an hour or $12 a day. Cards only, no cash.",
+     "src": [
+      "miller"
+     ]
+    }
+   ],
+   "hours": "24 hours",
+   "license": [
+    "yes",
+    "pcb"
+   ]
+  },
+  "310": {
+   "status": "private",
+   "text": "Military only, by FWC's list.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "317": {
+   "fix": {
+    "county": "Franklin"
+   }
+  },
+  "336": {
+   "name": "Missouri Key",
+   "status": "closed",
+   "text": "Closed for safety, with no reopening date.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "346": {
+   "name": "Myakka",
+   "status": "closed",
+   "text": "The county calls this El Jobean Fishing Pier and says it remains closed.",
+   "src": [
+    "eljobean"
+   ]
+  },
+  "348": {
+   "name": "Naples",
+   "status": "closed",
+   "text": "Closed while it is rebuilt.",
+   "src": [
+    "naples"
+   ]
+  },
+  "351": {
+   "status": "private",
+   "text": "Private. FWC's list says it is for residents or renters.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "352": {
+   "name": "Navarre",
+   "status": "open",
+   "text": "Open. Closed on December 25, and to fishing on January 1 from 10 AM to noon.",
+   "src": [
+    "navarre"
+   ],
+   "facts": [
+    {
+     "text": "$7 to fish, $6 for seniors and military, $4 for youth.",
+     "src": [
+      "navarre"
+     ]
+    },
+    {
+     "text": "No sabiki rigs on the end platform. No lights and no pets.",
+     "src": [
+      "navarre_co"
+     ]
+    }
+   ],
+   "hours": "5 AM to 8 PM in winter",
+   "license": [
+    "yes",
+    "navarre"
+   ]
+  },
+  "354": {
+   "name": "Newport",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "newport"
+   ],
+   "facts": [
+    {
+     "text": "$10 to fish. Free for Sunny Isles Beach residents.",
+     "src": [
+      "newport"
+     ]
+    },
+    {
+     "text": "No shark fishing, kites, trolley rigs or nets. Three rods each at most, with reels no bigger than 4/0. Fish only east of the yellow line.",
+     "src": [
+      "newport"
+     ]
+    }
+   ],
+   "hours": "Mon, Wed and Fri 12 to 9 PM. Other days 7 AM to 9 PM"
+  },
+  "364": {
+   "name": "Number Four",
+   "status": "call",
+   "text": "A local guide could not confirm that it reopened (November 2026).",
+   "src": [
+    "cedarkey"
+   ]
+  },
+  "371": {
+   "name": "Ohio Key",
+   "status": "closed",
+   "text": "Closed for safety, with no reopening date.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "372": {
+   "name": "Okaloosa",
+   "status": "call",
+   "text": "The county page gives no hours or prices. Call the pier before you go.",
+   "src": [
+    "okaloosa"
+   ],
+   "facts": [
+    {
+     "text": "A private operator runs it and charges to fish.",
+     "src": [
+      "okaloosa"
+     ]
+    }
+   ]
+  },
+  "396": {
+   "status": "private",
+   "text": "Military only, by FWC's list.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "397": {
+   "status": "private",
+   "text": "Military only, by FWC's list.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "403": {
+   "name": "Pensacola Fishing Bridge",
+   "status": "closed",
+   "text": "Closed. FWC's own list gives its hours as closed.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "409": {
+   "name": "Pier 60",
+   "status": "part",
+   "text": "Part of the pier has been open for fishing since September 1, 2025.",
+   "src": [
+    "pier60_news"
+   ],
+   "facts": [
+    {
+     "text": "$12 for adults, $10 for seniors, $8 for children.",
+     "src": [
+      "pier60"
+     ]
+    }
+   ],
+   "hours": "7 AM to 9 PM in winter, to 10 PM from March to Labor Day"
+  },
+  "415": {
+   "name": "Centennial",
+   "status": "call",
+   "text": "The county says Placida Fishing Pier, on Pier Road, is closed. There are two piers here and we could not tell which one it means.",
+   "src": [
+    "placida"
+   ]
+  },
+  "417": {
+   "name": "Fisher Family",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "fisher"
+   ],
+   "facts": [
+    {
+     "text": "$7 to fish.",
+     "src": [
+      "fisher"
+     ]
+    },
+    {
+     "text": "No shark fishing and no nets. Three rods each at most.",
+     "src": [
+      "fisher"
+     ]
+    }
+   ],
+   "hours": "7 AM to 10 PM",
+   "license": [
+    "yes",
+    "fisher"
+   ]
+  },
+  "434": {
+   "fix": {
+    "county": "Lee"
+   }
+  },
+  "436": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "453": {
+   "name": "Rod",
+   "status": "closed",
+   "text": "Destroyed in the 2024 storms and not rebuilt.",
+   "src": [
+    "ami"
+   ]
+  },
+  "470": {
+   "name": "Russel",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "russell"
+   ],
+   "facts": [
+    {
+     "text": "$7 to fish, $4 to watch, $3 for seniors, military and disabled anglers.",
+     "src": [
+      "russell"
+     ]
+    },
+    {
+     "text": "Three rods each at most.",
+     "src": [
+      "russell"
+     ]
+    }
+   ],
+   "hours": "24 hours",
+   "license": [
+    "yes",
+    "pcb"
+   ],
+   "fix": {
+    "name": "Russell-Fields City Pier"
+   }
+  },
+  "484": {
+   "name": "Sanibel",
+   "status": "open",
+   "text": "Open again since November 18, 2026.",
+   "src": [
+    "sanibel"
+   ],
+   "facts": [
+    {
+     "text": "Parking is $5 an hour.",
+     "src": [
+      "sanibel"
+     ]
+    }
+   ]
+  },
+  "487": {
+   "name": "Sebastian Inlet",
+   "facts": [
+    {
+     "text": "The north jetty here is closed. $8 per vehicle to enter the park.",
+     "src": [
+      "sebastian"
+     ]
+    }
+   ]
+  },
+  "488": {
+   "name": "Sebastian Inlet",
+   "facts": [
+    {
+     "text": "The north jetty here is closed. $8 per vehicle to enter the park.",
+     "src": [
+      "sebastian"
+     ]
+    }
+   ]
+  },
+  "489": {
+   "name": "Sebastian Inlet",
+   "facts": [
+    {
+     "text": "The north jetty here is closed. $8 per vehicle to enter the park.",
+     "src": [
+      "sebastian"
+     ]
+    }
+   ]
+  },
+  "490": {
+   "name": "Sebastian Inlet",
+   "status": "closed",
+   "text": "The north jetty has been closed since October 25, 2026, until further notice.",
+   "src": [
+    "sebastian"
+   ]
+  },
+  "491": {
+   "name": "Sebastian Inlet",
+   "facts": [
+    {
+     "text": "The north jetty here is closed. $8 per vehicle to enter the park.",
+     "src": [
+      "sebastian"
+     ]
+    }
+   ]
+  },
+  "501": {
+   "name": "Skyway",
+   "status": "part",
+   "text": "Open, but since October 27, 2025 nobody can drive or walk past the bait shop. Parts of the old bridge are due to be torn down.",
+   "src": [
+    "skyway"
+   ],
+   "facts": [
+    {
+     "text": "$8 per vehicle, plus $4 for each adult and $2 for each child 6 to 12.",
+     "src": [
+      "skyway"
+     ]
+    },
+    {
+     "text": "Everyone who fishes here has to take the Skyway course every year. Two sets of gear each at most. From November 15 to March 15, no rigs with several hooks and no treble hooks.",
+     "src": [
+      "fwc_skyway"
+     ]
+    }
+   ],
+   "hours": "24 hours"
+  },
+  "502": {
+   "name": "Skyway",
+   "status": "part",
+   "text": "Open, but since October 27, 2025 nobody can drive or walk past the bait shop. Parts of the old bridge are due to be torn down.",
+   "src": [
+    "skyway"
+   ],
+   "facts": [
+    {
+     "text": "$8 per vehicle, plus $4 for each adult and $2 for each child 6 to 12.",
+     "src": [
+      "skyway"
+     ]
+    },
+    {
+     "text": "Everyone who fishes here has to take the Skyway course every year. Two sets of gear each at most. From November 15 to March 15, no rigs with several hooks and no treble hooks.",
+     "src": [
+      "fwc_skyway"
+     ]
+    }
+   ],
+   "hours": "24 hours"
+  },
+  "504": {
+   "fix": {
+    "county": "Okaloosa"
+   }
+  },
+  "509": {
+   "fix": {
+    "water": "Government Cut and Atlantic Ocean"
+   }
+  },
+  "523": {
+   "name": "St. Johns County",
+   "status": "closed",
+   "text": "Closed for repairs until further notice. The county planned to finish in November 2026.",
+   "src": [
+    "sjc"
+   ],
+   "facts": [
+    {
+     "text": "When open: $5 for county residents, $8 for others.",
+     "src": [
+      "sjc"
+     ]
+    }
+   ]
+  },
+  "525": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "527": {
+   "name": "Sugarloaf",
+   "status": "call",
+   "text": "The state lists a Lower Sugarloaf fishing bridge as closed. We could not tell if it is this one.",
+   "src": [
+    "keys_trail"
+   ]
+  },
+  "530": {
+   "name": "Sun Glow",
+   "status": "nofish",
+   "text": "Fishing is no longer allowed here.",
+   "src": [
+    "sunglow"
+   ]
+  },
+  "543": {
+   "fix": {
+    "salt": false
+   }
+  },
+  "554": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "555": {
+   "status": "permit",
+   "text": "On a military base. FWC's list says you need a permit.",
+   "src": [
+    "fwc_piers"
+   ]
+  },
+  "564": {
+   "name": "Venice",
+   "status": "open",
+   "text": "Open. It fully reopened on September 29, 2025.",
+   "src": [
+    "venice_news"
+   ],
+   "facts": [
+    {
+     "text": "Free to fish.",
+     "src": [
+      "venice"
+     ]
+    },
+    {
+     "text": "No shark fishing gear. One line each.",
+     "src": [
+      "venice"
+     ]
+    }
+   ],
+   "hours": "24 hours",
+   "license": [
+    "yes",
+    "venice"
+   ]
+  },
+  "570": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "586": {
+   "name": "White Street",
+   "status": "call",
+   "text": "We found no official page that says whether it is open. Call first.",
+   "src": []
+  },
+  "599": {
+   "fix": {
+    "county": "Orange"
+   }
+  },
+  "651": {
+   "name": "Pensacola Beach",
+   "status": "open",
+   "text": "Open.",
+   "src": [
+    "pcola"
+   ],
+   "facts": [
+    {
+     "text": "$7.50 for adults, $6.50 for seniors and military, $4.50 for youth, $2.25 to watch.",
+     "src": [
+      "pcola"
+     ]
+    }
+   ],
+   "license": [
+    "yes",
+    "pcola"
+   ]
+  },
+  "654": {
+   "fix": {
+    "salt": true
+   }
+  },
+  "658": {
+   "name": "St. Pete",
+   "status": "open",
+   "text": "Open, but you can only fish from the Fishing Deck, east of Pier Point.",
+   "src": [
+    "stpete"
+   ],
+   "hours": "30 minutes before sunrise to 11 PM"
+  },
+  "710": {
+   "fix": {
+    "salt": false
+   }
+  },
+  "1298": {
+   "fix": {
+    "water": "Atlantic Ocean"
+   }
+  },
+  "1299": {
+   "fix": {
+    "county": "Wakulla"
+   }
+  }
+ }
+}

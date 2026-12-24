@@ -12,7 +12,7 @@ split in two, and every row now has one home. The question each button answers:
 | Maps | What is under everything? | NOAA chart, Satellite, Today, Roads and towns |
 | Layers | What is drawn on top? | Color the map; edges and currents; depth, reefs and waypoints; fish hot spots ([LAYERS.md](LAYERS.md)) |
 | Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
-| **Plan** | What do I do **before I go**? | Trip prep on top; *Where and when*: Today, Fish to target now, Tides and solunar, Best ramp; *Get ready*: Boat checklist, Float plan, Download this area, Long trip; *Learn*: Rigs, Guides |
+| **Plan** | What do I do **before I go**? | Trip prep on top; *Where and when*: Today, Fish to target now, Tides and solunar, Best ramp, Fishing piers; *Get ready*: Boat checklist, Float plan, Download this area, Long trip; *Learn*: Rigs, Guides |
 | **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
 | Pins and + | My own shortcuts | Up to 8 fish, layers, views or rows |
 | Me | What have I saved? | My spots, My catches, My map views, Load waypoints, pins, Install the app |

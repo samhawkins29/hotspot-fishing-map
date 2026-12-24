@@ -1,7 +1,7 @@
 // Tides and solunar (Plan > Tides and solunar): highs and lows for the day at any of the NOAA tide stations in the
 // app, a tide curve, solunar feeding times, sun and moon, and a table of the next two weeks. See docs/TIDES.md.
 //
-// initTideTable({ map, getMyPosition, gpsOn }) -> { open(), close() }
+// initTideTable({ map, getMyPosition, gpsOn }) -> { open(near?), close() }
 //
 // Works offline: data/sat/tides_latest.json holds about 15 days of NOAA predictions and is saved on the device by the
 // service worker; sun, moon and solunar times are worked out here (js/solunar.js). Display only: no hot spot score uses it.
@@ -49,6 +49,7 @@ export function dayTable(data, station, now, add = 0) {
 
 export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => false }) {
   let place = (() => { try { return localStorage.getItem(PLACE_KEY) || ''; } catch { return ''; } })(); // '' = nearest
+  let near = null; // open(near): the table for one place, such as a pier, whatever station is saved
   let add = 0, helpOpen = false, data = null, loadedAt = 0, seq = 0, view = null;
 
   const sheet = document.createElement('section');
@@ -69,11 +70,11 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   }
 
   function pickStation() {
-    const me = gpsOn() ? getMyPosition() : null;
+    const me = !near && gpsOn() ? getMyPosition() : null;
     const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
-    const c = map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
+    const c = near ? { lat: near.lat, lng: near.lon } : map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
     const list = data.stations.map((s) => ({ s, nm: distNM(lat, lon, s.lat, s.lon) })).sort((a, b) => a.nm - b.nm);
-    const saved = place && list.find((x) => x.s.id === place);
+    const saved = !near && place && list.find((x) => x.s.id === place);
     return { ...(saved || list[0]), auto: !saved, useMe, nearest: list[0], list };
   }
 
@@ -246,7 +247,8 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   });
   map.on('moveend', () => { if (!sheet.hidden && !place) render(); });
 
-  function open() {
+  function open(at = null) {
+    near = at;
     add = 0;
     sheet.hidden = false;
     sheet.scrollTop = 0;

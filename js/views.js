@@ -23,10 +23,10 @@ const ACTIVE_KEY = 'hotspot.views.active.v1'; // the view that is on: { kind, id
 const MAX_SAVED = 30;
 
 // Every layer a preset controls. Layers not listed here (waypoints, cloud gaps) are never touched.
-const MANAGED = ['contours', 'depthshade', 'relief', 'structures', 'hardbottom', 'reefzones', 'oldgrounds', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'currents', 'height', 'bottomtemp', 'route', 'cobia-run'];
+const MANAGED = ['contours', 'depthshade', 'relief', 'structures', 'piers', 'hardbottom', 'reefzones', 'oldgrounds', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'currents', 'height', 'bottomtemp', 'route', 'cobia-run'];
 
 const LABELS = {
-  contours: 'Depth lines', depthshade: 'Bottom depth', relief: 'Shaded relief', structures: 'Reefs & wrecks', hardbottom: 'Hard bottom',
+  contours: 'Depth lines', depthshade: 'Bottom depth', relief: 'Shaded relief', structures: 'Reefs & wrecks', piers: 'Fishing piers', hardbottom: 'Hard bottom',
   reefzones: 'Reef zones', oldgrounds: '1963 grounds', sst: 'Water temp', chl: 'Water color', sarg: 'Weedlines', breaks: 'Temp breaks',
   gulfstream: 'Gulf Stream', currents: 'Currents', height: 'Sea height', bottomtemp: 'Bottom temp', route: 'Trolling route', 'cobia-run': 'Cobia beach run',
 };

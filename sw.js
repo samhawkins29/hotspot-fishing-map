@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v105-charttext-1';
+const VERSION = 'v106-piers-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -103,6 +103,8 @@ const SHELL_FILES = [
   'js/longtrip.js',
   'js/longtrip-engine.js',
   'css/longtrip.css',
+  'js/piers.js',
+  'css/piers.css',
   'js/guides.js',
   'js/cards.js',
   'css/guides.css',
@@ -157,6 +159,7 @@ const CORE_DATA = [
   'data/ramps-sea.bin',
   'data/tackle.json',
   'data/long-trip.json',
+  'data/piers.json',
   'data/rig-parts.json',
   'data/rig-premium.json',
   'data/rig-knots.json',

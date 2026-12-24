@@ -139,6 +139,7 @@ export function initRail(actions) {
     { id: 'tool', title: 'Plan and tools', icon: '🧰', limit: 6 },
     { id: 'view', title: 'Map views', icon: '▦', limit: 6 },
     { id: 'place', title: 'Places', icon: '📍', limit: 6 },
+    { id: 'pier', title: 'Fishing piers', icon: '🌉', limit: 6 },
     { id: 'reef', title: 'Reefs and wrecks', icon: '🪸', limit: 8 },
     { id: 'wpt', title: 'My spots', icon: '📌', limit: 8 },
   ];
@@ -162,6 +163,7 @@ export function initRail(actions) {
     ]);
     add('place', actions.places().filter((p) => nameMatch(p.name, words)).sort((a, b) => (b.rank || 0) - (a.rank || 0))
       .map((p) => ({ label: p.name, sub: p.kind, lon: p.lon, lat: p.lat, zoom: p.zoom })));
+    add('pier', (actions.piers?.() || []).filter((p) => nameMatch(p.name, words)).map((p) => ({ label: p.name, sub: p.sub, lon: p.lon, lat: p.lat, pier: p.pier })));
     const reefs = actions.reefs();
     if (reefs) add('reef', reefs.filter((r) => nameMatch(r.name, words))
       .map((r) => ({ label: r.name, sub: [r.n > 1 ? `${r.n} spots` : '', r.category, r.depth ? `~${r.depth} ft` : ''].filter(Boolean).join(' · '), lon: r.lon, lat: r.lat, zoom: 12, reef: r })));
@@ -253,6 +255,6 @@ export function initRail(actions) {
     renderPinMenu,
     isPinned,
     togglePin,
-    onSearchOpen() { renderResults(); setTimeout(() => input.focus(), 50); },
+    onSearchOpen() { actions.piers?.(); renderResults(); setTimeout(() => input.focus(), 50); },
   };
 }
