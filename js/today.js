@@ -185,7 +185,9 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   function maybeShowDaily() {
     let seen = null;
     try { seen = localStorage.getItem(SEEN_KEY); } catch { /* private mode */ }
-    if (seen !== new Date().toLocaleDateString('en-CA')) open();
+    // never on top of something already open (you got to Tides or Trip prep first)
+    const busy = [...document.querySelectorAll('.sheet')].some((s) => !s.hidden && s !== sheet);
+    if (seen !== new Date().toLocaleDateString('en-CA') && !busy) open();
   }
   // warm the offline copy
   load('forecast_latest.json');
