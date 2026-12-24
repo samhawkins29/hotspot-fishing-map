@@ -23,7 +23,7 @@ from collections import Counter
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 OUT = os.path.join(DATA, "source-grades.json")
 
-KIND = {"survey": 55, "paper": 50, "report": 45, "agency": 35, "university": 30, "maker": 25, "magazine": 10, "charter": 10, "forum": 5}
+KIND = {"survey": 55, "paper": 50, "report": 45, "agency": 35, "university": 30, "maker": 25, "magazine": 10, "charter": 10, "store": 5, "forum": 5}
 READ = {"yes": 20, "part": 10, "no": -15, "unread": -40}
 # "range" is a review of the fish everywhere it lives, our waters included. A study from one other place ("atlantic",
 # "elsewhere") gets no area points of its own: it earns up to MATCH_MAX from how well its water matches ours.

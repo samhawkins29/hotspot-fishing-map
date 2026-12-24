@@ -56,15 +56,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
+- Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 - Tip, Jun-Jul, Sep. SW: Permit on crabs with 2/0-3/0 hooks on 35-40 ft wrecks. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Bait: Live silver-dollar-size crabs, Shrimp. Lures: Permit jigs, Crab flies. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon
 
@@ -158,7 +159,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep, Oct |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Free-lined crab; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Free-lined crab (permit), Flats jig (bonefish, permit); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

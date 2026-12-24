@@ -77,7 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Daytime swordfish rig. Rods: Daytime swordfish. ([Florida Sportsman: Florida daytime swordfish](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335))
+- Rigs: Daytime swordfish rig, Night swordfish balloon rig. Rods: Daytime swordfish. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 - Tip, KEYS: Concrete sled breakaway on 12 lb links, 18/0 circle, big squid. ([Capt. Bob Taute](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) B)
 - Tip, SE: Day rig: electric 80, 80 lb braid, 150 ft 250 lb wind-on, 10-12 lb lead, two strobes. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) C)
 - Tip, KEYS: 4-6 lb lead in light current; breakaway when heavier. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
@@ -85,7 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Large rigged squid, Swordfish or bonito belly strips. ([Florida Sportsman: Florida daytime swordfish](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335))
+- Bait: Bonito or dolphin belly strips, Large rigged squid, Tinker mackerel, mullet or horse ballyhoo, At night: live blue runner, goggle-eye or tinker mackerel. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 - Tip, Jan. PAN: Winter swords on fresh bonito or squid strips. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Tip, SE: Carry a variety: eel, bonito belly, squid. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
 
@@ -102,7 +102,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip: Sword bite is a small tap; rip the bait away to set. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
 - Tip, SE: Drop heading north, turn into current near 1,600. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=ugFo1s5HPcM) C)
 - Tip, SE: Drop back 30-40 revs, then neutral and get tight. ([Cody (Real Guides)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
-- **Source not rated yet:** Daytime: baits on the bottom in about 1,500 ft. Night: drift baits at mid-depth with lights. One rod, roughly mile-long drifts. Swordfish come shallower on dark nights. ([Florida Sportsman: Florida daytime swordfish](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335))
+- Daytime: baits near the bottom in about 1,200-1,800 ft. Night: drift baits at mid-depth with lights. By day most crews use a 9/0-11/0 J hook, not a circle. About 90% of bites come within a quarter mile of the bottom structure you picked. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
 
 ### Best light, tide and moon
 
@@ -206,7 +206,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.1 |
 | Spawning | Apr, May, Jun, Jul |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Daytime swordfish rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Daytime swordfish rig, Night swordfish balloon rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

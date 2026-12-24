@@ -66,11 +66,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Knocker rig (light), Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Knocker rig (light), Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### How to fish it
 
@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
 - SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
-- **Source not rated yet:** 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
+- 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C)
 
 ### Best light, tide and moon
 

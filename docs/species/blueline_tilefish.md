@@ -55,15 +55,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Ledges and rubble in about 250-700 ft. ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
+- Ledges and rubble in about 250-700 ft. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon
 

@@ -64,16 +64,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live or cut ballyhoo, pilchards, Squid. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Bait: Live or cut ballyhoo, pilchards, Squid. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### How to fish it
 
 - KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- **Source not rated yet:** Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 

@@ -1649,6 +1649,334 @@
    "grade": "C",
    "score": 55
   },
+  "fwc_gear": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwc_basics": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwc_snook_release": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwc_tarpon_gear": {
+   "grade": "A",
+   "score": 80
+  },
+  "ifas_descend": {
+   "grade": "B",
+   "score": 75
+  },
+  "ifas_tripletail": {
+   "grade": "B",
+   "score": 75
+  },
+  "fs_top10rigs": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_grouper_pros": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_hs_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_snook_rigs": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_surf_rigs": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_kite": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_blackfin": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_yellowtail": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_cobia_jig": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_tilefish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_sword_day": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_stinger": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_flounder_rigs": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_rig_baitfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_spanish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_trigger": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_amberjack": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_redfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_pompano_jigs": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_mangrove": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_tripletail": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_hogfish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_black_drum": {
+   "grade": "C",
+   "score": 55
+  },
+  "ist_mahi": {
+   "grade": "D",
+   "score": 35
+  },
+  "sws_blueline": {
+   "grade": "C",
+   "score": 50
+  },
+  "sws_kings_live": {
+   "grade": "C",
+   "score": 50
+  },
+  "tackleroom_kings": {
+   "grade": "C",
+   "score": 45
+  },
+  "fs_kings_lacoss": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_genoun_kings": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsf_kings": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsf_genoun_smoker": {
+   "grade": "D",
+   "score": 20
+  },
+  "fsf_altman_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_leaders": {
+   "grade": "C",
+   "score": 55
+  },
+  "tackleroom_cuda": {
+   "grade": "D",
+   "score": 30
+  },
+  "saltstrong_shark": {
+   "grade": "C",
+   "score": 55
+  },
+  "tackleroom_cobia": {
+   "grade": "D",
+   "score": 30
+  },
+  "marlinmag_leaders": {
+   "grade": "D",
+   "score": 35
+  },
+  "fs_sword_winter": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_sword_easier": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_sword_panos": {
+   "grade": "C",
+   "score": 55
+  },
+  "mm_stanczyk": {
+   "grade": "C",
+   "score": 55
+  },
+  "otw_sword_night": {
+   "grade": "D",
+   "score": 35
+  },
+  "fs_sail_circle": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_biscuit": {
+   "grade": "C",
+   "score": 50
+  },
+  "fishtalk_ballyhoo": {
+   "grade": "D",
+   "score": 35
+  },
+  "sf_pitch": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_sail_sight": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_winter_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "mm_dredge": {
+   "grade": "D",
+   "score": 35
+  },
+  "tackleroom_dredge": {
+   "grade": "D",
+   "score": 30
+  },
+  "tackleroom_dredge2": {
+   "grade": "D",
+   "score": 30
+  },
+  "fs_gulf_marlin": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_se_marlin": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_leaders_whitaker": {
+   "grade": "C",
+   "score": 50
+  },
+  "mm_mackerel_pitch": {
+   "grade": "D",
+   "score": 35
+  },
+  "mm_live_rig": {
+   "grade": "D",
+   "score": 35
+  },
+  "mm_live_gulf": {
+   "grade": "C",
+   "score": 50
+  },
+  "fs_dropper_ryals": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_seabass": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_chicken": {
+   "grade": "C",
+   "score": 55
+  },
+  "tackleroom_seabass": {
+   "grade": "D",
+   "score": 30
+  },
+  "sws_cubera": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_spadefish": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_permit_zone": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_permit_wrecks": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_permit_spring": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_flats_wading": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_venice_tuna": {
+   "grade": "C",
+   "score": 50
+  },
+  "sws_light_leader": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsf_african": {
+   "grade": "C",
+   "score": 55
+  },
+  "cam_african": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_goliath": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_jax_jacks": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_jacks": {
+   "grade": "D",
+   "score": 35
+  },
+  "bps_bonito": {
+   "grade": "C",
+   "score": 50
+  },
+  "fs_yellowfin": {
+   "grade": "C",
+   "score": 55
+  },
   "davis2017": {
    "grade": "A",
    "score": 85

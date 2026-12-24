@@ -58,15 +58,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Small trolling lures and feathers, Chunk bait, Live bait flat line, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Rigs: Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig. Rods: 30-50 lb trolling, Big game trolling (50-130 lb), Heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Bait: Chunks of bonito or sardine, Live bait. Lures: Feathers, cedar plugs and small skirts, Poppers and metal jigs. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Far offshore: eddy edges and deep rigs (Gulf). Fluorocarbon leaders; tuna are leader-shy. ([Salt](https://www.saltwatersportsman.com/?p=54521) C; [Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666) C)
 
 ### Best light, tide and moon
 
@@ -156,7 +156,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Water color (chlorophyll) | prefers [0.03, 0.3] mg/m³, edge weight 0.5 |
 | Drop-off term | shelf_break weight 0.1 |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Small trolling lures and feathers, Chunk bait, Live bait flat line, Vertical (metal) jig; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Live bait or chunk for yellowfin, Small trolling lures and feathers, Chunk bait, Vertical (metal) jig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

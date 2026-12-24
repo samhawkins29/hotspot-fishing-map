@@ -1,6 +1,7 @@
 // Sea surface temperature, chlorophyll and weedline (Sargassum) layers.
 // Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
 // so the browser never talks to NOAA directly and everything works offline once cached.
+import { refreshBtnHTML, clockText } from './refresh.js';
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
 import { satFiles } from './offline.js';
 import { GAP_BANDS, gapCells, gapLabels, gapStats } from './gapmap.js';
@@ -453,6 +454,17 @@ export function initSatellite(map, opts = {}) {
     opts.onChange?.(first ? 'init' : 'refresh');
   }
 
+  // "Last refreshed": the last time the site itself answered and this device had its newest data. Kept across restarts.
+  const CHECKED_KEY = 'hotspot.sat.checked';
+  let checkedAt = 0;
+  try { checkedAt = Number(localStorage.getItem(CHECKED_KEY)) || 0; } catch { /* private mode */ }
+  function markChecked() {
+    checkedAt = Date.now();
+    try { localStorage.setItem(CHECKED_KEY, String(checkedAt)); } catch { /* private mode */ }
+    renderBadges();
+    opts.onChecked?.();
+  }
+
   async function live(file, ms) {
     const res = await fetch(BASE + file, { cache: 'no-store', signal: AbortSignal.timeout?.(ms) });
     if (!res.ok) return null;
@@ -468,7 +480,7 @@ export function initSatellite(map, opts = {}) {
       const head = await live('manifest.json', 20000);
       if (!head) return 'fail';
       const m = JSON.parse(new TextDecoder().decode(head.body));
-      if (lastGenerated && (m.generated < lastGenerated || (m.generated === lastGenerated && !leftover))) return 'same';
+      if (lastGenerated && (m.generated < lastGenerated || (m.generated === lastGenerated && !leftover))) { markChecked(); return 'same'; }
       const made = Date.parse(m.generated);
       const got = [['manifest.json', head]];
       await Promise.all(satFiles(m, { latestOnly: true }).map(async (f) => {
@@ -485,7 +497,9 @@ export function initSatellite(map, opts = {}) {
         } catch { /* storage full or private mode: still show it */ }
       }
       await useManifest(m);
-      return leftover ? 'fail' : 'new';
+      if (leftover) return 'fail';
+      markChecked();
+      return 'new';
     } catch { return 'fail'; }
   }
 
@@ -513,20 +527,19 @@ export function initSatellite(map, opts = {}) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { misses = 0; refreshManifest(); } });
   window.addEventListener('online', () => { misses = 0; refreshManifest(); });
 
-  // Refresh button on the top label, only when the hourly picture is older than NOAA's usual 1-2 h delay.
-  const OLD_H = 3;
+  // Refresh button on the top label: checks for newer data and recalculates (opts.refreshAll, app.js).
   let refreshMsg = '', refreshBusy = false, msgTimer = null;
   const sstAgeH = () => (state.sstPick ? (Date.now() - Date.parse(state.sstPick.item.time)) / 3600000 : null);
-  const canRefresh = () => layerState.sst.on && state.sstPick?.productId === 'sst_latest' && sstAgeH() >= OLD_H;
   async function tapRefresh() {
     if (refreshBusy) return;
     clearTimeout(msgTimer);
-    refreshBusy = true; refreshMsg = 'Checking for newer water temps…'; renderBadges();
-    const r = await refreshManifest();
+    refreshBusy = true; refreshMsg = 'Checking for newer satellite data…'; renderBadges();
+    let r = 'fail';
+    try { r = opts.refreshAll ? (await opts.refreshAll()).how : await refreshManifest(); } catch (e) { console.warn('refresh', e); }
     refreshBusy = false;
-    const age = fmtAge(sstAgeH());
-    refreshMsg = r === 'new' ? `Updated. Water temps now ${age}`
-      : r === 'same' ? `Nothing newer yet. The newest is ${age}`
+    const age = layerState.sst.on && state.sstPick?.productId === 'sst_latest' ? fmtAge(sstAgeH()) : '';
+    refreshMsg = r === 'new' ? `Updated.${age ? ` Water temps now ${age}` : ''}`
+      : r === 'same' ? `Nothing newer yet.${age ? ` The newest is ${age}` : ''}`
         : navigator.onLine === false ? 'No signal. Still showing the saved one' : 'Weak signal. Will keep trying';
     renderBadges();
     msgTimer = setTimeout(() => { refreshMsg = ''; renderBadges(); }, 6000);
@@ -546,6 +559,7 @@ export function initSatellite(map, opts = {}) {
   // Share of the latest SST filled from older readings (cloud gaps) and how old the oldest
   // fill is, so the badge doesn't read "2 h old" when much of the map is a day or two old.
   let fillCache = null;
+  let inputSST = null; // the water temps last handed to the hot spot scores
   function fillInfo() {
     const age = state.sst?.age;
     if (!age) return null;
@@ -674,6 +688,7 @@ export function initSatellite(map, opts = {}) {
     }
     if (layerState.chl.on && state.chlPick) rows.push(['Chlorophyll', badgeText().split('   |   ').find((x) => x.startsWith('Chlorophyll')).replace('Chlorophyll: ', '')]);
     if (layerState.sarg.on) rows.push(['Weedlines', sargBadge(state.sargPick).replace('Weedlines: ', '')]);
+    if (checkedAt) rows.push(['Last refreshed', clockText(checkedAt)]);
     const on = layerState.filled.on;
     const gaps = !g ? '' : !g.age ? '<p class="sat-pop-note">This picture is a cloud-free blend, so it has no gaps to show.</p>'
       : `<label class="sat-pop-switch"><input type="checkbox" role="switch" ${on ? 'checked' : ''}><span>Show cloud gaps and their age</span></label>${on
@@ -689,8 +704,7 @@ export function initSatellite(map, opts = {}) {
   function renderBadges() {
     const t = badgeText();
     const info = layerState.sarg.on ? sargInfo(state.sargPick) : '';
-    const refreshBtn = refreshMsg || canRefresh()
-      ? `<button type="button" class="sat-badge-refresh" aria-label="Refresh water temperature" ${refreshBusy ? 'disabled' : ''}>↻<span class="sat-long"> Refresh</span></button>` : '';
+    const refreshBtn = refreshBtnHTML({ cls: 'sat-badge-refresh', tip: `Refresh the map${checkedAt ? ` (last refreshed ${clockText(checkedAt)})` : ''}`, busy: refreshBusy });
     const line = refreshMsg ? `<span class="sat-badge-text" role="status">${esc(refreshMsg)}</span>`
       : `<span class="sat-badge-text sat-long">${esc(badgeMode === 'chip' ? chipText() : t)}</span><span class="sat-badge-text sat-short">${esc(badgeShort() || t)}</span>`;
     const html = badgeMode === 'open' ? openHTML(refreshBtn, info)
@@ -705,7 +719,7 @@ export function initSatellite(map, opts = {}) {
       el.innerHTML = html;
       el.querySelector('.sat-badge-refresh')?.addEventListener('click', tapRefresh);
       el.querySelector('.sat-badge-main')?.addEventListener('click', () => { setBadgeMode('open'); el.dispatchEvent(new CustomEvent('cardopen', { bubbles: true, detail: { id: 'sat-badge' } })); el.querySelector('.sat-pop-x')?.focus({ preventScroll: true }); });
-      el.querySelector('.sat-pop-x')?.addEventListener('click', () => { setBadgeMode('chip'); el.querySelector('.sat-badge-main')?.focus({ preventScroll: true }); });
+      el.querySelector('.sat-pop-x')?.addEventListener('click', () => { setBadgeMode('chip'); el.dispatchEvent(new CustomEvent('cardclose', { bubbles: true, detail: { id: 'sat-badge' } })); el.querySelector('.sat-badge-main')?.focus({ preventScroll: true }); });
       const sw = el.querySelector('.sat-pop-switch input');
       sw?.addEventListener('change', () => { controller.items.find((x) => x.id === 'filled').setOn(sw.checked); opts.onGaps?.(sw.checked); });
       if (had === 'checkbox') sw?.focus({ preventScroll: true });
@@ -886,17 +900,28 @@ export function initSatellite(map, opts = {}) {
       const chlItems = p.chl?.items || [];
       const sargItem = pickSarg(true);
       const [sst, chl, front, edge, sarg] = await Promise.all([
-        sstPick ? safe(loadSST(...sstPick).then((x) => ({ grid: x.grid, time: x.item.time, product: x.productId }))) : null,
+        sstPick ? safe(loadSST(...sstPick).then((x) => ({ grid: x.grid, time: x.item.time, product: x.productId, age: x.age }))) : null,
         chlItems.length ? safe(loadCHL(chlItems.at(-1)).then((x) => ({ grid: x.grid, time: x.item.time }))) : null,
         p.front?.items?.length ? safe(get(p.front.items[0].file, Int8Array).then((data) => ({ grid: { ...m.grids.sst, data } }))) : null,
         p.chledge?.items?.length ? safe(get(p.chledge.items[0].file, Uint8Array).then((data) => ({ grid: { ...m.grids.chl, data }, date: p.chledge.items[0].date }))) : null,
         sargItem ? safe(loadSarg(sargItem).then((x) => ({ grid: x.grid, date: sargItem.date }))) : null,
       ]);
       // cloud gaps in today's chlorophyll: older dailies (null when there are none or offline)
+      inputSST = sst;
       const chlBack = chl ? await loadChlBack(chlItems, chl.grid) : null;
       return { manifest: m, sst, front, chl, edge, sarg, chlBack };
     },
     refresh: refreshManifest,
+    get checkedAt() { return checkedAt; },
+    /** Age of the water temps the scores use ("2 h old"), whatever day is picked on the map. '' when none. */
+    inputAge() {
+      if (!inputSST) return '';
+      const h = (Date.now() - Date.parse(inputSST.time)) / 3600000;
+      if (inputSST.fill === undefined) { const g = inputSST.product === 'sst_latest' && inputSST.age ? gapStats(inputSST.age) : null; inputSST.fill = g?.share >= 0.5 ? g.median : null; }
+      return inputSST.fill == null ? fmtAge(h) : `about ${fmtAge(h + inputSST.fill)}`;
+    },
+    /** Picture times for the layers that are on, one line ('' when none are). */
+    timesText: () => badgeText(),
     /** Fold the opened water temp box at the top back to its small button. */
     foldLabel() { if (badgeMode === 'open') setBadgeMode('chip'); },
     get manifest() { return state.manifest; },

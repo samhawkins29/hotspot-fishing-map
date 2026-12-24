@@ -64,7 +64,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Popping cork rig, Jig head and soft plastic, Topwater plug. Rods: Inshore spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Rigs: Popping cork rig, Jig head and soft plastic, Topwater plug. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Sep-Nov. BIGBEND: Popping cork with jig 18-24 in under it. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, Jul-Nov. BIGBEND: Trout: 1/8-oz jighead, 18-24 in leader, outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
@@ -73,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: 1/4 oz jig with paddle tail, Suspending twitch baits ("twitch, twitch, pause"), Topwater at sunrise. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: 10 best redfish baits and lures](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747))
+- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: 1/4 oz jig with paddle tail, Suspending twitch baits ("twitch, twitch, pause"), Topwater at sunrise. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Dec. NE: Black drum: fresh shrimp, cut clams or blue crab chunks fished on the bottom. Trout: popping corks, topwater or artificials. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) B)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - Tip, Mar-Apr. NE: Spring inshore: shrimp is the bait. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
@@ -84,7 +84,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Oct-Nov. NE: Start at the ocean and work up river with the bait. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
 - Tip, Oct-Nov. SW: Reel a hooked trout slowly to pull in a second fish. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Tip, Jun. NE: An hour after sunrise, go deeper with a jerkbait or big plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
-- **Source not rated yet:** Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down. Spring: big trout on spartina edges and oyster bars at a sunrise high tide. Summer: lighted docks at night, shrimp under a float. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Winter: deep creek bends, holes and creek mouths (4-7 ft, deeper in hard cold); slow down. Spring: big trout on spartina edges and oyster bars at a sunrise high tide. Summer: lighted docks at night, shrimp under a float. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 

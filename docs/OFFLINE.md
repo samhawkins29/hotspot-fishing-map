@@ -10,7 +10,7 @@ Offline badge). Checks: `node dev/offline-check.mjs`.
 |---|---|---|
 | App code, styles, fonts, icons (`SHELL_FILES`) | On install and every app update | `shell-<VERSION>` cache |
 | Core data (`CORE_DATA`: contours, land, reefs and wrecks, depth grid, rules, hot spot rules, ramps, tackle, Rig Book rigs, tips, guides, cobia band, satellite manifest, wind, tides) and the water outline | On install | `data-v1` |
-| **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json` | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
+| **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json`, every fine depth tile in `data/bathy/index.json` (4 MB) | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
 | Newest satellite files: latest SST + age (also draws the cloud gaps), fronts, breaks, Gulf Stream, chlorophyll edge, newest chlorophyll, weedlines, last 4 daily SST blends (hot spots use them), red tide, wind, tides, bottom temperature | Same time, again only when the data job has made new ones (`manifest.generated` changed) | `sat-v1` |
 | **Download this area**: NOAA chart tiles for the box, map zoom 5 to 12 (Normal) or 13 (Close-in) | When you press Download | `area-<id>` (one per area) |
 | All 7 days of every satellite product | When you press Download | `sat-v1` |
@@ -105,6 +105,6 @@ A saved copy looks exactly like "nothing new", so the check for newer data never
 asks with `cache: 'no-store'`, which `sw.js` sends straight to the network. It downloads the whole new set, then saves it and
 switches the map, so a dropped signal leaves the old picture with its own age. It runs on open, on wake, when signal
 returns, and every 10 minutes; after a miss it retries at 15 s, 45 s, 2 min and 5 min. The **Refresh** button on the water
-temp label shows when the hourly picture is 3 h old or more and runs the same check. If a new list is ever paired with an
+temp label is always there and runs the same check, then recalculates (docs/ROUTE.md). If a new list is ever paired with an
 older saved picture on opening, the label keeps the old picture's own time (matched by `Last-Modified`).
 Test: `node dev/freshness-check.mjs`.

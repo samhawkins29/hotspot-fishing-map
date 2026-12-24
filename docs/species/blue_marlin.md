@@ -58,15 +58,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Gap:** no source graded C or better yet.
+- Rigs: Marlin lure, single hook, Pitch bait for blue marlin, Live tuna for blue marlin, Dredge teaser (no hooks). Rods: Big game trolling (50-130 lb). ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Bait: Rigged Spanish mackerel, Horse ballyhoo, Live blackfin tuna, bonito or skipjack. Lures: Large skirted marlin lures. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Troll the 100-fathom curve, canyon edges and color changes. Release in the water; circle hooks on natural bait. Federal HMS permit needed for billfish in federal waters. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida](https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033) C; [Florida](https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798) C; [Sport](https://www.sportfishingmag.com/?p=48567) C; [Marlin](https://www.marlinmag.com/live-bait-blue-marlin) C)
 
 ### Best light, tide and moon
 
@@ -160,7 +160,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.1 |
 | Spawning | May, Jun, Jul, Aug, Sep |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Big lures and rigged baits (billfish); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Marlin lure, single hook, Pitch bait for blue marlin, Live tuna for blue marlin, Dredge teaser (no hooks); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

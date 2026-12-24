@@ -57,16 +57,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida Sportsman: Pompano fishing with jigs](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821); [Florida Sportsman: Best baits and rigs for surf fishing in Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080))
+- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 - Tip, Apr. PAN: Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida Sportsman: Pompano fishing with jigs](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821); [Florida Sportsman: Best baits and rigs for surf fishing in Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080))
+- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### How to fish it
 
-- **Source not rated yet:** Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida Sportsman: Pompano fishing with jigs](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821); [Florida Sportsman: Best baits and rigs for surf fishing in Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080))
+- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
 

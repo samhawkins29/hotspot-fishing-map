@@ -125,7 +125,7 @@ for _sid, _txt in _REEF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-22", 88, "merged", _txt))
 # Gulf reef fish round, 2026-12-23: tools/gulf_reef_2026_12/ and docs/FOOD-WEB.md ("Gulf cameras").
 _SWORD = "Depth 1,200-3,000 ft everywhere -> by region (Gulf 1,000-1,800, Keys 900-1,900, SE 900-2,100, ECF 900-1,800, NE 1,000-2,600 ft). Flat months -> August to December best off NE, less so in the Keys and SE. Southwest Florida shown. Breaks 0.26 -> 0.10, drop-offs 0.16 -> 0.10, water color out. Why: catch per hook on 35,000 NOAA longline sets; on held-back years the match went -0.08 -> 0.45, mostly in the Gulf. See docs/SWORDFISH.md."
-MANUAL_CHANGES.setdefault("swordfish", []).append(("2026-12-23", 107, "open", _SWORD))
+MANUAL_CHANGES.setdefault("swordfish", []).append(("2026-12-24", 107, "merged", _SWORD))
 _GULF = {
     "red_snapper": "Big Bend best 90-250 -> 150-300 ft, Southwest 110-280 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Why: cameras saw them on about 20% of Big Bend stations past 200 ft against 3-5% in 80-150 ft; a commercial catch study puts the west Florida peak at about 200-330 ft.",
     "vermilion_snapper": "Big Bend best 90-250 -> 130-300 ft, Southwest 90-250 -> 170-330 ft. Panhandle and Big Bend scores now use NOAA reef camera catches. Off Mayport no change: survey traps (35% of sets at 90-100 ft, 2% under 70 ft) and Mayport headboat reports (90-100 ft, inside 25 miles) agree with the range in use.",

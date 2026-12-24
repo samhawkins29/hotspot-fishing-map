@@ -166,11 +166,13 @@
    "rod": "Bent-butt or straight-butt big game rod, 50-130 lb class",
    "reel": "50-130 lb class two-speed lever-drag reel",
    "line": "50-130 lb mono, or braid with a mono top shot",
-   "leader": "200-400 lb mono, wind-on style",
-   "use": "Blue marlin and big yellowfin on big lures and rigged baits.",
-   "basis": "estimate",
+   "leader": "130-200 lb mono in the Gulf; 300-550 lb for big lures",
+   "use": "Blue marlin on big lures and rigged baits. Gulf yellowfin crews use 50-wide reels with 80-100 lb braid.",
+   "basis": "sourced",
    "sources": [
-    "rules_techniques"
+    "fs_gulf_marlin",
+    "sf_leaders_whitaker",
+    "fs_yellowfin"
    ]
   },
   "bottom_med": {
@@ -212,14 +214,16 @@
   },
   "sword": {
    "name": "Daytime swordfish",
-   "rod": "80 lb class bent-butt roller rod",
-   "reel": "80 lb class reel (electric assist common)",
-   "line": "About 300 yd of 80 lb mono backing with 1,500 yd of 150 lb braid",
-   "leader": "15 ft of 250 lb mono, crimped",
-   "use": "Baits on the bottom in about 1,500 ft. One rod per drift.",
+   "rod": "50-80 lb class rod",
+   "reel": "50 class hand crank, or an 80 class electric",
+   "line": "65-80 lb braid (65 lb cuts strong current better)",
+   "leader": "100-150 ft wind-on of 130-300 lb mono, then about 5-6 ft of 300 lb to the hook",
+   "use": "Baits near the bottom in about 1,200-1,800 ft.",
    "basis": "sourced",
    "sources": [
-    "fs_sword_day"
+    "fs_sword_winter",
+    "sf_sword_panos",
+    "mm_stanczyk"
    ]
   },
   "shark": {
@@ -1654,9 +1658,9 @@
    "name": "Weedless gold spoon",
    "kind": "lure",
    "parts": [
-    "1/8-1/4 oz weedless spoon (gold, or black Johnson Silver Minnow)",
+    "1/8 oz weedless spoon (gold, or black Johnson Silver Minnow)",
     "Quality snap swivel",
-    "20 lb fluorocarbon",
+    "10-12 lb fluorocarbon (15 lb around rough coral)",
     "Leader 3-6 ft long (Florida Sportsman, for reds and trout)"
    ],
    "steps": [
@@ -1678,8 +1682,8 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "20 lb",
-      "length": "3-6 ft"
+      "length": "3-6 ft",
+      "size": "10-15 lb"
      },
      {
       "type": "snap-swivel",
@@ -1690,7 +1694,7 @@
      {
       "type": "jig",
       "label": "Weedless spoon",
-      "size": "1/8-1/4 oz"
+      "size": "1/8 oz"
      }
     ],
     "connections": [
@@ -2930,70 +2934,158 @@
     "fs_kite",
     "fs_rig_baitfish"
    ],
-   "art": {
-    "parts": [
-     {
-      "type": "mono",
-      "label": "Main line"
-     },
-     {
-      "type": "release-clip",
-      "label": "Kite release clip"
-     },
-     {
-      "type": "sinker",
-      "label": "Weight above the leader (by bait position)",
-      "size": "1/2-1 oz"
-     },
-     {
-      "type": "swivel",
-      "label": "Swivel",
-      "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
-      "sizeFrom": "chart"
-     },
-     {
-      "type": "fluoro",
-      "label": "Leader",
-      "size": "40 lb",
-      "length": "15 ft"
-     },
-     {
-      "type": "hook",
-      "label": "Circle hook, bridled with a small rubber band",
-      "size": "6/0"
-     },
-     {
-      "type": "bait",
-      "label": "Live bait"
+   "sizes": [
+    {
+     "id": "standard",
+     "label": "Standard",
+     "for": "Leader heavy enough for a stray king or tuna",
+     "fish": [
+      "king_mackerel",
+      "blackfin_tuna"
+     ],
+     "parts": [
+      "15 ft of 40 lb leader (IGFA max for 20 lb line)",
+      "6/0 circle hook, bridled with a small rubber band",
+      "Release clips on the kite line; 1/2-1 oz weight above the leader by bait position",
+      "Kite, kite rod and reel, helium balloon for no-wind days"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_kite",
+      "fs_rig_baitfish"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "release-clip",
+        "label": "Kite release clip"
+       },
+       {
+        "type": "sinker",
+        "label": "Weight above the leader (by bait position)",
+        "size": "1/2-1 oz"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "Rated at least 40 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "40 lb",
+        "length": "15 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, bridled with a small rubber band",
+        "size": "6/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live bait"
+       }
+      ],
+      "connections": [
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Bridled"
+       }
+      ]
      }
-    ],
-    "connections": [
-     {
-      "type": "clip",
-      "name": null
-     },
-     {
-      "type": "clip",
-      "name": null
-     },
-     {
-      "type": "knot",
-      "name": null
-     },
-     {
-      "type": "knot",
-      "name": null
-     },
-     {
-      "type": "knot",
-      "name": null
-     },
-     {
-      "type": "loop",
-      "name": "Bridled"
+    },
+    {
+     "id": "light",
+     "label": "Light leader",
+     "for": "What Southeast Florida captains use when sailfish are picky",
+     "fish": [
+      "sailfish"
+     ],
+     "parts": [
+      "20 lb main line",
+      "Release clip on the kite line",
+      "15 ft of 30 lb fluorocarbon",
+      "5/0-6/0 circle hook bridled with a rubber band (Capt. David Doll drops to 3/0-4/0)",
+      "Live herring, sardine or goggle-eye"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sf_winter_sails"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "20 lb"
+       },
+       {
+        "type": "release-clip",
+        "label": "Kite release clip"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "30 lb",
+        "length": "15 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, bridled with a rubber band",
+        "size": "5/0-6/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live herring, sardine or goggle-eye"
+       }
+      ],
+      "connections": [
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Bridled"
+       }
+      ]
      }
-    ]
-   }
+    }
+   ],
+   "default_size": "standard"
   },
   "live_flatline": {
    "name": "Live bait flat line",
@@ -3191,7 +3283,7 @@
    "parts": [
     "2-6 oz elongated metal jig (bigger butterfly or slow-pitch jigs for amberjack)",
     "Assist hooks on the top",
-    "40-80 lb fluorocarbon leader"
+    "30-100 lb fluorocarbon leader: 30 lb for blackfin (Florida Sportsman), 60-100 lb for amberjack (Rig Book speed jig)"
    ],
    "steps": [
     "Drop to the bottom or the marks on the sounder.",
@@ -3201,7 +3293,8 @@
    "basis": "sourced",
    "sources": [
     "fs_blackfin",
-    "fs_amberjack"
+    "fs_amberjack",
+    "rigbook"
    ],
    "art": {
     "parts": [
@@ -3211,8 +3304,8 @@
      },
      {
       "type": "fluoro",
-      "label": "Leader",
-      "size": "40-80 lb"
+      "label": "Leader (30 lb for blackfin, 60-100 lb for amberjack)",
+      "size": "30-100 lb"
      },
      {
       "type": "assist-hook",
@@ -3245,7 +3338,7 @@
    "kind": "lure",
    "parts": [
     "2-4 oz bucktail jig (a soft tail adds action)",
-    "50-80 lb fluorocarbon leader"
+    "40-80 lb fluorocarbon leader: 40-50 lb in clear water, 60-80 lb in murky water (The Tackle Room, cobia)"
    ],
    "steps": [
     "Cast ahead of the fish and let it sink into view.",
@@ -3255,7 +3348,8 @@
    "basis": "sourced",
    "sources": [
     "fs_cobia_jig",
-    "fs_amberjack"
+    "fs_amberjack",
+    "tackleroom_cobia"
    ],
    "art": {
     "parts": [
@@ -3266,7 +3360,7 @@
      {
       "type": "fluoro",
       "label": "Leader",
-      "size": "50-80 lb"
+      "size": "40-80 lb"
      },
      {
       "type": "jig",
@@ -3886,80 +3980,467 @@
    "name": "Daytime swordfish rig",
    "kind": "bottom",
    "parts": [
-    "15 ft of 250 lb mono, crimped loop and hook",
-    "18/0 circle hook",
-    "Strobe light 5 ft above the hook",
-    "Breakaway sinker (sled or lead tied on with 12 lb mono)",
-    "Big rigged squid (belly strips also used)"
+    "65-80 lb braid main line",
+    "100-150 ft wind-on leader of heavy mono",
+    "Weight on a floss loop near the top of the wind-on",
+    "Lights on the wind-on above the bait",
+    "About 5-6 ft of 300 lb mono to a 9/0-11/0 J hook",
+    "Bonito or dolphin belly strip, squid, or a whole small mackerel"
    ],
    "steps": [
-    "Tie the sinker on with light mono so it breaks off once on bottom.",
-    "Drift about a mile per drop with one rod.",
-    "Watch the rod tip for the small pecks of a sword."
+    "Pull the rigged bait beside the boat first: it must swim straight and not spin.",
+    "Drop to the bottom, then reel up 50-100 ft.",
+    "Watch the rod tip the whole time: the bite can be a small peck."
    ],
-   "when": "Swordfish on the bottom in about 1,500 ft off Southeast Florida and the Keys.",
+   "when": "Swordfish by day near the bottom in about 1,200-1,800 ft off South Florida and the Keys.",
    "basis": "sourced",
    "sources": [
+    "fs_sword_winter",
+    "sf_sword_panos",
+    "mm_stanczyk",
     "fs_sword_day"
    ],
-   "art": {
-    "parts": [
-     {
-      "type": "mono",
-      "label": "Main line"
-     },
-     {
-      "type": "sinker",
-      "label": "Breakaway sinker (sled or lead tied on with 12 lb mono)"
-     },
-     {
-      "type": "light",
-      "label": "Strobe light",
-      "length": "5 ft above the hook"
-     },
-     {
-      "type": "mono",
-      "label": "Leader",
-      "size": "250 lb",
-      "length": "15 ft"
-     },
-     {
-      "type": "hook",
-      "label": "Circle hook",
-      "size": "18/0"
-     },
-     {
-      "type": "bait",
-      "label": "Big rigged squid (or a belly strip)"
+   "sizes": [
+    {
+     "id": "standard",
+     "label": "Standard",
+     "for": "The setup Florida Sportsman lays out for winter day drops",
+     "fish": [
+      "swordfish"
+     ],
+     "parts": [
+      "65-80 lb braid main line (65 lb for strong current, 80 lb for light)",
+      "100-150 ft wind-on leader of 200-300 lb mono",
+      "6-15 lb of lead, concrete or brick near the top of the wind-on",
+      "Two strobe lights: one just above the swivel, one about 12 ft up the wind-on",
+      "Heavy ball-bearing swivel, rated above 300 lb",
+      "About 6 ft of bait leader",
+      "9/0-11/0 J hook (Mustad 7691 or 7698 style)",
+      "Tinker mackerel, horse ballyhoo, squid or strip bait that does not spin"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_sword_winter"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "65-80 lb"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Weight tied near the top of the wind-on",
+        "branch": {
+         "parts": [
+          {
+           "type": "sinker",
+           "label": "Drop weight (lead, concrete or brick)",
+           "size": "6-15 lb"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Wind-on leader",
+        "size": "200-300 lb",
+        "length": "100-150 ft"
+       },
+       {
+        "type": "light",
+        "label": "Strobe light",
+        "length": "12 ft up the wind-on"
+       },
+       {
+        "type": "light",
+        "label": "Strobe light, just above the swivel"
+       },
+       {
+        "type": "swivel",
+        "label": "Heavy ball-bearing swivel",
+        "size": "Rated at least 300 lb, e.g. Rosco 4/0 crane (350 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Bait leader",
+        "length": "6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "J hook",
+        "size": "9/0-11/0"
+       },
+       {
+        "type": "bait",
+        "label": "Tinker mackerel"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Bimini twist, looped to the wind-on"
+       },
+       {
+        "type": "loop",
+        "name": "Same leader"
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp"
+       },
+       {
+        "type": "loop",
+        "name": "Rigged in the bait"
+       }
+      ]
      }
-    ],
-    "connections": [
-     {
-      "type": "clip",
-      "name": "Breaks off on the bite"
-     },
-     {
-      "type": "clip",
-      "name": null
-     },
-     {
-      "type": "crimp",
-      "name": "Crimp",
-      "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
-      "sizeFrom": "chart"
-     },
-     {
-      "type": "crimp",
-      "name": "Crimp",
-      "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
-      "sizeFrom": "chart"
-     },
-     {
-      "type": "loop",
-      "name": "Rigged in the bait"
+    },
+    {
+     "id": "electric",
+     "label": "Electric reel (Capt. Dean Panos)",
+     "for": "Miami: weight stays on the leader, hung from a snap",
+     "fish": [],
+     "parts": [
+      "80 lb braid main line",
+      "150 ft wind-on leader of 250 lb",
+      "10-12 lb lead on 5 ft of 60 lb mono, snapped to a floss loop",
+      "Two flashing strobes, one green and one blue, about 15 to 25 ft from the bait",
+      "5 ft of 300 lb leader",
+      "10/0-11/0 hook",
+      "Bonito or dolphin strip, squid or eel"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sf_sword_panos"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "80 lb"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Floss loop on the wind-on",
+        "branch": {
+         "parts": [
+          {
+           "type": "snap-swivel",
+           "label": "Snap",
+           "size": "Rated at least 60 lb, e.g. Mustad DLT08 #3 (75 lb)",
+           "sizeFrom": "chart"
+          },
+          {
+           "type": "mono",
+           "label": "Weight line",
+           "size": "60 lb",
+           "length": "5 ft"
+          },
+          {
+           "type": "sinker",
+           "label": "Drop weight",
+           "size": "10-12 lb"
+          }
+         ],
+         "connections": [
+          {
+           "type": "clip",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Wind-on leader",
+        "size": "250 lb",
+        "length": "150 ft"
+       },
+       {
+        "type": "light",
+        "label": "Two strobes (one green, one blue)",
+        "length": "15 to 25 ft from the bait"
+       },
+       {
+        "type": "mono",
+        "label": "Bait leader",
+        "size": "300 lb",
+        "length": "5 ft"
+       },
+       {
+        "type": "hook",
+        "label": "J hook",
+        "size": "10/0-11/0"
+       },
+       {
+        "type": "bait",
+        "label": "Bonito or dolphin belly strip"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Spliced wind-on"
+       },
+       {
+        "type": "loop",
+        "name": "Same leader"
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size F / SF (short) aluminum sleeve for 300 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Rigged in the bait"
+       }
+      ]
      }
-    ]
-   }
+    },
+    {
+     "id": "hand",
+     "label": "Hand crank, breakaway (Capt. Nick Stanczyk)",
+     "for": "Islamorada: the weight breaks off on the strike",
+     "fish": [],
+     "parts": [
+      "65 lb braid main line",
+      "150 ft wind-on leader of 130 lb",
+      "Breakaway weight of concrete or rebar on 15-20 lb mono, tied between two waxed floss loops",
+      "Two LED deep-drop lights, 20 and 40 ft above the bait",
+      "6 ft of 300 lb mono",
+      "10/0 J hook (9/0 for smaller baits)",
+      "Bonito belly, mahi belly or a folded bonito fillet",
+      "In light current: a 4-6 lb lead that stays on instead of the breakaway"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "mm_stanczyk"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "65 lb"
+       },
+       {
+        "type": "dropper-loop",
+        "label": "Two waxed floss loops on the wind-on",
+        "branch": {
+         "parts": [
+          {
+           "type": "mono",
+           "label": "Light breakaway line",
+           "size": "15-20 lb"
+          },
+          {
+           "type": "sinker",
+           "label": "Breakaway weight (concrete or rebar)"
+          }
+         ],
+         "connections": [
+          {
+           "type": "knot",
+           "name": "Tied between the two loops"
+          },
+          {
+           "type": "knot",
+           "name": null
+          }
+         ]
+        }
+       },
+       {
+        "type": "mono",
+        "label": "Wind-on leader",
+        "size": "130 lb",
+        "length": "150 ft"
+       },
+       {
+        "type": "light",
+        "label": "LED deep-drop light",
+        "length": "40 ft above the bait"
+       },
+       {
+        "type": "light",
+        "label": "LED deep-drop light",
+        "length": "20 ft above the bait"
+       },
+       {
+        "type": "mono",
+        "label": "Bait leader",
+        "size": "300 lb",
+        "length": "6 ft"
+       },
+       {
+        "type": "hook",
+        "label": "J hook",
+        "size": "10/0"
+       },
+       {
+        "type": "bait",
+        "label": "Bonito or mahi belly strip"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Spliced wind-on"
+       },
+       {
+        "type": "loop",
+        "name": "Same leader"
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size I / LI aluminum sleeve for 130 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size F / SF (short) aluminum sleeve for 300 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Rigged in the bait"
+       }
+      ]
+     }
+    },
+    {
+     "id": "circle",
+     "label": "Early Keys rig (big circle hook)",
+     "for": "The first Florida daytime rig: one big circle hook and a breakaway sinker",
+     "fish": [],
+     "parts": [
+      "15 ft of 250 lb mono, crimped loop and hook",
+      "18/0 circle hook",
+      "Strobe light 5 ft above the hook",
+      "Breakaway sinker (sled or lead tied on with 12 lb mono)",
+      "Big rigged squid (belly strips also used)"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_sword_day"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "sinker",
+        "label": "Breakaway sinker (sled or lead tied on with 12 lb mono)"
+       },
+       {
+        "type": "light",
+        "label": "Strobe light",
+        "length": "5 ft above the hook"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "250 lb",
+        "length": "15 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "18/0"
+       },
+       {
+        "type": "bait",
+        "label": "Big rigged squid (or a belly strip)"
+       }
+      ],
+      "connections": [
+       {
+        "type": "clip",
+        "name": "Breaks off on the bite"
+       },
+       {
+        "type": "clip",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size G / H aluminum sleeve for 250 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "Rigged in the bait"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "standard"
   },
   "shark_circle": {
    "name": "Shark cut-bait rig",
@@ -4092,58 +4573,159 @@
    }
   },
   "crab_freeline": {
-   "name": "Free-lined crab",
+   "name": "Free-lined crab (permit)",
    "kind": "live",
    "parts": [
-    "Small live crab (silver-dollar size for permit; fiddler for sheepshead and reds)",
-    "Strong short-shank hook, 1/0-3/0, or a circle hook",
-    "Split shot only if needed to get down"
+    "Small live crab, about silver-dollar size",
+    "2/0-3/0 circle hook",
+    "Fluorocarbon leader",
+    "A split shot only if the bait must get down"
    ],
    "steps": [
-    "Hook the crab through the corner of the shell.",
-    "Cast ahead of the fish and let it sink naturally."
+    "Hook the crab through a corner of the shell, bottom to top.",
+    "Cast ahead of the fish and let it sink naturally.",
+    "Reel tight when the line moves off."
    ],
-   "when": "Permit on wrecks and flats; reds, sheepshead and black drum near structure.",
-   "basis": "estimate",
+   "when": "Permit on wrecks and flats.",
+   "basis": "sourced",
    "sources": [
-    "fs_redfish",
-    "rules_techniques"
+    "fs_permit_wrecks",
+    "fs_permit_zone",
+    "fs_permit_spring"
    ],
-   "art": {
-    "parts": [
-     {
-      "type": "mono",
-      "label": "Main line"
-     },
-     {
-      "type": "sinker",
-      "label": "Split shot (only if needed to get down)"
-     },
-     {
-      "type": "hook",
-      "label": "Strong short-shank hook or circle hook",
-      "size": "1/0-3/0"
-     },
-     {
-      "type": "bait",
-      "label": "Small live crab"
+   "sizes": [
+    {
+     "id": "flats",
+     "label": "Flats",
+     "for": "Lower Keys backcountry; 10-12 lb spinning gear",
+     "fish": [],
+     "parts": [
+      "10-12 lb main line",
+      "6 ft of 20 lb fluorocarbon",
+      "Split shot right by the hook in deeper water; none for a tailing fish",
+      "3/0 circle hook",
+      "Live crab"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_permit_zone",
+      "fs_permit_spring"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "10-12 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "20 lb",
+        "length": "6 ft"
+       },
+       {
+        "type": "sinker",
+        "label": "Split shot (deeper water only)"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "3/0"
+       },
+       {
+        "type": "bait",
+        "label": "Small live crab"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Pinched on"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the corner of the shell"
+       }
+      ]
      }
-    ],
-    "connections": [
-     {
-      "type": "loop",
-      "name": "Pinched on"
-     },
-     {
-      "type": "knot",
-      "name": null
-     },
-     {
-      "type": "loop",
-      "name": "Hooked through the corner of the shell"
+    },
+    {
+     "id": "wreck",
+     "label": "Wrecks",
+     "for": "Southwest Florida and Gulf wrecks",
+     "fish": [
+      "permit"
+     ],
+     "parts": [
+      "20-30 lb braid",
+      "10-20 ft of 40-80 lb fluorocarbon, tied with an Albright",
+      "A small pinch of lead if needed",
+      "2/0-3/0 circle hook",
+      "Live crab"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_permit_wrecks",
+      "fs_permit_spring"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "braid",
+        "label": "Main line",
+        "size": "20-30 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "40-80 lb",
+        "length": "10-20 ft"
+       },
+       {
+        "type": "sinker",
+        "label": "Split shot (only if needed)"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "2/0-3/0"
+       },
+       {
+        "type": "bait",
+        "label": "Small live crab"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": "Albright"
+       },
+       {
+        "type": "loop",
+        "name": "Pinched on"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the corner of the shell"
+       }
+      ]
      }
-    ]
-   }
+    }
+   ],
+   "default_size": "wreck"
   },
   "jighead_shrimp": {
    "name": "Jig head and shrimp (reef)",
@@ -4273,7 +4855,7 @@
    "parts": [
     "Walk-the-dog plug or popper",
     "Single hooks or crushed barbs make release easier",
-    "30-40 lb leader (heavier for jacks and big fish)"
+    "Leader matched to the fish (no one size in our sources)"
    ],
    "steps": [
     "Work it at first light, sunset or under low light.",
@@ -4293,8 +4875,7 @@
      },
      {
       "type": "fluoro",
-      "label": "Leader (heavier for jacks and big fish)",
-      "size": "30-40 lb"
+      "label": "Leader (matched to the fish)"
      },
      {
       "type": "lure",
@@ -4314,40 +4895,45 @@
    }
   },
   "tube_lure": {
-   "name": "Tube lure or spoon on wire",
+   "name": "Tube lure on wire (barracuda)",
    "kind": "lure",
    "parts": [
-    "Surgical tube lure (green, red, chartreuse) or a big spoon",
-    "Single-strand wire leader",
-    "12-18 in of wire when casting a tube (The Tackle Room)"
+    "Tube lure in white, chartreuse or silver",
+    "20-30 lb braid for casting",
+    "60-90 lb single-strand wire (No. 6-9): 12-18 in for casting, 18-24 in for trolling",
+    "4/0-7/0 treble hooks"
    ],
    "steps": [
-    "Cast and reel fast; a barracuda chases speed."
+    "Cast past the fish and reel as fast as you can. A barracuda chases speed."
    ],
-   "when": "Barracuda on flats, reef edge and wrecks.",
-   "basis": "estimate",
+   "when": "Barracuda on flats, reef edges and wrecks.",
+   "basis": "sourced",
    "sources": [
-    "rules_techniques",
     "tackleroom_cuda"
    ],
    "art": {
     "parts": [
      {
-      "type": "mono",
-      "label": "Main line"
+      "type": "braid",
+      "label": "Main line",
+      "size": "20-30 lb"
      },
      {
       "type": "swivel",
-      "label": "Swivel"
+      "label": "Swivel",
+      "size": "Rated at least 90 lb, e.g. SPRO Power Swivel #5 (120 lb)",
+      "sizeFrom": "chart"
      },
      {
       "type": "wire",
       "label": "Single-strand wire leader",
+      "size": "60-90 lb",
       "length": "12-18 in"
      },
      {
       "type": "lure",
-      "label": "Surgical tube lure (or a big spoon)"
+      "label": "Tube lure",
+      "size": "4/0-7/0 trebles"
      }
     ],
     "connections": [
@@ -4434,24 +5020,902 @@
     ]
    }
   },
-  "big_game_troll": {
-   "name": "Big lures and rigged baits (billfish)",
-   "kind": "troll",
+  "sword_night": {
+   "name": "Night swordfish balloon rig",
+   "kind": "live",
    "parts": [
-    "Large skirted lures for blue marlin; small lures and rigged ballyhoo for white marlin and sailfish",
-    "Wind-on leaders, 200-400 lb for marlin",
-    "Circle hooks on natural baits (required in billfish tournaments)",
-    "Leader no longer than 30 ft (IGFA rule for line classes over 20 lb, via Marlin Magazine)"
+    "80-100 lb main line",
+    "Lighted balloon on a wax loop at the depth you want",
+    "2 lb weight on a breakaway (3 lb or more in a fast drift)",
+    "Green light, about 30 ft up from the bait",
+    "20 ft wind-on leader",
+    "12 ft of 300 lb mono",
+    "3/4 oz egg sinker with two beads above and three beads below",
+    "9/0-11/0 J hook",
+    "Whole squid; or a rigged mullet or tinker mackerel"
    ],
    "steps": [
-    "Troll the 100-fathom curve, canyon edges and color changes.",
-    "Run teasers; drop a bait back to a fish that rises."
+    "Set baits at different depths: On The Water runs four rods at 75, 100, 150 and 200 ft. Capt. Dean Panos goes 100-400 ft.",
+    "Put the deepest bait out first and farthest from the boat.",
+    "Keep the light 20-30 ft from the bait on a bright moon, and up to 60 ft away on a dark night.",
+    "If the balloon goes slack or lies over, a fish may be rising with the bait: reel tight."
    ],
-   "when": "Blue and white marlin and sailfish offshore.",
-   "basis": "estimate",
+   "when": "Swordfish after dark, drifting over about 1,200-1,800 ft.",
+   "basis": "sourced",
    "sources": [
-    "rules_techniques",
+    "fs_sword_easier",
+    "otw_sword_night",
+    "sf_sword_panos"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "80-100 lb"
+     },
+     {
+      "type": "float",
+      "label": "Balloon with a glow stick"
+     },
+     {
+      "type": "sinker",
+      "label": "Breakaway weight",
+      "size": "2 lb"
+     },
+     {
+      "type": "light",
+      "label": "Green light",
+      "length": "30 ft from the bait"
+     },
+     {
+      "type": "mono",
+      "label": "Wind-on leader",
+      "length": "20 ft"
+     },
+     {
+      "type": "mono",
+      "label": "Bait leader",
+      "size": "300 lb",
+      "length": "12 ft"
+     },
+     {
+      "type": "bead",
+      "label": "Two beads",
+      "count": 2
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker",
+      "size": "3/4 oz"
+     },
+     {
+      "type": "bead",
+      "label": "Three chartreuse beads",
+      "count": 3
+     },
+     {
+      "type": "hook",
+      "label": "J hook",
+      "size": "9/0-11/0"
+     },
+     {
+      "type": "bait",
+      "label": "Whole squid"
+     }
+    ],
+    "connections": [
+     {
+      "type": "loop",
+      "name": "Wax loop or rubber band"
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Spliced wind-on"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size F / SF (short) aluminum sleeve for 300 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Rigged in the bait"
+     }
+    ]
+   }
+  },
+  "ballyhoo_circle": {
+   "name": "Circle-hook ballyhoo (sailfish, white marlin)",
+   "kind": "troll",
+   "parts": [
+    "40-80 lb leader snelled to a 6/0-8/0 circle hook",
+    "Small egg sinker under the chin",
+    "Copper wire or waxed floss to hold the bait and the hook",
+    "Ballyhoo, eyes and guts removed"
+   ],
+   "steps": [
+    "Take out the eyes, squeeze out the guts and clip the fins so the bait does not spin.",
+    "The hook sits outside, on top of the head, held by a small swivel, an O-ring or the floss. That leaves the point free to find the corner of the mouth.",
+    "Troll about 5 knots. On a bite drop back with very light drag for a count of five, then ease the drag up. Do not jerk."
+   ],
+   "when": "Trolling for sailfish and white marlin along the reef edge, rips and color changes.",
+   "basis": "sourced",
+   "sources": [
+    "fs_sail_circle",
+    "sws_biscuit",
+    "fishtalk_ballyhoo"
+   ],
+   "sizes": [
+    {
+     "id": "sail",
+     "label": "Sailfish",
+     "for": "Fritz Grell's Florida sailfish rig",
+     "fish": [
+      "sailfish"
+     ],
+     "parts": [
+      "20 lb class outfit",
+      "40-50 lb leader, snelled",
+      "1/8-1/4 oz egg sinker under the head",
+      "6/0 circle hook",
+      "Naked ballyhoo; a small skirt is optional"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_sail_circle"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "20 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "40-50 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker under the chin",
+        "size": "1/8-1/4 oz"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, on top of the head",
+        "size": "6/0"
+       },
+       {
+        "type": "bait",
+        "label": "Naked ballyhoo"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Wired under the chin"
+       },
+       {
+        "type": "knot",
+        "name": "Snell"
+       },
+       {
+        "type": "loop",
+        "name": "Held by a small swivel or floss"
+       }
+      ]
+     }
+    },
+    {
+     "id": "white",
+     "label": "White marlin",
+     "for": "Matthew Spivey's O-ring (biscuit) rig, North Carolina",
+     "fish": [
+      "white_marlin"
+     ],
+     "parts": [
+      "60 lb fluorocarbon leader, snelled",
+      "Loop on the other end to a snap swivel, rated above 60 lb",
+      "1/4-1/2 oz chin weight",
+      "7/0 circle hook",
+      "14 in of copper wire and a small rubber O-ring",
+      "Ballyhoo"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sws_biscuit"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "snap-swivel",
+        "label": "Snap swivel",
+        "size": "Rated at least 60 lb, e.g. Mustad DLT08 #3 (75 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "60 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker under the chin",
+        "size": "1/4-1/2 oz"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, point through an O-ring",
+        "size": "7/0"
+       },
+       {
+        "type": "bait",
+        "label": "Ballyhoo"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Perfection loop"
+       },
+       {
+        "type": "loop",
+        "name": "Wired under the chin"
+       },
+       {
+        "type": "knot",
+        "name": "Snell"
+       },
+       {
+        "type": "loop",
+        "name": "Held by the O-ring"
+       }
+      ]
+     }
+    },
+    {
+     "id": "heavy",
+     "label": "Heavier, with a wind-on",
+     "for": "FishTalk's white marlin rig; stands up to a bigger fish",
+     "fish": [],
+     "parts": [
+      "23 ft wind-on leader",
+      "Small barrel swivel, rated above 80 lb",
+      "6 ft of 80 lb mono or fluorocarbon",
+      "1/4 oz egg sinker for small ballyhoo, up to 1 oz for horse ballyhoo",
+      "8/0 circle hook, snelled",
+      "2 ft of waxed floss",
+      "Ballyhoo"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fishtalk_ballyhoo"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "mono",
+        "label": "Wind-on leader",
+        "length": "23 ft"
+       },
+       {
+        "type": "swivel",
+        "label": "Small barrel swivel",
+        "size": "Rated at least 80 lb, e.g. SPRO Power Swivel #5 (120 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "80 lb",
+        "length": "6 ft"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker under the chin",
+        "size": "1/4-1 oz"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, under the floss X",
+        "size": "8/0"
+       },
+       {
+        "type": "bait",
+        "label": "Ballyhoo"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Spliced wind-on"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Tied under the chin with floss"
+       },
+       {
+        "type": "knot",
+        "name": "Snell"
+       },
+       {
+        "type": "loop",
+        "name": "Held by the floss"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "sail"
+  },
+  "pitch_spin": {
+   "name": "Pitch bait on spinning gear (sailfish, white marlin)",
+   "kind": "live",
+   "parts": [
+    "20 lb main line with a Bimini twist",
+    "15 ft of 30 lb fluorocarbon",
+    "5/0-6/0 non-offset circle hook",
+    "Live goggle-eye, sardine, threadfin herring or ballyhoo"
+   ],
+   "steps": [
+    "Keep this rod rigged and a lively bait ready.",
+    "Cast ahead of a fish you can see, or drop back to one that comes up on a teaser.",
+    "Let it eat and turn away, then reel tight. Do not jerk."
+   ],
+   "when": "Sailfish tailing or free-jumping on the reef edge, and fish raised on teasers.",
+   "basis": "sourced",
+   "sources": [
+    "sf_pitch",
+    "fs_sail_sight"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "20 lb"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "30 lb",
+      "length": "15 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Non-offset circle hook",
+      "size": "5/0-6/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live goggle-eye, sardine or herring"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": "Bimini twist"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through both lips"
+     }
+    ]
+   }
+  },
+  "dredge": {
+   "name": "Dredge teaser (no hooks)",
+   "kind": "troll",
+   "parts": [
+    "400 lb mono main dredge line",
+    "Ball-bearing snap swivel made for dredges",
+    "8-10 lb lead ahead of the bar",
+    "Dredge bar with six arms",
+    "12 baits on one tier: mullet with 3-4 oz chin weights, ballyhoo, or rubber fish"
+   ],
+   "steps": [
+    "Pull it deep enough to stay all the way under, about 10-15 ft down.",
+    "Fish your hooked baits just above and behind it.",
+    "It has no hooks. It looks like a bait school and brings the fish up to your baits.",
+    "Check the baits often: one spinning bait twists the whole thing."
+   ],
+   "when": "Trolling for sailfish and white marlin; also raises blue marlin.",
+   "basis": "sourced",
+   "sources": [
+    "mm_dredge",
+    "tackleroom_dredge",
+    "tackleroom_dredge2"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main dredge line",
+      "size": "400 lb"
+     },
+     {
+      "type": "snap-swivel",
+      "label": "Dredge snap swivel (ball bearing)",
+      "size": "Rated at least 400 lb",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "trolling-lead",
+      "label": "Dredge lead",
+      "size": "8-10 lb"
+     },
+     {
+      "type": "dredge",
+      "label": "Six-arm dredge with 12 baits (no hooks)"
+     }
+    ],
+    "connections": [
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size E aluminum sleeve for 400 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "clip",
+      "name": null
+     },
+     {
+      "type": "clip",
+      "name": null
+     }
+    ]
+   }
+  },
+  "marlin_lure": {
+   "name": "Marlin lure, single hook",
+   "kind": "troll",
+   "parts": [
+    "Large skirted lure",
+    "Heavy mono leader, no longer than 30 ft (IGFA rule for line classes over 20 lb)",
+    "One big strong J hook, just inside or barely out of the skirt"
+   ],
+   "steps": [
+    "Slide the leader through the lure and crimp on the hook-set.",
+    "Set the hook so it sits barely out of the end of the skirt.",
+    "Pull it at 8-10 knots. It should smoke, dive and come up for air."
+   ],
+   "when": "Blue marlin on drop-offs, rips and canyon edges.",
+   "basis": "sourced",
+   "sources": [
+    "fs_gulf_marlin",
+    "sf_leaders_whitaker",
     "marlinmag_leaders"
+   ],
+   "sizes": [
+    {
+     "id": "gulf",
+     "label": "Florida Gulf",
+     "for": "Boats running 80 to 200 miles out of Longboat Key",
+     "fish": [],
+     "parts": [
+      "80 lb class tackle at least",
+      "130-200 lb mono leader",
+      "Trolling head a foot long or larger",
+      "Jumbo forged hook (size not given)"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_gulf_marlin"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "80 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "130-200 lb"
+       },
+       {
+        "type": "lure",
+        "label": "Large skirted lure",
+        "size": "a foot long or larger"
+       },
+       {
+        "type": "hook",
+        "label": "Big forged J hook"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Threaded through the lure"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size G / H aluminum sleeve for 200 lb mono/fluoro",
+        "sizeFrom": "chart"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cable",
+     "label": "Cable hook-set (Capt. Rom Whitaker)",
+     "for": "Hatteras tournament rig; heavier for big blues",
+     "fish": [
+      "blue_marlin"
+     ],
+     "parts": [
+      "Swivel rated above the leader",
+      "28 ft of 300-550 lb hard mono, by lure size",
+      "Skirted marlin lure",
+      "650 lb stainless cable hook-set",
+      "8/0-11/0 J hook"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sf_leaders_whitaker"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "swivel",
+        "label": "Snapless ball-bearing swivel",
+        "size": "Rated at least 550 lb, e.g. Rosco 6/0 large roller (600 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Hard mono leader",
+        "size": "300-550 lb",
+        "length": "28 ft"
+       },
+       {
+        "type": "lure",
+        "label": "Skirted marlin lure"
+       },
+       {
+        "type": "wire",
+        "label": "Stainless cable hook-set",
+        "size": "650 lb"
+       },
+       {
+        "type": "hook",
+        "label": "J hook",
+        "size": "8/0-11/0"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp"
+       },
+       {
+        "type": "loop",
+        "name": "Threaded through the lure"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp"
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "cable"
+  },
+  "marlin_pitch": {
+   "name": "Pitch bait for blue marlin",
+   "kind": "troll",
+   "parts": [
+    "Whole Spanish mackerel or horse ballyhoo",
+    "Circle hook held just ahead of the bait",
+    "Soft heavy leader"
+   ],
+   "steps": [
+    "Run lures or teasers without hooks to raise a fish.",
+    "When one comes up, drop this bait back close to the boat and pull the teaser away.",
+    "Let it eat and turn, then come tight slowly."
+   ],
+   "when": "A blue marlin behind the teasers.",
+   "basis": "sourced",
+   "sources": [
+    "mm_mackerel_pitch",
+    "sf_pitch"
+   ],
+   "sizes": [
+    {
+     "id": "mackerel",
+     "label": "Spanish mackerel",
+     "for": "The bigger bait a blue marlin wants",
+     "fish": [
+      "blue_marlin"
+     ],
+     "parts": [
+      "150-200 lb soft leader",
+      "Circle hook, held just forward of the bait about a swivel length (size not given)",
+      "Whole Spanish mackerel, stitched with waxed floss to a swivel"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "mm_mackerel_pitch"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "mono",
+        "label": "Soft leader",
+        "size": "150-200 lb"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook, just ahead of the bait"
+       },
+       {
+        "type": "bait",
+        "label": "Whole Spanish mackerel"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "crimp",
+        "name": "Crimp",
+        "size": "Jinkai size G / H aluminum sleeve for 200 lb mono/fluoro",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "loop",
+        "name": "On a swivel stitched to the bait"
+       }
+      ]
+     }
+    },
+    {
+     "id": "ballyhoo",
+     "label": "Horse ballyhoo (Capt. Matt Carter)",
+     "for": "Lighter tackle, Oregon Inlet",
+     "fish": [],
+     "parts": [
+      "30 lb main line with an 80 lb top shot",
+      "60-80 lb fluorocarbon wind-on leader",
+      "Chugger head in front of the bait",
+      "10/0-12/0 circle hook",
+      "Horse ballyhoo"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sf_pitch"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "30 lb"
+       },
+       {
+        "type": "mono",
+        "label": "Top shot",
+        "size": "80 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Wind-on leader",
+        "size": "60-80 lb"
+       },
+       {
+        "type": "lure",
+        "label": "Chugger head"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "10/0-12/0"
+       },
+       {
+        "type": "bait",
+        "label": "Horse ballyhoo"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Spliced wind-on"
+       },
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Rigged in the bait"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "mackerel"
+  },
+  "marlin_live": {
+   "name": "Live tuna for blue marlin",
+   "kind": "live",
+   "parts": [
+    "300-400 lb leader, 29 ft long",
+    "Snap swivel on the main line, rated above the leader",
+    "Circle hook (size not given; it must stand clear of the bait)",
+    "Bridle: 22 in of 130 lb Dacron tied in a loop",
+    "Live blackfin tuna, bonito or skipjack"
+   ],
+   "steps": [
+    "Put the Dacron loop on the hook before you catch bait.",
+    "Pull the loop through the front of the eye socket with a rigging needle, twist, and pass the hook back through the loop.",
+    "Do it fast and get the bait back in the water.",
+    "Slow-troll it around a rig, a rip or a bait school."
+   ],
+   "when": "Blue marlin in the Gulf around deep rigs, and anywhere small tuna school.",
+   "basis": "sourced",
+   "sources": [
+    "mm_live_rig",
+    "mm_live_gulf"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line"
+     },
+     {
+      "type": "snap-swivel",
+      "label": "Snap swivel",
+      "size": "Rated at least 400 lb"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "300-400 lb",
+      "length": "29 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook, bridled with Dacron"
+     },
+     {
+      "type": "bait",
+      "label": "Live blackfin tuna, bonito or skipjack"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size E aluminum sleeve for 400 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size E aluminum sleeve for 400 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Bridled"
+     }
+    ]
+   }
+  },
+  "seabass_dropper": {
+   "name": "Sea bass dropper rig (Rick Ryals)",
+   "kind": "bottom",
+   "parts": [
+    "60 lb mono, two or three dropper loops spaced evenly",
+    "6/0 circle hooks",
+    "At least 16 in of mono below the last loop",
+    "Bank sinker on an overhand loop (weight not given: enough to hold bottom)",
+    "Squid strips"
+   ],
+   "steps": [
+    "Pass each loop through the hook eye and over the hook.",
+    "Drop to the bottom and keep the line tight: sea bass hit fast.",
+    "If you only catch small ones, move."
+   ],
+   "when": "Black sea bass on rocks, wrecks and live bottom. Off Northeast Florida the good season runs December to mid April, mostly in 65-90 ft.",
+   "basis": "sourced",
+   "sources": [
+    "fs_dropper_ryals",
+    "fs_seabass"
    ],
    "art": {
     "parts": [
@@ -4461,36 +5925,891 @@
      },
      {
       "type": "mono",
-      "label": "Wind-on leader",
-      "size": "200-400 lb",
-      "length": "up to 30 ft"
+      "label": "Leader",
+      "size": "60 lb"
      },
      {
-      "type": "lure",
-      "label": "Large skirted lure (or a rigged ballyhoo)"
+      "type": "dropper-loop",
+      "label": "Dropper loop",
+      "branch": {
+       "parts": [
+        {
+         "type": "hook",
+         "label": "Circle hook",
+         "size": "6/0"
+        }
+       ],
+       "connections": [
+        {
+         "type": "loop",
+         "name": "Loop through the eye"
+        }
+       ]
+      }
      },
      {
-      "type": "hook",
-      "label": "Hook (circle hooks on natural baits)"
+      "type": "mono",
+      "label": "Leader between loops"
+     },
+     {
+      "type": "dropper-loop",
+      "label": "Dropper loop",
+      "branch": {
+       "parts": [
+        {
+         "type": "hook",
+         "label": "Circle hook",
+         "size": "6/0"
+        }
+       ],
+       "connections": [
+        {
+         "type": "loop",
+         "name": "Loop through the eye"
+        }
+       ]
+      }
+     },
+     {
+      "type": "mono",
+      "label": "Leader to the sinker",
+      "length": "at least 16 in"
+     },
+     {
+      "type": "sinker",
+      "label": "Bank sinker"
      }
     ],
     "connections": [
      {
-      "type": "loop",
-      "name": "Spliced wind-on"
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": "Dropper loop"
      },
      {
       "type": "loop",
-      "name": "Threaded through the lure"
+      "name": "Same leader"
+     },
+     {
+      "type": "knot",
+      "name": "Dropper loop"
+     },
+     {
+      "type": "loop",
+      "name": "Same leader"
+     },
+     {
+      "type": "loop",
+      "name": "Overhand loop"
+     }
+    ]
+   }
+  },
+  "seabass_jig": {
+   "name": "Sea bass jig and strip",
+   "kind": "lure",
+   "parts": [
+    "60 lb braid",
+    "3 ft of 50 lb mono (weaker than the braid, so a snag breaks there)",
+    "3-4 oz arrow-shaped jig head",
+    "Strip of scented Fishbites or Gulp!"
+   ],
+   "steps": [
+    "Drop to the bottom and hop it a foot or two.",
+    "The tough strip stays on when grunts peck at it.",
+    "A jig with a swivel between the lead and the hook holds fish better: they cannot use the lead to throw the hook."
+   ],
+   "when": "Black sea bass off Northeast Florida, December to mid April, mostly in 65-90 ft.",
+   "basis": "sourced",
+   "sources": [
+    "fs_seabass"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "braid",
+      "label": "Main line",
+      "size": "60 lb"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "50 lb",
+      "length": "3 ft"
+     },
+     {
+      "type": "jig",
+      "label": "Arrow jig head",
+      "size": "3-4 oz"
+     },
+     {
+      "type": "bait",
+      "label": "Strip of scented Fishbites or Gulp!"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
+  },
+  "cubera_lobster": {
+   "name": "Cubera snapper lobster rig",
+   "kind": "bottom",
+   "parts": [
+    "80-100 lb braid",
+    "Three-way swivel, rated above 150 lb",
+    "3-6 ft of 40 lb mono to a 24 oz bank sinker",
+    "15-30 ft of 130-150 lb mono",
+    "10/0 extra-strong lead hook",
+    "10/0 stinger hook on a short piece of the same mono",
+    "Live lobster you may legally have on board, or a blue crab"
+   ],
+   "steps": [
+    "Lead hook goes in under the head and out the top of the shell. The stinger goes in under the tail and out its base.",
+    "Let the sinker find bottom and hold. The light sinker line breaks if it snags.",
+    "Lock down: a hooked cubera runs for the wreck."
+   ],
+   "when": "Cubera snapper at night around the full moons of July to September, about 180-250 ft off the upper Keys.",
+   "basis": "sourced",
+   "sources": [
+    "sws_cubera"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "braid",
+      "label": "Main line",
+      "size": "80-100 lb"
+     },
+     {
+      "type": "three-way-swivel",
+      "label": "Three-way swivel",
+      "size": "Rated at least 150 lb",
+      "branch": {
+       "parts": [
+        {
+         "type": "mono",
+         "label": "Sinker line",
+         "size": "40 lb",
+         "length": "3-6 ft"
+        },
+        {
+         "type": "sinker",
+         "label": "Bank sinker",
+         "size": "24 oz"
+        }
+       ],
+       "connections": [
+        {
+         "type": "knot",
+         "name": null
+        },
+        {
+         "type": "knot",
+         "name": null
+        }
+       ]
+      }
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "130-150 lb",
+      "length": "15-30 ft"
+     },
+     {
+      "type": "hook",
+      "label": "Extra-strong lead hook",
+      "size": "10/0"
+     },
+     {
+      "type": "mono",
+      "label": "Short stinger leader",
+      "size": "130-150 lb"
+     },
+     {
+      "type": "hook",
+      "label": "Stinger hook",
+      "size": "10/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live lobster"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size I / LI aluminum sleeve for 150 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimped to the lead hook's eye"
+     },
+     {
+      "type": "crimp",
+      "name": "Crimp",
+      "size": "Jinkai size I / LI aluminum sleeve for 150 lb mono/fluoro",
+      "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Hooks set in the head and tail"
+     }
+    ]
+   }
+  },
+  "spadefish_jelly": {
+   "name": "Spadefish jellyfish rig",
+   "kind": "bottom",
+   "parts": [
+    "12-20 lb spinning outfit",
+    "6 ft of 20 lb fluorocarbon",
+    "1/8 oz weight pegged 18 in above the hook with a toothpick",
+    "3/0 live-bait hook",
+    "Strip cut from a cannonball jellyfish (jelly ball)"
+   ],
+   "steps": [
+    "String three or four jelly balls on a line with an 8-12 oz bank sinker and lower them to the bottom.",
+    "When the spadefish find them, raise the string slowly so the school follows it up.",
+    "Drift the baited hook back to them."
+   ],
+   "when": "Spadefish over wrecks and reefs, and around pilings.",
+   "basis": "sourced",
+   "sources": [
+    "fs_spadefish"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "mono",
+      "label": "Main line",
+      "size": "12-20 lb"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20 lb",
+      "length": "6 ft"
+     },
+     {
+      "type": "sinker",
+      "label": "Small egg sinker",
+      "size": "1/8 oz",
+      "length": "18 in above the hook"
+     },
+     {
+      "type": "hook",
+      "label": "Live-bait hook",
+      "size": "3/0"
+     },
+     {
+      "type": "bait",
+      "label": "Strip of jellyfish"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Pegged with a toothpick"
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
+  },
+  "flats_jig": {
+   "name": "Flats jig (bonefish, permit)",
+   "kind": "lure",
+   "parts": [
+    "1/8-3/8 oz jig head",
+    "15-20 lb fluorocarbon leader",
+    "10-15 lb main line"
+   ],
+   "steps": [
+    "Cast past and ahead of the fish so the splash does not spook it.",
+    "Let it drop, then move it in small hops so it puffs up sand."
+   ],
+   "when": "Bonefish and permit on shallow flats.",
+   "basis": "sourced",
+   "sources": [
+    "fs_flats_wading",
+    "fs_permit_spring"
+   ],
+   "sizes": [
+    {
+     "id": "bonefish",
+     "label": "Bonefish",
+     "for": "Wading the flats",
+     "fish": [
+      "bonefish"
+     ],
+     "parts": [
+      "15 lb main line",
+      "20 lb fluorocarbon leader",
+      "1/8 oz jig head, red or white",
+      "Clear soft grub with gold flake"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_flats_wading"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "15 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "20 lb"
+       },
+       {
+        "type": "jig",
+        "label": "Jig head (red or white)",
+        "size": "1/8 oz"
+       },
+       {
+        "type": "lure",
+        "label": "Soft plastic grub, clear with gold flake"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       }
+      ]
+     }
+    },
+    {
+     "id": "permit",
+     "label": "Permit",
+     "for": "A heavier skimmer jig, cast sidearm",
+     "fish": [
+      "permit"
+     ],
+     "parts": [
+      "10-12 lb main line",
+      "15-20 lb fluorocarbon or mono leader",
+      "1/4-3/8 oz skimmer jig"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_permit_spring"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "10-12 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "15-20 lb"
+       },
+       {
+        "type": "jig",
+        "label": "Skimmer jig head",
+        "size": "1/4-3/8 oz"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "bonefish"
+  },
+  "tuna_live": {
+   "name": "Live bait or chunk for yellowfin",
+   "kind": "live",
+   "parts": [
+    "Fluorocarbon leader",
+    "Circle hook",
+    "Live blue runner, mackerel or sardine, or a chunk"
+   ],
+   "steps": [
+    "Hide the hook in a chunk and let it drift at the same speed as the free chunks.",
+    "Nose-hook a live bait and let it swim away from the boat.",
+    "If they look but will not eat, go lighter."
+   ],
+   "when": "Yellowfin around deep Gulf rigs and offshore of Canaveral.",
+   "basis": "sourced",
+   "sources": [
+    "sws_venice_tuna",
+    "sws_light_leader"
+   ],
+   "sizes": [
+    {
+     "id": "rigs",
+     "label": "Gulf rigs",
+     "for": "Big yellowfin; from boats out of Venice, Louisiana, the same rig water Pensacola boats run to",
+     "fish": [
+      "yellowfin_tuna"
+     ],
+     "parts": [
+      "30-50 lb outfit",
+      "80 lb fluorocarbon leader",
+      "7/0 circle hook",
+      "Live blue runner, mackerel or sardine, or a menhaden chunk"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sws_venice_tuna"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "30-50 lb"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "80 lb"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "7/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live blue runner, mackerel or sardine"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the nose"
+       }
+      ]
+     }
+    },
+    {
+     "id": "light",
+     "label": "Light",
+     "for": "Picky fish; has landed yellowfin to 63 lb",
+     "fish": [
+      "blackfin_tuna"
+     ],
+     "parts": [
+      "30 lb fluorocarbon leader",
+      "3/0 circle hook",
+      "Small live bait or a chunk"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "sws_light_leader"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line"
+       },
+       {
+        "type": "fluoro",
+        "label": "Leader",
+        "size": "30 lb"
+       },
+       {
+        "type": "hook",
+        "label": "Circle hook",
+        "size": "3/0"
+       },
+       {
+        "type": "bait",
+        "label": "Small live bait"
+       }
+      ],
+      "connections": [
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the nose"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "rigs"
+  },
+  "african_chunk": {
+   "name": "African pompano cut-bait jig",
+   "kind": "chum",
+   "parts": [
+    "20-30 lb braid",
+    "20-40 lb fluorocarbon leader",
+    "Lead-head circle hook, 1/8 oz and up",
+    "Threadfin or pilchard cut in 2-4 in chunks"
+   ],
+   "steps": [
+    "Anchor or hold upcurrent of the structure and start a chum slick.",
+    "Let the bait drift back with the chum. Keep feeding line until something eats it.",
+    "Go up in weight only when the current lifts the bait too high."
+   ],
+   "when": "African pompano on wrecks and springs off the Gulf coast. The captain rates March best.",
+   "basis": "sourced",
+   "sources": [
+    "fsf_african"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "braid",
+      "label": "Main line",
+      "size": "20-30 lb"
+     },
+     {
+      "type": "fluoro",
+      "label": "Leader",
+      "size": "20-40 lb"
+     },
+     {
+      "type": "jig",
+      "label": "Lead-head circle hook (jig head)",
+      "size": "1/8 oz and up"
+     },
+     {
+      "type": "bait",
+      "label": "Cut threadfin or pilchard",
+      "size": "2-4 in"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Threaded on"
+     }
+    ]
+   }
+  },
+  "goliath_spin": {
+   "name": "Goliath grouper rig (release)",
+   "kind": "bottom",
+   "parts": [
+    "80 lb braid on a big spinning reel",
+    "9-10 ft of 200-400 lb leader, no swivel",
+    "2-3 oz egg sinker that slides to the bait",
+    "8/0-11/0 circle hook, bronze or black",
+    "Live pinfish or mullet"
+   ],
+   "steps": [
+    "Fish the edge of the channel just inside an inlet, or a bridge, in about 15 ft on the incoming tide.",
+    "Use heavy gear so the fight is short.",
+    "Keep a big fish in the water and let it go there."
+   ],
+   "when": "Goliath grouper at inlets and bridges. Check the FWC goliath rules first.",
+   "basis": "sourced",
+   "sources": [
+    "fs_goliath"
+   ],
+   "art": {
+    "parts": [
+     {
+      "type": "braid",
+      "label": "Main line",
+      "size": "80 lb"
+     },
+     {
+      "type": "mono",
+      "label": "Leader",
+      "size": "200-400 lb",
+      "length": "9-10 ft"
+     },
+     {
+      "type": "sinker",
+      "label": "Egg sinker (sliding)",
+      "size": "2-3 oz"
+     },
+     {
+      "type": "hook",
+      "label": "Circle hook",
+      "size": "8/0-11/0"
+     },
+     {
+      "type": "bait",
+      "label": "Live pinfish or mullet"
+     }
+    ],
+    "connections": [
+     {
+      "type": "knot",
+      "name": null
+     },
+     {
+      "type": "loop",
+      "name": "Slides to the bait"
      },
      {
       "type": "crimp",
       "name": "Crimp",
       "size": "Jinkai size E aluminum sleeve for 400 lb mono/fluoro",
       "sizeFrom": "chart"
+     },
+     {
+      "type": "loop",
+      "name": "Hooked through the nose or back"
      }
     ]
    }
+  },
+  "jack_live": {
+   "name": "Live mullet for big jacks",
+   "kind": "live",
+   "parts": [
+    "15-20 lb line",
+    "30 lb leader",
+    "5/0-6/0 wide-gap hook",
+    "Live mullet 7-10 in long, or a hand-size pogy"
+   ],
+   "steps": [
+    "Lip-hook the bait on the bottom rig. Tail-hook it under the float so it swims away.",
+    "Use a reel that holds a lot of line."
+   ],
+   "when": "Big jacks around Jacksonville river bridges, creeks and seawalls.",
+   "basis": "sourced",
+   "sources": [
+    "fs_jax_jacks"
+   ],
+   "sizes": [
+    {
+     "id": "bottom",
+     "label": "On the bottom",
+     "for": "Deeper than about 10 ft",
+     "fish": [
+      "crevalle_jack"
+     ],
+     "parts": [
+      "15-20 lb main line",
+      "Egg sinker (weight not given) and a bead",
+      "Swivel, rated above 30 lb",
+      "2 ft of 30 lb leader",
+      "5/0-6/0 wide-gap hook",
+      "Live mullet or pogy, hooked in the lips"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_jax_jacks"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "15-20 lb"
+       },
+       {
+        "type": "sinker",
+        "label": "Egg sinker (sliding)"
+       },
+       {
+        "type": "bead",
+        "label": "Bead"
+       },
+       {
+        "type": "swivel",
+        "label": "Swivel",
+        "size": "Rated at least 30 lb, e.g. SPRO Power Swivel #8 (50 lb)",
+        "sizeFrom": "chart"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "30 lb",
+        "length": "2 ft"
+       },
+       {
+        "type": "hook",
+        "label": "Wide-gap bait hook",
+        "size": "5/0-6/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live mullet or pogy"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       },
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked through the lips"
+       }
+      ]
+     }
+    },
+    {
+     "id": "float",
+     "label": "Under a float",
+     "for": "Shallow flats",
+     "fish": [],
+     "parts": [
+      "15-20 lb main line",
+      "Bead and float",
+      "36 in of 30 lb leader",
+      "5/0-6/0 wide-gap hook",
+      "Live mullet or pogy, hooked near the tail"
+     ],
+     "basis": "sourced",
+     "sources": [
+      "fs_jax_jacks"
+     ],
+     "art": {
+      "parts": [
+       {
+        "type": "mono",
+        "label": "Main line",
+        "size": "15-20 lb"
+       },
+       {
+        "type": "bead",
+        "label": "Bead"
+       },
+       {
+        "type": "float",
+        "label": "Float"
+       },
+       {
+        "type": "mono",
+        "label": "Leader",
+        "size": "30 lb",
+        "length": "36 in"
+       },
+       {
+        "type": "hook",
+        "label": "Wide-gap bait hook",
+        "size": "5/0-6/0"
+       },
+       {
+        "type": "bait",
+        "label": "Live mullet or pogy"
+       }
+      ],
+      "connections": [
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       },
+       {
+        "type": "loop",
+        "name": "Threaded on"
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "knot",
+        "name": null
+       },
+       {
+        "type": "loop",
+        "name": "Hooked near the tail"
+       }
+      ]
+     }
+    }
+   ],
+   "default_size": "bottom"
   }
  },
  "profiles": {
@@ -4777,7 +7096,9 @@
    ],
    "rigs": [
     "kite_bait",
-    "ballyhoo_troll",
+    "ballyhoo_circle",
+    "pitch_spin",
+    "dredge",
     "sabiki"
    ],
    "baits": [
@@ -4794,10 +7115,15 @@
    ],
    "variations": [
     "Slow-troll live baits while king fishing.",
-    "Troll circle-hook ballyhoo (6/0-8/0 on 60 lb)."
+    "Shallow, slow days in Key West: 2/0 hooks and 30 lb leader (Capt. Casey Hunt)."
    ],
    "basis": "sourced",
    "sources": [
+    "fs_sail_circle",
+    "sf_winter_sails",
+    "sf_pitch",
+    "fs_sail_sight",
+    "mm_dredge",
     "fs_kite",
     "fs_rig_baitfish",
     "fs_top10rigs"
@@ -4808,11 +7134,15 @@
     "big_game"
    ],
    "rigs": [
-    "big_game_troll"
+    "marlin_lure",
+    "marlin_pitch",
+    "marlin_live",
+    "dredge"
    ],
    "baits": [
-    "Rigged mackerel or bonito",
-    "Large ballyhoo"
+    "Rigged Spanish mackerel",
+    "Horse ballyhoo",
+    "Live blackfin tuna, bonito or skipjack"
    ],
    "lures": [
     "Large skirted marlin lures"
@@ -4824,10 +7154,17 @@
     "Billfish tournaments require non-offset circle hooks with natural bait."
    ],
    "variations": [
-    "Switch-baiting: tease the fish up, then drop back a bait."
+    "Switch-baiting: tease the fish up, then drop back a bait.",
+    "Southeast Florida light tackle: horse or medium ballyhoo on non-offset circle hooks, 30 lb mono over braid, in about 200-800 ft."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_gulf_marlin",
+    "fs_se_marlin",
+    "sf_leaders_whitaker",
+    "mm_mackerel_pitch",
+    "mm_live_rig",
+    "mm_live_gulf",
     "rules_techniques"
    ]
   },
@@ -4836,8 +7173,9 @@
     "conv_troll"
    ],
    "rigs": [
-    "big_game_troll",
-    "ballyhoo_troll"
+    "ballyhoo_circle",
+    "pitch_spin",
+    "dredge"
    ],
    "baits": [
     "Rigged ballyhoo"
@@ -4851,10 +7189,14 @@
     "Billfish tournaments require non-offset circle hooks with natural bait."
    ],
    "variations": [
-    "Lighter 20-30 lb tackle and teasers."
+    "Teasers and a dredge bring them up; pitch a live goggle-eye to one that will not take the trolled bait."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "sws_biscuit",
+    "fishtalk_ballyhoo",
+    "sf_pitch",
+    "mm_dredge",
     "rules_techniques"
    ]
   },
@@ -4863,24 +7205,31 @@
     "sword"
    ],
    "rigs": [
-    "sword_rig"
+    "sword_rig",
+    "sword_night"
    ],
    "baits": [
+    "Bonito or dolphin belly strips",
     "Large rigged squid",
-    "Swordfish or bonito belly strips"
+    "Tinker mackerel, mullet or horse ballyhoo",
+    "At night: live blue runner, goggle-eye or tinker mackerel"
    ],
    "lures": [],
    "focus": [
-    "Daytime: baits on the bottom in about 1,500 ft. Night: drift baits at mid-depth with lights.",
-    "One rod, roughly mile-long drifts.",
-    "Swordfish come shallower on dark nights."
+    "Daytime: baits near the bottom in about 1,200-1,800 ft. Night: drift baits at mid-depth with lights.",
+    "By day most crews use a 9/0-11/0 J hook, not a circle.",
+    "About 90% of bites come within a quarter mile of the bottom structure you picked."
    ],
    "variations": [
-    "Night drifting with lights and balloons.",
+    "Second daytime line: a bait under a buoy, held well off the bottom.",
     "Electric reels make the deep drop easier."
    ],
    "basis": "sourced",
    "sources": [
+    "fs_sword_winter",
+    "sf_sword_panos",
+    "mm_stanczyk",
+    "fs_sword_easier",
     "fs_sword_day",
     "rules_techniques"
    ]
@@ -4893,9 +7242,9 @@
     "heavy_spin"
    ],
    "rigs": [
+    "tuna_live",
     "troll_lures",
     "chunk",
-    "live_flatline",
     "vertical_jig"
    ],
    "baits": [
@@ -4911,10 +7260,14 @@
     "Fluorocarbon leaders; tuna are leader-shy."
    ],
    "variations": [
-    "Chunking at night around rigs and eddy edges."
+    "Chunking at night around rigs and eddy edges.",
+    "Canaveral: a naked ballyhoo way back, or live baits under a kite."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "sws_venice_tuna",
+    "sws_light_leader",
+    "fs_yellowfin",
     "rules_techniques",
     "ist_mahi"
    ]
@@ -4951,6 +7304,7 @@
    ],
    "basis": "sourced",
    "sources": [
+    "sws_light_leader",
     "fs_blackfin",
     "proj_trolling"
    ]
@@ -5232,6 +7586,7 @@
     "heavy_spin"
    ],
    "rigs": [
+    "jack_live",
     "topwater",
     "jig_soft"
    ],
@@ -5245,9 +7600,13 @@
    "focus": [
     "Follow the fall mullet run and busting schools; heavy leader."
    ],
-   "variations": [],
-   "basis": "estimate",
+   "variations": [
+    "Big jacks on top: 8-12 in walking plugs on 60 lb leader and 40-60 lb braid."
+   ],
+   "basis": "sourced",
    "sources": [
+    "fs_jax_jacks",
+    "sf_jacks",
     "rules_techniques"
    ]
   },
@@ -5299,8 +7658,9 @@
     "Reel fast; wire leader."
    ],
    "variations": [],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "tackleroom_cuda",
     "rules_techniques"
    ]
   },
@@ -5322,9 +7682,12 @@
    "focus": [
     "Cast to surface-feeding schools; great kingfish and tuna bait."
    ],
-   "variations": [],
-   "basis": "estimate",
+   "variations": [
+    "Jupiter in summer: small silver or white lures on 15 lb line and 40 lb fluorocarbon, with single hooks."
+   ],
+   "basis": "sourced",
    "sources": [
+    "bps_bonito",
     "rules_techniques"
    ]
   },
@@ -5607,8 +7970,8 @@
   "cubera_snapper": {
    "profile": "reef_heavy",
    "rigs": [
-    "grouper_slider",
-    "knocker_heavy"
+    "cubera_lobster",
+    "grouper_slider"
    ],
    "baits": [
     "Large live baits (lobster where legal, mullet, jacks)"
@@ -5617,8 +7980,9 @@
     "Heavy tackle near wrecks, ledges and bridges, mostly at night.",
     "Spawning sites are info only."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "sws_cubera",
     "rules_techniques",
     "fs_grouper_pros"
    ]
@@ -5687,10 +8051,15 @@
    "focus": [
     "Catch and release only unless you hold FWC's goliath harvest permit: keep big fish in the water."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_goliath",
     "rules_techniques",
     "fwc_handling"
+   ],
+   "rigs": [
+    "goliath_spin",
+    "grouper_slider"
    ]
   },
   "red_hind": {
@@ -5847,14 +8216,28 @@
   "black_sea_bass": {
    "profile": "reef_light",
    "focus": [
+    "Off Northeast Florida: December to mid April, mostly in 65-90 ft, when the water is about 60°F.",
     "Two-hook rig with cut squid over rock piles, reefs and hard bottom.",
     "Small fish crowd the bait: move if you only catch shorts."
    ],
    "sources": [
+    "fs_dropper_ryals",
+    "fs_seabass",
+    "fs_chicken",
+    "tackleroom_seabass",
     "fs_top10rigs",
     "rules_techniques"
    ],
-   "basis": "sourced"
+   "basis": "sourced",
+   "rigs": [
+    "seabass_dropper",
+    "seabass_jig",
+    "chicken"
+   ],
+   "baits": [
+    "Squid strips",
+    "Scented Fishbites or Gulp! strips"
+   ]
   },
   "red_porgy": {
    "profile": "reef_light",
@@ -5961,29 +8344,40 @@
     "light_spin"
    ],
    "baits": [
-    "Clam",
-    "Cannonball jellyfish pieces"
+    "Cannonball jellyfish strips",
+    "Small pieces of shrimp or cuttlefish"
    ],
    "focus": [
     "Chum around wrecks and reefs; small hooks."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_spadefish",
     "rules_techniques"
+   ],
+   "rigs": [
+    "spadefish_jelly",
+    "knocker_light"
    ]
   },
   "african_pompano": {
    "profile": "reef_heavy",
    "rigs": [
-    "vertical_jig",
-    "live_flatline"
+    "african_chunk",
+    "live_flatline",
+    "vertical_jig"
    ],
    "focus": [
     "Live baits near deep wrecks and ledges, sometimes at night."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fsf_african",
+    "cam_african",
     "rules_techniques"
+   ],
+   "variations": [
+    "Islamorada: live pinfish on the bottom, 5/0 circle hook, 30 lb fluorocarbon, 40 lb braid and a 20 oz weight."
    ]
   },
   "lionfish": {
@@ -6138,7 +8532,7 @@
     "fly"
    ],
    "rigs": [
-    "crab_freeline"
+    "flats_jig"
    ],
    "baits": [
     "Live shrimp"
@@ -6154,8 +8548,10 @@
    "variations": [
     "Fly: 7-9 wt."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_flats_wading",
+    "fs_leaders",
     "rules_techniques",
     "fwc_snook_release"
    ]
@@ -6166,7 +8562,8 @@
     "fly"
    ],
    "rigs": [
-    "crab_freeline"
+    "crab_freeline",
+    "flats_jig"
    ],
    "baits": [
     "Live silver-dollar-size crabs",
@@ -6181,8 +8578,11 @@
     "Drift the crab to the fish naturally."
    ],
    "variations": [],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_permit_wrecks",
+    "fs_permit_zone",
+    "fs_permit_spring",
     "rules_techniques"
    ]
   },
@@ -6446,6 +8846,7 @@
    ],
    "basis": "estimate",
    "sources": [
+    "fs_chicken",
     "rules_techniques"
    ]
   },
@@ -6487,8 +8888,9 @@
    "focus": [
     "Anchor up-current of patch reefs, chum lightly and fish small baits on the bottom; evenings are good."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_chicken",
     "rules_techniques"
    ]
   },
@@ -6504,8 +8906,9 @@
    "focus": [
     "Small hooks on shallow reefs and ledges; mostly caught while fishing for snapper."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_chicken",
     "rules_techniques"
    ]
   },
@@ -6640,8 +9043,9 @@
    "focus": [
     "Anchor near the sand edge of a patch reef or wreck and chum; late afternoon into night is best."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_chicken",
     "rules_techniques"
    ]
   },
@@ -6795,8 +9199,9 @@
    "focus": [
     "Small hooks over low ledges and live bottom; often kept as live or cut bait for grouper and snapper."
    ],
-   "basis": "estimate",
+   "basis": "sourced",
    "sources": [
+    "fs_chicken",
     "rules_techniques"
    ]
   },
@@ -8292,8 +10697,8 @@
    "type": "magazine",
    "title": "Florida Sport Fishing: Live baiting for wahoo (Tim Altman)",
    "url": "https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html"
-   },
-   {
+  },
+  {
    "id": "fs_leaders",
    "type": "magazine",
    "title": "Florida Sportsman: Best leaders for inshore fishing (leader lengths by species)",
@@ -8322,6 +10727,240 @@
    "type": "magazine",
    "title": "Marlin Magazine: Leader tips for offshore fishing (Capt. Ricky Wheeler; IGFA 30 ft leader rule)",
    "url": "https://www.marlinmag.com/?p=51194"
+  },
+  {
+   "id": "fs_sword_winter",
+   "type": "magazine",
+   "title": "Florida Sportsman: Warming up to winter swordfish (day rig, Michael Grant)",
+   "url": "https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922"
+  },
+  {
+   "id": "fs_sword_easier",
+   "type": "magazine",
+   "title": "Florida Sportsman: Slightly easier sword rigs (night rigs, Capt. Pat Price, Stuart)",
+   "url": "https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224"
+  },
+  {
+   "id": "sf_sword_panos",
+   "type": "magazine",
+   "title": "Sport Fishing: South Florida swordfishing techniques (Capt. Dean Panos)",
+   "url": "https://www.sportfishingmag.com/?p=45971"
+  },
+  {
+   "id": "mm_stanczyk",
+   "type": "magazine",
+   "title": "Marlin Magazine: Popular daytime swordfish baits (Capt. Nick Stanczyk, Islamorada)",
+   "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/"
+  },
+  {
+   "id": "otw_sword_night",
+   "type": "magazine",
+   "title": "On The Water: How to rig for swordfish at night",
+   "url": "https://onthewater.com/video/rig-swordfish-night"
+  },
+  {
+   "id": "fs_sail_circle",
+   "type": "magazine",
+   "title": "Florida Sportsman: Trolling circle hooks for sailfish (Fritz Grell)",
+   "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793"
+  },
+  {
+   "id": "sws_biscuit",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: The biscuit ballyhoo rig for white marlin (Matthew Spivey)",
+   "url": "https://www.saltwatersportsman.com/?p=54124"
+  },
+  {
+   "id": "fishtalk_ballyhoo",
+   "type": "magazine",
+   "title": "FishTalk: Circle hook ballyhoo rigging",
+   "url": "https://fishtalkmag.com/blog/circle-hook-ballyhoo-rigging"
+  },
+  {
+   "id": "sf_pitch",
+   "type": "magazine",
+   "title": "Sport Fishing: The perfect pitch (Capts. Casey Hunt, Key West, and Matt Carter)",
+   "url": "https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/"
+  },
+  {
+   "id": "fs_sail_sight",
+   "type": "magazine",
+   "title": "Florida Sportsman: Rig up to sight-fish sailfish",
+   "url": "https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342"
+  },
+  {
+   "id": "sf_winter_sails",
+   "type": "magazine",
+   "title": "Sport Fishing: Winter sailfish tips from top captains (Dudas, Doll, Dana, Hunt)",
+   "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/"
+  },
+  {
+   "id": "mm_dredge",
+   "type": "magazine",
+   "title": "Marlin Magazine: Tournament dredge rigging tips (Capts. Fawcett, Pagano, Yates)",
+   "url": "https://www.marlinmag.com/howto/tournament-dredge-rigging-tips/"
+  },
+  {
+   "id": "tackleroom_dredge",
+   "type": "store",
+   "title": "The Tackle Room: How to rig a dredge (setup, hardware and retrieval)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-setup-hardware-retrieval-systems"
+  },
+  {
+   "id": "tackleroom_dredge2",
+   "type": "store",
+   "title": "The Tackle Room: How to rig a dredge for trolling (arms and where the weight goes)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-for-trolling-setup-arms-and-what-fish-it-pulls"
+  },
+  {
+   "id": "fs_gulf_marlin",
+   "type": "magazine",
+   "title": "Florida Sportsman: Gulf blue marlin out of Longboat Key",
+   "url": "https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033"
+  },
+  {
+   "id": "fs_se_marlin",
+   "type": "magazine",
+   "title": "Florida Sportsman: Southeast Florida blue marlin how-to",
+   "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798"
+  },
+  {
+   "id": "sf_leaders_whitaker",
+   "type": "magazine",
+   "title": "Sport Fishing: How to rig popular offshore leaders (Capt. Rom Whitaker, Hatteras)",
+   "url": "https://www.sportfishingmag.com/?p=48567"
+  },
+  {
+   "id": "mm_mackerel_pitch",
+   "type": "magazine",
+   "title": "Marlin Magazine: Blue marlin pitch bait, rigging a mackerel",
+   "url": "https://www.marlinmag.com/blue-marlin-pitch-bait-mackerel-rigging-tips"
+  },
+  {
+   "id": "mm_live_rig",
+   "type": "magazine",
+   "title": "Marlin Magazine: Rigging live bait for marlin (Charles Perry)",
+   "url": "https://www.marlinmag.com/Rigging-Live-Bait-for-Marlin/"
+  },
+  {
+   "id": "mm_live_gulf",
+   "type": "magazine",
+   "title": "Marlin Magazine: Live-baiting blue marlin in the Gulf (Destin and Orange Beach captains)",
+   "url": "https://www.marlinmag.com/live-bait-blue-marlin"
+  },
+  {
+   "id": "fs_dropper_ryals",
+   "type": "magazine",
+   "title": "Florida Sportsman: Quick-tie dropper rig for triggerfish and sea bass (Rick Ryals)",
+   "url": "https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757"
+  },
+  {
+   "id": "fs_seabass",
+   "type": "magazine",
+   "title": "Florida Sportsman: Black sea bass fishing off Northeast Florida (Rick Ryals)",
+   "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977"
+  },
+  {
+   "id": "fs_chicken",
+   "type": "magazine",
+   "title": "Florida Sportsman: Chicken rig for bottom fishing",
+   "url": "https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381"
+  },
+  {
+   "id": "tackleroom_seabass",
+   "type": "store",
+   "title": "The Tackle Room: How to catch black sea bass (rigs, bait, structure)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-catch-black-sea-bass-rigs-bait-and-finding-structure"
+  },
+  {
+   "id": "sws_cubera",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: How to catch cubera snapper (Capts. Jeffries and Bouncer Smith, Key Largo)",
+   "url": "https://www.saltwatersportsman.com/how-to-catch-cuber-snapper"
+  },
+  {
+   "id": "fs_spadefish",
+   "type": "magazine",
+   "title": "Florida Sportsman: Fishing for spadefish (off Mayport)",
+   "url": "https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143"
+  },
+  {
+   "id": "fs_permit_zone",
+   "type": "magazine",
+   "title": "Florida Sportsman: The permit zone (lower Keys)",
+   "url": "https://www.floridasportsman.com/editorial/the-permit-zone/399533"
+  },
+  {
+   "id": "fs_permit_wrecks",
+   "type": "magazine",
+   "title": "Florida Sportsman: Permit on the wrecks (Southwest Florida)",
+   "url": "https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225"
+  },
+  {
+   "id": "fs_permit_spring",
+   "type": "magazine",
+   "title": "Florida Sportsman: Spring permit fishing tactics",
+   "url": "https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542"
+  },
+  {
+   "id": "fs_flats_wading",
+   "type": "magazine",
+   "title": "Florida Sportsman: Wading the flats for bonefish and permit",
+   "url": "https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672"
+  },
+  {
+   "id": "sws_venice_tuna",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: Oil rig tuna fishing (Venice, Louisiana)",
+   "url": "https://www.saltwatersportsman.com/?p=54521"
+  },
+  {
+   "id": "sws_light_leader",
+   "type": "magazine",
+   "title": "Salt Water Sportsman: Going lighter on leaders and hooks (South Florida, Keys, Bahamas)",
+   "url": "https://www.saltwatersportsman.com/?p=57030"
+  },
+  {
+   "id": "fsf_african",
+   "type": "magazine",
+   "title": "Florida Sport Fishing: Gulf coast African pompano (Capt. Ryan Farner, Tampa Bay)",
+   "url": "https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html"
+  },
+  {
+   "id": "cam_african",
+   "type": "magazine",
+   "title": "Coastal Angler: Islamorada African pompano",
+   "url": "https://coastalanglermag.com/islamorada-african-pompano/"
+  },
+  {
+   "id": "fs_goliath",
+   "type": "magazine",
+   "title": "Florida Sportsman: Goliath grouper on spinning gear at inlets and bridges",
+   "url": "https://www.floridasportsman.com/editorial/catch-and-keep-a-slot-goliath/496782"
+  },
+  {
+   "id": "fs_jax_jacks",
+   "type": "magazine",
+   "title": "Florida Sportsman: Jack crevalle in Jacksonville",
+   "url": "https://www.floridasportsman.com/editorial/jack-crevalle/396467"
+  },
+  {
+   "id": "sf_jacks",
+   "type": "magazine",
+   "title": "Sport Fishing: Unsung heroes, jack crevalle",
+   "url": "https://sportfishingmag.com/?p=52282"
+  },
+  {
+   "id": "bps_bonito",
+   "type": "store",
+   "title": "Bass Pro 1Source: Casting artificials for bonito (Jupiter)",
+   "url": "https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito"
+  },
+  {
+   "id": "fs_yellowfin",
+   "type": "magazine",
+   "title": "Florida Sportsman: Yellowfin tuna tales (Canaveral and Pensacola captains)",
+   "url": "https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666"
   }
  ]
 }

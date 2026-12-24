@@ -55,15 +55,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Gap:** no source graded C or better yet.
+- Rigs: Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks). Rods: 30-50 lb trolling. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### Bait and lures
 
-- **Gap:** no source graded C or better yet.
+- Bait: Rigged ballyhoo. Lures: Small skirted lures. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Troll current edges and color changes. Circle hooks on natural bait; quick release in the water. Billfish tournaments require non-offset circle hooks with natural bait. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
 
 ### Best light, tide and moon
 
@@ -162,7 +162,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.167 |
 | Spawning | Apr, May, Jun, Jul |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Big lures and rigged baits (billfish), Rigged ballyhoo (trolling); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

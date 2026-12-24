@@ -61,16 +61,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida Sportsman: Best live bait rigs for snook](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 - Tip, Jun. SW: Reef snook: sabiki threadfins, drop on a 4/0 circle. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live mullet, pilchards, pinfish, croakers, shrimp. Lures: Jigs and swimbaits, Topwater at dawn. ([Florida Sportsman: Best live bait rigs for snook](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Bait: Live mullet, pilchards, pinfish, croakers, shrimp. Lures: Jigs and swimbaits, Topwater at dawn. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### How to fish it
 
-- **Source not rated yet:** Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida Sportsman: Best live bait rigs for snook](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 

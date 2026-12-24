@@ -137,8 +137,8 @@
    "type": "agency"
   },
   "depth": {
-   "title": "Depth grid used in this app (SRTM15+ from NOAA CoastWatch, with NOAA chart soundings)",
-   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/srtm15plus.html",
+   "title": "Depth grid used in this app (NOAA BlueTopo, Coastal Relief Model and chart soundings)",
+   "url": "https://www.ncei.noaa.gov/products/coastal-relief-model",
    "type": "project"
   }
  },
@@ -618,6 +618,11 @@
      "p": "**Best hours:** most night bites came from 9 to 11 pm.",
      "src": [
       "davis"
+     ]
+    },
+    {
+     "rigs": [
+      "sword_night"
      ]
     }
    ]

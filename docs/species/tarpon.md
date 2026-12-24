@@ -65,19 +65,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Tarpon live-bait rig, Bucktail jig. Rods: Heavy spinning, Fly rod (optional). ([FWRI: Gear used in Boca Grande Pass (tarpon study 2002-2004)](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Rigs: Tarpon live-bait rig, Bucktail jig. Rods: Heavy spinning, Fly rod (optional). ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 - Tip, Feb. KEYS: Big tarpon on 10-in soft plastics, 20-30 braid, 40-50 fluoro. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Tip, SW: 8000 spinner, 40 lb braid, 7 ft MH. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live crabs, mullet, pinfish, threadfins. Lures: Jigs, Swimbaits. ([FWRI: Gear used in Boca Grande Pass (tarpon study 2002-2004)](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Bait: Live crabs, mullet, pinfish, threadfins. Lures: Jigs, Swimbaits. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### How to fish it
 
 - Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
-- **Source not rated yet:** Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI: Gear used in Boca Grande Pass (tarpon study 2002-2004)](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/); [FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/))
+- Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon
 

@@ -69,7 +69,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- **Source not rated yet:** Rigs: Kite live-bait rig, Rigged ballyhoo (trolling), Sabiki (catch your own bait). Rods: 20 lb live bait conventional, 30-50 lb trolling. ([Florida Sportsman: Beginner's guide to kite fishing](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Rigs: Kite live-bait rig, Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks), Sabiki (catch your own bait). Rods: 20 lb live bait conventional, 30-50 lb trolling. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Dec-Mar. SE: Drift: 40-50 lb fluoro, 7/0-8/0 circle, 2-3 oz slip egg. ([Capt. Carlos Rodriguez](https://www.floridasportfishing.com/offshore/downsizing-your-tackle-for-sailfish/article_9581a5c6-af28-11ee-a260-a3a84074f6c0.html) B)
 - Tip: Most anglers fish line that's too heavy. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=PONHigOrArQ) B)
 - Tip, SE: 20-lb mono fishing line; 50-100 lb braid kite line. ([Capt. Jimbo Thomas](https://www.floridasportsman.com/editorial/expert-kite-fishing-tips-south-florida-kite-fishing/468810) C)
@@ -79,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bait and lures
 
-- **Source not rated yet:** Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida Sportsman: Beginner's guide to kite fishing](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Bait: Live goggle-eyes, sardines, threadfin herring, pilchards or blue runners. Lures: Dredges and teasers when trolling. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Dec-Feb. SE: Goggle-eyes long, herring middle, sardines short. ([Capt. Skip Dana](https://www.sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C)
 
 ### How to fish it
@@ -89,7 +89,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Tip, Jul-Aug. SE: Bump-troll on one engine across the current; stop every quarter mile. ([Capt. Scott Fawcett](https://www.floridasportsman.com/editorial/sailfish-alley-stuart-florida/503605) C)
 - Tip, Nov-Dec. KEYS: Watch frigates and bait showers; slow-troll live ballyhoo. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-- **Source not rated yet:** Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida Sportsman: Beginner's guide to kite fishing](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546); [Florida Sportsman: How to rig live baitfish](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
+- Best on the reef edge after a winter cold front, with a north wind against the current. Circle hooks only with bait; reel tight, don't jerk. Bridle baits so the hook point stays free. Billfish tournaments require non-offset circle hooks with natural bait. ([Florida](https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793) C; [Sport](https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C; [Florida](https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342) C; [Florida](https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 
 ### Best light, tide and moon
 
@@ -187,7 +187,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | shelf_break weight 0.1 |
 | Spawning | May, Jun, Jul, Aug, Sep |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Kite live-bait rig, Rigged ballyhoo (trolling), Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Kite live-bait rig, Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks), Sabiki (catch your own bait); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

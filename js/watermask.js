@@ -1,5 +1,5 @@
 // Water outline: clips the map's color layers (water temp, chlorophyll, sargassum, hot spots,
-// depth shading, cobia band) to real water, so their coarse grid squares don't spill over land
+// cobia band, and the Bottom depth layer's tiles through clipTile) to real water, so their coarse grid squares don't spill over land
 // along rivers, the ICW and the lagoons.
 //
 // How: each color layer is still drawn into a full-size canvas by raster.js renderMercator.
@@ -194,6 +194,37 @@ function afterRender() {
     if (!isCanvasSource(src)) { pending.delete(id); continue; }
     if (visible(id) && src.texture && Object.keys(src.tiles || {}).length) { src.pause(); pending.delete(id); }
   }
+}
+
+/**
+ * Clip one square map tile (drawn on ctx, size px, web mercator) to water, for layers drawn as map tiles.
+ * Where the outline can't load, the tile is left as it is.
+ */
+export async function clipTile(ctx, size, z, west, south, east, north) {
+  try { await loadIndex(); } catch { return; }
+  if (!index) return;
+  const yN = mercY(north), yS = mercY(south);
+  const cut = document.createElement('canvas');
+  cut.width = cut.height = size;
+  const c = cut.getContext('2d');
+  const X = (lon) => (lon - west) / (east - west) * size, Y = (lat) => (yN - mercY(lat)) / (yN - yS) * size;
+  const put = async (rec, [w, s, e, n]) => {
+    try { await rec.img.decode(); c.drawImage(rec.img, X(w), Y(n), X(e) - X(w), Y(s) - Y(n)); } catch { c.fillRect(X(w), Y(n), X(e) - X(w), Y(s) - Y(n)); }
+  };
+  if (z >= FINE_ZOOM - 1) { // 256 px tiles are drawn at half size, so tile zoom 9 is on screen from about zoom 8.5
+    for (const t of index.tiles) {
+      const [w, s, e, n] = t.bbox;
+      if (e <= west || w >= east || n <= south || s >= north) continue;
+      if (t.f) await put(getTile(t.f), t.bbox);
+      else if (t.water >= 0.5) c.fillRect(X(w), Y(n), X(e) - X(w), Y(s) - Y(n));
+    }
+  } else {
+    if (!coarse) coarse = loadImage(BASE + index.coarse.f, schedule);
+    await put(coarse, index.bbox);
+  }
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(cut, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
 }
 
 /** Start clipping. Call once after the map is created. */

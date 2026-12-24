@@ -18,9 +18,9 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | Key | What it holds |
 |---|---|
 | `setups` | Rod and reel outfits (15): rod, reel, line, leader, use, basis, sources |
-| `rigs` | Rigs (40): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
+| `rigs` | Rigs (55): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
-| `species` | One entry per fish in the hot spot rules (85). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
+| `species` | One entry per fish in the hot spot rules (105). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
 | `gear_rules` | Hook and release-gear rules copied by hand from FWC (reef fish Atlantic/Gulf, sharks), with the date checked |
 | `night_before` | Prep notes by kind of fishing (troll, live, bottom, deep, inshore, surf); picked from the rigs a trip uses |
@@ -31,8 +31,19 @@ directly or with a reviewed patch script, then run the check. The seed script re
 
 **Basis.** Every setup, rig and fish is `sourced` (numbers come from the sources listed, read 2026-12-20) or
 `estimate` (common Florida practice not yet tied to a source). Estimates show a "typical" tag and a note on the
-fish. 23 of 85 fish are estimate-only today, mostly rarely targeted fish (marlin, bluefin, permit, bonefish, rainbow
-runner, cubera). Upgrade them by reading a source and changing `basis`.
+fish. 27 of 105 fish are estimate-only today (bluefin, bigeye, mako, lionfish, rainbow runner, catfish and small bait
+fish among them): no published rig was found for them, so none was drawn. Upgrade them by reading a source and changing `basis`.
+
+**Every source is graded.** Each outside source id is also in `data/source-reviews.json` and gets an A to F grade from
+`tools/grade_sources.py` ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)). Trip prep shows the letter beside each link, under each rig and each fish.
+A rig whose sources are all graded under C is tagged "thin source" and listed after the better sourced rigs (`gradedRig()` in the engine). Samuel's
+Rig Book and our own research notes carry no letter. Not graded yet: the links inside `data/rigbook.json` and `data/rig-premium.json`.
+
+**Dec 23, 2026 rig set.** `tools/rig_sets_2026_12/add_rigs.py` (applied once, refuses to re-run) added or rebuilt 20 rigs: `sword_rig` (4 setups),
+`sword_night`, `ballyhoo_circle` (sailfish, white marlin, heavy), `pitch_spin`, `kite_bait`, `dredge`, `marlin_lure`, `marlin_pitch`, `marlin_live`,
+`seabass_dropper`, `seabass_jig`, `cubera_lobster`, `spadefish_jelly`, `crab_freeline`, `flats_jig`, `tube_lure`, `tuna_live`, `african_chunk`,
+`goliath_spin`, `jack_live`. A size or length its source doesn't give is left off the drawing. All the older sources were opened again the same day
+(three would not open or are video). Leader sizes on four older lure rigs were not in their sources and were corrected or removed.
 
 **Never put limits here.** Size, bag and season come only from `data/fish-rules.json`; the check fails on limit-like
 text. "Peak/fair/slow" in the rundown is when the fish are around (hot spot season), not legal seasons.
@@ -59,7 +70,7 @@ always makes sense. Trip prep shows the sizes as buttons above the parts; the st
 list has the fish, else `default_size` (`pickSize()` in `js/tripprep-engine.js`). A tap saves the pick for that
 fish and rig in `localStorage['hotspot.tripprep.sizes.v1']` (`{ "fish:rig": sizeId }`, kept across trips, also copied
 into the saved trip as `sizes`). Print and the pack list use the picked size. Rigs with sizes today: chicken,
-knocker_heavy, grouper_slider, deep_drop_tandem, fishfinder, surf_dropper, live_flatline (18 sizes). The check
+knocker_heavy, grouper_slider, deep_drop_tandem, fishfinder, surf_dropper, live_flatline, kingfish_stinger, sword_rig, ballyhoo_circle, kite_bait, marlin_lure, marlin_pitch, crab_freeline, flats_jig, tuna_live, jack_live. The check
 validates every size (fish, sources, default) and the picking order. Add sizes only from a source; never put limits
 in them.
 
@@ -111,7 +122,8 @@ smaller with the size, and line gets thicker with its pound test, so changing th
   starts at its skirt or chin weight, and crabs, shrimp, chunks, squid, eels and soft plastics sit on the bend of the
   last hook or jig. A Rig Book rig that names its bait only in a hook's label ("Circle hook + live crab", or a
   live-bait stinger rig) gets that bait drawn too (`impliedBait()` in js/rig-art.js). Head assist hooks hang beside
-  the jig below them. `dev/rig-art-check.mjs` fails if a bait isn't drawn on its hook.
+  the jig below them. A lobster is drawn around both its hooks, a bait "hooked near the tail" hangs head down, and a hook that rides "just ahead of the bait"
+  is drawn clear of it. `dev/rig-art-check.mjs` fails if a bait isn't drawn on its hook.
 - **Joints read as joins.** A knot or crimp row is labeled by `jointWords()` ("attached with haywire twist",
   "crimped"); names that already say how the pieces join ("Hooked through the nose", "Threaded on") stay as written.
   The knot symbol sits at the bottom of its joint row and the part below is pulled up to touch it.
