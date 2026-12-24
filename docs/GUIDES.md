@@ -1,7 +1,7 @@
-# Guides (Tools > Guides)
+# Guides (Plan > Guides)
 
-Plain-language how-to guides kept as data, one file per guide. They open in a sheet beside the rail (Tools >
-Before you go > Guides), work offline once cached, and have no settings: just folded sections, "jump to" chips and a
+Plain-language how-to guides kept as data, one file per guide. They open in a sheet beside the rail (Plan >
+Guides), work offline once cached, and have no settings: just folded sections, "jump to" chips and a
 couple of pickers (your area, your fish) that remember the last choice.
 
 Code: `js/guides.js` (sheet, rendering; `openGuide(id)` opens a guide from anywhere, trip prep uses it),

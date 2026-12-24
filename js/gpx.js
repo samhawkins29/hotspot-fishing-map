@@ -275,7 +275,7 @@ export function initGPX(map, { onChange, onShow } = {}) {
     const confirmEl = el.querySelector('.gpx-confirm');
     el.querySelector('.gpx-remove').addEventListener('click', () => {
       const n = data.features.length, own = data.features.filter((f) => f.properties.own).length;
-      confirmEl.querySelector('.gpx-confirm-q').textContent = `Remove all ${n} spot${n === 1 ? '' : 's'} from this device? Your GPX files are not touched.${own ? ` ${own === 1 ? '1 was' : `${own} were`} saved in the app: to keep a copy, save a GPX file from Tools > My spots first.` : ''}`;
+      confirmEl.querySelector('.gpx-confirm-q').textContent = `Remove all ${n} spot${n === 1 ? '' : 's'} from this device? Your GPX files are not touched.${own ? ` ${own === 1 ? '1 was' : `${own} were`} saved in the app: to keep a copy, save a GPX file from Me > My spots first.` : ''}`;
       confirmEl.hidden = false;
       confirmEl.querySelector('.gpx-keep').focus();
     });
@@ -313,7 +313,7 @@ export function initGPX(map, { onChange, onShow } = {}) {
       id: 'gpx', label: 'My spots', keywords: ['spots', 'waypoints', 'marks', 'gpx', 'garmin', 'activecaptain'],
       on: true, opacity: 1,
       hint: 'Your own saved spots',
-      note: 'Tap the map and choose Save spot, or add one by coordinates in Tools > My spots. Load a GPX file from Me. Saved on this device for offline use.',
+      note: 'Tap the map and choose Save spot, or add one by coordinates in Me > My spots. Load a GPX file from Me. Saved on this device for offline use.',
       onToggle: (on) => { visible = on; apply(); },
       onOpacity: (x) => { opacity = x; apply(); },
     },

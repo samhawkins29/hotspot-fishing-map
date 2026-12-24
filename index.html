@@ -43,6 +43,7 @@
       <button id="btn-maps" class="rail-btn" aria-expanded="false" aria-controls="maps-menu" aria-haspopup="true"><span class="rail-ico">🗺</span><span class="rail-lbl">Maps</span></button>
       <button id="btn-layers" class="rail-btn" aria-expanded="false" aria-controls="layers-panel"><span class="rail-ico">☰</span><span class="rail-lbl">Layers</span></button>
       <button id="btn-views" class="rail-btn" aria-expanded="false" aria-controls="views-sheet"><span class="rail-ico">▦</span><span class="rail-lbl">Views</span></button>
+      <button id="btn-plan" class="rail-btn" aria-expanded="false" aria-controls="plan-menu" aria-haspopup="true"><span class="rail-ico">🗓</span><span class="rail-lbl">Plan</span></button>
       <button id="btn-tools" class="rail-btn" aria-expanded="false" aria-controls="tools-menu" aria-haspopup="true"><span class="rail-ico">🧰</span><span class="rail-lbl">Tools</span></button>
       <div id="rail-pins" class="rail-pins"></div>
       <button id="btn-pin-add" class="rail-btn rail-add" aria-expanded="false" aria-controls="pin-menu" aria-haspopup="true" aria-label="Pin something to this bar"><span class="rail-ico">＋</span><span class="rail-lbl">Pin</span></button>
@@ -57,44 +58,57 @@
   </div>
 
   <div id="maps-menu" class="tools-menu" role="menu" aria-label="Maps" hidden>
+    <div class="tm-title"><h2>Maps</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Maps">✕</button></div>
     <div id="maps-choices" class="tm-group"></div>
     <div id="maps-extra"></div>
     <p id="maps-hint" class="tm-hint"></p>
   </div>
 
-  <!-- Tools: two labeled groups. To add a tool, put a <button id="..." class="tm-item"> in the right group;
-       Search and "+ Pin" find every row with an id (js/rail.js), so nothing else needs changing. -->
-  <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
-    <p class="tm-head" id="tools-plan-head">Plan</p>
-    <div id="tools-plan" class="tm-group" role="group" aria-labelledby="tools-plan-head">
-      <button id="tm-today" class="tm-item"><span class="tm-ico">☀</span><span class="tm-txt">Today<help-note>Marine forecast, buoy, tide and a go / no-go guide</help-note></span></button>
-      <button id="tm-tides" class="tm-item" data-kw="tide table solunar moon high low major minor feeding times sunrise sunset"><span class="tm-ico">🌙</span><span class="tm-txt">Tides and solunar<help-note>High and low tides, moon and feeding times</help-note></span></button>
-      <button id="tm-fishrank" class="tm-item" data-kw="best fish today rank what is biting target"><span class="tm-ico">🐟</span><span class="tm-txt">Fish to target now<help-note>Best bets for today's water, from your inlet</help-note></span></button>
-      <button id="tm-trip" class="tm-item"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<help-note>Rods, rigs, bait and what to focus on</help-note></span></button>
-      <button id="tm-rigs" class="tm-item" data-kw="rig rigs knots hook leader tie tackle"><span class="tm-ico">🪝</span><span class="tm-txt">Rigs<help-note>What to tie for each fish, and how</help-note></span></button>
-      <button id="tm-longtrip" class="tm-item" data-kw="fuel range crossing bahamas bimini dry tortugas gulf stream passport customs permit"><span class="tm-ico">⛽</span><span class="tm-txt">Long trip<help-note>Fuel, gear and permits: Tortugas, Bahamas</help-note></span></button>
-      <button id="tm-guides" class="tm-item"><span class="tm-ico">📘</span><span class="tm-txt">Guides<help-note>Live bait and how-to</help-note></span></button>
-      <button id="tm-checklist" class="tm-item"><span class="tm-ico">☑</span>Boat checklist</button>
-      <button id="tm-floatplan" class="tm-item"><span class="tm-ico">📨</span>Float plan: tell someone ashore</button>
-      <button id="tm-ramps" class="tm-item"><span class="tm-ico">⚓</span>Best ramp for a fish</button>
-      <button id="tm-offline" class="tm-item"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<help-note>Save charts and satellite for no signal</help-note></span></button>
+  <!-- Where things live, one home each (docs/MENUS.md):
+         Plan = before you go. Tools = on the water. Me = what you saved. Settings (gear) = how the app looks and works.
+       To add one, put a <button id="..." class="tm-item"> in the right group; Search and "+ Pin" find every row with
+       an id (js/rail.js), so nothing else needs changing. A map layer goes in Layers, not here. -->
+  <div id="plan-menu" class="tools-menu tm-wide" role="menu" aria-label="Plan" hidden>
+    <div class="tm-title"><h2>Plan</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Plan">✕</button></div>
+    <div class="tm-group">
+      <button id="tm-trip" class="tm-item tm-lead" data-kw="plan day pack tackle"><span class="tm-ico">🧾</span><span class="tm-txt">Trip prep<help-note>Start here: pick a day and your fish</help-note></span></button>
     </div>
-    <p class="tm-head" id="tools-water-head">On the water</p>
-    <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
-      <button id="tm-mob" class="tm-item tm-mob"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
-      <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
-      <button id="tm-spots" class="tm-item" data-kw="waypoint mark coordinates numbers gps lat long save spot"><span class="tm-ico">📌</span><span class="tm-txt">My spots<help-note>Save places and type in coordinates</help-note></span></button>
-      <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
-      <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
-      <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
+    <p class="tm-head" id="plan-now-head">Where and when</p>
+    <div id="plan-now" class="tm-group tm-grid" role="group" aria-labelledby="plan-now-head">
+      <button id="tm-today" class="tm-item" data-kw="weather wind waves seas marine forecast noaa"><span class="tm-ico">☀</span><span class="tm-txt">Today<help-note>Forecast, buoy, and go or no-go</help-note></span></button>
+      <button id="tm-fishrank" class="tm-item" data-kw="best fish today rank what is biting target"><span class="tm-ico">🐟</span><span class="tm-txt">Fish to target now<help-note>Best bets from your inlet</help-note></span></button>
+      <button id="tm-tides" class="tm-item" data-kw="tide table solunar moon high low major minor feeding times sunrise sunset"><span class="tm-ico">🌙</span><span class="tm-txt">Tides and solunar<help-note>Tides, moon, feeding times</help-note></span></button>
+      <button id="tm-ramps" class="tm-item" data-kw="boat ramp launch washdown"><span class="tm-ico">🚤</span><span class="tm-txt">Best ramp for a fish<help-note>Where to launch for it</help-note></span></button>
+    </div>
+    <p class="tm-head" id="plan-ready-head">Get ready</p>
+    <div id="plan-ready" class="tm-group tm-grid" role="group" aria-labelledby="plan-ready-head">
+      <button id="tm-checklist" class="tm-item" data-kw="safety gear before you go"><span class="tm-ico">☑</span><span class="tm-txt">Boat checklist<help-note>Tick it off at the dock</help-note></span></button>
+      <button id="tm-floatplan" class="tm-item" data-kw="safety email text contact"><span class="tm-ico">📨</span><span class="tm-txt">Float plan<help-note>Tell someone ashore</help-note></span></button>
+      <button id="tm-offline" class="tm-item" data-kw="offline save no signal"><span class="tm-ico">⤓</span><span class="tm-txt">Download this area<help-note>Maps for when there is no signal</help-note></span></button>
+      <button id="tm-longtrip" class="tm-item" data-kw="fuel range crossing bahamas bimini dry tortugas gulf stream passport customs permit"><span class="tm-ico">⛽</span><span class="tm-txt">Long trip<help-note>Tortugas and Bahamas</help-note></span></button>
+    </div>
+    <p class="tm-head" id="plan-learn-head">Learn</p>
+    <div id="plan-learn" class="tm-group tm-grid" role="group" aria-labelledby="plan-learn-head">
+      <button id="tm-rigs" class="tm-item" data-kw="rig rigs knots hook leader tie tackle"><span class="tm-ico">🪝</span><span class="tm-txt">Rigs<help-note>What to tie, and how</help-note></span></button>
+      <button id="tm-guides" class="tm-item" data-kw="how to live bait"><span class="tm-ico">📘</span><span class="tm-txt">Guides<help-note>Live bait, jigging and more</help-note></span></button>
+    </div>
+  </div>
+
+  <div id="tools-menu" class="tools-menu" role="menu" aria-label="Tools" hidden>
+    <div class="tm-title"><h2>Tools</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Tools">✕</button></div>
+    <div id="tools-water" class="tm-group">
+      <button id="tm-mob" class="tm-item tm-mob" data-kw="mob emergency"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
+      <button id="btn-catch" class="tm-item tm-catch" data-kw="catch log"><span class="tm-ico">🎣</span><span class="tm-txt">Fish on! Log a catch</span></button>
+      <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx save export"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
       <span id="measure-slot"></span>
-      <button id="btn-follow" class="tm-item" aria-pressed="false"><span class="tm-ico">⇱</span>Follow me</button>
-      <button id="tm-anchor" class="tm-item" aria-pressed="false"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<help-note>Beeps if the anchor drags</help-note></span></button>
-      <button id="btn-rules" class="tm-item"><span class="tm-ico">⚖</span>Fishing rules reminder</button>
+      <button id="btn-follow" class="tm-item" aria-pressed="false" data-kw="gps center track"><span class="tm-ico">⇱</span><span class="tm-txt">Follow me<help-note>Keeps your boat in the middle</help-note></span></button>
+      <button id="tm-anchor" class="tm-item" aria-pressed="false" data-kw="drag"><span class="tm-ico">⚓</span><span class="tm-txt">Anchor alarm<help-note>Beeps if the anchor drags</help-note></span></button>
+      <button id="btn-rules" class="tm-item" data-kw="limits regulations fwc legal"><span class="tm-ico">⚖</span><span class="tm-txt">Fishing rules<small>Check size, bag and season before you keep one</small></span></button>
     </div>
   </div>
 
   <div id="settings-menu" class="tools-menu" role="menu" aria-label="Settings" hidden>
+    <div class="tm-title"><h2>Settings</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Settings">✕</button></div>
     <p class="mission"><b>★ More fish, less time.</b> We use real data to put you on your best shot, fast.</p>
     <!-- Day / Night theme switch goes here (theme redesign work); hidden while empty -->
     <div id="theme-slot" class="tm-group"></div>
@@ -102,21 +116,26 @@
     <button id="btn-wake" class="tm-item" aria-pressed="false"><span class="tm-ico">💡</span>Keep screen on</button>
     <button id="btn-notes" class="tm-item" aria-pressed="true" data-kw="help hints explain tooltip exclamation notes"><span class="tm-ico">📝</span><span class="tm-txt">Helpful notes<small>Off hides them and leaves a ! you can tap</small></span></button>
     <button id="btn-safety" class="tm-item"><span class="tm-ico">⚠</span><span class="tm-txt">Safety note<small>Fishing aid only. Not for navigation.</small></span></button>
-    <button id="btn-tips" class="tm-item"><span class="tm-ico">💬</span>Show tips again</button>
-    <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
+    <div class="tm-group tm-grid">
+      <button id="btn-tips" class="tm-item"><span class="tm-ico">💬</span><span class="tm-txt">Show tips again</span></button>
+      <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span><span class="tm-txt">Terms &amp; privacy</span></a>
+    </div>
   </div>
 
   <div id="me-menu" class="tools-menu" role="menu" aria-label="Me" hidden>
-    <p class="tm-head">On this device</p>
-    <div id="gpx-slot" class="tm-gpx"></div>
+    <div class="tm-title"><h2>Me</h2><button type="button" class="close-btn" data-close-menu aria-label="Close Me">✕</button></div>
+    <p class="tm-head">Saved on this device</p>
+    <button id="tm-spots" class="tm-item" data-kw="waypoint mark coordinates numbers gps lat long save spot"><span class="tm-ico">📌</span><span class="tm-txt">My spots<help-note>Your own places, or type in coordinates</help-note></span></button>
+    <button id="me-catches" class="tm-item" data-kw="catch log history"><span class="tm-ico">🎣</span><span class="tm-txt">My catches<help-note>What you logged, and where</help-note></span></button>
     <button id="me-views" class="tm-item"><span class="tm-ico">▦</span><span class="tm-txt">My map views<help-note>Save the map the way you like it</help-note></span></button>
-    <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<help-note>Your favorite views and tools, one tap away</help-note></span></button>
+    <div id="gpx-slot" class="tm-gpx"></div>
+    <p class="tm-head">This app</p>
+    <button id="me-pins" class="tm-item"><span class="tm-ico">＋</span><span class="tm-txt">Pin buttons to the bar<help-note>Your favorites, one tap away</help-note></span></button>
     <button id="me-install" class="tm-item"><span class="tm-ico">📲</span><span class="tm-txt">Install the app<help-note>Own icon, full screen, keeps saved maps</help-note></span></button>
-    <a class="tm-item" href="terms.html"><span class="tm-ico">📄</span>Terms &amp; privacy</a>
     <p id="me-info" class="tm-hint"></p>
   </div>
 
-  <div id="pin-menu" class="tools-menu" role="menu" aria-label="Pin to the bar" hidden></div>
+  <div id="pin-menu" class="tools-menu tm-wide" role="menu" aria-label="Pin to the bar" hidden></div>
 
   <aside id="search-panel" class="panel" hidden aria-label="Search everything">
     <div class="panel-head">

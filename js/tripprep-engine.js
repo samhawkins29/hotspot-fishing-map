@@ -154,7 +154,7 @@ export function anglerTipsFor(com, grades, id, region, month, max = 2) {
     });
 }
 
-// How-to guides (data/guides/<id>.json, Tools > Guides) that fit a fish, picked from its rigs, rods and group.
+// How-to guides (data/guides/<id>.json, Plan > Guides) that fit a fish, picked from its rigs, rods and group.
 export const GUIDE_TITLES = {
   'slow-pitch': 'Slow pitch jigging', 'jigging-styles': 'Jigging styles', 'bottom-fishing': 'Bottom fishing',
   'deep-dropping': 'Deep dropping', trolling: 'Trolling', 'kite-fishing': 'Kite fishing', 'live-bait': 'Live bait',

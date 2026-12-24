@@ -1,4 +1,4 @@
-// Install the app: Me > Install the app (and a line in Tools > Download this area).
+// Install the app: Me > Install the app (and a line in Plan > Download this area).
 // Android and Windows Chrome/Edge: one tap (the browser's own install prompt). iPhone and iPad: the
 // Share > Add to Home Screen steps, with pictures in words. Other browsers: what to open instead.
 // Hidden once the app runs installed. Nothing here changes the manifest (manifest.webmanifest).
@@ -124,7 +124,7 @@ export function initInstall({ beforeOpen = () => {} } = {}) {
     const wrongBrowser = !done && mine && !browserOK(device);
     const after = `<h4>Then, before you go fishing</h4>
       <ol class="inst-steps"><li>Open the app from its icon twice with signal, so everything saves.</li>
-      <li>Use <b>Tools → Download this area</b> for where you'll fish.</li></ol>`;
+      <li>Use <b>Plan → Download this area</b> for where you'll fish.</li></ol>`;
     sheet.innerHTML = `<button type="button" class="close-btn" data-inst-close aria-label="Close">✕</button>
       <h3>Install the app</h3>
       ${done

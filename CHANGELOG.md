@@ -14,6 +14,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 3:15 PM — Left bar tidied up: a Plan button, and Tools only for on the water ([#122](https://github.com/samhawkins29/hotspot-fishing-map/pull/122))
+
+- **What:** A new **Plan** button holds everything for before you go: Trip prep on top, then Today, Fish to target now, Tides and solunar, Best ramp, Boat checklist, Float plan, Download this area, Long trip, Rigs and Guides. **Tools** is now only what you use on the water, with **Man overboard** first and always in sight. **Me** holds what you saved: My spots, My catches, My map views and loading a GPX file. Every menu has its name and an X. Plan, Tools and Me fit the tablet without scrolling. Temperature breaks is only in Layers now, and Save route as GPX is the GPX button on the route card; pins you made of either keep working. Search says which menu a tool is in. Maps > Today is now called Today's satellite, so it isn't mixed up with the Today forecast. Also fixed: the bottom of Settings ran off a sideways tablet, the Measure box sat on top of other cards, the map scale hid behind the bar, and old emoji were left in the menus. SW v102-menus-1.
+- **Why:** Samuel asked for a full check of the menus after everything that was added, and a second tools button if it needed one. It did: Tools had grown to 21 rows, two screens long, with Man overboard below the fold. Rules for where things go: [docs/MENUS.md](docs/MENUS.md).
+
 ### 3:10 PM — Today's water temp and water color are saved before the relief pictures ([#123](https://github.com/samhawkins29/hotspot-fishing-map/pull/123))
 
 - **What:** when the app opens with signal, the newest satellite files are now saved for offline first, and the 926 shaded relief pictures wait for them. If newer satellite data turns up while the rest is downloading, the rest waits for that too. New check in `node dev/freshness-check.mjs`. SW v101-satfirst-1.

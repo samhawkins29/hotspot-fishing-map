@@ -1,6 +1,6 @@
 # Swordfish: where each number comes from
 
-What the angler reads: **Tools > Guides > Swordfish** (`data/guides/swordfish.json`), the fish card and the [fish file](species/swordfish.md).
+What the angler reads: **Plan > Guides > Swordfish** (`data/guides/swordfish.json`), the fish card and the [fish file](species/swordfish.md).
 This page is for whoever changes the scoring. Built Dec 23, 2026 because Samuel asked for a full swordfish library: science and captains, all of
 Florida, Jacksonville first, with the hows, whats and whys.
 

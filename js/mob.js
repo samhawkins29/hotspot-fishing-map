@@ -1,4 +1,4 @@
-// Man overboard and anchor drift alarm (Tools > On the water). GPS and math only: both work offline.
+// Man overboard and anchor drift alarm (Tools). GPS and math only: both work offline.
 //
 // Man overboard: one tap saves where you are and the time (kept on this device), drops a red mark and starts
 // Go To back to it. Anchor alarm: "Set anchor here" with a swing radius (150 ft unless you change it); if GPS

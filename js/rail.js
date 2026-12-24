@@ -4,7 +4,7 @@
 // actions (all supplied by js/app.js):
 //   items()            -> [{ id, label, keywords, on, group }]  fish and layer rows from the Layers panel
 //   toggleItem(id)     -> turn a fish / layer row on or off
-//   tools()            -> [{ id, label, icon, on, keywords }]  rows from the Tools and Settings menus (keywords: data-kw)
+//   tools()            -> [{ id, label, icon, where, pin, on, keywords }]  rows from the Plan, Tools, Me and Settings menus (keywords: data-kw)
 //   viewOn(kind, id)   -> whether a map view is on (its pin lights up; tapping it again turns it off)
 //   runTool(id)        -> press that row
 //   presets()          -> [{ id, title, why }]
@@ -29,8 +29,19 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const nameMatch = (name, words) => { const nw = queryWords(name); return words.every((w) => nw.some((x) => x.startsWith(w))); };
 const short = (s, n = 22) => { const t = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 
+// Rows that left the Tools menu on Dec 24, 2026: a pin of one keeps working as the thing that replaced it.
+const MOVED = {
+  'tool:btn-breaks': { kind: 'layer', id: 'breaks', label: 'Temperature breaks', icon: '〰' },
+  'tool:btn-savegpx': { kind: 'tool', id: 'btn-route', label: 'Trolling route', icon: '➜' },
+};
 function loadPins() {
-  try { const p = JSON.parse(localStorage.getItem(PIN_KEY)); return Array.isArray(p) ? p.slice(0, MAX_PINS) : []; } catch { return []; }
+  try {
+    const p = JSON.parse(localStorage.getItem(PIN_KEY));
+    if (!Array.isArray(p)) return [];
+    const seen = new Set();
+    return p.map((x) => MOVED[`${x.kind}:${x.id}`] || x)
+      .filter((x) => !seen.has(`${x.kind}:${x.id}`) && seen.add(`${x.kind}:${x.id}`)).slice(0, MAX_PINS);
+  } catch { return []; }
 }
 
 export function initRail(actions) {
@@ -67,7 +78,10 @@ export function initRail(actions) {
   }
 
   function renderPins() {
-    pinsEl.innerHTML = pins.map((p, i) => {
+    const live = new Map(actions.tools().map((t) => [t.id, t])); // names and icons as they are now, not as they were pinned
+    pinsEl.innerHTML = pins.map((saved, i) => {
+      const t = saved.kind === 'tool' && live.get(saved.id);
+      const p = t ? { ...saved, label: t.label, icon: t.icon } : saved;
       const on = pinOn(p);
       return `<button type="button" class="rail-btn rail-pin" data-pin="${i}" title="${esc(p.label)}"${on === undefined ? '' : ` aria-pressed="${!!on}"`}>` +
         `<span class="rail-ico">${esc(p.icon || '★')}</span><span class="rail-lbl">${esc(short(p.label))}</span></button>`;
@@ -96,12 +110,14 @@ export function initRail(actions) {
       ...actions.saved().map((v) => ({ kind: 'view', id: v.id, label: v.name, icon: '★' })),
       ...actions.presets().map((v) => ({ kind: 'preset', id: v.id, label: PRESET_SHORT[v.id] || v.title, title: v.title, icon: VIEW_ICONS[v.id] || '▦' })),
     ];
-    const tools = actions.tools().map((t) => ({ kind: 'tool', id: t.id, label: t.label, icon: t.icon || '•' }));
+    const tools = actions.tools().filter((t) => t.pin && !isPinned('tool', t.id));
+    const menus = [...new Set(tools.map((t) => t.where))];
+    const grid = (rows) => `<div class="tm-group tm-grid">${rows.join('')}</div>`;
     pinMenu.innerHTML = `
-      <p class="tm-head">Pin to the bar</p>
+      <div class="tm-title"><h2>Pin to the bar</h2><button type="button" class="close-btn" data-close-menu aria-label="Close">✕</button></div>
       ${pins.length ? `<p class="tm-hint">Tap ✕ to take one off. Up to ${MAX_PINS}.</p>${mine}` : '<p class="tm-hint">Your pins show as their own buttons on the bar, one tap away.</p>'}
-      <p class="tm-head">Map views</p>${views.filter((v) => !isPinned(v.kind, v.id)).map((v) => pinRow(v, '')).join('')}
-      <p class="tm-head">Tools</p>${tools.filter((t) => !isPinned(t.kind, t.id)).map((t) => pinRow(t, '')).join('')}
+      <p class="tm-head">Map views</p>${grid(views.filter((v) => !isPinned(v.kind, v.id)).map((v) => pinRow(v, '')))}
+      ${menus.map((m) => `<p class="tm-head">${esc(m)}</p>${grid(tools.filter((t) => t.where === m).map((t) => pinRow({ kind: 'tool', id: t.id, label: t.label, icon: t.icon || '•' }, '')))}`).join('')}
       <p class="tm-hint">To pin a fish or a layer, find it in Search and tap the pin.</p>`;
   }
   pinMenu.addEventListener('click', (e) => {
@@ -120,7 +136,7 @@ export function initRail(actions) {
     { id: 'coord', title: 'Position', icon: '⌖', limit: 1 },
     { id: 'fish', title: 'Fish', icon: '🐟', limit: 6 },
     { id: 'layer', title: 'Layers', icon: '◧', limit: 6 },
-    { id: 'tool', title: 'Tools', icon: '🧰', limit: 6 },
+    { id: 'tool', title: 'Plan and tools', icon: '🧰', limit: 6 },
     { id: 'view', title: 'Map views', icon: '▦', limit: 6 },
     { id: 'place', title: 'Places', icon: '📍', limit: 6 },
     { id: 'reef', title: 'Reefs and wrecks', icon: '🪸', limit: 8 },
@@ -137,7 +153,7 @@ export function initRail(actions) {
     add('layer', items.filter((it) => it.group !== 'fish' && textMatches(`${it.label} ${it.keywords || ''}`, words))
       .map((it) => ({ id: it.id, label: it.label, on: it.on, pin: { kind: 'layer', id: it.id, label: it.label, icon: '◧' } })));
     add('tool', actions.tools().filter((t) => textMatches(`${t.label} ${t.keywords || ''} tool`, words))
-      .map((t) => ({ id: t.id, label: t.label, icon: t.icon, on: t.on, pin: { kind: 'tool', id: t.id, label: t.label, icon: t.icon } })));
+      .map((t) => ({ id: t.id, label: t.label, sub: `In ${t.where}`, icon: t.icon, on: t.on, pin: t.pin && { kind: 'tool', id: t.id, label: t.label, icon: t.icon } })));
     add('view', [
       ...actions.saved().filter((v) => textMatches(`${v.name} view saved my`, words))
         .map((v) => ({ id: v.id, kind: 'view', label: v.name, sub: 'My view', icon: '★', on: actions.viewOn?.('view', v.id), pin: { kind: 'view', id: v.id, label: v.name, icon: '★' } })),

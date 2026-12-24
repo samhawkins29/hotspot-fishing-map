@@ -1,4 +1,4 @@
-// Fish to target now (Tools > Fish to target now): every fish in reach of one inlet, best trip first,
+// Fish to target now (Plan > Fish to target now): every fish in reach of one inlet, best trip first,
 // using the same scores as the hot spot map. Works offline (all data is already on the device).
 //
 // initFishRank({ map, hotspots, ready, keep(id, region, inState), stale(), imageLine(), onShow(pick) }) -> { open(), close() }
@@ -84,7 +84,7 @@ export function initFishRank({ map, hotspots, ready, keep, stale = () => 0, imag
       <div class="rp-fishes" role="group" aria-label="Kind of fish">${KINDS.map(([id, l]) => `<button type="button" class="rp-fish${kind === id ? ' on' : ''}" data-kind="${id}" aria-pressed="${kind === id}">${esc(l)}</button>`).join('')}</div>
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
       <help-note class="small muted rp-foot">Tap a fish to see its spot. The score is how well the water suits the fish, not a promise of a bite. The trip numbers are from NOAA dockside interviews, 2015 to 2025: private and charter boats in this part of Florida at this time of year that said they were after that fish, counting fish let go. Numbers settle only close calls (scores within 3 points). No number means too few trips to say. Runs are rough distances by water.</help-note>
-      <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Tools &gt; Today. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
+      <p class="small muted">${img ? `${esc(img)} ` : ''}Scores leave out wind and seas: check Plan &gt; Today. Confirm seasons and limits in the FWC Fish Rules app or with FWC and NOAA. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = scroll;
   }
 

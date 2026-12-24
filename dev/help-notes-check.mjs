@@ -62,10 +62,10 @@ async function run(name, opts) {
   const noHelp = await page.evaluate(() => [...document.querySelectorAll('.sp-section:not([data-sid="fish"]) .sp-item')].filter((e) => !e.querySelector('.sp-hint')).map((e) => e.dataset.id));
   ok(!noHelp.length, `${name}: every map layer has a note ${noHelp}`);
   await page.click('#btn-layers');
-  await page.click('#btn-tools');
-  ok(await vis(page, '#tm-today .hn-text'), `${name}: Tools rows show their note`);
+  await page.click('#btn-plan');
+  ok(await vis(page, '#tm-today .hn-text'), `${name}: Plan rows show their note`);
   await shot('tools-on');
-  await page.click('#btn-tools');
+  await page.click('#btn-plan');
 
   await flip();
   ok(await page.getAttribute('#btn-notes', 'aria-pressed') === 'false', `${name}: Settings > Helpful notes turns off`);
@@ -73,17 +73,17 @@ async function run(name, opts) {
   await shot('settings-off');
   await page.click('#btn-settings');
 
-  await page.click('#btn-tools');
-  ok(!(await vis(page, '#tm-today .hn-text')) && await vis(page, '#tm-today .hn-btn'), `${name}: Tools rows keep only the "!"`);
+  await page.click('#btn-plan');
+  ok(!(await vis(page, '#tm-today .hn-text')) && await vis(page, '#tm-today .hn-btn'), `${name}: Plan rows keep only the "!"`);
   await page.click('#tm-today .hn-btn');
-  ok(await vis(page, '#tm-today .hn-text') && await vis(page, '#tools-menu'), `${name}: tapping "!" shows the note and does not press the row`);
+  ok(await vis(page, '#tm-today .hn-text') && await vis(page, '#plan-menu'), `${name}: tapping "!" shows the note and does not press the row`);
   await shot('tools-off');
   await page.click('#tm-today .hn-btn');
   ok(!(await vis(page, '#tm-today .hn-text')), `${name}: tapping again folds it`);
   await page.locator('#tm-guides .hn-btn').focus();
   await page.keyboard.press('Enter');
-  ok(await vis(page, '#tm-guides .hn-text') && await vis(page, '#tools-menu'), `${name}: the "!" works from a keyboard`);
-  await page.click('#btn-tools');
+  ok(await vis(page, '#tm-guides .hn-text') && await vis(page, '#plan-menu'), `${name}: the "!" works from a keyboard`);
+  await page.click('#btn-plan');
 
   await page.click('#btn-layers');
   ok(!(await page.locator('.sp-hint:not(.sp-alert)').count()), `${name}: layer notes are hidden`);
@@ -95,7 +95,7 @@ async function run(name, opts) {
   await shot('layers-off');
   await page.click('#btn-layers');
 
-  await page.click('#btn-tools'); await page.click('#tm-guides');
+  await page.click('#btn-plan'); await page.click('#tm-guides');
   await page.waitForSelector('.gd-cards b');
   const off = await page.evaluate(() => {
     const n = document.querySelector('.sheet:has(.gd-cards) h3 + help-note'), mid = (e) => { const r = e.getBoundingClientRect(); return r.y + r.height / 2; };
@@ -117,7 +117,7 @@ async function run(name, opts) {
   if (await again.isVisible().catch(() => false)) await again.click();
   await flip();
   await page.click('#btn-settings');
-  await page.click('#btn-tools');
+  await page.click('#btn-plan');
   ok(await vis(page, '#tm-today .hn-text') && !(await vis(page, '#tm-today .hn-btn')), `${name}: turning it back on brings the notes back`);
   ok(!errors.length, `${name}: no page errors ${errors.slice(0, 2)}`);
   await ctx.close();

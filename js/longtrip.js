@@ -1,4 +1,4 @@
-// Long trip (Tools > Long trip): fuel to plan for there and back, what to carry, weather, permits and entry papers for
+// Long trip (Plan > Long trip): fuel to plan for there and back, what to carry, weather, permits and entry papers for
 // the Dry Tortugas, the Bahamas and other long runs. The same card shows in Trip prep's day plan when the day is a long one.
 // Words, sources and grades: data/long-trip.json. Fuel: js/longtrip-engine.js. Docs: docs/LONG-TRIPS.md.
 //
