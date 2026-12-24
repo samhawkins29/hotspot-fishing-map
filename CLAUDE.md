@@ -66,7 +66,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
 | [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
 | [docs/LONG-TRIPS.md](docs/LONG-TRIPS.md) | Long trip page (Dry Tortugas, Bahamas): how the fuel figure is worked out, sources, what to re-read and when |
-| [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md) | Today card (NWS marine forecast, go / no-go guide), Go To, man overboard, anchor alarm, share by link, first-run tips |
+| [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md) | Today card (NWS marine forecast, go / no-go guide), Go To, man overboard, anchor alarm, My spots, share by link, first-run tips |
 | [docs/TIDES.md](docs/TIDES.md) | Tides and solunar table: NOAA tide times, how solunar times are worked out, how weak the evidence is |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
 | [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
@@ -90,7 +90,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, terms, privacy policy, PWA manifest, service worker
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
 js/        app.js (map, layers, tap-to-read), map-ready.js (add layers without waiting for the NOAA chart), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
-           inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
+           inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js + spots.js (My spots: saved places, typed coordinates), measure.js,
            cobia-run.js, relief.js (shaded relief of the bottom), views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), close-calls.js (within 3 points the shorter run goes first), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), longtrip.js + longtrip-engine.js (Tools > Long trip: fuel, gear and permits for the Tortugas and Bahamas), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Tools > Tides and solunar)
@@ -137,6 +137,7 @@ node dev/gaps-check.mjs                          # cloud gaps layer, water temp 
 node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)
 node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)
 node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
+node dev/spots-check.mjs                         # My spots: typed coordinates, save, edit, delete, GPX, search (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)
 python3 dev/data-clock-check.py                  # data clock rounds (if tools/data_clock.py changed)
