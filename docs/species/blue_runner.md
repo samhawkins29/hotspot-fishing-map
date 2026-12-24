@@ -26,7 +26,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- May. BIGBEND: Best in May: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. KEYS: Best in Nov: anglers caught them on 15% of boat trips past 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 19% of boat trips past 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-May, Sep-Oct. SW: Best in Apr-May and Sep-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS Dec-Oct; SW Jun-Aug, Nov-Mar; BIGBEND Jun-Apr; PAN Nov-Aug.
 
 ### Spawning
 
@@ -69,7 +73,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SE: Fish past 3 miles: kept ones averaged 13.7 inches to the fork there, against 10 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish inside 10 miles: kept ones averaged 11.7 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

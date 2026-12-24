@@ -36,11 +36,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. NE: A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) B; [Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Sep. NE: Still prime, a captain says. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Jun-Jul. PAN: A captain says they come through now. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
+- Sep. ECF: Best in Sep: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Sep. KEYS: Best in May and Sep: anglers caught them on 12% of boat trips inside 10 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, May-Aug. SW: Tarpon stack in passes and along beaches. ([See Ya Dude](https://www.youtube.com/watch?v=OsEtXUfAqDY) C)
-- **Still missing:** NE Oct-Jun; ECF all year; SE Apr-Dec; KEYS Jun-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Oct-Jun; ECF Oct-Aug; SE Apr-Dec; KEYS Jun-Aug, Oct-Dec; SW Aug, Oct-Mar; BIGBEND all year; PAN Aug-May.
 
 ### Spawning
 

@@ -27,7 +27,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Aug-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE all year; ECF Nov-Jul; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- May, Jul-Sep. NE: Best in May and Jul-Sep: anglers caught them on 7% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. PAN: Best in May-Sep: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb. SE: Best in Feb: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. SW: Best in Nov: anglers caught them on 16% of trips in bays and rivers, against 12% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jun, Oct-Apr; ECF Nov-Jul; SE Mar-Jan; KEYS all year; SW Dec-Oct; BIGBEND all year; PAN Oct-Apr.
 
 ### Spawning
 

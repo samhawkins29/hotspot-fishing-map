@@ -39,11 +39,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jul-Aug. ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Jul. SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jul-Aug. PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Aug-Sep. KEYS: Best in Aug-Sep: anglers caught them on 14% of boat trips past 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
-- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Aug, Oct-Nov; SW Aug, Nov-May; BIGBEND all year; PAN Sep-Jun.
+- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Jul, Oct-Nov; SW Aug, Nov-May; BIGBEND all year; PAN Sep-Jun.
 
 ### Spawning
 

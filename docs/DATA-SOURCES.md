@@ -119,7 +119,7 @@ zero trust and are graded by `tools/grade_tips.py` into `data/tip-grades.json`. 
 - NCEI Coastal Relief Model THREDDS (`www.ngdc.noaa.gov`, `www.ncei.noaa.gov`) times out; the chart-sounding correction
   stands in for it. Rebuild with CRM when it answers (adds St Johns, ICW and lagoon depths).
 - AWOIS wreck names/history: service stopped, no working download found.
-- MRIP catch query tool: blocked from the build environment.
+- NOAA angler survey (MRIP) interviews: open since 2026-12-24 at `apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/` (public domain, no key). Built by `tools/angler_survey_2026_12/build.py`; used for text on the fish cards, not scored. The query tool itself was not used.
 - `geodata.myfwc.com` and `www.arcgis.com`: blocked from the build environment; use `gis.myfwc.com` services.
 - CoastWatch drops datasets intermittently; the job tries alternates and keeps the last good copy.
 - Dec 18-21 2026: `coastwatch.noaa.gov/erddap` was up but listed **no datasets** (every ID 404). The STAR THREDDS

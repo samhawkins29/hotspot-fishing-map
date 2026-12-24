@@ -9,7 +9,7 @@
 
 ## Format
 
-`why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. As of Dec 24, 2026 the biggest gaps are `bigger` (80 of 105 fish), `when` (78), `catch` (63), `why` (57) and `temp` (55).
+`why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. See [species/GAPS.md](species/GAPS.md) for what is still missing.
 Size by depth comes from survey traps (`tools/trap_sizes_2026_12/build.py`) off northeast and east-central Florida, and from diver counts (`divers.py`, same folder) in the Keys and southeast Florida. Divers work in summer daylight down to about 100 ft and guess each length, so those lines compare depths; they don't say what you will catch. `year` lines from diver counts name the smallest fish counted.
 
 Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
@@ -52,3 +52,15 @@ pigfish, hardhead catfish. **Disagree, and not changed yet:**
 
 Two million other catch records (OBIS) were read and left out: nearly all are summer reef dives in the Keys, so they show where
 and when people dive, not what the fish wants.
+
+## Angler survey
+
+`tools/angler_survey_2026_12/` reads NOAA's dockside interviews (MRIP) in Florida, 2015-2025: about 247,000 angler trips after dropping rows NOAA filled in from other years.
+`build.py` works out how often each fish was caught by month, area and water, and how long the kept ones were. `apply.py` puts what holds up on the cards.
+
+- **Months:** a month is "best" when it beats the year's average beyond chance and the yearly pattern shows up in odd and even years separately. These are plain shares of interviews, kept and released fish together, not NOAA's weighted catch estimates.
+- **No months for fish with closed seasons** (gag, other groupers, red snapper, triggerfish, amberjack, hogfish, snook, flounder): the calendar of open days would show, not the fish.
+- **Sizes** are kept fish only, so size limits push them up, and limits can differ between state and federal water. Read them as "farther out is bigger", not as what you will catch.
+- **Water:** NOAA splits the ocean at 3 miles on the Atlantic side and 10 miles on the Gulf side and in the Keys.
+- **Check on our seasons:** for 75 fish and area pairs with enough catches and a season that varies, the app's months and the survey's months agree (middle rank match 0.72, 1 is perfect).
+  They disagree for white grunt, sand perch and knobbed porgy in the southwest, bluefish in the Panhandle, and blue runner in the Keys. The app's high fall season for kingfish off Jacksonville (Sep-Nov) and flat year for hogfish in the southwest and cero in the Keys don't show up either. No setting was changed.

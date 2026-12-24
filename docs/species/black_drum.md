@@ -35,6 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr. NE: A captain fishes the river channel ledge. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/may-1-weekend-fishing-report) C)
 - Oct. SW: A captain catches 20-40 lb fish on cut crab. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Sep-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Nov-Dec. NE: Best in Nov-Dec: anglers caught them on 10% of trips in bays and rivers, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - **Still missing:** NE Jul-Oct; ECF Apr-Aug, Dec; SE Apr-Oct, Dec; KEYS Apr-Oct, Dec; SW Apr-Sep, Dec; BIGBEND Apr-Oct, Dec; PAN Apr-Oct.
 
 ### Spawning

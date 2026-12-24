@@ -44,6 +44,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. SE: A captain says fish of 5-50 lb are common, and they like goggle-eyes. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Jun. PAN: A captain trolls cigar minnows around offshore structure. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Oct. PAN: A captain keeps a bait out for them while bottom fishing. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Jan-Feb. KEYS: Best in Jan-Feb: anglers caught them on 11% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Jul. NE: Best in May-Jul: anglers caught them on 13% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. PAN: Best in May-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
@@ -54,7 +57,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
 - Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
 - Tip, May-Jun, Dec-Jan. ECF: Peak early summer and winter; slower late July-August. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
-- **Still missing:** NE Oct-May; ECF Apr-May, Sep-Dec; SE Apr-May, Sep-Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Mar; BIGBEND all year; PAN Jul-Sep, Nov-May.
+- **Still missing:** NE Oct-Apr; ECF Apr-May, Sep-Dec; SE Apr-May, Sep-Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Mar; BIGBEND all year; PAN Nov-Apr.
 
 ### Spawning
 
@@ -124,6 +127,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun-Aug. ECF: In summer the big females move in close to the beach to spawn, in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
 - Mar-May. SE: Add only 6-8 in of light wire when you are after big spring kings. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- NE: Fish inside 3 miles: kept ones averaged 35.8 inches to the fork there, against 31.3 inches past 3 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

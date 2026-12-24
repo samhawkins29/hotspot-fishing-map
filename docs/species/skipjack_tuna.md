@@ -28,7 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Nov-Dec. SW: Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; PAN all year.
+- Aug-Sep. KEYS: Best in Aug-Sep: anglers caught them on 4% of boat trips past 10 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS Oct-Jul; PAN all year.
 
 ### Spawning
 

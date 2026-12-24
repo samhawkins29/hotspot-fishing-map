@@ -42,6 +42,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. KEYS: East-coast fish arrive. ([Perkinson 2018](https://sedarweb.org/documents/s58rd22-determining-the-stock-boundary-between-south-atlantic-and-gulf-of-mexico-managed-stocks-of-cobia-rachycentron-canadum-through-the-use-of-telemetry-and-population-genetics) A)
 - Nov-Dec. SW: A captain sees them on nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Apr-Sep. SW, BIGBEND, PAN: Most tagged Gulf fish were caught again now, with the peak in April. ([Perkinson 2019](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/Perkinson.pdf) A)
+- Apr-Jun. BIGBEND: Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. ECF: Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
@@ -52,7 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. NE: Jig cobia on deeper wrecks from early December. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
 - Tip, Sep-Nov. SW: In fall big snook and redfish work the offshore mullet run; permit show up, then cobia nearshore, and sharks are good in the 10,000 Islands at the same time. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
+- **Still missing:** NE Mar, Jun-Oct; ECF Sep-Oct, Dec; SE Jun-Feb; KEYS Jun-Oct; SW Jan-Mar, Oct; BIGBEND Oct-Mar; PAN Oct-Mar.
 
 ### Spawning
 

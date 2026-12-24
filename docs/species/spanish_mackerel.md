@@ -31,7 +31,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Jan. KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Jun-Aug. PAN, BIGBEND: Summer grounds along the northern Gulf coast. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
 - May-Sep. SW, BIGBEND, PAN: Spawning season on the shallow shelf, in water above 77°F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
-- **Still missing:** NE all year; ECF all year; SE Mar-Nov; KEYS Mar-Oct; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+- Apr, Oct-Nov. BIGBEND: Best in Apr and Oct-Nov: anglers caught them on 6% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb, Dec. ECF: Best in Feb and Dec: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov-Jan. KEYS: Best in Nov-Jan: anglers caught them on 11% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr, Aug-Sep. PAN: Best in Apr and Aug-Sep: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct, Dec-Jan. SE: Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Nov. SW: Best in Sep-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Dec-Apr; BIGBEND Dec-Mar; PAN Oct-Mar.
 
 ### Spawning
 
@@ -78,7 +84,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: Fish past 10 miles: kept ones averaged 17.5 inches to the fork there, against 14.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish inside 10 miles: kept ones averaged 18 inches to the fork there, against 16.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

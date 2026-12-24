@@ -29,7 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-May. SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
 - May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+- Dec-Feb. SW: Best in Dec-Feb: anglers caught them on 47% of boat trips past 10 miles, against 31% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW Mar, Jun-Nov; BIGBEND Jun-Mar; PAN Jun-Mar.
 
 ### Spawning
 
@@ -74,6 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Go deeper: divers saw fish of 7.9 in on average in 60-100 ft, against 5.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 8.1 in on average in 60-100 ft, against 5.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- SE: Fish inside 3 miles: kept ones averaged 9.6 inches to the fork there, against 8.6 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

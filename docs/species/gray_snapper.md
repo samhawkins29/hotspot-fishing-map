@@ -38,9 +38,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - May, Sep-Nov. KEYS: On reefs at every depth: survey divers saw one of 11 in or more on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Aug-Sep. ECF: Best in Aug-Sep: anglers caught them on 28% of trips in bays and rivers, against 17% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul-Oct. NE: Best in Jul-Oct: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jul-Sep. SW: Best in Jul-Sep: anglers caught them on 27% of trips in bays and rivers, against 15% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
-- **Still missing:** NE Sep-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Sep-May; BIGBEND Oct-May; PAN Sep-May.
+- **Still missing:** NE Nov-May; ECF Oct-May; SE Sep-May; KEYS Feb-Apr; SW Oct-May; BIGBEND Oct-May; PAN Nov-May.
 
 ### Spawning
 
@@ -91,6 +95,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - ECF: Fish the June to August spawn. Off Daytona, grown ones still top 10 lb. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
 - NE: Big ones show in June and July. In December and January, look around 130 ft. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B; [Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
 - KEYS: Go deeper: divers saw fish of 10 in on average in 30-45 ft, against 8.2 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- BIGBEND: Fish past 10 miles: kept ones averaged 14.7 inches to the fork there, against 10.8 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- ECF: Fish past 3 miles: kept ones averaged 17.3 inches to the fork there, against 10.8 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- KEYS: Fish past 10 miles: kept ones averaged 13.6 inches to the fork there, against 12.2 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- NE: Fish past 3 miles: kept ones averaged 19.8 inches to the fork there, against 10.5 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- PAN: Fish past 10 miles: kept ones averaged 17.8 inches to the fork there, against 10.9 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SE: Fish past 3 miles: kept ones averaged 13.1 inches to the fork there, against 11.3 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish past 10 miles: kept ones averaged 14.8 inches to the fork there, against 11.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

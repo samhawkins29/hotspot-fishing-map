@@ -26,7 +26,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- **Still missing:** SE all year; KEYS Feb-Oct.
+- Dec-Jan. KEYS: Best in Dec-Jan: anglers caught them on 8% of boat trips past 10 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. SE: Best in Nov: anglers caught them on 2% of boat trips inside 3 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** SE Dec-Oct; KEYS Feb-Oct.
 
 ### Spawning
 

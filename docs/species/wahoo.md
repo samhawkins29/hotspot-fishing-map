@@ -44,6 +44,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug. NE, ECF: Longline boats far offshore had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - May-Aug. SE, KEYS: Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Aug. SW, PAN: Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jun, Oct. PAN: Best in Jun and Oct: anglers caught them on 2% of boat trips past 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
 - Tip, SE: Troll 100-350 ft, zigzag over ~200 ft wrecks. ([Bar Jacks](https://www.youtube.com/watch?v=6gG3cg62aFo) C)
@@ -52,7 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec. NE: December: wahoo on the Ledge on good days. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) A)
 - Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
-- **Still missing:** NE Sep; ECF Sep-May; SE Mar-Apr; KEYS Mar-Apr, Sep-Oct; SW Sep-May; PAN Sep-Apr.
+- **Still missing:** NE Sep; ECF Sep-May; SE Mar-Apr; KEYS Mar-Apr, Sep-Oct; SW Sep-May; PAN Sep, Nov-Apr.
 
 ### Spawning
 

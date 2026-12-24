@@ -41,6 +41,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Jun. NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - May-Jun. SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Jul. SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Apr-May. ECF: Best in Apr-May: anglers caught them on 15% of boat trips past 3 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Aug. KEYS: Best in May-Aug: anglers caught them on 35% of boat trips past 10 miles, against 11% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Jul, Sep. PAN: Best in Jun-Jul and Sep: anglers caught them on 3% of boat trips past 10 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. SE: Best in May-Oct: anglers caught them on 28% of boat trips past 3 miles, against 12% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Aug. SW: Best in Jun-Aug: anglers caught them on 1% of boat trips past 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
@@ -50,7 +55,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
 - Tip, KEYS: Yesterday's spot means little for dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Aug-Apr; KEYS Feb-Mar, Nov-Dec; SW Aug, Nov-May; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Nov-Apr; KEYS Feb-Mar, Nov-Dec; SW Nov-May; BIGBEND all year; PAN Aug, Oct-May.
 
 ### Spawning
 

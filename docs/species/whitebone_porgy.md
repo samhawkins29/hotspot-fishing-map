@@ -27,7 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-Aug. NE, ECF: Spawning season, probably peaking in May. ([Waltz 1982](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1982/804/waltz.pdf) A)
-- **Still missing:** NE Sep-Mar; ECF Sep-Mar; SE all year; SW all year; BIGBEND all year; PAN all year.
+- Mar. PAN: Best in Mar: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Sep-Mar; ECF Sep-Mar; SE all year; SW all year; BIGBEND all year; PAN Apr-Feb.
 
 ### Spawning
 

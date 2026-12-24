@@ -27,7 +27,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Dec-Mar. SE, KEYS: Spawning season, with the peak in March. ([Burton 2017](https://doi.org/10.7717/peerj.3774) A)
 - May-Nov. SE, KEYS: A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** NE all year; ECF all year; SE Apr; KEYS Apr; SW all year; BIGBEND all year.
+- Jan-Feb. KEYS: Best in Jan-Feb: anglers caught them on 4% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb. SW: Best in Feb: anglers caught them on 4% of boat trips past 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE Apr; KEYS Apr; SW Mar-Jan; BIGBEND all year.
 
 ### Spawning
 

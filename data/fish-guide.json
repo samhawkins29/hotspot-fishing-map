@@ -276,7 +276,8 @@
       ],
       "bigger": [
         {"text": "Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps.", "src": ["serfs"], "regions": ["NE"]},
-        {"text": "Offer squid or small fish. They made up most of what fish over 6 in had eaten, off South Carolina and Georgia.", "src": ["sedberry1993"]}
+        {"text": "Offer squid or small fish. They made up most of what fish over 6 in had eaten, off South Carolina and Georgia.", "src": ["sedberry1993"]},
+        {"regions": ["PAN"], "text": "Fish past 10 miles: kept ones averaged 11.4 inches to the fork there, against 10.4 inches inside 10 miles.", "src": ["mrip"]}
       ],
       "why": [
         {"regions": ["NE"], "text": "Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft.", "src": ["serfs"]}
@@ -311,7 +312,11 @@
         {"months": [12, 1], "regions": ["KEYS"], "text": "A captain finds many in the shallow backcountry.", "src": ["tip:joel_brandenburg_winter_mangrove_backcountry"]},
         {"months": [9], "regions": ["BIGBEND"], "text": "A captain finds them in 30-40 ft.", "src": ["tip:william_toney_mangrove_snapper_30_40"]},
         {"months": [5, 9, 10, 11], "regions": ["KEYS"], "text": "On reefs at every depth: survey divers saw one of 11 in or more on 15-23% of dives.", "src": ["ncrmp"]},
-        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [8, 9], "regions": ["ECF"], "text": "Best in Aug-Sep: anglers caught them on 28% of trips in bays and rivers, against 17% the rest of the year.", "src": ["mrip"]},
+        {"months": [7, 8, 9, 10], "regions": ["NE"], "text": "Best in Jul-Oct: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [8, 9, 10], "regions": ["PAN"], "text": "Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [7, 8, 9], "regions": ["SW"], "text": "Best in Jul-Sep: anglers caught them on 27% of trips in bays and rivers, against 15% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"regions": ["NE"], "text": "Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide.", "src": ["tip:bump_shrimp_flip"]},
@@ -325,7 +330,14 @@
       "bigger": [
         {"regions": ["ECF"], "text": "Fish the June to August spawn. Off Daytona, grown ones still top 10 lb.", "src": ["tip:john_ellis_big_mangroves", "tip:genoun_mango_summer"]},
         {"regions": ["NE"], "text": "Big ones show in June and July. In December and January, look around 130 ft.", "src": ["tip:jimmy_laidler_summer_bottom_calendar", "tip:josfc_robert_vermillion_winter_130ft_bottom"]},
-        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 10 in on average in 30-45 ft, against 8.2 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 10 in on average in 30-45 ft, against 8.2 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["BIGBEND"], "text": "Fish past 10 miles: kept ones averaged 14.7 inches to the fork there, against 10.8 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["ECF"], "text": "Fish past 3 miles: kept ones averaged 17.3 inches to the fork there, against 10.8 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["KEYS"], "text": "Fish past 10 miles: kept ones averaged 13.6 inches to the fork there, against 12.2 inches inside 10 miles.", "src": ["mrip"]},
+        {"regions": ["NE"], "text": "Fish past 3 miles: kept ones averaged 19.8 inches to the fork there, against 10.5 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["PAN"], "text": "Fish past 10 miles: kept ones averaged 17.8 inches to the fork there, against 10.9 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["SE"], "text": "Fish past 3 miles: kept ones averaged 13.1 inches to the fork there, against 11.3 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["SW"], "text": "Fish past 10 miles: kept ones averaged 14.8 inches to the fork there, against 11.2 inches in bays and rivers.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -358,7 +370,9 @@
       ],
       "bigger": [
         {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 17.6 in on average in 60-100 ft, against 14.3 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
-        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 12.4 in on average in 60-100 ft, against 10.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 12.4 in on average in 60-100 ft, against 10.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["KEYS"], "text": "Fish past 10 miles: kept ones averaged 21.1 inches to the fork there, against 18.7 inches inside 10 miles.", "src": ["mrip"]},
+        {"regions": ["SE"], "text": "Fish past 3 miles: kept ones averaged 18.4 inches to the fork there, against 15.4 inches in bays and rivers.", "src": ["mrip"]}
       ],
       "why": [
         {"regions": ["KEYS"], "text": "More common on deeper reef: divers saw one of any size on 15% of dives in 0-15 ft and 43% in 60-100 ft.", "src": ["ncrmp"]}
@@ -382,7 +396,8 @@
         {"months": [12], "regions": ["KEYS"], "text": "A captain finds them on reefs and wrecks from 20 to 100 ft.", "src": ["tip:joel_brandenburg_december_yellowtail_depth"]},
         {"months": [10], "regions": ["KEYS"], "text": "A captain also fishes the Hawk Channel patch reefs, about 15-35 ft.", "src": ["tip:jamie_connell_hawk_channel_patches"]},
         {"months": [5, 6, 7, 8, 9, 11], "regions": ["KEYS"], "text": "Survey divers saw one of 10 in or more on more than half of dives past 40 ft and 26% inside 20 ft.", "src": ["ncrmp"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 10 in or more on 8-17% of dives.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw one of 10 in or more on 8-17% of dives.", "src": ["ncrmp"]},
+        {"months": [9, 10], "regions": ["SE"], "text": "Best in Sep-Oct: anglers caught them on 16% of boat trips inside 3 miles, against 9% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"regions": ["KEYS"], "text": "Anchor up-current, chum a while first, then let an unweighted bait drift back at the speed of the chum.", "src": ["tip:jamie_connell_yellowtail_chum_first", "tip:joel_brandenburg_yellowtail_flatline_current_speed"]},
@@ -393,7 +408,8 @@
       ],
       "bigger": [
         {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 8.2 in on average in 60-100 ft, against 6.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
-        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.9 in on average in 60-100 ft, against 5.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["SW"], "text": "Fish past 10 miles: kept ones averaged 12.4 inches to the fork there, against 11.2 inches inside 10 miles.", "src": ["mrip"]}
       ],
       "why": [
         {"regions": ["SE"], "text": "Most common on the shallower reef: divers saw one of any size on 59% of dives in 15-30 ft and 18% in 60-100 ft.", "src": ["ncrmp"]},
@@ -423,7 +439,10 @@
       ],
       "bigger": [
         {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
-        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["ECF"], "text": "Fish past 3 miles: kept ones averaged 11.1 inches to the fork there, against 8.7 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["KEYS"], "text": "Fish past 10 miles: kept ones averaged 10.6 inches to the fork there, against 9.6 inches inside 10 miles.", "src": ["mrip"]},
+        {"regions": ["SW"], "text": "Fish past 10 miles: kept ones averaged 10.7 inches to the fork there, against 8.7 inches in bays and rivers.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge.", "src": ["tip:joel_brandenburg_atlantic_mound_ledges"]}
@@ -479,7 +498,8 @@
       ],
       "year": [
         {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Survey traps only caught them at about 130-200 ft.", "src": ["serfs"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw them most at 60-80 ft, on 7% of dives.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Survey divers saw them most at 60-80 ft, on 7% of dives.", "src": ["ncrmp"]},
+        {"months": [8, 9, 10], "regions": ["SE"], "text": "Best in Aug-Oct: anglers caught them on 7% of boat trips past 3 miles, against 2% the rest of the year.", "src": ["mrip"]}
       ],
       "why": [
         {"regions": ["NE"], "text": "On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb.", "src": ["serfs"]}
@@ -489,6 +509,9 @@
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+      ],
+      "bigger": [
+        {"regions": ["PAN"], "text": "Fish past 10 miles: kept ones averaged 16.5 inches to the fork there, against 14.7 inches inside 10 miles.", "src": ["mrip"]}
       ]
     },
     "hogfish": {
@@ -589,7 +612,8 @@
       ],
       "year": [
         {"months": [11, 12, 1, 2], "regions": ["NE", "ECF"], "text": "Peak spawning on outer live bottom, about 85-190 ft.", "src": ["sedberry2006"]},
-        {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Past 130 ft. Survey traps caught none inside 110 ft and 1 set in 5 at 160-200 ft.", "src": ["serfs"]}
+        {"months": [4, 5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Past 130 ft. Survey traps caught none inside 110 ft and 1 set in 5 at 160-200 ft.", "src": ["serfs"]},
+        {"months": [2], "regions": ["PAN"], "text": "Best in Feb: anglers caught them on 26% of boat trips past 10 miles, against 13% the rest of the year.", "src": ["mrip"]}
       ],
       "why": [
         {"regions": ["NE"], "text": "A deep-shelf fish: survey traps caught them on 47% of sets in 200-400 ft, 21% in 120-200 ft and almost never inside 120 ft.", "src": ["serfs"]}
@@ -782,11 +806,13 @@
       "year": [
         {"months": [4, 5], "regions": ["SW", "BIGBEND", "PAN"], "text": "Peak spawning on reefs in 33-82 ft, strongest at the full moon.", "src": ["stallings2016"]},
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["KEYS"], "text": "Nearly everywhere: survey divers saw them on 74-88% of dives.", "src": ["ncrmp"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft.", "src": ["ncrmp"]},
+        {"months": [1, 2, 12], "regions": ["SW"], "text": "Best in Dec-Feb: anglers caught them on 47% of boat trips past 10 miles, against 31% the rest of the year.", "src": ["mrip"]}
       ],
       "bigger": [
         {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 7.9 in on average in 60-100 ft, against 5.9 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
-        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.1 in on average in 60-100 ft, against 5.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["SE"], "text": "Go deeper: divers saw fish of 8.1 in on average in 60-100 ft, against 5.5 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["SE"], "text": "Fish inside 3 miles: kept ones averaged 9.6 inches to the fork there, against 8.6 inches in bays and rivers.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Jumbo shrimp on a jig, worked slowly on the bottom, with chum drifting onto the ledge.", "src": ["tip:joel_brandenburg_atlantic_mound_ledges"]}
@@ -865,7 +891,9 @@
       ],
       "year": [
         {"months": [12, 1, 2, 3], "regions": ["SE", "KEYS"], "text": "Spawning season, with the peak in March.", "src": ["burton2017"]},
-        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE", "KEYS"], "text": "A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft.", "src": ["ncrmp"]}
+        {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE", "KEYS"], "text": "A few on deeper reef: survey divers saw them on 5-6% of dives past 80 ft.", "src": ["ncrmp"]},
+        {"months": [1, 2], "regions": ["KEYS"], "text": "Best in Jan-Feb: anglers caught them on 4% of boat trips inside 10 miles, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [2], "regions": ["SW"], "text": "Best in Feb: anglers caught them on 4% of boat trips past 10 miles, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -879,7 +907,8 @@
         {"text": "Hard bottom near the coast.", "src": ["fwc_knobbedporgy"]}
       ],
       "year": [
-        {"months": [4, 5], "regions": ["NE", "ECF"], "text": "Peak spawning, about 150-195 ft off the Carolinas and Georgia.", "src": ["sedberry2006"]}
+        {"months": [4, 5], "regions": ["NE", "ECF"], "text": "Peak spawning, about 150-195 ft off the Carolinas and Georgia.", "src": ["sedberry2006"]},
+        {"months": [1], "regions": ["SW"], "text": "Best in Jan: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -893,7 +922,8 @@
         {"text": "They move to warmer water offshore in winter. No exact temperature is given.", "src": ["waltz1982"]}
       ],
       "year": [
-        {"months": [4, 5, 6, 7, 8], "regions": ["NE", "ECF"], "text": "Spawning season, probably peaking in May.", "src": ["waltz1982"]}
+        {"months": [4, 5, 6, 7, 8], "regions": ["NE", "ECF"], "text": "Spawning season, probably peaking in May.", "src": ["waltz1982"]},
+        {"months": [3], "regions": ["PAN"], "text": "Best in Mar: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -919,10 +949,14 @@
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "Spawning, about 55-155 ft.", "src": ["sedberry2006"]},
-        {"months": [4], "regions": ["NE", "ECF"], "text": "Survey traps caught them most at 70-110 ft.", "src": ["serfs"]}
+        {"months": [4], "regions": ["NE", "ECF"], "text": "Survey traps caught them most at 70-110 ft.", "src": ["serfs"]},
+        {"months": [2], "regions": ["SW"], "text": "Best in Feb: anglers caught them on 22% of boat trips past 10 miles, against 9% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+      ],
+      "bigger": [
+        {"regions": ["SW"], "text": "Fish past 10 miles: kept ones averaged 9.4 inches to the fork there, against 7.9 inches in bays and rivers.", "src": ["mrip"]}
       ]
     },
     "bank_sea_bass": {
@@ -1010,7 +1044,8 @@
         {"months": [6, 7, 8], "regions": ["PAN"], "text": "Spawning season in the northern Gulf.", "src": ["brownpeterson2000"]},
         {"months": [6, 7, 8], "regions": ["NE", "ECF"], "text": "Longline boats far offshore had them on 11 to 17% of sets in these months, 2 to 9% the rest of the year. Those boats mostly set in 1,000 ft or deeper, well past the Ledge.", "src": ["noaa_longline_log"]},
         {"months": [5, 6, 7, 8], "regions": ["SE", "KEYS"], "text": "Offshore longline boats had them on 8 to 10% of sets in these months, 1 to 7% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [6, 7, 8], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [6, 7, 8], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 32 to 43% of sets in these months, 8 to 27% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [6, 10], "regions": ["PAN"], "text": "Best in Jun and Oct: anglers caught them on 2% of boat trips past 10 miles, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [1], "regions": ["NE"], "text": "Two ways: ballyhoo at about 7 knots, or big lures with heavy weights at 15 to 18 knots.", "src": ["tip:nefma_scott_stanley_wahoo_slow_vs_fast"]},
@@ -1055,7 +1090,10 @@
         {"months": [12, 1, 2, 3], "regions": ["SE"], "text": "Winter grounds. Tagged Gulf fish came as far north as Fort Pierce.", "src": ["sutherland1980"]},
         {"months": [6, 7, 8], "regions": ["SE"], "text": "A captain says fish of 5-50 lb are common, and they like goggle-eyes.", "src": ["tip:carl_torsen_yt_summer_kings_eat_goggle_eyes_off_the_kit"]},
         {"months": [6], "regions": ["PAN"], "text": "A captain trolls cigar minnows around offshore structure.", "src": ["tip:kevin_lanier_kings_troll_4mph_move"]},
-        {"months": [10], "regions": ["PAN"], "text": "A captain keeps a bait out for them while bottom fishing.", "src": ["tip:mark_hotza_snapper_50_or_100plus"]}
+        {"months": [10], "regions": ["PAN"], "text": "A captain keeps a bait out for them while bottom fishing.", "src": ["tip:mark_hotza_snapper_50_or_100plus"]},
+        {"months": [1, 2], "regions": ["KEYS"], "text": "Best in Jan-Feb: anglers caught them on 11% of boat trips past 10 miles, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7], "regions": ["NE"], "text": "Best in May-Jul: anglers caught them on 13% of boat trips past 3 miles, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8, 9, 10], "regions": ["PAN"], "text": "Best in May-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"regions": ["NE", "ECF"], "text": "Slow-troll live baits over wrecks and ledges, slow enough that they swim naturally. Net pogies by the beach, or jig up cigar minnows and sardines.", "src": ["tip:starling_kings_slow_troll", "tip:joe_palermo_kings_slow_troll"]},
@@ -1070,7 +1108,8 @@
       ],
       "bigger": [
         {"months": [6, 7, 8], "regions": ["ECF"], "text": "In summer the big females move in close to the beach to spawn, in about 10-45 ft.", "src": ["tip:joe_palermo_kings_structure_depth"]},
-        {"months": [3, 4, 5], "regions": ["SE"], "text": "Add only 6-8 in of light wire when you are after big spring kings.", "src": ["tip:mike_genoun_yt_for_big_kings_add_only_6_8_in_of_wire"]}
+        {"months": [3, 4, 5], "regions": ["SE"], "text": "Add only 6-8 in of light wire when you are after big spring kings.", "src": ["tip:mike_genoun_yt_for_big_kings_add_only_6_8_in_of_wire"]},
+        {"regions": ["NE"], "text": "Fish inside 3 miles: kept ones averaged 35.8 inches to the fork there, against 31.3 inches past 3 miles.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1102,7 +1141,12 @@
         {"months": [9, 10], "regions": ["SW"], "text": "A captain finds them at 140-160 ft.", "src": ["tip:ray_markham_offshore_depth_ladder"]},
         {"months": [4, 5, 6], "regions": ["NE", "ECF"], "text": "Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year.", "src": ["noaa_longline_log"]},
         {"months": [5, 6], "regions": ["SE", "KEYS"], "text": "Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [6, 7], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [6, 7], "regions": ["SW", "PAN"], "text": "Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [4, 5], "regions": ["ECF"], "text": "Best in Apr-May: anglers caught them on 15% of boat trips past 3 miles, against 7% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8], "regions": ["KEYS"], "text": "Best in May-Aug: anglers caught them on 35% of boat trips past 10 miles, against 11% the rest of the year.", "src": ["mrip"]},
+        {"months": [6, 7, 9], "regions": ["PAN"], "text": "Best in Jun-Jul and Sep: anglers caught them on 3% of boat trips past 10 miles, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8, 9, 10], "regions": ["SE"], "text": "Best in May-Oct: anglers caught them on 28% of boat trips past 3 miles, against 12% the rest of the year.", "src": ["mrip"]},
+        {"months": [6, 7, 8], "regions": ["SW"], "text": "Best in Jun-Aug: anglers caught them on 1% of boat trips past 10 miles, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [9, 10], "regions": ["ECF"], "text": "Small lures with small ballyhoo along weed lines in 250-300 ft.", "src": ["tip:chris_cameron_fall_mahi_weeds"]},
@@ -1187,7 +1231,8 @@
         {"months": [6, 7, 8], "regions": ["SE"], "text": "Longline boats off the coast had them on 44% of sets in these months, mostly in June.", "src": ["noaa_observer_log"]},
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Fish cruise close along the reef, some in less than 30 ft, when a hard current runs in about 120 ft.", "src": ["sf_keys_sails"]},
         {"months": [3, 4, 5], "regions": ["SW"], "text": "Longline boats offshore had them on 22% of sets in these months, against 3% in winter.", "src": ["noaa_observer_log"]},
-        {"months": [9, 10], "regions": ["PAN"], "text": "Fall run. A captain had steady sailfish from mid-September to mid-October.", "src": ["fs_out_panhandle"]}
+        {"months": [9, 10], "regions": ["PAN"], "text": "Fall run. A captain had steady sailfish from mid-September to mid-October.", "src": ["fs_out_panhandle"]},
+        {"months": [2, 11], "regions": ["KEYS"], "text": "Best in Feb and Nov: anglers caught them on 6% of boat trips past 10 miles, against 2% the rest of the year.", "src": ["mrip"]}
       ]
     },
     "blue_marlin": {
@@ -1377,7 +1422,8 @@
         {"months": [9, 10], "regions": ["SW"], "text": "A captain finds them at 140-160 ft.", "src": ["tip:ray_markham_offshore_depth_ladder"]},
         {"months": [7, 8], "regions": ["ECF"], "text": "Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year.", "src": ["noaa_longline_log"]},
         {"months": [6, 7], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year.", "src": ["noaa_longline_log"]},
-        {"months": [7, 8], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [7, 8], "regions": ["PAN"], "text": "Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [8, 9], "regions": ["KEYS"], "text": "Best in Aug-Sep: anglers caught them on 14% of boat trips past 10 miles, against 6% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [3, 4, 5, 6], "regions": ["ECF", "SE"], "text": "Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook.", "src": ["tip:tim_lewis_blackfin_live_chum"]},
@@ -1402,7 +1448,8 @@
         {"text": "Where warm and cold water meet, and around floating objects.", "src": ["iccat_skj"]}
       ],
       "year": [
-        {"months": [11, 12], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year.", "src": ["noaa_longline_log"]}
+        {"months": [11, 12], "regions": ["SW"], "text": "Longline boats far out in the Gulf had them on 11 to 14% of sets in these months, 2 to 8% the rest of the year.", "src": ["noaa_longline_log"]},
+        {"months": [8, 9], "regions": ["KEYS"], "text": "Best in Aug-Sep: anglers caught them on 4% of boat trips past 10 miles, against 1% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1472,7 +1519,13 @@
         {"months": [12, 1, 2], "regions": ["SE", "KEYS"], "text": "Winter grounds off south Florida.", "src": ["sutherland1980"]},
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
         {"months": [6, 7, 8], "regions": ["PAN", "BIGBEND"], "text": "Summer grounds along the northern Gulf coast.", "src": ["sutherland1980"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning season on the shallow shelf, in water above 77°F.", "src": ["gsmfc_spm"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning season on the shallow shelf, in water above 77°F.", "src": ["gsmfc_spm"]},
+        {"months": [4, 10, 11], "regions": ["BIGBEND"], "text": "Best in Apr and Oct-Nov: anglers caught them on 6% of boat trips inside 10 miles, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [2, 12], "regions": ["ECF"], "text": "Best in Feb and Dec: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [1, 11, 12], "regions": ["KEYS"], "text": "Best in Nov-Jan: anglers caught them on 11% of boat trips inside 10 miles, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [4, 8, 9], "regions": ["PAN"], "text": "Best in Apr and Aug-Sep: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [1, 10, 12], "regions": ["SE"], "text": "Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10, 11], "regions": ["SW"], "text": "Best in Sep-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [8, 9, 10], "regions": ["SW"], "text": "Troll a small spoon, about 3 in, on 40 lb line or a short light wire.", "src": ["tip:ray_markham_spanish_trolled_spoons"]},
@@ -1493,6 +1546,10 @@
       ],
       "why": [
         {"text": "It follows warm coastal water: north in summer, back to Florida in fall and winter.", "src": ["flmnh_spanish_mackerel"]}
+      ],
+      "bigger": [
+        {"regions": ["PAN"], "text": "Fish past 10 miles: kept ones averaged 17.5 inches to the fork there, against 14.7 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["SW"], "text": "Fish inside 10 miles: kept ones averaged 18 inches to the fork there, against 16.2 inches in bays and rivers.", "src": ["mrip"]}
       ]
     },
     "cero": {
@@ -1503,7 +1560,9 @@
         {"text": "Coral reefs, wrecks and ledges in 3-66 ft, from midwater to the top.", "src": ["flmnh_cero"]}
       ],
       "year": [
-        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "A captain finds them on Gulf-side hard bottom in 10-12 ft.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
+        {"months": [11, 12, 1], "regions": ["KEYS"], "text": "A captain finds them on Gulf-side hard bottom in 10-12 ft.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]},
+        {"months": [1, 12], "regions": ["KEYS"], "text": "Best in Dec-Jan: anglers caught them on 8% of boat trips past 10 miles, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [11], "regions": ["SE"], "text": "Best in Nov: anglers caught them on 2% of boat trips inside 3 miles, against 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [11, 12, 1], "regions": ["KEYS"], "text": "Anchor on hard bottom in 10-12 ft, chum hard and work a 1/4 oz jig tipped with shrimp through midwater.", "src": ["tip:joel_brandenburg_spanish_cero_gulf_hardbottom"]}
@@ -1537,7 +1596,9 @@
         {"months": [11], "regions": ["KEYS"], "text": "A captain anchors up-current of Gulf wrecks and chums.", "src": ["tip:jamie_connell_gulf_wreck_chum"]},
         {"months": [4, 5], "regions": ["KEYS"], "text": "East-coast fish arrive.", "src": ["perkinson2018"]},
         {"months": [11, 12], "regions": ["SW"], "text": "A captain sees them on nearshore reefs.", "src": ["tip:greg_stamper_cobia_ready_rod"]},
-        {"months": [4, 5, 6, 7, 8, 9], "regions": ["SW", "BIGBEND", "PAN"], "text": "Most tagged Gulf fish were caught again now, with the peak in April.", "src": ["perkinson2019"]}
+        {"months": [4, 5, 6, 7, 8, 9], "regions": ["SW", "BIGBEND", "PAN"], "text": "Most tagged Gulf fish were caught again now, with the peak in April.", "src": ["perkinson2019"]},
+        {"months": [4, 5, 6], "regions": ["BIGBEND"], "text": "Best in Apr-Jun: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [11], "regions": ["ECF"], "text": "Best in Nov: anglers caught them on 11% of boat trips past 3 miles, against 4% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [3, 4, 5], "regions": ["ECF"], "text": "Sight-cast. When a ray carries cobia, cast 10 to 20 yards ahead, across its nose, not over it.", "src": ["tip:glyn_austin_cobia_ray_cast"]},
@@ -1570,7 +1631,12 @@
       ],
       "year": [
         {"months": [1], "regions": ["NE"], "text": "The peak for young fish off northern Florida.", "src": ["stormer2018"]},
-        {"months": [12, 2, 3], "regions": ["NE"], "text": "Young fish winter off northern Florida. Only the fall-born group is left by March.", "src": ["stormer2018"]}
+        {"months": [12, 2, 3], "regions": ["NE"], "text": "Young fish winter off northern Florida. Only the fall-born group is left by March.", "src": ["stormer2018"]},
+        {"months": [1, 2, 3], "regions": ["ECF"], "text": "Best in Jan-Mar: anglers caught them on 5% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [12], "regions": ["KEYS"], "text": "Best in Dec: anglers caught them on 4% of boat trips inside 10 miles, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [3, 4], "regions": ["NE"], "text": "Best in Mar-Apr: anglers caught them on 12% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [8], "regions": ["PAN"], "text": "Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [12], "regions": ["SW"], "text": "Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1591,7 +1657,12 @@
       ],
       "year": [
         {"months": [3, 4, 5, 6, 7, 8], "regions": ["NE", "ECF", "SE"], "text": "Spawning season, offshore.", "src": ["flmnh_crevalle"]},
-        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SW"], "text": "Caught all year.", "src": ["flmnh_crevalle"]}
+        {"months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "regions": ["SW"], "text": "Caught all year.", "src": ["flmnh_crevalle"]},
+        {"months": [7, 9, 10], "regions": ["BIGBEND"], "text": "Best in Jul and Sep-Oct: anglers caught them on 6% of boat trips inside 10 miles, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [10, 11], "regions": ["ECF"], "text": "Best in Oct-Nov: anglers caught them on 16% of trips in bays and rivers, against 9% the rest of the year.", "src": ["mrip"]},
+        {"months": [4, 5, 7, 8, 9], "regions": ["NE"], "text": "Best in Apr-May and Jul-Sep: anglers caught them on 11% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10], "regions": ["SW"], "text": "Best in Sep-Oct: anglers caught them on 10% of trips in bays and rivers, against 7% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1605,7 +1676,8 @@
       "year": [
         {"months": [9, 10], "regions": ["NE"], "text": "A captain checks the buoys off Mayport.", "src": ["tip:bump_tripletail_buoys"]},
         {"months": [8, 9, 10], "regions": ["SW"], "text": "A captain checks crab trap floats, markers and buoys.", "src": ["tip:ray_markham_tripletail_crab_traps"]},
-        {"months": [3, 4, 5, 6, 7, 8, 9, 10, 11], "text": "FWC says they are in Florida mainly in spring, summer and fall.", "src": ["fwc_tripletail"]}
+        {"months": [3, 4, 5, 6, 7, 8, 9, 10, 11], "text": "FWC says they are in Florida mainly in spring, summer and fall.", "src": ["fwc_tripletail"]},
+        {"months": [8], "regions": ["KEYS"], "text": "Best in Aug: anglers caught them on 2% of boat trips past 10 miles, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [9, 10], "regions": ["NE"], "text": "Live shrimp under a popping cork, cast to the buoys off Mayport and the St. Johns River.", "src": ["tip:bump_tripletail_buoys"]},
@@ -1633,13 +1705,20 @@
       "year": [
         {"months": [3, 4, 5], "regions": ["KEYS"], "text": "Thought to spawn in spring, probably offshore.", "src": ["flmnh_barracuda"]},
         {"months": [7], "regions": ["ECF"], "text": "A crew trolls tube lures around wrecks.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]},
-        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [6, 7, 9], "regions": ["ECF"], "text": "Best in Jun-Jul and Sep: anglers caught them on 8% of boat trips past 3 miles, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [8, 9, 10], "regions": ["SE"], "text": "Best in Aug-Oct: anglers caught them on 8% of boat trips inside 3 miles, against 5% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 8], "regions": ["SW"], "text": "Best in May and Aug: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [7], "regions": ["ECF"], "text": "Troll a cuda tube (surgical tubing with hooks inside) around wrecks. Pink did best in July.", "src": ["tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+      ],
+      "bigger": [
+        {"regions": ["KEYS"], "text": "Fish past 10 miles: kept ones averaged 32.4 inches to the fork there, against 26.6 inches inside 10 miles.", "src": ["mrip"]},
+        {"regions": ["SE"], "text": "Fish inside 3 miles: kept ones averaged 32.6 inches to the fork there, against 24.5 inches in bays and rivers.", "src": ["mrip"]}
       ]
     },
     "little_tunny": {
@@ -1653,13 +1732,19 @@
         {"text": "Swift coastal current, temperature edges, upwelling and shoals.", "src": ["iccat_lta"]}
       ],
       "year": [
-        {"months": [6, 7, 8], "regions": ["SE"], "text": "A captain finds them running with kingfish.", "src": ["tip:george_poveromo_yt_summer_bonito_run_with_the_kings"]}
+        {"months": [6, 7, 8], "regions": ["SE"], "text": "A captain finds them running with kingfish.", "src": ["tip:george_poveromo_yt_summer_bonito_run_with_the_kings"]},
+        {"months": [4], "regions": ["KEYS"], "text": "Best in Apr: anglers caught them on 15% of boat trips past 10 miles, against 7% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6], "regions": ["NE"], "text": "Best in May-Jun: anglers caught them on 5% of boat trips past 3 miles, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [6, 7, 8, 9], "regions": ["SE"], "text": "Best in Jun-Sep: anglers caught them on 24% of boat trips inside 3 miles, against 11% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [7], "regions": ["PAN"], "text": "Topwater plugs took them off the beach in July, a forum report says.", "src": ["tip:td_capt_st_live_hardtail_kings"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+      ],
+      "bigger": [
+        {"regions": ["PAN"], "text": "Fish past 10 miles: kept ones averaged 21.8 inches to the fork there, against 19.7 inches inside 10 miles.", "src": ["mrip"]}
       ]
     },
     "blacktip_shark": {
@@ -1822,6 +1907,16 @@
       ],
       "why": [
         {"text": "It moves offshore to spawn from January to August.", "src": ["fwcp_blue_runner"]}
+      ],
+      "year": [
+        {"months": [5], "regions": ["BIGBEND"], "text": "Best in May: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [11], "regions": ["KEYS"], "text": "Best in Nov: anglers caught them on 15% of boat trips past 10 miles, against 7% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "Best in Sep-Oct: anglers caught them on 19% of boat trips past 10 miles, against 6% the rest of the year.", "src": ["mrip"]},
+        {"months": [4, 5, 9, 10], "regions": ["SW"], "text": "Best in Apr-May and Sep-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
+      ],
+      "bigger": [
+        {"regions": ["SE"], "text": "Fish past 3 miles: kept ones averaged 13.7 inches to the fork there, against 10 inches in bays and rivers.", "src": ["mrip"]},
+        {"regions": ["SW"], "text": "Fish inside 10 miles: kept ones averaged 11.7 inches to the fork there, against 8.7 inches in bays and rivers.", "src": ["mrip"]}
       ]
     },
     "bar_jack": {
@@ -1919,7 +2014,11 @@
         {"months": [12, 1, 2], "regions": ["BIGBEND"], "text": "A captain finds them piled up in deep pools on very low tides.", "src": ["tip:greg_devault_winter_airboat_low_tides"]},
         {"months": [11], "regions": ["PAN"], "text": "A captain finds menhaden schools first to find big ones.", "src": ["tip:gabrielle_barnes_bull_reds_menhaden"]},
         {"months": [12, 1], "regions": ["PAN"], "text": "A captain catches them on the beach with large shrimp.", "src": ["tip:gabrielle_barnes_beach_drum_baits"]},
-        {"months": [10, 11, 12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [10, 11, 12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 26 to 31% of hauls in these months, 17 to 19% in April to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [10, 11, 12], "regions": ["BIGBEND"], "text": "Best in Oct-Dec: anglers caught them on 29% of boat trips inside 10 miles, against 20% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10, 11], "regions": ["ECF"], "text": "Best in Sep-Nov: anglers caught them on 16% of trips in bays and rivers, against 10% the rest of the year.", "src": ["mrip"]},
+        {"months": [12], "regions": ["NE"], "text": "Best in Dec: anglers caught them on 36% of trips in bays and rivers, against 27% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10], "regions": ["SW"], "text": "Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [10, 11, 12, 1, 2, 3, 4, 5], "regions": ["NE"], "text": "Live shrimp under a float, drifted with the tide along structure.", "src": ["tip:sipler_float_rig_shrimp"]},
@@ -1965,7 +2064,9 @@
         {"months": [3, 4, 5, 6, 7, 8, 9, 10], "regions": ["SW", "KEYS"], "text": "Spawning season, in the lower bays or just outside inlets.", "src": ["asmfc_trout_habitat2025"]},
         {"months": [12, 1, 2], "regions": ["BIGBEND"], "text": "A captain finds them piled up in deep pools on very low tides.", "src": ["tip:greg_devault_winter_airboat_low_tides"]},
         {"months": [3, 4], "regions": ["BIGBEND"], "text": "A captain's winter trough pattern still holds.", "src": ["tip:capt_matt_gon_yt_trough_pattern_works_winter_into_april"]},
-        {"months": [7, 8, 9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [7, 8, 9, 10, 11], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [11, 12], "regions": ["NE"], "text": "Best in Nov-Dec: anglers caught them on 29% of trips in bays and rivers, against 16% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6], "regions": ["PAN"], "text": "Best in May-Jun: anglers caught them on 19% of trips in bays and rivers, against 12% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [10, 11, 12, 1, 2, 3, 4, 5], "regions": ["NE"], "text": "Live shrimp under a float, drifted with the tide along structure.", "src": ["tip:sipler_float_rig_shrimp"]},
@@ -2011,7 +2112,9 @@
         {"months": [9], "regions": ["SW"], "text": "A captain catches them at the Tampa Bay bridges on cut crab.", "src": ["tip:ray_markham_fall_tarpon_bridges"]},
         {"months": [7, 8], "regions": ["NE"], "text": "A club drifts a pogy behind shrimp boats while they cull. A captain calls these prime months.", "src": ["tip:josfc_club_aug_tarpon_shrimp_boats", "tip:tim_altman_summer_kings_tarpon"]},
         {"months": [9], "regions": ["NE"], "text": "Still prime, a captain says.", "src": ["tip:tim_altman_summer_kings_tarpon"]},
-        {"months": [6, 7], "regions": ["PAN"], "text": "A captain says they come through now.", "src": ["tip:chris_nguyen_pcb_tarpon_summer"]}
+        {"months": [6, 7], "regions": ["PAN"], "text": "A captain says they come through now.", "src": ["tip:chris_nguyen_pcb_tarpon_summer"]},
+        {"months": [9], "regions": ["ECF"], "text": "Best in Sep: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 9], "regions": ["KEYS"], "text": "Best in May and Sep: anglers caught them on 12% of boat trips inside 10 miles, against 5% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [7, 8], "regions": ["NE"], "text": "Drift behind a shrimp boat while it culls its catch, with a pogy out in the scraps.", "src": ["tip:josfc_club_aug_tarpon_shrimp_boats"]},
@@ -2094,7 +2197,8 @@
         {"months": [4, 5], "text": "Young fish reach Florida beaches from mid-April to mid-May.", "src": ["gilbert1986"]},
         {"months": [3], "regions": ["NE"], "text": "A club column says they may show late in the month.", "src": ["tip:josfc_john_moscarillo_mar_inshore_calendar"]},
         {"months": [12, 1, 2], "regions": ["SW"], "text": "A captain switches to them in winter.", "src": ["tip:garrett_drogue_winter_snook_backcountry"]},
-        {"months": [6, 7], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning near beaches and passes.", "src": ["fwc_pomp_res"]}
+        {"months": [6, 7], "regions": ["SW", "BIGBEND", "PAN"], "text": "Spawning near beaches and passes.", "src": ["fwc_pomp_res"]},
+        {"months": [12], "regions": ["SE"], "text": "Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [4], "regions": ["PAN"], "text": "Sand fleas and shrimp in the shallows in April.", "src": ["tip:kevin_lanier_spring_shallows_spoons"]}
@@ -2123,7 +2227,12 @@
         {"months": [3, 4], "regions": ["PAN"], "text": "A captain's best months.", "src": ["tip:chris_nguyen_pcb_sheepshead_spring"]},
         {"months": [3, 4], "text": "Usual spawning months, after they move nearshore in late winter.", "src": ["fwc_sheepshead"]},
         {"months": [5, 6], "regions": ["NE"], "text": "A club column finds them on the rocks with reds and trout.", "src": ["tip:josfc_robert_vermillion_may_rocks_jighead_shrimp"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [1, 2, 3, 12], "regions": ["ECF"], "text": "Best in Dec-Mar: anglers caught them on 12% of trips in bays and rivers, against 5% the rest of the year.", "src": ["mrip"]},
+        {"months": [2, 3, 11, 12], "regions": ["NE"], "text": "Best in Feb-Mar and Nov-Dec: anglers caught them on 10% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [2, 3], "regions": ["PAN"], "text": "Best in Feb-Mar: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [1, 2, 12], "regions": ["SE"], "text": "Best in Dec-Feb: anglers caught them on 4% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [1, 2, 3, 12], "regions": ["SW"], "text": "Best in Dec-Mar: anglers caught them on 15% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [12], "regions": ["NE"], "text": "Live shrimp, fiddler crab or a chunk of blue crab at jetties and bridges.", "src": ["tip:josfc_jeff_rodda_dec_sheepshead_baits"]},
@@ -2160,7 +2269,8 @@
         {"months": [5, 6], "regions": ["NE"], "text": "A club column finds big ones in deep water at the rocks.", "src": ["tip:josfc_robert_vermillion_may_drum_rocks_crab"]},
         {"months": [4], "regions": ["NE"], "text": "A captain fishes the river channel ledge.", "src": ["tip:cockerham_black_drum_ledge"]},
         {"months": [10], "regions": ["SW"], "text": "A captain catches 20-40 lb fish on cut crab.", "src": ["tip:greg_stamper_black_drum_crab_thirds"]},
-        {"months": [9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 9 to 10% of hauls in these months, 2 to 3% in February to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [11, 12], "regions": ["NE"], "text": "Best in Nov-Dec: anglers caught them on 10% of trips in bays and rivers, against 5% the rest of the year.", "src": ["mrip"]}
       ],
       "catch": [
         {"months": [4, 5], "regions": ["NE"], "text": "Half a large blue crab on a 6/0 to 8/0 circle hook, with up to 12 oz of lead for the big spring fish.", "src": ["tip:cockerham_black_drum_rig"]},
@@ -2280,7 +2390,11 @@
         {"text": "Beaches, bays and estuaries.", "src": ["levesque2015"]}
       ],
       "year": [
-        {"months": [8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [5, 7, 8, 9], "regions": ["NE"], "text": "Best in May and Jul-Sep: anglers caught them on 7% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["PAN"], "text": "Best in May-Sep: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]},
+        {"months": [2], "regions": ["SE"], "text": "Best in Feb: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [11], "regions": ["SW"], "text": "Best in Nov: anglers caught them on 16% of trips in bays and rivers, against 12% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2323,11 +2437,16 @@
       ],
       "why": [
         {"text": "It hunts crabs in shallow bays, down to about 40 ft. Pups live in the grass beds.", "src": ["flmnh_bonnethead"]}
+      ],
+      "year": [
+        {"months": [5, 6, 7], "regions": ["NE"], "text": "Best in May-Jul: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year.", "src": ["mrip"]}
       ]
     },
     "atlantic_croaker": {
       "year": [
-        {"months": [12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [12, 1, 2], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [7, 10, 11], "regions": ["NE"], "text": "Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [8, 9, 10], "regions": ["PAN"], "text": "Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2354,6 +2473,13 @@
       ],
       "why": [
         {"text": "It spawns close to shore through spring and summer.", "src": ["fwcp_sand_seatrout"]}
+      ],
+      "bigger": [
+        {"regions": ["BIGBEND"], "text": "Fish inside 10 miles: kept ones averaged 12.6 inches to the fork there, against 11.5 inches in bays and rivers.", "src": ["mrip"]}
+      ],
+      "year": [
+        {"months": [2, 12], "regions": ["NE"], "text": "Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [11, 12], "regions": ["PAN"], "text": "Best in Nov-Dec: anglers caught them on 7% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]}
       ]
     },
     "gulf_kingfish": {
@@ -2401,7 +2527,12 @@
         {"text": "Near the bottom around jetties, piers and pilings.", "src": ["ldwf_gafftop"]}
       ],
       "year": [
-        {"months": [3, 4, 5], "text": "Spawning in spring. Males carry the eggs in their mouths and do not eat.", "src": ["tpwd_gafftop", "ldwf_gafftop"]}
+        {"months": [3, 4, 5], "text": "Spawning in spring. Males carry the eggs in their mouths and do not eat.", "src": ["tpwd_gafftop", "ldwf_gafftop"]},
+        {"months": [5, 8, 9, 10], "regions": ["BIGBEND"], "text": "Best in May and Aug-Oct: anglers caught them on 8% of boat trips inside 10 miles, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [4, 5, 6, 7, 8], "regions": ["ECF"], "text": "Best in Apr-Aug: anglers caught them on 9% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [6, 7, 8, 9, 10], "regions": ["NE"], "text": "Best in Jun-Oct: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 7], "regions": ["PAN"], "text": "Best in May and Jul: anglers caught them on 5% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["SW"], "text": "Best in May-Sep: anglers caught them on 6% of trips in bays and rivers, against 3% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2416,7 +2547,12 @@
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "text": "Spawning in shallow bays.", "src": ["lasg_seacatfish"]},
-        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [6, 7, 8, 9, 10], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["BIGBEND"], "text": "Best in May-Sep: anglers caught them on 21% of boat trips inside 10 miles, against 8% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 7, 8, 9], "regions": ["ECF"], "text": "Best in May and Jul-Sep: anglers caught them on 24% of trips in bays and rivers, against 16% the rest of the year.", "src": ["mrip"]},
+        {"months": [6, 7, 8, 9, 10], "regions": ["NE"], "text": "Best in Jun-Oct: anglers caught them on 15% of trips in bays and rivers, against 6% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["PAN"], "text": "Best in May-Sep: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [5, 6, 7, 8], "regions": ["SW"], "text": "Best in May-Aug: anglers caught them on 15% of trips in bays and rivers, against 8% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2434,7 +2570,8 @@
       ],
       "year": [
         {"months": [3, 4], "text": "Most spawning is now, at dusk.", "src": ["ifas_fa160"]},
-        {"months": [5, 6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [9, 10], "regions": ["NE"], "text": "Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2449,7 +2586,9 @@
       ],
       "year": [
         {"months": [11, 12], "text": "Grown fish move offshore to spawn.", "src": ["srac7210"]},
-        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [5, 6, 7, 8, 9], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [7, 10, 11], "regions": ["NE"], "text": "Best in Jul and Oct-Nov: anglers caught them on 7% of trips in bays and rivers, against 4% the rest of the year.", "src": ["mrip"]},
+        {"months": [9, 10], "regions": ["PAN"], "text": "Best in Sep-Oct: anglers caught them on 22% of trips in bays and rivers, against 12% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2464,7 +2603,8 @@
       ],
       "year": [
         {"months": [5, 6, 7, 8, 9], "text": "Peak spawning in shallow, salty parts of bays.", "src": ["fwc_silverperch"]},
-        {"months": [6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]}
+        {"months": [6, 7], "regions": ["ECF"], "text": "In the Indian River Lagoon, FWC nets had them in 32% of hauls in these months, 13 to 14% in January to April. Sizes were not listed, so many may be young fish.", "src": ["fwc_irl_nets"]},
+        {"months": [2, 3], "regions": ["NE"], "text": "Best in Feb-Mar: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year.", "src": ["mrip"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -2663,6 +2803,7 @@
     "mm_live_gulf": {"label": "Marlin", "url": "https://www.marlinmag.com/live-bait-blue-marlin", "grade": "C"},
     "mm_staug": {"label": "Marlin", "url": "https://www.marlinmag.com/exploring-st-augustines-offshore-fishing-paradise/", "grade": "C"},
     "mm_west_coast": {"label": "Marlin", "url": "https://www.marlinmag.com/florida-west-coast-marlin-fishing/", "grade": "C"},
+    "mrip": {"label": "Angler survey 2015-2025", "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads", "grade": "A"},
     "muhling2011": {"label": "Muhling 2011", "url": "https://doi.org/10.5343/bms.2010.1101", "grade": "A"},
     "murchie2011": {"label": "Murchie 2011", "url": "https://goldberglab.wisc.edu/pdf/P072.pdf", "grade": "B"},
     "musyl2003": {"label": "Musyl 2003", "url": "https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf", "grade": "B"},

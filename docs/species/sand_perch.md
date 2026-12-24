@@ -27,7 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Sep. NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
 - Apr. NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW all year; BIGBEND all year; PAN all year.
+- Feb. SW: Best in Feb: anglers caught them on 22% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW Mar-Jan; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -69,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW: Fish past 10 miles: kept ones averaged 9.4 inches to the fork there, against 7.9 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

@@ -28,7 +28,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-May. KEYS: Thought to spawn in spring, probably offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-barracuda) B)
 - Jul. ECF: A crew trolls tube lures around wrecks. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 7 to 8% of hauls in these months, 1% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE all year; ECF Oct-Jun; SE all year; KEYS Jun-Feb; SW all year; BIGBEND all year; PAN all year.
+- Jun-Jul, Sep. ECF: Best in Jun-Jul and Sep: anglers caught them on 8% of boat trips past 3 miles, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Oct. SE: Best in Aug-Oct: anglers caught them on 8% of boat trips inside 3 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Aug. SW: Best in May and Aug: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF Oct-May; SE Nov-Jul; KEYS Jun-Feb; SW Jun-Jul, Sep-Apr; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -71,7 +74,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- KEYS: Fish past 10 miles: kept ones averaged 32.4 inches to the fork there, against 26.6 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SE: Fish inside 3 miles: kept ones averaged 32.6 inches to the fork there, against 24.5 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

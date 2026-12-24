@@ -26,7 +26,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Mar-May: Spawning in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
-- **Still missing:** NE Jun-Feb; ECF Jun-Feb; SW Jun-Feb; BIGBEND Jun-Feb; PAN Jun-Feb.
+- May, Aug-Oct. BIGBEND: Best in May and Aug-Oct: anglers caught them on 8% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-Aug. ECF: Best in Apr-Aug: anglers caught them on 9% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Jul. PAN: Best in May and Jul: anglers caught them on 5% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. SW: Best in May-Sep: anglers caught them on 6% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Jun-Jul, Nov-Feb; PAN Jun, Aug-Feb.
 
 ### Spawning
 

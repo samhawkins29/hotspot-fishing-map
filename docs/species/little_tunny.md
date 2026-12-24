@@ -28,7 +28,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Jun-Aug. SE: A captain finds them running with kingfish. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
-- **Still missing:** NE all year; ECF all year; SE Sep-May; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+- Apr. KEYS: Best in Apr: anglers caught them on 15% of boat trips past 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Jun. NE: Best in May-Jun: anglers caught them on 5% of boat trips past 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Sep. SE: Best in Jun-Sep: anglers caught them on 24% of boat trips inside 3 miles, against 11% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jul-Apr; ECF all year; SE Oct-May; KEYS May-Mar; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -71,7 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: Fish past 10 miles: kept ones averaged 21.8 inches to the fork there, against 19.7 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

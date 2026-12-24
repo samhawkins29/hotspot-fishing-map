@@ -28,7 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar-Apr: Most spawning is now, at dusk. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 - May-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE May-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May-Feb.
+- Sep-Oct. NE: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE May-Aug, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May-Feb.
 
 ### Spawning
 

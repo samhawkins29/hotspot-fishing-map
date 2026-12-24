@@ -27,7 +27,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Sep: Spawning in shallow bays. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
 - Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE Oct-Apr; ECF Nov-Apr; SE Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+- May-Sep. BIGBEND: Best in May-Sep: anglers caught them on 21% of boat trips inside 10 miles, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Jul-Sep. ECF: Best in May and Jul-Sep: anglers caught them on 24% of trips in bays and rivers, against 16% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 15% of trips in bays and rivers, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. PAN: Best in May-Sep: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Aug. SW: Best in May-Aug: anglers caught them on 15% of trips in bays and rivers, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Nov-Apr; ECF Nov-Apr; SE Oct-Apr; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
 
 ### Spawning
 

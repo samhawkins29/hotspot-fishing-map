@@ -28,7 +28,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jan. NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
 - Feb-Mar, Dec. NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
-- **Still missing:** NE Apr-Nov; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
+- Jan-Mar. ECF: Best in Jan-Mar: anglers caught them on 5% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec. KEYS: Best in Dec: anglers caught them on 4% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Mar-Apr. NE: Best in Mar-Apr: anglers caught them on 12% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug. PAN: Best in Aug: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec. SW: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE May-Nov; ECF Apr-Dec; SE all year; SW Jan-Nov; BIGBEND all year; PAN Sep-Jul.
 
 ### Spawning
 

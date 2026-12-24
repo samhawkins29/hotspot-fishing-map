@@ -84,6 +84,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Go deeper: divers saw fish of 17.6 in on average in 60-100 ft, against 14.3 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 12.4 in on average in 60-100 ft, against 10.1 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- KEYS: Fish past 10 miles: kept ones averaged 21.1 inches to the fork there, against 18.7 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SE: Fish past 3 miles: kept ones averaged 18.4 inches to the fork there, against 15.4 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 

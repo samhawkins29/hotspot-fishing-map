@@ -26,7 +26,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-May. NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW all year; BIGBEND all year; PAN all year.
+- Jan. SW: Best in Jan: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW Feb-Dec; BIGBEND all year; PAN all year.
 
 ### Spawning
 
