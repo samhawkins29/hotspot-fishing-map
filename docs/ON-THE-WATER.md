@@ -7,6 +7,7 @@ GPX file carry that line.
 | Tool | Where | Works offline? |
 |---|---|---|
 | Today card | Tools > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| My spots | **Tools > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
 | Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
 | Anchor alarm | Tools > Anchor alarm | Yes |
@@ -142,3 +143,16 @@ shown again (`hotspot.tour.v1` in local storage). Settings (gear) > **Show tips 
 - Background alarms: a web app can't keep GPS or sound alarms with the screen off. A native wrapper would be needed.
 - Forecast for the whole route (zones along the trolling line), and hourly wind from the NWS gridpoint forecast.
 - MOB history list (the last 20 are saved but not shown).
+
+## My spots
+
+Code: `js/spots.js` (list, form, reading coordinates, GPX file) and `js/gpx.js` (storage and the map layer). Test:
+`node dev/spots-check.mjs`.
+
+- One list: spots saved in the app and waypoints loaded from a GPX file sit together in IndexedDB (`hotspot-gpx`), each with
+  a lasting `uid`. `own: true` marks the ones saved in the app, which have no file behind them.
+- Positions are read as decimal degrees, degrees and minutes, or degrees, minutes and seconds, with or without N and W. No
+  letter and no minus sign means west. Anything that could be read two ways, or half a position, is refused.
+- The form shows the depth at the typed position and warns outside Florida waters, to catch a wrong digit.
+- Changes run one at a time after the saved list has loaded. If the device won't store a spot, the app says so.
+- Nothing is uploaded and there is no backup, so the list offers a GPX file to keep a copy.

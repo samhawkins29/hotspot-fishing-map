@@ -51,7 +51,7 @@
 
 /* ---- tap card buttons (Go to, Share link) ---- */
 .onw-card-btns { display: flex; gap: 8px; margin: 8px 0; }
-.onw-card-btns .wide-btn { flex: 1; }
+.onw-card-btns .wide-btn { flex: 1; padding: 0 4px; }
 
 /* ---- sheets (Today, anchor, shared route) ---- */
 .onw-sheet { z-index: 8; }

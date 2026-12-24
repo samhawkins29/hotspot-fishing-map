@@ -38,6 +38,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 12:20 PM — My spots and typed coordinates ([#114](https://github.com/samhawkins29/hotspot-fishing-map/pull/114))
+
+- **What:** tap anywhere on the map and choose **Save spot** to keep a place with a name, a marker and a note. **Tools > My spots** lists them (nearest first with GPS on), with edit, delete, "Use where I am now", and a GPX file of all of them for the plotter or as a backup. **Type in coordinates** there or straight into Search, in degrees and minutes, decimals, or degrees, minutes and seconds; the form shows the depth there and warns if the numbers land outside Florida waters. Waypoints loaded from a GPX file are in the same list and can now be edited or deleted one by one. Works offline; nothing leaves the device. New `js/spots.js`, `node dev/spots-check.mjs`. SW v97-spots-2.
+- **Why:** a feature-by-feature check of about 20 paid fishing and chart products found this was the most basic thing they have that we didn't, and Samuel picked it to build first (Dec 24).
+
 ### 12:09 PM — Shaded relief of the bottom ([#120](https://github.com/samhawkins29/hotspot-fishing-map/pull/120))
 
 - **What:** new layer **Shaded relief (ledges and humps)** in Layers, off to start with. Light and shadow show ledges, humps, holes and patch reefs in squares about 28 to 55 ft wide, up to 20 times finer than Bottom depth. It has no color of its own, so it lies over the chart, Bottom depth or water temperature. Only places with a sonar or laser survey since 2000 (plus ship sonar passes in deeper water) are shaded; the rest stays blank and the layer says blank is not flat bottom. Tap the map for the survey year. Works offline for the whole state at 55 ft squares; the closest-in level is saved as you look or with Download this area. Display only: hot spots don't change. New `js/relief.js`, `data/relief/` (40 MB), `tools/fetch_relief.py`, `tools/build_relief.py`, `dev/relief-check.mjs`, [docs/RELIEF.md](docs/RELIEF.md). SW v96-relief-1.

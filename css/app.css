@@ -261,6 +261,17 @@ body.tap-beside #info-sheet {
 .fk-score { flex: none; font-weight: 700; font-size: 1.2rem; }
 .fk-score small { font-size: .8rem; font-weight: var(--weight-body); color: var(--text-2); }
 body.sheet-open .rp-banner { display: none; }
+/* My spots (js/spots.js) */
+.sp-row { display: flex; gap: 8px; }
+.sp-row .fk-row { flex: 1; min-width: 0; }
+.sp-row b { overflow-wrap: anywhere; }
+.sp-form { clear: both; display: flex; flex-direction: column; gap: 10px; }
+.sp-form label { display: flex; flex-direction: column; gap: 4px; font-weight: var(--weight-strong); }
+.sp-form textarea { padding: 10px 12px; resize: vertical; }
+.sp-form .rp-btn { align-self: flex-start; }
+.sp-form .rp-fishes, .sp-preview p { margin: 0; }
+.sp-bad { color: var(--text-2); }
+.sp-list { margin: 10px 0; }
 /* in the two card headers: tight side padding, so the title keeps its width */
 .rt-refresh, .ts-again { min-width: 48px; }
 

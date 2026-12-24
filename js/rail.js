@@ -13,6 +13,7 @@
 //   places()           -> [{ name, lon, lat, kind }]  inlets and towns
 //   reefs()            -> [{ name, lon, lat, n, category, depth }]  named reefs and wrecks (null until loaded)
 //   waypoints()        -> [{ name, lon, lat }]
+//   coords(text)       -> { lon, lat, label } when the text is a position, else null
 //   goTo(hit)          -> fly to a place / reef / waypoint and show what's there
 //   closeAll()         -> close the rail menus and panels
 //   showingFish()      -> ids of the fish showing on the map now ([] when none)
@@ -116,13 +117,14 @@ export function initRail(actions) {
 
   // ---- Search everything ----
   const GROUPS = [
+    { id: 'coord', title: 'Position', icon: '⌖', limit: 1 },
     { id: 'fish', title: 'Fish', icon: '🐟', limit: 6 },
     { id: 'layer', title: 'Layers', icon: '◧', limit: 6 },
     { id: 'tool', title: 'Tools', icon: '🧰', limit: 6 },
     { id: 'view', title: 'Map views', icon: '▦', limit: 6 },
     { id: 'place', title: 'Places', icon: '📍', limit: 6 },
     { id: 'reef', title: 'Reefs and wrecks', icon: '🪸', limit: 8 },
-    { id: 'wpt', title: 'My waypoints', icon: '📌', limit: 8 },
+    { id: 'wpt', title: 'My spots', icon: '📌', limit: 8 },
   ];
   let hits = [];
 
@@ -148,7 +150,7 @@ export function initRail(actions) {
     if (reefs) add('reef', reefs.filter((r) => nameMatch(r.name, words))
       .map((r) => ({ label: r.name, sub: [r.n > 1 ? `${r.n} spots` : '', r.category, r.depth ? `~${r.depth} ft` : ''].filter(Boolean).join(' · '), lon: r.lon, lat: r.lat, zoom: 12, reef: r })));
     add('wpt', actions.waypoints().filter((w) => nameMatch(w.name, words))
-      .map((w) => ({ label: w.name || 'Waypoint', sub: 'From your GPX file', lon: w.lon, lat: w.lat, zoom: 12, wpt: w })));
+      .map((w) => ({ label: w.name || 'Waypoint', sub: w.desc || 'Your spot', lon: w.lon, lat: w.lat, zoom: 12, wpt: w })));
     return out;
   }
 
@@ -164,14 +166,15 @@ export function initRail(actions) {
     const words = queryWords(input.value);
     if (!words.length) {
       hits = [];
-      results.innerHTML = `<p class="srch-empty">Type a fish (mahi, sheepshead), a layer (water temp), a tool (measure), a view (wahoo), a town or inlet, a reef or wreck by name, or one of your waypoints.</p>` +
+      results.innerHTML = `<p class="srch-empty">Type a fish (mahi, sheepshead), a layer (water temp), a tool (measure), a view (wahoo), a town or inlet, a reef or wreck by name, one of your spots, or coordinates (30 12.5 N 80 45.0 W).</p>` +
         (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
       return;
     }
-    hits = collect(words);
+    const at = actions.coords?.(input.value); // typed coordinates: go straight there
+    hits = [...(at ? [{ g: 'coord', label: `Go to ${at.label}`, sub: 'Then tap Save spot to keep it', lon: at.lon, lat: at.lat, zoom: 11 }] : []), ...collect(words)];
     // groups where a name itself matches come first (typing "reef" puts reefs before fish that live on reefs)
     const share = (g) => { const l = hits.filter((h) => h.g === g.id); return l.length ? l.filter((h) => nameMatch(h.label, words)).length / l.length : 0; };
-    const order = GROUPS.map((g, i) => ({ g, i, s: share(g) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
+    const order = GROUPS.map((g, i) => ({ g, i, s: g.id === 'coord' ? 2 : share(g) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.g);
     let html = '';
     for (const g of order) {
       const list = hits.map((h, i) => [h, i]).filter(([h]) => h.g === g.id)
