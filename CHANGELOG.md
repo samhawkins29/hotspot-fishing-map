@@ -35,9 +35,9 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 
-## 2026-12-23
+## 2026-12-24
 
-### Pending merge: Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
+### 7:59 AM — Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
 
 **What:** Tapped depths, contour lines and the depth part of the hot spot score now come from NOAA's sonar surveys (BlueTopo), about
 five times finer than before out to 1,200 ft. Against depths survey divers wrote down in the Keys, a tapped depth is now typically 3 ft
@@ -51,7 +51,19 @@ lowered because the scores slipped by about the size of the noise: gray triggerf
 (0.58 to 0.56, limit now 0.54). The trolling route tries finer turns off Jupiter, where the sharper ledge left it stuck too deep.
 
 **Why:** Samuel asked what map data was still missing (voice, Dec 23), said yes to finer depths, and asked for bathymetry as its own layer
-with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v83-depth-1.
+with a plain explanation. Method, test numbers and limits: [docs/DEPTHS.md](docs/DEPTHS.md). SW v85-depth-1.
+
+### 7:54 AM — Keys, Florida Bay and Biscayne Bay forecasts read in full ([#105](https://github.com/samhawkins29/hotspot-fishing-map/pull/105))
+
+- **What:** Tools > Today now reads forecast wording it was missing. Keys zones show the wind when NWS leaves out the word "winds" (Thursday night's northwest 30 kt with gusts to 35 was missing from the short line). Biscayne Bay and Florida Bay show the water ("moderate chop", "rough"), and when it gets worse during a period the worst part counts toward the call. A combined period such as "Friday Night and Saturday" now drops off Saturday evening, not Sunday morning. SW v84-baywords-1.
+- **Why:** Checking the longer forecast on the live site (Dec 23) found 23 of 552 forecast periods where wind or seas could not be read, all in these waters. The full NWS text was always right.
+
+## 2026-12-23
+
+### 5:20 PM — Bottom temperature ([#100](https://github.com/samhawkins29/hotspot-fishing-map/pull/100))
+
+- **What:** Tap the water in 40 to 600 ft and the card now shows **Bottom temp** under the surface temperature. There is also a new layer, **Layers > Bottom temperature**, off until you turn it on; it hides the surface temperature and water color while it is on, and puts them back after. The reef card says what bottom temperature did to survey catches of the fish listed. It is an estimate from NOAA's RTOFS ocean model, updated daily, and works offline. Checked against 142 thermometer drops from ships off northeast Florida in 40 to 200 ft, 2024 to 2026: off by 1.5 °F on average, but about 3 °F too warm when the bottom is cold, and the card says so there. Few checks exist deeper or elsewhere in Florida. It does not change hot spot scores: even the temperatures survey crews measured didn't help pick better reefs. New: `docs/BOTTOM-TEMP.md`, `js/bottomtemp.js`, `tools/fetch_bottom_temp.py`, `tools/bottom_temp_2026_12/`, `dev/bottomtemp-check.mjs`. Terms credits updated. SW v83-bottomtemp-1.
+- **Why:** Samuel (Dec 23, voice) asked what temperatures the reefs are in and what map data was still missing. The app only had surface temperature, and reef fish live on the bottom.
 
 ### 5:20 PM — Helpful notes you can turn off, and every layer explained ([#98](https://github.com/samhawkins29/hotspot-fishing-map/pull/98))
 - **What:** **Settings > Helpful notes** hides the short explanations around the app (Layers, Maps, Tools, Views, Trip prep, Best ramp, Fish to target now, Guides and more) and leaves a small **!** in each place; tap it to read that note, tap again to fold it. On by default, and the choice is remembered on the device. **Always shown either way:** "Not for navigation", closed areas and seasons, the FWC and NOAA rules reminders, warnings, and how old the data is. **Layers explained:** every map layer now has a short line saying what it is for, and behind ⋯ (or the !) what it shows, how anglers use it, and why it is, or isn't, on marine charts. Every claim in the layer notes has a cited, rated source in `docs/HELP-NOTES.md`; unsourced lines were dropped. New `js/notes.js`, `node dev/help-notes-check.mjs`. SW v82-notes-1.
