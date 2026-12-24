@@ -1,5 +1,6 @@
 // Measure tool: tap points to build a route; legs and total in nautical miles with true bearings.
 // initMeasure(map, { getMyPosition }) -> { start, stop, isActive, renderButton, distanceFromMe }
+import { whenReady } from './map-ready.js';
 import { distanceNM, bearingDeg, formatLatLon } from './geo.js';
 
 const SRC = 'measure';
@@ -133,7 +134,7 @@ export function initMeasure(map, { getMyPosition = () => null, container = docum
     return { nm: distanceNM(me, { lon, lat }), bearing: bearingDeg(me, { lon, lat }) };
   }
 
-  if (map.isStyleLoaded()) ensureLayers(); else map.once('load', ensureLayers);
+  whenReady(map, ensureLayers);
 
   return { start, stop, isActive: () => active, renderButton, distanceFromMe };
 }

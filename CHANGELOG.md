@@ -37,6 +37,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### Pending merge: Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
+
+- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. SW v89-chartwait-1.
+- **Why:** On the morning of Dec 24 NOAA's chart server took 20 to 40 seconds a picture or never answered, and the app sat empty waiting for it.
+
 ### 8:26 AM — Sharper depths and a Bottom depth layer ([#101](https://github.com/samhawkins29/hotspot-fishing-map/pull/101))
 
 **What:** Tapped depths, contour lines and the depth part of the hot spot score now come from NOAA's sonar surveys (BlueTopo), about

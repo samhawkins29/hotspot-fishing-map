@@ -14,6 +14,7 @@
 //   route.item          panel row (toggle + opacity)
 //   route.renderCard(el)
 //   route.schedule()    replan soon (call when inputs change)
+import { whenReady } from './map-ready.js';
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
 import { buildLedge } from './ledge.js';
@@ -733,7 +734,7 @@ ${pts}
     setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) replanHere(); apply(); if (s.on) schedule(0); renderCard(); },
     setOpacity(v) { s.opacity = clamp(v, 0, 1); save(); apply(); },
   };
-  if (map.isStyleLoaded()) { ensureLayers(); schedule(300); } else map.once('load', () => { ensureLayers(); schedule(300); });
+  whenReady(map, () => { ensureLayers(); schedule(300); });
 
   return {
     item, renderCard, schedule,
