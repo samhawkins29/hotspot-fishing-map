@@ -78,7 +78,7 @@ function checkChain(list, cons, at, ctx) {
     const next = list[i + 1];
     // order
     if (p.type === 'bait' && !last) flag(`${pa}: bait must end the line`);
-    if (p.type === 'hook' && next && !['bait', 'wire', 'hook', 'swivel'].includes(next.type)) flag(`${pa}: only bait or a stinger (wire, swivel, hook) can sit below a hook (found ${next.type})`);
+    if (p.type === 'hook' && next && !['bait', 'wire', 'hook', 'swivel'].includes(next.type) && !(LINES.has(next.type) && /stinger/i.test(next.label))) flag(`${pa}: only bait or a stinger (wire, swivel, hook) can sit below a hook (found ${next.type})`);
     // assist hooks hang from the head of a jig, or (an optional pair) from its tail ring
     if (p.type === 'assist-hook' && next?.type !== 'jig' && list[i - 1]?.type !== 'jig') flag(`${pa}: assist hooks hang from the head or tail of a jig`);
     if (p.type === 'assist-hook' && list[i - 1]?.type === 'jig' && !last) flag(`${pa}: tail assist hooks end the line`);

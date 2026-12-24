@@ -2826,6 +2826,583 @@
    "kind": "charter",
    "read": "yes",
    "area": "florida"
+  },
+  "fwc_gear": {
+   "title": "FWC: Recreational gear rules (reef fish hooks, dehooking and descending devices)",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/gear-rules/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_basics": {
+   "title": "FWC: Fishing basics (knots, hooks, rigs, bait)",
+   "url": "https://myfwc.com/fishing/basics/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_snook_release": {
+   "title": "FWRI: How to reduce catch-and-release mortality (snook, seatrout, redfish, bonefish studies)",
+   "url": "https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fwc_tarpon_gear": {
+   "title": "FWRI: Gear used in Boca Grande Pass (tarpon study 2002-2004)",
+   "url": "https://myfwc.com/research/saltwater/tarpon/catch-release/gear/",
+   "kind": "agency",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_descend": {
+   "title": "UF/IFAS Monroe County: Do I need a descending tool when fishing for reef fish in Florida?",
+   "url": "https://blogs.ifas.ufl.edu/monroeco/2023/11/20/do-i-need-a-descending-tool-when-fishing-from-my-vessel-for-reef-fish-in-florida/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ifas_tripletail": {
+   "title": "UF/IFAS Pasco County: Gulf Coast catch and cook, Atlantic tripletail",
+   "url": "https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/",
+   "kind": "university",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_top10rigs": {
+   "title": "Florida Sportsman: Top 10 best rigs for Florida fishing",
+   "url": "https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_grouper_pros": {
+   "title": "Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)",
+   "url": "https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_hs_wahoo": {
+   "title": "Florida Sportsman: High-speed wahoo tactics (NE Florida)",
+   "url": "https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_snook_rigs": {
+   "title": "Florida Sportsman: Best live bait rigs for snook",
+   "url": "https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_surf_rigs": {
+   "title": "Florida Sportsman: Best baits and rigs for surf fishing in Florida",
+   "url": "https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_kite": {
+   "title": "Florida Sportsman: Beginner's guide to kite fishing",
+   "url": "https://floridasportsman.com/editorial/beginner-guide-kite-fishing/494546",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_blackfin": {
+   "title": "Florida Sportsman: Blackfin tuna fishing strategies",
+   "url": "https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_yellowtail": {
+   "title": "Florida Sportsman: Florida Keys yellowtail snapper fishing",
+   "url": "https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_cobia_jig": {
+   "title": "Florida Sportsman: The jig and switch for cobia",
+   "url": "https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_tilefish": {
+   "title": "Florida Sportsman: Targeting golden tilefish",
+   "url": "https://floridasportsman.com/editorial/targeting-golden-tilefish/401888",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_sword_day": {
+   "title": "Florida Sportsman: Florida daytime swordfish",
+   "url": "https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_stinger": {
+   "title": "Florida Sportsman: Easy stinger rigs (kingfish)",
+   "url": "https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_flounder_rigs": {
+   "title": "Florida Sportsman: Flounder rigs",
+   "url": "https://www.floridasportsman.com/editorial/flounder-rigs/401684",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_rig_baitfish": {
+   "title": "Florida Sportsman: How to rig live baitfish",
+   "url": "https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_spanish": {
+   "title": "Florida Sportsman: Best Spanish mackerel rigs",
+   "url": "https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_trigger": {
+   "title": "Florida Sportsman: Tips for targeting triggerfish",
+   "url": "https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_amberjack": {
+   "title": "Florida Sportsman: Amberjack fishing how-to",
+   "url": "https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_redfish": {
+   "title": "Florida Sportsman: 10 best redfish baits and lures",
+   "url": "https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_pompano_jigs": {
+   "title": "Florida Sportsman: Pompano fishing with jigs",
+   "url": "https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_mangrove": {
+   "title": "Florida Sportsman: Catch the biggest mangrove snappers",
+   "url": "https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_tripletail": {
+   "title": "Florida Sportsman: Tripletail fishing",
+   "url": "https://www.floridasportsman.com/editorial/tripletail-fishing/399369",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_hogfish": {
+   "title": "Florida Sportsman: Hogfish on the hook",
+   "url": "https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_black_drum": {
+   "title": "Florida Sportsman: How to fish for black drum (baits, lures, rigs)",
+   "url": "https://floridasportsman.com/editorial/how-to-fish-for-black-drum-best-bait-lures-rigs/486589",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "ist_mahi": {
+   "title": "In The Spread: Complete mahi-mahi fishing tackle guide",
+   "url": "https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "sws_blueline": {
+   "title": "Salt Water Sportsman: How to catch blueline tilefish",
+   "url": "https://www.saltwatersportsman.com/how-to-catch-blueline-tilefish/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sws_kings_live": {
+   "title": "Salt Water Sportsman: How to catch kingfish on live bait (multiple stingers, back third of the bait)",
+   "url": "https://www.saltwatersportsman.com/howto/catch-kingfish-live-bait/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "tackleroom_kings": {
+   "title": "The Tackle Room: Kingfish live bait rigging (lead hook in the nose, stinger near the tail)",
+   "url": "https://thetackleroom.com/blogs/news/kingfish-king-mackerel-live-bait-rigging-everything-you-need-to-know",
+   "kind": "store",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fs_kings_lacoss": {
+   "title": "Florida Sportsman: Rig baits for kingfish (one or more stingers)",
+   "url": "https://www.floridasportsman.com/editorial/rig-baits-kingfish/398932",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fsftv_genoun_kings": {
+   "title": "Florida Sport Fishing TV: Tournament tackle tips (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=y1yDHxn5QVE",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: transcript and stills read Dec 22 for the titanium kingfish rig."
+  },
+  "fsf_kings": {
+   "title": "Florida Sport Fishing: Snakes to smokers (titanium kingfish rig)",
+   "url": "https://floridasportfishing.com/snakes-smokers/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Read Dec 22 for the titanium kingfish rig. The site would not open again on Dec 23."
+  },
+  "fsf_genoun_smoker": {
+   "title": "Florida Sport Fishing: Sabotage a smoker (kingfish tackle, Capt. Mike Genoun)",
+   "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html",
+   "kind": "magazine",
+   "read": "no",
+   "area": "florida",
+   "note": "The site would not open on Dec 23, so this was not checked again."
+  },
+  "fsf_altman_wahoo": {
+   "title": "Florida Sport Fishing: Live baiting for wahoo (Tim Altman)",
+   "url": "https://www.floridasportfishing.com/offshore/the-basics-of-live-baiting-for-wahoo/article_5b5466b6-485e-4a4a-800d-2a4944ecbc43.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_leaders": {
+   "title": "Florida Sportsman: Best leaders for inshore fishing (leader lengths by species)",
+   "url": "https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "tackleroom_cuda": {
+   "title": "The Tackle Room: Barracuda fishing guide (wire leader lengths)",
+   "url": "https://thetackleroom.com/blogs/news/barracuda-fishing-guide",
+   "kind": "store",
+   "read": "yes",
+   "area": "range"
+  },
+  "saltstrong_shark": {
+   "title": "Salt Strong: Inshore shark fishing rig (Capt. Johnson: 3 ft of single-strand wire)",
+   "url": "https://saltstrong.com/articles/inshore-shark-fishing-tips",
+   "kind": "charter",
+   "read": "yes",
+   "area": "florida"
+  },
+  "tackleroom_cobia": {
+   "title": "The Tackle Room: Cobia fishing guide (leaders for live bait and jigs)",
+   "url": "https://thetackleroom.com/blogs/news/cobia-fishing-guide-how-to-sight-cast-chum-and-jig-for-ling",
+   "kind": "store",
+   "read": "yes",
+   "area": "range"
+  },
+  "marlinmag_leaders": {
+   "title": "Marlin Magazine: Leader tips for offshore fishing (Capt. Ricky Wheeler; IGFA 30 ft leader rule)",
+   "url": "https://www.marlinmag.com/?p=51194",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "fs_sword_winter": {
+   "title": "Florida Sportsman: Warming up to winter swordfish (day rig, Michael Grant)",
+   "url": "https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_sword_easier": {
+   "title": "Florida Sportsman: Slightly easier sword rigs (night rigs, Capt. Pat Price, Stuart)",
+   "url": "https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_sword_panos": {
+   "title": "Sport Fishing: South Florida swordfishing techniques (Capt. Dean Panos)",
+   "url": "https://www.sportfishingmag.com/?p=45971",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mm_stanczyk": {
+   "title": "Marlin Magazine: Popular daytime swordfish baits (Capt. Nick Stanczyk, Islamorada)",
+   "url": "https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "otw_sword_night": {
+   "title": "On The Water: How to rig for swordfish at night",
+   "url": "https://onthewater.com/video/rig-swordfish-night",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "fs_sail_circle": {
+   "title": "Florida Sportsman: Trolling circle hooks for sailfish (Fritz Grell)",
+   "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_biscuit": {
+   "title": "Salt Water Sportsman: The biscuit ballyhoo rig for white marlin (Matthew Spivey)",
+   "url": "https://www.saltwatersportsman.com/?p=54124",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fishtalk_ballyhoo": {
+   "title": "FishTalk: Circle hook ballyhoo rigging",
+   "url": "https://fishtalkmag.com/blog/circle-hook-ballyhoo-rigging",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "atlantic"
+  },
+  "sf_pitch": {
+   "title": "Sport Fishing: The perfect pitch (Capts. Casey Hunt, Key West, and Matt Carter)",
+   "url": "https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_sail_sight": {
+   "title": "Florida Sportsman: Rig up to sight-fish sailfish",
+   "url": "https://www.floridasportsman.com/editorial/rig-sight-fish-sailfish/400342",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_winter_sails": {
+   "title": "Sport Fishing: Winter sailfish tips from top captains (Dudas, Doll, Dana, Hunt)",
+   "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "mm_dredge": {
+   "title": "Marlin Magazine: Tournament dredge rigging tips (Capts. Fawcett, Pagano, Yates)",
+   "url": "https://www.marlinmag.com/howto/tournament-dredge-rigging-tips/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "tackleroom_dredge": {
+   "title": "The Tackle Room: How to rig a dredge (setup, hardware and retrieval)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-setup-hardware-retrieval-systems",
+   "kind": "store",
+   "read": "yes",
+   "area": "range"
+  },
+  "tackleroom_dredge2": {
+   "title": "The Tackle Room: How to rig a dredge for trolling (arms and where the weight goes)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-rig-a-dredge-for-trolling-setup-arms-and-what-fish-it-pulls",
+   "kind": "store",
+   "read": "yes",
+   "area": "range"
+  },
+  "fs_gulf_marlin": {
+   "title": "Florida Sportsman: Gulf blue marlin out of Longboat Key",
+   "url": "https://www.floridasportsman.com/editorial/regions_we_fr_0203_fishing/396033",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_se_marlin": {
+   "title": "Florida Sportsman: Southeast Florida blue marlin how-to",
+   "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_leaders_whitaker": {
+   "title": "Sport Fishing: How to rig popular offshore leaders (Capt. Rom Whitaker, Hatteras)",
+   "url": "https://www.sportfishingmag.com/?p=48567",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "mm_mackerel_pitch": {
+   "title": "Marlin Magazine: Blue marlin pitch bait, rigging a mackerel",
+   "url": "https://www.marlinmag.com/blue-marlin-pitch-bait-mackerel-rigging-tips",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "mm_live_rig": {
+   "title": "Marlin Magazine: Rigging live bait for marlin (Charles Perry)",
+   "url": "https://www.marlinmag.com/Rigging-Live-Bait-for-Marlin/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "mm_live_gulf": {
+   "title": "Marlin Magazine: Live-baiting blue marlin in the Gulf (Destin and Orange Beach captains)",
+   "url": "https://www.marlinmag.com/live-bait-blue-marlin",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "fs_dropper_ryals": {
+   "title": "Florida Sportsman: Quick-tie dropper rig for triggerfish and sea bass (Rick Ryals)",
+   "url": "https://www.floridasportsman.com/editorial/quick-tie-dropper-rig/397757",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_seabass": {
+   "title": "Florida Sportsman: Black sea bass fishing off Northeast Florida (Rick Ryals)",
+   "url": "https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_chicken": {
+   "title": "Florida Sportsman: Chicken rig for bottom fishing",
+   "url": "https://www.floridasportsman.com/editorial/chicken-rig-bottom-fishing/521381",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "tackleroom_seabass": {
+   "title": "The Tackle Room: How to catch black sea bass (rigs, bait, structure)",
+   "url": "https://thetackleroom.com/blogs/news/how-to-catch-black-sea-bass-rigs-bait-and-finding-structure",
+   "kind": "store",
+   "read": "yes",
+   "area": "range"
+  },
+  "sws_cubera": {
+   "title": "Salt Water Sportsman: How to catch cubera snapper (Capts. Jeffries and Bouncer Smith, Key Largo)",
+   "url": "https://www.saltwatersportsman.com/how-to-catch-cuber-snapper",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_spadefish": {
+   "title": "Florida Sportsman: Fishing for spadefish (off Mayport)",
+   "url": "https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_permit_zone": {
+   "title": "Florida Sportsman: The permit zone (lower Keys)",
+   "url": "https://www.floridasportsman.com/editorial/the-permit-zone/399533",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_permit_wrecks": {
+   "title": "Florida Sportsman: Permit on the wrecks (Southwest Florida)",
+   "url": "https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_permit_spring": {
+   "title": "Florida Sportsman: Spring permit fishing tactics",
+   "url": "https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_flats_wading": {
+   "title": "Florida Sportsman: Wading the flats for bonefish and permit",
+   "url": "https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_venice_tuna": {
+   "title": "Salt Water Sportsman: Oil rig tuna fishing (Venice, Louisiana)",
+   "url": "https://www.saltwatersportsman.com/?p=54521",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "sws_light_leader": {
+   "title": "Salt Water Sportsman: Going lighter on leaders and hooks (South Florida, Keys, Bahamas)",
+   "url": "https://www.saltwatersportsman.com/?p=57030",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fsf_african": {
+   "title": "Florida Sport Fishing: Gulf coast African pompano (Capt. Ryan Farner, Tampa Bay)",
+   "url": "https://www.floridasportfishing.com/offshore/gulf-coast-african-pompano/article_29d933aa-f8db-11ee-b6a6-cbfb67cc9f0c.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "cam_african": {
+   "title": "Coastal Angler: Islamorada African pompano",
+   "url": "https://coastalanglermag.com/islamorada-african-pompano/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_goliath": {
+   "title": "Florida Sportsman: Goliath grouper on spinning gear at inlets and bridges",
+   "url": "https://www.floridasportsman.com/editorial/catch-and-keep-a-slot-goliath/496782",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_jax_jacks": {
+   "title": "Florida Sportsman: Jack crevalle in Jacksonville",
+   "url": "https://www.floridasportsman.com/editorial/jack-crevalle/396467",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_jacks": {
+   "title": "Sport Fishing: Unsung heroes, jack crevalle",
+   "url": "https://sportfishingmag.com/?p=52282",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "range"
+  },
+  "bps_bonito": {
+   "title": "Bass Pro 1Source: Casting artificials for bonito (Jupiter)",
+   "url": "https://1source.basspro.com/news-tips/saltwater/6687/casting-artificials-bonito",
+   "kind": "store",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_yellowfin": {
+   "title": "Florida Sportsman: Yellowfin tuna tales (Canaveral and Pensacola captains)",
+   "url": "https://www.floridasportsman.com/editorial/yellowfin-tuna-tales/398666",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }
