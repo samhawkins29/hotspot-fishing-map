@@ -1,0 +1,271 @@
+{
+ "about": "How the water in a study from outside Florida and the Southeast compares with ours. Hand-kept: one record per study and fish. Leave a condition out when the study doesn't report it. When there and here are number ranges the match is worked out, and surface_temp_f reads ours from florida-waters.json. Rules: docs/SOURCE-RATINGS.md.",
+ "matches": [
+  {
+   "source": "sepulveda2011",
+   "fish": "wahoo",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS"
+   ],
+   "stock": "Same species, Pacific fish",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      75.0,
+      79.0
+     ],
+     "how": "The tagged wahoo averaged 25.0 C, give or take 1.1, and stayed above the thermocline 98-99% of the time."
+    },
+    "bottom": {
+     "there": "Offshore rocks and banks (Alijos Rocks, Hurricane Bank)",
+     "here": "Shelf-edge ledge, humps and wrecks",
+     "match": "part",
+     "how": "Both rise from deeper water next to blue water. Ours is mostly a long drop-off, not lone peaks.",
+     "here_src": "safmc_dw_hapc"
+    }
+   }
+  },
+  {
+   "source": "heidmann2024",
+   "fish": "mutton_snapper",
+   "florida": [
+    "KEYS",
+    "SE"
+   ],
+   "stock": "Same species, US Virgin Islands fish",
+   "conditions": {
+    "bottom_temp_f": {
+     "there": [
+      82.9,
+      84.0
+     ],
+     "here": [
+      82,
+      86
+     ],
+     "how": "Bottom water at 80 ft, June to August. Ours is the summer surface in the Keys, because we have no bottom record there.",
+     "here_src": "florida-waters.json, Keys surface June to August"
+    },
+    "depth_ft": {
+     "there": [
+      60,
+      72
+     ],
+     "here": [
+      30,
+      120
+     ],
+     "how": "Half of the detections were in 60-72 ft. Our reef edge has those depths.",
+     "here_src": "NOAA depth grid in the app"
+    },
+    "bottom": {
+     "there": "Spur and groove coral reef and hard bottom at the shelf edge",
+     "here": "Spur and groove coral reef and hard bottom along the reef tract",
+     "match": "yes",
+     "how": "The same kind of reef.",
+     "here_src": "ncrmp"
+    },
+    "season": {
+     "there": "Gathers to spawn March to July, most April to June",
+     "here": "Riley's Hump gatherings in late spring and summer",
+     "match": "yes",
+     "how": "Same part of the year.",
+     "here_src": "gcoos_mutton"
+    }
+   }
+  },
+  {
+   "source": "murchie2011",
+   "fish": "bonefish",
+   "florida": [
+    "KEYS",
+    "SE"
+   ],
+   "stock": "Same kind of flats fish, Bahamas",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      48.3,
+      105.1
+     ],
+     "how": "Lowest and highest hourly readings in shallow tidal creeks. Ours is open water by month, so it misses the hottest and coldest hours on the flats."
+    },
+    "depth_ft": {
+     "there": [
+      1,
+      8.2
+     ],
+     "here": [
+      0,
+      20
+     ],
+     "how": "Loggers sat in 1 to 8 ft.",
+     "here_src": "NOAA depth grid in the app"
+    }
+   }
+  },
+  {
+   "source": "nemeth2007",
+   "fish": "red_hind",
+   "florida": [
+    "KEYS",
+    "SE"
+   ],
+   "stock": "Same species, US Virgin Islands fish",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      78.8,
+      81.5
+     ],
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "how": "Bottom water at 130 ft while they spawned, December to February. Ours is the winter surface."
+    },
+    "depth_ft": {
+     "there": [
+      98,
+      148
+     ],
+     "here": [
+      30,
+      330
+     ],
+     "how": "Spawning reefs at 98-115 and 115-148 ft.",
+     "here_src": "NOAA depth grid in the app"
+    },
+    "bottom": {
+     "there": "Coral reef along the shelf edge",
+     "here": "Coral reef along the reef tract edge",
+     "match": "yes",
+     "how": "The same kind of reef, with less living coral here.",
+     "here_src": "ncrmp"
+    }
+   }
+  },
+  {
+   "source": "williams2024",
+   "fish": "queen_snapper",
+   "florida": [
+    "KEYS",
+    "SE"
+   ],
+   "stock": "Same species, Puerto Rico fish",
+   "conditions": {
+    "depth_ft": {
+     "there": [
+      840,
+      1319
+     ],
+     "here": [
+      500,
+      1800
+     ],
+     "how": "The fish came from 840 to 1,319 ft.",
+     "here_src": "NOAA depth grid in the app"
+    },
+    "bottom": {
+     "there": "Steep rocky seamounts and banks",
+     "here": "Steep slope, humps and deep rock off the Keys and southeast Florida",
+     "match": "part",
+     "how": "Steep rock in both. We have few seamounts.",
+     "here_src": "safmc_dw_hapc"
+    }
+   }
+  },
+  {
+   "source": "musyl2003",
+   "fish": "bigeye_tuna",
+   "florida": [
+    "NE",
+    "ECF",
+    "PAN"
+   ],
+   "stock": "Same species, Pacific fish",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      75,
+      77
+     ],
+     "how": "Fish near a buoy spent the day in about 75 F water, and the surface layer is about 77 F."
+    },
+    "depth_ft": {
+     "there": [
+      14400,
+      16200
+     ],
+     "here": [
+      1000,
+      9000
+     ],
+     "how": "Bottom depth there is far deeper than off most of Florida.",
+     "here_src": "NOAA depth grid in the app"
+    }
+   }
+  },
+  {
+   "source": "lam2016",
+   "fish": "sailfish",
+   "florida": [
+    "SE",
+    "KEYS",
+    "PAN",
+    "SW"
+   ],
+   "stock": "Same western Atlantic sailfish: some of the tagged fish swam past Florida",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      72.3,
+      93.0
+     ],
+     "how": "All tag surface readings. 72% were 77-84 F."
+    },
+    "currents": {
+     "there": "Yucatan Current and Loop Current",
+     "here": "Florida Current and Gulf Stream, fed by the Loop Current",
+     "match": "yes",
+     "how": "One connected current.",
+     "here_src": "lam2016"
+    }
+   }
+  },
+  {
+   "source": "secor2021",
+   "fish": "black_sea_bass",
+   "florida": [
+    "NE",
+    "ECF"
+   ],
+   "stock": "Same species, but the northern stock, which migrates. Ours stays put",
+   "conditions": {
+    "depth_ft": {
+     "there": [
+      85,
+      98
+     ],
+     "here": [
+      45,
+      160
+     ],
+     "here_src": "serfs",
+     "how": "Two sites, 85 and 98 ft on average. Ours are caught most inside 100 ft."
+    },
+    "bottom": {
+     "there": "A sunken freighter and a low artificial reef",
+     "here": "Wrecks, artificial reefs and low hard bottom",
+     "here_src": "bacheler2016",
+     "match": "yes",
+     "how": "The same kind of low structure."
+    }
+   }
+  }
+ ]
+}

@@ -111,6 +111,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Small fish, shrimp, crabs, worms and snails. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
+- **What to look for:**
+  - Shallow, clear reefs with branching coral. Young fish are in mangroves and grass. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Jul, Aug: SE, KEYS: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A)
+  - May, Jun, Sep, Oct, Nov: SE, KEYS: The shallowest reefs: Keys survey divers saw them on 30% of dives inside 20 ft and 8% at 40-60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 75-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

@@ -105,6 +105,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Shrimp, small crabs, fish eggs and plants. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
+- **What to look for:**
+  - Grass, mangroves and jetties for small ones. Deeper channels and offshore reefs for grown fish. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Nov, Dec: Grown fish move offshore to spawn. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
+  - May, Jun, Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Comfortable in about 64-86°F and tolerate 50-95°F, so they stay in most Florida shallows all year.

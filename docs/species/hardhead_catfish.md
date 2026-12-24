@@ -105,6 +105,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Almost anything: algae, worms, shrimp, crabs and small fish. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+- **What to look for:**
+  - Murky water in bays and creeks. ([Florida Museum](https://floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/hardhead-catfish) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - May, Jun, Jul, Aug, Sep: Spawning in shallow bays. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
+  - Jun, Jul, Aug, Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.75, front 0.75, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Most active in about 68-88°F water; they move deeper when it gets cold.

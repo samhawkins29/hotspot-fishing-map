@@ -1,0 +1,55 @@
+// Fish guide (data/fish-guide.json) and source grades (data/source-grades.json).
+// Run: node dev/fish-guide-check.mjs
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { compileRules } from '../js/hotspot-engine.js';
+import { lookHTML, guideHTML, nowLines } from '../js/fishguide.js';
+
+const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
+const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
+const tipGrades = json('tip-grades.json').tips, values = json('value-sources.json').fish;
+const ids = rules.species.map((s) => s.id), regions = rules.regions.map((r) => r.id);
+let bad = 0;
+const check = (name, problems) => { console.log(problems.length ? 'FAIL' : 'PASS', '', name, problems.slice(0, 8).join(' | ')); bad += problems.length ? 1 : 0; };
+const lines = Object.entries(guide.fish).flatMap(([id, f]) => Object.entries(f).flatMap(([part, list]) => list.map((e) => ({ id, part, ...e }))));
+
+check('every fish in the rules has an entry, and no extras', [...ids.filter((i) => !guide.fish[i]), ...Object.keys(guide.fish).filter((i) => !ids.includes(i))]);
+const PARTS = ['why', 'wants', 'look', 'catch', 'when', 'bigger', 'release', 'year', 'temp'];
+check('parts are ' + PARTS.join(', '), lines.filter((l) => !PARTS.includes(l.part)).map((l) => l.id + ' ' + l.part));
+check('every line has text and a source', lines.filter((l) => !l.text || !l.src?.length).map((l) => l.id + ': ' + l.text));
+check('every source is graded C or better', lines.flatMap((l) => l.src.filter((s) => (s.startsWith('tip:') ? !tipGrades[s.slice(4)]?.use : !(grades.sources[s]?.score >= 40))).map((s) => l.id + ' ' + s)));
+check('month lines name real months and regions', lines.filter((l) => (l.part === 'year' && !(l.months?.length && l.months.every((m) => m >= 1 && m <= 12))) || (l.regions && !(l.regions.length && l.regions.every((r) => regions.includes(r))))).map((l) => l.id + ': ' + l.text));
+check('no size, bag or season limits typed in', lines.filter((l) => /\b(bag|size) limit|\bper (person|angler|day)\b|minimum size|\d+\s*(in|inch|inches|")\s*(fork|total|minimum)|season (opens|closes)/i.test(l.text)).map((l) => l.id + ': ' + l.text));
+check('no guesses worded as fact', lines.filter((l) => /\bestimate\b|not verified|not sourced|probably our/i.test(l.text)).map((l) => l.id + ': ' + l.text));
+check('no long dashes', lines.filter((l) => /[\u2014\u2192]/.test(l.text)).map((l) => l.id + ': ' + l.text));
+check('lines are short enough for the card', lines.filter((l) => l.text.length > 220).map((l) => l.id + ' ' + l.text.length));
+check('every value source is on file', Object.entries(values).flatMap(([i, v]) => Object.values(v).flat().filter((s) => !reviews[s]).map((s) => i + ' ' + s)));
+
+// the card: every fish, region and month gives clean text, and says so where nothing is known
+const broken = [];
+for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++) {
+  const h = lookHTML(guide, id, region, m) + guideHTML(guide, id, region, m);
+  if (/undefined|null|NaN/.test(h) || !h) broken.push(`${id} ${region} ${m}`);
+  // a card without the lines in view (cold stress, see-and-release fish) must carry every line in the fold
+  const all = guideHTML(guide, id, region, m, { leadShown: false }), plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (nowLines(guide, id, region, m).some((e) => !all.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
+  if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
+}
+check('every card reads clean and shows its gaps', broken);
+
+// the score: an unsourced value counts less, never more, and no trust at all leaves the rules as they are
+const plain = compileRules(rules), rated = compileRules({ ...rules, trust: grades.trust });
+const wrong = [];
+for (const id of ids) for (const [k, w] of Object.entries(plain.byId[id].w)) {
+  const r = rated.byId[id].w[k];
+  if (!(r <= w + 1e-9 && r >= w / 2 - 1e-9)) wrong.push(`${id} ${k} ${w} -> ${r}`);
+}
+check('source grades keep each weight between half and full', wrong);
+
+for (const [tool, name] of [['grade_sources.py', 'source grades'], ['build_fish_guide.py', 'fish guide sources']]) {
+  let out = ''; try { execFileSync('python3', ['-I', new URL('../tools/' + tool, import.meta.url).pathname, '--check']); } catch (e) { out = String(e.stdout || e.message); }
+  check(name + ' are up to date', out ? [out.trim()] : []);
+}
+const known = (part) => ids.filter((i) => guide.fish[i][part]).length;
+console.log(`\n${lines.length} lines. Fish with a source for: food ${known('wants')}, temperature ${known('temp')}, what to look for ${known('look')}, where by month ${known('year')} of ${ids.length}`);
+process.exit(bad ? 1 : 0);

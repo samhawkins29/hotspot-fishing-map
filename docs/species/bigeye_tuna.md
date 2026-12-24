@@ -105,6 +105,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Aug, Sep, Oct, Nov: ECF: Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+  - Jan, Nov, Dec: SW: Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- **Water temperature:**
+  - Pacific tags: about 55-75°F by day, down deep, and 75-77°F at night. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.83, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 70-82°F; this tuna feeds deep by day in much colder water, so surface temperature is only a rough guide.

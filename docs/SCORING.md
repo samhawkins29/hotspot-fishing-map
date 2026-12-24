@@ -54,6 +54,8 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   Offshore fish with min depth ≥ 60 ft need the shallowest depth within ~0.5 nm to be at least min + 10 ft (wahoo
   never scores shallower than 110 ft); reef fish that live on walls (`slope.target` set or `ledge` preferred) need
   only 0.85 × min, so the wall itself isn't cut off.
+- **Source ratings**: each term's weight is then multiplied by 0.5 to 1 by how good its source is
+  ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)).
 - **Terms** (weights in `species[].weights`, terms with weight 0 or missing data are dropped):
   - SST: trapezoid on `sst_f` (min, opt_min, opt_max, max).
   - Cloud gaps: when an SST or chlorophyll image is loaded but this cell has no reading, the term is not dropped
@@ -132,8 +134,8 @@ reminder (links only), confidence. Text is plain angler language.
 
 ## Evidence standard
 
-- Every number has a source in `sources[]` (types: peer_reviewed, agency, academic_other, magazine, forum) or is marked an
-  estimate in `season_basis`, `*_confidence` or `caveats`.
+- Every number has a source in `sources[]` (types: peer_reviewed, agency, academic_other, magazine, forum) or is an older
+  estimate, marked in `season_basis`, `*_confidence` or `caveats`.
 - Confidence: high = several agreeing agency or peer-reviewed sources; medium = one good source; low = estimate or weak source.
 - Captain and forum advice is checked against sources before it changes the model.
 
