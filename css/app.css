@@ -139,6 +139,18 @@ body.tap-beside #info-sheet {
 .tm-item[role="menuitemradio"][aria-pressed="true"]::after { content: '✓'; font-size: 1.2rem; background: none; color: var(--accent); }
 .tm-slider { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 0 8px; font-weight: 600; }
 .tm-slider input { flex: 1; min-width: 0; height: 36px; accent-color: var(--accent); }
+/* the small refresh button (js/refresh.js): route card, Top spots, top label, Maps menu */
+.refresh-btn {
+  flex: none; display: grid; place-items: center; min-width: var(--touch); min-height: var(--touch); padding: 0; border: none;
+  border-radius: var(--radius); background: transparent; color: var(--link); cursor: pointer;
+}
+.refresh-btn .ico { width: 1.45rem; height: 1.45rem; }
+.refresh-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.refresh-btn.is-busy .ico { animation: refresh-spin 1s linear infinite; }
+@keyframes refresh-spin { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .refresh-btn.is-busy .ico { animation: none; opacity: .5; } }
+.tm-refresh { display: flex; align-items: center; gap: 8px; padding: 0 0 0 10px; font-weight: 600; }
+.tm-refresh .tm-txt { flex: 1; min-width: 0; }
 .tm-hint { margin: 2px 6px 0; font-size: .85rem; color: var(--muted); }
 .tm-hint:empty { display: none; }
 /* a dot on Tools when something in it is on */
@@ -246,6 +258,8 @@ body.tap-beside #info-sheet {
 .fk-score { flex: none; font-weight: 700; font-size: 1.2rem; }
 .fk-score small { font-size: .8rem; font-weight: var(--weight-body); color: var(--text-2); }
 body.sheet-open .rp-banner { display: none; }
+/* in the two card headers: tight side padding, so the title keeps its width */
+.rt-refresh, .ts-again { min-width: 48px; }
 
 /* Helpful notes (js/notes.js). On: a normal paragraph. Off: a small "!" that opens the note on tap. */
 help-note { display: block; margin: 1em 0; }

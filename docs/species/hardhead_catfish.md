@@ -53,15 +53,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Fish-finder (Carolina) rig. Rods: Inshore spinning. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Rigs: Fish-finder (Carolina) rig. Rods: Inshore spinning. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### Bait and lures
 
-- Bait: Shrimp, Cut bait. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Bait: Shrimp, Cut bait. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### How to fish it
 
-- Bites almost any natural bait on the bottom in murky water. To avoid them, fish lures or live bait off the bottom. Sharp, venomous spines: unhook with pliers and keep hands clear. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+- Bites almost any natural bait on the bottom in murky water. To avoid them, fish lures or live bait off the bottom. Sharp, venomous spines: unhook with pliers and keep hands clear. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ### Best light, tide and moon
 
@@ -73,7 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

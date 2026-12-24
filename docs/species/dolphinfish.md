@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It lives near floating things and sargassum mats. Flyingfish are about a quarter of what grown ones eat. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
 - The app: Not tied to the bottom; floating weed and debris hold them, and the map can't see those yet. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 
 ### Depth
@@ -84,29 +85,29 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - **Source not rated yet:** Bait: Medium ballyhoo (horse ballyhoo for bigger fish), Whole squid for school fish, Live pilchards to pitch, Bonito or sardine chunks. Lures: Feathers (hot pink, bright green), Small chuggers, Sea witch skirts (blue/white, green/pink/chartreuse). ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 - Tip, Jul. PAN: Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
-- Tip, SE, KEYS: Naked skipping ballyhoo in Keys; skirted up here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
 - Tip, SE: Free-swim live pilchards; chum with bonito chunks. ([Bar Jacks](https://www.youtube.com/watch?v=sdBdqsIYZ8I) C)
 - Tip, SE: Live sardines thrown to fish around the boat. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 
 ### How to fish it
 
-- Tip, Feb-Apr. SE: Lose the school? Run back to the birds; drop to 20 lb fluoro. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) B)
-- Tip, KEYS: Troll to find, then live bait and poppers. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) B)
+- KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- NE: Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
-- Tip, NE: Drop to ~8 kn with ballyhoo under skirts on fluoro for dolphin. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mostly daytime: it hunts by sight. It may also feed at night under a bright moon. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

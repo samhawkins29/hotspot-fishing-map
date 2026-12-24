@@ -47,7 +47,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 - Satellite images must line up exactly with the chart (georeferenced, reprojected to Web Mercator client-side).
 - The app checks for newer satellite data every time it opens or comes back online, and replaces the cached copy.
 - Every satellite layer shows its age on screen. Cloud gaps filled from older readings show their own age.
-- Depth comes from SRTM15+ corrected to NOAA chart soundings. Do not add a depth source that makes the grid disagree with
+- Depth comes from NOAA BlueTopo and the 2023 Coastal Relief Model, set to NOAA chart soundings ([DEPTHS.md](DEPTHS.md)). Do not add a depth source that makes the grid disagree with
   the chart.
 
 ## Science and realism

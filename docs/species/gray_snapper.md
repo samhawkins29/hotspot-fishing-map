@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Grown fish live by structure: reefs, mangroves and seagrass. They spawn from June to August. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - Reef, wreck or ledge close to grass or sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
 - The app: Sticks close to bottom structure such as coral reef, patch reefs, sunken ships and concrete rubble and bridge spans; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 
@@ -35,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun-Aug: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/gray-snapper/) A)
 - Dec-Jan. KEYS: A captain finds many in the shallow backcountry. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
 - Sep. BIGBEND: A captain finds them in 30-40 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- May, Sep-Nov. KEYS: On reefs at every depth: survey divers saw them on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May, Sep-Nov. KEYS: On reefs at every depth: survey divers saw one of 11 in or more on 15-23% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Aug-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 17 to 20% of hauls in these months, 2% in January to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
 - Tip, ECF: Ponce reefs 5-10 mi out in 70-90 ft, more out to 35+ mi. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 - Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
@@ -89,6 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - ECF: Fish the June to August spawn. Off Daytona, grown ones still top 10 lb. ([Capt. John Ellis](https://floridasportfishing.com/ponce-inlet-snapper) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
 - NE: Big ones show in June and July. In December and January, look around 130 ft. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B; [Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
+- KEYS: Go deeper: divers saw fish of 10 in on average in 30-45 ft, against 8.2 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 ### Letting it go
 

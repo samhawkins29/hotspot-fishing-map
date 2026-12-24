@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It hunts crabs in shallow bays, down to about 40 ft. Pups live in the grass beds. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
 
 ### Depth
 
@@ -17,7 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
-- **Gap:** no source graded C or better yet.
+- Likes water above about 70°F and moves with it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+- **Still missing:** a source for the surface temperature value the score uses.
 
 ### Breaks, color and drop-offs
 
@@ -35,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Blue crab above all, plus shrimp, mantis shrimp and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
 
 ### Stays put or follows
 
@@ -71,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

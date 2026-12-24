@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It stays mostly in the top 330 ft of open water and gathers under drifting things such as driftwood. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 
 ### Depth
 
@@ -41,7 +41,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Whatever is there: flyingfish, sardines, anchovies, small tunas, squid and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 
 ### Stays put or follows
 
@@ -70,7 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Daylight. It hunts by sight near the surface. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/) B)
 
 ### Bigger fish
 
@@ -78,7 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

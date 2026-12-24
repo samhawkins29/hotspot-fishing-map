@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It moves in and out with the tide along sandy beaches, oyster bars and grass, and its longer trips follow water temperature. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -41,7 +42,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Sand fleas above all, plus other crustaceans and shellfish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
 
 ### Stays put or follows
 
@@ -58,7 +59,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
-- Tip, Apr. PAN: Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 
 ### Bait and lures
 
@@ -66,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr. PAN: Sand fleas and shrimp in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
@@ -78,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

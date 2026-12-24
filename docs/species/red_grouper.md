@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- PAN, BIGBEND, SW: It digs sand out of holes in the rock and stays there. Tagged fish were caught again within about 1.2 nautical miles. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
 - Low hard bottom with potholes and solution holes, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A; [Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 
@@ -32,7 +33,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Jul-Aug, Nov-Dec. SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Apr-Sep. NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- May-Nov. KEYS: Past 40 ft: survey divers saw them on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. KEYS: Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS Dec-Apr; SW Jan, Sep-Oct; BIGBEND Jan, Sep-Oct; PAN Jan, Sep-Oct.
 
 ### Spawning
@@ -78,11 +79,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- PAN, BIGBEND, SW: Morning or midday on commercial hook lines, and slightly better between new and full moon than on either one. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 
 ### Bigger fish
 
 - SW: From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
+- KEYS: Go deeper: divers saw fish of 18.5 in on average in 60-100 ft, against 13.6 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- PAN, BIGBEND, SW: Head south: commercial fish averaged about 25 in south of Clearwater and 23.5 in north of it. Depth made no difference. ([SEDAR12-DW03 1979](https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005) A)
 
 ### Letting it go
 

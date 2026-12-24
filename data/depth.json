@@ -1,5 +1,5 @@
 {
- "source": "SRTM15+ v1 (NOAA CoastWatch ERDDAP srtm15plus) + NOAA ENC chart soundings",
+ "source": "NOAA BlueTopo and 2023 Coastal Relief Model, set to NOAA chart soundings",
  "units": "feet",
  "nodata": 0,
  "width": 1201,

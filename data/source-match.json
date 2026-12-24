@@ -268,33 +268,6 @@
    }
   },
   {
-   "source": "andrzejaczek2023",
-   "fish": "blue_marlin",
-   "florida": [
-    "NE",
-    "ECF",
-    "SE",
-    "KEYS"
-   ],
-   "stock": "Same Atlantic fish, tagged across the western North Atlantic",
-   "conditions": {
-    "surface_temp_f": {
-     "there": [
-      77.5,
-      83.3
-     ],
-     "how": "Surface where the tagged fish swam averaged 26.9 C, give or take 1.6."
-    },
-    "season": {
-     "there": "North in summer, south in winter",
-     "here": "Longline observers off northeast Florida had them most June to August",
-     "match": "yes",
-     "how": "The same summer push north.",
-     "here_src": "noaa_observer_log"
-    }
-   }
-  },
-  {
    "source": "abecassis2012",
    "fish": "swordfish",
    "florida": [
@@ -385,6 +358,33 @@
      "match": "no",
      "how": "Oxygen at 1,300 ft: about 35 there, 119 to 182 here. So their shallow days (about 250 ft) don't apply to Florida.",
      "here_src": "woa23"
+    }
+   }
+  },
+  {
+   "source": "andrzejaczek2023",
+   "fish": "blue_marlin",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS"
+   ],
+   "stock": "Same Atlantic fish, tagged across the western North Atlantic",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      77.5,
+      83.3
+     ],
+     "how": "Surface where the tagged fish swam averaged 26.9 C, give or take 1.6."
+    },
+    "season": {
+     "there": "North in summer, south in winter",
+     "here": "Longline observers off northeast Florida had them most June to August",
+     "match": "yes",
+     "how": "The same summer push north.",
+     "here_src": "noaa_observer_log"
     }
    }
   }

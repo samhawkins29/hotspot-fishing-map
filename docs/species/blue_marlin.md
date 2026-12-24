@@ -242,7 +242,7 @@ NE: peak none; shown 4/12 months; ECF: peak none; shown 12/12 months; SE: peak n
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed why text, techniques, caveats, rules note. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 4/23 before, 23/23 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning filled May-Sep, Straits of Florida peak mid-Jul, N Gulf Loop Current (richardson2009, rooker2012). SE/KEYS season proposals rejected (spawning-only evidence). weights {'sst': 0.35, 'front': 0.35, 'chl': 0.15, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.3, 'front': 0.3, 'chl': 0.15, 'depth': 0.15, 'slope': 0.1, 'struct': 0.0}; depth {'min': 300, 'opt_min': 600, 'opt_max': 20000, 'max': 25000} -> {'min': 250, 'opt_min': 400, 'opt_max': 4000, 'max': 15000, 'gate_max': False}; slope set; front floor 0.35
-- 2026-12-23 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108) **(PR open, not live yet)**: ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.
+- 2026-12-24 [#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108): ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.
 
 ## Where the data lives
 

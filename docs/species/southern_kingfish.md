@@ -9,7 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It likes rough surf, such as sandbars, where breaking waves stir food out of the sand. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
+- **Still missing:** a source for the structure value the score uses.
 
 ### Depth
 
@@ -37,7 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Small crabs and other crustaceans that the surf digs up, plus small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/southern-kingfish/) A)
 
 ### Stays put or follows
 
@@ -58,10 +59,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Sand fleas (mole crabs) dug at the waterline, Fresh shrimp pieces, Clams, Fishbites strips. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
-- Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 
 ### How to fish it
 
+- Dec. NE: Live or dead shrimp in the river and at the jetties in December. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - Fish the first trough and any cut in the bar. Small hooks (1/0-2/0) and small baits for small mouths. Moving water and the two hours around high tide are usually best. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
@@ -74,7 +75,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

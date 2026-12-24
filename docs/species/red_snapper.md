@@ -103,6 +103,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- PAN, BIGBEND, SW: Morning or midday on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 - Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
 
 ### Bigger fish

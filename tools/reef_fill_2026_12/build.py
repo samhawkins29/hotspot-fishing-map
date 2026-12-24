@@ -9,22 +9,23 @@ reef or hard bottom, always inside the mapped area. Left out: "probable" bottom,
 coarse Gulf sediment map, which are not reef maps. Dry Tortugas National Park stays in: its no-take
 area is closed by its outline in data/closed-areas.json, so points there never score. Output: data/reef-fill.json.
 """
-import json, math
+import json, math, sys
 from pathlib import Path
-import numpy as np
 from shapely.geometry import box, shape
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bathy import Bathy
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 TYPES = ["mapped_coral_reef", "mapped_hardbottom"]
 HABITAT = {"Coral Reef": 0, "Hardbottom": 1, "Live bottom (pavement)": 1}
 STEP = 0.5 / 60          # square size, degrees (half a nautical mile of latitude)
 MIN_KM2 = 0.01           # ignore slivers
-WEST, SOUTH, NORTH = -88.5, 23.5, 31.5
+WEST, SOUTH = -88.5, 23.5
 
 
 def main():
-    h = json.loads((DATA / "depth.json").read_text())
-    depth = np.fromfile(DATA / "depth.bin", "<u2").reshape(h["height"], h["width"])
+    grid = Bathy()
     cells = {}
     for f in json.loads((DATA / "hardbottom.json").read_text())["features"]:
         p = f["properties"]
@@ -45,8 +46,7 @@ def main():
     pts = []
     for (j, i, t), (area, _, (x, y)) in sorted(cells.items()):
         if area < MIN_KM2: continue
-        d = int(depth[min(h["height"] - 1, round((NORTH - y) * 120)), min(h["width"] - 1, round((x - WEST) * 120))])
-        pts.append([round(x, 4), round(y, 4), t, d])
+        pts.append([round(x, 4), round(y, 4), t, grid.depth(round(x, 4), round(y, 4))])
     out = {"note": "Built by tools/reef_fill_2026_12/build.py from data/hardbottom.json. [lon, lat, type index, depth ft (0 = unknown)]",
            "types": TYPES, "points": pts}
     dst = DATA / "reef-fill.json"

@@ -41,22 +41,22 @@ Match is -1 to 1, 0 = guessing. Held-back years 1999-2005, `dev/swordfish-catch-
 |---|---|---|---|---|
 | Panhandle | 101 | -0.23 | **0.74** | flat |
 | East-central | 109 | -0.38 | 0.11 | 0.21 |
-| Southeast | 58 | 0.05 | 0.18 | 0.04 |
-| Keys | 147 | -0.11 | 0.03 | 0.62 |
-| Northeast | 21 | 0.21 | 0.12 | **0.95** (with south Georgia) |
-| All | 436 | -0.08 | **0.45** | |
+| Southeast | 58 | 0.07 | 0.24 | 0.04 |
+| Keys | 147 | -0.10 | 0.03 | 0.62 |
+| Northeast | 21 | 0.19 | 0.15 | **0.95** (with south Georgia) |
+| All | 436 | -0.07 | **0.45** | |
 
-On 1992-1998, the years the rules were set on: Panhandle -0.17 to 0.76, southwest 0 to 0.66, SE 0.08 to 0.10, east-central -0.36 to 0.02, Keys -0.26 to -0.01,
-NE -0.22 to -0.19.
+On 1992-1998, the years the rules were set on: Panhandle -0.17 to 0.76, southwest 0 to 0.66, SE 0.09 to 0.11, east-central -0.36 to 0.02, Keys -0.25 to -0.01,
+NE -0.23 to -0.17.
 
 **Fish to target now** ranks swordfish 15 points lower (`SPECIAL_TRIP`): it takes a long run and its own gear, so it shouldn't be a newcomer's first pick.
 
 Read it honestly:
 
 - **The Gulf is the real gain.** But deep Gulf sets were mostly for tuna. Using only sets with no tuna, 42 Panhandle squares are left, nearly all inside
-  the good band, and the score does not rank them (-0.26).
+  the good band, and the score does not rank them (-0.24).
 - **On the Atlantic side depth barely matters** between 600 and 2,700 ft. The score shows the right water, not the right spot in it.
-- **NE position: no better than guessing.** 21 squares held back, and -0.19 on the 96 squares from 1992-1998. Its months are the solid part. They
+- **NE position: no better than guessing.** 21 squares held back, and -0.17 on the 96 squares from 1992-1998. Its months are the solid part. They
   come from about 6,900 sets, only 758 of them off Florida, the rest off south Georgia. Going past 70 nm did not raise the catch off Florida.
 - SE, Keys and ECF months were clearer in 1992-1998 than after. August to December against the rest, 1999-2005: SE 32 against 28, Keys 32 against 26,
   ECF 16 against 18.

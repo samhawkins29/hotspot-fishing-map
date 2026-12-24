@@ -9,7 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
-- **Gap:** no source graded C or better yet.
+- It comes onto the flats to dig food out of the bottom, then drops back to deeper water as the tide falls. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Depth
 
@@ -38,7 +38,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Crabs, shrimp, clams, snails, worms and small fish such as toadfish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Stays put or follows
 
@@ -67,15 +67,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- The rising tide, often in water less than a foot deep. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Sep-Nov: Fall: the big ones spend summer in deep water and come back to the flats as it cools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonefish/) B)
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- 96% lived in a Keys study. The ones that died had often been caught 5 to 10 times. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ## Checks
 

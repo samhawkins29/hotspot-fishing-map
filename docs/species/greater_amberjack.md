@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It holds on rocky reefs, wrecks and floating debris, mostly in 60-240 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/greater-amberjack/) B)
 - Tall wrecks, towers and ledges with bait stacked over them. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Andaloro 1997](https://media.eol.org/pages/46578022/articles) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - The app: Sticks close to bottom structure such as sunken ships, steel reefs, concrete rubble and bridge spans and wrecks; spots near mapped structure score higher. ([Boyle 2022](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/12034boyle.pdf) A; [NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 
@@ -88,7 +89,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

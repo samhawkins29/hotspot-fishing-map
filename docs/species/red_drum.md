@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- Young fish stay in estuaries and river mouths until age 3 or 4, then move to open coast. Grown ones come back in to spawn. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
 - The app: Often feeds around artificial reef modules, concrete rubble and bridge spans, rock piles and hard bottom, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 
 ### Depth
@@ -49,7 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Small fish once they pass about 8 in, and blue crab for the grown ones. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/red-drum/) B)
 
 ### Stays put or follows
 
@@ -67,40 +68,45 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
-- Tip, Apr. PAN: Spring: 1/2-oz gold or silver spoons for shallow reds; sand fleas for pompano. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
-- Tip, Sep-Dec. NE: Fall bull reds: three-way rig on river drop-offs. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) B)
 - Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
-- Tip, Jun-Jul. BIGBEND: Summer reds: cut pinfish on a 3/0 under the mangroves, no cork. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
-- Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
+- Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 
 ### Bait and lures
 
 - Bait: Live or fresh shrimp, Blue crab (whole 4-5 in crab for bull reds), Fiddler crabs, Cut mullet or ladyfish. Lures: 1/8 oz gold weedless spoon, 1/4 oz D.O.A. shrimp, 1/4-3/8 oz jig with soft plastic, 3-5 in jerkbait (rigged weedless). ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 - Tip, Dec. NE: Winter river and jetty: live or dead shrimp, light gear. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/december-13-weekend-fishing-report) C)
 - Tip, Sep-Oct. NE: Weedless plastics of at least 1/4 oz for reds in the grass. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
-- Tip, NE: Cast past grass points with a 1/4-oz weedless spoon. ([Capt. John Eggers](https://www.floridasportsman.com/editorial/redfish-in-jacksonville/401787) C)
 
 ### How to fish it
 
+- Oct-May. NE: Live shrimp under a float, drifted with the tide along structure. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
+- Aug. NE: Cut mullet or crab on the incoming tide in August. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+- NE: A 1/4 oz weedless spoon cast past a grass point, just fast enough to stay off the bottom. ([Capt. John Eggers](https://www.floridasportsman.com/editorial/redfish-in-jacksonville/401787) C)
+- Oct. SW: Live pilchards or shrimp on the flats on the first of the incoming tide. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Jun-Jul. BIGBEND: Cut pinfish on a 3/0 hook, no cork, tight under the mangroves on the incoming tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
+- Apr. PAN: 1/2 oz silver or gold spoons in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
-- Tip, Oct-Nov. SW: Reds: oyster bars on low water, mangroves on high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 - Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides. Loop knot on jigs, snap swivel on spoons. Bull reds: heavier tackle and a big circle hook in the surf and inlets. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
 
 ### Best light, tide and moon
 
-- Tip, Oct. SW: In early October 24-30-inch redfish were eating live pilchards or shrimp on the flats near Pine Island during the first part of the incoming tide. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-- Tip, Oct-Nov. SW: Freeline or cork live bait near oyster bars on the lower tides and along the mangroves on the high tides. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Aug. NE: The incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
+- Oct-Nov. SW: The first of the incoming tide. Oyster bars at low water, mangroves at high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A; [Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- Sep-Dec. NE: Blue crab on the bottom along river drop-offs, with 6-20 oz of lead to hold. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) B)
+- Nov. PAN: Find the menhaden schools in November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 
 ### Letting it go
 
+- 84 to 96% lived in studies, but over half of those hooked in the throat or gut died. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Aug-Oct. NE: Land a big one in about 8 minutes, then hold it facing the current until it recovers. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) A)
 - Tip, Sep-Dec. NE: Keep bull reds in the water and release fast. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) A)
-- Tip, Aug-Oct. NE: Land spawners in about 8 minutes and revive into the current. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) A)
 
 ## Checks
 

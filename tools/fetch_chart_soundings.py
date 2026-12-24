@@ -14,6 +14,7 @@ M_TO_FT = 3.28084
 p = argparse.ArgumentParser()
 p.add_argument("--bbox", default="-88.5,23.5,-78.5,31.5")
 p.add_argument("--out", default="soundings.json")
+p.add_argument("--bands", nargs="+", default=BANDS, help="chart scales to read, e.g. enc_approach")
 a = p.parse_args()
 
 def get(url, tries=4, data=None):
@@ -27,7 +28,7 @@ def get(url, tries=4, data=None):
             time.sleep(2 ** i)
 
 pts, seen = [], set()
-for svc in BANDS:
+for svc in a.bands:
     layers = get(BASE.format(svc=svc) + "/layers?f=json")["layers"]
     lid = next(l["id"] for l in layers if l["name"].endswith("Sounding_point"))
     q = BASE.format(svc=svc) + f"/{lid}/query?"
@@ -48,6 +49,6 @@ for svc in BANDS:
             pts.append([key[0], key[1], round(z * M_TO_FT, 1)])
         print(svc, i + len(chunk), "/", len(ids), file=sys.stderr)
 
-json.dump({"source": "NOAA ENC soundings (General + Coastal bands), feet below MLLW", "points": pts},
+json.dump({"source": f"NOAA ENC soundings ({', '.join(a.bands)}), feet below MLLW", "points": pts},
           open(a.out, "w"), separators=(",", ":"))
 print(len(pts), "soundings ->", a.out)

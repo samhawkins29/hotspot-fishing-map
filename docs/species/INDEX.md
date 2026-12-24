@@ -40,15 +40,15 @@ Project files are the project's shared folder, outside this repo.
 | Offshore blue water | [Atlantic bluefin tuna](bluefin_tuna.md) | low | moderate |  | yes |  |
 | Offshore blue water | [Bigeye tuna](bigeye_tuna.md) | low | weak |  | yes |  |
 | Offshore blue water | [Blackfin tuna](blackfin_tuna.md) | medium | moderate |  | yes |  |
-| Offshore blue water | [Blue marlin](blue_marlin.md) | medium | moderate |  | yes | #108 |
+| Offshore blue water | [Blue marlin](blue_marlin.md) | medium | moderate |  | yes |  |
 | Offshore blue water | [Dolphinfish (mahi-mahi)](dolphinfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Rainbow runner](rainbow_runner.md) | low | weak |  | yes |  |
-| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes | #108 |
+| Offshore blue water | [Sailfish](sailfish.md) | medium | strong |  | yes |  |
 | Offshore blue water | [Shortfin mako](shortfin_mako.md) | low | weak |  |  |  |
 | Offshore blue water | [Skipjack tuna](skipjack_tuna.md) | low | weak |  | yes |  |
-| Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  | #107 |
+| Offshore blue water | [Swordfish](swordfish.md) | medium | moderate |  |  |  |
 | Offshore blue water | [Wahoo](wahoo.md) | low | moderate |  | yes | #21 |
-| Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes | #108 |
+| Offshore blue water | [White marlin](white_marlin.md) | low | weak |  | yes |  |
 | Offshore blue water | [Yellowfin tuna](yellowfin_tuna.md) | low | moderate |  | yes |  |
 | Nearshore (coastal pelagic) | [Atlantic sharpnose shark](atlantic_sharpnose_shark.md) | low | moderate |  |  |  |
 | Nearshore (coastal pelagic) | [Banded rudderfish](banded_rudderfish.md) | low | weak |  |  |  |

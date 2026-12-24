@@ -72,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Best light, tide and moon
 
 - SE, KEYS, SW: Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
+- PAN, BIGBEND, SW: Just before the full moon: commercial longlines caught up to about 1.4 times as many. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
 
 ### Bigger fish
 
@@ -79,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- It comes up on the flats from channels to dig for food. Big schools also hold on reefs, jetties and wrecks out to about 100 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
 - The app: Sticks close to bottom structure such as sunken ships, wrecks, concrete rubble and bridge spans and artificial reef modules; spots near mapped structure score higher. ([FWC](https://myfwc.com/research/saltwater/fish/permit/life-history/) A)
 
 ### Depth
@@ -39,7 +40,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Crabs, sea urchins, snails and clams. Smaller ones eat mole crabs, clams and barnacles. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
 
 ### Stays put or follows
 
@@ -57,7 +58,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
-- Tip, Jun-Jul, Sep. SW: Permit on crabs with 2/0-3/0 hooks on 35-40 ft wrecks. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
 
 ### Bait and lures
 
@@ -65,11 +65,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
+- Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- The incoming tide, when it moves from channels onto the flats. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/permit/) B)
 
 ### Bigger fish
 
@@ -77,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
 
 ## Checks
 

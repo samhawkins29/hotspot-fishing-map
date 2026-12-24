@@ -35,7 +35,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Food
 
-- **Gap:** no source graded C or better yet.
+- Fish and crustaceans. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
 
 ### Stays put or follows
 
@@ -45,7 +45,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Signs to look for
 
-- **Gap:** no source graded C or better yet.
+- Rocky ledges in very deep water, mostly off south Florida. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/silk-snapper/) A)
 
 ## How to catch it
 
