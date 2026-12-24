@@ -207,6 +207,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return; // byte-range reads (chart preview .pmtiles) go straight to the network
   const url = new URL(req.url);
 
   // "Download this area" fetches tiles itself with cache: 'no-store' and saves them in its own area-* cache;
