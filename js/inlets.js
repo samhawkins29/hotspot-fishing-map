@@ -7,6 +7,8 @@
 // depth grid can't see). Any inlet still without 12 ft water out to the band: the route falls back to
 // the next inlet or says so.
 // Fishing aid only: run the inlet itself by eye and by chart.
+import { distanceNM } from './geo.js';
+
 export const INLETS = [
   // Atlantic, north to south
   { id: 'stmarys', name: 'St. Marys Entrance', lat: 30.700, lon: -81.375 },
@@ -61,3 +63,18 @@ export const INLETS = [
 ];
 
 export const DEFAULT_INLET = 'mayport';
+
+// "Leaving from": one choice shared by Fish to target now, Best ramp and Top spots, saved on this device.
+const FROM_KEY = 'hotspot.fishrank.from.v1';
+/** The inlet picked in "Leaving from", or null for the one nearest the middle of the map. */
+export function pickedInlet() {
+  try { return INLETS.find((i) => i.id === localStorage.getItem(FROM_KEY)) || null; } catch { return null; }
+}
+export function pickInlet(id) { try { localStorage.setItem(FROM_KEY, id); } catch { /* storage blocked */ } }
+export function nearestInlet(lat, lon) {
+  let best = INLETS[0], bd = Infinity;
+  for (const it of INLETS) { const d = distanceNM({ lon: it.lon, lat: it.lat }, { lon, lat }); if (d < bd) { bd = d; best = it; } }
+  return best;
+}
+/** "Mayport" for "Mayport (St. Johns River)". */
+export const shortInlet = (it) => it.name.replace(/\s*\(.*\)$/, '');

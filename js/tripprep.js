@@ -20,8 +20,8 @@ import { loadPremium, buildView, swapLine } from './rig-premium.js';
 import { openGuide } from './guides.js';
 import { compileRules, regionOf } from './hotspot-engine.js';
 import { INLETS } from './inlets.js';
-import { SIDE_FISH } from './fishrank.js';
-import { orderFish, SPECIAL_TRIP } from './fishrank-engine.js';
+import { loadOdds } from './fishrank.js';
+import { orderFish, anglerOdds, SIDE_FISH, SPECIAL_TRIP } from './fishrank-engine.js';
 import { initDayPlan } from './dayplan.js';
 
 export const TRIP_KEY = 'hotspot.tripprep.v1';
@@ -309,8 +309,9 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (!hs) { pickNote = 'The fish scores are still loading. Try again in a moment.'; render(); return; }
     picking = true; pickNote = ''; render();
     try {
-      const lim = planner.limitNm();
-      const rows = orderFish((await hs.rankFish(planner.inletStart(), month())).filter((r) => r.season >= 0.4 && (lim == null || r.run <= lim) && kb.species[r.id]
+      const [ranked, odds] = await Promise.all([hs.rankFish(planner.inletStart(), month(), planner.limitNm()), loadOdds()]);
+      for (const r of ranked) r.odds = anglerOdds(odds, r.region, r.id, month());
+      const rows = orderFish(ranked.filter((r) => r.season >= 0.4 && kb.species[r.id]
         && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id] && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state))).open;
       const of = (test, n) => rows.filter(test).slice(0, n).map((r) => r.id);
       const group = (g) => (r) => r.group === g;

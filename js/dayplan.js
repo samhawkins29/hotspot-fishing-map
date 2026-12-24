@@ -13,9 +13,8 @@
 // stops in order), cruiseKn, date, el }, el being
 // the empty #tp-longtrip box under the range line. setLongTrip(fn) lets a long-trip module add miles: fn(detail) ->
 // { kind, addNm, why: [] } or null (js/boat.js check()).
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
 import { loadBite } from './fishguide.js';
-import { nearestInlet } from './fishrank.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
 import { formatLatLon } from './geo.js';
@@ -56,7 +55,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, rout
 
   const day = () => { const t = getTrip(); t.day ||= {}; t.day.mins ||= {}; t.day.spots ||= {}; return t.day; };
   const month = () => Number(getTrip().date.split('-')[1]);
-  const inlet = () => INLETS.find((i) => i.id === day().from) || (() => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); })();
+  const inlet = () => INLETS.find((i) => i.id === day().from) || pickedInlet() || (() => { const c = map.getCenter(); return nearestInlet(c.lat, c.lng); })();
   const start = () => { const i = inlet(); return i.exit || i; };
   const name = (id) => plain(data().rules?.species.find((s) => s.id === id)?.common_name || id);
   const fish = (id) => data().rundown?.fish.find((f) => f.id === id);

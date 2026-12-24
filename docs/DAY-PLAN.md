@@ -33,7 +33,8 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 
 You type the **full-tank** range. The app plans on two thirds of it, so the reserve is taken off once, in `js/boat.js` and nowhere else. Source: the
 Coast Guard Auxiliary one-third rule as given by the Pennsylvania Fish and Boat Commission. It compares the whole day (dock to spots, between them, trolling, home), says if it
-fits and which stop to drop. It is a check, not a guarantee. A long-trip module can add miles through `setLongTrip()` and the `dayplan` event (see the top of `js/dayplan.js`).
+fits and which stop to drop. While it is on, **Fish to target now** leaves out spots past half of the usable
+miles too (Top spots and Best ramp's own spots do not). It is a check, not a guarantee. A long-trip module can add miles through `setLongTrip()` and the `dayplan` event (see the top of `js/dayplan.js`).
 
 ## data/slow-bite.json (hand-kept)
 
