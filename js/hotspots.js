@@ -465,6 +465,8 @@ export async function initHotspots(map, opts = {}) {
     },
     /** Rules depth band for a fish: { min, opt_min, opt_max, max } in feet, or null. */
     depthBand(id) { const d = C.byId[id]?.raw?.depth_ft; return d ? { ...d } : null; },
+    /** A fish's entry in data/hotspot-rules.json, or null. */
+    rawOf(id) { return C.byId[id]?.raw || null; },
     speciesName(id) { return C.byId[id]?.common || id; },
     /**
      * Hot spot score for any fish at a spot this month, picked on the map or not (catch log).

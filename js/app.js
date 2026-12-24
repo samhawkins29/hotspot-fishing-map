@@ -4,6 +4,7 @@ import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { addReliefLayer, surveyAt } from './relief.js';
+import { initDepthBand, bandFor } from './depthband.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
 import { makeLUT, rgba } from './raster.js';
@@ -185,6 +186,15 @@ const LAYERS = [
     render: renderRelief,
   },
   {
+    id: 'depthband', label: 'Highlight a depth range', on: false, opacity: 0.4,
+    hint: 'Light up only the depths you want to fish',
+    note: 'Colors only the water between two depths, such as 90 to 120 ft, so you can see at a glance where to run. It starts with the best depth for the fish on your map; tap + and - to set your own.',
+    parts: [['depthband', 'raster-opacity', 1]],
+    render: () => { depthBand.render(); applyLayer(LAYERS.find((x) => x.id === 'depthband')); },
+    get attach() { return depthBand.el; },
+    onApply: () => depthBand?.sync(),
+  },
+  {
     id: 'structures', label: 'Reefs, wrecks and structure', on: true, opacity: 1,
     hint: 'Things on the bottom that hold fish',
     note: 'Reefs and wrecks give fish a place to feed and hide, and draw snapper, grouper and jacks. Marine charts show wrecks and obstructions because they can be a danger to boats. Here: FWC artificial reefs plus charted wrecks, obstructions and natural bottom, all of Florida. Dots show once you zoom in a little; reef fish hot spot rings show at any zoom. Wrecks that are always dry or awash are left off. Tap a dot for details.',
@@ -215,6 +225,7 @@ const LAYERS = [
   },
 ];
 
+let depthBand = null;
 const STORE_KEY = 'hotspot.settings.v1';
 const settings = loadSettings();
 
@@ -389,6 +400,17 @@ const map = new maplibregl.Map({
   },
 });
 watchReady(map);
+// Highlight a depth range (Layers): follows the fish on the map, or a range you set (js/depthband.js)
+depthBand = initDepthBand({
+  map, maplibregl,
+  isOn: () => LAYERS.find((l) => l.id === 'depthband').on,
+  beforeId: () => (map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined),
+  fish: () => {
+    if (!hotspots?.item.on) return [];
+    const c = map.getCenter(), sea = hotspots.seasonAt(c.lng, c.lat);
+    return hotspots.selected.map((id) => ({ id, name: (sea.names?.[id] || hotspots.speciesName(id)).replace(/\s*\(.*\)$/, ''), band: bandFor(hotspots.rawOf(id), sea.region) }));
+  },
+});
 initWaterMask(map); // clip color layers to water (data/water/)
 
 function contourColorExpr(colors) {
@@ -480,7 +502,7 @@ map.on('load', async () => {
         };
       },
     });
-    hotspots.onChange(() => { route?.schedule(); syncQuick(); });
+    hotspots.onChange(() => { route?.schedule(); syncQuick(); depthBand.sync(); });
     // water temp fades while fish hot spots show, so the two color scales don't blend together
     const dimSat = setDim;
     hotspots.onChange(dimSat); dimSat();
@@ -637,6 +659,7 @@ function persistLayer(l) {
 }
 
 function applyLayer(l) {
+  l.onApply?.();
   if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
   if (!isReady(map)) return;
   const visible = new Set();
@@ -864,8 +887,8 @@ map.on('moveend', () => {
 let panelSections = [];
 function buildPanel() {
   const mapItems = LAYERS.filter((l) => l.id !== 'chart' && !MAPS_MENU_LAYERS.includes(l.id)).map((l) => ({
-    id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity,
-    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
+    id: l.id, label: l.label, hint: l.hint, note: l.note, alert: l.alert, swatches: l.swatches, on: l.on, opacity: l.opacity, attach: l.attach,
+    keywords: l.id === 'structures' ? 'reef wreck structure fwc artificial obstruction spots' : l.id === 'contours' ? 'depth bathymetry lines' : l.id === 'chart' ? 'nautical chart noaa base map' : l.id === 'depthband' ? 'highlight depth range target band shading feet deep between' : l.id === 'depthshade' ? 'rainbow depth color bathymetry shading bottom' : l.id === 'relief' ? 'relief hillshade shading 3d ledge hump hole sonar survey lidar bottom structure' : '',
     onToggle: (on) => {
       l.on = on;
       if (on && l.lazy) loadLazy(l).catch(() => alertMsg(lazyFailText(l)));

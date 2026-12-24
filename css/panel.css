@@ -119,3 +119,19 @@
 .sp-seg-btn:first-child { border-left: none; }
 .sp-seg-btn[aria-checked="true"] { background: var(--seg-on); color: var(--text); font-weight: 700; box-shadow: var(--shadow-1); }
 :root[data-theme="sun"] .sp-seg-btn[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
+
+/* Highlight a depth range: controls under its row (js/depthband.js) */
+.db-box { padding: 4px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+.db-box[hidden] { display: none; }
+.db-box p { margin: 0; }
+.db-top { display: flex; flex-direction: column; gap: 8px; }
+.db-chip { display: inline-block; width: 1em; height: 1em; margin-right: 6px; vertical-align: -.12em; border-radius: 3px; background: #00c853; border: 1px solid var(--border-strong); }
+.db-fish { display: flex; flex-wrap: wrap; gap: 6px; }
+.db-end { display: flex; align-items: center; gap: 8px; }
+.db-end > span { min-width: 3em; font-weight: var(--weight-strong); }
+.db-end input {
+  flex: 1; min-width: 0; width: 5em; min-height: var(--touch); text-align: center; font: inherit; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); appearance: textfield; -moz-appearance: textfield;
+}
+.db-end input::-webkit-inner-spin-button { display: none; }
+.db-step { width: var(--touch); height: var(--touch); flex: none; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
