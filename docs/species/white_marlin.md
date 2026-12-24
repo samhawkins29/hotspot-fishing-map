@@ -2,6 +2,94 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 330-4000 ft, found in 250-15000 ft. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+
+### Water temperature
+
+- Tagged fish spent most of their time in 75-84°F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- The app: surface water best at 75.2-84.2 °F, found at 71.6-87.8 °F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+- The app: Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- Apr-May. ECF, SE, KEYS: Peak spawning off eastern Florida and in the Straits. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+- **Still missing:** NE all year; ECF Jun-Mar; SE Jun-Mar; KEYS Jun-Mar; PAN all year.
+
+### Spawning
+
+- The app: Apr-Jul. Off eastern Florida and in the Straits of Florida (larvae recorded), peak Apr-May. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B; [Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+
+## What it's looking for
+
+### Food
+
+- About half fish and half squid. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Deep water past 330 ft, along fronts where bait gathers. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks). Rods: 30-50 lb trolling. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+
+### Bait and lures
+
+- Bait: Rigged ballyhoo. Lures: Small skirted lures. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+
+### How to fish it
+
+- Troll current edges and color changes. Circle hooks on natural bait; quick release in the water. Billfish tournaments require non-offset circle hooks with natural bait. ([Salt](https://www.saltwatersportsman.com/?p=54124) C; [Sport](https://www.sportfishingmag.com/story/howto/proper-use-of-pitch-baits/) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- Hoolihan 2012 B, from elsewhere in the US Atlantic, used for sst: **not compared with our water yet.**
+- [Horodysky 2007](https://www.vims.edu/research/departments/fisheries/programs2/fisheries_genetics/pubs/jeg_Horodysky%20et%20al.%202007.pdf) B, from elsewhere in the US Atlantic, used for sst: **not compared with our water yet.**
+- Satoh 2004 B, from elsewhere in the US Atlantic, used for forage: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/white_marlin.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +112,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Ocean fronts where prey gather, with or without flotsam [iccatwhm2013, billfishreview2015].
 - N Gulf larvae peaked on the western Loop Current margin near 88°W [rooker2012].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - ECF/SE: spawning reported "off eastern Florida" [iccatwhm2013, citing Baglin 1979].
 - KEYS: larvae taken in the Straits of Florida [iccatwhm2013, citing Luthy 2004].
 - PAN: the Gulf is listed as an important concentration area, with no monthly data [iccatwhm2013]. The app's Jun-Sep weight is an estimate.
@@ -41,7 +129,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Pair a temperature break with a steep edge (canyon wall, drop-off) when you can.
 - Spring (Apr-May) is spawning time off the east coast and the Straits [iccatwhm2013].
-
 
 ### Sources
 - [iccatwhm2013] Hoolihan J. 2013. White marlin description. ICCAT Manual 2.1.7. https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf (agency; verified this round: yes)
@@ -75,7 +162,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.167 |
 | Spawning | Apr, May, Jun, Jul |
 | Trolling route | yes: listed for the trolling route |
-| Trip prep tackle | Big lures and rigged baits (billfish), Rigged ballyhoo (trolling); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Circle-hook ballyhoo (sailfish, white marlin), Pitch bait on spinning gear (sailfish, white marlin), Dredge teaser (no hooks); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -98,22 +185,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 |
 
 NE: peak none; shown 5/12 months; ECF: peak none; shown 5/12 months; SE: peak none; shown 4/12 months; KEYS: peak none; shown 4/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - About half fish and half squid. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- **What to look for:**
-  - Deep water past 330 ft, along fronts where bait gathers. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May: ECF, SE, KEYS: Peak spawning off eastern Florida and in the Straits. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
-- **Water temperature:**
-  - Tagged fish spent most of their time in 75-84°F. ([Hoolihan 2013](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_7_WHM_ENG.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.7, structure 0, front 0.95, chlorophyll 0, slope 0.7.
 

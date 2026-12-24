@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Larger sharks use shelf-edge banks and oil platforms in the Gulf. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+
+### Depth
+
+- The app: best in 20-330 ft, found in 5-3000 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+### Water temperature
+
+- The app: surface water best at 73.9-86 °F, found at 66-91 °F. ([Vaudo 2014](https://doi.org/10.1002/ece3.1053) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Jun-Aug. SW, BIGBEND, PAN: More are on the shelf in summer. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- Dec-Feb. SW, BIGBEND, PAN: They move offshore in winter. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS all year; SW Mar-May, Sep-Nov; BIGBEND Mar-May, Sep-Nov; PAN Mar-May, Sep-Nov.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bait and lures
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### How to fish it
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Best light, tide and moon
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bigger fish
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Letting it go
+
+- Tip: Quick release, and look for research tags. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-a-tiger-shark-tale/) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/tiger_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,11 +111,13 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Gulf (SW, BIGBEND, PAN): summer shelf peak, winter move offshore [ajemian2020].
 - SE and KEYS: present year-round (estimate).
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Pupping roughly Apr-Jun; location not documented in Florida (unsourced).
 
 ### Forage
@@ -40,23 +126,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Not a target species. Encounters are most likely on the shelf in summer and around shelf-edge structure [ajemian2020].
 - If one is hooked, it must stay in the water with its gills submerged and be released without delay [fwc2026sharks].
-
-### What the app uses (new entry this round): see and release, not a target
-- Show as "see and release, not a target". Do not rank it as a target species.
-- Group: coastal_pelagic. Zones: nearshore, offshore.
-- SST °F: min 66 / opt 74-86 / max 91 (low; memory, [vaudo2014] shows SST tracking).
-- Depth ft: min 5 / opt 20-330 / max 3,000 (medium; [ajemian2020]).
-- Structure: ledge, coral_reef, charted_wreck, wellhead.
-- Pupping months 4-6 (low).
-- Season weights (Jan-Dec; for encounter likelihood only):
-  - NE 0.1,0.1,0.2,0.4,0.6,0.8,0.8,0.8,0.7,0.5,0.2,0.1
-  - ECF 0.3,0.3,0.4,0.5,0.6,0.7,0.7,0.7,0.7,0.6,0.4,0.3
-  - SE 0.6 all months
-  - KEYS 0.7 all months
-  - SW 0.3,0.3,0.4,0.5,0.7,0.8,0.8,0.8,0.7,0.5,0.4,0.3
-  - BIGBEND 0.1,0.1,0.2,0.3,0.6,0.7,0.7,0.7,0.6,0.4,0.2,0.1
-  - PAN 0.1,0.1,0.2,0.3,0.6,0.7,0.7,0.7,0.6,0.4,0.2,0.1
-- Regulatory: PROHIBITED from harvest in Florida state waters; keep in the water, gills submerged [fwc2026sharks; confirmed by backcheck2026].
 
 ### Sources
 - [ajemian2020] Ajemian MJ, Drymon JM, Hammerschlag N, et al. 2020. Movement patterns and habitat use of tiger sharks (Galeocerdo cuvier) across ontogeny in the Gulf of Mexico. PLoS ONE 15(7):e0234868. https://doi.org/10.1371/journal.pone.0234868. (peer_reviewed; verified this round: yes)
@@ -110,21 +179,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.2 | 0.3 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.4 | 0.2 | 0.1 |
 
 NE: peak Jun, Jul, Aug; shown 6/12 months; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jun, Jul, Aug; shown 7/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 5/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Banks on the shelf edge (Gulf tags). ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jun, Jul, Aug: SW, BIGBEND, PAN: More are on the shelf in summer. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
-  - Jan, Feb, Dec: SW, BIGBEND, PAN: They move offshore in winter. ([Ajemian 2020](https://doi.org/10.1371/journal.pone.0234868) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.9, structure 0.9, front 0, chlorophyll 0, slope 0.
 

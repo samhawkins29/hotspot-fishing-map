@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-Oct. NE: Spawning, nearshore or in the bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+- Dec-Feb. NE: Offshore and south for the cold months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+- **Still missing:** NE Mar, Nov.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Shrimp and fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Surf, inlets, bays and channels while it is warm. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Jig head and soft plastic, Popping cork rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+
+### Bait and lures
+
+- Bait: Live shrimp, Mud minnows and finger mullet, Pinfish. Lures: Soft plastic paddle tails and shrimp, Topwater plugs at first light. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/weakfish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/weakfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -37,7 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - NE Florida, Apr-Oct: inlets, surf, lower-estuary channels [fwc_weak].
 - Winter: few fish inshore; they have moved offshore and south [fwc_weak].
-
 
 ### Sources
 - [fwc_weak] FWC species profile: weakfish. https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/ (agency; verified this round: yes)
@@ -89,22 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: peak none; shown 7/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Shrimp and fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-- **What to look for:**
-  - Surf, inlets, bays and channels while it is warm. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May, Jun, Jul, Aug, Sep, Oct: NE: Spawning, nearshore or in the bays. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-  - Jan, Feb, Dec: NE: Offshore and south for the cold months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/weakfish/) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

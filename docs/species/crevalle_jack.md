@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 0-60 ft, found in 0-330 ft. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+### Water temperature
+
+- About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- The app: surface water best at 69.8-87.8 °F, found at 64.4-92.5 °F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks help a little because they gather bait. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+### Where it is by month and area
+
+- Mar-Aug. NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- all year. SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+- **Still missing:** NE Sep-Feb; ECF Sep-Feb; SE Sep-Feb; KEYS all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Mar-Sep. Offshore along the SE Atlantic coast and in the Gulf Stream. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+## What it's looking for
+
+### Food
+
+- Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Live mullet for big jacks, Topwater plug, Jig head and soft plastic. Rods: Medium-heavy spinning, Heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+
+### Bait and lures
+
+- Bait: Live mullet. Lures: Topwater plugs, Swimbaits. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+
+### How to fish it
+
+- Follow the fall mullet run and busting schools; heavy leader. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/crevalle_jack.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +106,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence. Found in salinities from fresh water to 43.8 ppt, most often above 30 ppt [flmnh_cj].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SW: fished year-round [flmnh_cj]. Gulf generally in spring, summer and fall [flmnh_cj].
 - NE/ECF: fall peak (Sep-Nov) in the app, tied to the mullet run; that link is angler knowledge.
 - SE, KEYS: year-round in the app (estimate). BIGBEND/PAN: Apr-Oct (estimate).
@@ -36,7 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Do not over-filter by temperature; look for bait, inlets and estuary mouths.
 - Bigger fish are more likely in deeper water [flmnh_cj].
-
 
 ### Sources
 - [flmnh_cj] Florida Museum species profile: Crevalle jack. https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/ (academic_other; verified this round: no, read 2026-12-17)
@@ -64,7 +148,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.15, any side |
 | Spawning | Mar, Apr, May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Topwater plug, Jig head and soft plastic; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Live mullet for big jacks, Topwater plug, Jig head and soft plastic; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -87,23 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
 
 NE: peak Sep, Oct, Nov; shown 8/12 months; ECF: peak Sep, Oct, Nov; shown 12/12 months; SE: peak Sep, Oct, Nov; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Fish and shrimp. They hunt by day. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **What to look for:**
-  - From rivers to the outer shelf. Bigger fish are deeper. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Mar, Apr, May, Jun, Jul, Aug: NE, ECF, SE: Spawning season, offshore. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-  - all year: SW: Caught all year. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
-- **Water temperature:**
-  - About 64-92°F. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/crevalle-jack/) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0.75, chlorophyll 0, slope 0.
 

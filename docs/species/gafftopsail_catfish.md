@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Often near jetties, piers and pilings; jetties are partly in this map, piers mostly not. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Mar-May: Spawning in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+- **Still missing:** NE Jun-Feb; ECF Jun-Feb; SW Jun-Feb; BIGBEND Jun-Feb; PAN Jun-Feb.
+
+### Spawning
+
+- The app: Apr-Jul. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Near the bottom around jetties, piers and pilings. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Fish-finder (Carolina) rig, Two-hook surf (pompano) rig. Rods: Inshore spinning, Surf rod. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### Bait and lures
+
+- Bait: Live shrimp, Cut bait, Small crabs. Lures: Spoons, Soft plastics. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### How to fish it
+
+- Passes, channels, the surf and piers; they fight hard. Sharp, venomous spines and slime: hold the fish with a towel or lip gripper. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gafftopsail_catfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +105,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common in NE, ECF, SW, BIGBEND and PAN; rare in SE and KEYS (regional research tiers).
 - Late spring to early fall peak (estimate; regional notes call it a big summer catch in the St. Johns, ICW, surf and Indian River Lagoon).
 
@@ -36,23 +119,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Good baits: live shrimp, small crabs, small live pinfish; also artificial worms and spoons. Bottom baits work best, but they feed through the water column [tpwd_gafftop].
 - Edible but slimy and harder to clean [tpwd_gafftop]; many Florida anglers keep them (regional notes).
 - Serrated dorsal and pectoral spines carry venomous slime and cause painful wounds [ldwf_gafftop].
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 60 / opt 72-88 / max 95 (low confidence).
-- Depth ft: min 1 / opt 4-40 / max 150 (low; estimate).
-- Structure: concrete, rock, obstruction (weight 0.05).
-- Spawning months 4-7.
-- Season weights (Jan-Dec; estimate):
-  - NE 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
-  - ECF 0.2,0.2,0.4,0.7,0.9,1,1,1,0.9,0.7,0.4,0.2
-  - SE 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - KEYS 0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-  - SW 0.3,0.3,0.5,0.8,1,1,1,1,0.9,0.8,0.5,0.3
-  - BIGBEND 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
-  - PAN 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
-- Release tip includes spine handling and first aid (hot water soak).
-- Regulatory: not a prohibited species in Florida (status only).
 
 ### Sources
 - [flmnh_gafftop] Florida Museum of Natural History. Florida Fishes Gallery: Gafftopsail catfish (Bagre marinus). https://www.floridamuseum.ufl.edu/discover-fish/florida-fishes-gallery/gafftopsail-catfish (academic_other; verified this round: yes)
@@ -104,20 +170,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Near the bottom around jetties, piers and pilings. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Mar, Apr, May: Spawning in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

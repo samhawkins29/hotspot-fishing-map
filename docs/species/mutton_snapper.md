@@ -2,6 +2,103 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Reef edges and rubble next to sand. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- The app: Sticks close to bottom structure such as coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
+
+### Depth
+
+- The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+- Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
+- Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+
+### Water temperature
+
+- A Virgin Islands spawning site was 83-84°F. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+- The app: surface water best at 64.4-86 °F, found at 57.2-91.4 °F. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Jul. SE, KEYS: Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
+- Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
+- Aug-Sep. NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+- May-Nov. SE: Deeper reef first: survey divers saw them on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- Tip, Jun-Oct. NE: Mangroves and muttons in summer, triggers in fall. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+- **Still missing:** NE Oct-Jul; ECF all year; SE Dec-Apr; KEYS Apr, Aug-Oct; SW all year.
+
+### Spawning
+
+- The app: Apr-Aug. Shelf-edge reef promontories (Riley's Hump, Dry Tortugas; Western Dry Rocks off Key West). Tagged fish travel up to 20 miles, arrive on the full moon, stay about a week and spawn 1-5 days after the full moon in late afternoon, April-August as water warms from 77 to 86°F (Feeley 2018). ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
+
+## What it's looking for
+
+### Food
+
+- Crabs, fish and snails. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+- Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+### Stays put or follows
+
+- The reef keeps producing. Roams a home area of up to a few square kilometers, then gathers at spawning sites in early summer. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Live or cut ballyhoo, pilchards, Squid. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
+- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, spawning, guide temp: matches ours on bottom temp f yes (Bottom water at 80 ft, June to August. Ours is the summer surface in the Keys, because we have no bottom record there.); depth ft yes (Half of the detections were in 60-72 ft. Our reef edge has those depths.); bottom yes (The same kind of reef.); season yes (Same part of the year.). Stock: Same species, US Virgin Islands fish.
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/mutton_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -27,7 +124,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence. Unsourced.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **KEYS:** the core. Riley's Hump (Tortugas South Ecological Reserve, no-take) holds aggregations in May-Jul [gcoos_ms]. Western Dry Rocks, about 10 mi SW of Key West, is a confirmed spawning site [morley2021].
 - **SE:** fish are thought to travel to Keys and Tortugas sites to spawn (feeley2018, not read). Fish migrate 250 mi (400 km) or more [gcoos_ms].
 - **ECF:** a December report of mutton on 80-90 ft reefs off Sebastian is anecdotal, not evidence [snapper_jack_evidence].
@@ -44,7 +141,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Around the May-Jul full moons, Keys shelf-edge reefs in about 50-100 ft are the place [gcoos_ms, heidmann2024]. Riley's Hump is no-take, and Western Dry Rocks has a seasonal closure; they are shown as info only, never as hot spots.
 - Outside spawning, work sand and reef margins (estimate).
-
 
 ### Sources
 - [heidmann2024] Heidmann SL, Nemeth RS, Biggs CR, Kadison E, Kojis BL. 2024. Diel movements and space use of Lutjanus analis at a spawning aggregation site. MEPS 739:207-225. https://int-res.com/articles/meps_oa/m739p207.pdf (peer_reviewed; verified this round: yes; backcheck: partial, depth not in abstract)
@@ -105,27 +201,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 
 NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Crabs and fish, then snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- **What to look for:**
-  - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-- **How to catch it:**
-  - KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - May, Jun, Jul: SE, KEYS: Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-  - Jan, Feb, Mar, Nov, Dec: KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
-  - Aug, Sep: NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Deeper reef first: survey divers saw them on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:**
-  - A Virgin Islands spawning site was 83-84°F. No cold limit is known. ([Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.7, front 0, chlorophyll 0, slope 0.
 

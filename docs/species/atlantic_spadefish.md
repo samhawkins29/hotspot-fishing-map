@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Schools around wrecks, artificial reefs, piers and live bottom; spots near mapped structure score higher. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+### Depth
+
+- The app: best in 15-100 ft, found in 5-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+### Water temperature
+
+- Where they go depends mostly on temperature, but no number is published. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- May-Jun. NE: Peak spawning at the surface offshore (South Carolina study). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+- Jul-Nov. SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Jul-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE Jul-Apr; ECF Oct-Jun; SE Dec-Jun; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: May-Sep. At the surface offshore, peak May-Jun (South Carolina; scdnr_spade). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+## What it's looking for
+
+### Food
+
+- Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Spadefish jellyfish rig, Knocker rig (light). Rods: Light spinning. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+
+### Bait and lures
+
+- Bait: Cannonball jellyfish strips, Small pieces of shrimp or cuttlefish. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+
+### How to fish it
+
+- Aug. NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
+- Chum around wrecks and reefs; small hooks. ([Florida](https://www.floridasportsman.com/editorial/fishing-for-spadefish/400143) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/atlantic_spadefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -23,7 +110,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Statewide. Strong spring-summer pattern in NE, BIGBEND and PAN, matching the SC seasonality [scdnr_spade]; flatter year-round in SE and KEYS (estimate).
 - Young fish may stay at artificial reefs year-round [scdnr_spade].
 
@@ -36,22 +123,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Look for schools over wrecks and reefs in late spring and summer; they feed on growth attached to structure [scdnr_spade]. Small baits and chum near structure suit this diet (inference).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 62 / opt 70-86 / max 90 (estimate, low).
-- Depth ft: min 5 / opt 15-100 / max 200 (medium).
-- Structure: vessel, reef_modules, concrete, metal, obstruction, charted_wreck, rock, hardbottom_polygon, wellhead (high; [scdnr_spade]).
-- Spawning months 5-9 [scdnr_spade].
-- Season weights (Jan-Dec; estimates):
-  - NE 0.2,0.2,0.3,0.6,0.9,1,1,1,0.9,0.7,0.4,0.2
-  - ECF 0.4,0.4,0.5,0.7,0.9,1,1,1,0.9,0.7,0.5,0.4
-  - SE 0.5,0.5,0.6,0.7,0.8,0.8,0.8,0.8,0.8,0.7,0.6,0.5
-  - KEYS 0.5,0.5,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.5,0.5
-  - SW 0.4,0.4,0.5,0.8,1,1,1,0.9,0.8,0.7,0.5,0.4
-  - BIGBEND 0.2,0.2,0.3,0.6,0.9,1,1,1,0.8,0.6,0.3,0.2
-  - PAN 0.1,0.1,0.2,0.5,0.9,1,1,1,0.8,0.5,0.2,0.1
-- Regulatory: none flagged.
 
 ### Sources
 - [scdnr_spade] South Carolina DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990 and Bell 2005). https://dnr.sc.gov/marine/species/atlanticspadefish.html. (agency; verified this round: yes)
@@ -79,7 +150,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | May, Jun, Jul, Aug, Sep |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Chicken (two-hook dropper) rig, Knocker rig (light); typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Spadefish jellyfish rig, Knocker rig (light); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -102,25 +173,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.2 | 0.5 | 0.9 | 1 | 1 | 1 | 0.8 | 0.5 | 0.2 | 0.1 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Growth on structure and small drifting animals. They feed by day. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
-- **What to look for:**
-  - Schools around wrecks, artificial reefs and piers. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
-- **How to catch it:**
-  - Aug: NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - May, Jun: NE: Peak spawning at the surface offshore (South Carolina study). ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
-  - Jul, Aug, Sep, Oct, Nov: SE: Survey divers saw them most at 40-60 ft, on 7% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - Jul, Aug, Sep: ECF: In the Indian River Lagoon, FWC nets had them in 8% of hauls in these months, 1% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:**
-  - Where they go depends mostly on temperature, but no number is published. ([SC DNR](https://www.dnr.sc.gov/marine/species/atlanticspadefish.html) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

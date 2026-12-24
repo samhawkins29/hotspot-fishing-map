@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Lives around ledges and rough bottom on the upper slope, but almost none of that is mapped, so the map scores depth only. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+
+### Depth
+
+- The app: best in 525-1000 ft, found in 400-1200 ft; PAN best in 550-900 ft, found in 350-1150 ft; SW best in 550-900 ft, found in 350-1150 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+
+### Where it is by month and area
+
+- Mar-Sep. SW, BIGBEND, PAN: Peak spawning on shelf-edge and upper-slope reefs. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- **Still missing:** KEYS all year; PAN Oct-Feb.
+
+### Spawning
+
+- The app: Mar-Sep. Shelf-edge and upper-slope reefs; Gulf season Feb-Nov with a Mar-Sep peak; spawning females off NC at about 525-640 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Bait and lures
+
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### How to fish it
+
+- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/yellowedge_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **SW / PAN / BIGBEND / KEYS:** the Gulf-side core (estimate [current_values]). **Atlantic:** lower (estimate).
 - Commercial landings are a bit above average Mar-Jun, and recreational landings peak Jan-Feb [gcoos_ye]. Both reflect the fishery, not presence.
 
@@ -34,7 +117,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Look on the upper slope at about 525-1,000 ft, especially near pinnacles or sinkholes [gcoos_ye]. Because the fish are so long-lived, local spots can be fished down easily (inference).
-
 
 ### Sources
 - [gcoos_ye] GCOOS RESTORE species profile: Yellowedge grouper (no sources cited on page). https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/ (academic_other; verified this round: yes)
@@ -87,21 +169,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Mar, Apr, May, Jun, Jul, Aug, Sep: SW, BIGBEND, PAN: Peak spawning on shelf-edge and upper-slope reefs. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.7.
 

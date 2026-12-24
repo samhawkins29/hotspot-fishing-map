@@ -2,6 +2,111 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Mostly 71-80°F, and not much below 68°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+- In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- The app: surface water best at 71.6-83.3 °F, found at 68-90.5 °F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B; [Pruzinsky 2020](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2020.00257/pdf) A)
+- **Still missing:** a source for the water color and drop-off value the score uses.
+
+### Where it is by month and area
+
+- May-Jun. SE: Peak spawning off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+- Oct-Dec. NE: A captain catches 20-30 lb fish from October on. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
+- Jan-Apr. NE: A captain lists tuna trolling for these months. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+- May. NE: A captain lists tuna in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+- Dec. KEYS: A captain finds them stacked on the Marathon Humps, best at sunup and sundown. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Sep. KEYS: A captain finds them around 400 ft and deeper. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Mar. KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Sep-Oct. SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Jul-Aug. ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jun-Jul. SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jul-Aug. PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, KEYS: Stop at the hump for tunas. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- Tip, Nov-Dec. NE: Nov-Dec: wahoo, tuna and bottom fishing. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) A)
+- **Still missing:** NE Jun-Sep; ECF Sep-Jun; SE Jul-Apr; KEYS Jan-Feb, Apr-Aug, Oct-Nov; SW Aug, Nov-May; BIGBEND all year; PAN Sep-Jun.
+
+### Spawning
+
+- The app: Apr-Nov. SE Florida peak May-Jun; Gulf peak Jun-Jul; begins at ~27 C. Exact spawning grounds are not documented. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+
+## What it's looking for
+
+### Food
+
+- Squid, more than half of what bigger fish eat. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
+- KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Live bait flat line, Chunk bait, Small trolling lures and feathers, Vertical (metal) jig. Rods: 30-50 lb trolling, Medium-heavy spinning. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Tip, SE: 12-15 ft of 30-50 lb fluoro; float, egg sinker. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Mar-Jun. ECF, SE: Live-chum pilchards; nose-hook on a 2/0-4/0 J and 30 lb fluoro. ([Tim L. Lewis](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+- Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Jun. ECF: Slow-pitch setup with 30 lb braid, 300 g jig. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
+
+### Bait and lures
+
+- Bait: Live pilchards (scaled sardines), Chunks of cut fish. Lures: Small feathers and lures run far back, Bird teasers, 2-6 oz metal jigs, Small diamond jigs or Kastmasters for small fish. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+
+### How to fish it
+
+- Deep humps and wrecks (the Islamorada Hump) and live chum over structure in 90-400 ft. 30 lb fluorocarbon and a small 2/0-4/0 short-shank hook for live baits. Bring heavier tackle when chunking: sharks show up. ([Salt](https://www.saltwatersportsman.com/?p=57030) C; [Florida](https://www.floridasportsman.com/editorial/blackfin-tuna-fishing-strategies/523693) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blackfin_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +129,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Larvae in oligotrophic (clear, low-chlorophyll), high-salinity offshore water [iccatblf, pruzinsky2020].
 - Often school with skipjack, yellowfin and little tunny [iccatblf].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE and KEYS: core range; SE Florida spawning peaks May-Jun [iccatblf]. App: year-round 0.8-0.9, May-Jun 1.0.
 - PAN: Gulf spawning peaks Jun-Jul [iccatblf]; app Jun-Sep 0.5.
 - NE, ECF, SW, BIGBEND: app weights are estimates.
@@ -40,7 +145,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Surface temperature is a good guide because the fish stay shallow [iccatblf].
 - In SE Florida and the Keys, May-Jun is spawning peak [iccatblf].
 - Squid-type baits match the diet of bigger fish [iccatblf].
-
 
 ### Sources
 - [iccatblf] ICCAT Manual 2.1.10.7 Blackfin tuna (cites Fenton et al. 2015 and others). https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf (agency; verified this round: no, read 2026-12-17)
@@ -94,34 +198,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Squid, more than half of what bigger fish eat. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-- **What to look for:**
-  - In the top 190 ft, often schooled with skipjack and bonito. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-  - KEYS: A captain fishes the offshore humps off the Keys, whose tops are about 290-500 ft down. ([Capt. Shannon Attales](https://floridasportfishing.com/tuna-bite-doesnt-lie) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - May, Jun: SE: Peak spawning off southeast Florida. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-  - Oct, Nov, Dec: NE: A captain catches 20-30 lb fish from October on. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) A)
-  - Jan, Feb, Mar, Apr: NE: A captain lists tuna trolling for these months. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-  - May: NE: A captain lists tuna in the spring trolling mix. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
-  - Dec: KEYS: A captain finds them stacked on the Marathon Humps, best at sunup and sundown. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
-  - Sep: KEYS: A captain finds them around 400 ft and deeper. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-  - Mar: KEYS: A captain finds them in 300 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-  - Sep, Oct: SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Jul, Aug: ECF: Longline boats far offshore had them on 11 to 14% of sets in these months, 2 to 7% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jun, Jul: SW: Longline boats far out in the Gulf had them on 20 to 25% of sets in these months, 2 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jul, Aug: PAN: Longline boats far out in the Gulf had them on 17 to 24% of sets in these months, 2 to 11% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Water temperature:**
-  - Mostly 71-80°F, and not much below 68°F. ([ICCAT manual](https://ICCAT.int/Documents/SCRS/Manual/CH2/2_1_10_7_BLF_ENG.pdf) B)
-  - In the Gulf, longline boats had them on 16% of sets when and where the surface averaged above 82°F, 2 to 5% below 80°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 

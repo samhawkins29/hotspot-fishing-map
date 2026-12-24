@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 0.5-6 ft, found in 0-20 ft. (Lombardo 2020 B; [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+
+### Water temperature
+
+- Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
+- The app: surface water best at 71.6-87.8 °F, found at 62.6-95 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+
+### Spawning
+
+- The app: Offshore: in the Bahamas, fish gather in big pre-spawning schools and dive at night to about 450 ft off the drop-off; Florida spawning sites are unpublished. (Lombardo 2020 B)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+- Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Flats jig (bonefish, permit). Rods: Light spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### Bait and lures
+
+- Bait: Live shrimp. Lures: Small skimmer jigs, Small shrimp and crab flies. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### How to fish it
+
+- Pole shallow flats on a rising tide and cast to tailing fish. Catch and release only: keep them in the water. ([Florida](https://www.floridasportsman.com/editorial/wading-flats-bonefsh-permit/401672) C; [Florida](https://www.floridasportsman.com/editorial/best-leaders-for-inshore-fishing/515824) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B, from elsewhere in the US Atlantic, used for sst, depth, front, guide temp: matches ours on surface temp f no (Lowest and highest hourly readings in shallow tidal creeks. Ours is open water by month, so it misses the hottest and coldest hours on the flats.); depth ft yes (Loggers sat in 1 to 8 ft.). Stock: Same kind of flats fish, Bahamas.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/bonefish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bonefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -43,7 +129,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - After a freeze, fish on shallow Florida Bay and Islamorada flats are the most stressed [btt2026].
 - Release status: bonefish are catch-and-release only in Florida (not re-verified this round; check FWC).
 
-
 ### Sources
 - [lombardo2020] Lombardo SM, Adams AJ, Danylchuk AJ, Luck CA, Ajemian MJ 2020. Novel deep-water spawning patterns of bonefish (Albula vulpes), a shallow water fish. Marine Biology. Numbers from the FAU news release: https://www.fau.edu/newsdesk/articles/bonefish-spawning-study.php (peer_reviewed; verified this round: yes for the numbers, journal details no)
 - [murchie2011] Murchie KJ et al. 2011. Thermal biology of bonefish, Bahamas. https://goldberglab.wisc.edu/pdf/P072.pdf (peer_reviewed; verified this round: no, verified 2026-12-17)
@@ -71,7 +156,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Weights | sst 0.4, front 0.05, depth 0.4 |
 | Temperature breaks | weight 0.05, any side |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Free-lined crab; typical practice (no source checked yet) (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Flats jig (bonefish, permit); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -96,22 +181,6 @@ Sub-areas: Martin and Palm Beach (SE): hidden (rare); Broward and Miami-Dade (SE
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - In cold spells they shelter in the warmer water of canals. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
-  - Flats under about 6 ft deep (Bahamas study). (Lombardo 2020 B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:**
-  - Cold snaps kill them in shallow Florida Bay. No exact cold limit is known. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
-  - In the Bahamas they still used creeks at 93°F and left when it got near 97°F. ([Murchie 2011](https://goldberglab.wisc.edu/pdf/P072.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.88, structure 0, front 0.75, chlorophyll 0, slope 0.
 

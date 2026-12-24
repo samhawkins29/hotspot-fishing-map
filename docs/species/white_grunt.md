@@ -2,6 +2,94 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Reef or hard bottom near grass or sand. (Darcy 1983 C; Our 2016 A)
+- The app: Holds tight to ledges, live bottom, rock and patch reefs by day; spots near mapped structure score higher. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+
+### Depth
+
+- The app: best in 25-120 ft, found in 5-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-May. SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+- May-Nov. KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- May-Nov. SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
+- **Still missing:** NE all year; ECF all year; SE Dec-Apr; KEYS Dec-Apr; SW Jun-Mar; BIGBEND Jun-Mar; PAN Jun-Mar.
+
+### Spawning
+
+- The app: Apr-Sep. Gulf: natural reefs off Tampa Bay at 33-82 ft, peak Apr-May with a full-moon peak (stallings2016). Atlantic: peak May-June at 100-120 ft just inside the shelf edge, waxing moon (Farmer 2017). ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+
+## What it's looking for
+
+### Food
+
+- Crabs, worms, snails and brittle stars. (Darcy 1983 C; Our 2016 A)
+- Crabs and worms, then sea urchins and snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+### Stays put or follows
+
+- The reef keeps producing. Rests on the reef by day, feeds on grass and sand at night, and is back before dawn. (Darcy 1983 C; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/white_grunt.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +112,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Present statewide. Year-round in SE and KEYS; strongest in spring-summer in NE, BIGBEND and PAN, with a winter shift to deeper bottom (estimate based on [darcy1983]).
 - The only Florida-specific study is from the eastern Gulf off Tampa Bay (SW) [stallings2016].
 
@@ -39,23 +127,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Spring full moons on reefs at 33-82 ft off the Gulf coast should concentrate spawning fish [stallings2016].
 - For daytime fishing, anchor tight on ledges. For night fishing, the sand and grass edges next to reefs are worth trying (inference from [darcy1983]).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 58 / opt 68-84 / max 89 (estimate, low confidence).
-- Depth ft: min 5 / opt 25-120 / max 200 (medium; based on [stallings2016], [darcy1983]).
-- Seasonal depth: Dec-Mar in NE, BIGBEND and PAN, opt 60-150 ft (low; estimate).
-- Structure: ledge, hardbottom_polygon, rock, patch_reef, coral_reef, reef_modules, concrete, vessel.
-- Spawning months 4-9, peak 4-5 [stallings2016].
-- Season weights (Jan-Dec; estimates):
-  - NE 0.4,0.4,0.5,0.7,0.9,1,1,1,0.9,0.8,0.6,0.4
-  - ECF 0.6,0.6,0.7,0.8,1,1,1,1,0.9,0.8,0.7,0.6
-  - SE 0.8,0.8,0.8,0.9,1,1,1,1,0.9,0.9,0.8,0.8
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,0.9,0.9,0.9
-  - SW 0.6,0.6,0.7,1,1,0.9,0.9,0.8,0.8,0.8,0.7,0.6
-  - BIGBEND 0.4,0.4,0.6,0.9,1,0.9,0.8,0.8,0.8,0.7,0.6,0.4
-  - PAN 0.3,0.3,0.4,0.6,0.8,0.8,0.8,0.8,0.7,0.6,0.4,0.3
-- Regulatory: none flagged.
 
 ### Sources
 - [stallings2016] Stallings CD, Peebles EB, Ayala O, Curtis JS, Wall KR. 2016. Lunar periodicity in spawning of white grunt, Haemulon plumierii. Bull Mar Sci 92(4):545-550. https://doi.org/10.5343/bms.2016.1071. (peer_reviewed; verified this round: yes)
@@ -106,23 +177,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
 
 NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Crabs and worms, then sea urchins and snails (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- **What to look for:**
-  - Natural reef. Off Tampa Bay, spawning fish were on reefs in 33-82 ft. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May: SW, BIGBEND, PAN: Peak spawning on reefs in 33-82 ft, strongest at the full moon. ([Stallings 2016](https://doi.org/10.5343/bms.2016.1071) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Nearly everywhere: survey divers saw them on 74-88% of dives. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: SE: Shallow reef first: survey divers saw them on about 70% of dives inside 40 ft and 40% at 60-80 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

@@ -2,6 +2,137 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Not a home-reef fish. Look for bait over reefs, wrecks and off inlets. (Saloman 1983 A)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- The app: best in 30-150 ft, found in 10-650 ft. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
+- Tip, Jun-Jul. ECF: Summer kings bite in 20-50 ft; then stay at that depth. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
+- Tip, Jun-Aug. NE: Raise the deep downrigger if sharks hit it. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) C)
+- Tip, ECF: Kings typically about 80 ft; 10 ft off the beach in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
+
+### Water temperature
+
+- 68°F is the line. It is the main trigger for their move north or south. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
+- Off west-central Florida, moving fish stay in about 68-79°F. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
+- The app: surface water best at 70-82.4 °F, found at 68-91.4 °F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B; [ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B; [Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks help a little because they gather bait. ([Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- Jun. NE: Captains find them off the beach and on nearshore structure in June. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) B; [Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A)
+- Jul-Sep. NE: A captain calls these the prime months. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
+- Jan-Mar. ECF: A captain finds them on nearshore reefs as long as the water stays above 68°F. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
+- Jun-Aug. ECF: A captain finds big females near the beach in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
+- Apr-May. SW: Passing north. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
+- Oct-Nov. SW: Passing south. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
+- Dec-Mar. KEYS: Winter grounds, where Gulf and Atlantic fish mix. ([NOAA](https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel) B)
+- Dec-Mar. SE: Winter grounds. Tagged Gulf fish came as far north as Fort Pierce. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
+- Jun-Aug. SE: A captain says fish of 5-50 lb are common, and they like goggle-eyes. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
+- Jun. PAN: A captain trolls cigar minnows around offshore structure. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
+- Oct. PAN: A captain keeps a bait out for them while bottom fishing. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Jun-Aug. NE: Troll circles around hard structure, not open beach. ([Salt Strong](https://www.youtube.com/watch?v=eKHDB95QbAY) B)
+- Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Tip, Jun-Aug. NE: Kings biting a couple miles off the beach. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) C)
+- Tip, Jul. PAN: Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft. ([Tiger Prawn, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
+- Tip, Jun-Aug. ECF: Cold water moves bait and fish oddly. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
+- Tip, Jun-Aug. ECF: Cool 74F summer water scatters the bait. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) B)
+- Tip, Feb-Apr, Jun-Aug. ECF: Numbers late Feb-spring; giants in summer. ([Capt. Kyle Kosiba](https://www.sportfishingmag.com/?p=45152) C)
+- Tip, May-Jun, Dec-Jan. ECF: Peak early summer and winter; slower late July-August. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) C)
+- **Still missing:** NE Oct-May; ECF Apr-May, Sep-Dec; SE Apr-May, Sep-Nov; KEYS Apr-Nov; SW Jun-Sep, Dec-Mar; BIGBEND all year; PAN Jul-Sep, Nov-May.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Schooling bait. Sardines off east-central Florida, ballyhoo in south Florida, cigar minnows in the Panhandle, menhaden farther north. (Saloman 1983 A)
+- Schooling bait 4-6 in long. The top fish changes by coast: sardines off the east-central coast, ballyhoo in south Florida, cigar minnows in northwest Florida. (Saloman 1983 A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- A captain works ledges, wrecks and hard bottom in 25-100 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
+- A captain watches for birds and bait jumping along the reef line. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- In summer, check for cold upwelling: it can drop beach water into the 50s°F within hours. ([Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Kingfish stinger rig, Tournament titanium kingfish rig (Capt. Mike Genoun), Short wire drift rig, Sabiki (catch your own bait). Rods: 20 lb live bait conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
+- Tip, Jun-Jul. ECF: #4 trebles on about 8 in of #4 wire. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) B)
+- Tip, Jun. PAN: Kings: 8-in wire, 6/0 hook, live pinfish or cigar minnow on a flat line. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- Tip, Mar-May. SE: For big kings add only 6-8 in of wire. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, SE: 20 lb line, fluoro leaders, wire; mark kite baits. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) B)
+- Tip: Kings: about 10-12 in of light single-strand wire. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=PONHigOrArQ) B)
+- Tip, SE: Kite rig: 50 lb fluoro, 50 lb titanium, 5/0. ([Josh Jorgensen](https://www.youtube.com/watch?v=tqTH8mNmRWU) C)
+
+### Bait and lures
+
+- Bait: Live pogies (menhaden), blue runners, threadfins, goggle-eyes, pilchards. Lures: Trolled spoons, Rigged cigar minnows on planers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
+- Tip, Aug. NE: Summer bait: cast-net pogies, sabiki the wrecks. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, NE: Net pogies and bring pre-made wire king rigs. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=fZOMGozBAIQ) A)
+- Tip, Jul. NE: July: kings in full swing, net pogies; 87 lb wahoo 15 mi off St. Augustine. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://coastalanglermag.com/?p=99072) B)
+- Tip, Jun-Aug. ECF: Cast-net live pogies in about 12 ft. ([Capt. Joey Spoerle](https://www.sportfishingmag.com/?p=47014) B)
+- Tip, Jul. PAN: Slow-troll a live hardtail with clipped tail on a king rig. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+- Tip, Jun-Aug. NE: Sabiki cigar minnows at the cans offshore. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) B)
+
+### How to fish it
+
+- Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
+- Tip, ECF: Slow-troll pogies just fast enough to cover ground. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) B)
+- Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Tip, Sep-Nov. SW: Bump troll live bait around 1.5 mph. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
+- Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Tip, Jun-Aug. ECF: Never give a king slack. ([Blair Wiggins](https://www.youtube.com/watch?v=8ISpt_UijCQ) C)
+- Catch bait first, then slow-troll at idle (bump the motor in and out of gear). Brown or coffee wire: kings bite through mono. Bait pods, the sea buoy, nearshore wrecks and reefs; the treble stinger catches short strikers. ([Florida](https://www.floridasportsman.com/editorial/easy-stinger-rigs/400197) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/how-to-rig-bait-fish/398095) C)
+
+### Best light, tide and moon
+
+- Tip, Jun-Aug. NE, ECF, SE: In 90 F summer water kings go deep and quit by 10 a.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/king-mackerel/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/king_mackerel.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -25,7 +156,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No front study. Upwelling edges on the east coast are the main water-mass event noted [barile2013].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Annual cycle from tags (2,731 tagged, 59 recaptured): south Florida in spring, north to the NE Gulf and west to Texas, back to south Florida in fall [sutherland1980].
 - KEYS: the winter mixing zone is "primarily ... waters off of the Florida Keys" [noaa_mackerel].
 - ECF/SE: in winter, Gulf fish mixed with Atlantic fish as far north as Ft. Pierce [sutherland1980].
@@ -41,7 +172,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Check the 68 °F line first; then find bait.
 - On the east coast in summer, a sudden upwelling cold-water event can push fish off the beach; move offshore or wait (inference from [barile2013]).
-
 
 ### Sources
 - [sutherland1980] Sutherland DF, Fable WA. 1980. Results of a king mackerel and Atlantic Spanish mackerel migration study, 1975-79. NOAA Tech Memo NMFS-SEFC-12. https://repository.library.noaa.gov/view/noaa/5385 (agency; verified this round: yes)
@@ -99,35 +229,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.5 | 0.1 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Nov, Dec; shown 6/12 months; SW: peak Apr, May, Oct, Nov; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Schooling bait 4-6 in long. The top fish changes by coast: sardines off the east-central coast, ballyhoo in south Florida, cigar minnows in northwest Florida. (Saloman 1983 A)
-- **What to look for:**
-  - A captain works ledges, wrecks and hard bottom in 25-100 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
-  - A captain watches for birds and bait jumping along the reef line. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-  - In summer, check for cold upwelling: it can drop beach water into the 50s°F within hours. ([Barile 2013](https://sedarweb.org/documents/s38dw07-analysis-of-environmental-factors-affecting-king-mackerel-landings-along-the-east-coast-of-florida) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jun: NE: Captains find them off the beach and on nearshore structure in June. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) B; [Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A)
-  - Jul, Aug, Sep: NE: A captain calls these the prime months. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
-  - Jan, Feb, Mar: ECF: A captain finds them on nearshore reefs as long as the water stays above 68°F. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
-  - Jun, Jul, Aug: ECF: A captain finds big females near the beach in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
-  - Apr, May: SW: Passing north. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
-  - Oct, Nov: SW: Passing south. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
-  - Jan, Feb, Mar, Dec: KEYS: Winter grounds, where Gulf and Atlantic fish mix. ([NOAA](https://www.fisheries.noaa.gov/southeast/rules-and-regulations/making-sense-mackerel) B)
-  - Jan, Feb, Mar, Dec: SE: Winter grounds. Tagged Gulf fish came as far north as Fort Pierce. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
-  - Jun, Jul, Aug: SE: A captain says fish of 5-50 lb are common, and they like goggle-eyes. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
-  - Jun: PAN: A captain trolls cigar minnows around offshore structure. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
-  - Oct: PAN: A captain keeps a bait out for them while bottom fishing. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
-- **Water temperature:**
-  - 68°F is the line. It is the main trigger for their move north or south. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/kingmackerel.pdf) B)
-  - Off west-central Florida, moving fish stay in about 68-79°F. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.75, structure 0, front 0.9, chlorophyll 0, slope 0.
 

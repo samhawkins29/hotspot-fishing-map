@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Dec-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE all year; ECF Mar-Nov; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Two-hook surf (pompano) rig. Rods: Surf rod, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### Bait and lures
+
+- Bait: Shrimp, Worms. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### How to fish it
+
+- Piers, channels and muddy bottom; small hooks. ([Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/spot-croaker/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/atlantic_croaker.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +105,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Common from about Cape Canaveral north (NE, ECF) and from Tampa Bay north (BIGBEND, PAN, northern SW). Uncommon in SE, the KEYS and the far SW (unsourced).
 - Fall peak in the north as fish gather before moving offshore (estimate).
 
@@ -34,22 +117,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 ### Fishing implications
 - Fish shrimp or worms on the bottom in channels and near piers, warm months through fall (unsourced).
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 50 / opt 61-84 / max 90 (estimate, low).
-- Depth ft: min 2 / opt 5-40 / max 200 (low).
-- Structure: concrete, rock, obstruction (piers and jetties; low).
-- Spawning months 10-12, 1-3 (low).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
-  - ECF 0.4,0.4,0.6,0.7,0.8,0.8,0.8,0.8,0.9,0.9,0.7,0.5
-  - SE 0.2 all months
-  - KEYS 0.05 all months
-  - SW 0.4,0.4,0.5,0.6,0.6,0.6,0.6,0.6,0.7,0.7,0.6,0.4
-  - BIGBEND 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
-  - PAN 0.4,0.4,0.6,0.8,0.9,0.9,0.9,0.9,1,1,0.8,0.5
-- Regulatory: none flagged.
 
 ### Sources
 - [lassuy1983] Lassuy DR. 1983. Species profiles: life histories and environmental requirements (Gulf of Mexico): Atlantic croaker. USFWS/USACE. https://www.osti.gov/biblio/6090864. (agency; verified this round: no)
@@ -103,19 +170,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | PAN | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
 
 NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jan, Feb, Dec: ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

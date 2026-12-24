@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- The app: Lives on hard bottom; spots near ledges and live bottom score higher. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
+
+### Depth
+
+- The app: best in 60-180 ft, found in 30-330 ft. ([Finch 2025](https://safmc.net/documents/7a_serfs_trends_report_1990-2024_final-pdf) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Apr-May. NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- The app: Mar-Jul. Peak April and May, when over half the females were ready, at 150-195 ft off the Carolinas and Georgia (Sedberry 2006). Ripe fish seen February-April off the Keys (burton2019). ([Burton 2019](https://repository.library.noaa.gov/view/noaa/51777) A)
+
+## What it's looking for
+
+### Food
+
+- Mainly bottom animals without backbones. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Hard bottom near the coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- **Gap:** no source graded C or better yet.
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/knobbed_porgy.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,7 +104,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Catches centered in the north of the SE US survey area, limited in the south; below long-term mean [serfs_trends2025].
 - Treated as occasional in the Gulf (regional research notes, estimate).
 
@@ -34,22 +117,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Deeper ledges off NE Florida are the best bet.
 - Late winter to spring is spawning time.
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 55 / opt 64-82 / max 88 (low confidence).
-- Depth ft: min 30 / opt 60-180 / max 330 (low).
-- Structure: ledge, hardbottom_polygon, rock, patch_reef, reef_modules, concrete, vessel, charted_hard_bottom, charted_rock_bottom, survey_hardbottom_station, charted_wreck, shipwreck, fish_haven.
-- Spawning months 2,3,4,5.
-- Season weights (Jan-Dec; estimates):
-  - NE 0.8,0.8,0.9,1,1,0.9,0.9,0.9,0.9,0.9,0.8,0.8
-  - ECF 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.5
-  - SE 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - KEYS 0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-  - SW 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.5
-  - BIGBEND 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.5
-  - PAN 0.5,0.5,0.6,0.7,0.7,0.6,0.6,0.6,0.6,0.6,0.5,0.5
-- Regulatory: none flagged (FWC profile shows no prohibited status).
 
 ### Sources
 - [fwc_knobbedporgy] Florida Fish and Wildlife Conservation Commission. Saltwater species profile: Knobbed porgy, Calamus nodosus. https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/. (agency; verified this round: yes)
@@ -101,21 +168,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 
 NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Mainly bottom animals without backbones. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
-- **What to look for:**
-  - Hard bottom near the coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/knobbed-porgy/) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May: NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.95, structure 0.8, front 0, chlorophyll 0, slope 0.
 
