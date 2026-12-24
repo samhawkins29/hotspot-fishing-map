@@ -87,7 +87,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 ```
 index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, terms, privacy policy, PWA manifest, service worker
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
-js/        app.js (map, layers, tap-to-read), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
+js/        app.js (map, layers, tap-to-read), map-ready.js (add layers without waiting for the NOAA chart), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), close-calls.js (within 3 points the shorter run goes first), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
@@ -102,6 +102,7 @@ docs/      standards, history, data sources, scoring, route; docs/species/ one f
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 .github/workflows/pages.yml   builds data when NOAA has a new satellite hour (asked 4x an hour, GitHub skips many) and deploys Pages
+.github/workflows/data-clock.yml   starts pages.yml on time (tools/data_clock.py), see docs/DATA-SOURCES.md
 .github/workflows/fish-rules.yml   daily FWC/NOAA rules check: commits data/fish-rules.json, opens an issue on changes
 ```
 
@@ -127,12 +128,14 @@ node dev/offline-check.mjs                      # every data file saved for offl
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order
 node dev/rig-premium-check.mjs                  # premium version of every rig: brands make the size, matched ratings, titanium knots, wording
 node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu (Playwright)
+node dev/chart-wait-check.mjs                    # hot spots and layers start while the NOAA chart server hangs (Playwright)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)
 node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)
 node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)
+python3 dev/data-clock-check.py                  # data clock rounds (if tools/data_clock.py changed)
 python3 dev/outlook-check.py                     # long-range wind and seas job (if tools/fetch_outlook.py changed)
 node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/close-calls-check.mjs                   # shorter run first within 3 points: the rule, runs by water, held-back trap catches

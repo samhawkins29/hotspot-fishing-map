@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
@@ -239,7 +240,7 @@ const map = new maplibregl.Map({
     version: 8,
     glyphs: glyphsUrl,
     sources: {
-      chart: { type: 'raster', tiles: [CHART_WMS], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
+      chart: { type: 'raster', tiles: [BLANK_TILE], tileSize: 256, minzoom: 3, maxzoom: 17, attribution: 'NOAA Office of Coast Survey' },
       contours: { type: 'geojson', data: emptyFC },
       land: { type: 'geojson', data: emptyFC, attribution: 'Roads, towns: FDOT, USGS' },
       structures: { type: 'geojson', data: emptyFC },
@@ -369,6 +370,7 @@ const map = new maplibregl.Map({
     ],
   },
 });
+watchReady(map);
 initWaterMask(map); // clip color layers to water (data/water/)
 
 function contourColorExpr(colors) {
@@ -386,13 +388,14 @@ let satSeen = null; // satellite update the breaks and Gulf Stream were loaded f
 let sat = null, hotspots = null, inshore = null, gpx = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
-map.once('idle', () => {
+whenReady(map, () => {
   if (window.innerWidth > 600) return;
   const a = document.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
   a?.classList.remove('maplibregl-compact-show');
   a?.removeAttribute('open');
 });
 map.on('load', async () => {
+  map.getSource('chart').setTiles([CHART_WMS]); // nothing below waits for the chart (js/map-ready.js)
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
   basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); renderMapsMenu(); } });
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
@@ -609,7 +612,7 @@ function persistLayer(l) {
 
 function applyLayer(l) {
   if (l.render && l.on && !map.getLayer(l.parts[0][0])) { l.render(); return; }
-  if (!map.isStyleLoaded() && !map.loaded()) return;
+  if (!isReady(map)) return;
   const visible = new Set();
   for (const [layerId, prop, factor] of l.parts) {
     if (!map.getLayer(layerId)) continue;

@@ -8,6 +8,7 @@
 // initMOB(ctx, goTo) -> { mob(), anchorToggle(), anchorOn }
 // ctx: same as js/goto.js (map, getMyPosition, onFix, holdGPS/releaseGPS, holdWake/releaseWake) plus
 //      gpsOn(), getFreshPosition(ms, { gpsWasOn }) -> Promise<{lon, lat, acc} | null>, closeAll()
+import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, circlePolygon, formatLatLon } from './geo.js';
 import { beep, boatOnTop } from './beep.js';
 
@@ -65,7 +66,7 @@ export function initMOB(ctx, goTo) {
     }
   }
   function drawMarks() {
-    if (!map.isStyleLoaded() && !map.getSource(SRC)) { map.once('idle', drawMarks); return; }
+    if (!isReady(map)) { whenReady(map, drawMarks); return; }
     ensureLayers();
     boatOnTop(map);
     const f = [];

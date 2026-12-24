@@ -7,6 +7,7 @@
 //
 // const top = initTopSpots(map, { hotspots, cardEl, onPick(lon, lat), beforeLayerId, startFrom() });
 //   startFrom() -> { me: { lat, lon } | null, inlet: one of INLETS | null }
+import { whenReady } from './map-ready.js';
 import { GRID, SEASON_GATE } from './hotspot-engine.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { INLETS } from './inlets.js';
@@ -297,7 +298,7 @@ export function initTopSpots(map, opts) {
   }
 
   const start = () => { ensureLayers(); update(); loadRuns(); };
-  if (map.isStyleLoaded()) start(); else map.once('load', start);
+  whenReady(map, start);
   hotspots.onChange(update);
   // panning: nothing listed yet -> list this view; otherwise keep the list and offer the refresh button
   map.on('moveend', () => {

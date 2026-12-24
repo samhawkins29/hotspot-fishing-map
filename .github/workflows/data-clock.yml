@@ -1,0 +1,27 @@
+name: Data clock (starts site updates on time)
+
+# GitHub skips most of the scheduled runs in pages.yml. Runs started by another run are not skipped, so this
+# one keeps its own time: wait on the "data-clock" environment's wait timer (20 min, uses no machine), start a
+# site update if there is something new, then start the next round. One time setup and how to stop it:
+# docs/DATA-SOURCES.md, "The data clock". Without the wait timer it stops itself after one round.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"   # only to start the clock again if it ever stops
+
+permissions:
+  contents: read
+  actions: write   # start pages.yml and the next round
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: data-clock
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the site if there is something new, then start the next round
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/data_clock.py --site https://samhawkins29.github.io/hotspot-fishing-map/
