@@ -96,8 +96,8 @@
    "title": "Dewar et al. 2011. Swordfish satellite tagging. Fisheries Oceanography 20:219-241",
    "url": "https://www.soest.hawaii.edu/PFRP/reprints/Dewar_et_al_2011_FOG.pdf",
    "kind": "paper",
-   "read": "no",
-   "area": "elsewhere"
+   "read": "yes",
+   "area": "range"
   },
   "hoolihan2014": {
    "title": "Hoolihan et al. 2014. Vertical and horizontal movements of yellowfin tuna in the Gulf of Mexico. Marine and Coastal Fisheries 6:211-222",
@@ -2772,7 +2772,7 @@
    "area": "southeast"
   },
   "noaa_longline_log": {
-   "title": "NOAA longline logbooks 1992-2005: 34,498 sets off Florida, Georgia and in the eastern Gulf, by month and area (tools/catch_records_2026_12)",
+   "title": "NOAA longline logbooks 1992-2005: about 35,000 sets off Florida, Georgia and in the eastern Gulf (tools/catch_records_2026_12, tools/swordfish_2026_12)",
    "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
    "kind": "survey",
    "read": "yes",
@@ -3739,6 +3739,55 @@
    "kind": "agency",
    "read": "yes",
    "area": "florida"
+  },
+  "davis2017": {
+   "title": "Davis et al. 2017. The recreational swordfish fishery off South Florida, by charter reports, landings and tags. Bulletin of Marine Science 93(2):539-555",
+   "url": "https://repository.library.noaa.gov/view/noaa/27171",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "taylor1992": {
+   "title": "Taylor RG, Murphy MD. 1992. Reproductive biology of the swordfish in the Straits of Florida and adjacent waters. Fishery Bulletin 90(4)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "heemsoth2009": {
+   "title": "Heemsoth A. 2009. Diet composition of swordfish within the Straits of Florida (131 stomachs). Thesis, Nova Southeastern University",
+   "url": "https://nsuworks.nova.edu/occ_stuetd/132",
+   "kind": "paper",
+   "read": "part",
+   "area": "florida"
+  },
+  "abecassis2012": {
+   "title": "Abecassis et al. 2012. Modeling swordfish daytime vertical habitat in the North Pacific Ocean from pop-up archival tags. Marine Ecology Progress Series 452:219-236",
+   "url": "https://int-res.com/abstracts/meps/v452/p219-236",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "demartini2000": {
+   "title": "DeMartini EE, Uchiyama JH, Williams HA. 2000. Sexual maturity, sex ratio, and size composition of swordfish caught by the Hawaii-based longline fishery. Fishery Bulletin 98",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/04_0.pdf",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "sepulveda2024": {
+   "title": "Sepulveda et al. 2024. Insights into swordfish movement patterns and habitat utilization off the coast of northern Chile. Latin American Journal of Aquatic Research 52(1)",
+   "url": "https://lajar.cl/index.php/rlajar/article/download/vol52-issue1-fulltext-3090/1804",
+   "kind": "paper",
+   "read": "part",
+   "area": "elsewhere"
+  },
+  "woa23": {
+   "title": "NOAA NCEI World Ocean Atlas 2023: average temperature and oxygen by depth",
+   "url": "https://www.ncei.noaa.gov/products/world-ocean-atlas",
+   "kind": "survey",
+   "read": "yes",
+   "area": "range"
   }
  }
 }

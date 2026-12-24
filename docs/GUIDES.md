@@ -18,6 +18,7 @@ Check: `node dev/guides-check.mjs`.
 | Deep dropping | `data/guides/deep-dropping.json` | Rig Book thread (PR 62) |
 | Trolling and slow trolling | `data/guides/trolling.json` | Rig Book thread (PR 62) |
 | Kite fishing | `data/guides/kite-fishing.json` | Rig Book thread (PR 62) |
+| Swordfish: where, when, why and how | `data/guides/swordfish.json` | swordfish library ([SWORDFISH.md](SWORDFISH.md)) |
 
 Trip prep links each fish to the guides that fit it (`guidesFor()` in `js/tripprep-engine.js`, see docs/TRIP-PREP.md).
 

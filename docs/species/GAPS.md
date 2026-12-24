@@ -8,20 +8,20 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 
 | Question | Section | ✓ | part | not rated | gap | n/a |
 |---|---|---|---|---|---|---|
-| Why it's there | Bottom and structure | 71 | 12 | 0 | 22 | 0 |
+| Why it's there | Bottom and structure | 72 | 12 | 0 | 21 | 0 |
 | Why it's there | Depth | 73 | 2 | 0 | 30 | 0 |
 | Why it's there | Water temperature | 43 | 12 | 0 | 50 | 0 |
-| Why it's there | Breaks, color and drop-offs | 21 | 11 | 0 | 73 | 0 |
-| Why it's there | Where it is by month and area | 2 | 87 | 0 | 16 | 0 |
+| Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
+| Why it's there | Where it is by month and area | 3 | 86 | 0 | 16 | 0 |
 | Why it's there | Spawning | 68 | 0 | 0 | 37 | 0 |
-| What it's looking for | Food | 95 | 0 | 0 | 10 | 0 |
-| What it's looking for | Stays put or follows | 25 | 0 | 0 | 80 | 0 |
+| What it's looking for | Food | 96 | 0 | 0 | 9 | 0 |
+| What it's looking for | Stays put or follows | 26 | 0 | 0 | 79 | 0 |
 | What to look for | Signs to look for | 99 | 0 | 0 | 6 | 0 |
 | How to catch it | Rigs and tackle | 85 | 0 | 1 | 14 | 5 |
 | How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
-| How to catch it | Best light, tide and moon | 25 | 0 | 0 | 75 | 5 |
-| How to catch it | Bigger fish | 25 | 0 | 0 | 75 | 5 |
+| How to catch it | Best light, tide and moon | 26 | 0 | 0 | 74 | 5 |
+| How to catch it | Bigger fish | 26 | 0 | 0 | 74 | 5 |
 | How to catch it | Letting it go | 102 | 0 | 0 | 3 | 0 |
 | Checks | Studies from elsewhere | 93 | 0 | 0 | 12 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
@@ -86,7 +86,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Nurse shark](nurse_shark.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Red hind](red_hind.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Sheepshead](sheepshead.md) | 5 | ✓ | **gap** | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 10 |
-| [Swordfish](swordfish.md) | 5 | **gap** | ✓ | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [White grunt](white_grunt.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | **gap** | ✓ | ✓ | **gap** | ✓ | 3 |
 | [White margate](margate.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Yellowedge grouper](yellowedge_grouper.md) | 5 | ✓ | ✓ | **gap** | ✓ | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
@@ -137,3 +136,4 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Wahoo](wahoo.md) | 1 | ✓ | part | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 4 |
 | [Yellowtail snapper](yellowtail_snapper.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Red snapper](red_snapper.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 |
+| [Swordfish](swordfish.md) | 0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |

@@ -2202,10 +2202,11 @@
    ],
    "uses_sst_for_scoring": false,
    "depth_ft": {
-    "min": 700,
-    "opt_min": 1200,
-    "opt_max": 3000,
-    "max": 25000
+    "min": 600,
+    "opt_min": 1000,
+    "opt_max": 1900,
+    "max": 4000,
+    "gate_max": false
    },
    "depth_confidence": "medium",
    "structure": {
@@ -2218,98 +2219,98 @@
     "notes": "Not tied to bottom structure. Floating weed (Sargassum), debris and FADs matter but are not in the structure layer."
    },
    "front": {
-    "weight": 0.263,
+    "weight": 0.1,
     "side": "any",
-    "notes": "Pacific swordfish catch was highest on the cold side of a front (Seki 2002); not shown for Florida, so 'any'.",
-    "floor": 0.4
+    "floor": 0.4,
+    "notes": "Against satellite temperature on 1,867 longline sets, 2002-2005: the strongest quarter of temperature change had about 1.4x the swordfish off the Keys and made no difference from east-central Florida to Georgia."
    },
    "chlorophyll": {
-    "weight": 0.105,
+    "weight": 0.0,
     "preferred_mg_m3": [
      0.03,
      0.3
     ],
     "edge_weight": 0.5,
-    "notes": "Minor."
+    "notes": "Not scored: no source shows swordfish catch following water color here."
    },
    "weights": {
     "sst": 0.0,
-    "front": 0.263,
-    "chl": 0.105,
-    "depth": 0.474,
-    "slope": 0.158,
+    "front": 0.1,
+    "chl": 0.0,
+    "depth": 0.8,
+    "slope": 0.1,
     "struct": 0.0
    },
    "season": {
     "NE": [
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5,
-     0.5
+     0.75,
+     0.75,
+     0.7,
+     0.6,
+     0.6,
+     0.65,
+     0.7,
+     0.85,
+     0.95,
+     1.0,
+     0.95,
+     0.85
     ],
     "ECF": [
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6
+     0.8,
+     0.7,
+     0.7,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
     ],
     "SE": [
+     0.8,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.75,
+     0.8,
      0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9
+     1.0,
+     1.0,
+     0.95,
+     0.85
     ],
     "KEYS": [
+     0.8,
+     0.8,
+     0.75,
+     0.7,
+     0.7,
+     0.75,
+     0.75,
+     0.85,
+     0.95,
      0.9,
      0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9,
-     0.9
+     0.85
     ],
     "SW": [
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3,
-     0.3
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
     ],
     "BIGBEND": [
      0.1,
@@ -2326,22 +2327,22 @@
      0.1
     ],
     "PAN": [
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9,
+     0.9
     ]
    },
-   "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_confidence": "medium",
+   "season_basis": "catch data",
    "forage": [
     {
      "months": [
@@ -2359,27 +2360,21 @@
       12
      ],
      "items": [
-      "squid",
-      "deep-water fish"
+      "squid (most of the diet)",
+      "chub mackerel",
+      "pomfret",
+      "deep shrimp"
      ]
     }
    ],
    "spawning": {
     "months": [
-     1,
-     2,
-     3,
      4,
      5,
      6,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12
+     7
     ],
-    "where": "Year-round, judging from larvae in the Gulf of Mexico near the Loop Current and in cold-core eddies; no aggregation sites known.",
+    "where": "Off Florida's Atlantic side from the Keys to Cape Canaveral. Some spawn in most months; April to July is the peak.",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -2399,44 +2394,105 @@
       12
      ],
      "regions": [
+      "NE",
+      "ECF",
       "SE",
       "KEYS",
-      "ECF",
+      "SW",
       "PAN"
      ],
-     "text": "Daytime deep-dropping baits near the bottom in about 1,200-2,000 ft; at night, drift baits shallower over deep water.",
-     "confidence": "low"
+     "confidence": "medium",
+     "text": "By day, one bait 50-100 ft off the bottom in about 1,200-1,800 ft. At night, drift the same water with baits spread from about 100 to 400 ft, deeper under a bright moon. Full guide: Tools > Guides > Swordfish."
     }
    ],
    "release_tip": "Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.",
    "why": {
     "sst": "Lives deep, so surface temperature says little about where it is; the map leans on depth instead.",
-    "front": "Temperature breaks help a little because they gather bait.",
-    "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Spends the day about 1,800 ft down and rises at night, so bottom about 1,200-2,400 ft deep scores best.",
-    "structure": "Not tied to bottom structure in this map.",
-    "season": "Present year-round off SE Florida and the Keys, and over the deep canyon water off the Panhandle; monthly patterns are rough.",
-    "slope": "Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher."
+    "front": "Temperature breaks count a little: off the Keys, longline boats did better on them.",
+    "chlorophyll": "Water color is not scored: nothing shows it matters for swordfish here.",
+    "depth": "Longline boats caught the most over the upper slope, about 1,000-2,000 ft of water. Captains fish the same band.",
+    "structure": "Wrecks and reefs are not used. Drop-offs are scored instead.",
+    "season": "Here all year. August to December is best off north Florida, with a smaller fall bump in the Keys and southeast. No clear peak elsewhere.",
+    "slope": "Steep bottom counts a little. Captains work the humps, holes and walls, where squid and bait stack up."
    },
    "overall_confidence": "medium",
-   "caveats": "Day and night depths are well known from fish tagged off Miami. Surface temperature barely matters for daytime deep fishing, so it is not scored. The bottom-depth band is rough, and the map can't see steep drop-offs. A bright moon pushes swordfish deeper at night, so fish baits deeper around the full moon.",
+   "caveats": "Depths and months come from commercial night longlines, 1992-2005. The logbook positions are rough, so the map shows the right band of water, not the exact hump. Off Jacksonville and southwest Florida few anglers fish for them, so there is little to check it against. Surface temperature and water color are not scored.",
    "sources": [
-    "braun2019",
-    "dewar2011",
-    "seki2002",
-    "ncsg_moon",
+    "noaa_longline_log",
     "lerner2013",
-    "rooker2012"
+    "davis2017",
+    "dewar2011",
+    "taylor1992",
+    "heemsoth2009",
+    "braun2019",
+    "rooker2012",
+    "ncsg_moon"
    ],
-   "lunar_note": "Swordfish catch rose with moon illumination in a global review (night fishing). Display only.",
+   "lunar_note": "Swordfish stay deeper at night under a bright moon, so fish deeper around the full moon. Display only.",
    "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.",
    "slope": {
     "target": "steep",
     "decay_nm": 2.0,
     "max_distance_nm": 6,
     "floor": 0.6,
-    "notes": "Day fish at 400-800 m near bottom (Lerner 2013); juvenile hotspots East Florida Coast / Charleston Bump / DeSoto Canyon slope (HMS closures).",
-    "weight": 0.158
+    "notes": "NOAA's young swordfish closures follow the slope: east Florida, the Charleston Bump and DeSoto Canyon. Longline catch showed no clear gain on steep bottom (positions are too rough). Captains fish humps, holes and walls.",
+    "weight": 0.1
+   },
+   "depth_ft_by_region": {
+    "NE": {
+     "min": 600,
+     "opt_min": 1000,
+     "opt_max": 2600,
+     "max": 4500,
+     "gate_max": false
+    },
+    "ECF": {
+     "min": 600,
+     "opt_min": 900,
+     "opt_max": 1800,
+     "max": 3200,
+     "gate_max": false
+    },
+    "SE": {
+     "min": 600,
+     "opt_min": 900,
+     "opt_max": 2100,
+     "max": 3500,
+     "gate_max": false
+    },
+    "KEYS": {
+     "min": 600,
+     "opt_min": 900,
+     "opt_max": 1900,
+     "max": 4000,
+     "gate_max": false
+    },
+    "SW": {
+     "min": 700,
+     "opt_min": 1000,
+     "opt_max": 1800,
+     "max": 3500,
+     "gate_max": false
+    },
+    "BIGBEND": {
+     "min": 700,
+     "opt_min": 1000,
+     "opt_max": 1800,
+     "max": 3500,
+     "gate_max": false
+    },
+    "PAN": {
+     "min": 700,
+     "opt_min": 1000,
+     "opt_max": 1800,
+     "max": 3000,
+     "gate_max": false
+    }
+   },
+   "why_by_region": {
+    "NE": {
+     "depth": "Off Jacksonville the best band starts about 70 nm out from Mayport and runs from 1,000 to 2,600 ft."
+    }
    }
   },
   {
@@ -28235,6 +28291,7 @@
     "occasional": [
      "dolphinfish",
      "wahoo",
+     "swordfish",
      "blackfin_tuna",
      "bluefish",
      "tripletail",
@@ -28271,7 +28328,6 @@
      "sailfish",
      "blue_marlin",
      "white_marlin",
-     "swordfish",
      "yellowfin_tuna",
      "skipjack_tuna",
      "bluefin_tuna",
@@ -31370,6 +31426,30 @@
    "citation": "Sedberry et al. 2006, Spawning locations for Atlantic reef fishes off the southeastern U.S., Proc. Gulf and Caribbean Fisheries Institute 57:463-514 (SEDAR24-RD37)",
    "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/",
    "type": "peer-reviewed"
+  },
+  {
+   "id": "noaa_longline_log",
+   "citation": "NOAA Fisheries pelagic longline logbooks, 1992-2005 (OBIS copy, public domain)",
+   "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+   "type": "agency"
+  },
+  {
+   "id": "davis2017",
+   "citation": "Davis et al. 2017. South Florida recreational swordfish fishery. Bulletin of Marine Science 93(2):539-555",
+   "url": "https://repository.library.noaa.gov/view/noaa/27171",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "taylor1992",
+   "citation": "Taylor RG, Murphy MD. 1992. Reproductive biology of the swordfish in the Straits of Florida and adjacent waters. Fishery Bulletin 90(4)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1992/904/taylor.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "heemsoth2009",
+   "citation": "Heemsoth 2009. Diet composition of swordfish within the Straits of Florida (131 stomachs). Nova Southeastern University",
+   "url": "https://nsuworks.nova.edu/occ_stuetd/132",
+   "type": "peer_reviewed"
   }
  ],
  "science_round": "2026-12-18",
