@@ -26,7 +26,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- **Gap:** no source graded C or better yet.
+- May. BIGBEND: Best in May: anglers caught them on 2% of boat trips inside 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov-Dec. KEYS: Best in Nov-Dec: anglers caught them on 14% of boat trips past 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Aug-Oct. PAN: Best in May and Aug-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-May, Sep-Oct. SW: Best in Apr-May and Sep-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF all year; SE all year; KEYS Jan-Oct; SW Jun-Aug, Nov-Mar; BIGBEND Jun-Apr; PAN Jun-Jul, Nov-Apr.
 
 ### Spawning
 
@@ -69,7 +73,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SE: Fish past 3 miles: kept ones averaged 13.7 inches to the fork there, against 10 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish inside 10 miles: kept ones averaged 11.7 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 
@@ -134,7 +139,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 15-120 / 330; confidence low |
 | Water temp °F (min / best / max) | 64 / 72-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.35, front 0.05, depth 0.3, struct 0.3 |
@@ -159,12 +164,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.2 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.4 |
 | SE | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
-| KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
-| SW | 0.4 | 0.4 | 0.6 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.7 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
+| SW | 0.4 | 0.4 | 0.6 | 0.8 | 1 | 1 | 0.7 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
 | BIGBEND | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak Apr, May, Jun, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -193,6 +198,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Au
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65; SW Jul 0.7. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

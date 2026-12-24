@@ -3972,6 +3972,13 @@
    "kind": "magazine",
    "read": "yes",
    "area": "florida"
+  },
+  "mrip": {
+   "title": "NOAA angler survey (MRIP): dockside interviews in Florida 2015-2025",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
   }
  }
 }

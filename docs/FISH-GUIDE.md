@@ -9,7 +9,7 @@
 
 ## Format
 
-`why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. As of Dec 24, 2026 the biggest gaps are `bigger` (80 of 105 fish), `when` (78), `catch` (63), `why` (57) and `temp` (55).
+`why`, `catch`, `when`, `bigger` and `release` are filled where a source was found and left out where none was. See [species/GAPS.md](species/GAPS.md) for what is still missing.
 Size by depth comes from survey traps (`tools/trap_sizes_2026_12/build.py`) off northeast and east-central Florida, and from diver counts (`divers.py`, same folder) in the Keys and southeast Florida. Divers work in summer daylight down to about 100 ft and guess each length, so those lines compare depths; they don't say what you will catch. `year` lines from diver counts name the smallest fish counted.
 
 Each fish has up to nine lists, the hows, whats and whys (Samuel, Dec 23). Every line has `text` and `src`.
@@ -52,3 +52,29 @@ pigfish, hardhead catfish. **Disagree, and not changed yet:**
 
 Two million other catch records (OBIS) were read and left out: nearly all are summer reef dives in the Keys, so they show where
 and when people dive, not what the fish wants.
+
+## Angler survey
+
+`tools/angler_survey_2026_12/` reads NOAA's dockside interviews (MRIP) in Florida, 2015-2025: about 202,000 trips after dropping rows NOAA filled in from other years. A boat party counts as one trip, because NOAA books the whole group's kept fish on one member.
+`build.py` works out how often each fish was caught by month, area and water, and how long the kept ones were. `apply.py` puts what holds up on the cards.
+
+- **Months:** a month is "best" when it beats the year's average beyond chance and the yearly pattern shows up in odd and even years separately. These are plain shares of interviews, kept and released fish together, not NOAA's weighted catch estimates.
+- **No months for fish with closed seasons** (gag, other groupers, red snapper, triggerfish, amberjack, hogfish, snook, flounder): the calendar of open days would show, not the fish.
+- **Sizes** are kept fish only, so size limits push them up, and limits can differ between state and federal water. Read them as "farther out is bigger", not as what you will catch.
+- **Water:** NOAA splits the ocean at 3 miles on the Atlantic side and 10 miles on the Gulf side and in the Keys.
+- **Our seasons** were then corrected from it, below.
+
+### Seasons from the angler survey
+
+Samuel's call, Dec 24, 2026: fix the season values that were clearly off, then find and fix the smaller misses. `seasons.py` compares and works out the
+smaller corrections (`season-changes.json`); `apply_seasons.py` sets the values and holds the 18 fish and areas checked by hand, plus cobia.
+In all, 89 fish and areas changed in 317 months, 38 fish. `season-before.json` holds the values from before.
+
+- **Scale:** a month with a quarter of the catch rate of the fish's best months is worth 0.4 (slow), half is 0.6, 70% is about 0.75 (hot), times the fish's own best value. This mapping is our judgment.
+- **When a month changes:** the app's value must fall outside the survey's 95% range counted three ways: out of trips not after a fish with a closed season (red snapper season swamps the Panhandle summer), out of trips for the same group of fish, and without the dock that saw the fish most. Odd and even years must agree too. The smallest correction wins, and a changed month can't pass an unchanged one with better catches.
+- **Tested on years it never saw:** worked out from 2015-2019 only and checked on plain 2020-2025 catch shares, the ranking of the months (1 is perfect) went from 0.49 to 0.60 on average, better for 28 of 37 fish and areas and worse for 6. Lowered months are the surer half: 96% landed closer. Raised months did so 46% of the time, partly because the app's scale starts at 0.2 and catch shares start at 0, so treat them as less certain.
+- **Never hides a fish by itself.** Two hand-checked cases do: Spanish mackerel in the Keys April to September (34 of 7,063 trips) and crevalle jack off Jacksonville in November (15 of 1,104).
+- **Cobia** was also compared between areas, because the app leaned south in winter. November to January, anglers caught one on 3.9% of ocean trips in the northeast, 4.8% in east-central, 1.8% in the Keys and 0.7% in the southeast. The southeast is now "Uncommon here" and the northeast shows as slow in winter instead of hidden. The northeast winter figure rests on 11 trips with a cobia out of 285.
+- **Left alone:** fish marked "Uncommon here", fish with a closed season there (it changes who goes fishing; snook is only ever raised), swordfish and billfish (set from longline and observer records), and areas with under 150 catches in the survey, except those checked by hand.
+- **Dropped after checking:** lower summers for tomtate and vermilion snapper off east-central Florida (NOAA trap crews caught them as usual, and `dev/reef-survey-check.mjs` got worse), winter bonnethead in the Big Bend (one county, one year) and winter red drum in the Keys (one dock).
+- **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.
