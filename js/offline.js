@@ -29,7 +29,7 @@ const MAX_TILES = 8000;
 const TILE_KB = 13;           // measured average NOAA chart tile off NE Florida (Dec 2026: 435 tiles, 5.4 MB)
 const PARALLEL = 4;
 // Files the app only loads when a layer or tool is used. The core files are saved by sw.js on install.
-const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json'];
+const PACK_STATIC = ['data/hardbottom.json', 'data/reef_zones.json', 'data/old-grounds.json', 'data/ramp-barriers.json', 'data/guides/index.json', 'data/inshore/index.json', 'data/bathy/index.json', 'data/relief/index.json'];
 // Satellite files with fixed names that are not in the manifest
 const PACK_SAT_FIXED = ['redtide_latest.json', 'wind_latest.json', 'tides_latest.json', 'bottom_latest.json'];
 const SAT_BASE = 'data/sat/';
@@ -71,6 +71,14 @@ export function countTiles(bbox, zmin, zmax) {
 }
 export function tileURL(template, t) {
   return template.replace('{bbox-epsg-3857}', tileBBox(t.x, t.y, t.z)).replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y);
+}
+
+/** Closest-in shaded relief pictures that touch bbox [west, south, east, north] (a level 14 picture is a tile of zoom 12). */
+export function reliefFiles(files, [w, s, e, n]) {
+  return files.filter((f) => {
+    const [level, x, y] = f.split('_').map(Number);
+    return level === 14 && x >= lonToX(w, 12) && x <= lonToX(e, 12) && y >= latToY(n, 12) && y <= latToY(s, 12);
+  });
 }
 
 /** Every satellite file the manifest lists (all days, all products). */
@@ -145,6 +153,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       await idx('data/guides/index.json', (j) => (j.guides || []).map((g) => `data/guides/${g.file || g.id + '.json'}`));
       await idx('data/inshore/index.json', (j) => (j.tiles || []).map((t) => `data/inshore/${t.f}`));
       await idx('data/bathy/index.json', (j) => (j.tiles || []).map((t) => `data/bathy/${t.f}`));
+      await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
       const todo = [];
       for (const u of new Set(list)) if (force || await missing(u)) todo.push(u);
       // newest satellite files: again only when the data job has made new ones
@@ -451,7 +460,7 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
     const cacheName = `area-${id}`;
     const tiles = tilesFor(jobBox, AREA_ZMIN, tileZ(jobDetail));
     const m = getManifest();
-    const sat = m ? satFiles(m) : [];
+    const extra = (m ? satFiles(m) : []).map((f) => SAT_BASE + f);
     const ctrl = new AbortController();
     job = { id, stage: 'Chart:', done: 0, total: tiles.length, bytes: 0, failed: 0, inARow: 0, stop: false, weak: false, full: false, ctrl };
     lastResult = '';
@@ -489,12 +498,13 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       if (job.done % 4 === 0 || job.done === job.total) renderProgress();
     }, { stop: () => job.stop });
     const tileBytes = job.bytes, missing = job.total - job.done + job.failed;
-    // all days of water temp and water color (go through sw.js, which keeps them)
-    if (!job.stop && sat.length) {
-      Object.assign(job, { stage: 'Satellite:', done: 0, total: sat.length, failed: 0, inARow: 0 });
+    // all days of water temp and water color, and close-in relief (go through sw.js, which keeps them)
+    if (!job.stop) try { extra.push(...reliefFiles((await (await fetch('data/relief/index.json', { signal: signal() })).json()).files, jobBox).map((f) => `data/relief/${f}`)); } catch { /* relief stays at pack detail */ }
+    if (!job.stop && extra.length) {
+      Object.assign(job, { stage: 'Satellite and relief:', done: 0, total: extra.length, failed: 0, inARow: 0 });
       render();
-      await poolRun(sat, async (f) => {
-        try { const r = await fetch(SAT_BASE + f, { signal: signal() }); if (r.ok) { job.bytes += (await r.arrayBuffer()).byteLength; job.netOK = true; job.inARow = 0; } else failed(); } catch { if (!job.stop) failed(); }
+      await poolRun(extra, async (f) => {
+        try { const r = await fetch(f, { signal: signal() }); if (r.ok) { job.bytes += (await r.arrayBuffer()).byteLength; job.netOK = true; job.inARow = 0; } else failed(); } catch { if (!job.stop) failed(); }
         job.done++; renderProgress();
       }, { stop: () => job.stop, parallel: 3 });
     }
