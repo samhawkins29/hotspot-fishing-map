@@ -39,6 +39,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:17 AM — Satellite updates on time, day and night ([#112](https://github.com/samhawkins29/hotspot-fishing-map/pull/112))
+
+- **What:** A "data clock" on GitHub checks about every 20 minutes for a new NOAA hour and updates the site when there is one. It needs one setting from Samuel (a wait timer, see docs/DATA-SOURCES.md); until then updates come as before. New `.github/workflows/data-clock.yml`, `tools/data_clock.py`, `dev/data-clock-check.py`.
+- **Why:** Samuel (Dec 22): "Why is the data so old we need to update more often". Asking GitHub 4 times an hour didn't help: it still skipped most runs, with gaps of 6 to 8 hours on Dec 23 and 24. Runs started by another run aren't skipped, so this needs no outside timer, account or key.
+
 ### 9:15 AM — Sailfish and marlin library ([#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108))
 
 - **What:** **two new guides** in Tools > Guides, **Sailfish** and **Blue and white marlin**: where and when in each area, why they are there, what to look for, how to catch them, bigger ones, letting them go, and how sure we are. Trip prep links to them. **Fish cards** for all three now have every section filled, with graded sources. **Hot spots:** sailfish now show in summer off east-central and southeast Florida, through December off the northeast, and in the Panhandle into October, with best depth out to 600 ft (was 400). Blue marlin show all year off east-central Florida. White marlin show there from February on. All three now show far off southwest Florida in season. **Black marlin:** no record found off Florida, so it was not added. **Gulf Stream:** strong current did not help on any of the three, so there is still no bonus for it.
