@@ -77,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- If it's slow: If nothing bites after 15 minutes, move on. Change how deep the rig hangs until you find where they are feeding. ([Florida](https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 

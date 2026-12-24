@@ -21,7 +21,7 @@ One file per fish in [species/](species/INDEX.md). **What is missing, fish by fi
 | What to look for | Signs to look for | `fish-guide.json` `look` |
 | How to catch it | Rigs and tackle | `tackle.json` rigs and setups; tips |
 | | Bait and lures | `tackle.json` baits and lures; tips |
-| | How to fish it | `fish-guide.json` `catch`; `tackle.json` `focus`; tips |
+| | How to fish it | `fish-guide.json` `catch`; `slow-bite.json` `slow`; `tackle.json` `focus`; tips |
 | | Best light, tide and moon | `fish-guide.json` `when`; tips that name a time of day, tide or moon |
 | | Bigger fish | `fish-guide.json` `bigger` |
 | | Letting it go | `fish-guide.json` `release`; tips |

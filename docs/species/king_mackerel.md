@@ -109,6 +109,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. SW: Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin. ([Hog Squad Fishing](https://www.youtube.com/watch?v=8i6DfxvYQX8) C)
 - Jun-Aug. SE: Fish live goggle eyes under a kite, or let sardines drift back with no weight. ([Capt. Carl Torsen](https://www.youtube.com/watch?v=IoHg9IheqLk) C)
 - Nov-Dec. KEYS: Slow-troll live ballyhoo or pilchards along the reef line, where birds are working and bait is jumping. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- If it's slow: SE: Move to a different water depth, not just another spot in the same depth. ([Sport](https://www.sportfishingmag.com/?p=47156) C)
 - Tip, Jun-Aug. NE, ECF, SE: Summer: slow-troll two flat lines and two rigger baits; go deep with planers. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html) B)
 - Tip, Sep-Oct. SW: Slow-troll live baits as slow as the boat will go. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)

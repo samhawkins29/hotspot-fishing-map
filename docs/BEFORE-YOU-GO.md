@@ -31,7 +31,9 @@ Check: `node dev/trip-check.mjs`.
   kept until the back-by day has passed, so you can fill it in the night before.
 - Defaults: leave at the next quarter hour, back 9 hours later; when Trip prep has a trip saved for a later day
   (`localStorage['hotspot.tripprep.v1'].date`), 6:00 AM to 3:00 PM that day, once. Fish come from Trip prep's `fishNames`.
-- "Where": the trolling route (every stop with lat/long in degrees and decimal minutes) when the route is on, otherwise the
+- **A day planned in Trip prep** ([DAY-PLAN.md](DAY-PLAN.md)) fills in the times, where you leave from, the fish and the hour by hour plan. Later changes come through
+  until you type over the plan or send it; after that the sheet says the day changed. The message is shown in full, because it holds your spots.
+- "Where" with no day planned: the trolling route (every stop with lat/long in degrees and decimal minutes) when the route is on, otherwise the
   middle of the map with the nearest inlet. "Leaving from": the inlet nearest your GPS fix (or the route start, or Mayport).
 - **Send**: there is no server. **Email it** opens `mailto:` with subject and body, **Text it** opens `sms:`; "Share another
   way" uses the Android share list; "Copy the text" and "Preview" are there too. You press Send in your own app.

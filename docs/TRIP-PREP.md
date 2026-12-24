@@ -1,6 +1,7 @@
 # Trip prep (Tools > Before you go > Trip prep)
 
-Pick the day, the area and up to 4 fish. The app builds a rundown for the trip: what to focus on, rods and reels,
+Pick the day, where you leave from and up to 4 fish. Steps 2 and 3 plan the day hour by hour: [DAY-PLAN.md](DAY-PLAN.md). This page is about
+step 4, **Gear**: the app builds a rundown for the trip: what to focus on, rods and reels,
 rigs to tie (hooks, leaders, weights, line), bait and lures, what else people use, release gear and gear rules, and
 the daily FWC/NOAA rules block for each fish, then a pack list and a "night before" list. **Print or save as PDF**
 gives a compact two-column sheet: 2 pages for 1-2 fish, about 3 for 3-4 fish. Works offline.

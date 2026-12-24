@@ -103,6 +103,7 @@ class Cards:
         self.reviews, built = load("source-reviews.json")["sources"], load("source-grades.json")
         self.grades, self.matches = built["sources"], built.get("matches", {})
         self.values = load("value-sources.json")["fish"]
+        self.slow = load("slow-bite.json")["slow"]
         self.guide, self.food, self.tackle = load("fish-guide.json")["fish"], load("food-web.json"), load("tackle.json")
         self.tackle_src = {s["id"]: s for s in self.tackle["sources"]}
         spec = importlib.util.spec_from_file_location("grade_sources", os.path.join(HERE, "grade_sources.py"))
@@ -166,7 +167,7 @@ class Cards:
 
     def guide_lines(self, sid, part):
         out = []
-        for e in self.guide.get(sid, {}).get(part) or []:
+        for e in (self.slow.get(sid) if part == "slow" else self.guide.get(sid, {}).get(part)) or []:
             pre = ". ".join(x for x in [months_str(e["months"]) if e.get("months") else "", ", ".join(e.get("regions") or [])] if x)
             out.append((f"{pre}: " if pre else "") + sentence(e["text"]) + self.cite(e["src"]))
         return out
@@ -294,7 +295,7 @@ class Cards:
         elif part == "method":
             focus = tk.get("focus", prof.get("focus", []))
             lines, state = self.tackle_lines(sid, " ".join(sentence(x) for x in focus), tk.get("sources"), None if tk.get("focus") else prof_id)
-            own = self.guide_lines(sid, "catch") + self.tip_lines(sid, ["technique", "fight", "boat_handling"], skip=used)
+            own = self.guide_lines(sid, "catch") + ["If it's slow: " + x for x in self.guide_lines(sid, "slow")] + self.tip_lines(sid, ["technique", "fight", "boat_handling"], skip=used)
             lines, state = own + lines, OK if own else state
         elif part == "when":
             lines = self.guide_lines(sid, "when") + self.tip_lines(sid, ["timing", "technique"], lambda t: DAILY.search(t["claim"]), used, DAILY)

@@ -803,7 +803,7 @@
    "title": "Florida Sportsman. Northeast Florida wahoo fishing",
    "url": "https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319",
    "kind": "magazine",
-   "read": "no",
+   "read": "yes",
    "area": "florida"
   },
   "fwc_howtofish": {
@@ -3972,6 +3972,111 @@
    "kind": "magazine",
    "read": "yes",
    "area": "florida"
+  },
+  "fsf_beeliner": {
+   "title": "Florida Sport Fishing: Beeliner or bust",
+   "url": "https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_fl_cobia": {
+   "title": "Salt Water Sportsman: Year-round Florida cobia (Capt. Nathan Stuart, Arun Ramalingam)",
+   "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_cobia_tactics": {
+   "title": "Florida Sportsman 2025: Cobia fishing tactics (Capt. Brandon Branch, Crystal River)",
+   "url": "https://www.floridasportsman.com/editorial/cobia-fishing-tactics/521152",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_kings_12": {
+   "title": "Sport Fishing: King mackerel tips (Victor Jensen, South Florida)",
+   "url": "https://www.sportfishingmag.com/?p=47156",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sf_wahoo_techniques": {
+   "title": "Sport Fishing: Wahoo fishing techniques (Capt. Triston Hunt, Boca Raton)",
+   "url": "https://www.sportfishingmag.com/wahoo-fishing-techniques/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fsf_wahoo_highway": {
+   "title": "Florida Sport Fishing: Wahoo highway (Capt. Steve Dougherty)",
+   "url": "https://www.floridasportfishing.com/offshore/wahoo-highway/article_70a5be18-8a73-5729-b1a7-ef49d9e82bc7.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "cam_winter_wahoo": {
+   "title": "Coastal Angler Magazine: Tips for winter wahoo (Capt. Ryan Palmer)",
+   "url": "https://coastalanglermag.com/tips-for-winter-wahoo/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_fall_grouper": {
+   "title": "Florida Sportsman: Florida fall fishing for shallow-water grouper (Capt. Ed Walker)",
+   "url": "https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "yamaha_red_snapper": {
+   "title": "Yamaha Outboards: Tips for catching red snapper with Capt. George Mitchell",
+   "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell",
+   "kind": "maker",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_reef_anchoring": {
+   "title": "Florida Sportsman 2011: Offshore reef anchoring (Terry Lacoss, off Mayport)",
+   "url": "https://floridasportsman.com/2011/12/06/offshore-reef-anchoring",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fs_spring_dolphin": {
+   "title": "Florida Sportsman: Springtime dolphin tactics",
+   "url": "https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "sws_sailfish_depths": {
+   "title": "Salt Water Sportsman: How to catch sailfish in shallow and deep water",
+   "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "dbnj_slow_bite": {
+   "title": "Daytona Beach News-Journal 2022: Fishing report (captains Savedow, Pettigrew and Patterson)",
+   "url": "https://sports.yahoo.com/fishing-report-casting-doubt-fishing-093009491.html",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida"
+  },
+  "fb_work_back": {
+   "title": "FishingBooker: Maximize offshore fishing action (Joey Maciasz, Fourchon, Louisiana)",
+   "url": "https://fishingbooker.com/blog/maximize-offshore-fishing-action/",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "southeast"
+  },
+  "pfbc_fueling": {
+   "title": "Pennsylvania Fish and Boat Commission: Safe fueling (Coast Guard Auxiliary one-third rule)",
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf",
+   "kind": "agency",
+   "read": "yes",
+   "area": "elsewhere"
   }
  }
 }

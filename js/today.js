@@ -32,7 +32,7 @@ async function load(name) {
 }
 
 /** Nearest fresh buoy numbers for the call: { windKt, gustKt, seasFt } or null. */
-function buoyNow(wind, lat, lon, now = Date.now()) {
+export function buoyNow(wind, lat, lon, now = Date.now()) {
   const fresh = (t) => t && now - Date.parse(t) < 6 * 3600e3;
   let w = null, v = null, bw = 60, bv = 60;
   for (const s of wind?.stations || []) {
@@ -44,6 +44,9 @@ function buoyNow(wind, lat, lon, now = Date.now()) {
   return { windKt: w?.wspd_kt ?? null, gustKt: w?.gst_kt ?? null, seasFt: v?.wvht_ft ?? null };
 }
 
+/** The go numbers set on the Today card. */
+export const userLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
+
 export function initToday({ map, getManifest = () => null, getMyPosition = () => null, gpsOn = () => false, openTides = null }) {
   const sheet = document.createElement('section');
   sheet.id = 'today-sheet';
@@ -52,7 +55,6 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
   sheet.setAttribute('aria-label', 'Today');
   document.body.appendChild(sheet);
   let adjustOpen = false, textOpen = false, moreOpen = false;
-  const userLimits = () => { try { return JSON.parse(localStorage.getItem(LIMITS_KEY)) || {}; } catch { return {}; } };
 
   async function render() {
     // use your GPS spot when GPS is on and fresh, else the map center (and say so)
