@@ -52,6 +52,24 @@
     ],
     "common_snook": [
       {"regions": ["SE"], "text": "Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide.", "src": ["fsftv_snook"]}
+    ],
+    "greater_amberjack": [
+      {"regions": ["SE"], "text": "If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one.", "src": ["fifr_amberjack"]}
+    ],
+    "gray_snapper": [
+      {"regions": ["KEYS"], "moveMin": 30, "text": "Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef.", "src": ["fsftv_mangrove"]}
+    ],
+    "sheepshead": [
+      {"text": "Start on the bottom and work the bait up the piling. When you get a bite, keep going back to that depth.", "src": ["fifr_sheepshead"]}
+    ],
+    "tripletail": [
+      {"regions": ["ECF"], "text": "It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat.", "src": ["fifr_tripletail"]}
+    ],
+    "tarpon": [
+      {"regions": ["KEYS"], "text": "Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly.", "src": ["fifr_tarpon"]}
+    ],
+    "spotted_seatrout": [
+      {"text": "Bite gone by midday? Leave the flat for the potholes and small cuts beside the grass, with a gold spoon.", "src": ["tip:dave_ferrell_yt_trout_midday_potholes"]}
     ]
   },
   "general": {
@@ -114,6 +132,9 @@
     ],
     "yellowfin_tuna": [
       {"day": true, "from": "sunrise", "to": "sunset", "src": ["flmnh_yellowfin_tuna"]}
+    ],
+    "gray_snapper": [
+      {"regions": ["KEYS"], "from": "sunrise", "to": "10:00", "src": ["tip:mike_genoun_yt_mangrove_dawn_window"]}
     ]
   },
   "day": {
@@ -131,6 +152,10 @@
     "dbnj_slow_bite": {"label": "Daytona Beach News-Journal", "url": "https://sports.yahoo.com/fishing-report-casting-doubt-fishing-093009491.html", "grade": "C"},
     "fb_work_back": {"label": "FishingBooker", "url": "https://fishingbooker.com/blog/maximize-offshore-fishing-action/", "grade": "C"},
     "feeley2018": {"label": "Feeley 2018", "url": "https://bigfishinitiative.com/wp-content/uploads/2024/06/Feeley-et-al-2018.pdf", "grade": "A"},
+    "fifr_amberjack": {"label": "Florida", "url": "https://www.youtube.com/watch?v=SNeA6nAX19g", "grade": "C"},
+    "fifr_sheepshead": {"label": "Florida", "url": "https://www.youtube.com/watch?v=AV3jpZfd6Qk", "grade": "C"},
+    "fifr_tarpon": {"label": "Florida", "url": "https://www.youtube.com/watch?v=XOiFQ1Tznm4", "grade": "C"},
+    "fifr_tripletail": {"label": "Florida", "url": "https://www.youtube.com/watch?v=2CYsWeB9sYs", "grade": "C"},
     "flmnh_dolphinfish": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/", "grade": "B"},
     "flmnh_hogfish": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hogfish/", "grade": "B"},
     "flmnh_yellowfin_tuna": {"label": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/yellowfin-tuna/", "grade": "B"},
@@ -144,6 +169,7 @@
     "fsf_beeliner": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html", "grade": "C"},
     "fsf_wahoo_highway": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/wahoo-highway/article_70a5be18-8a73-5729-b1a7-ef49d9e82bc7.html", "grade": "C"},
     "fsftv_grouper": {"label": "Florida", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "fsftv_mangrove": {"label": "Florida", "url": "https://www.youtube.com/watch?v=kTJZMtLciPw", "grade": "C"},
     "fsftv_mutton": {"label": "Florida", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "C"},
     "fsftv_snook": {"label": "Florida", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "C"},
     "fsftv_wahoo": {"label": "Florida", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
@@ -157,6 +183,7 @@
     "sf_winter_sails": {"label": "Sport Fishing", "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/", "grade": "C"},
     "sws_fl_cobia": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/year-round-florida-cobia/", "grade": "C"},
     "sws_sailfish_depths": {"label": "Salt Water Sportsman", "url": "https://www.saltwatersportsman.com/story/howto/how-to-catch-sailfish-in-shallow-and-deep-water/", "grade": "C"},
+    "tip:dave_ferrell_yt_trout_midday_potholes": {"label": "Dave Ferrell", "url": "https://www.youtube.com/watch?v=bx6TUSxftuA", "grade": "B"},
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
@@ -169,6 +196,7 @@
     "tip:mike_genoun_yt_dolphin_stop_at_debris": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=o0z1bJHsqHQ", "grade": "C"},
     "tip:mike_genoun_yt_jig_blackfin_midday_deep": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "A"},
     "tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
+    "tip:mike_genoun_yt_mangrove_dawn_window": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kTJZMtLciPw", "grade": "C"},
     "tip:mike_genoun_yt_wahoo_on_edge_before_7": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "yamaha_red_snapper": {"label": "Yamaha Outboards", "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell", "grade": "B"}
   }

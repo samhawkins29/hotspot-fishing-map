@@ -36,7 +36,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Jun. NE: Captains find them off the beach and on nearshore structure in June. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) B; [Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-26-weekend-fishing-report) A)
 - Jul-Sep. NE: A captain calls these the prime months. ([Capt. Tim Altman](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-tim-altman-of-hoodoo-charters/article_202b9086-001f-11f0-ba18-935bb60f74ff.html) C)
-- Jan-Mar. ECF: A captain finds them on nearshore reefs as long as the water stays above 68°F. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
+- Jan-Mar. ECF: A captain finds them on nearshore reefs as long as the water stays above 68°F. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) A)
 - Jun-Aug. ECF: A captain finds big females near the beach in about 10-45 ft. ([Capt. Joe Palermo](https://spacecoastdaily.com/2017/06/king-mackerel-fight-tenacity-legendary) A)
 - Apr-May. SW: Passing north. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
 - Oct-Nov. SW: Passing south. ([ICCAT manual](https://www.iccat.int/Documents/SCRS/Manual/CH2/2_1_10_4_KGM_ENG.pdf) B)
@@ -53,7 +53,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr, Nov. SW: Best in Mar-Apr and Nov: anglers caught them on 22% of boat trips past 10 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August: troll for kings from the beach out to the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, NE: Troll over bottom structure in about 76 ft. ([JUST FISHING IN FLORIDA](https://www.youtube.com/watch?v=pK9H5yQDNKM) B)
-- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) C)
+- Tip, Jul. ECF: Fish just outside the bunker pods near the beach. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=234211) B)
 - Tip, Jun-Aug. NE: Kings biting a couple miles off the beach. ([Reel Hazardous](https://www.youtube.com/watch?v=nNbJehGhfus) C)
 - Tip, Jul. PAN: Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft. ([Tiger Prawn, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
 - Tip, Jun-Aug. SE: Summer bonito run with the kings. ([George Poveromo](https://www.youtube.com/watch?v=IoHg9IheqLk) C)

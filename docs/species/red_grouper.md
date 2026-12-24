@@ -30,7 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Feb-Jun. SW, BIGBEND, PAN: Spawning on low hard bottom with a thin layer of sand, averaging about 230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/) B)
-- May-Jun. KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- May-Jun. KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - Jul-Aug, Nov-Dec. SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
 - Apr-Sep. NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)

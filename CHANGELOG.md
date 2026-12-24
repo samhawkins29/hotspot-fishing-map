@@ -16,6 +16,11 @@ Move each one into its date below, with the merge time, when it merges.
 - **What:** What Capt. Mike Genoun teaches in nine filmed seminars (wahoo, mahi, mutton, snook, grouper, queen snapper and snowy, deep live baiting, slow-pitch jigging) is in the app, credited to him. 80 tips, 46 of which pass the trust grade and can show in Trip prep. Five new rigs with drawings: big deep-diving plug for wahoo, long-leader mutton rig with a lead you unclip, slow-pitch jig in three sizes, grouper drift rig with a weak link, two-hook rig for snowies. 29 new lines on the fish cards and 8 on what to do when it's slow (14 fish have their own now, up from 11). Hot spot scores are unchanged, and size and bag limits he mentions were left out.
 - **Why:** Samuel (Dec 24) sent the videos: "read the transcript, add to the database", and "the info is what we want". Where he disagrees with the app's data, the line is not on a card; those are listed in [docs/expert-tips-research/2026-12-24-youtube.md](docs/expert-tips-research/2026-12-24-youtube.md).
 
+### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more
+
+- **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.
+- **Why:** Samuel (Dec 24): "Look for more of these to add" and "The info is what we want". Videos, leads and what was skipped: [docs/expert-tips-research/2026-12-24-youtube-more-captains.md](docs/expert-tips-research/2026-12-24-youtube-more-captains.md).
+
 ## 2026-12-24
 
 ### 4:45 PM — Long trip page: how far short your boat is, in the same miles as the range you need ([#124](https://github.com/samhawkins29/hotspot-fishing-map/pull/124))
