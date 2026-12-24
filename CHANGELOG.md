@@ -11,13 +11,13 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Today's water temp and water color are saved before the relief pictures ([#123](https://github.com/samhawkins29/hotspot-fishing-map/pull/123))
+
+## 2026-12-24
+
+### 3:10 PM — Today's water temp and water color are saved before the relief pictures ([#123](https://github.com/samhawkins29/hotspot-fishing-map/pull/123))
 
 - **What:** when the app opens with signal, the newest satellite files are now saved for offline first, and the 926 shaded relief pictures wait for them. If newer satellite data turns up while the rest is downloading, the rest waits for that too. New check in `node dev/freshness-check.mjs`. SW v101-satfirst-1.
 - **Why:** since shaded relief went in ([#120](https://github.com/samhawkins29/hotspot-fishing-map/pull/120)) those pictures were ahead in line. In a test with a slow connection, water color was not saved until 42 seconds after opening; now it takes 5. Someone who opened the app briefly at the dock could have lost signal before it was saved.
-
-
-## 2026-12-24
 
 ### 12:45 PM — Rigs section, and cards that no longer pile up ([#116](https://github.com/samhawkins29/hotspot-fishing-map/pull/116))
 
