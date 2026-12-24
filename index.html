@@ -80,6 +80,7 @@
     <div id="tools-water" class="tm-group" role="group" aria-labelledby="tools-water-head">
       <button id="tm-mob" class="tm-item tm-mob"><span class="tm-ico">🆘</span><span class="tm-txt">Man overboard<small>Marks this spot and steers you back</small></span></button>
       <button id="btn-catch" class="tm-item tm-catch"><span class="tm-ico">🎣</span>Fish on! Log a catch</button>
+      <button id="tm-spots" class="tm-item" data-kw="waypoint mark coordinates numbers gps lat long save spot"><span class="tm-ico">📌</span><span class="tm-txt">My spots<help-note>Save places and type in coordinates</help-note></span></button>
       <button id="btn-route" class="tm-item" aria-pressed="false" data-kw="wahoo line gpx"><span class="tm-ico">➜</span><span class="tm-txt">Trolling route<small id="route-row-hint" hidden></small></span></button>
       <button id="btn-savegpx" class="tm-item" disabled><span class="tm-ico">⬇</span>Save route as GPX</button>
       <button id="btn-breaks" class="tm-item" aria-pressed="false" data-kw="trolling breaks temp edges sst"><span class="tm-ico">〰</span>Temperature breaks</button>
@@ -118,7 +119,7 @@
       <h2>Search</h2>
       <button class="close-btn" data-close="search-panel" aria-label="Close search">✕</button>
     </div>
-    <div class="srch-box"><input type="search" id="search-input" class="sp-input" placeholder="Fish, layer, tool, view, place, reef, waypoint" aria-label="Search everything" autocomplete="off" enterkeyhint="search"></div>
+    <div class="srch-box"><input type="search" id="search-input" class="sp-input" placeholder="Fish, layer, tool, place, reef, coordinates" aria-label="Search everything" autocomplete="off" enterkeyhint="search"></div>
     <div id="search-results" class="srch-results"></div>
   </aside>
 

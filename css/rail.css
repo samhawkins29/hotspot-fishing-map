@@ -126,7 +126,7 @@ a.tm-item { text-decoration: none; }
 }
 
 /* Map views and Best ramp sheets open beside the rail like the other panels */
-#views-sheet, #ramps-sheet, #fishrank-sheet {
+#views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet {
   left: calc(var(--rail-w) + 8px); transform: none; top: calc(8px + env(safe-area-inset-top)); bottom: calc(var(--bottom-h) + 8px);
   max-height: none; width: min(44em, calc(100% - var(--rail-w) - 16px));
 }
@@ -173,7 +173,7 @@ a.tm-item { text-decoration: none; }
   .readout .ro-pos { font-size: .92rem; }
   .readout .ro-nav { font-size: .78rem; }
   .gear-btn { width: 46px; height: 46px; font-size: 1.3rem; }
-  #views-sheet, #ramps-sheet, #fishrank-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
+  #views-sheet, #ramps-sheet, #fishrank-sheet, #spots-sheet { top: auto; max-height: calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)); }
 }
 /* Short screens (phone on its side, about 852 x 393): icons only on the rail (labels hidden, the name stays
    as the button's accessible name and tooltip), and a smaller position box */
