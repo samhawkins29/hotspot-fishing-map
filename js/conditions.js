@@ -106,12 +106,13 @@ export const WTMP_DIFF_F = 2;      // map vs buoy gap worth a warning
 
 /**
  * Nearest fresh buoy water temperature and how the map compares, or null.
- * mapF: the satellite temp at the tap (°F) or null. Returns { text, warn } (plain text).
+ * mapAt(lon, lat): the satellite temp anywhere (°F) or null. The two are compared at the buoy, not at the tap: 30 miles
+ * apart the water really can differ by 10 °F. Returns { text, warn } (plain text).
  */
 export const WTMP_CLOSE_NM = 10;   // closer than this, compare even in shallow water
 export const WTMP_OPEN_FT = 40;    // deeper than this counts as open water like the buoy's
 
-export function buoyTempText(data, lat, lon, mapF = null, now = Date.now(), depthFt = null) {
+export function buoyTempText(data, lat, lon, mapAt = null, now = Date.now(), depthFt = null) {
   if (!data?.stations?.length) return null;
   const ageH = (t) => (t ? (now - Date.parse(t)) / 3600000 : Infinity);
   const n = nearest(data.stations, lat, lon, WTMP_MAX_NM,
@@ -122,10 +123,11 @@ export function buoyTempText(data, lat, lon, mapF = null, now = Date.now(), dept
   let warn = '';
   // Bays and rivers run colder than the ocean in winter: only compare in open water or right by the buoy
   const comparable = n.nm <= WTMP_CLOSE_NM || (depthFt != null && depthFt >= WTMP_OPEN_FT);
-  if (comparable && mapF != null && Number.isFinite(mapF)) {
+  const mapF = comparable ? mapAt?.(s.lon, s.lat) : null;
+  if (Number.isFinite(mapF)) {
     const d = mapF - s.wtmp_f;
     if (Math.abs(d) >= WTMP_DIFF_F) {
-      warn = `The satellite map reads ${Math.round(Math.abs(d))} °F ${d > 0 ? 'warmer' : 'colder'} than this buoy. `
+      warn = `At that buoy, the satellite map reads ${Math.round(Math.abs(d))} °F ${d > 0 ? 'warmer' : 'colder'} than the buoy itself. `
         + 'Clouds can hide newer water for days, and readings near shore are less exact; trust your temp gauge.';
     }
   }
@@ -133,8 +135,8 @@ export function buoyTempText(data, lat, lon, mapF = null, now = Date.now(), dept
 }
 
 /** Buoy water temp lines for the tap card, as HTML ('' if no fresh buoy near). */
-export async function buoyTempHTML(lon, lat, mapF, depthFt = null) {
-  const r = buoyTempText(await load('wind_latest.json'), lat, lon, mapF, Date.now(), depthFt);
+export async function buoyTempHTML(lon, lat, mapAt, depthFt = null) {
+  const r = buoyTempText(await load('wind_latest.json'), lat, lon, mapAt, Date.now(), depthFt);
   if (!r) return '';
   return `<p class="hs-small hs-wx">🌡 ${esc(r.text)}</p>${r.warn ? `<p class="hs-small sst-warn">${esc(r.warn)}</p>` : ''}`;
 }

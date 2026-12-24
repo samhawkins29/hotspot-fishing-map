@@ -650,6 +650,9 @@ function tieHTML(f, onCable, onTitanium) {
     <p class="ra-src">Drawings from the Rig Book. Sources: ${src}</p></details>`;
 }
 
+/** One knot guide on its own (Tools > Rigs lists them all). */
+export function knotGuideHTML(knot) { return tieHTML({ knot }); }
+
 function srcLinks(ids, extraUrl) {
   const all = PARTS?.sources || {};
   const items = (ids || []).map((id) => all[id]).filter(Boolean);

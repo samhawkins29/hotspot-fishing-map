@@ -132,3 +132,9 @@
   .onw-cell span { font-size: .7rem; }
   .onw-alarm { left: 8px; }
 }
+
+/* While the Go To bar (or man overboard) is up, sheets and side panels start below it: their X and top rows stay in reach */
+body.goto-on:not(#_) .sheet { max-height: calc(100% - var(--goto-b) - var(--bottom-h) - 16px); }
+body.goto-on:not(#_) #info-sheet { max-height: min(calc(100% - var(--goto-b) - var(--bottom-h) - 16px), 60vh); }
+body.goto-on:not(#_) :is(.panel, .views-sheet, .trip-sheet) { top: calc(var(--goto-b) + 8px); max-height: none; }
+body.goto-on .measure-box { top: calc(max(var(--top-h), var(--goto-b)) + 8px); }

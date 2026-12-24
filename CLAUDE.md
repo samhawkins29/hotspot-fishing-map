@@ -71,7 +71,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
 | [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
-| [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip |
+| [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip, Tools > Rigs |
 | [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
 | [docs/TIP-TRUST.md](docs/TIP-TRUST.md) | Forum, club and store tips (`data/community-tips.json`), zero-trust grading of every tip and poster (`data/tip-grades.json`), blocked sites |
 | [docs/EXPERT-TIPS.md](docs/EXPERT-TIPS.md) | Captain and expert tips library (`data/expert-tips.json`): schema, credit rules, captain roster by city, ongoing back-check |
@@ -87,7 +87,7 @@ store/     Play store icon, files for the samhawkins29.github.io repo (Android a
 js/        app.js (map, layers, tap-to-read), map-ready.js (add layers without waiting for the NOAA chart), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js, measure.js,
            cobia-run.js, views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides),
+           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides), rigs.js (Tools > Rigs),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Tools > Tides and solunar)
 css/       app.css, panel.css, route.css, satellite.css, tides.css
 data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell), reef-fill.json (built, mapped reef points for scoring), old-grounds.json (built, 1963 grounds layer), food-web.json (hand-kept), fish-guide.json (hand-kept, every line sourced), source-reviews.json + value-sources.json (hand-kept, every source and which value it backs) + source-match.json (hand-kept, how a study from elsewhere compares with our water) + florida-waters.json (built) + source-grades.json (built), inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json, bathy/ (fine depth tiles),
@@ -119,6 +119,7 @@ node dev/species-audit.mjs --month 12 --mode ideal   # every fish shows where it
 node dev/catchlog-check.mjs                     # catch log exports and merge tool
 node dev/trip-check.mjs                         # float plan message and boat checklist
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
+node dev/cards-rigs-check.mjs                    # cards never pile up, nothing hides under the Go To bar, Tools > Rigs (Playwright)
 node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
 node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
 node dev/offline-check.mjs                      # every data file saved for offline, area download tile addresses

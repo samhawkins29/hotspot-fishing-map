@@ -6,6 +6,7 @@ import { pickZone, parsePeriod, periodLine, alertsFor, goCall, limits, ageLine, 
 import { encodeShare, decodeShare, sharedGPX, MAX_SHARE_POINTS } from '../js/share.js';
 import { navTo, etaMin, fmtEta, fmtXte, brg3 } from '../js/goto.js';
 import { anchorCheck, FT_PER_NM } from '../js/mob.js';
+import { buoyTempText } from '../js/conditions.js';
 import { distanceNM, bearingDeg } from '../js/geo.js';
 
 let fails = 0, n = 0;
@@ -205,6 +206,17 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   ok(!r.alarm && st.outCount === 0, 'back inside: alarm clears and the count resets');
   anchorCheck(a, ftNorth(200), 150, st);
   ok(anchorCheck(a, ftNorth(140), 150, st).alarm === false, 'outside then inside: no alarm');
+}
+
+// ---- buoy water temp: the map is checked at the buoy, not at a spot 30 nm away ----
+{
+  const now = Date.now(), data = { stations: [{ id: 'X', name: 'Test', lat: 30, lon: -81.08, wtmp_f: 66.4, t_wtmp: new Date(now - 6e5).toISOString() }] };
+  const map = (buoy) => (lon) => (Math.abs(lon + 81.08) < 0.01 ? buoy : 76.2);
+  let b = buoyTempText(data, 30.2, -80.6, map(66.9), now, 112);
+  ok(b && !b.warn, 'warm water offshore of a cool buoy is not a map error');
+  b = buoyTempText(data, 30.2, -80.6, map(70.4), now, 112);
+  ok(/At that buoy, the satellite map reads 4 °F warmer/.test(b.warn), 'a map that is off at the buoy still warns');
+  ok(!buoyTempText(data, 30.2, -80.6, map(null), now, 112).warn, 'no map reading at the buoy: no warning');
 }
 
 console.log(`\n${n - fails}/${n} passed`);

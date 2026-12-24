@@ -43,6 +43,7 @@ import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
+import { initRigs } from './rigs.js';
 import { initCards } from './cards.js';
 import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
@@ -1075,7 +1076,9 @@ const guides = initGuides({ beforeOpen: () => { closeMenus(); for (const id of O
 const offline = initOffline({ map, getManifest: () => sat?.manifest || null, beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Install the app (Me): one tap on Android/Windows Chrome and Edge, steps for iPhone (js/install.js)
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, guides, offline, install];
+// Rigs (Tools > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
+const rigs = initRigs({ hotspots: () => hotspots, onTripPrep: () => openTrip(tripPrep) });
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, rigs, guides, offline, install];
 function closeTrip() { for (const t of tripSheets) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1088,6 +1091,7 @@ function openTrip(sheet) {
 $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
+$('#tm-rigs')?.addEventListener('click', () => openTrip(rigs));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
 $('#me-install')?.addEventListener('click', () => install.open());
@@ -1306,7 +1310,10 @@ initCards({
     shut('fishrank-sheet', () => fishRank.close());
     shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
+    shut('rigs-sheet', () => rigs.close());
     shut('guides-sheet', () => guides.close());
+    shut('today-sheet', () => onWater?.today?.close());
+    shut('anchor-sheet', () => onWater?.mob?.close());
     shut('checklist-sheet', () => checklist.close());
     shut('floatplan-sheet', () => floatPlan.close());
     shut('offline-sheet', () => offline.close());
@@ -1703,7 +1710,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const buoySlot = $('#info-body .buoy-wtmp');
   if (buoySlot) {
     const openFt = useChart ? chartFt : depth;
-    buoyTempHTML(at.lon, at.lat, v?.sstF ?? null, openFt)
+    buoyTempHTML(at.lon, at.lat, (x, y) => sat?.valueAt(x, y)?.sstF ?? null, openFt)
       .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
       .catch(() => {});
   }

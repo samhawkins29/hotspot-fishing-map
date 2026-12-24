@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v93-chartwait-1';
+const VERSION = 'v94-backcheck-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -90,6 +90,7 @@ const SHELL_FILES = [
   'js/rig-art.js',
   'js/rig-premium.js',
   'css/tripprep.css',
+  'js/rigs.js',
   'js/guides.js',
   'js/cards.js',
   'css/guides.css',
