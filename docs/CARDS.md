@@ -11,7 +11,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 | Card | Where | What it is |
 |---|---|---|
-| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
+| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Long trip, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
 | Rules sheet | middle | Fishing rules reminder |
 | Fish on! | bottom | Catch log sheet |
 | Tap card | bottom middle | What's at the spot you tapped (`#info-sheet`) |

@@ -1,0 +1,815 @@
+{
+ "about": "Long trips (Tools > Long trip): what to carry, weather, paperwork and fuel for the Dry Tortugas, the Bahamas and other long runs. Hand-kept; grades are filled in by tools/grade_long_trip.py. See docs/LONG-TRIPS.md. 'own' lines are our own plain advice or a gap, with no outside claim in them.",
+ "checked": "2026-12-24",
+ "fuel": {
+  "note": "Slow running burns more fuel for each mile. best and slow are miles per gallon at the boat's best speed on plane (20 mph and up) and at its worst speed below 20 mph.",
+  "slow_x": 2.1,
+  "slow_kn": 8,
+  "current_kn": 2.5,
+  "reserve": "one third",
+  "tests": [
+   {
+    "boat": "Sea Hunt Gamefish 27",
+    "url": "https://yamahaoutboards.com/outboards/350-150-hp/v6-4-2l/f250-(4-2l)/pb_sht_gamefish-27-fs_tw_f250xsb2_5-13-2025_occ",
+    "best_mph": 26.7,
+    "best_mpg": 2.17,
+    "slow_mph": 10.7,
+    "slow_mpg": 1.47
+   },
+   {
+    "boat": "Regulator 25",
+    "url": "https://yamahaoutboards.com/outboards/350-150-hp/v6-4-2l/f250-(4-2l)/pb_reg_25cc_t_f250xca_07-05-2018_occ",
+    "best_mph": 32.5,
+    "best_mpg": 1.79,
+    "slow_mph": 11.6,
+    "slow_mpg": 0.97
+   },
+   {
+    "boat": "28 ft center console (BDE)",
+    "url": "https://yamahaoutboards.com/getmedia/dd14de38-d110-4499-92da-d5a83a669867/pb_bde_28centerconsole_t_f250xca_2014-02-15_occ_1",
+    "best_mph": 33,
+    "best_mpg": 2.19,
+    "slow_mph": 10.2,
+    "slow_mpg": 1.38
+   },
+   {
+    "boat": "Grady-White 375",
+    "url": "https://yamahaoutboards.com/getmedia/d87b3482-7a11-45c0-92da-9d9df4c01423/pb_grw_375_freedom_tri_xf425_09_21_2018_occ",
+    "best_mph": 24.8,
+    "best_mpg": 0.91,
+    "slow_mph": 15.4,
+    "slow_mpg": 0.78
+   },
+   {
+    "boat": "Blue Wave 2800",
+    "url": "https://yamahaoutboards.com/getmedia/a6c67811-3536-4b17-a98c-81a29e75e218/pb_bwb_2800purehybrid_tw_f250xca_02-26-19_bay_1",
+    "best_mph": 31.4,
+    "best_mpg": 2.48,
+    "slow_mph": 9.5,
+    "slow_mpg": 1.21
+   },
+   {
+    "boat": "Jupiter 25 Bay",
+    "url": "https://yamahaoutboards.com/getmedia/3923becd-5d11-4a2e-b015-64c551c08d0c/pb_jup_25bay_f300xca_04122018_bay",
+    "best_mph": 26.4,
+    "best_mpg": 2.95,
+    "slow_mph": 9.1,
+    "slow_mpg": 1.7
+   },
+   {
+    "boat": "Jupiter 34",
+    "url": "https://yamahaoutboards.com/getmedia/282ae9b5-79a7-4163-99e1-7eb91bb15fdb/pb_jup_34hfs_tr_f300_04132018_occ",
+    "best_mph": 35.8,
+    "best_mpg": 1.4,
+    "slow_mph": 11.3,
+    "slow_mpg": 0.92
+   },
+   {
+    "boat": "Sea Hunt Gamefish 28",
+    "url": "https://yamahaoutboards.com/outboards/350-150-hp/v6-4-2l/f300-(4-2l)/pb_sht_gamefish-28_tw_f300xsb2_11-8-2023_occ",
+    "best_mph": 27.0,
+    "best_mpg": 2.21,
+    "slow_mph": 12.2,
+    "slow_mpg": 1.53
+   },
+   {
+    "boat": "35 ft center console (SPT 352)",
+    "url": "https://yamahaoutboards.com/getmedia/a594e150-2123-4421-9a61-e48bd4770bd5/pb_spt_open352_tr_f300xca__8-6-2020_occ",
+    "best_mph": 35.1,
+    "best_mpg": 1.26,
+    "slow_mph": 17.0,
+    "slow_mpg": 0.98
+   },
+   {
+    "boat": "Angler 2800",
+    "url": "https://yamahaoutboards.com/getmedia/744ee882-71de-4a17-94f7-9c6ac57c99e0/pb_ang_2800center_t_f300uca_2012-01-16_occ_1",
+    "best_mph": 25.7,
+    "best_mpg": 1.89,
+    "slow_mph": 9.4,
+    "slow_mpg": 1.29
+   }
+  ]
+ },
+ "places": [
+  {
+   "id": "garden_key",
+   "kind": "tortugas",
+   "name": "Dry Tortugas",
+   "lat": 24.628,
+   "lon": -82.872,
+   "start": [
+    "keywest",
+    "marathon",
+    "marco",
+    "naples",
+    "fmb"
+   ],
+   "src": [
+    "cp5"
+   ]
+  },
+  {
+   "id": "bimini",
+   "kind": "bahamas",
+   "name": "Bimini",
+   "lat": 25.728,
+   "lon": -79.298,
+   "start": [
+    "govcut",
+    "haulover",
+    "evergl",
+    "hillsboro",
+    "boca",
+    "boynton",
+    "palmbeach",
+    "jupiter",
+    "stlucie",
+    "ftpierce",
+    "largo",
+    "islamorada"
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/Alice_Town"
+   ]
+  },
+  {
+   "id": "west_end",
+   "kind": "bahamas",
+   "name": "West End",
+   "lat": 26.705,
+   "lon": -78.989,
+   "start": [
+    "palmbeach",
+    "jupiter",
+    "stlucie",
+    "ftpierce",
+    "boynton",
+    "boca",
+    "hillsboro",
+    "evergl",
+    "haulover",
+    "govcut"
+   ],
+   "src": [
+    "https://www.waterwayguide.com/anchorage/2-2833/west-end"
+   ]
+  }
+ ],
+ "sources": {
+  "cp4": {
+   "title": "NOAA Coast Pilot 4, chapter 3 (Gulf Stream), Dec 20, 2026",
+   "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp4/CPB4_C03_WEB.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "cp5": {
+   "title": "NOAA Coast Pilot 5, chapter 4 (Key West to the Dry Tortugas), Dec 20, 2026",
+   "url": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C04_WEB.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "nps_boat": {
+   "title": "National Park Service: Dry Tortugas boating (updated Oct 5, 2026)",
+   "url": "https://www.nps.gov/drto/planyourvisit/boating.htm",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "nps_permit": {
+   "title": "National Park Service: Dry Tortugas boat permits and mooring balls",
+   "url": "https://home.nps.gov/drto/planyourvisit/upload/Boat-Permits-and-Mooring-BallsFullBleed.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "nps_rules": {
+   "title": "National Park Service: Dry Tortugas rules for 2026 (superintendent's compendium)",
+   "url": "https://www.nps.gov/drto/learn/management/superintendent-s-compendium.htm",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "nps_fish": {
+   "title": "National Park Service: Dry Tortugas fishing (updated Feb 24, 2025)",
+   "url": "https://home.nps.gov/drto/planyourvisit/fishing.htm",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "fknms_tort": {
+   "title": "Florida Keys National Marine Sanctuary: Tortugas permits",
+   "url": "https://www.floridakeys.noaa.gov/permits/tortugas.html",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "bs_entry": {
+   "title": "Bahamas Ministry of Tourism: boating regulations",
+   "url": "https://www.bahamas.com/getting-here/boating/boat-regulations",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "bs_fish": {
+   "title": "Bahamas Ministry of Tourism: fishing permit questions",
+   "url": "https://www.bahamas.com/plan-your-trip/fishing/fishing-faq",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "bs_port": {
+   "title": "Bahamas Port Department: boating safety booklet",
+   "url": "https://cdn.bahamas.gov.bs/tenant/tenanttgotb/documents/port-department-safety-booklet-w-20241205085328.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "state": {
+   "title": "US State Department: The Bahamas (advisory July 28, 2026)",
+   "url": "https://travel.state.gov/en/international-travel/travel-advisories/the-bahamas.html",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "fwc_bs": {
+   "title": "FWC: bringing fish back from the Bahamas",
+   "url": "https://myfwc.com/fishing/saltwater/recreational/bahamas/",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "cbp": {
+   "title": "US Customs and Border Protection: pleasure boats",
+   "url": "https://www.cbp.gov/travel/pleasure-boats",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "cbp_fl": {
+   "title": "US Customs and Border Protection: ROAM app in Florida",
+   "url": "https://www.cbp.gov/newsroom/local-media-release/cbp-launches-new-mobile-app-small-boaters-reporting-us-entry-florida",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "radios": {
+   "title": "US Coast Guard Navigation Center: radios that you need",
+   "url": "https://www.navcen.uscg.gov/node/221",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "cell": {
+   "title": "US Coast Guard Navigation Center: cell phones for calling for help",
+   "url": "https://www.navcen.uscg.gov/sites/default/files/pdf/gmdss/taskForce/Use_of_Cell_Phones_for_Alerting_Rev2.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "dsc": {
+   "title": "US Coast Guard Navigation Center: distress alert button (DSC)",
+   "url": "https://navcen.uscg.gov/dsc-distress",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "sarsat": {
+   "title": "NOAA SARSAT: 406 MHz emergency beacons",
+   "url": "https://www.sarsat.noaa.gov/emergency-406-beacons/",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "uscg_overdue": {
+   "title": "US Coast Guard: 3 overdue boaters, Sugarloaf Key to Nassau",
+   "url": "https://content.govdelivery.com/accounts/USDHSCG/bulletins/255ff67",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "uscg_faq": {
+   "title": "US Coast Guard Boating Safety: float plan",
+   "url": "https://www.uscg.mil/Boating-Safety/About/FAQS",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "thirds": {
+   "title": "Pennsylvania Fish and Boat Commission: safe fueling (rule from the US Coast Guard Auxiliary)",
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf",
+   "kind": "agency",
+   "read": "part",
+   "about": "anywhere",
+   "grade": "C"
+  },
+  "nws_key": {
+   "title": "National Weather Service Key West: marine definitions",
+   "url": "https://www.weather.gov/key/marine_definitions",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "nws_zones": {
+   "title": "National Weather Service: Miami marine zones",
+   "url": "https://www.weather.gov/marine/mflmz",
+   "kind": "agency",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "ww_guide": {
+   "title": "Waterway Guide: crossing the Gulf Stream (Sept 15, 2025)",
+   "url": "https://www.waterwayguide.com/knowledge-center/news-post/12252/tips-strategies-for-crossing-the-gulf-stream",
+   "kind": "magazine",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "sws": {
+   "title": "Salt Water Sportsman: prepare for a crossing to the Bahamas (2021)",
+   "url": "https://www.saltwatersportsman.com/story/travel/prepare-for-a-crossing-to-the-bahamas-by-boat/",
+   "kind": "magazine",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "mercury": {
+   "title": "Mercury Marine: preparing for a weekend in the Bahamas",
+   "url": "https://www.mercurymarine.com/sp/en/lifestyle/dockline/preparing-for-a-weekend-in-the-bahamas",
+   "kind": "maker",
+   "read": "part",
+   "about": "here",
+   "grade": "B"
+  },
+  "fs_raft": {
+   "title": "Florida Sportsman: man the life boats (2014)",
+   "url": "https://www.floridasportsman.com/editorial/man-the-life-boats/398768",
+   "kind": "magazine",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "towbs": {
+   "title": "Southern Boating, on BoatTEST: when you need a tow in the Bahamas (2023)",
+   "url": "https://boattest.com/article/when-you-need-tow-bahamas.md",
+   "kind": "magazine",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "bs_marinas": {
+   "title": "Association of Bahamas Marinas: emergency contacts",
+   "url": "https://www.bahamasmarinas.com/emergency-contacts",
+   "kind": "charter",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "bimini_club": {
+   "title": "Bimini Big Game Club: questions (2026)",
+   "url": "https://biggameclubbimini.com/resort/faq/",
+   "kind": "charter",
+   "read": "part",
+   "about": "here",
+   "grade": "C"
+  },
+  "yamaha": {
+   "title": "Yamaha test sheets for 10 boats, 25 to 37 ft (fuel use at each speed)",
+   "url": "https://yamahaoutboards.com/outboards/350-150-hp/v6-4-2l/f250-(4-2l)/pb_reg_25cc_t_f250xca_07-05-2018_occ",
+   "kind": "maker",
+   "read": "yes",
+   "about": "anywhere",
+   "grade": "C"
+  }
+ },
+ "sections": [
+  {
+   "id": "first",
+   "title": "Read this first",
+   "open": true,
+   "lines": [
+    {
+     "text": "NOAA's Coast Pilot says small craft should not try to make the Dry Tortugas from Key West, because of how rough the sea is around Rebecca Shoal.",
+     "src": [
+      "cp5"
+     ],
+     "for": [
+      "tortugas"
+     ],
+     "warn": true
+    },
+    {
+     "text": "Never leave with a north wind in the forecast (any northerly direction), and skip the crossing over 15 knots from any direction.",
+     "src": [
+      "ww_guide"
+     ],
+     "for": [
+      "bahamas"
+     ],
+     "warn": true
+    },
+    {
+     "text": "No fuel, water or food at the Dry Tortugas. Bring everything for the way out and the way back.",
+     "src": [
+      "nps_boat",
+      "cp5"
+     ],
+     "for": [
+      "tortugas"
+     ],
+     "warn": true
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "lines": [
+    {
+     "text": "Waves get taller and steeper where the wind blows against the current, and can break. The Gulf Stream runs north off east Florida, so a wind from the north is the dangerous one.",
+     "src": [
+      "cp4"
+     ],
+     "for": [
+      "bahamas",
+      "long"
+     ]
+    },
+    {
+     "text": "Check the forecast for the way home too, not only the way out.",
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "text": "The National Weather Service in Key West puts out a Small Craft Advisory at 20 to 33 knots of wind or seas of 7 ft and up. A small boat can be in trouble well before that.",
+     "src": [
+      "nws_key"
+     ],
+     "for": [
+      "tortugas"
+     ],
+     "partly": "The second sentence is our caution, not theirs."
+    },
+    {
+     "text": "National Weather Service forecasts for the crossing stop at Bahamian waters. The Today card in this app stops there too.",
+     "src": [
+      "nws_zones"
+     ],
+     "for": [
+      "bahamas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aboard",
+   "title": "Have on board",
+   "lines": [
+    {
+     "text": "An emergency beacon (EPIRB), registered with NOAA. The Coast Guard advises one for any trip past a few miles out. An unregistered one can slow the rescue.",
+     "src": [
+      "radios",
+      "sarsat"
+     ]
+    },
+    {
+     "text": "A personal beacon (PLB) for each person.",
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "text": "A satellite phone or satellite messenger. VHF radio reaches about 5 to 10 miles boat to boat, and at least 20 miles to a Coast Guard station.",
+     "src": [
+      "radios",
+      "sws"
+     ]
+    },
+    {
+     "text": "A second VHF radio as a backup. Don't count on a cell phone: coverage offshore varies a lot, and a weak signal drains the battery.",
+     "src": [
+      "radios",
+      "cell"
+     ]
+    },
+    {
+     "text": "Check that the red distress button on your VHF sends your position. It needs a built-in or connected GPS.",
+     "src": [
+      "dsc"
+     ]
+    },
+    {
+     "text": "Extra food and water, life jackets and flares.",
+     "src": [
+      "uscg_overdue"
+     ]
+    },
+    {
+     "text": "At least 2 gallons of water a person for each day.",
+     "src": [
+      "nps_boat"
+     ],
+     "for": [
+      "tortugas"
+     ]
+    },
+    {
+     "text": "A life raft that holds everyone. Past 20 miles, one sold as an offshore model.",
+     "src": [
+      "fs_raft"
+     ]
+    },
+    {
+     "text": "A grab bag with water, food, a light, a mirror, a whistle and the beacon.",
+     "src": [
+      "fs_raft"
+     ]
+    },
+    {
+     "text": "Spare fuel filters, spark plugs and a propeller.",
+     "src": [
+      "sws"
+     ]
+    },
+    {
+     "text": "GPS, charts, a compass, an anchor, a searchlight, a toolbox and a first aid kit.",
+     "src": [
+      "bs_port"
+     ],
+     "for": [
+      "bahamas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Before you leave",
+   "lines": [
+    {
+     "text": "Go with a second boat if you can.",
+     "src": [
+      "sws",
+      "mercury"
+     ]
+    },
+    {
+     "text": "Leave a float plan with someone ashore: where from, where to, and when you'll be there. The Coast Guard once searched 90 hours for a boat bound from the Keys to Nassau. It had broken down and been towed in.",
+     "src": [
+      "uscg_faq",
+      "uscg_overdue"
+     ],
+     "action": "floatplan"
+    },
+    {
+     "text": "Get the boat serviced before the trip.",
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "text": "Get your satellite charts and maps on this device before you lose signal.",
+     "action": "offline",
+     "own": true
+    }
+   ]
+  },
+  {
+   "id": "breaks",
+   "title": "If something breaks",
+   "lines": [
+    {
+     "text": "If anyone is in danger: press the red distress button on the VHF, call on channel 16, and turn on the beacon.",
+     "src": [
+      "dsc",
+      "sarsat"
+     ]
+    },
+    {
+     "text": "Broken down or out of fuel but safe: call nearby boats on the VHF. In the Bahamas most help comes from other boaters, and there are few tow boats.",
+     "src": [
+      "towbs"
+     ],
+     "for": [
+      "bahamas"
+     ]
+    },
+    {
+     "text": "The Defence Force and the volunteer rescue group BASRA do the rescues in the Bahamas. The phone numbers we found for them disagree, so get today's numbers from the marina when you land.",
+     "src": [
+      "towbs",
+      "bs_port",
+      "bs_marinas"
+     ],
+     "for": [
+      "bahamas"
+     ]
+    },
+    {
+     "text": "Ask your tow company, before you go, whether it covers you there and how far out it will come.",
+     "own": true
+    }
+   ]
+  },
+  {
+   "id": "papers_t",
+   "title": "Park permit and no-fishing zones",
+   "for": [
+    "tortugas"
+   ],
+   "lines": [
+    {
+     "text": "Every boat in the park needs a free boat permit from Garden Key. Boats only passing through don't.",
+     "src": [
+      "nps_permit",
+      "nps_rules"
+     ]
+    },
+    {
+     "text": "There is an entrance pass to pay too. Buy it before you go: it has to be paid within an hour of landing, and the park takes no cash.",
+     "src": [
+      "nps_boat"
+     ]
+    },
+    {
+     "text": "No fishing and no anchoring in the Research Natural Area, which takes in Loggerhead Key. Seven mooring balls there, day use only, 2 hours at most.",
+     "src": [
+      "nps_rules",
+      "nps_permit",
+      "nps_boat"
+     ]
+    },
+    {
+     "text": "Anchor overnight only on sand, within 1 nautical mile of the Garden Key lighthouse.",
+     "src": [
+      "nps_boat"
+     ]
+    },
+    {
+     "text": "Dock for 2 hours a day at most, never overnight. The ferry has the east half of the main dock from 10 AM to 3 PM.",
+     "src": [
+      "nps_boat",
+      "nps_rules"
+     ]
+    },
+    {
+     "text": "No spearfishing and no lobster in the park. A Florida saltwater license is needed from age 16. Carrying fish or lobster from outside? Call the park on channel 16 before you enter.",
+     "src": [
+      "nps_fish",
+      "nps_boat"
+     ]
+    },
+    {
+     "text": "West of the park are the sanctuary's Tortugas reserves: no fishing, no anchoring. Don't stop in the south one. The north one needs a free permit to stop.",
+     "src": [
+      "fknms_tort",
+      "cp5"
+     ]
+    },
+    {
+     "text": "Most of the small keys are closed to landing all year. Bush Key opens for only part of it.",
+     "src": [
+      "nps_rules"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "papers_b",
+   "title": "Bahamas entry and fishing permits",
+   "for": [
+    "bahamas"
+   ],
+   "lines": [
+    {
+     "text": "A passport for everyone and the boat's registration.",
+     "src": [
+      "bs_entry"
+     ]
+    },
+    {
+     "text": "Fly the yellow flag and go straight to a port of entry. No fishing until you have cleared customs.",
+     "src": [
+      "bs_entry",
+      "bs_fish"
+     ]
+    },
+    {
+     "text": "Fill in the forms online before you leave (Click2Clear). You still clear in person.",
+     "src": [
+      "bs_entry"
+     ]
+    },
+    {
+     "text": "30-day cruising permit: $150 up to 30 ft, $250 from 30 to 50 ft. Staying at anchor instead of a marina costs extra.",
+     "src": [
+      "bs_entry"
+     ]
+    },
+    {
+     "text": "Fishing permit: separate, 30 days, $100 up to 50 ft, $300 over.",
+     "src": [
+      "bs_entry",
+      "bs_fish"
+     ]
+    },
+    {
+     "text": "Fishing is hook and line only unless your permit says more, with 6 rods in use at most. No spearguns. Let billfish and sharks go. Read their catch limits on the page linked here: this app doesn't have them.",
+     "src": [
+      "bs_fish"
+     ]
+    },
+    {
+     "text": "Guns: the official pages disagree. The tourism ministry says declare them at customs. The US State Department says guns and ammunition are illegal there. Leave them home, or get an answer in writing.",
+     "src": [
+      "bs_entry",
+      "state"
+     ]
+    },
+    {
+     "text": "Boats over 50 ft must have AIS on at all times.",
+     "src": [
+      "bs_entry"
+     ]
+    },
+    {
+     "text": "Bringing fish home: skin on, limits no higher than ours, straight back without stopping, tackle off the rods and stowed. No conch, Nassau grouper or goliath grouper. Read the FWC page first.",
+     "src": [
+      "fwc_bs"
+     ]
+    },
+    {
+     "text": "Report to US Customs as soon as you're back, with the CBP ROAM app or at 1-800-432-1216.",
+     "src": [
+      "cbp",
+      "cbp_fl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaps",
+   "title": "What this app can't tell you",
+   "lines": [
+    {
+     "text": "Anything about fishing in the Bahamas. Hot spots, trolling lines, closed areas and fishing rules here are for Florida only, on purpose.",
+     "for": [
+      "bahamas"
+     ],
+     "own": true
+    },
+    {
+     "text": "Whether fuel will be there. One Bimini marina's page says a neighbor sells it. Call ahead, and leave with enough to come back without it.",
+     "src": [
+      "bimini_club"
+     ],
+     "for": [
+      "bahamas"
+     ]
+    },
+    {
+     "text": "How much more fuel your own boat burns in a head sea. We found no measured figure we could trust. Your fuel gauge and engine readings beat any number here.",
+     "own": true
+    },
+    {
+     "text": "The current on the run to the Tortugas. NOAA gives no average for it, so the app assumes the same 2.5 knots against you on the way out.",
+     "src": [
+      "cp4",
+      "cp5"
+     ],
+     "for": [
+      "tortugas"
+     ]
+    },
+    {
+     "text": "Whether your boat and crew are up to it. No number here says the trip is safe.",
+     "own": true
+    }
+   ]
+  }
+ ]
+}
