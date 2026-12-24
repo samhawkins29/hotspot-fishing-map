@@ -144,7 +144,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
-| Overall confidence | medium; season basis: estimate |
+| Overall confidence | medium; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 20-200 / 490; confidence medium |
 | Water temp °F (min / best / max) | 68 / 75.2-86 / 90.5; cold kill -; confidence medium |
 | Weights | sst 0.35, front 0.2, chl 0.25, depth 0.1, struct 0.1 |
@@ -168,14 +168,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 |
-| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
-| SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 | 0.6 | 0.6 |
+| SE | 0.5 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.5 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.6 |
 | SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 0.7 |
 | BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
-| PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 | 0.8 | 0.8 | 0.5 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 |
 
-NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 4/12 months.
+NE: peak none; shown 8/12 months; ECF: peak none; shown 11/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 10/12 months; KEYS: peak Jan, Feb, Mar, Apr, May; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Jul, Aug, Sep, Oct, Nov; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.4, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 

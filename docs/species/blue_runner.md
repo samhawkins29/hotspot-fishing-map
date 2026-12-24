@@ -139,7 +139,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Nearshore (coastal pelagic) (zones: nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 15-120 / 330; confidence low |
 | Water temp °F (min / best / max) | 64 / 72-86 / 90; cold kill -; confidence low |
 | Weights | sst 0.35, front 0.05, depth 0.3, struct 0.3 |
@@ -164,12 +164,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.2 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.4 |
 | SE | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
-| KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.7 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | SW | 0.4 | 0.4 | 0.6 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
 | BIGBEND | 0.2 | 0.2 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; SE: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

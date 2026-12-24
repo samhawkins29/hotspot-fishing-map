@@ -170,15 +170,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 1 | 0.9 | 0.8 | 0.8 | 0.2 | 0.1 | 0.1 | 0.1 | 0.1 | 0.3 | 0.7 | 0.9 |
-| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
+| NE | 1 | 0.9 | 0.8 | 0.8 | 0.5 | 0.4 | 0.3 | 0.3 | 0.1 | 0.3 | 0.7 | 0.9 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.8 | 0.8 |
 | SE | 0.6 | 0.6 | 0.6 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.6 |
 | KEYS | 0.1 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 |
 | SW | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 | 0.2 | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.5 | 0.5 |
-| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 |
+| PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 | 0.5 | 0.5 |
 
-NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 6/12 months.
+NE: peak Jan, Feb, Mar, Apr, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 11/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

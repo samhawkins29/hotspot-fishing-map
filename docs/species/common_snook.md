@@ -193,14 +193,14 @@ Sub-areas: Pasco to Cedar Key (south of the Suwannee) (BIGBEND): common.
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.1 |
-| ECF | 0.4 | 0.4 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 0.6 | 0.6 | 0.4 |
+| ECF | 0.7 | 0.6 | 0.6 | 0.6 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.7 |
 | KEYS | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 |
-| SW | 0.5 | 0.5 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.7 | 0.7 | 0.5 |
-| BIGBEND | 0.1 | 0.1 | 0.2 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.2 | 0.1 |
+| SW | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| BIGBEND | 0.4 | 0.4 | 0.4 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: not shown.
+NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak none; shown 8/12 months; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.85, structure 0.8, front 0.95, chlorophyll 0, slope 0.
 

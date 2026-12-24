@@ -62,5 +62,18 @@ and when people dive, not what the fish wants.
 - **No months for fish with closed seasons** (gag, other groupers, red snapper, triggerfish, amberjack, hogfish, snook, flounder): the calendar of open days would show, not the fish.
 - **Sizes** are kept fish only, so size limits push them up, and limits can differ between state and federal water. Read them as "farther out is bigger", not as what you will catch.
 - **Water:** NOAA splits the ocean at 3 miles on the Atlantic side and 10 miles on the Gulf side and in the Keys.
-- **Check on our seasons:** for 75 fish and area pairs with enough catches and a season that varies, the app's months and the survey's months agree (middle rank match 0.72, 1 is perfect).
-  They disagree for white grunt, sand perch and knobbed porgy in the southwest, bluefish in the Panhandle, and blue runner in the Keys. The app's high fall season for kingfish off Jacksonville (Sep-Nov) and flat year for hogfish in the southwest and cero in the Keys don't show up either. No setting was changed.
+- **Our seasons** were then corrected from it, below.
+
+### Seasons from the angler survey
+
+Samuel's call, Dec 24, 2026: fix the season values that were clearly off, then look for smaller misses. `seasons.py` compares and works out the
+smaller corrections (`season-changes.json`); `apply_seasons.py` sets the values and holds the 18 fish and areas that were checked by hand.
+100 fish and areas changed in 371 months, 41 fish.
+
+- **Scale:** a month with a quarter of the catch rate of the fish's best months is worth 0.4 (slow), half is 0.6, 70% is about 0.75 (hot), times the fish's own best value. This mapping is our judgment.
+- **When a month changes:** the app's value must fall outside the survey's 95% range, counted out of all trips and out of trips for the same group of fish, and on the same side in odd and in even years. The smaller correction wins. Changes too small to see are skipped.
+- **Tested on years it never saw:** worked out from 2015-2019 and checked on 2020-2025, a changed month landed closer to the later catches 89% of the time. How well the months were ranked (1 is perfect) went from 0.37 to 0.57 on average: better for 46 fish and areas, worse for 11.
+- **Never hides a fish by itself.** Only two hand-checked cases do: Spanish mackerel in the Keys April to September (35 of 10,213 trips) and crevalle jack off Jacksonville in November (15 of 1,212).
+- **Left alone:** fish marked "Uncommon here", fish with a closed season there (it changes who goes fishing; snook is only ever raised), swordfish and billfish (set from longline and observer records), and areas with under 150 catches in the survey, except those checked by hand.
+- **Dropped:** lower summers for tomtate and vermilion snapper off east-central Florida. NOAA trap crews caught them in summer as usual, and `dev/reef-survey-check.mjs` got worse with the change.
+- **Limit:** it shows what anglers caught, not how many fish were there. Weather, bait and what people were after all play a part.

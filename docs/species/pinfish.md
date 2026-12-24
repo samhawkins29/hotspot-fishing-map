@@ -164,15 +164,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+| NE | 0.6 | 0.5 | 0.5 | 0.6 | 0.7 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | ECF | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
 | SE | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 |
 | SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
 | BIGBEND | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
-| PAN | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
+| PAN | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.7 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
+NE: peak Jun, Jul, Aug, Sep, Oct; shown 11/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 

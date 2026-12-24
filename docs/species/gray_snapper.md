@@ -182,7 +182,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 5-120 / 300; confidence low |
 | Seasonal depth (Jun, Jul, Aug, Sep) | core 40-150 ft: Adults spawn on offshore reefs and wrecks in summer. |
 | Water temp °F (min / best / max) | 57.2 / 62.6-86 / 91.4; cold kill -; confidence low |
@@ -205,15 +205,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
-| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.5 | 0.5 |
+| NE | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.5 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 |
 | SE | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
-| BIGBEND | 0.3 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.3 |
-| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 | 0.2 |
+| BIGBEND | 0.6 | 0.3 | 0.3 | 0.3 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.3 | 0.5 |
+| PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.2 |
 
-NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
+NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak none; shown 8/12 months; PAN: peak none; shown 6/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

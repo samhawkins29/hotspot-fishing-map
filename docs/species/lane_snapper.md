@@ -152,7 +152,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 20-130 / 400; confidence low |
 | Depth in KEYS | 0 / 60-130 / 400 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
@@ -180,12 +180,12 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
-| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.5 | 0.4 | 0.5 | 0.8 | 0.8 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 8/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.8, front 0, chlorophyll 0, slope 0.
 

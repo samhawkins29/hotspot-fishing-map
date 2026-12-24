@@ -182,14 +182,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.1 |
-| ECF | 0.5 | 0.5 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 |
-| SE | 1 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 1 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.9 |
-| SW | 0.5 | 0.5 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 0.5 |
-| BIGBEND | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.3 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
+| ECF | 0.9 | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 1 | 1 |
+| SE | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 1 |
+| KEYS | 0.9 | 0.7 | 0.5 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 |
+| SW | 0.5 | 0.5 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 0.5 |
+| BIGBEND | 0.1 | 0.4 | 0.7 | 0.8 | 0.8 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.5 |
+| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.7 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 12/12 months; SW: peak Mar, Apr, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 9/12 months; SE: peak Jan, Feb, Dec; shown 5/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jul, Aug, Sep, Oct; shown 8/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 

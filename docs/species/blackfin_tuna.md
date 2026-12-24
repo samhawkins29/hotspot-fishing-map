@@ -194,12 +194,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.9 | 0.9 | 0.9 | 0.9 | 0.7 | 0.6 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 |
 | SW | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.5 |
 | PAN | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak none; shown 4/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0, structure 0, front 0.95, chlorophyll 0, slope 0.
 

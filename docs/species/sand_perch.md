@@ -140,7 +140,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 20-120 / 260; confidence medium |
 | Depth in NE | 3 / 20-105 / 180 |
 | Water temp °F (min / best / max) | 54 / 64-84 / 90; cold kill -; confidence low |
@@ -167,11 +167,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
-| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
-| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.8 |
+| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 0.6 | 0.6 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
+| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 0.7 | 1 | 0.9 | 0.7 | 0.6 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; BIGBEND: peak Mar, Apr, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Sep, Oct; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 

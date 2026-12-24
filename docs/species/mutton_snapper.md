@@ -199,12 +199,12 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | NE | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 |
 | ECF | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 |
 | SE | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
-| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| KEYS | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.7 | 0.7 | 1 | 1 | 1 | 1 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 
-NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
+NE: peak none; shown 4/12 months; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, May, Jun, Sep, Oct, Nov, Dec; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 1.0, structure 0.7, front 0, chlorophyll 0, slope 0.
 

@@ -148,7 +148,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 5 / 25-120 / 200; confidence medium |
 | Water temp °F (min / best / max) | 57.9 / 68-84 / 89.1; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
@@ -174,11 +174,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.6 | 0.6 | 0.7 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 | 0.6 |
 | SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
 | KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.9 |
-| SW | 0.6 | 0.6 | 0.7 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 |
-| BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
+| SW | 1 | 1 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 1 |
+| BIGBEND | 0.4 | 0.9 | 0.9 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.9 | 1 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Nov, Dec; shown 11/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

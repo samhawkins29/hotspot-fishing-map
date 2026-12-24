@@ -208,15 +208,15 @@ Sub-areas: Broward and Miami-Dade (SE): hidden (rare).
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.8 |
-| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.8 | 0.8 |
+| NE | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 1 |
+| ECF | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.8 | 0.7 | 0.8 | 1 | 1 | 1 | 0.8 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| KEYS | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
+| KEYS | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.4 |
 | SW | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.8 |
-| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 0.8 |
-| PAN | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 0.8 |
+| BIGBEND | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.7 | 0.8 | 0.8 | 1 | 1 | 1 | 0.8 |
+| PAN | 0.8 | 0.8 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 1 | 1 | 1 | 0.8 |
 
-NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
+NE: peak all year; ECF: peak Jan, Feb, Mar, Apr, Jun, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 5/12 months; SW: peak all year; BIGBEND: peak Jan, Feb, Mar, Apr, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; PAN: peak Jan, Feb, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0.85, front 0.75, chlorophyll 0, slope 0.
 

@@ -136,7 +136,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Inshore and flats (zones: inshore, nearshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 3 / 8-40 / 70; confidence low |
 | Water temp °F (min / best / max) | 54 / 64-86 / 91; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.5 |
@@ -163,11 +163,11 @@ Local name in the list: NE: "White trout (sand seatrout)"; ECF: "White trout (sa
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| SW | 0.7 | 0.7 | 0.8 | 0.9 | 0.9 | 0.8 | 0.7 | 0.7 | 0.8 | 0.9 | 0.9 | 0.8 |
+| SW | 0.7 | 0.7 | 0.8 | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 |
 | BIGBEND | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.7 |
-| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.7 |
+| PAN | 0.6 | 0.6 | 0.7 | 0.5 | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 1 | 0.9 | 0.7 |
 
-NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak Mar, Apr, May, Jun, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
+NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak Mar, Dec; shown 6/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

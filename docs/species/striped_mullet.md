@@ -169,9 +169,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 0.9 | 0.9 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.9 | 1 | 1 | 1 |
 | BIGBEND | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 |
-| PAN | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 |
+| PAN | 0.7 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 |
 
-NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Oct, Nov, Dec; shown 12/12 months; PAN: peak Oct, Nov, Dec; shown 12/12 months.
+NE: peak Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Sep, Oct, Nov, Dec; shown 12/12 months; SE: peak Sep, Oct, Nov, Dec; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Oct, Nov, Dec; shown 12/12 months; PAN: peak Sep, Oct, Nov, Dec; shown 10/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
