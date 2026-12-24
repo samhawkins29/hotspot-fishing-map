@@ -182,6 +182,7 @@ reminder (links only), confidence. Text is plain angler language.
 | 2026-12-18 | December realism check vs charter reports, FWC, MRIP, tagging (PR #15) | `hotspots/realism-2026-12-18/` |
 | 2026-12-18 | Science round: depth, weights, structure per species with independent back-check (PR #18) | `hotspots/science/` |
 | 2026-12-23 | Survey catches added to the reef fish score; food web; do reef fish follow food? | [FOOD-WEB.md](FOOD-WEB.md) |
+| 2026-12-24 | Season values against NOAA dockside interviews 2015-2025; 89 fish and areas corrected, tested on later years | [FISH-GUIDE.md](FISH-GUIDE.md#seasons-from-the-angler-survey) |
 | 2026-12-22 | Reef fish spots against real survey catches, NE and east-central Florida, the Keys, and coarsely the Gulf. First test against catch data | [tools/reef_survey_2026_12/README.md](../tools/reef_survey_2026_12/README.md) in this repo |
 
 ## Checks to run

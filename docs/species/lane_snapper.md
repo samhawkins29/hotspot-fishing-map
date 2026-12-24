@@ -30,7 +30,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Aug. SW, BIGBEND, PAN: Most Gulf lane snapper are landed now. ([Gulf Council](https://gulfcouncil.org/wp-content/uploads/B-6a-Catch-Limit-Modifications-for-GOM-Lane-Snapper.pdf) A)
 - Apr, Sep. NE, ECF: Reefs of 60-90 ft: survey traps caught few deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - May-Nov. KEYS: Survey divers saw one of 8 in or more on 8-9% of dives past 60 ft and 2-3% shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Still missing:** NE May-Aug, Oct-Mar; ECF May-Aug, Oct-Mar; SE all year; KEYS Dec-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
+- Feb, Dec. KEYS: Best in Feb and Dec: anglers caught them on 16% of boat trips inside 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE May-Aug, Oct-Mar; ECF May-Aug, Oct-Mar; SE all year; KEYS Jan, Mar-Apr; SW Sep-Apr; BIGBEND Sep-Apr; PAN Sep-Apr.
 
 ### Spawning
 
@@ -76,6 +77,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - SE: Go deeper: divers saw fish of 8.5 in on average in 60-100 ft, against 3.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - KEYS: Go deeper: divers saw fish of 7.1 in on average in 60-100 ft, against 4.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- ECF: Fish past 3 miles: kept ones averaged 11.1 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- KEYS: Fish past 10 miles: kept ones averaged 10.6 inches to the fork there, against 9.6 inches inside 10 miles. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish past 10 miles: kept ones averaged 10.7 inches to the fork there, against 8.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 
@@ -149,7 +153,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: inshore, nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 0 / 20-130 / 400; confidence low |
 | Depth in KEYS | 0 / 60-130 / 400 |
 | Water temp °F (min / best / max) | 57.2 / 64.4-86 / 91.4; cold kill -; confidence low |
@@ -177,12 +181,12 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): common.
 | NE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | ECF | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SE | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 |
-| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 |
+| KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.8 | 0.8 | 0.5 | 0.8 | 0.8 | 0.8 |
 | SW | 0.5 | 0.5 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 |
 | BIGBEND | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 | 0.3 |
 
-NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
+NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Jul, Aug, Oct, Nov, Dec; shown 11/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.8, front 0, chlorophyll 0, slope 0.
 
@@ -214,6 +218,7 @@ NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak 
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: East-central 0.66 -> 0.76; Southeast 0.49 -> 0.70; Keys 0.46 -> 0.64. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#93](https://github.com/samhawkins29/hotspot-fishing-map/pull/93): Big Bend score now uses NOAA reef camera catches: rank 0.49 -> 0.91 at hidden stations, on only 32 sightings.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.46 -> 0.51; southeast 0.49 -> 0.44, 0.70 with survey catches as before.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.55, Sep 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

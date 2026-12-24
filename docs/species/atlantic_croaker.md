@@ -27,7 +27,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Dec-Feb. ECF: In the Indian River Lagoon, FWC nets had them in 12% of hauls in these months, 5 to 6% in May to August. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Still missing:** NE all year; ECF Mar-Nov; SW all year; BIGBEND all year; PAN all year.
+- Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Aug-Oct. PAN: Best in Aug-Oct: anglers caught them on 8% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Aug-Sep, Dec-Jun; ECF Mar-Nov; SW all year; BIGBEND all year; PAN Nov-Jul.
 
 ### Spawning
 
@@ -138,7 +140,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Inshore and flats (zones: inshore, nearshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 2 / 5-40 / 200; confidence low |
 | Water temp °F (min / best / max) | 50 / 61-84 / 90; cold kill -; confidence low |
 | Weights | sst 0.45, front 0.05, depth 0.45, struct 0.05 |
@@ -162,7 +164,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+| NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.8 |
 | ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.7 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
@@ -170,7 +172,7 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
 | PAN | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
+NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -199,6 +201,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; ECF: peak M
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

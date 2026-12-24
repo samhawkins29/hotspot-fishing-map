@@ -79,7 +79,8 @@ ok(!off.length, `Mayport picks score the same as the tap card${off.length ? `: $
 // known seasons
 ok(top(dec, 'offshore_pelagic', 1)[0] === 'wahoo', `Mayport in December: best offshore fish is wahoo (${top(dec, 'offshore_pelagic')})`);
 ok(top(dec, 'reef_bottom').includes('black_sea_bass'), `Mayport in December: black sea bass near the top of the reef fish (${top(dec, 'reef_bottom')})`);
-ok(!dec.some((r) => r.id === 'cobia'), 'Mayport in December: no cobia');
+// anglers there still catch some in winter (NOAA dockside interviews, docs/FISH-GUIDE.md), so it shows, but as a slow month
+ok(dec.findIndex((r) => r.id === 'cobia') >= 10 && dec.find((r) => r.id === 'cobia').season < 0.6, 'Mayport in December: cobia shows as a slow month, far from the top');
 // needs the breaks: without satellite data sailfish drop to 4th there (the sheet says so when there is none)
 if (args.sat) {
   const pb = rank('palmbeach', 1);

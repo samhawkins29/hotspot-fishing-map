@@ -3973,6 +3973,13 @@
    "read": "yes",
    "area": "florida"
   },
+  "mrip": {
+   "title": "NOAA angler survey (MRIP): dockside interviews in Florida 2015-2025",
+   "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+   "kind": "survey",
+   "read": "yes",
+   "area": "florida"
+  },
   "fsf_beeliner": {
    "title": "Florida Sport Fishing: Beeliner or bust",
    "url": "https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html",

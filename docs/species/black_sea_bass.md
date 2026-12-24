@@ -40,9 +40,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct. SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Jan-May. NE, ECF: They gather to spawn from about January to May. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
 - all year. NE, ECF: Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
+- Oct-Nov. BIGBEND: Best in Oct-Nov: anglers caught them on 13% of boat trips inside 10 miles, against 7% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Mar. NE: Sheepshead can fire up in March, whiting are in the surf, pompano may show late in the month and flounder start their spring run. Closer in, the eastern end of the party grounds was best for snapper and sea bass. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- **Still missing:** SW Nov-Sep; BIGBEND all year; PAN all year.
+- **Still missing:** SW Nov-Sep; BIGBEND Dec-Sep; PAN all year.
 
 ### Spawning
 

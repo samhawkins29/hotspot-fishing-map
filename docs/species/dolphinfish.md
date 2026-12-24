@@ -41,6 +41,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Apr-Jun. NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - May-Jun. SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 - Jun-Jul. SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Apr-May. ECF: Best in Apr-May: anglers caught them on 21% of boat trips past 3 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr-Aug. KEYS: Best in Apr-Aug: anglers caught them on 39% of boat trips past 10 miles, against 13% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Oct. SE: Best in May-Oct: anglers caught them on 29% of boat trips past 3 miles, against 14% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jun-Aug. SW: Best in Jun-Aug: anglers caught them on 3% of boat trips past 10 miles, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
@@ -50,7 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
 - Tip, KEYS: Yesterday's spot means little for dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
 - Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
-- **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Aug-Apr; KEYS Feb-Mar, Nov-Dec; SW Aug, Nov-May; BIGBEND all year; PAN Aug-May.
+- **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Nov-Apr; KEYS Feb-Mar, Nov-Dec; SW Nov-May; BIGBEND all year; PAN Aug-May.
 
 ### Spawning
 
@@ -210,14 +214,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.3 | 1 | 1 | 0.9 | 0.7 | 0.7 | 0.5 | 0.3 | 0.1 | 0.1 |
-| ECF | 0.1 | 0.1 | 0.5 | 1 | 1 | 1 | 0.8 | 0.8 | 0.5 | 0.3 | 0.1 | 0.1 |
-| SE | 0.3 | 0.3 | 0.7 | 1 | 1 | 1 | 0.8 | 0.8 | 0.5 | 0.4 | 0.3 | 0.3 |
-| KEYS | 0.3 | 0.3 | 0.6 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 | 0.3 | 0.3 |
+| ECF | 0.5 | 0.5 | 0.5 | 1 | 1 | 1 | 0.6 | 0.6 | 0.5 | 0.8 | 0.5 | 0.5 |
+| SE | 0.5 | 0.5 | 0.7 | 1 | 1 | 1 | 0.8 | 0.8 | 0.9 | 1 | 0.7 | 0.5 |
+| KEYS | 0.3 | 0.3 | 0.6 | 0.8 | 1 | 1 | 1 | 0.8 | 0.7 | 0.5 | 0.3 | 0.3 |
 | SW | 0.1 | 0.1 | 0.1 | 0.3 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0.2 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.5 | 0.3 | 0.2 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 |
 
-NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SE: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; KEYS: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SW: peak none; shown 4/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 5/12 months.
+NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Oct; shown 11/12 months; SE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 11/12 months; KEYS: peak Apr, May, Jun, Jul, Aug; shown 8/12 months; SW: peak none; shown 4/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 5/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0.8, front 0.85, chlorophyll 0.8, slope 0.7.
 
@@ -228,7 +232,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; sh
 - **chlorophyll:** Clear blue water scores best; a nearby edge between blue and greener water adds a bonus.
 - **depth:** Needs open water: best over bottom deeper than about 150 ft, rarely over less than 60 ft.
 - **structure:** Not tied to the bottom; floating weed and debris hold them, and the map can't see those yet.
-- **season:** Run north through Florida in spring and early summer, peaking Apr-Jun on the Atlantic side; summer offshore in the Panhandle.
+- **season:** Run north through Florida in spring and early summer, peaking Apr-Jun off east-central and northeast Florida; good into October off southeast Florida; summer offshore in the Panhandle.
 - **slope:** The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher.
 
 **Forage:**
@@ -258,6 +262,7 @@ NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; sh
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 26/36 before, 36/36 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.25, 'chl': 0.2, 'depth': 0.15, 'struct': 0.0} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'slope': 0.1, 'struct': 0.0}; depth {'min': 60, 'opt_min': 150, 'opt_max': 20000, 'max': 25000} -> {'min': 60, 'opt_min': 150, 'opt_max': 1500, 'max': 6000, 'gate_max': False}; slope set; front floor 0.35
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SE Jan 0.45, Feb 0.5, Sep 0.9, Oct 1, Nov 0.7, Dec 0.5; ECF Jan 0.45, Feb 0.5, Jul 0.6, Aug 0.6, Oct 0.8, Nov 0.5, Dec 0.5; KEYS Apr 0.8, Sep 0.7, Oct 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 
