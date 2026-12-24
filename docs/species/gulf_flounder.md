@@ -2,6 +2,96 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It lies on sand or mud inshore, often in tidal creeks, and is thought to go offshore to spawn. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+- The app: Often feeds around artificial reef modules, rock piles, concrete rubble and bridge spans and hard bottom, so nearby structure adds a little. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Oct-Nov. BIGBEND: Peak spawning (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- Nov-Feb. PAN: A captain checks the sand beside wrecks 1-3 miles out. Spawning peaks in late October and November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+- Oct-Nov. ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- Apr-May. ECF: In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, Oct-Nov. ECF: Fall mullet run means lots of bait options. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- **Still missing:** NE all year; ECF Jun-Sep, Dec-Mar; SE all year; SW all year; BIGBEND Dec-Sep; PAN Mar-Oct.
+
+### Spawning
+
+- The app: Oct-Jan. Offshore reefs and hard bottom off NW Florida, peak late Oct-Nov. ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+
+## What it's looking for
+
+### Food
+
+- Crustaceans and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/flounder/gulf-flounder) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Jig head and soft plastic, Fish-finder (Carolina) rig. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+
+### Bait and lures
+
+- Bait: Mud minnows, Finger mullet. Lures: Soft plastics on 1/4-3/8 oz jigs. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
+
+### How to fish it
+
+- Oct-Nov. ECF: Finger mullet on nearshore wrecks in 55-60 ft. Let it run, then set the hook. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B; [Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) C)
+- Nov-Feb. PAN: A live minnow on 18 in of 20 lb leader with a 2 oz weight, on the sand just down-current of wrecks. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C; [Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Saltier, clearer water than southern flounder: jetties, nearshore reefs and inlets. ([Florida](https://www.floridasportsman.com/editorial/flounder-rigs/401684) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/flounder/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/gulf_flounder.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -40,15 +130,14 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Late Oct-Dec (NW Florida): nearshore reefs and hard bottom in roughly 40-130 ft, as well as passes on the way out [fitzhugh2008; topp1972].
 - Rest of the year: sandy, salty water near passes and estuary mouths (inshore notes, habitat model).
 
-
-### Sources
-- [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
-- [topp1972] Topp RW, Hoff FH 1972. Flatfishes (Pleuronectiformes). Memoirs of the Hourglass Cruises 4(2), Florida Dept of Natural Resources. No URL. (agency; verified this round: no)
-
 ### Northeast Florida (Jacksonville), researched 2026-12-19
 - Needs salinity above ~20 ppt, rarely enters low-salinity water, never fresh [gilbert1986]; FWC: "occasionally caught on nearshore rocky reefs" [fwc_gulf_flounder]. Spawns offshore mid-fall to mid-winter, ripe fish at 20-40 m (eastern Gulf).
 - No NE Florida catch share found; habitat suggests southern flounder dominate the river, creeks and ICW while Gulf flounder share the inlets, beaches and nearshore reefs. The app keeps them faint (season 0.5) and near the inlets in NE Florida.
 Evidence: project files `hotspots/jax-inshore-2026-12-19/` (flounder_ne.md, backcheck.md).
+
+### Sources
+- [fitzhugh2008] Fitzhugh GR, Fable WA Jr, Trent WL 2008. Life history parameters of Gulf flounder (Paralichthys albigutta) from Northwest Florida. Gulf of Mexico Science 26(2). https://aquila.usm.edu/goms/vol26/iss2/2 (peer_reviewed; verified this round: yes, abstract)
+- [topp1972] Topp RW, Hoff FH 1972. Flatfishes (Pleuronectiformes). Memoirs of the Hourglass Cruises 4(2), Florida Dept of Natural Resources. No URL. (agency; verified this round: no)
 
 ## Notes
 
@@ -95,23 +184,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 6/12 months; KEYS: not shown; SW: peak none; shown 12/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Reefs and hard bottom offshore (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Oct, Nov: BIGBEND: Peak spawning (northwest Florida study). ([Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
-  - Jan, Feb, Nov, Dec: PAN: A captain checks the sand beside wrecks 1-3 miles out. Spawning peaks in late October and November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B; [Fitzhugh 2008](https://doi.org/10.18785/goms.2602.02) A)
-  - Oct, Nov: ECF: A captain fishes nearshore wrecks in 55-60 ft off Cape Canaveral. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
-  - Apr, May: ECF: In the Indian River Lagoon, FWC nets had them in 4 to 5% of hauls in these months, 1 to 2% in December to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
 

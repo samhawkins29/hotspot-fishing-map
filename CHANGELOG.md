@@ -37,10 +37,34 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### Pending merge: Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
+### 9:22 AM — Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
 
-- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. Also removed leftover merge markers from CLAUDE.md. SW v90-chartwait-1.
+- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. Also removed leftover merge markers from CLAUDE.md. SW v93-chartwait-1.
 - **Why:** On the morning of Dec 24 NOAA's chart server took 20 to 40 seconds a picture or never answered, and the app sat empty waiting for it.
+
+### 9:17 AM — Satellite updates on time, day and night ([#112](https://github.com/samhawkins29/hotspot-fishing-map/pull/112))
+
+- **What:** A "data clock" on GitHub checks about every 20 minutes for a new NOAA hour and updates the site when there is one. It needs one setting from Samuel (a wait timer, see docs/DATA-SOURCES.md); until then updates come as before. New `.github/workflows/data-clock.yml`, `tools/data_clock.py`, `dev/data-clock-check.py`.
+- **Why:** Samuel (Dec 22): "Why is the data so old we need to update more often". Asking GitHub 4 times an hour didn't help: it still skipped most runs, with gaps of 6 to 8 hours on Dec 23 and 24. Runs started by another run aren't skipped, so this needs no outside timer, account or key.
+
+### 9:15 AM — Sailfish and marlin library ([#108](https://github.com/samhawkins29/hotspot-fishing-map/pull/108))
+
+- **What:** **two new guides** in Tools > Guides, **Sailfish** and **Blue and white marlin**: where and when in each area, why they are there, what to look for, how to catch them, bigger ones, letting them go, and how sure we are. Trip prep links to them. **Fish cards** for all three now have every section filled, with graded sources. **Hot spots:** sailfish now show in summer off east-central and southeast Florida, through December off the northeast, and in the Panhandle into October, with best depth out to 600 ft (was 400). Blue marlin show all year off east-central Florida. White marlin show there from February on. All three now show far off southwest Florida in season. **Black marlin:** no record found off Florida, so it was not added. **Gulf Stream:** strong current did not help on any of the three, so there is still no bonus for it.
+- **Why:** Samuel asked for the same full library as swordfish, with nothing filled in without a source. Tested on 1,173 longline sets off Florida that NOAA observers watched (rank of sets with fish, 0.5 is a coin flip: sailfish 0.58 to 0.61, blue 0.56 to 0.59, white 0.51 to 0.58). Those sets also helped pick the new values, so that is a fit, not a forecast. Method and limits: `tools/billfish_2026_12/README.md`. SW v92-billfish-1.
+
+### 9:00 AM — Swordfish library and new swordfish hot spots ([#107](https://github.com/samhawkins29/hotspot-fishing-map/pull/107))
+
+- **What:** **Tools > Guides > Swordfish** is a full guide: where and when by area with Jacksonville first, why they are there, what they eat, what to look for, day and night fishing step by step, bigger fish, which studies from other oceans fit Florida, and how sure we are of each part. The swordfish card links to it. **Hot spots:** depths and months now come from about 35,000 NOAA longline sets (1992-2005). The deep Gulf no longer lights up; the band there is 1,000-1,800 ft. Off Jacksonville the band starts about 70 nm out from Mayport and August to December is best. Southwest Florida swordfish now show. Temperature breaks count less and water color no longer counts, because the catches or sources don't support them. Tested on years it never saw: match with the catches went from -0.08 to 0.45 (0 is guessing), most of it in the Gulf. At picking one patch of good water over another it is still little better than guessing, so the guide says so. **Fish to target now** ranks swordfish lower, because it is a long, special trip. Eight captain tips added, all graded. Method and limits: docs/SWORDFISH.md. SW v91-swordfish-1.
+- **Why:** Samuel asked for a complete, back-checked swordfish library with a source for everything, and the old layer turned out to do no better than guessing.
+
+### 8:52 AM — How to catch it, best time and bigger ones for many more fish ([#110](https://github.com/samhawkins29/hotspot-fishing-map/pull/110))
+
+- Fish cards gain about 300 sourced lines. **Triggerfish, snapper and grouper** now say why they are there, the best time of day and where the bigger ones are, from NOAA diver counts in the Keys and southeast Florida (2014-2024), NOAA observers on Gulf commercial boats, and tagging studies. **Kingfish, cobia, wahoo, mahi, tuna, redfish, trout, snook, tarpon, flounder, sheepshead, drum** and others get how to catch them (graded captain, club and forum tips), what they eat and why they are where they are (FWC and Florida Museum). Nearly every fish now has a release line. Lines from diver counts now say how big a fish had to be to count. *Why: Samuel wants the how, what and why for every fish, and nothing without a source. What is still blank stays blank.*
+
+### 8:46 AM — Fish files that match ([#103](https://github.com/samhawkins29/hotspot-fishing-map/pull/103))
+
+- **What:** All 105 fish files now have the same 17 sections in the same order, under why it's there, what it's looking for, what to look for and how to catch it. They are built from the data files, and every line shows its source and grade. Where no source is graded C or better, the file says **Gap**. New [docs/species/GAPS.md](docs/species/GAPS.md) shows what is missing for every fish on one page. A new check (`tools/check_fish_files.py`) fails if files stop matching each other or the data. Old copies of scoring values were taken out of 46 files. Nothing in the app changes.
+- **Why:** Samuel (Dec 23, voice) wanted a matching file for each fish, "so we're not missing data that we have for one species and not for another", and wanted that checked.
 
 ### 8:43 AM — Forecasts issued just after midnight get the right time ([#109](https://github.com/samhawkins29/hotspot-fishing-map/pull/109))
 

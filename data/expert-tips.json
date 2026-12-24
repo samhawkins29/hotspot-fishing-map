@@ -3198,6 +3198,90 @@
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
    "owner_review": null
+  },
+  {
+   "id": "seth_funt",
+   "name": "Capt. Seth Funt",
+   "role": "captain",
+   "home_port": "South Florida (Team Three Buoys)",
+   "known_for": [
+    "swordfish"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted in Florida Sportsman 'Warming to winter swordfish'.",
+   "city": "fort_lauderdale_miami",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "adam_peeples",
+   "name": "Capt. Adam Peeples",
+   "role": "captain",
+   "home_port": "Destin, FL",
+   "known_for": [
+    "swordfish"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted in Salt Water Sportsman 'The Gulf's Swordfishing Wonderland'.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jeremy_williams",
+   "name": "Capt. Jeremy Williams",
+   "role": "captain",
+   "home_port": "Pensacola, FL",
+   "known_for": [
+    "swordfish"
+   ],
+   "region_ids": [
+    "PAN"
+   ],
+   "links": [],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted in a 2011 Florida Sportsman Panhandle column.",
+   "city": "panhandle",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "scott_thompson",
+   "name": "Capt. Scott Thompson",
+   "role": "captain",
+   "home_port": "Fernandina Beach, FL (Pipe Dream Charters)",
+   "known_for": [
+    "swordfish"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [],
+   "identity_confidence": "medium",
+   "identity_note": "Named on the charter's own site and on ameliaisland.com.",
+   "city": "jacksonville",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
   }
  ],
  "sources": [
@@ -5887,6 +5971,58 @@
    "date": "2022-08-29",
    "read": "full",
    "note": "Auto-generated captions read in full (yt-dlp on the owner's PC, Dec 21, 2026). Tips are paraphrased; each tip's timestamp points to the moment in the video."
+  },
+  {
+   "id": "src_fs_winter_sword",
+   "expert_ids": [
+    "seth_funt"
+   ],
+   "type": "article",
+   "title": "Warming to Winter Swordfish",
+   "url": "https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922",
+   "publisher": "Florida Sportsman",
+   "date": "2016-01-14",
+   "read": "full",
+   "note": "By Michael Grant; first printed Nov 2013."
+  },
+  {
+   "id": "src_sws_gulf_sword",
+   "expert_ids": [
+    "adam_peeples"
+   ],
+   "type": "article",
+   "title": "The Gulf's Swordfishing Wonderland",
+   "url": "https://www.saltwatersportsman.com/?p=69333",
+   "publisher": "Salt Water Sportsman",
+   "date": "2025-06-16",
+   "read": "full",
+   "note": "By Elliott Stark."
+  },
+  {
+   "id": "src_fs_pensacola_sword",
+   "expert_ids": [
+    "jeremy_williams"
+   ],
+   "type": "article",
+   "title": "Panhandle swordfish at the Steps",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594",
+   "publisher": "Florida Sportsman",
+   "date": "2011-05-16",
+   "read": "full",
+   "note": "By Buck Hall, on a night trip in December 2010."
+  },
+  {
+   "id": "src_pipedream_sword",
+   "expert_ids": [
+    "scott_thompson"
+   ],
+   "type": "website",
+   "title": "Deep Sea Fishing Charters Amelia Island",
+   "url": "https://pipedreamchartersfl.com/deep-sea-fishing-charters-amelia-island/",
+   "publisher": "Pipe Dream Charters",
+   "date": null,
+   "read": "full",
+   "note": "The charter's own sales page."
   }
  ],
  "tips": [
@@ -47183,6 +47319,407 @@
    },
    "verification": {
     "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "funt_sword_structure",
+   "expert_id": "seth_funt",
+   "source_ids": [
+    "src_fs_winter_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "South Florida",
+   "months": [],
+   "category": "location",
+   "summary": "Fish within 1/4 mile of humps and holes",
+   "claim": "About 90% of his bites come within a quarter mile of the front or back of a canyon, hump or sharp rise in 1,200-1,800 ft. Half a mile past it with no bite, he winds up and resets.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 1200,
+    "max": 1800,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Same band as the app. The longline positions are too rough to test the quarter mile.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://doi.org/10.1080/00028487.2012.720629",
+      "note": "Lerner et al. 2013: ten fish tagged off southeast Florida were 1,300-2,600 ft down by day"
+     }
+    ],
+    "supported_by": [
+     "panos_sword_day_depth",
+     "stanczyk_sword_where"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "funt_sword_current",
+   "expert_id": "seth_funt",
+   "source_ids": [
+    "src_fs_winter_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "South Florida",
+   "months": [],
+   "category": "technique",
+   "summary": "Fast current: start 1 to 1.5 miles upcurrent",
+   "claim": "When the current runs over 2.5 mph he starts the drift 1 to 1.5 miles upcurrent of the structure and keeps the bow into the current so the line stays straight down.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "No study tests this.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "boyle_sword_line_to_bottom"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "boyle_sword_rock_to_mud",
+   "expert_id": "rj_boyle",
+   "source_ids": [
+    "src_sf_giant_swords"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Hillsboro Inlet",
+   "months": [],
+   "category": "location",
+   "summary": "Biggest fish: where rock or gravel turns to mud",
+   "claim": "He looks for big fish where rocky or gravel bottom changes to mud, on the soft spots next to the rough bottom that holds bait.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "new_info",
+    "note": "No bottom-type map this deep in the app, so it can't be scored.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "funt_sword_structure"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "boyle_sword_day_giants",
+   "expert_id": "rj_boyle",
+   "source_ids": [
+    "src_sf_giant_swords"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": "Off Hillsboro Inlet",
+   "months": [],
+   "category": "timing",
+   "summary": "His giants came by day",
+   "claim": "In 16 years of night fishing he never caught one over 400 lb. By day he has landed nine over 500 lb.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Davis 2017: day deep-drop fish averaged about 4 in longer. Bouncer Smith's biggest came at night, so it is not a rule.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "peer_reviewed",
+      "url": "https://repository.library.noaa.gov/view/noaa/27171",
+      "note": "Davis et al. 2017: day deep-drop fish averaged about 10 cm longer than night drift fish off South Florida"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "peeples_sword_destin_depth",
+   "expert_id": "adam_peeples",
+   "source_ids": [
+    "src_sws_gulf_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Out of Destin",
+   "months": [],
+   "category": "depth",
+   "summary": "Destin: structure in 1,400-1,600 ft, 60-80 nm out",
+   "claim": "He deep-drops by day over structure in 1,400-1,600 ft, usually a 60-80 nm run. Five bites is a good day; most fish are 70-100 lb.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 1400,
+    "max": 1600,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Longline catch off the Panhandle was highest over 1,200-1,500 ft.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey",
+      "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+      "note": "NOAA longline sets off the Panhandle, 1992-2005: swordfish per hook highest over 1,200-1,500 ft"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "peeples_sword_control_weight",
+   "expert_id": "adam_peeples",
+   "source_ids": [
+    "src_sws_gulf_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "Out of Destin",
+   "months": [],
+   "category": "rig",
+   "summary": "Gulf: 12 lb to get down, then a 2-3 lb control weight",
+   "claim": "It takes about 12 lb to get a bait down to 1,400 ft. That weight breaks away and a 2-3 lb control weight stays, snapped on about 75 ft above the bait.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "12 lb breakaway plus 2-3 lb control weight 75 ft up the leader",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Same breakaway idea as the app's day rig, with far less weight than the Gulf Stream needs.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_weight",
+     "taute_sword_sled"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "williams_sword_pensacola_spots",
+   "expert_id": "jeremy_williams",
+   "source_ids": [
+    "src_fs_pensacola_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "PAN"
+   ],
+   "where_note": "The Spur, the Elbow and the Steps",
+   "months": [],
+   "category": "location",
+   "summary": "Pensacola: the Spur, Elbow and Steps",
+   "claim": "He fishes the sharpest contours at the Spur, the Elbow and the Steps, over 500-3,000 ft, with night baits at 100, 250 and 400 ft. Caught in every month but February, when weather stops the trips.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 500,
+    "max": 3000,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Longline catch off the Panhandle shows no clear peak month.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey",
+      "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+      "note": "NOAA longline sets off the Panhandle, 1992-2005: no clear peak month"
+     }
+    ],
+    "supported_by": [
+     "mike_genoun_sword_night_float_loops"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "thompson_sword_fernandina",
+   "expert_id": "scott_thompson",
+   "source_ids": [
+    "src_pipedream_sword"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": "Out of Fernandina Beach",
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "category": "location",
+   "summary": "Fernandina: 1,000 ft and deeper, best fall and winter",
+   "claim": "He deep-drops cut bait by day in 1,000 ft and deeper, a 50 to 70-plus mile run and a 12-hour day. All year, best in fall and winter.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 1000,
+    "max": 1000,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Longline catch off NE Florida and Georgia peaked August to December.",
+    "last_checked": "2026-12-23"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "survey",
+      "url": "https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40",
+      "note": "NOAA longline sets off NE Florida and Georgia, 1992-2005: swordfish per hook highest August to December"
+     }
+    ],
     "supported_by": [],
     "contradicted_by": []
    }

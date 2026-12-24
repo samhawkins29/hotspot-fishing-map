@@ -2,6 +2,96 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It moves in and out with the tide along sandy beaches, oyster bars and grass, and its longer trips follow water temperature. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- The app: best in 1-15 ft, found in 0-60 ft. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+
+### Water temperature
+
+- About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+- The app: surface water best at 68-86 °F, found at 59-95 °F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+
+### Where it is by month and area
+
+- Apr-May: Young fish reach Florida beaches from mid-April to mid-May. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+- Mar. NE: A club column says they may show late in the month. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
+- Dec-Feb. SW: A captain switches to them in winter. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Jun-Jul. SW, BIGBEND, PAN: Spawning near beaches and passes. ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A)
+- Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
+- **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jun-Mar; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Mar.
+
+### Spawning
+
+- The app: Feb-Sep. Near beaches and passes (FWC Gulf-coast study, spawning-ready fish Apr-Sep, peak spring and early summer); some spawning may be offshore (ripe fish at 54-60 m near DeSoto Canyon). ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A; [Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
+
+## What it's looking for
+
+### Food
+
+- Sand fleas above all, plus other crustaceans and shellfish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/florida-pompano/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### Bait and lures
+
+- Bait: Sand fleas, Clams, Shrimp. Lures: 1/4 oz banana jig (yellow; pink in dirty water), Two small crappie jigs in tandem. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### How to fish it
+
+- Apr. PAN: Sand fleas and shrimp in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/permit/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/florida_pompano.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -13,7 +103,9 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Juveniles use gently sloping sandy surf zones; adults use low-energy sand or mud beaches and shallow tidal flats; some caught at about 200 ft (60 m) in DeSoto Canyon [gilbert1986].
 - Adults prefer 28-37 ppt and rarely enter brackish water [gilbert1986].
 
-### Water temperature (all from one 1986 report, partly pond-reared fish)
+### Water temperature
+All from one 1986 report, partly pond-reared fish.
+
 - Tampa Bay range 63-90°F (17-32°C); below 59°F (15°C) unfavorable [gilbert1986].
 - Lab stress near 54°F (12.2°C); near-total mortality at about 51.4°F (10.8°C) [gilbert1986].
 - Juveniles leave beaches when water falls below 66°F (19°C) [gilbert1986].
@@ -43,7 +135,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Spring and fall: surf troughs, beaches and passes, especially in water between about 66°F and the low 80s°F [gilbert1986; estimate for the upper end].
 - Murky surf is not a reason to skip a beach [fwc_tampa].
 - Cold fronts that drop surf water below 66°F push young fish off the beach [gilbert1986].
-
 
 ### Sources
 - [fwc_pomp_res] FWC FWRI. Florida pompano research (Gulf coast reproduction and age study). https://myfwc.com/research/saltwater/fish/pompano-permit/research/ (agency; verified this round: yes)
@@ -95,24 +186,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 1 | 1 | 1 | 0.5 | 0.5 | 0.5 | 0.9 | 0.9 | 0.9 | 0.1 |
 
 NE: peak Mar, Apr, May, Oct, Nov; shown 9/12 months; ECF: peak Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak none; shown 5/12 months; SW: peak Mar, Apr, Oct, Nov; shown 8/12 months; BIGBEND: peak Mar, Apr, May, Sep, Oct, Nov; shown 6/12 months; PAN: peak Mar, Apr, May, Sep, Oct, Nov; shown 9/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Apr, May: Young fish reach Florida beaches from mid-April to mid-May. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
-  - Mar: NE: A club column says they may show late in the month. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-  - Jan, Feb, Dec: SW: A captain switches to them in winter. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-  - Jun, Jul: SW, BIGBEND, PAN: Spawning near beaches and passes. ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A)
-- **Water temperature:**
-  - About 63-90°F in Tampa Bay. Below 59°F is poor, and small ones leave the beach below 66°F. ([Gilbert 1986](https://corpora.tika.apache.org/base/docs/govdocs1/074/074874.pdf) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.8, depth 0.85, structure 0, front 0.85, chlorophyll 0, slope 0.
 

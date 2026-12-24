@@ -2,6 +2,139 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
+- The app: Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A; [Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B; [Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
+
+### Depth
+
+- The app: best in 70-220 ft, found in 40-450 ft; NE best in 60-200 ft, found in 40-400 ft; ECF best in 60-200 ft, found in 40-400 ft; PAN best in 60-200 ft, found in 40-450 ft; BIGBEND best in 150-300 ft, found in 50-450 ft; SW best in 170-330 ft, found in 60-500 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [NOAA](https://www.fisheries.noaa.gov/species/red-snapper) B; [Mitchell 2014](https://doi.org/10.1080/19425120.2014.920743) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- Tip, PAN: Red snapper sweet spot 50-120 ft. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) B)
+- Tip, Sep-Oct. SW: In September and October gag were beyond 100-120 ft, red snapper and amberjack beyond 120 ft, and blackfin, dolphin and amberjack at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+
+### Water temperature
+
+- Survey traps off east Florida caught them on 8% of sets below 64°F on the bottom, 22% at 64-68°F and about 40% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- When cold bottom water moved in, tagged fish rose about 11 ft off the bottom. Fish higher then. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
+- The app: surface water best at 60.8-86 °F, found at 53.6-91.4 °F. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A; [Trotter 2025](https://doi.org/10.1093/mcfafs/vtaf029) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
+
+### Where it is by month and area
+
+- Jul. NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+- Apr-Jun, Aug-Sep. NE, ECF: Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Oct. PAN: A captain finds them in about 50 ft near the beach, and again past 100 ft. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
+- Jun-Aug. SW: A captain finds them from about 120 ft, with bigger ones deeper. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- Tip, Dec. NE: Red snapper thick from 9 to 25 miles out. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- Tip, Jul. PAN: Navarre kayak reefs: 1-1.5 mi out in about 60 ft, live bait from 15-20 ft. ([Tiger Prawn, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
+- Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
+- Tip, Dec. NE: December: snapper and grouper move onto the party grounds. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
+- Tip, Dec. NE: 60 ft edge ~10 mi off Mayport still held snapper. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- Tip, May. NE: Ledges were loaded with 3-12 lb red snapper. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=zDjYxJMXemE) C)
+- Tip, Apr. NE: April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS all year; SW Sep-May; BIGBEND all year; PAN Nov-Sep.
+
+### Spawning
+
+- The app: May-Oct. Atlantic: spawning-ready fish are most likely at 80-100 ft (24-30 m) off Northeast Florida in June and July, in 76-84°F bottom water, on ridges and ledges (Farmer 2017); SAFMC also lists 50-70 m. NE Gulf: shelf edge 50-120 m. ([NOAA](https://www.fisheries.noaa.gov/species/red-snapper) B; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+
+## What it's looking for
+
+### Food
+
+- Whatever is close: shrimp, bottom fish and crabs. Inside about 100 ft it leans on fish; past 200 ft, on shrimp. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
+- Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A)
+
+### Stays put or follows
+
+- The reef keeps producing. Survey traps catch them on the same reefs year after year. While on a reef, tagged fish keep within about 100 ft of it from spring to fall, but single fish do move: half had left their first reef within about 6 weeks. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
+- Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Knocker rig (heavy), Fish-finder (Carolina) rig, Sabiki (catch your own bait). Rods: Heavy bottom conventional, Medium bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Tip, PAN: Snapper rig: 50 lb braid, 4 oz egg, 60 lb fluoro. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) B)
+- Tip, BIGBEND: Frozen squid on circle-hook fish finder rig. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- Tip, PAN: Big snapper rig: 65 lb braid, 3 oz egg, 40 lb fluoro. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
+- Tip, PAN: Live bait rig: 60 lb leader, 5/0 hook, 6 oz egg. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+
+### Bait and lures
+
+- Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+- Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
+- Tip, PAN: Whole frozen cigar minnow threaded through the eye. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) C)
+- Tip, PAN: Cut bonita for big snapper; shrimp for others. ([Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
+- Tip, Dec. NE: Flatlined live Spanish sardine drew snapper up. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+
+### How to fish it
+
+- PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Dec. NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- Dec-Feb. ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Jul. NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
+- SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
+- Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
+- Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- Tip, BIGBEND: Get snapper up quickly before sharks. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Best light, tide and moon
+
+- PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- PAN, BIGBEND, SW: Morning or midday on commercial hook lines. The moon made no difference. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+- Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
+
+### Bigger fish
+
+- NE: Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Tip, Jun. ECF: Use a descending tool for out-of-season snapper. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) A)
+- Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
+- Tip, SW: Vent behind the pectoral fin before release. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) A)
+- Tip, ECF: Vent big red snapper before release. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) B)
+- Tip, SW: Release fast; venting needs vary by spot. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -32,7 +165,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence that surface fronts or chlorophyll matter. Atlantic upwelling changes how high fish sit off the bottom, not where they are [bacheler2021].
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **NE / ECF:** the Atlantic abundance hotspot is mid-shelf off east Florida and Georgia [bacheler2025]. The catch-rate peak was at 28.5-29.5°N, roughly Cape Canaveral to Flagler Beach [mitchell2014, backcheck correction].
 - **SE / KEYS:** few fish (app estimate [current_values]).
 - **PAN:** artificial-reef zones at 60-120 ft are where the fishery works [reef_depth_review, estimate].
@@ -49,7 +182,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Fish structure, not open bottom. Natural ledges and live bottom off NE Florida deserve as much attention as permitted reefs [bacheler2025].
 - Off NE/ECF, there is no science reason to run past 200 ft for bigger fish [mitchell2014].
 - Mark the structure and fish right on it. Fish stay within about 60 ft of it [piraino2011].
-
 
 ### Sources
 - [mitchell2014] Mitchell WA, Kellison GT, Bacheler NM, Potts JC, Schobernd CM, Hale LF. 2014. Depth-related distribution of postjuvenile red snapper in southeastern U.S. Atlantic Ocean waters. Marine and Coastal Fisheries 6:142-155. https://doi.org/10.1080/19425120.2014.920743 (peer_reviewed; verified this round: yes)
@@ -118,43 +250,6 @@ Sub-areas: Broward and Miami-Dade (SE): hidden (rare).
 | PAN | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:**
-  - NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- **What it's looking for:**
-  - Structure to live on. Off the Southeast they eat mostly fish, crabs and shrimp from the bottom around it. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A)
-- **What to look for:**
-  - Rough natural bottom with some structure, not only the famous wrecks. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A)
-  - Put the bait close: tagged fish averaged 63 ft from their reef. ([Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B)
-- **How to catch it:**
-  - PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
-  - Oct, Nov: PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
-  - Dec: NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
-  - Jan, Feb, Dec: ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
-  - Jul: NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
-  - SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
-- **Best time:**
-  - PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
-- **Bigger ones:**
-  - NE: Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-  - PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-  - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
-  - About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Jul: NE, ECF: Peak spawning, beside hard bottom. One study puts it at about 80-100 ft off northeast Florida, another at about 165-230 ft across the Southeast. ([Farmer 2017](https://doi.org/10.1371/journal.pone.0172968) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
-  - Apr, May, Jun, Aug, Sep: NE, ECF: Reefs at every depth from 60 to 200 ft. Survey traps caught them on about 3 sets in 10. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - Oct: PAN: A captain finds them in about 50 ft near the beach, and again past 100 ft. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) B)
-  - Jun, Jul, Aug: SW: A captain finds them from about 120 ft, with bigger ones deeper. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
-- **Water temperature:**
-  - Survey traps off east Florida caught them on 8% of sets below 64°F on the bottom, 22% at 64-68°F and about 40% above 75°F. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - When cold bottom water moved in, tagged fish rose about 11 ft off the bottom. Fish higher then. ([Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 1.0, front 0.9, chlorophyll 0, slope 0.
 

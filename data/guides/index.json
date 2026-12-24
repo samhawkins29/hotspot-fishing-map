@@ -57,6 +57,27 @@
    "icon": "🪁",
    "kind": "style",
    "summary": "A kite holds live baits splashing on the surface away from the boat. The go-to for sailfish off Southeast Florida and the Keys in winter, and good for kings, tuna and mahi"
+  },
+  {
+   "id": "swordfish",
+   "title": "Swordfish: where, when, why and how",
+   "icon": "🗡️",
+   "kind": "fish",
+   "summary": "Everything we could check about swordfish off Florida: hot spots by area with Jacksonville first, why they are there, day and night fishing, bigger fish, and how sure we are"
+  },
+  {
+   "id": "sailfish",
+   "title": "Sailfish: where, when and how",
+   "icon": "⛵",
+   "kind": "fish",
+   "summary": "The winter run along the southeast reef edge, the summer fish off northeast Florida and the fall run in the Panhandle, with kites, slow trolling and dredges"
+  },
+  {
+   "id": "marlin",
+   "title": "Blue and white marlin: where, when and how",
+   "icon": "🌊",
+   "kind": "fish",
+   "summary": "The Panhandle canyons in summer, light-tackle blues off southeast Florida, whites in fall, and why there are no black marlin here"
   }
  ]
 }

@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Pacific tags: about 55-75°F by day, down deep, and 75-77°F at night. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+- The app: surface water best at 70-82 °F, found at 63-86 °F. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Aug-Nov. ECF: Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Nov-Jan. SW: Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B, from outside the region, used for sst, guide temp, guide look: matches ours on surface temp f yes (Fish near a buoy spent the day in about 75 F water, and the surface layer is about 77 F.); depth ft no (Bottom depth there is far deeper than off most of Florida.). Stock: Same species, Pacific fish.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bigeye_tuna.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -25,7 +109,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No Florida evidence. The Gulf Stream edge is the reported Atlantic-side pattern (unsourced).
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - NE and ECF (Gulf Stream edge) and the deep Gulf off PAN (DeSoto Canyon, rigs), mostly late winter to spring; uncommon elsewhere (unsourced, from the research agent's memory).
 
 ### Spawning
@@ -37,23 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Dawn, dusk and night near deep rigs or floating structure are when fish are shallowest [musyl2003].
 - Small bigeye are easily confused with yellowfin, so add an ID caveat.
-
-### What the app uses (new entry this round)
-- Group: offshore_pelagic. Zones: offshore.
-- SST °F: min 63 / opt 70-82 / max 86 (estimate, low).
-- Bottom depth ft: min 400 / opt 1,000-20,000 / max 25,000 (medium).
-- Fronts and floating structure weighted; chlorophyll low weight (low confidence).
-- Structure: wellhead (deep Gulf rigs) only.
-- Spawning months: none (not in Florida).
-- Season weights (Jan-Dec; estimates, low overall):
-  - NE 0.2,0.2,0.3,0.4,0.4,0.3,0.2,0.1,0.1,0.2,0.3,0.2
-  - ECF 0.15,0.15,0.2,0.3,0.3,0.2,0.1,0.1,0.1,0.15,0.2,0.15
-  - SE 0.1,0.1,0.15,0.15,0.15,0.1,0.05,0.05,0.05,0.1,0.1,0.1
-  - KEYS 0.1,0.1,0.15,0.15,0.15,0.1,0.05,0.05,0.05,0.1,0.1,0.1
-  - SW 0.05 all months
-  - BIGBEND 0.02 all months
-  - PAN 0.15,0.15,0.2,0.25,0.25,0.2,0.15,0.15,0.15,0.2,0.2,0.15
-- Regulatory: Atlantic HMS species; a federal HMS permit is needed for recreational tuna fishing.
 
 ### Sources
 - [musyl2003] Musyl MK, Brill RW, Boggs CH, Curran DS, Kazama TK, Seki MP. 2003. Vertical movements of bigeye tuna (Thunnus obesus) associated with islands, buoys, and seamounts near the main Hawaiian Islands from archival tagging data. Fish Oceanogr 12(3):152-169. No URL recorded. (peer_reviewed; verified this round: yes)
@@ -104,22 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0.2 | 0.2 | 0.1 |
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Deep by day (about 590-1,010 ft), shallower at night. Pacific data, none from Florida. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Aug, Sep, Oct, Nov: ECF: Longline boats far offshore had them on 39 to 51% of sets in these months, 9 to 38% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jan, Nov, Dec: SW: Longline boats far out in the Gulf had them on 17 to 20% of sets in these months, 4 to 14% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Water temperature:**
-  - Pacific tags: about 55-75°F by day, down deep, and 75-77°F at night. ([Musyl 2003](https://www.soest.hawaii.edu/PFRP/reprints/musyl_et_al_03.pdf) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.83, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

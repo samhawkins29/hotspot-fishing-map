@@ -2,6 +2,92 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Shallow coral with branching cover. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The app: Groups up on shallow coral heads and patch reefs; spots near mapped reef score higher. ([FishBase](https://fishbase.se/summary/1404) C; [Potts 2016](https://doi.org/10.7717/peerj.2543) A)
+
+### Depth
+
+- The app: best in 5-60 ft, found in 2-200 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [FishBase](https://fishbase.se/summary/1404) C; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [Potts 2016](https://doi.org/10.7717/peerj.2543) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Jul-Aug. SE, KEYS: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A)
+- May-Jun, Sep-Nov. SE, KEYS: The shallowest reefs: Keys survey divers saw them on 30% of dives inside 20 ft and 8% at 40-60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE Dec-Apr; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Jul-Aug. FWC gives July and August (fwc_schoolmaster). No Florida spawning-site data found. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C; [Potts 2016](https://doi.org/10.7717/peerj.2543) A)
+
+## What it's looking for
+
+### Food
+
+- Mostly small fish, then crabs. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Small fish, shrimp, crabs, worms and snails. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
+
+### Stays put or follows
+
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Shallow, clear reefs with branching coral. Young fish are in mangroves and grass. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Gap:** no source graded C or better yet.
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- KEYS: Go deeper: divers saw fish of 11.5 in on average in 60-100 ft, against 8.2 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/schoolmaster.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +110,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Most SE US schoolmaster are landed in SE Florida, the Keys and the Dry Tortugas [potts2016_schoolmaster].
 - Florida private and charter anglers caught about 11,000 fish a year in 2004-2014 [potts2016_schoolmaster].
 - SE Florida landings about 2-4 thousand lb a year in 1990-2000 [sefcri_tm550, not verified this round].
@@ -41,22 +127,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Shallow coral heads and patch reefs are the main spot; mangrove edges hold smaller fish (inference from [fishbase_schoolmaster]).
 - Slow growth and long life mean releasing extra fish matters (inference from [potts2016_schoolmaster]).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: inshore, nearshore, offshore.
-- SST °F: min 64 / opt 75-86 / max 90 (estimate, low confidence).
-- Depth ft: min 2 / opt 5-60 / max 200 (medium).
-- Structure: patch_reef, coral_reef, ledge, rock, hardbottom_polygon, charted_coral_bottom, charted_hard_bottom, reef_modules, concrete, vessel, shipwreck, charted_wreck.
-- Spawning months: 7, 8.
-- Season weights (Jan-Dec; SE and KEYS from regional tiers plus judgment, others rare):
-  - NE 0,0,0,0,0,0,0,0,0,0,0,0
-  - ECF 0,0,0,0,0.1,0.1,0.1,0.1,0.1,0,0,0
-  - SE 0.5,0.5,0.5,0.6,0.7,0.7,0.7,0.7,0.7,0.6,0.6,0.5
-  - KEYS 0.9,0.9,0.9,1,1,1,1,1,1,1,0.9,0.9
-  - SW 0.05,0.05,0.05,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.05,0.05
-  - BIGBEND 0,0,0,0,0,0,0,0,0,0,0,0
-  - PAN 0,0,0,0,0,0,0,0,0,0,0,0
-- Regulatory: not prohibited (status only).
 
 ### Sources
 - [fwc_schoolmaster] FWC saltwater species profile: Schoolmaster (Lutjanus apodus). https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/ (agency; verified this round: yes)
@@ -110,22 +180,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Small fish, shrimp, crabs, worms and snails. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
-- **What to look for:**
-  - Shallow, clear reefs with branching coral. Young fish are in mangroves and grass. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A; [FishBase](https://fishbase.se/summary/1404) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jul, Aug: SE, KEYS: Spawning months. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/schoolmaster/) A)
-  - May, Jun, Sep, Oct, Nov: SE, KEYS: The shallowest reefs: Keys survey divers saw them on 30% of dives inside 20 ft and 8% at 40-60 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

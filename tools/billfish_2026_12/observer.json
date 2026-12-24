@@ -1,0 +1,529 @@
+{
+ "about": "Percent of observed longline sets with the fish. Built by build.py; read README.md for the limits.",
+ "years": [1992, 2005],
+ "sets": 1173,
+ "trips": 314,
+ "sets_by_month": {
+  "ECF": [7, 28, 28, 29, 32, 24, 34, 38, 11, 19, 14, 13],
+  "KEYS": [8, 9, 28, 3, 21, 3, 0, 1, 0, 0, 0, 7],
+  "NE": [0, 0, 4, 5, 13, 4, 9, 17, 9, 10, 16, 12],
+  "PAN": [2, 9, 4, 3, 9, 21, 16, 16, 15, 13, 1, 3],
+  "SE": [16, 5, 12, 17, 12, 33, 7, 17, 11, 24, 22, 13],
+  "SW": [24, 45, 20, 15, 29, 14, 33, 46, 21, 90, 62, 17]
+ },
+ "sets_by_season": {
+  "ECF": {
+   "Dec-Feb": 48,
+   "Mar-May": 89,
+   "Jun-Aug": 96,
+   "Sep-Nov": 44
+  },
+  "KEYS": {
+   "Dec-Feb": 24,
+   "Mar-May": 52,
+   "Jun-Aug": 4,
+   "Sep-Nov": 0
+  },
+  "NE": {
+   "Dec-Feb": 12,
+   "Mar-May": 22,
+   "Jun-Aug": 30,
+   "Sep-Nov": 35
+  },
+  "PAN": {
+   "Dec-Feb": 14,
+   "Mar-May": 16,
+   "Jun-Aug": 53,
+   "Sep-Nov": 29
+  },
+  "SE": {
+   "Dec-Feb": 34,
+   "Mar-May": 41,
+   "Jun-Aug": 57,
+   "Sep-Nov": 57
+  },
+  "SW": {
+   "Dec-Feb": 86,
+   "Mar-May": 64,
+   "Jun-Aug": 93,
+   "Sep-Nov": 173
+  }
+ },
+ "ft_edges": [0, 300, 600, 1000, 1500, 2500, 4000, 20000],
+ "temp_edges_f": [0, 72, 75, 77, 79, 81, 83, 85, 99],
+ "sets_by_ft": {
+  "Atlantic": [10, 26, 177, 86, 130, 213, 0],
+  "Gulf": [0, 5, 9, 48, 32, 45, 389]
+ },
+ "sets_by_temp": {
+  "Atlantic": [3, 45, 112, 112, 96, 114, 136, 27],
+  "Gulf": [28, 53, 66, 69, 62, 113, 80, 57]
+ },
+ "fish": {
+  "sailfish": {
+   "sets_with_it": 258,
+   "month": {
+    "ECF": [14, 0, 14, 14, 34, 50, 50, 66, 45, 16, 29, 31],
+    "KEYS": [25, 11, 14, 0, 33, 67, null, 0, null, null, null, 0],
+    "NE": [null, null, 50, 0, 46, 50, 67, 71, 33, 10, 6, 0],
+    "PAN": [0, 0, 0, 0, 0, 29, 25, 0, 13, 8, 0, 0],
+    "SE": [12, 0, 8, 29, 42, 64, 14, 18, 27, 29, 32, 23],
+    "SW": [0, 2, 15, 47, 14, 14, 18, 11, 24, 7, 11, 12]
+   },
+   "season": {
+    "ECF": {
+     "Dec-Feb": {
+      "percent": 10,
+      "range90": [2, 20]
+     },
+     "Mar-May": {
+      "percent": 21,
+      "range90": [11, 30]
+     },
+     "Jun-Aug": {
+      "percent": 56,
+      "range90": [47, 65]
+     },
+     "Sep-Nov": {
+      "percent": 27,
+      "range90": [17, 36]
+     }
+    },
+    "KEYS": {
+     "Dec-Feb": {
+      "percent": 12,
+      "range90": [4, 19]
+     },
+     "Mar-May": {
+      "percent": 21,
+      "range90": [9, 35]
+     }
+    },
+    "NE": {
+     "Mar-May": {
+      "percent": 36,
+      "range90": [17, 55]
+     },
+     "Jun-Aug": {
+      "percent": 67,
+      "range90": [48, 80]
+     },
+     "Sep-Nov": {
+      "percent": 14,
+      "range90": [6, 22]
+     }
+    },
+    "PAN": {
+     "Dec-Feb": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Mar-May": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Jun-Aug": {
+      "percent": 19,
+      "range90": [0, 38]
+     },
+     "Sep-Nov": {
+      "percent": 10,
+      "range90": [3, 19]
+     }
+    },
+    "SE": {
+     "Dec-Feb": {
+      "percent": 15,
+      "range90": [6, 26]
+     },
+     "Mar-May": {
+      "percent": 27,
+      "range90": [17, 39]
+     },
+     "Jun-Aug": {
+      "percent": 44,
+      "range90": [33, 54]
+     },
+     "Sep-Nov": {
+      "percent": 30,
+      "range90": [22, 42]
+     }
+    },
+    "SW": {
+     "Dec-Feb": {
+      "percent": 3,
+      "range90": [0, 8]
+     },
+     "Mar-May": {
+      "percent": 22,
+      "range90": [9, 37]
+     },
+     "Jun-Aug": {
+      "percent": 14,
+      "range90": [6, 25]
+     },
+     "Sep-Nov": {
+      "percent": 10,
+      "range90": [6, 16]
+     }
+    }
+   },
+   "bottom_ft": {
+    "Atlantic": [0, 42, 39, 27, 33, 24, null],
+    "Gulf": [null, 40, 33, 23, 22, 4, 9]
+   },
+   "temp_f": {
+    "Atlantic": [33, 16, 17, 16, 30, 44, 42, 59],
+    "Gulf": [0, 4, 12, 16, 11, 10, 25, 4]
+   },
+   "rank": {
+    "Atlantic": {
+     "ft": {
+      "score": 0.42,
+      "range90": [0.36, 0.48]
+     },
+     "temp_f": {
+      "score": 0.53,
+      "range90": [0.47, 0.58]
+     },
+     "temp_spread_f": {
+      "score": 0.55,
+      "range90": [0.48, 0.6]
+     },
+     "current_kt": {
+      "score": 0.47,
+      "range90": [0.42, 0.54]
+     }
+    },
+    "Gulf": {
+     "ft": {
+      "score": 0.43,
+      "range90": [0.31, 0.53]
+     },
+     "temp_f": {
+      "score": 0.48,
+      "range90": [0.37, 0.59]
+     },
+     "temp_spread_f": {
+      "score": 0.55,
+      "range90": [0.48, 0.61]
+     },
+     "current_kt": {
+      "score": 0.39,
+      "range90": [0.31, 0.47]
+     }
+    }
+   }
+  },
+  "blue_marlin": {
+   "sets_with_it": 218,
+   "month": {
+    "ECF": [57, 32, 25, 38, 22, 8, 50, 29, 9, 32, 14, 15],
+    "KEYS": [12, 11, 11, 0, 5, 0, null, 0, null, null, null, 29],
+    "NE": [null, null, 0, 20, 15, 25, 67, 18, 33, 0, 12, 25],
+    "PAN": [0, 0, 0, 0, 0, 14, 31, 38, 40, 23, 0, 0],
+    "SE": [19, 20, 0, 0, 0, 6, 0, 0, 9, 12, 9, 15],
+    "SW": [0, 7, 20, 7, 7, 21, 21, 37, 48, 11, 18, 29]
+   },
+   "season": {
+    "ECF": {
+     "Dec-Feb": {
+      "percent": 31,
+      "range90": [21, 45]
+     },
+     "Mar-May": {
+      "percent": 28,
+      "range90": [18, 37]
+     },
+     "Jun-Aug": {
+      "percent": 31,
+      "range90": [22, 40]
+     },
+     "Sep-Nov": {
+      "percent": 20,
+      "range90": [8, 33]
+     }
+    },
+    "KEYS": {
+     "Dec-Feb": {
+      "percent": 17,
+      "range90": [6, 29]
+     },
+     "Mar-May": {
+      "percent": 8,
+      "range90": [2, 16]
+     }
+    },
+    "NE": {
+     "Mar-May": {
+      "percent": 14,
+      "range90": [4, 28]
+     },
+     "Jun-Aug": {
+      "percent": 33,
+      "range90": [19, 52]
+     },
+     "Sep-Nov": {
+      "percent": 14,
+      "range90": [5, 25]
+     }
+    },
+    "PAN": {
+     "Dec-Feb": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Mar-May": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Jun-Aug": {
+      "percent": 26,
+      "range90": [14, 40]
+     },
+     "Sep-Nov": {
+      "percent": 31,
+      "range90": [19, 44]
+     }
+    },
+    "SE": {
+     "Dec-Feb": {
+      "percent": 18,
+      "range90": [3, 36]
+     },
+     "Mar-May": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Jun-Aug": {
+      "percent": 4,
+      "range90": [0, 7]
+     },
+     "Sep-Nov": {
+      "percent": 11,
+      "range90": [5, 16]
+     }
+    },
+    "SW": {
+     "Dec-Feb": {
+      "percent": 9,
+      "range90": [4, 16]
+     },
+     "Mar-May": {
+      "percent": 11,
+      "range90": [6, 17]
+     },
+     "Jun-Aug": {
+      "percent": 29,
+      "range90": [19, 42]
+     },
+     "Sep-Nov": {
+      "percent": 18,
+      "range90": [13, 25]
+     }
+    }
+   },
+   "bottom_ft": {
+    "Atlantic": [10, 27, 11, 9, 20, 29, null],
+    "Gulf": [null, 20, 11, 17, 12, 18, 19]
+   },
+   "temp_f": {
+    "Atlantic": [0, 29, 21, 15, 15, 13, 26, 15],
+    "Gulf": [0, 4, 15, 17, 10, 16, 38, 32]
+   },
+   "rank": {
+    "Atlantic": {
+     "ft": {
+      "score": 0.57,
+      "range90": [0.49, 0.63]
+     },
+     "temp_f": {
+      "score": 0.47,
+      "range90": [0.4, 0.54]
+     },
+     "temp_spread_f": {
+      "score": 0.52,
+      "range90": [0.44, 0.59]
+     },
+     "current_kt": {
+      "score": 0.48,
+      "range90": [0.41, 0.55]
+     }
+    },
+    "Gulf": {
+     "ft": {
+      "score": 0.6,
+      "range90": [0.51, 0.66]
+     },
+     "temp_f": {
+      "score": 0.61,
+      "range90": [0.52, 0.68]
+     },
+     "temp_spread_f": {
+      "score": 0.46,
+      "range90": [0.4, 0.55]
+     },
+     "current_kt": {
+      "score": 0.41,
+      "range90": [0.34, 0.51]
+     }
+    }
+   }
+  },
+  "white_marlin": {
+   "sets_with_it": 186,
+   "month": {
+    "ECF": [0, 21, 39, 31, 22, 4, 21, 13, 36, 16, 36, 23],
+    "KEYS": [12, 0, 11, 0, 5, 0, null, 0, null, null, null, 14],
+    "NE": [null, null, 0, 0, 31, 75, 0, 12, 11, 0, 6, 0],
+    "PAN": [0, 0, 0, 0, 0, 19, 19, 19, 13, 15, 0, 33],
+    "SE": [12, 0, 0, 12, 8, 15, 0, 12, 0, 17, 9, 8],
+    "SW": [8, 2, 0, 0, 17, 43, 36, 17, 38, 22, 16, 12]
+   },
+   "season": {
+    "ECF": {
+     "Dec-Feb": {
+      "percent": 19,
+      "range90": [10, 26]
+     },
+     "Mar-May": {
+      "percent": 30,
+      "range90": [21, 39]
+     },
+     "Jun-Aug": {
+      "percent": 14,
+      "range90": [6, 22]
+     },
+     "Sep-Nov": {
+      "percent": 27,
+      "range90": [17, 37]
+     }
+    },
+    "KEYS": {
+     "Dec-Feb": {
+      "percent": 8,
+      "range90": [0, 17]
+     },
+     "Mar-May": {
+      "percent": 8,
+      "range90": [2, 15]
+     }
+    },
+    "NE": {
+     "Mar-May": {
+      "percent": 18,
+      "range90": [3, 39]
+     },
+     "Jun-Aug": {
+      "percent": 17,
+      "range90": [4, 31]
+     },
+     "Sep-Nov": {
+      "percent": 6,
+      "range90": [0, 13]
+     }
+    },
+    "PAN": {
+     "Dec-Feb": {
+      "percent": 7,
+      "range90": [0, 17]
+     },
+     "Mar-May": {
+      "percent": 0,
+      "range90": [0, 0]
+     },
+     "Jun-Aug": {
+      "percent": 19,
+      "range90": [7, 31]
+     },
+     "Sep-Nov": {
+      "percent": 14,
+      "range90": [0, 38]
+     }
+    },
+    "SE": {
+     "Dec-Feb": {
+      "percent": 9,
+      "range90": [3, 19]
+     },
+     "Mar-May": {
+      "percent": 7,
+      "range90": [2, 15]
+     },
+     "Jun-Aug": {
+      "percent": 12,
+      "range90": [6, 20]
+     },
+     "Sep-Nov": {
+      "percent": 11,
+      "range90": [3, 19]
+     }
+    },
+    "SW": {
+     "Dec-Feb": {
+      "percent": 6,
+      "range90": [1, 12]
+     },
+     "Mar-May": {
+      "percent": 8,
+      "range90": [1, 16]
+     },
+     "Jun-Aug": {
+      "percent": 28,
+      "range90": [16, 40]
+     },
+     "Sep-Nov": {
+      "percent": 22,
+      "range90": [16, 30]
+     }
+    }
+   },
+   "bottom_ft": {
+    "Atlantic": [10, 12, 13, 6, 16, 21, null],
+    "Gulf": [null, 20, 11, 21, 9, 7, 18]
+   },
+   "temp_f": {
+    "Atlantic": [33, 20, 13, 17, 19, 15, 12, 7],
+    "Gulf": [4, 6, 6, 17, 19, 18, 34, 18]
+   },
+   "rank": {
+    "Atlantic": {
+     "ft": {
+      "score": 0.53,
+      "range90": [0.44, 0.59]
+     },
+     "temp_f": {
+      "score": 0.45,
+      "range90": [0.39, 0.53]
+     },
+     "temp_spread_f": {
+      "score": 0.53,
+      "range90": [0.47, 0.6]
+     },
+     "current_kt": {
+      "score": 0.47,
+      "range90": [0.4, 0.57]
+     }
+    },
+    "Gulf": {
+     "ft": {
+      "score": 0.46,
+      "range90": [0.35, 0.55]
+     },
+     "temp_f": {
+      "score": 0.55,
+      "range90": [0.46, 0.68]
+     },
+     "temp_spread_f": {
+      "score": 0.43,
+      "range90": [0.34, 0.5]
+     },
+     "current_kt": {
+      "score": 0.36,
+      "range90": [0.29, 0.44]
+     }
+    }
+   }
+  }
+ }
+}

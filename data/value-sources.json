@@ -60,32 +60,67 @@
   },
   "sailfish": {
    "sst": [
-    "lam2016"
-   ],
-   "season": [
-    "orbesen2008",
     "lam2016",
-    "richardson2009"
+    "kerstetter2011"
+   ],
+   "depth": [
+    "noaa_observer_log",
+    "sf_winter_sails",
+    "mm_david_sails",
+    "fs_fathom_sails",
+    "fs_sail_north"
+   ],
+   "slope": [
+    "sf_winter_sails",
+    "fs_sail_north",
+    "sws_spring_sails"
    ],
    "front": [
     "richardson2009",
+    "luo2015",
     "rooker2012"
    ],
+   "season": [
+    "orbesen2008",
+    "noaa_observer_log",
+    "lam2016",
+    "richardson2009",
+    "jolley1977",
+    "fs_sail_north",
+    "fs_out_panhandle"
+   ],
    "spawning": [
-    "richardson2009"
+    "richardson2009",
+    "jolley1977"
+   ],
+   "forage": [
+    "jolley1977"
    ]
   },
   "blue_marlin": {
    "sst": [
+    "andrzejaczek2023",
+    "iccatbum",
     "rooker2012",
     "kraus2011"
    ],
+   "depth": [
+    "noaa_observer_log",
+    "fs_right_blues",
+    "fs_se_marlin",
+    "fs_gulf_marlin"
+   ],
    "season": [
-    "richardson2009"
+    "noaa_observer_log",
+    "orbesen2008",
+    "richardson2009",
+    "fs_se_marlin",
+    "fs_out_panhandle",
+    "mm_west_coast"
    ],
    "front": [
-    "rooker2012",
-    "luo2015"
+    "luo2015",
+    "rooker2012"
    ],
    "slope": [
     "kraus2011"
@@ -93,21 +128,28 @@
    "spawning": [
     "richardson2009",
     "rooker2012"
+   ],
+   "forage": [
+    "iccatbum"
    ]
   },
   "white_marlin": {
    "sst": [
-    "horodysky2007",
-    "iccatwhm2013",
-    "hoolihan2012"
+    "iccatwhm2013"
    ],
    "depth": [
-    "iccatwhm2013"
+    "iccatwhm2013",
+    "noaa_observer_log"
    ],
    "season": [
-    "iccatwhm2013"
+    "noaa_observer_log",
+    "mather1972",
+    "iccatwhm2013",
+    "lead_destin",
+    "fs_out_panhandle"
    ],
    "front": [
+    "luo2015",
     "iccatwhm2013",
     "rooker2012"
    ],
@@ -119,7 +161,6 @@
     "rooker2012"
    ],
    "forage": [
-    "satoh2004",
     "iccatwhm2013"
    ]
   },
@@ -129,19 +170,20 @@
     "rooker2012"
    ],
    "depth": [
-    "lerner2013"
+    "noaa_longline_log"
    ],
    "season": [
-    "lerner2013",
-    "hms_closures"
+    "noaa_longline_log",
+    "davis2017"
    ],
    "front": [
-    "rooker2012"
+    "noaa_longline_log"
    ],
    "slope": [
-    "lerner2013"
+    "hms_closures"
    ],
    "spawning": [
+    "taylor1992",
     "rooker2012"
    ]
   },

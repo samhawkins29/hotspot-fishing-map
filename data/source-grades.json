@@ -54,8 +54,8 @@
    "score": 40
   },
   "dewar2011": {
-   "grade": "C",
-   "score": 40
+   "grade": "B",
+   "score": 75
   },
   "hoolihan2014": {
    "grade": "A",
@@ -474,12 +474,12 @@
    "score": 0
   },
   "lead_destin": {
-   "grade": "F",
-   "score": 0
+   "grade": "C",
+   "score": 55
   },
   "fwc_handling": {
-   "grade": "C",
-   "score": 45
+   "grade": "A",
+   "score": 80
   },
   "fwc_barotrauma": {
    "grade": "A",
@@ -527,7 +527,7 @@
   },
   "kerstetter2011": {
    "grade": "A",
-   "score": 85
+   "score": 95
   },
   "iccatwhm2013": {
    "grade": "B",
@@ -698,8 +698,8 @@
    "score": 20
   },
   "fwc_brf": {
-   "grade": "D",
-   "score": 20
+   "grade": "A",
+   "score": 80
   },
   "kimball2004": {
    "grade": "A",
@@ -818,8 +818,8 @@
    "score": 60
   },
   "feeley2018": {
-   "grade": "D",
-   "score": 35
+   "grade": "A",
+   "score": 95
   },
   "binder2021": {
    "grade": "A",
@@ -1398,8 +1398,8 @@
    "score": 40
   },
   "orbesen2008": {
-   "grade": "C",
-   "score": 50
+   "grade": "A",
+   "score": 90
   },
   "bacheler2018scamp": {
    "grade": "D",
@@ -1471,7 +1471,7 @@
   },
   "satoh2004": {
    "grade": "B",
-   "score": 60
+   "score": 65
   },
   "sedar85": {
    "grade": "D",
@@ -1976,9 +1976,345 @@
   "fs_yellowfin": {
    "grade": "C",
    "score": 55
+  },
+  "noaa_lunar_observer": {
+   "grade": "A",
+   "score": 90
+  },
+  "bacheler2019_trigger": {
+   "grade": "A",
+   "score": 90
+  },
+  "sedar12_dw03": {
+   "grade": "A",
+   "score": 95
+  },
+  "koenig_marfin": {
+   "grade": "B",
+   "score": 65
+  },
+  "fwc_gag_males": {
+   "grade": "A",
+   "score": 80
+  },
+  "gag_tagging": {
+   "grade": "A",
+   "score": 90
+  },
+  "scamp_growth": {
+   "grade": "A",
+   "score": 90
+  },
+  "herbig2019_yellowtail": {
+   "grade": "A",
+   "score": 95
+  },
+  "flmnh_red_drum": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_spotted_seatrout": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_common_snook": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_cobia": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_permit": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_bonefish": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_spanish_mackerel": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_tripletail": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_bull_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_blacktip_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_yellowfin_tuna": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_bonnethead": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_ladyfish": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_goliath_grouper": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_king_mackerel": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_lemon_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_tiger_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_great_hammerhead": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_atlantic_sharpnose_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_shortfin_mako": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_spinner_shark": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_dolphinfish": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_sheepshead": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_tarpon": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_greater_amberjack": {
+   "grade": "B",
+   "score": 75
+  },
+  "flmnh_hogfish": {
+   "grade": "B",
+   "score": 75
+  },
+  "fwcp_southern_flounder": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_black_drum": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_southern_kingfish": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_gulf_kingfish": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_florida_pompano": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_spot": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_atlantic_croaker": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_sand_seatrout": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_african_pompano": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_blue_runner": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_silk_snapper": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_blackfin_snapper": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_bluefish": {
+   "grade": "A",
+   "score": 80
+  },
+  "fwcp_snook": {
+   "grade": "A",
+   "score": 80
+  },
+  "davis2017": {
+   "grade": "A",
+   "score": 85
+  },
+  "taylor1992": {
+   "grade": "A",
+   "score": 85
+  },
+  "heemsoth2009": {
+   "grade": "A",
+   "score": 85
+  },
+  "abecassis2012": {
+   "grade": "B",
+   "score": 65
+  },
+  "demartini2000": {
+   "grade": "B",
+   "score": 65
+  },
+  "sepulveda2024": {
+   "grade": "B",
+   "score": 65
+  },
+  "woa23": {
+   "grade": "A",
+   "score": 80
+  },
+  "noaa_observer_log": {
+   "grade": "A",
+   "score": 100
+  },
+  "jolley1977": {
+   "grade": "A",
+   "score": 90
+  },
+  "mather1972": {
+   "grade": "A",
+   "score": 90
+  },
+  "andrzejaczek2023": {
+   "grade": "B",
+   "score": 75
+  },
+  "iccatbum": {
+   "grade": "B",
+   "score": 70
+  },
+  "andrzejaczek2024": {
+   "grade": "B",
+   "score": 65
+  },
+  "ncsg_moon_tourn": {
+   "grade": "C",
+   "score": 55
+  },
+  "marrari2023": {
+   "grade": "B",
+   "score": 65
+  },
+  "orbesen2017": {
+   "grade": "A",
+   "score": 90
+  },
+  "fishbase_black": {
+   "grade": "C",
+   "score": 55
+  },
+  "scdnr_billfish": {
+   "grade": "B",
+   "score": 75
+  },
+  "noaa_hms_release": {
+   "grade": "B",
+   "score": 60
+  },
+  "mm_david_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_spring_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_keys_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_fathom_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_sail_north": {
+   "grade": "C",
+   "score": 55
+  },
+  "mm_staug": {
+   "grade": "C",
+   "score": 55
+  },
+  "ol_sail_coast": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_right_blues": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_destin_slam": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_out_panhandle": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_gulf_marlin": {
+   "grade": "C",
+   "score": 50
+  },
+  "mm_west_coast": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_blue_marlin": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_canaveral_offshore": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {
+  "abecassis2012 / swordfish": {
+   "bottom_temp_f": "part",
+   "surface_temp_f": "yes"
+  },
+  "andrzejaczek2023 / blue_marlin": {
+   "surface_temp_f": "yes",
+   "season": "yes"
+  },
+  "demartini2000 / swordfish": {
+   "bottom_temp_f": "part",
+   "season": "yes"
+  },
   "heidmann2024 / mutton_snapper": {
    "bottom_temp_f": "yes",
    "depth_ft": "yes",
@@ -2010,6 +2346,10 @@
    "surface_temp_f": "yes",
    "bottom": "part"
   },
+  "sepulveda2024 / swordfish": {
+   "surface_temp_f": "yes",
+   "bottom": "no"
+  },
   "williams2024 / queen_snapper": {
    "depth_ft": "yes",
    "bottom": "part"
@@ -2033,16 +2373,16 @@
    "slope": 0.75
   },
   "sailfish": {
-   "sst": 0.86,
-   "depth": 0,
+   "sst": 1.0,
+   "depth": 1.0,
    "structure": 0,
    "front": 1.0,
    "chlorophyll": 0,
-   "slope": 0
+   "slope": 0.65
   },
   "blue_marlin": {
-   "sst": 0.95,
-   "depth": 0,
+   "sst": 1.0,
+   "depth": 1.0,
    "structure": 0,
    "front": 0.95,
    "chlorophyll": 0,
@@ -2050,19 +2390,19 @@
   },
   "white_marlin": {
    "sst": 0.7,
-   "depth": 0.7,
+   "depth": 1.0,
    "structure": 0,
-   "front": 0.95,
+   "front": 1.0,
    "chlorophyll": 0,
    "slope": 0.7
   },
   "swordfish": {
    "sst": 0.95,
-   "depth": 0.9,
+   "depth": 1.0,
    "structure": 0,
-   "front": 0.9,
+   "front": 1.0,
    "chlorophyll": 0,
-   "slope": 0.9
+   "slope": 0.6
   },
   "yellowfin_tuna": {
    "sst": 0,
