@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### pending merge — Satellite updates on time, day and night
+### pending merge — Satellite updates on time, day and night ([#112](https://github.com/samhawkins29/hotspot-fishing-map/pull/112))
 
 - **What:** A "data clock" on GitHub checks about every 20 minutes for a new NOAA hour and updates the site when there is one. It needs one setting from Samuel (a wait timer, see docs/DATA-SOURCES.md); until then updates come as before. New `.github/workflows/data-clock.yml`, `tools/data_clock.py`, `dev/data-clock-check.py`.
 - **Why:** Samuel (Dec 22): "Why is the data so old we need to update more often". Asking GitHub 4 times an hour didn't help: it still skipped most runs, with gaps of 6 to 8 hours on Dec 23 and 24. Runs started by another run aren't skipped, so this needs no outside timer, account or key.
