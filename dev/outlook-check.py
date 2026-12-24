@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """tools/fetch_outlook.py without the network: byte ranges, day windows, directions, cell choice.
+Also the issue time fix in tools/fetch_forecast.py.
 python3 dev/outlook-check.py   (needs numpy)"""
 import datetime as dt, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import fetch_forecast as ff
 import fetch_outlook as fo
 
 fails = 0
@@ -45,5 +47,10 @@ ring = [[-81.6, 30.0], [-81.0, 30.0], [-81.0, 30.6], [-81.6, 30.6], [-81.6, 30.0
 i = fo.pick_cell({"lat": 30.3, "lon": -81.5, "rings": [ring]}, lats, lons, sea)
 ok(sea[i] and fo.in_ring(lons[i], lats[i], ring), "cell is at sea and inside the zone")
 ok(fo.pick_cell({"lat": 30.3, "lon": -83.5}, lats, lons, sea) is None, "no sea cell close by: none")
+now = dt.datetime(2026, 12, 24, 6, 27, tzinfo=dt.timezone.utc)
+ok(ff.issue_time("2026-12-24T12:20:00-05:00", now) == "2026-12-24T00:20:00-05:00", "12:20 am sent as noon is put back to midnight")
+ok(ff.issue_time("2026-12-24T12:20:00-05:00", now + dt.timedelta(hours=12)) == "2026-12-24T12:20:00-05:00", "a real 12:20 pm stays")
+ok(ff.issue_time("2026-12-23T21:28:00-05:00", now) == "2026-12-23T21:28:00-05:00", "a normal time stays")
+ok(ff.issue_time(None, now) is None, "no time stays empty")
 print("all passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))

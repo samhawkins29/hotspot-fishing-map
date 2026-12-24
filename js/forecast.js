@@ -84,8 +84,9 @@ export function parsePeriod(text) {
   if (highs.length) { out.windLo = Math.min(...lows); out.windHi = Math.max(...highs); }
   else if (/winds? (?:light|calm)|light winds/i.test(windTxt)) { out.windLo = 0; out.windHi = 5; }
   // seas: "Seas 4 to 6 ft", "Seas around 3 ft", "Seas 2 ft or less", "Seas less than 1 foot", "occasionally to 10 ft"
-  for (const m of noGust.matchAll(/(?:seas|\bwaves)\s+(?:(?:around|near)\s+)?(?:(less than)\s+)?(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)/gi)) {
-    const lo = m[1] ? 0 : num(m[2]), hi = num(m[3] ?? m[2]);
+  // also "Seas subsiding to 6 to 9 feet" (Key West), so allow a few words between "Seas" and the number
+  for (const m of noGust.matchAll(/\b(?:seas|waves)\s+((?:[a-z]+\s+){0,5}?)(\d+)\s*(?:to\s*(\d+)\s*)?(?:ft|feet|foot)/gi)) {
+    const lo = /less than/i.test(m[1]) ? 0 : num(m[2]), hi = num(m[3] ?? m[2]);
     out.seasLo = out.seasLo == null ? lo : Math.min(out.seasLo, lo);
     out.seasHi = out.seasHi == null ? hi : Math.max(out.seasHi, hi);
   }
