@@ -10,7 +10,7 @@ Check: `node dev/ramps-check.mjs [--sat DIR]` (picks for 15 fish statewide and n
 ## How a ramp is picked
 
 **Where it looks** (since 2026-12-24): ramps within 50 nm of the inlet in "Leaving from", the nearest to the map unless you pick one.
-**All of Florida** is a button that lasts until the app closes. It used to be the default, and in December it sent 39 of 75 fish to
+**All of Florida** is a button that lasts until the app closes. It used to be the default, and in December it sent 40 of 75 fish to
 southeast Florida, where deep water is close to shore and runs are short, whatever inlet people had in mind. When the best score near
 your inlet is under 60, the sheet says the fish is slow there and lists what is good from that inlet now.
 
