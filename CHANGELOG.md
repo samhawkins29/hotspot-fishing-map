@@ -35,6 +35,13 @@ Move each one into its date below, with the merge time, when it merges.
 - [#21](https://github.com/samhawkins29/hotspot-fishing-map/pull/21) Show temperature breaks on the ledge and boost wahoo there.
 - [#22](https://github.com/samhawkins29/hotspot-fishing-map/pull/22) Jax realism: scamp on the shelf edge (NE/ECF 160–330 ft core), red snapper mid-shelf (core from 80 ft). Why: SERFS survey and USGS habitat work put scamp at the shelf break and red snapper mid-shelf off east Florida.
 
+## 2026-12-24
+
+### 7:54 AM — Keys, Florida Bay and Biscayne Bay forecasts read in full ([#105](https://github.com/samhawkins29/hotspot-fishing-map/pull/105))
+
+- **What:** Tools > Today now reads forecast wording it was missing. Keys zones show the wind when NWS leaves out the word "winds" (Thursday night's northwest 30 kt with gusts to 35 was missing from the short line). Biscayne Bay and Florida Bay show the water ("moderate chop", "rough"), and when it gets worse during a period the worst part counts toward the call. A combined period such as "Friday Night and Saturday" now drops off Saturday evening, not Sunday morning. SW v84-baywords-1.
+- **Why:** Checking the longer forecast on the live site (Dec 23) found 23 of 552 forecast periods where wind or seas could not be read, all in these waters. The full NWS text was always right.
+
 ## 2026-12-23
 
 ### 5:20 PM — Bottom temperature ([#100](https://github.com/samhawkins29/hotspot-fishing-map/pull/100))

@@ -70,9 +70,10 @@ export function parsePeriod(text) {
   const g = [...t.matchAll(GUST)].map((m) => num(m[1]));
   if (g.length) out.gust = Math.max(...g);
   const noGust = t.replace(GUST, '');
-  // wind: every speed in a sentence that talks about winds (before "Seas")
-  const windTxt = noGust.split(/(?<=\.)\s/).filter((s) => /wind/i.test(s)).join(' ');
-  const d = windTxt.match(/\b(N|NE|E|SE|S|SW|W|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|Variable|North(?:east|west)?|South(?:east|west)?|East|West)\b\s+winds?/i);
+  // wind: every speed in a sentence that talks about winds or gives knots (Key West: "South near 15 knots, becoming ...")
+  const windTxt = noGust.split(/(?<=\.)\s/).filter((s) => /wind|\d\s*(?:kts?|knots?)\b/i.test(s)).join(' ');
+  const d = windTxt.match(/\b(N|NE|E|SE|S|SW|W|NW|NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|Variable|North(?:east|west)?|South(?:east|west)?|East|West)\b\s+winds?/i)
+    || windTxt.match(/\b(North(?:east|west)?|South(?:east|west)?|East|West|N|NE|E|SE|S|SW|W|NW)\b/);
   const ABBR = { north: 'N', northeast: 'NE', east: 'E', southeast: 'SE', south: 'S', southwest: 'SW', west: 'W', northwest: 'NW' };
   if (d) out.dir = ABBR[d[1].toLowerCase()] || (d[1].length <= 3 ? d[1].toUpperCase() : d[1]);
   const lows = [], highs = [];
@@ -98,10 +99,16 @@ export function parsePeriod(text) {
   if (occ.length) out.seasOcc = Math.max(...occ);
   const p = noGust.match(/dominant period (\d+) seconds/i) || noGust.match(/at (\d+) seconds/i);
   if (p) out.periodS = num(p[1]);
-  const bay = noGust.match(/(?:bay|inland|lake|sound) waters? (?:a )?(smooth|light chop|choppy|moderate chop|rough|very rough)/i);
-  if (bay) out.bay = bay[1].toLowerCase();
-  // bay waters: no seas number, so give a rough one for the call (light chop ~1 ft, choppy ~2-3 ft, rough 4+)
-  if (out.seasHi == null && out.bay) out.seasHi = { smooth: 0, 'light chop': 1, 'moderate chop': 2, choppy: 3, rough: 4, 'very rough': 6 }[out.bay];
+  // bay waters have a word, not a seas number ("Bay waters a light to moderate chop, becoming extremely rough.", "Choppy."):
+  // take the worst one, with a rough number for the call (light chop ~1 ft, choppy ~3 ft, rough 4+)
+  if (out.seasHi == null) {
+    const CHOP = { smooth: 0, 'light chop': 1, 'moderate chop': 2, choppy: 3, rough: 4, 'very rough': 6, 'extremely rough': 8 };
+    for (const m of noGust.matchAll(/\b(smooth|light chop|choppy|moderate chop|(?:very |extremely )?rough)\b/gi)) {
+      const w = m[1].toLowerCase();
+      if (out.bay == null || CHOP[w] > CHOP[out.bay]) out.bay = w;
+    }
+    if (out.bay) out.seasHi = CHOP[out.bay];
+  }
   return out;
 }
 
@@ -113,7 +120,7 @@ export function periodLine(p) {
       : `${p.dir ? p.dir + ' ' : ''}${p.windLo === p.windHi ? p.windHi : `${p.windLo}-${p.windHi}`} kt`;
     parts.push(p.gust ? `${w}, gusts ${p.gust}` : w);
   }
-  if (p.bay && !/\b(?:seas|waves)\b/i.test(p.text)) parts.push(`bay ${p.bay}`);
+  if (p.bay) parts.push(`bay ${p.bay}`);
   else if (p.seasHi != null) parts.push(`seas ${p.seasLo === p.seasHi ? p.seasHi : `${p.seasLo ?? 0}-${p.seasHi}`} ft${p.seasOcc ? ` (at times ${p.seasOcc})` : ''}`);
   if (p.periodS) parts.push(`${p.periodS} s apart`);
   return parts.join(' · ') || 'see the forecast text';
@@ -224,7 +231,7 @@ export function datePeriods(periods = [], updated = null, now = Date.now()) {
     for (const w of name.matchAll(/\b(sun|mon|tue|wed|thu|fri|sat)(?:s|r|rs|nes|ur)?(?:day)?\b/gi)) {
       day += ((DAYS.indexOf(w[1].toLowerCase()) - new Date(day).getUTCDay() + 7) % 7) * dayMs;
     }
-    const night = /night|overnight|evening/i.test(name);
+    const night = /night|overnight|evening/i.test(name.split(/\b(?:and|through|thru)\b/i).at(-1)); // "Friday Night and Saturday" ends Saturday evening
     prevNight = night;
     // issued before 6 am: that "tonight" ends this morning
     const early = night && day === issueDay && !/day|\b(?:sun|mon|tue|wed|thu|fri|sat)\b/i.test(name) && local - issueDay < 6 * 3600e3;
