@@ -31,7 +31,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov-Jan. KEYS: A captain anchors on hard bottom in 10-12 ft on the Gulf side and chums. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
 - Jun-Aug. PAN, BIGBEND: Summer grounds along the northern Gulf coast. ([Sutherland 1980](https://repository.library.noaa.gov/view/noaa/5385) B)
 - May-Sep. SW, BIGBEND, PAN: Spawning season on the shallow shelf, in water above 77°F. ([GSMFC](https://www.gsmfc.org/pubs/Habitat/tables/Spanishmackerel.pdf) B)
-- **Still missing:** NE all year; ECF all year; SE Mar-Nov; KEYS Mar-Oct; SW Oct-Apr; BIGBEND Oct-Apr; PAN Oct-Apr.
+- Apr, Oct-Nov. BIGBEND: Best in Apr and Oct-Nov: anglers caught them on 7% of boat trips inside 10 miles, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb, Dec. ECF: Best in Feb and Dec: anglers caught them on 3% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov-Jan. KEYS: Best in Nov-Jan: anglers caught them on 14% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Apr, Aug-Sep. PAN: Best in Apr and Aug-Sep: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Oct, Dec-Jan. SE: Best in Dec-Jan and Oct: anglers caught them on 6% of boat trips inside 3 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 8% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE all year; ECF Jan, Mar-Nov; SE Mar-Sep, Nov; KEYS Mar-Oct; SW Nov-Apr; BIGBEND Dec-Mar; PAN Oct-Mar.
 
 ### Spawning
 
@@ -78,7 +84,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- PAN: Fish past 10 miles: kept ones averaged 17.5 inches to the fork there, against 14.7 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- SW: Fish inside 10 miles: kept ones averaged 18 inches to the fork there, against 16.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 
@@ -175,14 +182,14 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.1 | 0.1 | 0.1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.8 | 0.1 |
-| ECF | 0.5 | 0.5 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 |
-| SE | 1 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 1 |
-| KEYS | 0.9 | 0.9 | 0.9 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.9 |
-| SW | 0.5 | 0.5 | 1 | 1 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 | 0.5 |
-| BIGBEND | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 |
-| PAN | 0.1 | 0.1 | 0.3 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
+| ECF | 0.9 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 1 | 1 |
+| SE | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 1 |
+| KEYS | 0.9 | 0.6 | 0.5 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.9 | 0.9 |
+| SW | 0.5 | 0.5 | 1 | 1 | 0.8 | 0.6 | 0.6 | 0.6 | 0.9 | 1 | 1 | 0.5 |
+| BIGBEND | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.5 | 0.5 | 0.5 | 0.8 | 0.8 | 0.8 | 0.5 |
+| PAN | 0.1 | 0.1 | 0.6 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.3 | 0.1 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Mar, Apr, Nov, Dec; shown 12/12 months; SE: peak Jan, Feb, Mar, Dec; shown 6/12 months; KEYS: peak Jan, Feb, Mar, Dec; shown 12/12 months; SW: peak Mar, Apr, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Mar, Nov, Dec; shown 11/12 months; SE: peak Jan, Feb, Dec; shown 6/12 months; KEYS: peak Jan, Nov, Dec; shown 6/12 months; SW: peak Mar, Apr, May, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Sep, Oct, Nov; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 8/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -213,6 +220,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Ma
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, depth, why text, techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 51/64 before, 64/64 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Coldest workable water 68 -> 64.4F; Atlantic spawning Jul-Sep off Florida. Why: ASMFC habitat sheet (rarely below 18C).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Feb 0.6, Mar 0.5, Apr 0.1, May 0.1, Jun 0.1, Jul 0.1, Aug 0.1, Sep 0.1, Nov 0.9; BIGBEND Jun 0.5, Jul 0.5, Aug 0.5, Nov 0.8, Dec 0.5; ECF Jan 0.95, Feb 1, Apr 0.7, Jun 0.4; PAN Mar 0.6; SE Mar 0.6, Apr 0.4, Oct 0.65; SW May 0.75, Sep 0.95. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

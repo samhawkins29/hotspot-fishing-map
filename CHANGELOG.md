@@ -38,6 +38,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 12:20 PM — Seasons corrected from real catches ([#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113))
+
+The months a fish shows as hot, slow or not around now follow what anglers told NOAA's dockside crews, 2015-2025, for 38 fish in 89 fish and areas (317 months). First the 18 that were clearly off, then the smaller misses the survey can back up. Examples: **mahi off southeast Florida** stay hot through October (caught on 36% of offshore trips; the app had marked it slow and hid November), **kingfish off Jacksonville** drop to slow in October and November, **cero in the Keys** are slow June to September, **hogfish in the southwest** are hot November to February, and **cobia** no longer lean to southeast Florida in winter. Spanish mackerel in the Keys April to September, and crevalle jack off Jacksonville in November, no longer show as around. Fish with closed seasons, billfish and swordfish were left alone. How it is worked out, how it did on later years, and its limits: [docs/FISH-GUIDE.md](docs/FISH-GUIDE.md). SW v98-angler-seasons-1. *Why: Samuel asked to fix the 18 that were clearly off and then find and fix the ones that were somewhat off.*
+
+### 12:20 PM — Best months and sizes from NOAA's angler survey ([#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113))
+
+Fish cards gain 120 lines from about 202,000 trips interviewed at Florida docks, 2015-2025. They say which months anglers really caught a fish in your area (for example, kingfish off Jacksonville on 17% of boat trips past 3 miles in May to July, 3% the rest of the year) and where the bigger ones were kept. Fish with closed seasons get no months. The app's own seasons were checked against it and then corrected (entry above). *Why: Samuel wants where every fish is by month and area, with a source, and the database checked against real catches.*
+
 ### 12:20 PM — My spots and typed coordinates ([#114](https://github.com/samhawkins29/hotspot-fishing-map/pull/114))
 
 - **What:** tap anywhere on the map and choose **Save spot** to keep a place with a name, a marker and a note. **Tools > My spots** lists them (nearest first with GPS on), with edit, delete, "Use where I am now", and a GPX file of all of them for the plotter or as a backup. **Type in coordinates** there or straight into Search, in degrees and minutes, decimals, or degrees, minutes and seconds; the form shows the depth there and warns if the numbers land outside Florida waters. Waypoints loaded from a GPX file are in the same list and can now be edited or deleted one by one. Works offline; nothing leaves the device. New `js/spots.js`, `node dev/spots-check.mjs`. SW v97-spots-2.

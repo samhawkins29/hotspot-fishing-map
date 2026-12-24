@@ -26,7 +26,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Nov-Jan. KEYS: A captain finds them on Gulf-side hard bottom in 10-12 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
-- **Still missing:** SE all year; KEYS Feb-Oct.
+- Dec-Jan. KEYS: Best in Dec-Jan: anglers caught them on 12% of boat trips past 10 miles, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. SE: Best in Nov: anglers caught them on 3% of boat trips inside 3 miles, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** SE Dec-Oct; KEYS Feb-Oct.
 
 ### Spawning
 
@@ -163,12 +165,12 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | NE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
-| KEYS | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| KEYS | 1 | 1 | 1 | 1 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 1 | 1 | 1 |
 | SW | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | BIGBEND | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
+NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, Oct, Nov, Dec; shown 8/12 months; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -179,7 +181,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 - **chlorophyll:** Water color is not used for this fish.
 - **depth:** Most often found in about 10-66 ft of water.
 - **structure:** Sticks close to bottom structure such as coral reef, patch reefs, ledges and sunken ships; spots near mapped structure score higher.
-- **season:** A tropical reef mackerel found year-round in the Keys and less often in SE Florida.
+- **season:** A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida.
 
 **Forage:**
 - all year: herrings, silversides, squid, shrimp
@@ -198,6 +200,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all
 
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed water temp, techniques, caveats, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 12/24 before, 24/24 after).
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.65, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

@@ -22,6 +22,7 @@ For a full run, the project-files folder (the project's shared folder) is requir
 trolling library and evidence lists come from there.
 """
 import argparse
+import functools
 import importlib.util
 import json
 import os
@@ -391,6 +392,17 @@ def write_cards(out_dir):
         f.write(cards.gaps_page(uncited))
 
 
+@functools.lru_cache(maxsize=1)
+def survey_seasons():
+    """Season values set from the angler survey (tools/angler_survey_2026_12/apply_seasons.py), as one change note per fish."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "angler_survey_2026_12", "apply_seasons.py")
+    spec = importlib.util.spec_from_file_location("apply_seasons", here)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {f: [("2026-12-24", 113, "merged", "Season: " + "; ".join(f"{r} " + ", ".join(f"{MONTH_NAMES[m - 1]} {v:g}" for m, v in sorted(months.items())) for r, months in areas.items())
+                 + ". Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).")] for f, areas in mod.changes().items()}
+
+
 def live_block(sp, ctx):
     sid = sp["id"]
     L = []
@@ -547,7 +559,7 @@ def live_block(sp, ctx):
         changes.append(("2026-12-18", 18, "merged", txt))
     if is_trolled(sp):
         changes.append(ROUTE_PR)
-    changes += MANUAL_CHANGES.get(sid, [])
+    changes += MANUAL_CHANGES.get(sid, []) + survey_seasons().get(sid, [])
     changes.sort(key=lambda c: (c[0], c[1]))
     if changes:
         for date, pr, status, text in changes:

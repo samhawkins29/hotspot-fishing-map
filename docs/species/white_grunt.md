@@ -74,6 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - KEYS: Go deeper: divers saw fish of 7.9 in on average in 60-100 ft, against 5.9 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - SE: Go deeper: divers saw fish of 8.1 in on average in 60-100 ft, against 5.5 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- SE: Fish inside 3 miles: kept ones averaged 9.6 inches to the fork there, against 8.6 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 
 ### Letting it go
 
@@ -146,7 +147,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: nearshore, offshore) |
-| Overall confidence | low; season basis: estimate |
+| Overall confidence | low; season basis: mixed |
 | Depth ft (min / core / max) | 5 / 25-120 / 200; confidence medium |
 | Water temp °F (min / best / max) | 57.9 / 68-84 / 89.1; cold kill -; confidence low |
 | Weights | sst 0.1, front 0.05, depth 0.35, struct 0.5 |
@@ -171,12 +172,12 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | NE | 0.4 | 0.4 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.4 |
 | ECF | 0.6 | 0.6 | 0.7 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 | 0.6 |
 | SE | 0.8 | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 |
-| KEYS | 0.9 | 0.9 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.9 |
+| KEYS | 0.9 | 0.9 | 0.9 | 1 | 0.5 | 0.5 | 0.6 | 0.6 | 0.5 | 0.6 | 0.9 | 0.9 |
 | SW | 0.6 | 0.6 | 0.7 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 |
 | BIGBEND | 0.4 | 0.4 | 0.6 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 |
 | PAN | 0.3 | 0.3 | 0.4 | 0.6 | 0.8 | 0.8 | 0.8 | 0.8 | 0.7 | 0.6 | 0.4 | 0.3 |
 
-NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak all year; KEYS: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 11/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months; PAN: peak May, Jun, Jul, Aug; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 
@@ -210,6 +211,7 @@ NE: peak May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Ju
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: Atlantic spawning text (May-Jun, 100-120 ft). Why: Farmer 2017.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: Southeast 0.53 -> 0.58; Keys 0.47 -> 0.52. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Mapped reef and hard bottom areas now fill in the score (docs/ASSESSMENT-PAPERS.md). Keys habitat rank 0.47 -> 0.43 (worse).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS May 0.5, Jun 0.5, Jul 0.6, Aug 0.55, Sep 0.45, Oct 0.55. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

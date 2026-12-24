@@ -24,7 +24,7 @@ def load(name):
 
 
 # agencies and universities show by name; the link goes to the page itself
-ORGS = [("Longline logbooks 1992-2005", r"NOAA longline"), ("Lagoon net hauls 1997-2017", r"FWC net hauls"),
+ORGS = [("Angler survey 2015-2025", r"NOAA angler survey"), ("Longline logbooks 1992-2005", r"NOAA longline"), ("Lagoon net hauls 1997-2017", r"FWC net hauls"),
         ("FWC", r"FWC|Florida Fish and Wildlife"), ("Florida Museum", r"Florida Museum"), ("FishBase", r"FishBase"), ("GCOOS", r"GCOOS"),
         ("ASMFC", r"ASMFC"), ("GSMFC", r"GSMFC"), ("ICCAT manual", r"ICCAT"), ("Gulf Council", r"Gulf Council"), ("GCFI 2007", r"Gulf and Caribbean"),
         ("South Atlantic Council", r"SAFMC|South Atlantic Fishery"), ("SC DNR", r"SC DNR|South Carolina DNR"), ("Diver counts 2014-2024", r"NOAA / FWC / NPS diver"),
