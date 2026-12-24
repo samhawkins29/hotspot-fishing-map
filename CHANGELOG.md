@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### pending merge — Forecasts issued just after midnight get the right time
+### pending merge — Forecasts issued just after midnight get the right time ([#109](https://github.com/samhawkins29/hotspot-fishing-map/pull/109))
 
 - **What:** Tools > Today no longer keeps last night's forecast in the list, or counts it in Go / Think twice / Stay in, for a day too long when NWS issues a forecast just after midnight. The forecast's age is right too.
 - **Why:** NWS sent Jacksonville's 12:20 am forecast on Dec 24 stamped 12:20 pm, so "Rest Of Tonight" would have stayed up until Friday morning. Found while checking the live forecast.
