@@ -43,6 +43,7 @@ import { initOffline } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
+import { initLongTrip } from './longtrip.js';
 import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initRigs } from './rigs.js';
@@ -1108,7 +1109,9 @@ const offline = initOffline({ map, getManifest: () => sat?.manifest || null, bef
 const install = initInstall({ beforeOpen: () => { closeMenus(); for (const id of Object.keys(PANELS)) togglePanel(id, false); views.close(); ramps.close(); closeTrip(); onWater?.today?.close(); } });
 // Rigs (Tools > Rigs): every rig for a fish, what to tie and how, plus the knots (js/rigs.js, docs/TRIP-PREP.md)
 const rigs = initRigs({ hotspots: () => hotspots, onTripPrep: () => openTrip(tripPrep) });
-tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, rigs, guides, offline, install];
+// Long trip (Tools > Long trip): fuel, gear and permits for the Dry Tortugas and the Bahamas (js/longtrip.js)
+const longTrip = initLongTrip({ map, onFloatPlan: () => openTrip(floatPlan), onDownload: () => offline.open() });
+tripSheets = [fishRank, tideTable, floatPlan, checklist, tripPrep, longTrip, rigs, guides, offline, install];
 function closeTrip(keep) { for (const t of tripSheets) if (t !== keep) t.close(); }
 function openTrip(sheet) {
   closeMenus();
@@ -1122,6 +1125,7 @@ $('#tm-floatplan')?.addEventListener('click', () => openTrip(floatPlan));
 $('#tm-checklist')?.addEventListener('click', () => openTrip(checklist));
 $('#tm-trip')?.addEventListener('click', () => openTrip(tripPrep));
 $('#tm-rigs')?.addEventListener('click', () => openTrip(rigs));
+$('#tm-longtrip')?.addEventListener('click', () => openTrip(longTrip));
 $('#tm-guides')?.addEventListener('click', () => openTrip(guides));
 $('#tm-offline')?.addEventListener('click', () => offline.open());
 $('#me-install')?.addEventListener('click', () => install.open());
@@ -1344,6 +1348,7 @@ initCards({
     shut('spots-sheet', () => spots.close());
     shut('tides-sheet', () => tideTable.close());
     shut('trip-sheet', () => tripPrep.close());
+    shut('longtrip-sheet', () => longTrip.close());
     shut('rigs-sheet', () => rigs.close());
     shut('guides-sheet', () => guides.close());
     shut('today-sheet', () => onWater?.today?.close());

@@ -34,8 +34,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 
 ## In progress (as of 2026-12-24)
 
-- Simpler Layers panel and updated fishing views; depth highlight and radar; hour-by-hour day plan; long trips to the Tortugas
-  and Bahamas (#117); a mission statement in Settings.
+- Simpler Layers panel and updated fishing views; depth highlight and radar; hour-by-hour day plan; a mission statement in Settings.
 - Waiting on the owner: modern chart test page (#26). #25 and #27 are older versions of fixes that mostly went live in other PRs.
 - The owner's ActiveCaptain waypoints become a built-in layer once the GPX file is uploaded.
 
