@@ -2364,6 +2364,34 @@
   "pfbc_fueling": {
    "grade": "B",
    "score": 60
+  },
+  "fsftv_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_mutton": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_snook": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_deep": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_jig": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_queen": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {

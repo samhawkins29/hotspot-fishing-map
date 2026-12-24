@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Nine Capt. Mike Genoun seminars: tips, five rigs and new lines on the fish cards ([#126](https://github.com/samhawkins29/hotspot-fishing-map/pull/126))
+
+- **What:** What Capt. Mike Genoun teaches in nine filmed seminars (wahoo, mahi, mutton, snook, grouper, queen snapper and snowy, deep live baiting, slow-pitch jigging) is in the app, credited to him. 80 tips, 46 of which pass the trust grade and can show in Trip prep. Five new rigs with drawings: big deep-diving plug for wahoo, long-leader mutton rig with a lead you unclip, slow-pitch jig in three sizes, grouper drift rig with a weak link, two-hook rig for snowies. 29 new lines on the fish cards and 8 on what to do when it's slow (14 fish have their own now, up from 11). Hot spot scores are unchanged, and size and bag limits he mentions were left out.
+- **Why:** Samuel (Dec 24) sent the videos: "read the transcript, add to the database", and "the info is what we want". Where he disagrees with the app's data, the line is not on a card; those are listed in [docs/expert-tips-research/2026-12-24-youtube.md](docs/expert-tips-research/2026-12-24-youtube.md).
+
 ## 2026-12-24
 
 ### 4:45 PM — Long trip page: how far short your boat is, in the same miles as the range you need ([#124](https://github.com/samhawkins29/hotspot-fishing-map/pull/124))

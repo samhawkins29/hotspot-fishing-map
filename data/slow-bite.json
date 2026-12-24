@@ -8,7 +8,8 @@
       {"regions": ["PAN"], "text": "A Panhandle captain leaves the dock with a plan A, B and C, and tries nearby bottom that is a little deeper or shallower.", "src": ["yamaha_red_snapper"]}
     ],
     "red_grouper": [
-      {"regions": ["SW"], "moveMin": 30, "text": "A captain here rarely stays on one spot more than 30 minutes.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle"]}
+      {"regions": ["SW"], "moveMin": 30, "text": "A captain here rarely stays on one spot more than 30 minutes.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle"]},
+      {"regions": ["KEYS", "SW"], "text": "On a busy boat, do what the others are not: a captain catches more on jigs when most people have bait down.", "src": ["fsftv_grouper"]}
     ],
     "gag": [
       {"regions": ["BIGBEND", "SW"], "text": "When the bite stops, move, but not far. Swap a tired bait for a lively one.", "src": ["fs_fall_grouper"]}
@@ -24,20 +25,33 @@
       {"regions": ["BIGBEND"], "moveMin": 15, "text": "A captain waits 10 to 15 minutes for one to show, then drops one bait to the bottom and one halfway down.", "src": ["fs_cobia_tactics"]}
     ],
     "king_mackerel": [
-      {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]}
+      {"regions": ["SE"], "text": "Move to a different water depth, not just another spot in the same depth.", "src": ["sf_kings_12"]},
+      {"regions": ["SE"], "text": "Sun up and the bite off in summer? Get baits deeper with a planer or a downrigger.", "src": ["tip:mike_genoun_yt_deep_summer_midday"]}
     ],
     "wahoo": [
       {"regions": ["NE"], "moveMin": 60, "text": "After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees.", "src": ["fs_ne_wahoo"]},
       {"regions": ["SE"], "text": "Speed up to cover more ground, or pick up and move, a captain says. Mix up the lures.", "src": ["sf_wahoo_techniques"]},
       {"regions": ["SE"], "text": "After a strike, pass over the same place from a different direction before you leave.", "src": ["fsf_wahoo_highway"]},
-      {"regions": ["SE"], "text": "If one lure color gets more than one bite, switch the others to it.", "src": ["cam_winter_wahoo"]}
+      {"regions": ["SE"], "text": "If one lure color gets more than one bite, switch the others to it.", "src": ["cam_winter_wahoo"]},
+      {"regions": ["SE", "KEYS"], "text": "Check for grass: one strand on a plug stops the bites. If it is everywhere, move, or slow-troll live blue runners.", "src": ["fsftv_wahoo"]}
     ],
     "sailfish": [
       {"regions": ["SE", "KEYS"], "text": "Be patient and stay put rather than run around. Go to a smaller circle hook when it is tough, and change tired baits.", "src": ["sf_winter_sails"]},
       {"regions": ["SE", "KEYS"], "text": "Add a bait set deeper.", "src": ["sws_sailfish_depths"]}
     ],
     "dolphinfish": [
-      {"text": "If a weed patch has no small bait under it, move on to the next one.", "src": ["fs_spring_dolphin"]}
+      {"text": "If a weed patch has no small bait under it, move on to the next one.", "src": ["fs_spring_dolphin"]},
+      {"regions": ["SE", "KEYS"], "moveMin": 20, "text": "No bite trolling past good debris? Stop, throw chunks and give it 15 to 20 minutes. The fish may be deep under it.", "src": ["tip:mike_genoun_yt_dolphin_stop_at_debris"]},
+      {"regions": ["SE", "KEYS"], "text": "They look but won't eat? Drop the leader from 40 lb to 30, then 20.", "src": ["tip:mike_genoun_yt_dolphin_picky_leader_steps"]}
+    ],
+    "mutton_snapper": [
+      {"regions": ["SE", "KEYS"], "text": "Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once.", "src": ["fsftv_mutton"]}
+    ],
+    "blackfin_tuna": [
+      {"regions": ["SE"], "text": "Gone from the edge at midday? A captain drops a jig to the bottom in 400-600 ft.", "src": ["tip:mike_genoun_yt_jig_blackfin_midday_deep"]}
+    ],
+    "common_snook": [
+      {"regions": ["SE"], "text": "Step the leader down from 60 lb to 50, 40, then 30. If the water stops moving, wait for the tide.", "src": ["fsftv_snook"]}
     ]
   },
   "general": {
@@ -52,7 +66,8 @@
     "wahoo": [
       {"regions": ["NE"], "from": "sunrise", "to": "09:00", "src": ["tip:josfc_club_wahoo_18kt_timing"]},
       {"regions": ["NE"], "from": "sunset-120", "to": "sunset", "src": ["tip:josfc_club_wahoo_18kt_timing"]},
-      {"regions": ["SE"], "from": "06:00", "to": "09:00", "src": ["tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6", "tip:gotemongreg_yt_be_out_for_the_sunrise_bite"]}
+      {"regions": ["SE"], "from": "06:00", "to": "09:00", "src": ["tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6", "tip:gotemongreg_yt_be_out_for_the_sunrise_bite"]},
+      {"regions": ["KEYS"], "from": "sunrise", "to": "10:00", "src": ["tip:mike_genoun_yt_wahoo_on_edge_before_7"]}
     ],
     "king_mackerel": [
       {"regions": ["NE", "ECF", "SE"], "months": [6, 7, 8], "from": "sunrise", "to": "10:00", "src": ["tip:mike_genoun_smoker_summer_heat"]}
@@ -128,6 +143,10 @@
     "fs_yellowtail": {"label": "Florida Sportsman", "url": "https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653", "grade": "C"},
     "fsf_beeliner": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/beeliner-or-bust/article_10d59166-af4c-581d-907d-cadfbb7ebe86.html", "grade": "C"},
     "fsf_wahoo_highway": {"label": "Florida Sport Fishing", "url": "https://www.floridasportfishing.com/offshore/wahoo-highway/article_70a5be18-8a73-5729-b1a7-ef49d9e82bc7.html", "grade": "C"},
+    "fsftv_grouper": {"label": "Florida", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "fsftv_mutton": {"label": "Florida", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "C"},
+    "fsftv_snook": {"label": "Florida", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "C"},
+    "fsftv_wahoo": {"label": "Florida", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "jolley1977": {"label": "Jolley 1977", "url": "https://core.ac.uk/download/11016907.pdf", "grade": "A"},
     "orbesen2017": {"label": "Orbesen 2017", "url": "https://www.bmis-bycatch.org/system/files/zotero_attachments/library_1/JTTI6DFM%20-%20Orbesen%20et%20al.%20-%202017%20-%20Diurnal%20patterns%20in%20Gulf%20of%20Mexico%20epipelagic%20pred.pdf", "grade": "A"},
     "pfbc_fueling": {"label": "Pennsylvania Fish and Boat Commission, on the Coast Guard Auxiliary rule", "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/safefueling.pdf", "grade": "B"},
@@ -141,11 +160,16 @@
     "tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle": {"label": "Fisher Family Adventures", "url": "https://www.youtube.com/watch?v=oTKgqoBrDOA", "grade": "B"},
     "tip:gotemongreg_yt_be_out_for_the_sunrise_bite": {"label": "Greg (GotEmOnGreg)", "url": "https://www.youtube.com/watch?v=felec-Ctz_w", "grade": "C"},
     "tip:greg_stamper_juvenile_tarpon_early": {"label": "Capt. Greg Stamper", "url": "https://www.floridasportsman.com/editorial/forecasts-southwest/402036", "grade": "C"},
-    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "C"},
+    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
     "tip:josfc_club_wahoo_18kt_timing": {"label": "Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)", "url": "https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf", "grade": "B"},
     "tip:mike_genoun_golden_tile_timing_bait": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html", "grade": "C"},
     "tip:mike_genoun_smoker_summer_heat": {"label": "Capt. Mike Genoun", "url": "https://www.floridasportfishing.com/offshore/sabotage-a-smoker/article_b6e630c2-7148-5324-8674-c26ea8ae95a8.html", "grade": "B"},
+    "tip:mike_genoun_yt_deep_summer_midday": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
+    "tip:mike_genoun_yt_dolphin_picky_leader_steps": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BMwCnTWFps8", "grade": "C"},
+    "tip:mike_genoun_yt_dolphin_stop_at_debris": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=o0z1bJHsqHQ", "grade": "C"},
+    "tip:mike_genoun_yt_jig_blackfin_midday_deep": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "A"},
     "tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
+    "tip:mike_genoun_yt_wahoo_on_edge_before_7": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "yamaha_red_snapper": {"label": "Yamaha Outboards", "url": "https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell", "grade": "B"}
   }
 }

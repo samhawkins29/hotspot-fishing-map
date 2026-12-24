@@ -58,7 +58,8 @@
         {"months": [8, 9], "regions": ["PAN"], "text": "Live bait on 6 ft or more of 100 lb leader. You have about 5 seconds to turn one before it holes up.", "src": ["tip:kevin_lanier_gag_long_heavy_leader", "tip:kevin_lanier_gag_set_fast"]},
         {"months": [1], "regions": ["PAN"], "text": "In winter a captain trolls big diving plugs 100 ft back, bumping bottom.", "src": ["tip:kevin_lanier_winter_troll_diving_plugs"]},
         {"months": [10, 11], "regions": ["PAN"], "text": "In fall, bonito strips and cut bait work. A captain says live bait isn't needed.", "src": ["tip:kevin_lanier_cut_bait_ok_fall"]},
-        {"regions": ["ECF"], "text": "Big live bait on the bottom, a captain says.", "src": ["tip:chris_cameron_bottom_bait_size"]}
+        {"regions": ["ECF"], "text": "Big live bait on the bottom, a captain says.", "src": ["tip:chris_cameron_bottom_bait_size"]},
+        {"regions": ["KEYS"], "text": "A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern.", "src": ["tip:mike_genoun_yt_grouper_bow_rod_live_pinfish"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]},
@@ -97,7 +98,9 @@
         {"regions": ["SW"], "text": "A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say.", "src": ["tip:fisher_family_adventures_yt_knocker_rig_60_lb_3_oz_7_0_circle", "tip:alex_applefield_yt_knocker_rig_4_oz_60_lb_7_0_circle"]},
         {"regions": ["SW"], "text": "In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump.", "src": ["tip:greg_stamper_red_grouper_heavy_weight", "tip:george_reel_time_yt_leave_slack_for_live_bait_on_thump_reel"]},
         {"regions": ["BIGBEND"], "text": "Frozen squid on a circle hook with a sliding sinker.", "src": ["tip:nickeegee_yt_frozen_squid_on_circle_hook_fish_finder"]},
-        {"regions": ["ECF"], "text": "Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig.", "src": ["tip:hardcore_fishing_of_daytona_yt_slider_rig_with_20_oz_lead_for_current_i"]}
+        {"regions": ["ECF"], "text": "Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig.", "src": ["tip:hardcore_fishing_of_daytona_yt_slider_rig_with_20_oz_lead_for_current_i"]},
+        {"regions": ["KEYS"], "text": "Around patch reefs, troll two big deep-diving plugs at 5 knots in 26-35 ft, along the edges and not over the top.", "src": ["tip:mike_genoun_yt_grouper_troll_plugs_patches"]},
+        {"regions": ["KEYS", "SW"], "text": "Far west, near 220 ft: a 250 g leaf-shaped glow jig in the bottom 20 ft, on 30 lb braid and 50 lb leader.", "src": ["tip:mike_genoun_yt_red_grouper_250g_leaf_jig", "tip:mike_genoun_yt_red_grouper_pulley_ridge"]}
       ],
       "bigger": [
         {"regions": ["SW"], "text": "From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft.", "src": ["tip:fisher_family_adventures_yt_reds_on_hard_bottom_60_340_ft_bigger_dee"]},
@@ -130,7 +133,15 @@
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
       ],
       "bigger": [
-        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 22.9 in on average in 45-60 ft, against 16.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]}
+        {"regions": ["KEYS"], "text": "Go deeper: divers saw fish of 22.9 in on average in 45-60 ft, against 16.1 in at 0-15 ft (to the fork, in summer).", "src": ["ncrmp"]},
+        {"regions": ["KEYS"], "text": "Use a big bait: a whole fresh butterflied yellowtail (a legal one) or rainbow runner, a captain says.", "src": ["tip:mike_genoun_yt_grouper_big_bait_black"]}
+      ],
+      "catch": [
+        {"regions": ["KEYS"], "text": "Troll two big deep-diving plugs at 5 knots along the edges of patch reefs in 26-35 ft. They sit under the ledges, not on top.", "src": ["tip:mike_genoun_yt_grouper_troll_plugs_patches"]},
+        {"regions": ["KEYS"], "text": "While you chum yellowtail, soak a live pinfish on the bottom off the bow: 6-10 oz of lead and a 9/0 circle hook.", "src": ["tip:mike_genoun_yt_grouper_bow_rod_live_pinfish"]}
+      ],
+      "why": [
+        {"regions": ["KEYS"], "text": "It keeps to a home cave or ledge, so anchor where that is allowed. A drifting bait is past it too soon, a captain says.", "src": ["tip:mike_genoun_yt_grouper_anchor_deep_wreck", "farmer_tortugas"]}
       ]
     },
     "scamp": {
@@ -150,7 +161,8 @@
         {"months": [4, 6, 7, 8, 9], "regions": ["NE", "ECF"], "text": "The shelf edge. Survey traps caught almost none inside 160 ft.", "src": ["serfs"]}
       ],
       "catch": [
-        {"months": [9, 10, 11], "regions": ["PAN"], "text": "Whole 4-6 in squid in fall. Try halfway up too, a captain says.", "src": ["tip:kevin_lanier_beeliners_scamp_squid"]}
+        {"months": [9, 10, 11], "regions": ["PAN"], "text": "Whole 4-6 in squid in fall. Try halfway up too, a captain says.", "src": ["tip:kevin_lanier_beeliners_scamp_squid"]},
+        {"regions": ["KEYS"], "text": "Mixed in with the big red grouper near 220 ft at Pulley Ridge. A captain drifts there with a 250 g glow jig.", "src": ["tip:mike_genoun_yt_red_grouper_pulley_ridge", "tip:mike_genoun_yt_red_grouper_250g_leaf_jig"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -176,6 +188,10 @@
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "catch": [
+        {"regions": ["KEYS", "SW"], "text": "Two 9/0 circle hooks on 3-4 ft branches: one near the lead, one 10 ft higher. A captain gets most of his snowies on the high one.", "src": ["fsftv_grouper"]},
+        {"regions": ["SE", "KEYS"], "text": "Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad.", "src": ["tip:mike_genoun_yt_clean_squid_plus_fresh_meat_kingfish_ove"]}
       ]
     },
     "yellowedge_grouper": {
@@ -187,6 +203,9 @@
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
+      ],
+      "catch": [
+        {"regions": ["KEYS", "SW"], "text": "The same drops and the same two-hook rig as snowy grouper, a captain says. They come up mixed together.", "src": ["fsftv_grouper"]}
       ]
     },
     "goliath_grouper": {
@@ -355,7 +374,8 @@
         {"text": "A Virgin Islands spawning site was 83-84°F. No cold limit is known.", "src": ["heidmann2024"]}
       ],
       "look": [
-        {"text": "Reef edges, sand beside reef, and points on the outer reef.", "src": ["gcoos_mutton"]}
+        {"text": "Reef edges, sand beside reef, and points on the outer reef.", "src": ["gcoos_mutton"]},
+        {"regions": ["SE", "KEYS"], "text": "The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks.", "src": ["tip:mike_genoun_yt_mutton_sand_away_from_wreck"]}
       ],
       "year": [
         {"months": [5, 6, 7], "regions": ["SE", "KEYS"], "text": "Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first.", "src": ["gcoos_mutton"]},
@@ -364,7 +384,9 @@
         {"months": [5, 6, 7, 8, 9, 10, 11], "regions": ["SE"], "text": "Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft.", "src": ["ncrmp"]}
       ],
       "catch": [
-        {"regions": ["KEYS"], "text": "A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef.", "src": ["tip:joel_brandenburg_mutton_long_leader", "tip:boat_daddy_yt_anchor_up_current_50_ft_off_the_reef"]}
+        {"regions": ["KEYS"], "text": "A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef.", "src": ["tip:joel_brandenburg_mutton_long_leader", "tip:boat_daddy_yt_anchor_up_current_50_ft_off_the_reef"]},
+        {"regions": ["SE", "KEYS"], "text": "Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom.", "src": ["tip:mike_genoun_yt_mutton_long_leader_removable_lead", "tip:mike_genoun_yt_mutton_drift_grouper_anchor", "fsftv_mutton"]},
+        {"regions": ["KEYS"], "text": "Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo.", "src": ["tip:mike_genoun_yt_mutton_patch_reef_rough_day"]}
       ],
       "release": [
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
@@ -674,6 +696,9 @@
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
+      ],
+      "catch": [
+        {"regions": ["SE"], "text": "A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon.", "src": ["tip:mike_genoun_yt_jig_gray_tile_375_425", "fsftv_jig"]}
       ]
     },
     "silk_snapper": {
@@ -702,7 +727,8 @@
         {"text": "From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device.", "src": ["fwc_barotrauma"]}
       ],
       "catch": [
-        {"regions": ["SE"], "text": "Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft.", "src": ["tip:nick_spot_on_yt_try_1_000_ft_canyons_for_barrelfish_quee"]}
+        {"regions": ["SE"], "text": "Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft.", "src": ["tip:nick_spot_on_yt_try_1_000_ft_canyons_for_barrelfish_quee"]},
+        {"regions": ["KEYS"], "text": "Fish 50-80 ft above the bottom, a captain says: they sit higher than snowy grouper. A slim strip or one squid suits their small mouth.", "src": ["fsftv_queen"]}
       ]
     },
     "blackfin_snapper": {
@@ -1029,7 +1055,8 @@
       "look": [
         {"text": "Steep bottom. The named wahoo habitats off Florida are the Point off Jupiter, the Islamorada and Marathon humps, and the Wall off the Keys.", "src": ["safmc_dw_hapc"], "regions": ["SE", "KEYS"]},
         {"text": "Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide.", "src": ["sepulveda2011"]},
-        {"text": "A Jacksonville club looks for color changes and weed lines near the Ledge.", "src": ["tip:josfc_club_wahoo_ledge_depth_temp"], "regions": ["NE"]}
+        {"text": "A Jacksonville club looks for color changes and weed lines near the Ledge.", "src": ["tip:josfc_club_wahoo_ledge_depth_temp"], "regions": ["NE"]},
+        {"regions": ["SE", "KEYS"], "text": "A captain works one line along the edge, wreck to wreck: about 130-150 ft deep off Broward, 180-190 ft off the Keys.", "src": ["tip:mike_genoun_yt_wahoo_key_depth_by_area", "tip:mike_genoun_yt_wahoo_loose_s_connect_wrecks"]}
       ],
       "year": [
         {"months": [12, 1, 2], "regions": ["NE"], "text": "The heart of the winter season at the Ledge, by two Jacksonville captains.", "src": ["tip:tim_altman_wahoo_season", "tip:jimmy_laidler_winter_wahoo_tuna"]},
@@ -1050,12 +1077,14 @@
         {"regions": ["SE"], "text": "High-speed troll at 14 to 15 knots, faster when it is calm. When one hits, keep the boat moving.", "src": ["tip:mike_genoun_yt_high_speed_troll_14_15_kt_faster_when_ca", "tip:mike_genoun_yt_on_a_strike_don_t_touch_the_throttle"]},
         {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "Small live bonito with no weight over a wreck in 90-300 ft, or troll at 6 knots.", "src": ["tip:joel_brandenburg_wahoo_live_bonita_and_troll"]},
         {"months": [5], "regions": ["PAN"], "text": "High-speed troll at 14 to 18 mph with large, heavy baits in May.", "src": ["tip:kevin_lanier_wahoo_high_speed"]},
-        {"months": [9, 10], "regions": ["SW"], "text": "Slow-troll live baits as slowly as you can.", "src": ["tip:ray_markham_slow_troll_live"]}
+        {"months": [9, 10], "regions": ["SW"], "text": "Slow-troll live baits as slowly as you can.", "src": ["tip:ray_markham_slow_troll_live"]},
+        {"regions": ["SE", "KEYS"], "text": "A captain's best way: four big deep-diving plugs at about 10 mph, 180 to 330 ft back, with the deepest one closest to the boat.", "src": ["fsftv_wahoo"]}
       ],
       "when": [
         {"regions": ["NE"], "text": "First light to about 9 a.m., late afternoon to sunset, and an afternoon tide change.", "src": ["tip:josfc_club_wahoo_18kt_timing"]},
         {"regions": ["SE"], "text": "About 6 to 9 a.m. Have lures out before the sun is up. Late afternoon is next best.", "src": ["tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6", "tip:gotemongreg_yt_be_out_for_the_sunrise_bite"]},
-        {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "Early or late in the day.", "src": ["tip:joel_brandenburg_wahoo_live_bonita_and_troll"]}
+        {"months": [11, 12, 1, 2], "regions": ["KEYS"], "text": "Early or late in the day.", "src": ["tip:joel_brandenburg_wahoo_live_bonita_and_troll"]},
+        {"regions": ["KEYS"], "text": "Be on the edge before 7 a.m. A captain finds the best of it is over by 9 or 10.", "src": ["tip:mike_genoun_yt_wahoo_on_edge_before_7"]}
       ],
       "bigger": [
         {"months": [3], "regions": ["NE"], "text": "The biggest tend to come around the March full moon.", "src": ["tip:tim_altman_wahoo_season"]}
@@ -1102,7 +1131,8 @@
         {"months": [6], "regions": ["PAN"], "text": "Live pinfish or cigar minnow on 8 in of wire and a 6/0 hook, out behind the boat with no weight.", "src": ["tip:kevin_lanier_kings_flatline_wire"]},
         {"months": [9, 10, 11], "regions": ["SW"], "text": "Work crab trap lines and reefs at about 1.5 mph with a live blue runner, ladyfish or threadfin.", "src": ["tip:hog_squad_fishing_yt_bump_troll_live_bait_around_1_5_mph", "tip:hog_squad_fishing_yt_troll_crab_trap_lines_and_reefs_at_1_5_2", "tip:hog_squad_fishing_yt_blue_runners_or_ladyfish_are_top_king_ba"]},
         {"months": [6, 7, 8], "regions": ["SE"], "text": "Fish live goggle eyes under a kite, or let sardines drift back with no weight.", "src": ["tip:carl_torsen_yt_summer_kings_eat_goggle_eyes_off_the_kit"]},
-        {"months": [11, 12], "regions": ["KEYS"], "text": "Slow-troll live ballyhoo or pilchards along the reef line, where birds are working and bait is jumping.", "src": ["tip:jamie_connell_reefline_birds_slow_troll"]}
+        {"months": [11, 12], "regions": ["KEYS"], "text": "Slow-troll live ballyhoo or pilchards along the reef line, where birds are working and bait is jumping.", "src": ["tip:jamie_connell_reefline_birds_slow_troll"]},
+        {"months": [6, 7, 8, 9], "regions": ["SE"], "text": "Once the sun is up, go deep. Live baits on two downriggers at 2-3 knots, or ballyhoo behind two planers, one shallow and one deep.", "src": ["tip:mike_genoun_yt_deep_summer_midday", "tip:mike_genoun_yt_deep_downrigger_live", "tip:mike_genoun_yt_deep_two_planers"]}
       ],
       "when": [
         {"months": [6, 7, 8], "regions": ["NE", "ECF", "SE"], "text": "In summer heat the bite fades by about 10 a.m. and comes back late in the afternoon.", "src": ["tip:mike_genoun_smoker_summer_heat"]}
@@ -1130,7 +1160,8 @@
       "look": [
         {"text": "Clear blue water, with weed lines on it.", "src": ["farrell2014"]},
         {"text": "A captain runs offshore and looks for birds.", "src": ["tip:josh_jorgensen_dolphinfish_birds_mahi"]},
-        {"text": "Any floating debris is worth a cast, one Keys crew says.", "src": ["tip:bud_n_marys_marina_yt_fish_any_floating_debris"]}
+        {"text": "Any floating debris is worth a cast, one Keys crew says.", "src": ["tip:bud_n_marys_marina_yt_fish_any_floating_debris"]},
+        {"regions": ["SE", "KEYS"], "text": "One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says.", "src": ["tip:mike_genoun_yt_dolphin_small_birds_small_fish"]}
       ],
       "year": [
         {"months": [3, 4, 5], "regions": ["NE"], "text": "The spring run. A few show in 400 ft and beyond in late March, and the main push comes in late April and May.", "src": ["tip:josfc_robert_vermillion_spring_dolphin_400ft", "tip:jimmy_laidler_spring_mahi_run"]},
@@ -1152,10 +1183,12 @@
         {"months": [9, 10], "regions": ["ECF"], "text": "Small lures with small ballyhoo along weed lines in 250-300 ft.", "src": ["tip:chris_cameron_fall_mahi_weeds"]},
         {"months": [2, 3, 4], "regions": ["SE"], "text": "Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon.", "src": ["tip:wpbfc_bouncer_smith_dolphin_birds_leader"]},
         {"regions": ["KEYS"], "text": "Troll to find them by birds and weeds, then throw live pinfish or pilchards.", "src": ["tip:mike_genoun_yt_troll_to_find_then_live_bait_and_poppers"]},
-        {"regions": ["NE"], "text": "Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish.", "src": ["tip:lacovara_slow_for_dolphin"]}
+        {"regions": ["NE"], "text": "Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish.", "src": ["tip:lacovara_slow_for_dolphin"]},
+        {"regions": ["SE", "KEYS"], "text": "Four rods ready to pitch: a few chunks to hold the school, then a whole squid, one rod at a time.", "src": ["tip:mike_genoun_yt_dolphin_pitch_rotation"]}
       ],
       "bigger": [
-        {"regions": ["SE", "KEYS"], "text": "Big lures, such as a bonito imitation, pick out bigger fish.", "src": ["tip:mike_genoun_yt_naked_skipping_ballyhoo_in_keys_skirted"]}
+        {"regions": ["SE", "KEYS"], "text": "Big lures, such as a bonito imitation, pick out bigger fish.", "src": ["tip:mike_genoun_yt_naked_skipping_ballyhoo_in_keys_skirted"]},
+        {"regions": ["SE", "KEYS"], "text": "Leave the schoolies. A captain looks for a few low frigatebirds and pulls just two rods with whole big squid or ballyhoo.", "src": ["tip:mike_genoun_yt_dolphin_big_leave_schoolies"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1428,10 +1461,12 @@
       "catch": [
         {"months": [3, 4, 5, 6], "regions": ["ECF", "SE"], "text": "Chum with live pilchards over structure in 90-400 ft. 30 lb fluorocarbon, small strong hook.", "src": ["tip:tim_lewis_blackfin_live_chum"]},
         {"months": [9], "regions": ["KEYS"], "text": "Little squid baits in about 400 ft and deeper in September.", "src": ["tip:jamie_connell_blackfin_deep_squid"]},
-        {"months": [6], "regions": ["ECF"], "text": "A 300 g slow-pitch jig on 30 lb braid hooked one 80-100 ft down.", "src": ["tip:johnnyjigstv_yt_slow_pitch_setup_with_30_lb_braid_300_g"]}
+        {"months": [6], "regions": ["ECF"], "text": "A 300 g slow-pitch jig on 30 lb braid hooked one 80-100 ft down.", "src": ["tip:johnnyjigstv_yt_slow_pitch_setup_with_30_lb_braid_300_g"]},
+        {"regions": ["SE"], "text": "At midday drop a slow-pitch jig to the bottom in 400-600 ft and work it up 100-200 ft. Expect bites as it falls.", "src": ["tip:mike_genoun_yt_jig_blackfin_midday_deep", "tip:mike_genoun_yt_jig_blackfin_whole_column"]}
       ],
       "when": [
-        {"months": [12], "regions": ["KEYS"], "text": "Sunrise and sunset on the humps.", "src": ["tip:joel_brandenburg_december_blackfin_humps_floaters"]}
+        {"months": [12], "regions": ["KEYS"], "text": "Sunrise and sunset on the humps.", "src": ["tip:joel_brandenburg_december_blackfin_humps_floaters"]},
+        {"regions": ["SE"], "text": "Low light on the edge. In bright midday sun a captain finds them deep, on tiny squid near the bottom.", "src": ["tip:mike_genoun_yt_jig_blackfin_midday_deep"]}
       ],
       "release": [
         {"text": "Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook.", "src": ["fwc_handling"]}
@@ -1962,7 +1997,8 @@
       ],
       "look": [
         {"text": "Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water.", "src": ["fwc_tampa_guide"]},
-        {"text": "A captain fishes creek mouths at first light and on the outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]}
+        {"text": "A captain fishes creek mouths at first light and on the outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]},
+        {"months": [5, 6, 7, 8, 9], "regions": ["SE"], "text": "Along the beach they cruise the trough a few feet from the sand. Walk and look before you cast.", "src": ["tip:mike_genoun_yt_snook_beach_trough"]}
       ],
       "year": [
         {"months": [9, 10, 11], "regions": ["SW"], "text": "A captain says big ones work the mullet run.", "src": ["tip:garrett_drogue_fall_mullet_run_snook_reds"]},
@@ -1976,11 +2012,14 @@
         {"months": [8], "regions": ["SE"], "text": "Live sardines at the inlet on strong moving tides, in or out, a forum report says.", "src": ["tip:td_boodreaux_stuart_inlet_sardines"]},
         {"months": [6], "regions": ["SW"], "text": "A live threadfin on a 4/0 circle hook around nearshore reefs.", "src": ["tip:greg_stamper_reef_snook_sabiki_threadfin"]},
         {"months": [8], "regions": ["SW"], "text": "At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth.", "src": ["tip:ray_markham_night_snook_lights"]},
-        {"months": [9, 10], "regions": ["BIGBEND"], "text": "Topwater at creek mouths, at first light and on the high outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]}
+        {"months": [9, 10], "regions": ["BIGBEND"], "text": "Topwater at creek mouths, at first light and on the high outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]},
+        {"regions": ["SE"], "text": "Inlets in summer: live bait on the bottom while the water moves, on a sliding 2-4 oz sinker and a 5/0 circle hook.", "src": ["tip:mike_genoun_yt_snook_inlets_moving_water", "fsftv_snook"]},
+        {"regions": ["SE"], "text": "Bridges at night: cast a 1-2 oz bucktail up-current and reel just faster than the water. White in clear water, chartreuse or red in dark.", "src": ["tip:mike_genoun_yt_snook_flarehawk_with_current"]}
       ],
       "when": [
         {"months": [8], "regions": ["SE"], "text": "Strong moving tides, in or out.", "src": ["tip:td_boodreaux_stuart_inlet_sardines"]},
-        {"months": [9, 10], "regions": ["BIGBEND"], "text": "First light, and the high outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]}
+        {"months": [9, 10], "regions": ["BIGBEND"], "text": "First light, and the high outgoing tide.", "src": ["tip:william_toney_snook_creek_mouths"]},
+        {"regions": ["SE"], "text": "Bridges: about 2 to 5 a.m., when boats are few. Spillways: only while the gates are open, a captain says.", "src": ["fsftv_snook"]}
       ],
       "bigger": [
         {"months": [6], "regions": ["SW"], "text": "Nearshore reefs held fish of 30-40 in in June.", "src": ["tip:greg_stamper_reef_snook_sabiki_threadfin"]}
@@ -2696,6 +2735,12 @@
     "fs_sail_circle": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/features_0811_trolling_circle_hooks_for_sailfish/401793", "grade": "C"},
     "fs_sail_north": {"label": "Florida", "url": "https://www.floridasportsman.com/editorial/sailfish-north/399804", "grade": "C"},
     "fs_se_marlin": {"label": "Florida", "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798", "grade": "C"},
+    "fsftv_grouper": {"label": "Florida", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "fsftv_jig": {"label": "Florida", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "C"},
+    "fsftv_mutton": {"label": "Florida", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "C"},
+    "fsftv_queen": {"label": "Florida", "url": "https://www.youtube.com/watch?v=-TtdYQ6OZpE", "grade": "C"},
+    "fsftv_snook": {"label": "Florida", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "C"},
+    "fsftv_wahoo": {"label": "Florida", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "fwc_barotrauma": {"label": "FWC", "url": "https://myfwc.com/fishing/saltwater/outreach/barotrauma/", "grade": "A"},
     "fwc_bocagrande": {"label": "FWC", "url": "https://archive.myfwc.com/archive/Research/Saltwater/2002-2004-report-updated.pdf", "grade": "A"},
     "fwc_brf": {"label": "FWC", "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/banded-rudderfish", "grade": "A"},
@@ -2951,7 +2996,7 @@
     "tip:haddad_no_pop_stomach": {"label": "Nick Haddad", "url": "https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/", "grade": "C"},
     "tip:haddad_weight_ratio": {"label": "Nick Haddad", "url": "https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/", "grade": "C"},
     "tip:hardcore_fishing_of_daytona_yt_cuda_tubes_trolled_over_wrecks_pink_in_j": {"label": "Hardcore Fishing of Daytona", "url": "https://www.youtube.com/watch?v=Eg4sA3FfJoU", "grade": "C"},
-    "tip:hardcore_fishing_of_daytona_yt_slider_rig_with_20_oz_lead_for_current_i": {"label": "Hardcore Fishing of Daytona", "url": "https://www.youtube.com/watch?v=h-85bWy8hj0", "grade": "C"},
+    "tip:hardcore_fishing_of_daytona_yt_slider_rig_with_20_oz_lead_for_current_i": {"label": "Hardcore Fishing of Daytona", "url": "https://www.youtube.com/watch?v=h-85bWy8hj0", "grade": "B"},
     "tip:hog_squad_fishing_yt_blue_runners_or_ladyfish_are_top_king_ba": {"label": "Hog Squad Fishing", "url": "https://www.youtube.com/watch?v=8i6DfxvYQX8", "grade": "C"},
     "tip:hog_squad_fishing_yt_bump_troll_live_bait_around_1_5_mph": {"label": "Hog Squad Fishing", "url": "https://www.youtube.com/watch?v=8i6DfxvYQX8", "grade": "C"},
     "tip:hog_squad_fishing_yt_troll_crab_trap_lines_and_reefs_at_1_5_2": {"label": "Hog Squad Fishing", "url": "https://www.youtube.com/watch?v=8i6DfxvYQX8", "grade": "C"},
@@ -2979,11 +3024,11 @@
     "tip:joel_brandenburg_december_blackfin_humps_floaters": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "A"},
     "tip:joel_brandenburg_december_yellowtail_depth": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "A"},
     "tip:joel_brandenburg_deep_drop_tilefish_queen": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/", "grade": "B"},
-    "tip:joel_brandenburg_mutton_cool_shallow": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/?p=84856", "grade": "C"},
+    "tip:joel_brandenburg_mutton_cool_shallow": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/?p=84856", "grade": "B"},
     "tip:joel_brandenburg_mutton_long_leader": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/?p=84856", "grade": "C"},
     "tip:joel_brandenburg_sailfish_kite_or_bump": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
-    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "C"},
-    "tip:joel_brandenburg_wahoo_live_bonita_and_troll": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
+    "tip:joel_brandenburg_spanish_cero_gulf_hardbottom": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "B"},
+    "tip:joel_brandenburg_wahoo_live_bonita_and_troll": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/", "grade": "A"},
     "tip:joel_brandenburg_winter_mangrove_backcountry": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/", "grade": "C"},
     "tip:joel_brandenburg_yellowtail_flatline_current_speed": {"label": "Capt. Joel Brandenburg", "url": "https://keysweekly.com/42/captain-joels-fishin-holes-in-the-keys-flatlining-isnt-a-bad-thing/", "grade": "C"},
     "tip:john_ellis_big_mangroves": {"label": "Capt. John Ellis", "url": "https://floridasportfishing.com/ponce-inlet-snapper", "grade": "B"},
@@ -3029,18 +3074,44 @@
     "tip:mike_genoun_yt_12_15_ft_of_30_50_lb_fluoro_float_egg_si": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kGk1aOIFIck", "grade": "B"},
     "tip:mike_genoun_yt_aj_rig_60_lb_braid_100_lb_fluoro_9_0_cir": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
     "tip:mike_genoun_yt_big_spring_ajs_on_wrecks_200_ft_drift_do": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qjil9X_Y3Y4", "grade": "C"},
+    "tip:mike_genoun_yt_clean_squid_plus_fresh_meat_kingfish_ove": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "C"},
+    "tip:mike_genoun_yt_deep_downrigger_live": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
+    "tip:mike_genoun_yt_deep_summer_midday": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "B"},
+    "tip:mike_genoun_yt_deep_two_planers": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc", "grade": "C"},
+    "tip:mike_genoun_yt_dolphin_big_leave_schoolies": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BMwCnTWFps8", "grade": "C"},
+    "tip:mike_genoun_yt_dolphin_pitch_rotation": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BMwCnTWFps8", "grade": "C"},
+    "tip:mike_genoun_yt_dolphin_small_birds_small_fish": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BMwCnTWFps8", "grade": "C"},
     "tip:mike_genoun_yt_for_big_kings_add_only_6_8_in_of_wire": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kGk1aOIFIck", "grade": "B"},
+    "tip:mike_genoun_yt_grouper_anchor_deep_wreck": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "tip:mike_genoun_yt_grouper_big_bait_black": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "tip:mike_genoun_yt_grouper_bow_rod_live_pinfish": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "B"},
+    "tip:mike_genoun_yt_grouper_troll_plugs_patches": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "A"},
     "tip:mike_genoun_yt_high_speed_troll_14_15_kt_faster_when_ca": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "B"},
+    "tip:mike_genoun_yt_jig_blackfin_midday_deep": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "A"},
+    "tip:mike_genoun_yt_jig_blackfin_whole_column": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "C"},
+    "tip:mike_genoun_yt_jig_gray_tile_375_425": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=qDA-94qRBGA", "grade": "C"},
     "tip:mike_genoun_yt_kite_the_edge_in_100_200_ft_of_clean_blu": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kGk1aOIFIck", "grade": "B"},
     "tip:mike_genoun_yt_lures_in_the_water_before_sunrise_best_6": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
     "tip:mike_genoun_yt_marathon_dolphin_season_late_apr_oct": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kfEKvLN1ViA", "grade": "C"},
+    "tip:mike_genoun_yt_mutton_drift_grouper_anchor": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "B"},
+    "tip:mike_genoun_yt_mutton_long_leader_removable_lead": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "C"},
+    "tip:mike_genoun_yt_mutton_patch_reef_rough_day": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "B"},
+    "tip:mike_genoun_yt_mutton_sand_away_from_wreck": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs", "grade": "C"},
     "tip:mike_genoun_yt_naked_skipping_ballyhoo_in_keys_skirted": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3D7aRHzAkvU", "grade": "C"},
     "tip:mike_genoun_yt_on_a_strike_don_t_touch_the_throttle": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "B"},
     "tip:mike_genoun_yt_peak_dolphin_season_may_july": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3D7aRHzAkvU", "grade": "C"},
     "tip:mike_genoun_yt_peak_in_fall_winter_74_80_f_water": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=hO7BpVHZ7cA", "grade": "C"},
     "tip:mike_genoun_yt_queens_500_1_500_ft_keys_bahamas_not_se": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "A"},
+    "tip:mike_genoun_yt_red_grouper_250g_leaf_jig": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "C"},
+    "tip:mike_genoun_yt_red_grouper_pulley_ridge": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg", "grade": "B"},
+    "tip:mike_genoun_yt_snook_beach_trough": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "B"},
+    "tip:mike_genoun_yt_snook_flarehawk_with_current": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "C"},
+    "tip:mike_genoun_yt_snook_inlets_moving_water": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA", "grade": "B"},
     "tip:mike_genoun_yt_snowy_grouper_500_800_ft_over_low_relief": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=DK0SKqZwKRo", "grade": "C"},
     "tip:mike_genoun_yt_troll_to_find_then_live_bait_and_poppers": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=kfEKvLN1ViA", "grade": "C"},
+    "tip:mike_genoun_yt_wahoo_key_depth_by_area": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "B"},
+    "tip:mike_genoun_yt_wahoo_loose_s_connect_wrecks": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "B"},
+    "tip:mike_genoun_yt_wahoo_on_edge_before_7": {"label": "Capt. Mike Genoun", "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc", "grade": "C"},
     "tip:nefma_club_spring_breaks_weedlines": {"label": "Club column, Northeast Florida Marlin Association (NEFMA)", "url": "https://coastalanglermag.com/?p=120073", "grade": "B"},
     "tip:nefma_scott_stanley_wahoo_slow_vs_fast": {"label": "Scott Stanley, Northeast Florida Marlin Association (NEFMA)", "url": "https://coastalanglermag.com/?p=141865", "grade": "B"},
     "tip:nick_spot_on_yt_try_1_000_ft_canyons_for_barrelfish_quee": {"label": "Nick (Spot On)", "url": "https://www.youtube.com/watch?v=wOpeoz6uttI", "grade": "B"},
@@ -3105,7 +3176,7 @@
     "tip:williams_sword_pensacola_spots": {"label": "Capt. Jeremy Williams", "url": "https://www.floridasportsman.com/editorial/regions_ph_050258/401594", "grade": "B"},
     "tip:willy_le_cobia_baits": {"label": "Capt. Willy Le", "url": "https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html", "grade": "B"},
     "tip:willy_le_cobia_bucktail_fast": {"label": "Capt. Willy Le", "url": "https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html", "grade": "C"},
-    "tip:wpbfc_bouncer_smith_dolphin_birds_leader": {"label": "Capt. Bouncer Smith, West Palm Beach Fishing Club", "url": "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf", "grade": "B"},
+    "tip:wpbfc_bouncer_smith_dolphin_birds_leader": {"label": "Capt. Bouncer Smith, West Palm Beach Fishing Club", "url": "http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf", "grade": "A"},
     "tpwd_gafftop": {"label": "Texas Parks and Wildlife", "url": "https://tpwd.texas.gov/huntwild/wild/species/gafftop", "grade": "B"},
     "trejo2021": {"label": "Trejo-Martinez 2021", "url": "https://doi.org/10.1002/mcf2.10142", "grade": "A"},
     "usgs_groupers_edge": {"label": "USGS", "url": "https://pubs.usgs.gov/publication/70034342", "grade": "B"},

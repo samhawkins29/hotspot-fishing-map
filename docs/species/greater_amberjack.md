@@ -77,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- Tip, SE: Lock drag and hold on for the first 30 seconds. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
