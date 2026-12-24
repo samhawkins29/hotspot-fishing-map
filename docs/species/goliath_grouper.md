@@ -77,6 +77,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Tip: Goliath trips are catch and release. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-caught-a-monster-grouper-that-weighed-more-than-the-boat/) C)
 
 ## Checks

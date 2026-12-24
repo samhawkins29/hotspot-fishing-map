@@ -66,11 +66,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- SE, KEYS, SW: Whole squid on flat mud in 700-1,000 ft or more, away from rocks. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) B; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 - **Source not rated yet:** Soft mud bottom at about 500-600 ft (400-700 ft). Squid or fish strips on two 9/0 hooks; feel the lead stick in mud. Deep fish come up with barotrauma: descending device ready. ([Florida Sportsman: Targeting golden tilefish](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888))
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- SE, KEYS, SW: Middle of the day: a captain finds the best bite from 10 a.m. to 4 p.m. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/gold-digger/article_01b3e50e-3558-5df2-862f-7cae97064e73.html) C)
 
 ### Bigger fish
 

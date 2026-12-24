@@ -692,7 +692,7 @@ export async function initInshore(map, opts) {
     let h = '';
     if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     if (tech.length && !cold) h += `<p><strong>How people catch them:</strong> ${esc(tech[0].text)}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
-    if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    if (raw.release_tip && !guide?.fish[raw.id]?.release) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     return h;
   }
 

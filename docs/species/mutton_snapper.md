@@ -65,7 +65,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
-- Tip, KEYS: Long leader between sinker and hook for mutton. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 
 ### Bait and lures
 
@@ -73,7 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Tip, KEYS: Anchor up-current ~50 ft off the reef. ([Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
+- KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
 - **Source not rated yet:** Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
 
 ### Best light, tide and moon
@@ -86,7 +85,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 
 ## Checks
 

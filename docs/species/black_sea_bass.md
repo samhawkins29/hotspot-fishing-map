@@ -9,6 +9,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- A reef fish: grown ones live around hard bottom, reefs and wrecks, not open sand. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+- Our southern fish stay all year. They don't make the long winter move the northern ones do. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+- NE: Hard bottom inside 100 ft is the heart of it: 81% of survey traps in 60-80 ft caught them, 3% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Numbers thin out south of St. Augustine: 29% of survey traps in 60-80 ft caught them, against 81% farther north. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- SE: Some move down to south Florida in cold winters. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
 - Live bottom, ledges and wrecks on the inner and middle shelf. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as rock piles, artificial reef modules, ledges and hard bottom; spots near mapped structure score higher. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A; [South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
 
@@ -18,6 +23,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Water temperature
 
+- Colder bottom water, better bite: in a Carolinas to Florida trap study, how readily they went in the trap fell by about four fifths from the coldest to the warmest water. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
 - A captain finds the best bite off northeast Florida with water around 60°F. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B)
 - The southern stock does better in cooler years. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
 - Mixed evidence: survey traps off east Florida caught them most in the warmest, shallowest water. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
@@ -32,9 +38,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Mar. NE: A captain's best season. Most of their spots are in 65-90 ft. ([Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) B; [Rick Ryals](https://www.floridasportsman.com/editorial/black-sea-bass-fishing/538977) A)
 - Apr-Sep. NE, ECF: Shallow reefs hold most: 53% of trap sets inside 70 ft caught them, 20% at 90-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Oct. SW: A captain finds them in 10-20 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Jan-May. NE, ECF: They gather to spawn from about January to May. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A; [SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+- all year. NE, ECF: Fewer than there used to be: 26% of survey traps caught them in 2016-17, 13% in 2021-22. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [Vecchio 2025](https://doi.org/10.3390/fishes10020053) A)
 - Tip, Mar-Apr. NE: Spring bottom: beeliners and triggers; sea bass under the red snapper. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) C)
 - Tip, Mar. NE: Sheepshead can fire up in March, whiting are in the surf, pompano may show late in the month and flounder start their spring run. Closer in, the eastern end of the party grounds was best for snapper and sea bass. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- **Still missing:** NE Oct-Nov; ECF Oct-Mar; SW Nov-Sep; BIGBEND all year; PAN all year.
+- **Still missing:** SW Nov-Sep; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -46,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Whatever is around, mostly crabs, shrimp, worms, small fish and clams. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B; [Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; [Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A; Our 2016 A)
 - Whatever is there: crabs, shrimp, worms, small fish and clams. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+- They also pick food off the growth on the reef. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
 
 ### Stays put or follows
 
@@ -56,6 +65,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Hard bottom on the shallower part of the shelf. ([Vecchio 2025](https://doi.org/10.3390/fishes10020053) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- NE: Survey traps did best off Nassau and Duval in 60-75 ft, and off Matanzas around 90 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Survey traps did best between New Smyrna and Cape Canaveral around 65 ft, and off Fort Pierce around 80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- Spawning males turn bright blue with a hump on the head. ([NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
 
 ## How to catch it
 
@@ -70,25 +82,34 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Drop squid, shrimp or cut bait to the bottom, or a jig tipped with squid. Light to medium tackle is enough. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
+- Dec-Feb. NE: A Jacksonville captain did well about 11 miles out on squid and frozen sardines. ([Capt 2017](https://www.cyberangler.com/fishing-reports/florida/jacksonville/bottom-bite-snappe-grouper-35220.htm) C)
+- NE: Another uses pinfish, live or cut in chunks, and one bait can catch several. ([Capt 2016](https://fishingbooker.com/reports/view/6400) C)
+- Dec-Mar: In winter they are extra aggressive and may follow or hold the lead all the way up. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
 - **Source not rated yet:** Two-hook rig with cut squid over rock piles, reefs and hard bottom. Small fish crowd the bait: move if you only catch shorts. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Daytime. They feed mostly in daylight. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B)
+- Tagged fish off the mid-Atlantic coast rose off the bottom by day and stayed tight to it at night. ([Secor 2021](https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf) B)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Go deeper. The average trapped fish was 0.4 lb in 60-80 ft, 0.6 lb in 80-100 ft and 0.7 lb in 100-120 ft. You catch fewer, but bigger. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Past 80 ft helps a little: 0.7 lb on average in 80-100 ft against 0.5 lb in 60-80 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- The biggest are mostly males. They start as females and change at about 8 to 13 inches. ([SC DNR](https://www.dnr.sc.gov/marine/species/blackseabass.html) B; [NOAA](https://www.fisheries.noaa.gov/species/black-sea-bass) B)
+- PAN: Florida's record, 5 lb 1 oz, came from near Panama City. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/sea-bass/black-sea-bass/) A)
 
 ### Letting it go
 
-- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: Rig the descender before you drop in 50 ft or deeper. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
 
 ## Checks
 
 ### Studies from elsewhere
 
-- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+- [Secor 2021](https://tethys.pnnl.gov/sites/default/files/publications/Secor_etal_2021.pdf) B, from elsewhere in the US Atlantic, used for guide when: matches ours on depth ft yes (Two sites, 85 and 98 ft on average. Ours are caught most inside 100 ft.); bottom yes (The same kind of low structure.). Stock: Same species, but the northern stock, which migrates. Ours stays put.
 
 ### Size, bag and season rules
 

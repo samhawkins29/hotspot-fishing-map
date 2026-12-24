@@ -56,7 +56,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
-- Tip, Aug. NE: Spadefish: small hook, shrimp or squid, light spinning. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
 
 ### Bait and lures
 
@@ -64,7 +63,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- **Gap:** no source graded C or better yet.
+- Aug. NE: A small hook with shrimp or squid on light spinning tackle. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) C)
 
 ### Best light, tide and moon
 

@@ -239,7 +239,7 @@ export async function initHotspots(map, opts = {}) {
     else if (forage.length) h += `<p><strong>Feeding on now:</strong> ${esc([...new Set(forage)].join(', '))}.</p>`;
     // the graded guide line replaces the older unrated one
     if (tech.length && !cold && !catchLines(guide, sp.id, region, month).length) h += `<p><strong>How people catch them:</strong> ${esc(clean(tech[0].text))}${tech[0].confidence ? ` <span class="hs-conf">(${esc(tech[0].confidence)} confidence)</span>` : ''}</p>`;
-    if (raw.release_tip) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
+    if (raw.release_tip && !guide?.fish[sp.id]?.release) h += `<p><strong>Releasing:</strong> ${esc(raw.release_tip)}</p>`;
     if (raw.caveats) h += `<p class="hs-small">${esc(raw.caveats)}</p>`;
     if (FISH_GUIDES[sp.id]) h += `<p><button type="button" class="gd-link" data-fish-guide="${FISH_GUIDES[sp.id]}">Full ${esc(sp.common.toLowerCase())} guide ›</button></p>`;
     return h;

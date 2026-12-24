@@ -238,6 +238,36 @@
    }
   },
   {
+   "source": "secor2021",
+   "fish": "black_sea_bass",
+   "florida": [
+    "NE",
+    "ECF"
+   ],
+   "stock": "Same species, but the northern stock, which migrates. Ours stays put",
+   "conditions": {
+    "depth_ft": {
+     "there": [
+      85,
+      98
+     ],
+     "here": [
+      45,
+      160
+     ],
+     "here_src": "serfs",
+     "how": "Two sites, 85 and 98 ft on average. Ours are caught most inside 100 ft."
+    },
+    "bottom": {
+     "there": "A sunken freighter and a low artificial reef",
+     "here": "Wrecks, artificial reefs and low hard bottom",
+     "here_src": "bacheler2016",
+     "match": "yes",
+     "how": "The same kind of low structure."
+    }
+   }
+  },
+  {
    "source": "abecassis2012",
    "fish": "swordfish",
    "florida": [
