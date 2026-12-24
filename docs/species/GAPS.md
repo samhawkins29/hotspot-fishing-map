@@ -17,12 +17,12 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 | What it's looking for | Food | 65 | 0 | 0 | 40 | 0 |
 | What it's looking for | Stays put or follows | 25 | 0 | 0 | 80 | 0 |
 | What to look for | Signs to look for | 88 | 0 | 0 | 17 | 0 |
-| How to catch it | Rigs and tackle | 40 | 0 | 42 | 18 | 5 |
-| How to catch it | Bait and lures | 30 | 0 | 36 | 34 | 5 |
-| How to catch it | How to fish it | 31 | 0 | 29 | 40 | 5 |
-| How to catch it | Best light, tide and moon | 8 | 0 | 0 | 92 | 5 |
-| How to catch it | Bigger fish | 0 | 0 | 0 | 100 | 5 |
-| How to catch it | Letting it go | 14 | 0 | 0 | 91 | 0 |
+| How to catch it | Rigs and tackle | 32 | 0 | 50 | 18 | 5 |
+| How to catch it | Bait and lures | 25 | 0 | 41 | 34 | 5 |
+| How to catch it | How to fish it | 37 | 0 | 24 | 39 | 5 |
+| How to catch it | Best light, tide and moon | 10 | 0 | 0 | 90 | 5 |
+| How to catch it | Bigger fish | 8 | 0 | 0 | 92 | 5 |
+| How to catch it | Letting it go | 29 | 0 | 0 | 76 | 0 |
 | Checks | Studies from elsewhere | 93 | 0 | 0 | 12 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
 
@@ -40,18 +40,17 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Bigeye tuna](bigeye_tuna.md) | 12 | **gap** | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
 | [Blue runner](blue_runner.md) | 12 | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 8 |
 | [Gulf kingfish (whiting)](gulf_kingfish.md) | 12 | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 9 |
-| [Silk snapper](silk_snapper.md) | 12 | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Spottail pinfish](spottail_pinfish.md) | 12 | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
 | [Striped mullet](striped_mullet.md) | 12 | **gap** | **gap** | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 8 |
 | [Atlantic croaker](atlantic_croaker.md) | 11 | **gap** | **gap** | **gap** | **gap** | part | **gap** | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 7 |
-| [Blackfin snapper](blackfin_snapper.md) | 11 | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Bonnethead](bonnethead.md) | 11 | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 10 |
 | [Horse-eye jack](horse_eye_jack.md) | 11 | **gap** | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Ladyfish](ladyfish.md) | 11 | **gap** | **gap** | ✓ | **gap** | part | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 9 |
+| [Silk snapper](silk_snapper.md) | 11 | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
+| [Blackfin snapper](blackfin_snapper.md) | 10 | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Blue marlin](blue_marlin.md) | 10 | **gap** | **gap** | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Lionfish (invasive)](lionfish.md) | 10 | **gap** | ✓ | ✓ | **gap** | part | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Queen triggerfish](queen_triggerfish.md) | 10 | **gap** | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | **gap** | not rated | not rated | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | 8 |
-| [Rock hind](rock_hind.md) | 10 | part | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | **gap** | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 5 |
 | [Silver perch](silver_perch.md) | 10 | **gap** | **gap** | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Southern kingfish (whiting)](southern_kingfish.md) | 10 | **gap** | **gap** | **gap** | **gap** | part | **gap** | **gap** | **gap** | ✓ | not rated | ✓ | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
 | [Weakfish](weakfish.md) | 10 | **gap** | **gap** | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
@@ -61,16 +60,15 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Great barracuda](great_barracuda.md) | 9 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Permit](permit.md) | 9 | ✓ | ✓ | **gap** | **gap** | part | ✓ | **gap** | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 7 |
 | [Pinfish](pinfish.md) | 9 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
+| [Rock hind](rock_hind.md) | 9 | part | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | **gap** | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 5 |
 | [Spinner shark](spinner_shark.md) | 9 | **gap** | **gap** | **gap** | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 7 |
 | [Tripletail](tripletail.md) | 9 | ✓ | **gap** | **gap** | **gap** | part | **gap** | **gap** | **gap** | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [White marlin](white_marlin.md) | 9 | **gap** | ✓ | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 3 |
-| [Yellowfin grouper](yellowfin_grouper.md) | 9 | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | not rated | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 7 |
 | [Bluestriped grunt](bluestriped_grunt.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
 | [Bull shark](bull_shark.md) | 8 | **gap** | ✓ | ✓ | **gap** | part | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Crevalle jack](crevalle_jack.md) | 8 | **gap** | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [French grunt](french_grunt.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Gafftopsail catfish](gafftopsail_catfish.md) | 8 | ✓ | **gap** | **gap** | **gap** | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
-| [Graysby](graysby.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 6 |
 | [Great hammerhead](great_hammerhead.md) | 8 | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | **gap** | ✓ | ✓ | 7 |
 | [Gulf flounder](gulf_flounder.md) | 8 | ✓ | **gap** | **gap** | **gap** | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 9 |
 | [Jolthead porgy](jolthead_porgy.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
@@ -84,56 +82,58 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [White grunt](white_grunt.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 3 |
 | [White margate](margate.md) | 8 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Whitebone porgy](whitebone_porgy.md) | 8 | ✓ | ✓ | part | **gap** | part | ✓ | **gap** | **gap** | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
-| [Atlantic spadefish](atlantic_spadefish.md) | 7 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
+| [Yellowfin grouper](yellowfin_grouper.md) | 8 | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | not rated | not rated | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Bank sea bass](bank_sea_bass.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Bar jack](bar_jack.md) | 7 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 2 |
 | [Blacktip shark](blacktip_shark.md) | 7 | **gap** | ✓ | ✓ | ✓ | part | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
 | [Bonefish](bonefish.md) | 7 | **gap** | ✓ | ✓ | ✓ | **gap** | ✓ | **gap** | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 8 |
+| [Graysby](graysby.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 6 |
 | [Northern kingfish](northern_kingfish.md) | 7 | **gap** | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
-| [Queen snapper](queen_snapper.md) | 7 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 2 |
 | [Shortfin mako](shortfin_mako.md) | 7 | **gap** | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | **gap** | n/a | n/a | n/a | n/a | n/a | **gap** | ✓ | ✓ | 5 |
 | [Yellowfin tuna](yellowfin_tuna.md) | 7 | **gap** | ✓ | part | part | part | **gap** | **gap** | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 5 |
-| [Almaco jack](almaco_jack.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | not rated | ✓ | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 1 |
+| [Almaco jack](almaco_jack.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 1 |
+| [Atlantic spadefish](atlantic_spadefish.md) | 6 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | **gap** | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Blackfin tuna](blackfin_tuna.md) | 6 | **gap** | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Cero](cero.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Cobia](cobia.md) | 6 | ✓ | ✓ | ✓ | part | part | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Common snook](common_snook.md) | 6 | ✓ | ✓ | ✓ | ✓ | part | **gap** | **gap** | **gap** | ✓ | ✓ | not rated | not rated | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
-| [Cubera snapper](cubera_snapper.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | 4 |
 | [Florida pompano](florida_pompano.md) | 6 | **gap** | ✓ | ✓ | ✓ | part | ✓ | **gap** | **gap** | ✓ | ✓ | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Hardhead catfish](hardhead_catfish.md) | 6 | ✓ | **gap** | **gap** | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Little tunny (false albacore, 'bonito')](little_tunny.md) | 6 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | **gap** | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 1 |
 | [Nurse shark](nurse_shark.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
-| [Red hind](red_hind.md) | 6 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | 7 |
+| [Queen snapper](queen_snapper.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Sailfish](sailfish.md) | 6 | **gap** | **gap** | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Spotted seatrout](spotted_seatrout.md) | 6 | **gap** | ✓ | ✓ | **gap** | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 13 |
 | [Tomtate](tomtate.md) | 6 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | 6 |
-| [Yellowedge grouper](yellowedge_grouper.md) | 6 | ✓ | ✓ | **gap** | ✓ | part | ✓ | **gap** | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Black drum](black_drum.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
-| [Black grouper](black_grouper.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
-| [Golden tilefish](golden_tilefish.md) | 5 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 2 |
-| [Greater amberjack](greater_amberjack.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 0 |
-| [Hogfish](hogfish.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
-| [Lane snapper](lane_snapper.md) | 5 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | 4 |
-| [Mutton snapper](mutton_snapper.md) | 5 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | 3 |
+| [Cubera snapper](cubera_snapper.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | **gap** | ✓ | 4 |
+| [Greater amberjack](greater_amberjack.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 0 |
+| [Red hind](red_hind.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | not rated | **gap** | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Skipjack tuna](skipjack_tuna.md) | 5 | ✓ | **gap** | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
-| [Snowy grouper](snowy_grouper.md) | 5 | ✓ | ✓ | ✓ | ✓ | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
 | [Southern flounder](southern_flounder.md) | 5 | ✓ | ✓ | **gap** | ✓ | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 8 |
 | [Swordfish](swordfish.md) | 5 | **gap** | ✓ | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
+| [Yellowedge grouper](yellowedge_grouper.md) | 5 | ✓ | ✓ | **gap** | ✓ | part | ✓ | **gap** | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
+| [Black grouper](black_grouper.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Blueline tilefish](blueline_tilefish.md) | 4 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 1 |
 | [Dolphinfish (mahi-mahi)](dolphinfish.md) | 4 | ✓ | part | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
-| [Gag grouper](gag.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
-| [Gray (mangrove) snapper](gray_snapper.md) | 4 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 2 |
-| [Gray triggerfish](gray_triggerfish.md) | 4 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 2 |
+| [Gag grouper](gag.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
+| [Golden tilefish](golden_tilefish.md) | 4 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | not rated | not rated | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 2 |
+| [Hogfish](hogfish.md) | 4 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | ✓ | **gap** | ✓ | ✓ | 3 |
 | [King mackerel (kingfish)](king_mackerel.md) | 4 | part | ✓ | ✓ | part | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | 2 |
-| [Red porgy](red_porgy.md) | 4 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
+| [Lane snapper](lane_snapper.md) | 4 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | **gap** | ✓ | 4 |
+| [Mutton snapper](mutton_snapper.md) | 4 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | 3 |
+| [Snowy grouper](snowy_grouper.md) | 4 | ✓ | ✓ | ✓ | ✓ | part | **gap** | ✓ | **gap** | ✓ | not rated | not rated | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Tiger shark](tiger_shark.md) | 4 | ✓ | ✓ | ✓ | **gap** | part | **gap** | **gap** | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 6 |
-| [Black sea bass](black_sea_bass.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | not rated | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
+| [Gray triggerfish](gray_triggerfish.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | ✓ | **gap** | ✓ | ✓ | 2 |
 | [Red drum (redfish)](red_drum.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
-| [Red grouper](red_grouper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
-| [Scamp](scamp.md) | 3 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | not rated | **gap** | **gap** | **gap** | ✓ | ✓ | 4 |
-| [Vermilion snapper (beeliner)](vermilion_snapper.md) | 3 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
+| [Red porgy](red_porgy.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | ✓ | **gap** | ✓ | ✓ | 4 |
 | [Wahoo](wahoo.md) | 3 | ✓ | part | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | 4 |
-| [Yellowtail snapper](yellowtail_snapper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
+| [Yellowtail snapper](yellowtail_snapper.md) | 3 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Goliath grouper](goliath_grouper.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | **gap** | ✓ | n/a | n/a | n/a | n/a | n/a | ✓ | ✓ | ✓ | 1 |
+| [Gray (mangrove) snapper](gray_snapper.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | **gap** | ✓ | ✓ | ✓ | not rated | not rated | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
+| [Red grouper](red_grouper.md) | 2 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 1 |
+| [Scamp](scamp.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | not rated | not rated | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Tarpon](tarpon.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | not rated | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
-| [Red snapper](red_snapper.md) | 1 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 0 |
+| [Vermilion snapper (beeliner)](vermilion_snapper.md) | 2 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | 2 |
+| [Black sea bass](black_sea_bass.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | not rated | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
+| [Red snapper](red_snapper.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 |

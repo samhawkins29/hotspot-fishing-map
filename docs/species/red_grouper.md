@@ -15,7 +15,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 70-300 ft, found in 20-450 ft; NE best in 90-220 ft, found in 40-400 ft; ECF best in 90-220 ft, found in 40-400 ft; SW best in 65-230 ft, found in 20-450 ft; BIGBEND best in 65-230 ft, found in 20-450 ft; PAN best in 65-230 ft, found in 20-450 ft. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A; [Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B)
-- Tip, SW: Reds on hard bottom 60-340 ft; bigger deeper. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
 - Tip, Jun. ECF: 420 g jig in 250 ft for more bottom time. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
 
 ### Water temperature
@@ -64,11 +63,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
-- Tip, Mar, May-Jun. SW: Red grouper 90+ ft: 6-8 oz to keep lines straight down. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B)
-- Tip, SW: Knocker rig, 4 oz, 60 lb, 7/0 circle. ([Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
-- Tip, SW: Knocker rig, 60 lb, 3 oz+, 7/0 circle. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B)
-- Tip, ECF: Slider rig with 20 oz lead for current in 180 ft. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) C)
-- Tip, BIGBEND: Frozen squid on circle-hook fish finder rig. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 
 ### Bait and lures
 
@@ -76,7 +70,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Tip, SW: Leave slack for live bait; on thump, reel. ([George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
+- SW: A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B; [Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
+- SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
+- BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) C)
 - **Source not rated yet:** Low ledges, holes and rocky bottom. Cut bait works better for reds than for gag. ([Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
 
 ### Best light, tide and moon
@@ -85,10 +82,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW: From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
 
 ### Letting it go
 
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Tip, SE: Vent undersized reef fish before release. ([Josh Jorgensen](https://www.youtube.com/watch?v=aT9Wt4ijra8) C)
 
 ## Checks

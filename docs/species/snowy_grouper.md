@@ -74,7 +74,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Letting it go
 
-- **Gap:** no source graded C or better yet.
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 
 ## Checks
 

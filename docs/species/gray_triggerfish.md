@@ -9,13 +9,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE: Spread over the whole shelf: survey traps caught them on about 1 set in 5 at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: More often on the inner shelf: survey traps caught them on 21% of sets in 60-80 ft and 11% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Hard structure with growth on it: wrecks, rubble, ledges. ([Goldman 2016](https://spo.nmfs.noaa.gov/sites/default/files/goldman.pdf) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Herbig 2016 A; Our 2016 A)
 - The app: Sticks close to artificial reefs, ledges, hard bottom, rock piles, sunken ships and steel reefs; spots near mapped structure score higher. ([GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [Herbig 2014](https://etd.auburn.edu/handle/10415/4155) A)
 
 ### Depth
 
 - The app: best in 70-220 ft, found in 40-400 ft; ECF best in 60-135 ft, found in 40-300 ft; KEYS best in 30-220 ft, found in 5-400 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A; [GSMFC](https://www.gsmfc.org/pubs/habitat/tables/graytriggerfish.pdf) B; [FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/gray-triggerfish/) A)
-- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, NE: Small spots in 170-185 ft hold triggers/vermilion. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 - Tip, Sep. PAN: Before deep-dropping, the trip bottom fished from about 280 ft out to about 550 ft and caught gag and scamp, amberjack, almaco jacks around 30 lb, beeliners and triggerfish. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 - Tip, Dec-Jan. NE: Winter: big mangroves, triggers and beeliners around 130 ft. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) C)
@@ -66,18 +67,17 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Knocker rig (light), Chicken (two-hook dropper) rig. Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
-- Tip, NE: Small rigs with 2/0-4/0 hooks for triggers. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 
 ### Bait and lures
 
 - **Source not rated yet:** Bait: Squid strips (tough, stay on the hook), Barnacles and fiddler crabs, Chunks of grunt or pigfish. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
-- Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
-- Tip, PAN: On the bottom spot they dropped cut bonita to target big red snapper, with others using shrimp and cut mackerel; triggers and snapper both bit. ([Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
 
 ### How to fish it
 
-- Tip, SE: Cast up-drift, back down to slow drift. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
+- NE: Small baits and small hooks: squid, and rigs with 2/0 to 4/0 hooks. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A; [Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
+- ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- PAN: Frozen cigar minnows on the near reefs, from a forum report. Shrimp also works. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C; [Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
+- SE: Cast up-drift and ease the engine into reverse to slow the drift. Small chunks for triggers. ([Rich (FishAholic Fishing)](https://www.youtube.com/watch?v=zd8G-IqA890) B)
 - **Source not rated yet:** 1/0-2/0 circle hooks on 30 lb fluorocarbon; 1/2-2 oz knocker. Peck-peck-peck: wait for the weight, then crank fast. Don't jerk. Anchor exactly on the spot. ([Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
 
 ### Best light, tide and moon
@@ -86,7 +86,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Go deeper: 2.1 lb on average in 120-200 ft against 1.1 to 1.8 lb in 60-120 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Go deeper: 2.4 lb on average in 120-200 ft against 1.5 lb in 60-80 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 
 ### Letting it go
 

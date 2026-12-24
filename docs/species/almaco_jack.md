@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE: On the outer shelf: survey traps only caught them in 120-200 ft, averaging 10 lb. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Tall wrecks and ledges. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A; Our 2016 A)
 - The app: Hangs around sunken ships, wrecks, ledges, steel reefs and concrete rubble; spots near mapped structure score higher. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
@@ -60,10 +61,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - **Source not rated yet:** Bait: Live pinfish, grunts, cigar minnows, goggle-eyes, blue runners, Live sardines (pilchards) and threadfins, Cut bonito or ladyfish when live bait is scarce. Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790); [Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
-- Tip, Dec. NE: Butterfly jig gets instant bites. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 
 ### How to fish it
 
+- NE: A crew got bites right away on a butterfly jig. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - **Source not rated yet:** Mixed with amberjack on deep wrecks; jigs work well. ([Florida Sportsman: Amberjack fishing how-to](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067))
 
 ### Best light, tide and moon

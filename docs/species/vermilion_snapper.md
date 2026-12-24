@@ -9,6 +9,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE: Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - The app: Sticks close to hard bottom, ledges, rock piles, artificial reefs and wrecks; spots near mapped structure score higher. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 
 ### Depth
@@ -64,17 +65,18 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional, Light spinning. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
-- Tip, Dec. NE: Chicken rig with tiny squid bits for b-liners. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - Tip, NE: Use small rigs with 2/0 to 4/0 hooks for triggerfish and vermilion; not ideal if targeting bigger snapper and grouper. ([Reel Hazardous](https://www.youtube.com/watch?v=JM3TvXGYZMk) C)
 
 ### Bait and lures
 
 - **Source not rated yet:** Bait: Cut squid strips, Cut sardine or cigar minnow, Shrimp. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Tips for targeting triggerfish](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790))
-- Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
 - Tip, PAN: Whole squid or whole ruby red on a 70 ft wreck. ([Logan (Otwell Outdoors)](https://www.youtube.com/watch?v=pJUt0w6Wun4) C)
 
 ### How to fish it
 
+- NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Sep-Nov. PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - **Source not rated yet:** Multi-hook chicken rig with small hooks and cut squid over hard bottom. Fish come up off bottom: try a few cranks up. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753))
 
@@ -84,11 +86,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 
 ### Letting it go
 
-- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: Rig the descender before you drop in 50 ft or deeper. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
 
 ## Checks
 

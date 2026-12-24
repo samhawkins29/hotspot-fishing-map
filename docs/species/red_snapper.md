@@ -9,6 +9,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bottom and structure
 
+- NE: At home at every depth of the shelf: survey traps caught them on 51% of sets in 60-80 ft and 43% in 200-400 ft, fewer in between. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: At home at every depth of the shelf: survey traps caught them on 38% of sets in 60-80 ft and 46% in 120-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
 - Any reef, wreck or ledge with sand around it, at every shelf depth off Jacksonville. The reef's own track record says more than depth or bait. ([Spanik 2021](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/spanik.pdf) A; [Dillon 2022](https://doi.org/10.3354/meps14167) A; [Bohaboy 2022](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9395330/) A; Our 2016 A)
 - The app: Sticks close to bottom structure such as sunken ships, concrete rubble and bridge spans, artificial reef modules and steel reefs; spots near mapped structure score higher. ([Bacheler 2025](https://doi.org/10.1016/j.fishres.2024.107200) A; [Piraino 2011](https://etd.auburn.edu/handle/10415/2840) B; [Bacheler 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8099871) A)
 
@@ -79,33 +81,42 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - **Source not rated yet:** Bait: Live grunts, pinfish or sardines, Cut bait (squid, sardine, bonito). Lures: Vertical jigs, Bucktails. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
 - Tip, Sep-Oct. ECF: Small squid and cut bait for beeliners and triggers; big live bait for snapper and grouper. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Tip, Oct-Nov. PAN: Fall bottom fish: bonito strips and cut bait work; live not needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - Tip, Dec-Feb. ECF: Cobia on whole squid; snapper on bonita chunks. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
-- Tip, Dec-Feb. ECF: Chunks for lazy big snapper; bonita strips last. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
 - Tip, Jul. PAN: Frozen cigar minnows on the near reefs: triggers and small snapper. ([dat yat, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) C)
-- Tip, SW: Bonita strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
+- Tip, PAN: Whole frozen cigar minnow threaded through the eye. ([Southern Salt](https://www.youtube.com/watch?v=m0F9xHzvXf8) C)
+- Tip, PAN: Cut bonita for big snapper; shrimp for others. ([Josh Jorgensen](https://www.youtube.com/watch?v=GtjAUwKm_Ps) C)
+- Tip, Dec. NE: Flatlined live Spanish sardine drew snapper up. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 
 ### How to fish it
 
+- PAN: A captain picks live pinfish first, and a crew uses live grunts and pinfish for the big ones. ([Capt. George Mitchell](https://yamahaoutboards.com/blog/fishing/tips-for-catching-red-snapper-with-captain-george-mitchell) C; [Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Dec. NE: Live bait on the bottom got a crew big snapper right away in December. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+- Dec-Feb. ECF: A crew uses bonito strips and chunks when big winter snapper are lazy. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=w49aT_XAa_0) B)
+- Jul. NE: They can ride above the bottom in July: a captain also drifts a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
+- SW: A captain uses a bonito strip on a double snell rig. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) C)
 - Tip, SW: Hammerhead around: reel as fast as possible. ([Jason Diver](https://www.youtube.com/watch?v=ZyzOhiFhHaA) B)
-- Tip, Jul. NE: Big snapper ride above the bottom: drift a bait back in the chum. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/july-17-weekend-fishing-report) C)
-- Tip, Dec. NE: Live bait on bottom = instant big snapper. ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
 - Tip, BIGBEND: Get snapper up quickly before sharks. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
 - **Source not rated yet:** Knocker rig with 60-80 lb leader and a 6/0-9/0 circle hook over wrecks and reefs. Lightest sinker that keeps you near bottom; big fish often suspend. Season is short and set by FWC/NOAA: check the rules block below. ([Florida Sportsman: Top 10 best rigs for Florida fishing](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753); [Florida Sportsman: Grouper bottom rigs and baits by the pros (Folden, Goodwin, Smith)](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790))
 
 ### Best light, tide and moon
 
-- Tip, Jun. PAN: Early start: limits by 6:30-7 am on opener. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
+- PAN: Start early: a crew was done by 7 a.m. on an opening day in June. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 - Tip, Jun-Jul. PAN: Tarpon come through in June and July, the same window as the main red snapper trips; redfish and trout are year-round, and he reads tides, weather and structure to find feeding reds. ([Capt. Chris Nguyen](https://www.floridasportfishing.com/guide-spotlight-captain-chris-nguyen-of-reel-screamer-charters/article_93167d68-11ae-4ac7-a089-42ad620df708.html) C)
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Bigger on average as you go deeper: 5.3 lb in 120-200 ft and 8.6 lb in 200-400 ft, against 1.3 to 3.8 lb in 60-120 ft. Traps caught big ones at every depth. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- ECF: Depth didn't matter: survey traps averaged 3.3 to 3.9 lb at every depth from 60 to 200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- SW: Past 150-170 ft, a captain says. They start around 120 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+- PAN: Use live grunts or pinfish: a big one's belly was full of them. ([Saltwater Mercs](https://www.youtube.com/watch?v=1Pz61kbgW7E) C)
 
 ### Letting it go
 
-- Tip, NE, ECF, SE, KEYS, SW, BIGBEND, PAN: Rig the descender before you drop in 50 ft or deeper. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- About 1 lb of weight takes down a 5 lb fish. Never puncture a stomach that sticks out of the mouth. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) C; [FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
 - Tip, Jun. ECF: Use a descending tool for out-of-season snapper. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) A)
 - Tip, ECF: Vent red snapper and send them back down. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) A)
 - Tip, SW: Vent behind the pectoral fin before release. ([Capt. Dylan Hubbard](https://www.youtube.com/watch?v=TB6c5R5Au4c) A)

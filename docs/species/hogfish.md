@@ -62,7 +62,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Jig head and shrimp (reef). Rods: Light spinning. ([Florida Sportsman: Hogfish on the hook](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597))
-- Tip, May. SW: Sarasota guides catch hogfish on a knocker or hog-ball rig with shrimp. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
 
 ### Bait and lures
 
@@ -70,7 +69,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Tip, KEYS: Keys hogfish are mostly speared on 40-50 ft reefs, rarely hooked. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- Sep-Oct. BIGBEND: Live shrimp on the bottom in 18-25 ft in fall. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
+- KEYS: Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
 - **Source not rated yet:** Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida Sportsman: Hogfish on the hook](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597))
 
 ### Best light, tide and moon
@@ -79,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 
 ### Letting it go
 
