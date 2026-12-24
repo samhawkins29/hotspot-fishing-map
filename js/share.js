@@ -8,6 +8,7 @@
 //
 // const sh = initShare(ctx);  sh.shareSpot({ lon, lat, name }); sh.shareRoute(points, title); sh.openFromHash()
 // ctx: { map, goTo, closeAll(), toast(text) }
+import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, bearingDeg, formatLatLon } from './geo.js';
 import { boatOnTop } from './beep.js';
 
@@ -156,7 +157,7 @@ export function initShare(ctx) {
     }
   }
   function draw() {
-    if (!map.isStyleLoaded() && !map.getSource(SRC)) { map.once('idle', draw); return; }
+    if (!isReady(map)) { whenReady(map, draw); return; }
     ensureLayers();
     boatOnTop(map);
     const f = [];

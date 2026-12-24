@@ -1,0 +1,52 @@
+// A NOAA chart server that never answers must not hold up the other layers. node dev/chart-wait-check.mjs [--root dir]
+// First visit (no service worker) and a second visit (service worker). Needs Playwright.
+import http from 'node:http';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+import { createRequire } from 'node:module';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const at = process.argv.indexOf('--root'), ROOT = at > 0 ? process.argv[at + 1] : '.';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/json' };
+const LIMIT_S = 10;
+let fails = 0, asked = 0;
+const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails++; };
+const port = (s) => new Promise((r) => { s.listen(0, '127.0.0.1', () => r(s.address().port)); });
+const app = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  try { const b = await readFile(join(ROOT, p)); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }).end(b); } catch { res.writeHead(404).end(); }
+});
+// stands in for every outside server: takes the connection and never answers
+const dead = http.createServer(() => {}).on('connect', () => {});
+const url = `http://localhost:${await port(app)}/`, proxy = { server: `http://127.0.0.1:${await port(dead)}`, bypass: 'localhost' };
+const dir = await mkdtemp(join(tmpdir(), 'chartwait-'));
+const ctx = await chromium.launchPersistentContext(dir, { proxy, viewport: { width: 1280, height: 800 } });
+await ctx.addInitScript(() => localStorage.setItem('hotspot.tour.v1', 'done'));
+for (const visit of ['first visit', 'second visit']) {
+  const page = await ctx.newPage(), start = Date.now(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  asked = 0;
+  page.on('request', (r) => { if (/charttools/.test(r.url())) asked++; });
+  await page.goto(url);
+  const sw = await page.evaluate(() => !!navigator.serviceWorker.controller);
+  ok(sw === (visit === 'second visit'), `${visit}: service worker ${sw ? 'on' : 'not yet on'}`);
+  const up = await page.waitForFunction(() => document.querySelectorAll('#layer-list label.sp-toggle').length > 5 && window.hotspot.getHotspots?.(), null, { timeout: 40000 }).then(() => true, () => false);
+  const s = (Date.now() - start) / 1000;
+  await page.locator('button:has-text("I agree")').first().click().catch(() => {});
+  if (up) { // a layer drawn on the device, switched on while the chart hangs
+    await page.evaluate(() => [...document.querySelectorAll('#layer-list label.sp-toggle')].find((l) => /Bottom depth/.test(l.textContent)).querySelector('input').click());
+    const drawn = await page.waitForFunction(() => window.hotspot.map.getLayer('depthshade') && window.hotspot.map.isSourceLoaded('depthshade'), null, { timeout: 15000 }).then(() => true, () => false);
+    ok(drawn, `${visit}: Bottom depth draws while the chart hangs`);
+  }
+  ok(up && s < LIMIT_S, `${visit}: hot spots and the other layers start ${up ? `after ${s.toFixed(1)} s` : 'never'} with no answer from the chart server`);
+  ok(asked > 0, `${visit}: the chart was asked for`);
+  ok(!errors.length, `${visit}: no page errors ${errors.join('; ')}`);
+  if (!sw) await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForTimeout(1500);
+  await page.close();
+}
+await ctx.close();
+await rm(dir, { recursive: true, force: true });
+console.log(fails ? `${fails} failed` : 'all passed');
+process.exit(fails ? 1 : 0);

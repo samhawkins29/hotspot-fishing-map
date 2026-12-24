@@ -10,6 +10,7 @@
 // Layers are added at different times by different modules, so the table is applied again whenever the
 // style changes. A value is only set when it differs, so that never loops.
 
+import { whenReady } from './map-ready.js';
 import { getTheme } from './theme.js';
 
 const T = (day, night, sun = day) => ({ day, night, sun });
@@ -156,6 +157,6 @@ export function themeMap(map, extra = {}) {
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
   map.on('styledata', queue);
   document.addEventListener('themechange', run);
-  if (map.isStyleLoaded()) run(); else map.once('load', run);
+  whenReady(map, run);
   return { refresh: run };
 }

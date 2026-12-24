@@ -37,6 +37,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 9:22 AM — Layers no longer wait for the NOAA chart ([#111](https://github.com/samhawkins29/hotspot-fishing-map/pull/111))
+
+- **What:** Hot spots, water temperature, the trolling route, man overboard marks and every other layer now start right away, even when NOAA's chart server is slow or down. The chart fills in when it arrives. Before, a first visit with a hung chart server never got hot spots, and switching a layer did nothing while chart pictures were still loading. New `js/map-ready.js`, `node dev/chart-wait-check.mjs`. Also removed leftover merge markers from CLAUDE.md. SW v93-chartwait-1.
+- **Why:** On the morning of Dec 24 NOAA's chart server took 20 to 40 seconds a picture or never answered, and the app sat empty waiting for it.
+
 ### 9:17 AM — Satellite updates on time, day and night ([#112](https://github.com/samhawkins29/hotspot-fishing-map/pull/112))
 
 - **What:** A "data clock" on GitHub checks about every 20 minutes for a new NOAA hour and updates the site when there is one. It needs one setting from Samuel (a wait timer, see docs/DATA-SOURCES.md); until then updates come as before. New `.github/workflows/data-clock.yml`, `tools/data_clock.py`, `dev/data-clock-check.py`.
