@@ -143,13 +143,13 @@ export function initLongTrip({ map, getBoat = () => null, checkRange = () => nul
   });
   sheet.addEventListener('change', (e) => { if (e.target.dataset?.lt === 'from') { st.from = e.target.value; save(); render(); } });
 
-  // Trip prep's day plan: fill its empty box when the day is a long one
+  // Trip prep's day plan: fill its empty box when the day is a long one. The plan shows the range answer itself.
   document.addEventListener('dayplan', async (e) => {
     const d = e.detail || {}, extra = d.el && longTripExtra(d);
     if (!extra) return;
     try {
       const file = await loadLongTrip();
-      d.el.innerHTML = `<section class="lt-card"><h3>This is a long trip</h3>${warningsHTML(file, extra.kind)}${fuelHTML(d.dayNm, extra, checkRange(d.dayNm, extra), file)}${adviceHTML(file, extra.kind)}</section>`;
+      d.el.innerHTML = `<section class="lt-card"><h3>This is a long trip</h3>${warningsHTML(file, extra.kind)}${fuelHTML(d.dayNm, extra, null, file)}${adviceHTML(file, extra.kind)}</section>`;
       d.el.onclick = (ev) => { const a = ev.target.closest('[data-lt-act]'); if (a) act(a.dataset.ltAct); };
     } catch (x) { console.warn('long trip', x); }
   });
