@@ -107,6 +107,7 @@ docs/      standards, history, data sources, scoring, route; docs/species/ one f
 dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 .github/workflows/pages.yml   builds data when NOAA has a new satellite hour (asked 4x an hour, GitHub skips many) and deploys Pages
+.github/workflows/data-clock.yml   starts pages.yml on time (tools/data_clock.py), see docs/DATA-SOURCES.md
 .github/workflows/fish-rules.yml   daily FWC/NOAA rules check: commits data/fish-rules.json, opens an issue on changes
 ```
 
@@ -137,6 +138,7 @@ node dev/help-notes-check.mjs                       # Helpful notes switch and "
 node dev/ocean-check.mjs                         # Currents and Sea surface height: math, separate switches, day buttons, old data (Playwright)
 node dev/onwater-check.mjs                      # Today forecast parsing and go / no-go call, share links, Go To math, anchor alarm
 node dev/tides-check.mjs                        # tide table, solunar and moon times against an astronomy library (Playwright)
+python3 dev/data-clock-check.py                  # data clock rounds (if tools/data_clock.py changed)
 python3 dev/outlook-check.py                     # long-range wind and seas job (if tools/fetch_outlook.py changed)
 node dev/fishrank-check.mjs                      # fish to target now: every inlet, known seasons, runs by water
 node dev/store-check.mjs                        # manifest, icons, privacy page matches terms, store files

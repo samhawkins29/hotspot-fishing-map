@@ -49,7 +49,7 @@ can be well off (Florida Bay read 7-12 °F warm in the Dec 21 2026 check). Weedl
 CoastWatch ERDDAP at `coastwatch.noaa.gov` sends no CORS header (`coastwatch.pfeg` passes many datasets through to it), so the browser can't
 read it directly. Instead of a proxy server:
 
-1. `.github/workflows/pages.yml` asks for a run at :07, :22, :37 and :52 every hour and runs on every push to `main`. GitHub skips most scheduled runs (Dec 22, 2026: asked hourly, 4 ran in 22 hours, up to 8 hours apart), so asking more often raises the odds but guarantees nothing. `tools/needs_update.py` ends a scheduled run early unless NOAA has a newer satellite hour than the live site, the live data is over 100 minutes old, or the live `build.txt` is not the current commit.
+1. `.github/workflows/pages.yml` asks for a run at :07, :22, :37 and :52 every hour and runs on every push to `main`. GitHub skips most scheduled runs (Dec 22, 2026: asked hourly, 4 ran in 22 hours, up to 8 hours apart), so asking more often raises the odds but guarantees nothing. `tools/needs_update.py` ends a scheduled run early unless NOAA has a newer satellite hour than the live site, the live data is over 100 minutes old, or the live `build.txt` is not the current commit. The data clock (below) is what keeps updates on time.
    The app asks the live site for a newer manifest when it opens, wakes up or gets signal back, then every 10 minutes (sooner after a miss). See `checkLive` in `js/satellite.js` and [OFFLINE.md](OFFLINE.md).
 2. `tools/fetch_satellite.py --out data/sat` downloads the raw grids, fills cloud gaps from the newest older clear reading
    (earlier hours, then earlier days) with a per-pixel age, writes `manifest.json`.
@@ -150,3 +150,18 @@ to public knot guides) are copied to `data/rig-knots.json` for the "How to tie" 
 If a source is added or removed, update section 8 of `terms.html` and the Data table in `README.md`.
 
 **Chlorophyll gap fill for scoring (Dec 21):** hot spot scoring also reads the older chlorophyll dailies listed in `manifest.products.chl.items` (up to 7 days before the newest; value `.bin` plus `_age.bin` hours) to fill cloud gaps in the newest image. A day whose files are missing (offline, not cached) is skipped; a day without `_age.bin` is skipped too. On Dec 21 2026 the newest image (Dec 18) had gaps over about 57% of the water; the older dailies filled them with readings from Dec 8–10.
+
+## The data clock
+
+`.github/workflows/data-clock.yml` starts site updates on time, because GitHub skips most scheduled runs (Dec 21-24, 2026: gaps of
+5.5 to 7.8 hours) but not runs started by another run. Each round waits 20 minutes on the `data-clock` environment's wait timer, which uses no
+machine, runs `tools/data_clock.py` (update the site if `needs_update.py` finds something new and no update is running), then starts the next
+round. NOAA's hour should be live roughly 10 to 30 minutes after it is posted. The hourly schedule in the file only restarts the clock if it stops.
+
+- **Set up once** (repository owner, a GitHub setting): Settings > Environments > New environment, name `data-clock`, tick **Wait timer**, 20
+  minutes, **Save protection rules**. Then Actions > Data clock > Run workflow. Without the timer a round stops after one go, so it can't spin.
+- **Stop it:** Actions > Data clock > "..." > Disable workflow, and cancel the waiting round.
+- **Check:** `python3 dev/data-clock-check.py`. The real wait and restart can only be checked on GitHub.
+- Sources: GitHub Docs on [wait timers](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#wait-timer)
+  (free for public repositories, waiting isn't billed) and on the
+  [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token) (it may start `workflow_dispatch` runs).
