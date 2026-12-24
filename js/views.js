@@ -9,22 +9,24 @@
 //
 // Views turn on and off like the other tools: tap a view that is on (its card, its pin on the bar, or Search) and the
 // map goes back to how it was before, except for anything you changed yourself since.
+//   canShow(id) -> promise of false when a layer has too little to show where the map is (clouds); see standIn below
+//   onUsed()                           a view was just turned on (app.js folds the cards on a phone, so the map shows)
 //   hotspots() -> hotspots controller  (or null) for picking fish that are in season where the map is
 //
 // State: { basemap, overlay, layers: { id: { on, opacity? } }, species: [ids] | null, camera?: { center, zoom } }
 //
-// Which layers each preset turns on comes from the hot spot rules (data/hotspot-rules.json weights) and the
-// trolling library: see docs/VIEWS.md for the reasoning behind every preset.
+// Which layers each preset turns on comes from the sourced fish guide (data/fish-guide.json) and the hot spot rules:
+// see docs/VIEWS.md for the source behind every preset. Each one has at most one full-color picture (js/stack.js).
 
 const STORE_KEY = 'hotspot.views.v1';
 const ACTIVE_KEY = 'hotspot.views.active.v1'; // the view that is on: { kind, id, before, after }
 const MAX_SAVED = 30;
 
 // Every layer a preset controls. Layers not listed here (waypoints, cloud gaps) are never touched.
-const MANAGED = ['contours', 'depthshade', 'structures', 'hardbottom', 'reefzones', 'oldgrounds', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'currents', 'height', 'bottomtemp', 'route', 'cobia-run'];
+const MANAGED = ['contours', 'depthshade', 'relief', 'structures', 'hardbottom', 'reefzones', 'oldgrounds', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'currents', 'height', 'bottomtemp', 'route', 'cobia-run'];
 
 const LABELS = {
-  contours: 'Depth lines', depthshade: 'Depth colors', structures: 'Reefs & wrecks', hardbottom: 'Hard bottom',
+  contours: 'Depth lines', depthshade: 'Bottom depth', relief: 'Shaded relief', structures: 'Reefs & wrecks', hardbottom: 'Hard bottom',
   reefzones: 'Reef zones', oldgrounds: '1963 grounds', sst: 'Water temp', chl: 'Water color', sarg: 'Weedlines', breaks: 'Temp breaks',
   gulfstream: 'Gulf Stream', currents: 'Currents', height: 'Sea height', bottomtemp: 'Bottom temp', route: 'Trolling route', 'cobia-run': 'Cobia beach run',
 };
@@ -36,46 +38,57 @@ const INSHORE_FISH = ['sheepshead', 'southern_flounder', 'gulf_flounder', 'spott
 export const PRESET_SHORT = { wahoo: 'Wahoo view', mahi: 'Mahi view', kings: 'Kings view', reef: 'Reef view', inshore: 'Inshore view', cobia: 'Cobia view', clean: 'Just chart' };
 export const PRESET_ICONS = { wahoo: '🐟', mahi: '🐬', kings: '👑', reef: '🪸', inshore: '🦀', cobia: '🦈', clean: '⚓' };
 
+// shows: what is on the map, in plain words (always on the card). why: why that matters for this fish (a helpful note).
+// Every fact in `why` is in data/fish-guide.json or docs/VIEWS.md with its source.
 export const PRESET_VIEWS = [
   {
     id: 'wahoo', title: 'Troll for wahoo',
-    why: 'Wahoo score on water temp, temperature breaks and the ledge drop. Run the line where a break crosses 120-300 ft.',
-    basemap: 'chart', on: ['contours', 'structures', 'sst', 'breaks', 'gulfstream', 'route'],
+    shows: 'Water temp, temperature breaks, the Gulf Stream edge, weed, and a trolling line drawn for you.',
+    why: 'Wahoo like steep bottom and water of about 68-86°F. A magenta glow marks where a temperature break crosses the ledge.',
+    basemap: 'chart', on: ['contours', 'structures', 'sst', 'breaks', 'gulfstream', 'sarg', 'route'],
     fish: { pick: ['wahoo'] },
   },
   {
     id: 'mahi', title: 'Troll blue water for mahi',
-    why: 'Mahi score on warm, clear blue water, color edges and breaks. Weedlines hold them; bottom structure does not matter.',
-    basemap: 'chart', on: ['contours', 'sst', 'chl', 'sarg', 'breaks', 'gulfstream', 'route'],
+    shows: 'Blue water against green, floating weed, temperature breaks, and a trolling line drawn for you.',
+    why: 'Mahi want clear blue water with weed on it. When clouds hide the water color, you get water temp instead.',
+    // clouds can leave most of the water color blank; the water temp has no gaps, so it stands in then
+    basemap: 'chart', on: ['contours', 'chl', 'sarg', 'breaks', 'gulfstream', 'route'],
+    standIn: { for: 'chl', use: 'sst', note: 'Clouds hide the water color here, so this shows water temp.' },
     fish: { pick: ['dolphinfish'] },
   },
   {
     id: 'kings', title: 'Kingfish nearshore',
-    why: 'Kings follow bait on temp breaks and color edges near reefs and wrecks, mostly 30-150 ft.',
-    basemap: 'chart', on: ['contours', 'structures', 'sst', 'chl', 'breaks', 'route'],
+    shows: 'Water temp, temperature breaks, reefs, wrecks and hard bottom, and a trolling line drawn for you.',
+    why: 'Kings follow schools of bait over ledges, wrecks and hard bottom. 68°F water is the line that moves them north or south.',
+    basemap: 'chart', on: ['contours', 'structures', 'hardbottom', 'sst', 'breaks', 'route'],
     fish: { pick: ['king_mackerel'] },
   },
   {
     id: 'reef', title: 'Bottom fish the reefs',
-    why: 'Snapper and grouper are about structure and depth; surface temp barely counts. Fish picked are the reef fish in season where the map is.',
-    basemap: 'chart', on: ['contours', 'depthshade', 'structures', 'hardbottom', 'reefzones'],
+    shows: 'The shape of the bottom in color, reefs, wrecks and hard bottom. The fish are the ones in season here.',
+    why: 'Snapper and grouper live on ledges, rock and wrecks. Tap a spot for its depth and bottom temp.',
+    basemap: 'chart', on: ['contours', 'depthshade', 'relief', 'structures', 'hardbottom'],
     fish: { group: 'reef_bottom', count: 3 },
   },
   {
     id: 'inshore', title: 'Inshore: sheepshead, flounder, trout',
-    why: 'Satellite photo shows oyster bars, channels and jetties, with the chart lightly on top. Zoom in on a bay, river or jetty to see inshore spots.',
+    shows: 'A satellite photo with the chart lightly on top, and marked reefs and wrecks.',
+    why: 'The photo shows the oyster bars, grass, docks and creek mouths they feed around. Zoom in on a bay, river or jetty.',
     basemap: 'photo', overlay: 0.4, on: ['structures'],
     fish: { pick: INSHORE_FISH, count: 3, inSeason: true },
   },
   {
     id: 'cobia', title: 'Cobia run',
-    why: 'Pink beach band for sight-fishing cobia with rays, plus wrecks and reefs where they stack up. Cobia follow 68°F+ water.',
+    shows: 'A pink band along the beach to search, water temp, reefs and wrecks.',
+    why: 'Captains check the rays along the beach for cobia, and try the wrecks too. Most tag signals came at 68-86°F.',
     basemap: 'chart', on: ['contours', 'structures', 'sst', 'cobia-run'],
     fish: { pick: ['cobia'] },
   },
   {
     id: 'clean', title: 'Just the chart',
-    why: 'Chart, depth lines and reefs only. Everything else off.',
+    shows: 'The chart, depth lines and reefs. Everything else off.',
+    why: 'A clean start when the map has too much on it.',
     basemap: 'chart', on: ['contours', 'structures'],
     fish: { none: true },
   },
@@ -118,13 +131,14 @@ export function presetState(p, hs, center) {
   return { basemap: p.basemap, overlay: p.overlay ?? 0, layers, species: pickFish(p.fish, hs, center) };
 }
 
-function summary(state, hs) {
-  const on = MANAGED.filter((id) => state.layers?.[id]?.on).map((id) => LABELS[id]);
+/** known (optional): only name layers this version of the app has. */
+function summary(state, hs, known) {
+  const on = MANAGED.filter((id) => state.layers?.[id]?.on && (!known || known[id])).map((id) => LABELS[id]);
   const fish = (state.species || []).map((id) => hs?.speciesName(id) || id);
   return { base: BASE_LABELS[state.basemap] || 'Chart', on, fish };
 }
 
-export function initViews({ capture, apply, restore = null, hotspots, map, pins = null, onChange = null }) {
+export function initViews({ capture, apply, restore = null, hotspots, map, pins = null, onChange = null, canShow = null, onUsed = null }) {
   // pins (optional, js/rail.js): { isPinned(kind, id), toggle({ kind, id, label, icon }) } -> a "+" on each card pins it to the rail
   const pinBtn = (kind, id, label, icon) => (pins ? `<button type="button" class="vw-pin" data-pin-kind="${esc(kind)}" data-pin-id="${esc(id)}" data-pin-label="${esc(label)}" data-pin-icon="${esc(icon)}" aria-pressed="${!!pins.isPinned(kind, id)}" aria-label="${pins.isPinned(kind, id) ? 'Unpin' : 'Pin'} ${esc(label)} to the side bar">${pins.isPinned(kind, id) ? '📌' : '+'}</button>` : '');
   let saved = loadSavedViews();
@@ -154,13 +168,14 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
 
   function presetCard(p) {
     const st = presetState(p, null, null);
-    const s = summary(st, null);
+    const s = summary(st, null, capture().layers);
     const fish = p.fish.none ? 'No fish hot spots'
       : p.fish.group || p.fish.inSeason ? 'Fish: the ones in season here'
         : `Fish: ${p.fish.pick.map((id) => hotspots()?.speciesName(id) || id).join(', ')}`;
     const on = isActive('preset', p.id);
     return `<div class="vw-card-wrap"><button type="button" class="vw-card${on ? ' is-on' : ''}" data-preset="${esc(p.id)}" aria-pressed="${on}">
       <b>${esc(p.title)}</b>${on ? '<span class="vw-on">On · tap to turn off</span>' : ''}
+      <span class="vw-shows">${esc(p.shows)}</span>
       <help-note class="vw-why">${esc(p.why)}</help-note>
       <span class="vw-what">${esc(s.base)} · ${esc(s.on.join(', ') || 'no layers')} · ${esc(fish)}</span>
     </button>${pinBtn('preset', p.id, PRESET_SHORT[p.id] || p.title, PRESET_ICONS[p.id] || '▦')}</div>`;
@@ -212,7 +227,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
   });
 
   // Tap a view: turn it on. Tap the view that is on: turn it off and put the map back.
-  async function use(kind, id, state, label, camera) {
+  async function use(kind, id, state, label, camera, preset = null) {
     close();
     if (isActive(kind, id)) {
       const a = active;
@@ -222,13 +237,21 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
       showToast(`${label} view off`, false);
       return;
     }
+    const swap = preset?.standIn;
+    let note = '';
+    if (swap && canShow && !(await canShow(swap.for))) {
+      state.layers[swap.for] = { on: false };
+      state.layers[swap.use] = { on: true };
+      note = swap.note;
+    }
     const now = capture();
     undoState = now;
     // switching straight from one view to another: turning the new one off goes back to the map before either
     const before = active ? active.before : now;
     await apply(state, { camera });
     setActive({ kind, id, before, after: capture() });
-    showToast(`${label} view on`, true);
+    onUsed?.();
+    showToast(`${label} view on.${note ? ` ${note}` : ''}`, true);
   }
 
   function nextName() {
@@ -262,7 +285,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
     const pre = e.target.closest('[data-preset]');
     if (pre) {
       const p = PRESET_VIEWS.find((x) => x.id === pre.dataset.preset);
-      if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false);
+      if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false, p);
       return;
     }
     const mine = e.target.closest('[data-mine]');
@@ -289,7 +312,7 @@ export function initViews({ capture, apply, restore = null, hotspots, map, pins 
   function close() { sheet.hidden = true; }
 
   // used by pinned rail icons and search
-  function usePreset(id) { const p = PRESET_VIEWS.find((x) => x.id === id); if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false); }
+  function usePreset(id) { const p = PRESET_VIEWS.find((x) => x.id === id); if (p) use('preset', p.id, presetState(p, hotspots(), map.getCenter()), p.title, false, p); }
   function useSaved(id) { const v = saved.find((x) => x.id === id); if (v) use('view', v.id, v.state, v.name, true); }
 
   return { open, close, usePreset, useSaved, isActive, render: () => { if (!sheet.hidden) render(); }, toggle() { sheet.hidden ? open() : close(); }, get saved() { return saved; } };

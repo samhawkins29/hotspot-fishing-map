@@ -221,23 +221,10 @@ export function initTopSpots(map, opts) {
     map.once('moveend', () => { flying = false; seenBox = viewBoxOf(map); renderCard(); onPick?.(z.lon, z.lat); });
   });
 
-  // Keep the stack readable: heat map under the breaks and route, top-spot marks on top.
-  function order() {
-    const ids = map.getStyle().layers.map((l) => l.id);
-    const under = ['breaks-casing', 'route-casing'].map((id) => ids.indexOf(id)).filter((i) => i >= 0);
-    if (map.getLayer('hotspots') && under.length) {
-      const lowest = ids[Math.min(...under)];
-      if (ids.indexOf('hotspots') > ids.indexOf(lowest)) map.moveLayer('hotspots', lowest);
-    }
-    const top = undefined; // above everything, so reef dots never hide the numbers
-    for (const id of [OUTLINE, PTS, PTS + '-num']) if (map.getLayer(id)) map.moveLayer(id, top);
-  }
-
   // new scores: a different fish pick makes a fresh list for the view on screen; new satellite data for the
   // same fish re-scores the same view (the list's place on the map stays where it was)
   function update() {
     pickVisible(fishKey() !== listKey);
-    order();
   }
 
   const start = () => { ensureLayers(); update(); };

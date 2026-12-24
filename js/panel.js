@@ -12,6 +12,9 @@
 //   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
 //   item.opacityLabel / item.showOpacity: rename or hide the ⋯ slider
 //   item.inlineOpacity: show the slider right under the row while the layer is on (not behind ⋯)
+//   item.keyOpen: show the color key right under the row while the layer is on (not behind ⋯)
+//   item.rare: waits behind "More" until it is on or searched for
+//   section.fixed: rows keep their order (normally the ones that are on come first); section.sub: small text by the title
 //   item.status: optional 'peak' | 'fair' | 'slow' | 'off' -> colored dot before the label (good time to fish, not legal season)
 
 import { notesOn } from './notes.js';
@@ -121,10 +124,11 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const help = !!(it.hint || it.note);
     const lines = (notes && it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : '') + (it.alert ? `<small class="sp-hint sp-alert">${esc(it.alert)}</small>` : '');
     const inMore = [it.facts, notes ? it.note : ''].filter(Boolean);
-    const hasMore = (hasOpacity && !inlineOp) || sw || inMore.length;
+    const keyRow = sw && it.keyOpen ? `<div class="sp-swatches sp-key">${sw}</div>` : '';
+    const hasMore = (hasOpacity && !inlineOp) || (sw && !keyRow) || inMore.length;
     const extra = more && hasMore ? `<div class="sp-extra">
         ${hasOpacity && !inlineOp ? opRow('') : ''}
-        ${sw ? `<div class="sp-swatches">${sw}</div>` : ''}
+        ${sw && !keyRow ? `<div class="sp-swatches">${sw}</div>` : ''}
         ${inMore.map((t) => `<div class="sp-note">${esc(t)}</div>`).join('')}
       </div>` : '';
     const noteOpen = !notes && help && openNote.has(it.id);
@@ -151,6 +155,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         ${noteBtn}${moreBtn}
       </div>
       ${noteBox}
+      ${keyRow}
       ${inline}
       ${extra}
       ${it.attach ? `<div class="sp-attach" data-attach="${esc(it.id)}"></div>` : ''}
@@ -177,22 +182,24 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
         const subs = new Map();
         for (const i of items) if (i.parent) (subs.get(i.parent) || subs.set(i.parent, []).get(i.parent)).push(i);
         const tops = items.filter((i) => !i.parent || !items.some((p) => p.id === i.parent));
-        const ordered = [...tops.filter((i) => i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)), ...tops.filter((i) => !(i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)))];
+        const ordered = s.fixed ? tops : [...tops.filter((i) => i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)), ...tops.filter((i) => !(i.choices || i.on || (subs.get(i.id) || []).some((c) => c.on)))];
         items = ordered.flatMap((i) => [i, ...(subs.get(i.id) || [])]);
       }
-      const showAll = qWords.length || expanded.has(s.id) || items.length <= limit + 1;
-      const shown = showAll ? items : items.slice(0, limit);
+      const rare = s.fixed && !qWords.length ? items.filter((i) => i.rare && !i.on) : [];
+      const folds = s.fixed ? rare.length > 0 : items.length > limit + 1;
+      const showAll = qWords.length || expanded.has(s.id) || !folds;
+      const shown = showAll ? items : s.fixed ? items.filter((i) => !rare.includes(i)) : items.slice(0, limit);
       const onCount = s.items.filter((i) => i.on).length;
       html += `<section class="sp-section" data-sid="${esc(s.id)}">
         <button type="button" class="sp-head" aria-expanded="${!isCollapsed}">
-          <span>${esc(s.title)}</span>${onCount ? `<span class="sp-count">${onCount} on</span>` : ''}<span class="sp-chev">${isCollapsed ? '▸' : '▾'}</span>
+          <span>${esc(s.title)}${s.sub ? ` <small class="sp-headsub">${esc(s.sub)}</small>` : ''}</span>${onCount && !s.sub ? `<span class="sp-count">${onCount} on</span>` : ''}<span class="sp-chev">${isCollapsed ? '▸' : '▾'}</span>
         </button>
         ${isCollapsed || !s.filters?.length ? '' : `<div class="sp-chips" role="group" aria-label="Filter ${esc(s.title)}">${
           [{ id: '', label: 'All' }, ...s.filters].map((x) => `<button type="button" class="sp-chip" data-filter="${esc(x.id)}" aria-pressed="${(activeFilter[s.id] || '') === x.id}">${esc(x.label)}</button>`).join('')}</div>`}
         ${isCollapsed || !s.legend ? '' : `<div class="sp-legend"><span class="sp-legend-where">${esc(s.legend)}:</span> <span class="sp-dot s-peak"></span>Hot <span class="sp-dot s-fair"></span>Fair <span class="sp-dot s-slow"></span>Slow <span class="sp-dot s-off"></span>Not around <span class="sp-legend-note">Not legal season.</span></div>`}
         ${isCollapsed ? '' : `<div class="sp-items">${shown.map(itemHTML).join('')}
-          ${!showAll ? `<button type="button" class="sp-showall">Show all ${items.length}</button>` : ''}
-          ${!qWords.length && expanded.has(s.id) && items.length > limit + 1 ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}
+          ${!showAll ? `<button type="button" class="sp-showall">${s.fixed ? `More (${rare.length})` : `Show all ${items.length}`}</button>` : ''}
+          ${!qWords.length && expanded.has(s.id) && folds ? `<button type="button" class="sp-showall less">Show fewer</button>` : ''}
         </div>`}
       </section>`;
     }
@@ -258,7 +265,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     // update section count without re-rendering (keeps focus and scroll)
     const sec = el.closest('.sp-section');
     const s = data.find((x) => x.id === sec.dataset.sid);
-    const n = s.items.filter((i) => i.on).length;
+    const n = s.sub ? 0 : s.items.filter((i) => i.on).length;
     let c = sec.querySelector('.sp-count');
     if (n && !c) { c = document.createElement('span'); c.className = 'sp-count'; sec.querySelector('.sp-head').insertBefore(c, sec.querySelector('.sp-chev')); }
     if (c) { if (n) c.textContent = `${n} on`; else c.remove(); }

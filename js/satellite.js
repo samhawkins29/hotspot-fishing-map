@@ -319,7 +319,6 @@ export function initSatellite(map, opts = {}) {
     const cells = gapCells(g.age, width, height, g);
     const veil = [0, ...GAP_BANDS.map((b) => rgba(70, 78, 88, b.alpha))];
     showCanvas(map, 'sat-gaps', renderMercator(g.grid, (i) => veil[cells[i]]), beforeId, { 'raster-opacity': layerState.filled.opacity, 'raster-resampling': 'nearest' });
-    if (map.getLayer(beforeId)) map.moveLayer('sat-gaps', beforeId); // stays above a color layer added later
     const features = gapLabels(cells, g.age, width, height, g).map((l) => ({
       type: 'Feature', properties: { text: fmtAge(l.ageH), room: l.room },
       geometry: { type: 'Point', coordinates: [west + l.x / (width - 1) * (east - west), north - l.y / (height - 1) * (north - south)] },
@@ -390,7 +389,8 @@ export function initSatellite(map, opts = {}) {
     const [pid, item] = pickSST();
     const chlItem = pickCHL();
     try {
-      const sst = pid && layerState.sst.on ? await loadSST(pid, item) : (pid ? { lazy: true, productId: pid, item } : null);
+      // loaded even while another picture is showing, so a tap still reads the water temp
+      const sst = !pid ? null : layerState.sst.on ? await loadSST(pid, item) : await loadSST(pid, item).catch(() => ({ lazy: true, productId: pid, item }));
       // a water color day that isn't saved (offline) must not stop the water temp from showing
       const chl = chlItem && layerState.chl.on ? await loadCHL(chlItem).catch(() => null) : (chlItem ? { lazy: true, item: chlItem } : null);
       if (seq !== loadSeq) return;
@@ -846,12 +846,29 @@ export function initSatellite(map, opts = {}) {
   }
 
   const controller = {
+    /** Share (0..1) of the water inside `bounds` that has a water color reading today; clouds leave the rest blank. */
+    async chlShare(bounds) {
+      const it = pickCHL(), [pid, sstItem] = pickSST();
+      if (!it || !pid) return 0;
+      const [c, t] = await Promise.all([loadCHL(it), loadSST(pid, sstItem)]);
+      let water = 0, seen = 0;
+      const g = c.grid, dx = (g.east - g.west) / (g.width - 1), dy = (g.north - g.south) / (g.height - 1);
+      for (let y = 0; y < g.height; y += 3) for (let x = 0; x < g.width; x += 3) {
+        const lon = g.west + x * dx, lat = g.north - y * dy;
+        if (lon < bounds.getWest() || lon > bounds.getEast() || lat < bounds.getSouth() || lat > bounds.getNorth()) continue;
+        const i = cellIndex(t.grid, lon, lat);
+        if (i < 0 || Number.isNaN(t.grid.data[i])) continue; // land
+        water++;
+        if (!Number.isNaN(g.data[y * g.width + x])) seen++;
+      }
+      return water ? seen / water : 0;
+    },
     /** 1 = normal; below 1 fades water temp and chlorophyll (used while fish hot spots show). */
     setDim(f) { const v = Math.max(0.1, Math.min(1, f)); if (v !== dim) { dim = v; applyVisibility(); } },
     items: [
-      item('sst', 'Sea surface temperature'),
-      item('chl', 'Chlorophyll (water color)'),
-      item('filled', 'Cloud gaps and how old they are'),
+      item('sst', 'Water temperature'),
+      item('chl', 'Water color (chlorophyll)'),
+      item('filled', 'Cloud gaps'),
       item('sarg', 'Weedlines (Sargassum)'),
     ],
     renderControls(el) { controlEls.add(el); refreshUI(); },
