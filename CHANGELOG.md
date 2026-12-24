@@ -14,6 +14,11 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
+### 3:25 PM — Long trip page: how far short your boat is, in the same miles as the range you need
+
+- **What:** On **Long trip**, when your boat can't make it, the shortfall now matches the figure above it. For the Dry Tortugas with a 200 nm boat, the page said to have 285 nm and then "57 nm short"; it now says "200 nm range is 85 nm short of that". Whether a trip fits was right before and hasn't changed. `dev/longtrip-check.mjs` checks it. SW v105-longtrip-2.
+- **Why:** The 57 left out the third kept in reserve, so someone could have carried too little extra range. Found while checking the live page after the day planner's boat range was connected.
+
 ### 3:40 PM — Simpler layers and updated map views ([#115](https://github.com/samhawkins29/hotspot-fishing-map/pull/115))
 
 - **What:** **Layers** is in four groups: Color the map, Edges and currents, Depth, reefs and waypoints, Fish hot spots. **Color the map** holds water temperature, water color, bottom temperature and bottom depth, and shows **one at a time**: turn one on and the other goes off, turn it off and the one you had comes back. The one that is on shows its color key. Fish havens and the 1963 grounds wait behind More. Satellite dates and colors start folded. **Nothing covers what matters:** depth lines and weed now draw over the hot spot colors, and your boat is always on top. **Map views** say in plain words what each shows and why. Wahoo adds weed. Mahi shows water color, or water temp when clouds hide it, and says so. Kingfish adds hard bottom and drops water color. Bottom fishing drops the permit zones and adds shaded relief. On a phone, a view opens with the cards folded so you see the map. Tapping the map reads the water temp whichever picture is showing. Saved views still work; one saved with two color pictures now shows one. New `js/stack.js`, `docs/LAYERS.md`, `dev/layers-check.mjs`. SW v104-layers-1.

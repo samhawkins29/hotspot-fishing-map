@@ -7,7 +7,8 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { longTripExtra, tripKind, currentFactor, fullTankFor, SLOW_X, SLOW_KN, CURRENT_KN, LONG_NM } from '../js/longtrip-engine.js';
-import { sectionsFor } from '../js/longtrip.js';
+import { sectionsFor, fuelHTML } from '../js/longtrip.js';
+import { check } from '../js/boat.js';
 import { INLETS } from '../js/inlets.js';
 
 let fails = 0;
@@ -48,6 +49,13 @@ const go = (from, to, cruiseKn = 25) => { const nm = 100; return longTripExtra({
 ok(longTripExtra({ dayNm: 160, farthestNm: 80 }).addNm > longTripExtra({ dayNm: 160, farthestNm: 80, points: [mayport, { lat: 30.4, lon: -79.85 }, mayport] }).addNm, 'with no positions it assumes the worst');
 ok(longTripExtra({ dayNm: 160, farthestNm: 80, points: [inlet('tampa'), { lat: 27.6, lon: -84.3 }, inlet('tampa')] }).currentNm === 0, 'no Gulf Stream added off the Gulf coast');
 ok(fullTankFor(200) === 300, 'two thirds of the tank has to cover it');
+{ // the shortfall is in the same miles as the full-tank figure above it: 285 needed, 200 in the boat, 85 short
+  const extra = longTripExtra({ dayNm: 118, farthestNm: 59, points: [inlet('keywest'), place('garden_key'), inlet('keywest')], cruiseKn: 25 });
+  const words = (rangeNm) => fuelHTML(118, extra, check(118, extra, { rangeOn: true, rangeNm }), data);
+  const need = fullTankFor(118 + extra.addNm);
+  ok(words(200).includes(`200 nm range is ${need - 200} nm short`), `a 200 nm boat is ${need - 200} nm short of ${need}`);
+  ok(words(need).includes('covers this') && words(need - 1).includes('is 1 nm short'), 'the verdict turns at the figure shown');
+}
 ok(['garden_key', 'bimini', 'west_end'].every((id) => place(id).start.every((s) => inlet(s))), 'every starting inlet exists');
 ok(longTripExtra({ dayNm: 0, farthestNm: 90 }) === null, 'no miles, no answer');
 
