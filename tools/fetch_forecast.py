@@ -246,6 +246,19 @@ def fetch_site_copy(site):
         return None
 
 
+def issue_time(iso, now=None):
+    """When NWS issued the text. It has sent 12:20 am as 12:20 (noon), an issue time hours in the future
+    (Jacksonville, Dec 24 2026): a time still ahead of the clock is taken as 12 hours earlier."""
+    try:
+        t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        now = now or dt.datetime.now(dt.timezone.utc)
+        if t.tzinfo and t > now + dt.timedelta(minutes=15) and t.hour == 12:
+            return (t - dt.timedelta(hours=12)).isoformat()
+    except ValueError:
+        pass
+    return iso
+
+
 def zone_forecast(src, zid):
     last = None
     for kind in ("forecast", "coastal"):
@@ -256,7 +269,7 @@ def zone_forecast(src, zid):
                        for x in p.get("periods") or []]
             periods = [x for x in periods if x["text"]][:MAX_PERIODS]
             if periods:
-                return p.get("updated") or p.get("generatedAt"), periods
+                return issue_time(p.get("updated") or p.get("generatedAt")), periods
         except Exception as e:  # noqa: BLE001
             last = e
     raise last or ValueError("no periods")
