@@ -27,8 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Sep: Spawning in shallow bays. ([Louisiana Sea Grant](https://www.laseagrant.org/fisheries/sea-catfish/) B)
 - Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 30 to 34% of hauls in these months, 16 to 21% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- May-Sep. BIGBEND: Best in May-Sep: anglers caught them on 21% of boat trips inside 10 miles, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- May, Jul-Sep. ECF: Best in May and Jul-Sep: anglers caught them on 24% of trips in bays and rivers, against 16% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May-Sep. BIGBEND: Best in May-Sep: anglers caught them on 22% of boat trips inside 10 miles, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- May, Jul-Aug. ECF: Best in May and Jul-Aug: anglers caught them on 25% of trips in bays and rivers, against 17% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 15% of trips in bays and rivers, against 6% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. PAN: Best in May-Sep: anglers caught them on 14% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Aug. SW: Best in May-Aug: anglers caught them on 15% of trips in bays and rivers, against 8% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
@@ -169,13 +169,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.3 | 0.3 | 0.5 | 0.8 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.6 | 0.4 |
 | ECF | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
-| SE | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.7 | 0.4 | 0.5 |
+| SE | 0.3 | 0.4 | 0.4 | 0.5 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | BIGBEND | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.5 | 0.3 |
 | PAN | 0.3 | 0.3 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.8 | 0.6 | 0.5 | 0.3 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 10/12 months; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 7/12 months; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.75, front 0.75, chlorophyll 0, slope 0.
 
@@ -203,7 +203,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; ECF: peak Apr, Ma
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE May 0.8; PAN Sep 0.8, Oct 0.6; SE Feb 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

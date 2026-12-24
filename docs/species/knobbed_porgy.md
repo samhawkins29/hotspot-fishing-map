@@ -26,8 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Apr-May. NE, ECF: Peak spawning, about 150-195 ft off the Carolinas and Georgia. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
-- Jan. SW: Best in Jan: anglers caught them on 5% of boat trips past 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW Feb-Dec; BIGBEND all year; PAN all year.
+- **Still missing:** NE Jun-Mar; ECF Jun-Mar; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -164,11 +163,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| SW | 0.5 | 0.5 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
+| SW | 0.5 | 0.5 | 0.6 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | BIGBEND | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.6 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.5 |
 
-NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
+NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 10/12 months; BIGBEND: peak none; shown 12/12 months; PAN: peak none; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.95, structure 0.8, front 0, chlorophyll 0, slope 0.
 
@@ -197,6 +196,7 @@ NE: peak all year; ECF: peak none; shown 12/12 months; SE: not shown; KEYS: not 
 ## Changes made to this fish
 
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 2-5 -> 3-7 (peak April-May). Why: Sedberry 2006.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.4, May 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

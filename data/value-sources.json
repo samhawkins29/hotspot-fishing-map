@@ -327,7 +327,8 @@
    "season": [
     "perkinson2018",
     "perkinson2019",
-    "friess2021"
+    "friess2021",
+    "mrip"
    ],
    "structure": [
     "perkinson2018"
@@ -806,8 +807,7 @@
    ],
    "season": [
     "vecchio2025",
-    "safmc_spawning",
-    "mrip"
+    "safmc_spawning"
    ],
    "structure": [
     "vecchio2025",
@@ -1110,8 +1110,7 @@
   "weakfish": {},
   "southern_kingfish": {
    "season": [
-    "clardy2014",
-    "mrip"
+    "clardy2014"
    ]
   },
   "ladyfish": {
@@ -1666,8 +1665,7 @@
    ],
    "season": [
     "serfs_trends2025",
-    "fishbase_tomtate",
-    "mrip"
+    "fishbase_tomtate"
    ],
    "structure": [
     "manooch1982",
@@ -1689,9 +1687,6 @@
    ],
    "spawning": [
     "waltz1982"
-   ],
-   "season": [
-    "mrip"
    ]
   }
  }

@@ -151,7 +151,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | | Value |
 |---|---|
 | Group | Reef / bottom (zones: nearshore, offshore) |
-| Overall confidence | medium; season basis: mixed |
+| Overall confidence | medium; season basis: estimate |
 | Depth ft (min / core / max) | 10 / 30-180 / 300; confidence medium |
 | Depth in NE | 10 / 30-70 / 300 |
 | Depth in ECF | 10 / 30-70 / 300 |
@@ -181,9 +181,9 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | KEYS | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 |
 | SW | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 | 0.7 |
 | BIGBEND | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.7 | 0.6 |
-| PAN | 0.9 | 0.5 | 0.6 | 0.8 | 0.9 | 0.8 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.8 |
+| PAN | 0.5 | 0.5 | 0.6 | 0.8 | 0.9 | 1 | 1 | 1 | 0.9 | 0.8 | 0.6 | 0.5 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Jan, Apr, May, Jun, Jul, Aug, Sep, Oct, Dec; shown 12/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
 

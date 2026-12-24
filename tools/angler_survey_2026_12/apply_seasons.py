@@ -4,8 +4,8 @@
     python3 -I tools/angler_survey_2026_12/apply_seasons.py             apply (safe to run again)
     python3 -I tools/angler_survey_2026_12/apply_seasons.py --check     exit 1 if a run would change anything
 
-Two sets: APPROVED, the 18 fish and areas that were clearly off, each looked at by hand and approved by Samuel, and
-season-changes.json, the smaller misses worked out by seasons.py. APPROVED wins where both name a month.
+Two sets: BY_HAND, the 18 fish and areas that were clearly off (Samuel asked for these) plus cobia, each looked at one by one, and
+season-changes.json, the smaller misses worked out by seasons.py. BY_HAND wins where both name a month.
 Adds "mrip" to the season sources of each fish changed. Run tools/grade_sources.py afterwards.
 """
 import json
@@ -15,12 +15,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "..", "data")
 SRC = "mrip"
-APPROVED = {  # fish -> area -> month -> value
+BY_HAND = {  # fish -> area -> month -> value
     "dolphinfish": {"SE": {9: 0.9, 10: 1.0, 11: 0.7}, "ECF": {7: 0.6, 8: 0.6, 10: 0.8, 11: 0.5}, "KEYS": {9: 0.7, 10: 0.5}},
     "spanish_mackerel": {"KEYS": {3: 0.5, 4: 0.1, 5: 0.1, 6: 0.1, 7: 0.1, 8: 0.1, 9: 0.1, 11: 0.9}, "BIGBEND": {6: 0.5, 7: 0.5, 8: 0.5, 11: 0.8, 12: 0.5}},
     "common_snook": {"BIGBEND": {1: 0.4, 2: 0.4, 3: 0.4, 4: 0.6, 11: 0.5, 12: 0.4}},
     "ladyfish": {"BIGBEND": {1: 0.6, 2: 0.6, 3: 0.6, 11: 0.6, 12: 0.6}},
-    "bluefish": {"PAN": {5: 0.6, 6: 0.6, 7: 0.6, 8: 0.6, 9: 0.6}},
+    "bluefish": {"PAN": {5: 0.6, 6: 0.6, 7: 0.6, 8: 0.6, 9: 0.6, 10: 0.5}},
     "almaco_jack": {"SE": {7: 0.8, 8: 0.8, 9: 0.8, 10: 0.8}},
     "king_mackerel": {"SW": {3: 0.9, 5: 0.6}, "ECF": {12: 0.8, 1: 0.8}, "NE": {9: 0.6, 10: 0.5, 11: 0.5}},
     "cero": {"KEYS": {6: 0.4, 7: 0.4, 8: 0.4, 9: 0.4}},
@@ -29,6 +29,15 @@ APPROVED = {  # fish -> area -> month -> value
     "crevalle_jack": {"NE": {11: 0.3}},
     "blackfin_tuna": {"KEYS": {6: 0.6, 7: 0.6}},
     "jolthead_porgy": {"KEYS": {6: 0.5, 7: 0.5, 8: 0.5, 9: 0.5, 10: 0.5}},
+    # Compared between areas too: ocean trips that caught one, November to January, 4-5% in NE and ECF, 2% in KEYS and SW, under 1% in SE all year
+    "cobia": {"NE": {1: 0.4, 11: 0.5, 12: 0.5}, "ECF": {7: 0.7, 9: 0.6, 10: 0.5, 11: 0.8}, "SE": {1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5, 9: 0.4, 10: 0.4, 12: 0.5},
+              "KEYS": {1: 0.6, 2: 0.5, 3: 0.5, 4: 0.4, 5: 0.4, 9: 0.4, 10: 0.5, 11: 0.6, 12: 0.6}, "SW": {3: 0.4, 11: 0.7, 12: 0.6}, "PAN": {10: 0.5}},
+}
+TEXT = {  # the season line on the card, where the old one no longer fits
+    "king_mackerel": "All year off southeast Florida and winter in the Keys; spring and fall runs on the west coast; summer up north.",
+    "dolphinfish": "Run north through Florida in spring and early summer, peaking Apr-Jun off east-central and northeast Florida; good into October off southeast Florida; summer offshore in the Panhandle.",
+    "cero": "A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida.",
+    "cobia": "Winter off Cape Canaveral and in the Keys, a small spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs. Anglers catch few off southeast Florida at any time.",
 }
 
 
@@ -39,7 +48,7 @@ def load(name):
 
 def changes():
     """fish -> area -> {month: value}, both sets together."""
-    out = {f: {r: dict(m) for r, m in v.items()} for f, v in APPROVED.items()}
+    out = {f: {r: dict(m) for r, m in v.items()} for f, v in BY_HAND.items()}
     for f, areas in load(os.path.join(HERE, "season-changes.json")).items():
         for r, x in areas.items():
             mine = out.setdefault(f, {}).setdefault(r, {})
@@ -55,10 +64,15 @@ def main():
     before = {k: json.dumps(v) for k, v in files.items()}
     species = {s["id"]: s for s in files["hotspot-rules.json"]["species"]}
     todo = changes()
+    for f, areas in load(os.path.join(HERE, "season-before.json")).items():      # start clean, so a correction that was dropped goes back
+        if f in todo:
+            species[f]["season"] = areas
     for f, areas in todo.items():
         for r, months in areas.items():
             for m, v in months.items():
                 species[f]["season"][r][m - 1] = v
+        if f in TEXT:
+            species[f]["why"]["season"] = TEXT[f]
         if species[f].get("season_basis") == "estimate":
             species[f]["season_basis"] = "mixed"
         backed = files["value-sources.json"]["fish"].setdefault(f, {}).setdefault("season", [])

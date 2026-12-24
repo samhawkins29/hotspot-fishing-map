@@ -8,10 +8,10 @@ https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/
 
 Writes angler-survey.json beside this file. For each fish and area of the app:
   water    where most of the catch was: inland (bays, rivers), near (ocean inside 3 miles, 10 on the Gulf side), off (farther out)
-  pct      share of interviewed trips in that water that caught the fish, kept or let go, January to December
-  trips    interviews behind each month
+  pct      share of interviewed trips (one boat party or shore group = one trip) in that water that caught the fish, kept or let go, January to December
+  trips    trips behind each month
   best     months that beat the year's average beyond chance, when the pattern also holds in odd and even years apart
-Plain shares of interviews, not NOAA's weighted catch estimates. Rows NOAA filled in from other years are dropped.
+Plain shares of trips, not NOAA's weighted catch estimates. Rows NOAA filled in from other years are dropped.
 A closed season changes who goes fishing for what, so months say less for fish with one.
 """
 import glob
@@ -58,15 +58,27 @@ def shares(t):
     return out
 
 
-def main():
-    trips = load(sys.argv[1], "trip", ["ID_CODE", "PSU_ID", "YEAR", "ST", "CNTY", "MODE_FX", "AREA_X", "MONTH"])
+def parties(folder):
+    """Trips and catches by boat party. NOAA books a group's kept fish on one member's interview (LEADER), so counting
+    interviews one by one makes kept fish look rarer than they are."""
+    trips = load(folder, "trip", ["ID_CODE", "PSU_ID", "YEAR", "ST", "CNTY", "MODE_FX", "AREA_X", "MONTH", "LEADER", "INTSITE", "PRIM1_COMMON", "PRIM2_COMMON"])
     trips = trips.assign(month=pd.to_numeric(trips.MONTH), region=pd.to_numeric(trips.CNTY).map(COUNTY), water=trips.AREA_X.map(WATER))
     trips = trips[(trips.month <= 12) & trips.region.notna() & trips.water.notna() & (trips.ID_CODE.str[5:9] == trips.YEAR)].drop_duplicates("ID_CODE")
     trips = trips[(trips.water == "inland") | (trips.MODE_FX != "3")]          # ocean water: boats only
-    catch = load(sys.argv[1], "catch", ["ID_CODE", "ST", "COMMON", "CLAIM_UNADJ", "HARVEST_UNADJ", "RELEASE_UNADJ"])
+    leader = trips.set_index("ID_CODE").LEADER
+    trips = trips.assign(own=trips.ID_CODE == trips.LEADER).sort_values("own", ascending=False, kind="stable").drop_duplicates("LEADER")
+    trips = trips.assign(ID_CODE=trips.LEADER).drop(columns=["LEADER", "own"]).reset_index(drop=True)
+    catch = load(folder, "catch", ["ID_CODE", "ST", "COMMON", "CLAIM_UNADJ", "HARVEST_UNADJ", "RELEASE_UNADJ"])
     catch = catch[catch[["CLAIM_UNADJ", "HARVEST_UNADJ", "RELEASE_UNADJ"]].apply(pd.to_numeric, errors="coerce").sum(axis=1) > 0]
+    catch = catch.assign(ID_CODE=catch.ID_CODE.map(leader)).dropna(subset=["ID_CODE"])
+    return trips, catch, leader
+
+
+def main():
+    trips, catch, leader = parties(sys.argv[1])
     size = load(sys.argv[1], "size", ["ID_CODE", "COMMON", "LNGTH", "LNGTH_IMP"])
-    size = size[(pd.to_numeric(size.LNGTH_IMP) == 0) & pd.to_numeric(size.LNGTH).gt(0)].merge(trips, on="ID_CODE")
+    size = size[(pd.to_numeric(size.LNGTH_IMP) == 0) & pd.to_numeric(size.LNGTH).gt(0)]
+    size = size.assign(ID_CODE=size.ID_CODE.map(leader)).merge(trips, on="ID_CODE")
     size = size.assign(inch=pd.to_numeric(size.LNGTH) / 25.4)
     with open(os.path.join(DATA, "hotspot-rules.json"), encoding="utf-8") as h:
         ids = [s["id"] for s in json.load(h)["species"]]

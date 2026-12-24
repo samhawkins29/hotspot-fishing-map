@@ -164,15 +164,15 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.6 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.7 |
-| ECF | 0.8 | 0.9 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.7 | 0.5 |
+| NE | 0.4 | 0.4 | 0.5 | 0.5 | 0.7 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.8 |
+| ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.7 | 0.5 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.5 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.6 | 0.4 |
-| BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.5 | 0.5 |
-| PAN | 0.4 | 0.4 | 0.6 | 0.6 | 0.7 | 0.7 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+| BIGBEND | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
+| PAN | 0.4 | 0.4 | 0.6 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 1 | 1 | 0.8 | 0.5 |
 
-NE: peak Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
+NE: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 10/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 10/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -201,6 +201,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; ECF: peak Jan, Feb, Ma
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Mar 0.45, Apr 0.45, May 0.65, Dec 0.8. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

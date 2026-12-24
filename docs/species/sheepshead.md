@@ -34,13 +34,14 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Mar-Apr: Usual spawning months, after they move nearshore in late winter. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/porgy/sheepshead/) A)
 - May-Jun. NE: A club column finds them on the rocks with reds and trout. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - May-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 34 to 36% of hauls in these months, 15 to 22% in December to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- Dec-Mar. ECF: Best in Dec-Mar: anglers caught them on 12% of trips in bays and rivers, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Feb-Mar, Nov-Dec. NE: Best in Feb-Mar and Nov-Dec: anglers caught them on 10% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Nov. BIGBEND: Best in Nov: anglers caught them on 3% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. ECF: Best in Dec-Mar: anglers caught them on 11% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Feb-Mar, Nov-Dec. NE: Best in Feb-Mar and Nov-Dec: anglers caught them on 9% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Feb-Mar. PAN: Best in Feb-Mar: anglers caught them on 8% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Dec-Feb. SE: Best in Dec-Feb: anglers caught them on 4% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 15% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Jan-Feb. SE: Best in Jan-Feb: anglers caught them on 4% of trips in bays and rivers, against 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Dec-Mar. SW: Best in Dec-Mar: anglers caught them on 13% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Tip, Mar. NE: March: sheepshead fire up, whiting in surf, pompano and flounder follow. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/03-JOSFC-March-2008.pdf) B)
-- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Nov; KEYS May-Feb; SW May-Nov; BIGBEND May-Feb; PAN May-Jan.
+- **Still missing:** NE Jan, Jul-Oct; ECF Oct-Nov; SE May-Dec; KEYS May-Feb; SW May-Nov; BIGBEND May-Oct, Dec-Feb; PAN May-Jan.
 
 ### Spawning
 
@@ -193,15 +194,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 1 | 1 | 1 | 0.8 | 0.6 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 1 | 0.9 |
-| ECF | 1 | 1 | 1 | 0.7 | 0.6 | 0.5 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.8 |
+| NE | 1 | 1 | 1 | 0.8 | 0.5 | 0.4 | 0.4 | 0.4 | 0.5 | 0.6 | 0.9 | 0.9 |
+| ECF | 1 | 1 | 1 | 0.7 | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.6 | 0.6 | 0.8 |
 | SE | 0.7 | 0.7 | 0.7 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | KEYS | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | SW | 1 | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.8 |
-| BIGBEND | 1 | 1 | 1 | 0.6 | 0.4 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
-| PAN | 1 | 1 | 1 | 1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.5 |
+| BIGBEND | 1 | 1 | 1 | 0.7 | 0.6 | 0.4 | 0.4 | 0.6 | 0.6 | 0.6 | 0.6 | 0.8 |
+| PAN | 1 | 1 | 1 | 1 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 |
 
-NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Dec; shown 6/12 months; BIGBEND: peak Jan, Feb, Mar, Dec; shown 9/12 months; PAN: peak Jan, Feb, Mar, Apr; shown 5/12 months.
+NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 7/12 months; ECF: peak Jan, Feb, Mar, Dec; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Mar, Dec; shown 6/12 months; BIGBEND: peak Jan, Feb, Mar, Dec; shown 10/12 months; PAN: peak Jan, Feb, Mar, Apr, Dec; shown 5/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.85, front 0, chlorophyll 0, slope 0.
 
@@ -244,6 +245,7 @@ NE: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 8/12 months; ECF: peak Jan, Feb, Ma
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed techniques, caveats. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 49/72 before, 72/72 after).
 - 2026-12-19 [#32](https://github.com/samhawkins29/hotspot-fishing-map/pull/32): NE Florida: Nov 0.6 -> 0.7, Dec 0.8 -> 0.9; depth max 60 -> 90 ft and Feb-Mar core 15-55 ft so nearshore reefs and wrecks show; Dec-Mar inshore favors jetties, bridges and rock near the inlets (inlet pull) with a 46/55-78.8°F inshore temperature band; Mayport and Fernandina jetties now count as rock; NE techniques. Why: SC/GA agencies put spawning on nearshore reefs and jetties Feb-Apr; NOAA charts code the big jetties as 'pier', so they scored as docks.
 - 2026-12-19 [#33](https://github.com/samhawkins29/hotspot-fishing-map/pull/33) **(PR open, not live yet)**: NE + ECF max depth 60 -> 120 ft, so offshore reef sheepshead show. Why: on 18% of NOAA SERFS reef videos off Florida, 2% or less elsewhere (Bacheler 2019).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: SW Apr 0.6, May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4; BIGBEND Apr 0.65, Jun 0.4, Jul 0.4; ECF Apr 0.7, Jun 0.45, Jul 0.45, Aug 0.4, Sep 0.4; NE Apr 0.75, May 0.45, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.45, Nov 0.9; PAN May 0.4, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

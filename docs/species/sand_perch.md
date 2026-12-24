@@ -27,8 +27,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - May-Sep. NE, ECF: Spawning, about 55-155 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
 - Apr. NE, ECF: Survey traps caught them most at 70-110 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- Feb. SW: Best in Feb: anglers caught them on 22% of boat trips past 10 miles, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW Mar-Jan; BIGBEND all year; PAN all year.
+- Mar. PAN: Best in Mar: anglers caught them on 19% of boat trips inside 10 miles, against 11% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SW all year; BIGBEND all year; PAN Apr-Feb.
 
 ### Spawning
 
@@ -167,11 +167,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
 | SE | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
 | KEYS | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 |
-| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.9 | 0.8 |
-| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 0.6 | 0.6 | 1 | 1 | 1 | 0.9 | 0.8 | 0.7 |
-| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 0.7 | 1 | 0.9 | 0.7 | 0.6 |
+| SW | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
+| BIGBEND | 0.7 | 0.7 | 0.8 | 0.9 | 1 | 0.5 | 0.5 | 1 | 1 | 0.9 | 0.8 | 0.7 |
+| PAN | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.6 | 0.6 | 0.7 | 1 | 0.9 | 0.7 | 0.6 |
 
-NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak Jan, Feb, Mar, Apr, May, Nov, Dec; shown 12/12 months; BIGBEND: peak Mar, Apr, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Sep, Oct; shown 12/12 months.
+NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; SE: not shown; KEYS: not shown; SW: peak all year; BIGBEND: peak Mar, Apr, May, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Apr, May, Sep, Oct; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -202,6 +202,7 @@ NE: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; ECF: peak M
 - 2026-12-22 [#88](https://github.com/samhawkins29/hotspot-fishing-map/pull/88): NE best 20-105 ft, none past 180 ft (was 20-120, 260). Why: SERFS traps caught none past 180 ft.
 - 2026-12-23 [#92](https://github.com/samhawkins29/hotspot-fishing-map/pull/92): Score now uses survey catches near the spot. Held-back rank: NE 0.68 -> 0.91; East-central 0.48 -> 0.82. Helps only on reefs with a survey close by. Depth, season and other values unchanged.
 - 2026-12-23 [#95](https://github.com/samhawkins29/hotspot-fishing-map/pull/95): Spawning months 3-7 -> 3-9. Why: Sedberry 2006.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Jun 0.5, Jul 0.5; PAN Jun 0.55, Jul 0.6, Aug 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

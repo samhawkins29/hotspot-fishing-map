@@ -29,9 +29,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May, Aug-Oct. BIGBEND: Best in May and Aug-Oct: anglers caught them on 8% of boat trips inside 10 miles, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Apr-Aug. ECF: Best in Apr-Aug: anglers caught them on 9% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jun-Oct. NE: Best in Jun-Oct: anglers caught them on 8% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- May, Jul. PAN: Best in May and Jul: anglers caught them on 5% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - May-Sep. SW: Best in May-Sep: anglers caught them on 6% of trips in bays and rivers, against 3% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Jun-Jul, Nov-Feb; PAN Jun, Aug-Feb.
+- **Still missing:** NE Nov-Feb; ECF Sep-Feb; SW Oct-Feb; BIGBEND Jun-Jul, Nov-Feb; PAN Jun-Feb.
 
 ### Spawning
 
@@ -166,13 +165,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.1 | 0.1 | 0.3 | 0.6 | 0.7 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.3 |
-| ECF | 0.4 | 0.5 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.5 |
+| NE | 0.3 | 0.1 | 0.3 | 0.6 | 0.7 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.4 |
+| ECF | 0.4 | 0.4 | 0.6 | 0.7 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.4 | 0.4 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| SW | 0.3 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.4 |
-| BIGBEND | 0.1 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.3 |
-| PAN | 0.3 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.7 | 0.4 |
+| SW | 0.3 | 0.4 | 0.5 | 0.8 | 1 | 1 | 1 | 1 | 0.9 | 0.8 | 0.5 | 0.5 |
+| BIGBEND | 0.1 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 | 0.1 |
+| PAN | 0.3 | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 | 0.3 |
 
 NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 8/12 months.
 
@@ -202,7 +201,7 @@ NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Se
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Feb 0.3, Nov 0.5; ECF Jan 0.4, Feb 0.4, Mar 0.6, Dec 0.4; NE Jan 0.3, May 0.7, Nov 0.55, Dec 0.4; PAN Jan 0.3, Feb 0.3, Nov 0.6, Dec 0.3; SW Feb 0.4, Dec 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

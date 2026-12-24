@@ -30,8 +30,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Nov-Feb. NE, ECF: Peak spawning on outer live bottom, about 85-190 ft. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
 - Apr-Sep. NE, ECF: Past 130 ft. Survey traps caught none inside 110 ft and 1 set in 5 at 160-200 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-- Feb. PAN: Best in Feb: anglers caught them on 26% of boat trips past 10 miles, against 13% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Mar, Oct; ECF Mar, Oct; SW all year; BIGBEND all year; PAN Mar-Jan.
+- **Still missing:** NE Mar, Oct; ECF Mar, Oct; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 

@@ -27,9 +27,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Nov-Dec: Grown fish move offshore to spawn. ([Aquaculture center pinfish profile](https://www.srac.msstate.edu/pdfs/Fact%20Sheets/7210%20Species%20Profile-%20Pinfish,%20Lagodon%20rhomboides.pdf) B)
 - May-Sep. ECF: In the Indian River Lagoon, FWC nets had them in 48 to 53% of hauls in these months, 26 to 30% in November to January. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Jul, Sep-Oct. BIGBEND: Best in Jul and Sep-Oct: anglers caught them on 10% of boat trips inside 10 miles, against 5% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Jul, Oct-Nov. NE: Best in Jul and Oct-Nov: anglers caught them on 7% of trips in bays and rivers, against 4% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 22% of trips in bays and rivers, against 12% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jan-Jun, Aug-Sep; ECF Jan-Apr, Oct; SE Jan-Oct; KEYS Jan-Oct; SW Jan-Oct; BIGBEND Jan-Oct; PAN Jan-Aug.
+- Sep-Oct. PAN: Best in Sep-Oct: anglers caught them on 23% of trips in bays and rivers, against 13% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE Jan-Jun, Aug-Sep; ECF Jan-Apr, Oct; SE Jan-Oct; KEYS Jan-Oct; SW Jan-Oct; BIGBEND Jan-Jun, Aug; PAN Jan-Aug.
 
 ### Spawning
 
@@ -164,7 +165,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.6 | 0.5 | 0.5 | 0.6 | 0.7 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
+| NE | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.6 |
 | ECF | 0.8 | 0.8 | 0.9 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.8 |
 | SE | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.8 |
@@ -172,7 +173,7 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | BIGBEND | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.7 | 0.5 |
 | PAN | 0.5 | 0.5 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.7 |
 
-NE: peak Jun, Jul, Aug, Sep, Oct; shown 11/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
+NE: peak Jun, Jul, Aug, Sep, Oct; shown 12/12 months; ECF: peak all year; SE: peak all year; KEYS: peak all year; SW: peak all year; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.
 
@@ -202,7 +203,7 @@ NE: peak Jun, Jul, Aug, Sep, Oct; shown 11/12 months; ECF: peak all year; SE: pe
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Apr 0.7, May 0.7; PAN Nov 0.9, Dec 0.65. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

@@ -28,8 +28,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar-Apr: Most spawning is now, at dusk. ([Cassiano 2018](https://ask.ifas.ufl.edu/publication/FA160/pdf) B)
 - May-Jul. ECF: In the Indian River Lagoon, FWC nets had them in 20 to 22% of hauls in these months, 4 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- Sep-Oct. NE: Best in Sep-Oct: anglers caught them on 3% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE May-Aug, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May-Feb.
+- Aug-Oct. NE: Best in Aug-Oct: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- **Still missing:** NE May-Jul, Nov-Feb; ECF Aug-Feb; SW May-Feb; BIGBEND May-Feb; PAN May-Feb.
 
 ### Spawning
 
@@ -162,15 +162,15 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 | Region | J | F | M | A | M | J | J | A | S | O | N | D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| NE | 0.2 | 0.2 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.3 | 0.2 |
-| ECF | 0.7 | 0.3 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.6 | 0.5 | 0.4 | 0.3 |
+| NE | 0.2 | 0.2 | 0.4 | 0.4 | 0.5 | 0.7 | 0.7 | 0.7 | 0.6 | 0.5 | 0.3 | 0.2 |
+| ECF | 0.3 | 0.3 | 0.5 | 0.4 | 0.5 | 0.5 | 0.4 | 0.5 | 0.6 | 0.5 | 0.4 | 0.3 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SW | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 | 0.6 | 0.6 | 0.5 | 0.4 |
 | BIGBEND | 0.3 | 0.3 | 0.6 | 0.9 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.3 |
 | PAN | 0.2 | 0.2 | 0.5 | 0.8 | 1 | 1 | 0.9 | 0.9 | 0.9 | 0.8 | 0.5 | 0.2 |
 
-NE: peak none; shown 5/12 months; ECF: peak none; shown 4/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
+NE: peak none; shown 5/12 months; ECF: peak none; shown 6/12 months; SE: not shown; KEYS: not shown; SW: peak none; shown 9/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; PAN: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.75, structure 0.75, front 0, chlorophyll 0, slope 0.
 
@@ -200,7 +200,7 @@ NE: peak none; shown 5/12 months; ECF: peak none; shown 4/12 months; SE: not sho
 
 ## Changes made to this fish
 
-- No fish-specific changes since the first rule set (2026-12-17).
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: ECF Apr 0.4, May 0.5, Jun 0.5, Jul 0.4, Aug 0.5; NE Apr 0.4, May 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

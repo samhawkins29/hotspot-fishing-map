@@ -167,11 +167,11 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | ECF | 0.5 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.9 | 0.9 | 0.9 | 0.8 | 0.6 | 0.5 |
 | SE | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | KEYS | 0.6 | 0.6 | 0.6 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.6 | 0.6 |
-| SW | 0.8 | 0.8 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
-| BIGBEND | 0.2 | 0.2 | 0.4 | 0.7 | 0.7 | 1 | 1 | 1 | 1 | 0.8 | 1 | 1 |
+| SW | 0.7 | 0.7 | 0.7 | 0.9 | 1 | 1 | 1 | 1 | 1 | 0.9 | 0.9 | 0.8 |
+| BIGBEND | 0.2 | 0.2 | 0.4 | 0.7 | 1 | 1 | 1 | 1 | 1 | 0.8 | 0.4 | 0.2 |
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
-NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Jan, Feb, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 9/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
+NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -202,6 +202,7 @@ NE: peak May, Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Au
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: NE Jan 0.3, Feb 0.3, Mar 0.5, Dec 0.3; SW Jan 0.7, Feb 0.7, Nov 0.9, Dec 0.85. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 

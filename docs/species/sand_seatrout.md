@@ -26,8 +26,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - Feb, Dec. NE: Best in Feb and Dec: anglers caught them on 4% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Nov-Dec. PAN: Best in Nov-Dec: anglers caught them on 7% of trips in bays and rivers, against 2% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN Jan-Oct.
+- **Still missing:** NE Jan, Mar-Nov; SW all year; BIGBEND all year; PAN all year.
 
 ### Spawning
 
@@ -163,11 +162,11 @@ Local name in the list: NE: "White trout (sand seatrout)"; ECF: "White trout (sa
 | ECF | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | SE | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 | KEYS | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| SW | 0.7 | 0.7 | 0.8 | 0.6 | 0.5 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 |
+| SW | 0.7 | 0.7 | 0.8 | 0.9 | 0.5 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.4 | 0.8 |
 | BIGBEND | 0.6 | 0.6 | 0.7 | 0.9 | 1 | 0.9 | 0.8 | 0.8 | 0.9 | 1 | 0.9 | 0.7 |
-| PAN | 0.6 | 0.6 | 0.7 | 0.5 | 0.5 | 0.4 | 0.4 | 0.5 | 0.6 | 1 | 0.9 | 0.7 |
+| PAN | 0.6 | 0.6 | 0.5 | 0.5 | 0.5 | 0.5 | 0.4 | 0.5 | 0.9 | 1 | 0.9 | 0.7 |
 
-NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak Mar, Dec; shown 6/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Oct, Nov; shown 7/12 months.
+NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not shown; SW: peak Mar, Apr, Dec; shown 6/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 12/12 months; PAN: peak Sep, Oct, Nov; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 
@@ -196,6 +195,7 @@ NE: peak none; shown 12/12 months; ECF: not shown; SE: not shown; KEYS: not show
 ## Changes made to this fish
 
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Added in the science round (rules v1.1) with sources.
+- 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: PAN Mar 0.45, Apr 0.45, May 0.5, Jun 0.45, Jul 0.4, Aug 0.45; SW May 0.5, Jun 0.4, Jul 0.4, Aug 0.4, Sep 0.4, Oct 0.4, Nov 0.4. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
 
 ## Where the data lives
 
