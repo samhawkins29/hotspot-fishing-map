@@ -2,6 +2,119 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- The app: best in 1200-3000 ft, found in 700-25000 ft. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+- Tip, SE: Expect ~2,100 ft of 65 lb braid to reach ~1,750 ft bottom. ([Capt. RJ Boyle](https://soundingsonline.com/features/going-deep/) A)
+- Tip: Daytime swords from about 1,500 ft; tilefish shallower. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-deep-water-fishing-for-swordfish-and-golden-tilefish/) A)
+- Tip, SE: Night spread: baits at 100, 200 and 300+ ft. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) B)
+- Tip, SE: Full moon nights: baits as deep as 900 ft. ([Capt. RJ Boyle](https://www.sportfishingmag.com/swordfishings-most-innovative-tactics-from-around-world/) B)
+- Tip, SE: Fish 1,300-1,740 ft; bite came 40 ft off bottom. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) C)
+- Tip: Daytime swords: 1,000-1,700 ft of water, bait ~100 ft off bottom. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
+
+### Water temperature
+
+- Deep fish off southeast Florida stayed in 46-61°F by day and 75-86°F near the top at night. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks help a little because they gather bait. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+- The app: Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+- **Still missing:** a source for the water color value the score uses.
+
+### Where it is by month and area
+
+- all year. KEYS: A captain fishes about 1,400-1,800 ft along steep walls and flats, and names no season. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
+- all year. SE: Captains fish them all year and rate winter excellent. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
+- Jan. PAN: A captain says they still bite in cold surface water. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Sep. PAN: One Destin crew hooked them at night. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) B)
+- all year. NE, ECF, SE, KEYS: Offshore longline boats had them on 90 to 100% of sets in every month. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Nov-Mar. PAN: Longline boats far out in the Gulf had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Tip, SE: Night: rips and weedlines over 1,200-1,800 ft, baits around the thermocline. ([Capt. Pat Price](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) B)
+- **Still missing:** PAN Apr-Aug, Oct.
+
+### Spawning
+
+- The app: all year. Year-round, judging from larvae in the Gulf of Mexico near the Loop Current and in cold-core eddies; no aggregation sites known. ([Rooker 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3324529) A)
+
+## What it's looking for
+
+### Food
+
+- **Gap:** no source graded C or better yet.
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Deep by day (about 1,300-2,600 ft down), near the surface at night. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
+- By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A)
+- At night a captain drifts over 1,000-1,800 ft with baits in the upper third. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Daytime swordfish rig, Night swordfish balloon rig. Rods: Daytime swordfish. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
+- Tip, SE: Day rig: electric 80, 80 lb braid, 150 ft 250 lb wind-on, 10-12 lb lead, two strobes. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) C)
+- Tip, KEYS: Concrete sled breakaway on 12 lb links, 18/0 circle, big squid. ([Capt. Bob Taute](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
+- Tip, SE: Light tackle: 6 lb lead on 30 lb braid in 4 kn; 2-3 lb in slack current. ([Capt. RJ Boyle](https://www.marlinmag.com/?p=38589) C)
+- Tip, SE, KEYS: Fixed float loops at 100, 200, 300 and 400 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) C)
+- Tip, KEYS: 4-6 lb lead in light current; breakaway when heavier. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
+
+### Bait and lures
+
+- Bait: Bonito or dolphin belly strips, Large rigged squid, Tinker mackerel, mullet or horse ballyhoo, At night: live blue runner, goggle-eye or tinker mackerel. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
+- Tip, KEYS: Bonito belly, mahi belly or a 'bonito taco'. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
+- Tip, SE: Carry a variety: eel, bonito belly, squid. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
+- Tip, SE: Mahi belly over a deep crater. ([Capt. RJ Boyle](https://www.marlinmag.com/travel/capt-rj-boyle-interview/) C)
+
+### How to fish it
+
+- Tip, SE: Watch the rod tip for a subtle whack. ([Cody (Real Guides)](https://www.youtube.com/watch?v=K68lykSiJXM) A)
+- Tip, SE: Let a whacking sword load up before winding. ([The Offshore Show](https://www.youtube.com/watch?v=xuEtt8W-DL0) C)
+- Tip, SE: Three rods: tip rod plus two buoy rods. ([Victor (Landshark Outdoors)](https://www.youtube.com/watch?v=K68lykSiJXM) C)
+- Tip, KEYS: Watch the rod tips. ([Capt. Nick Stanczyk](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C)
+- Tip: Sword bite is a small tap; rip the bait away to set. ([Capt. Blake Rigby](https://6ranchpodcast.buzzsprout.com/1040695/episodes/14733806-tuna-sharks-and-swordfish-with-tripletail-charters) C)
+- Tip, SE: Drop heading north, turn into current near 1,600. ([Florida Sport Fishing TV](https://www.youtube.com/watch?v=ugFo1s5HPcM) C)
+- Daytime: baits near the bottom in about 1,200-1,800 ft. Night: drift baits at mid-depth with lights. By day most crews use a 9/0-11/0 J hook, not a circle. About 90% of bites come within a quarter mile of the bottom structure you picked. ([Florida](https://www.floridasportsman.com/editorial/warming-winter-swordfish/399922) C; [Sport](https://www.sportfishingmag.com/?p=45971) C; [Marlin](https://www.marlinmag.com/daytime-swordfish-fishing-popular-baits/) C; [Florida](https://www.floridasportsman.com/editorial/slightly-easier-sword-rigs/400224) C; [Florida](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Tip, KEYS: Use circle hooks whenever possible. ([Capt. Bob Taute](https://www.floridasportsman.com/editorial/features_0710_florida_swordfish_daytime/397335) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/billfish-tuna/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/swordfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -23,7 +136,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Longline catch was higher near SST fronts, but the effect is moderate [podesta1993; content not re-read].
 - Larvae were near the Loop Current and in cold-core eddies [rooker2012].
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE and KEYS: the Florida Straits fishery; tagged fish were only partly resident, with pop-ups 2-1,167 mi (3-1,878 km) away (Bahamas, Gulf, Caribbean) [lerner2013].
 - PAN: DeSoto Canyon slope (closure-area evidence only) [hms_closures].
 - NE, ECF, SW, BIGBEND: no regional evidence. The app's flat year-round weights are estimates.
@@ -38,7 +151,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Daytime: drop baits near bottom in ~1,300-2,600 ft over the slope [lerner2013].
 - Night: fish the upper ~330 ft; around the new moon 82% of night time was shallower than ~250 ft (75 m), while at full moon 64% was at 330-1,640 ft (100-500 m) [lerner2013]. Go deeper near full moon.
 - Basking at the surface was seen in all seasons, more by big fish [lerner2013].
-
 
 ### Sources
 - [lerner2013] Lerner JD, Kerstetter DW, Prince ED, Talaue-McManus L, Orbesen ES, Mariano A, Snodgrass D, Thomas GL. 2013. Swordfish vertical distribution and habitat use in relation to diel and lunar cycles in the western North Atlantic. Trans Am Fish Soc 142(1):95-104. doi:10.1080/00028487.2012.720629 (peer_reviewed; verified this round: yes)
@@ -70,7 +182,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Drop-off term | steep weight 0.158 |
 | Spawning | all year |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Daytime swordfish rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Daytime swordfish rig, Night swordfish balloon rig; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 
@@ -93,28 +205,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak all year; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Deep by day (about 1,300-2,600 ft down), near the surface at night. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
-  - By day a captain works humps, holes and upwellings in 1,600-1,800 ft, with the bait 50-100 ft off the bottom. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A)
-  - At night a captain drifts over 1,000-1,800 ft with baits in the upper third. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - all year: KEYS: A captain fishes about 1,400-1,800 ft along steep walls and flats, and names no season. ([Capt. Nick Stanczyk](https://inthebite.com/2020/03/the-united-states-of-swordfishing-where-how-around-the-states/) A)
-  - all year: SE: Captains fish them all year and rate winter excellent. ([Capt. Dean Panos](https://www.sportfishingmag.com/?p=45971) A; [Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/midnight-mules/article_513b4130-0f44-53f8-92ab-35dfd3f15d67.html) A)
-  - Jan: PAN: A captain says they still bite in cold surface water. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-  - Sep: PAN: One Destin crew hooked them at night. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) B)
-  - all year: NE, ECF, SE, KEYS: Offshore longline boats had them on 90 to 100% of sets in every month. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jan, Feb, Mar, Nov, Dec: PAN: Longline boats far out in the Gulf had them on 83 to 91% of sets in these months, 38 to 51% in June to September. In summer many boats there may be after tuna instead. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Water temperature:**
-  - Deep fish off southeast Florida stayed in 46-61°F by day and 75-86°F near the top at night. ([Lerner 2013](https://doi.org/10.1080/00028487.2012.720629) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.95, depth 0.9, structure 0, front 0.9, chlorophyll 0, slope 0.9.
 

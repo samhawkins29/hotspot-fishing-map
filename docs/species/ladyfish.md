@@ -2,6 +2,90 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It likes open channels with some current, and shallow bars and eddies at bends. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/) B)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- The app: surface water best at 71.6-87.8 °F, found at 60.8-93.2 °F. ([Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Aug-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Still missing:** NE all year; ECF Nov-Jul; SE all year; KEYS all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Small fish such as menhaden and silversides, plus shrimp and crabs. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/ladyfish/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Beaches, bays and estuaries. ([Levesque 2015](https://doi.org/10.7717/peerj.1392) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Tip, Aug. PAN: In early August the poster caught Spanish mackerel and hardtails in the Navarre surf on a 1 1/8 oz Kastmaster thrown on a light worm rod; ladyfish and bluefish were also in the surf. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/unregulated/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/ladyfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -37,7 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Warm months: channels, bars and eddies with moving water in bays and lagoons.
 - After a freeze, expect few fish in shallow water.
-
 
 ### Sources
 - [levesque2015] Levesque JC 2015. Age, growth, and recruitment patterns of juvenile ladyfish (Elops sp) from the east coast of Florida (USA). PeerJ 3:e1392. doi 10.7717/peerj.1392 (peer_reviewed; verified this round: yes)
@@ -89,20 +172,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 
 NE: peak none; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 6/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Beaches, bays and estuaries. ([Levesque 2015](https://doi.org/10.7717/peerj.1392) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Aug, Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 19 to 23% of hauls in these months, 8 to 11% in January to March. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

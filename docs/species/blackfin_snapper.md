@@ -2,6 +2,88 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- **Gap:** no source graded C or better yet.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- The app: Apr-Aug. ([Burton 2016](https://doi.org/10.18785/gcr.2701.10) A)
+
+## What it's looking for
+
+### Food
+
+- Mostly small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snapper/blackfin-snapper/) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Bait and lures
+
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### How to fish it
+
+- Shelf-edge drop-off and deep reef. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snappers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/blackfin_snapper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -20,7 +102,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Mainly KEYS and SE, some in ECF; scarce in NE and the Gulf (estimate).
 - Resident year-round; season weights reflect range.
 
@@ -34,22 +116,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Shelf-edge ledges in the 200-450 ft band are the logical target (inference from [allen1985]).
 - Fish live a long time: ages 1-27 years in SE US and Caribbean samples, length 7-24 in (180-609 mm TL) [burton2016]. Heavily fished deep spots may take a long time to recover (inference).
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: offshore.
-- SST °F: min 66 / opt 72-86 / max 90, uses_sst_for_scoring: false (estimate).
-- Depth ft: min 80 / opt 200-450 / max 600 (low; [allen1985]).
-- Structure: ledge, rock, hardbottom_polygon, coral_reef (deep only).
-- Spawning months 4-8 (placeholder, low).
-- Season weights (Jan-Dec; range estimates):
-  - NE 0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.1,0.1
-  - ECF 0.3,0.3,0.3,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.3,0.3
-  - SE 0.6 all months
-  - KEYS 0.8 all months
-  - SW 0.2 all months
-  - BIGBEND 0.05 all months
-  - PAN 0.05 all months
-- Regulatory: none flagged.
 
 ### Sources
 - [burton2016] Burton ML, Potts JC, Carr DR. 2016. Age, growth and natural mortality of blackfin snapper Lutjanus buccanella from the southeastern United States and U.S. Caribbean. Gulf Caribb Res 27(1):66-73. https://doi.org/10.18785/gcr.2701.10. (peer_reviewed; verified this round: yes)
@@ -100,19 +166,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
 
 NE: not shown; ECF: peak none; shown 7/12 months; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

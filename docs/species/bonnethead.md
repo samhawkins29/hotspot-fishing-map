@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It hunts crabs in shallow bays, down to about 40 ft. Pups live in the grass beds. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- Likes water above about 70°F and moves with it. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Blue crab above all, plus shrimp, mantis shrimp and small fish. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bonnethead/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Close to shore. Surveys farther out in the northern Gulf hardly caught any. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Shark cut-bait rig. Rods: Inshore spinning. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Bait and lures
+
+- Bait: Crab or shrimp pieces. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### How to fish it
+
+- FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bonnethead.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,11 +105,13 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Year-round in south Florida and in Gulf estuaries such as Tampa Bay, Charlotte Harbor and Florida Bay (unsourced).
 - Warm-season in NE, BIGBEND and PAN (estimate).
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Pups are born in late summer (Aug-Sep) after a short pregnancy of about 4.5-5 months (unsourced).
 
 ### Forage
@@ -35,22 +120,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Shallow grass flats and bay edges in warm months, with crab or shrimp baits, fit the known habitat and diet (unsourced).
 - Do not confuse with the prohibited Carolina, scalloped or great hammerheads [backcheck2026].
-
-### What the app uses (new entry this round)
-- Group: inshore. Zones: inshore, nearshore.
-- SST °F: min 61 / opt 70-88 / max 93 (estimate, low).
-- Depth ft: min 1 / opt 2-15 / max 60 (medium).
-- Structure: none (seagrass and mud flats).
-- Pupping months 8, 9 (low).
-- Season weights (Jan-Dec; estimates):
-  - NE 0.1,0.1,0.2,0.5,0.8,1,1,1,0.9,0.7,0.3,0.1
-  - ECF 0.5,0.5,0.6,0.7,0.8,0.9,0.9,0.9,0.9,0.8,0.6,0.5
-  - SE 0.5 all months
-  - KEYS 0.6,0.6,0.6,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.6,0.6
-  - SW 0.5,0.5,0.7,0.9,1,1,1,1,1,0.9,0.7,0.5
-  - BIGBEND 0.2,0.2,0.4,0.7,1,1,1,1,1,0.8,0.4,0.2
-  - PAN 0.1,0.1,0.3,0.6,0.9,1,1,1,0.9,0.7,0.3,0.1
-- Regulatory: not prohibited (harvestable) [fwc2026sharks; confirmed by backcheck2026]. Shore-based shark fishing requires the FWC shark permit.
 
 ### Sources
 - [drymon2010] Drymon JM, Powers SP, Dindo J, Dzwonkowski B, Henwood TA. 2010. Distributions of sharks across a continental shelf in the northern Gulf of Mexico. Mar Coast Fish 2:440-450. https://doi.org/10.1577/C09-061.1. (peer_reviewed; verified this round: yes)
@@ -102,19 +171,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.3 | 0.6 | 0.9 | 1 | 1 | 1 | 0.9 | 0.7 | 0.3 | 0.1 |
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 12/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Close to shore. Surveys farther out in the northern Gulf hardly caught any. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

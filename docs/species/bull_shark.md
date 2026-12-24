@@ -2,6 +2,94 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It goes north along the coast in summer and comes back as the water cools. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- The app: best in 3-40 ft, found in 0-150 ft. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A; [Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
+
+### Water temperature
+
+- In Biscayne Bay they like 75-79°F. On the Gulf coast they show up more above about 82°F. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+- The app: surface water best at 73.4-86 °F, found at 62.6-93.2 °F. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A; [Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Nov-Feb. SE: Tagged fish stay the most now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+- Jun-Oct. SE: Tagged fish stay the least now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+- Apr-Aug. KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
+- Jun-Jul. SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
+- **Still missing:** NE all year; ECF all year; SE Mar-May; KEYS Sep-Mar; SW Sep-Mar; BIGBEND Sep-Mar; PAN Sep-Mar.
+
+### Spawning
+
+- The app: Jun-Jul. Newborns appear in SW Florida rivers (Caloosahatchee) in Jun-Jul. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
+
+## What it's looking for
+
+### Food
+
+- Mullet, tarpon, catfish, menhaden, snook, snapper, stingrays and small sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Shallow coast, under about 100 ft: bays, harbors, river mouths and even fresh water. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/bull-shark/) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Shark cut-bait rig. Rods: Shark outfit. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Bait and lures
+
+- Bait: Big chunk of fresh cut bait or a whole fish. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### How to fish it
+
+- FWC: non-offset, non-stainless circle hooks with natural bait, and a tool to cut the leader or hook. From shore (beach, pier, jetty, bridge) you need FWC's free shore-based shark permit and course. Keep prohibited sharks in the water; release fast. ([FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/) A)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bull_shark.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -23,7 +111,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - SE: residency highest Nov-Feb, lowest Jun-Oct; mature females stay through the dry season (Nov-Apr) [rider2021].
 - KEYS: visited by 7 of 16 tagged sharks; residency peaks spring-summer [rider2021].
 - SW/BIGBEND/PAN: Gulf coast and northern Gulf round trips (11 sharks); spring-summer peak [rider2021].
@@ -39,7 +127,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - SE Florida bays and nearshore: best Nov-Feb [rider2021].
 - Gulf coast and Keys: spring and summer [rider2021].
 - Regulatory: bull sharks are not among the prohibited sharks named in this round's files; check FWC shark rules.
-
 
 ### Sources
 - [rider2021] Rider MJ, McDonnell LH, Hammerschlag N. 2021. Multi-year movements of adult and subadult bull sharks: philopatry, connectivity, and environmental influences. Aquatic Ecology. doi:10.1007/s10452-021-09845-6 (peer_reviewed; verified this round: yes)
@@ -91,23 +178,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.1 | 0.1 |
 
 NE: peak none; shown 6/12 months; ECF: peak none; shown 6/12 months; SE: peak Jan, Feb, Mar, Dec; shown 7/12 months; KEYS: peak none; shown 8/12 months; SW: peak Apr, May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: peak none; shown 6/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jan, Feb, Nov, Dec: SE: Tagged fish stay the most now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
-  - Jun, Jul, Aug, Sep, Oct: SE: Tagged fish stay the least now. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
-  - Apr, May, Jun, Jul, Aug: KEYS, SW, BIGBEND, PAN: The spring and summer peak for tagged fish. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
-  - Jun, Jul: SW: Newborns appear in the Caloosahatchee River. ([Simpfendorfer 2005](https://researchonline.jcu.edu.au/8100/1/Simpfendorfer_et_al_2005_ESTU2005_28_1_78_85.pdf) A)
-- **Water temperature:**
-  - In Biscayne Bay they like 75-79°F. On the Gulf coast they show up more above about 82°F. ([Rider 2021](https://doi.org/10.1007/s10452-021-09845-6) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 1.0, structure 0, front 0, chlorophyll 0, slope 0.
 

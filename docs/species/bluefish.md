@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It follows schools of baitfish. Grown ones are offshore in fall and winter, and fish from the northeast come down to Florida's east coast. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/bluefish/) A)
+- **Still missing:** a source for the structure value the score uses.
+
+### Depth
+
+- **Gap:** no source graded C or better yet.
+
+### Water temperature
+
+- The app: surface water best at 60.8-71.6 °F, found at 57.2-80.6 °F. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Jan. NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
+- Feb-Mar, Dec. NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
+- **Still missing:** NE Apr-Nov; ECF all year; SE all year; SW all year; BIGBEND all year; PAN all year.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Off northern Florida in winter, young ones eat mainly striped anchovy. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
+- Menhaden and other schooling fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- **Gap:** no source graded C or better yet.
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Spoon on light wire (Spanish), Two-hook surf (pompano) rig. Rods: Surf rod, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Tip, Aug. PAN: In early August the poster caught Spanish mackerel and hardtails in the Navarre surf on a 1 1/8 oz Kastmaster thrown on a light worm rod; ladyfish and bluefish were also in the surf. ([AlxTgr, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/navarre-pensacola-fishing-report/64548100/) C)
+
+### Bait and lures
+
+- Bait: Cut mullet or menhaden. Lures: Spoons, Topwater plugs. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### How to fish it
+
+- Surf and inlets when mullet or menhaden run. Wire or heavy mono: teeth. ([Florida](https://www.floridasportsman.com/editorial/best-spanish-mackerel-rigs/458265) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/bluefish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/bluefish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -22,7 +109,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - NE: juvenile abundance peaks in **January**; three cohorts arrive at different times; only the fall-spawned cohort was left by March [stormer2018].
 - ECF, SE, SW, BIGBEND, PAN: no Florida-specific data; app weights are estimates (cool season on the Atlantic side, weak in the Keys).
 
@@ -37,7 +124,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - NE Florida in Dec-Jan is the best-supported window, with fish feeding heavily [stormer2018].
 - Look for anchovy schools in winter [stormer2018].
 - This evidence is about **juveniles**; adult Florida data are lacking.
-
 
 ### Sources
 - [stormer2018] Stormer DG, Juanes F. 2018. Overwinter habitat use, feeding habits and energetics of juvenile bluefish in the northern Florida coastal ocean. Estuaries and Coasts 41(5):1422-1435. doi:10.1007/s12237-018-0370-2 (peer_reviewed; verified this round: yes, abstract)
@@ -88,22 +174,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2 | 0.5 | 0.5 |
 
 NE: peak Jan, Feb, Mar, Apr, Dec; shown 6/12 months; ECF: peak Jan, Feb, Mar, Apr, Nov, Dec; shown 6/12 months; SE: peak none; shown 4/12 months; KEYS: not shown; SW: peak none; shown 5/12 months; BIGBEND: peak none; shown 7/12 months; PAN: peak none; shown 6/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Off northern Florida in winter, young ones eat mainly striped anchovy. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
-  - Menhaden and other schooling fish. ([ASMFC](https://asmfc.org/wp-content/uploads/2024/12/Bluefish.pdf) B)
-- **What to look for:** no good source found yet.
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Jan: NE: The peak for young fish off northern Florida. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
-  - Feb, Mar, Dec: NE: Young fish winter off northern Florida. Only the fall-born group is left by March. ([Stormer 2018](https://doi.org/10.1007/s12237-018-0370-2) A)
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0, structure 0, front 0, chlorophyll 0, slope 0.
 

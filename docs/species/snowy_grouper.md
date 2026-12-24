@@ -2,6 +2,91 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Deep ledges and wrecks, best around 525 ft. (Bielsa 1987 A; [Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+
+### Depth
+
+- The app: best in 450-800 ft, found in 300-1000 ft; NE best in 450-800 ft, found in 230-1000 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B; [Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+
+### Water temperature
+
+- Cool bottom water. Catches fall off above about 59°F. ([Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+
+### Breaks, color and drop-offs
+
+- The app: Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher. ([Sedberry 2006](https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/) A)
+
+### Where it is by month and area
+
+- Jul. NE, ECF, SE: Peak spawning. Spawning females were found at about 575-730 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
+- Sep. PAN: One Destin trip had a strong bite at about 800-1,100 ft. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) A)
+- **Still missing:** NE Aug-Jun; ECF Aug-Jun; SE Aug-Jun; KEYS all year; PAN Oct-Aug.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Fish about half, crabs a third, then squid and octopus. (Bielsa 1987 A; [Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
+- Fish, crabs and squid near the bottom. (Bielsa 1987 A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Bait and lures
+
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### How to fish it
+
+- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/snowy_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +109,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - Recreational observations come mostly from NC and Florida, including Monroe County [safmc2021sn]. That reflects where the fishery is, not biology.
 - Recreational landings peak May-Aug, again driven by the fishery [safmc2021sn].
 - Regional weights are estimates [current_values].
@@ -38,7 +123,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Steep, rocky upper-slope drops at about 450-800 ft are the likely spots. This is mostly an inference [safmc_spawn, reef_depth_review].
 - Deepwater MPAs exist. Check current rules.
-
 
 ### Sources
 - [safmc_spawn] SAFMC. Timing and location of reef fish spawning activity. https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf (agency; verified this round: no, verified in round 1)
@@ -92,24 +176,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: not shown; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Fish, crabs and squid near the bottom. (Bielsa 1987 A)
-- **What to look for:**
-  - A captain fishes low, rough bottom at about 500-800 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Jul: NE, ECF, SE: Peak spawning. Spawning females were found at about 575-730 ft. ([South Atlantic Council](https://safmc.net/documents/timing-and-location-of-reef-fish-spawning-activity-safmc-meeting-pdf) B)
-  - Sep: PAN: One Destin trip had a strong bite at about 800-1,100 ft. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) A)
-- **Water temperature:**
-  - Cool bottom water. Catches fall off above about 59°F. ([Spanik 2025](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/1233_03_Spanik_508.pdf) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 0.95, structure 0, front 0, chlorophyll 0, slope 0.9.
 

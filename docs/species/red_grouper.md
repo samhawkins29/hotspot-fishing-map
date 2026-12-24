@@ -2,6 +2,107 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- PAN, BIGBEND, SW: It digs sand out of holes in the rock and stays there. Tagged fish were caught again within about 1.2 nautical miles. ([Koenig](https://marinelab.fsu.edu/media/6078/koenig_final-report_marfin-demographics-final-report_0306_2.pdf) B)
+- Low hard bottom with potholes and solution holes, more than tall wrecks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+- The app: Sticks close to bottom structure such as hard bottom, ledges, rock piles and artificial reef modules; spots near mapped structure score higher. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A; [Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
+
+### Depth
+
+- The app: best in 70-300 ft, found in 20-450 ft; NE best in 90-220 ft, found in 40-400 ft; ECF best in 90-220 ft, found in 40-400 ft; SW best in 65-230 ft, found in 20-450 ft; BIGBEND best in 65-230 ft, found in 20-450 ft; PAN best in 65-230 ft, found in 20-450 ft. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A; [Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B)
+- Tip, Jun. ECF: 420 g jig in 250 ft for more bottom time. ([JohnnyJigsTV](https://www.youtube.com/watch?v=SexMn-upHwA) C)
+
+### Water temperature
+
+- Heat and cold limits are not known. Red tide and low-oxygen bottom water hit them hard, so check the red tide map first. ([FWC](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/) A)
+- **Still missing:** a source for the surface temperature value the score uses.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- Feb-Jun. SW, BIGBEND, PAN: Spawning on low hard bottom with a thin layer of sand, averaging about 230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/) B)
+- May-Jun. KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Jul-Aug, Nov-Dec. SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
+- Apr-Sep. NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- May-Nov. KEYS: Past 40 ft: survey divers saw one of 20 in or more on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** NE Oct-Mar; ECF Oct-Mar; SE all year; KEYS Dec-Apr; SW Jan, Sep-Oct; BIGBEND Jan, Sep-Oct; PAN Jan, Sep-Oct.
+
+### Spawning
+
+- The app: Feb-Jun. Offshore low-relief hard bottom with a thin sand veneer, average depth 70 m (about 230 ft). ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/) B)
+
+## What it's looking for
+
+### Food
+
+- Crabs, shrimp, octopus and small fish taken off the bottom. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+- A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
+- Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
+
+### Stays put or follows
+
+- The reef keeps producing. Tagged fish on the West Florida shelf stayed over a year on average. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/) B; [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; [Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
+- Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Sliding-sinker grouper rig, Knocker rig (heavy), Sabiki (catch your own bait). Rods: Heavy bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- Bait: Cut ladyfish chunks (3 in), Squid, Live pinfish. Lures: Vertical jigs, Bucktails. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### How to fish it
+
+- SW: A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B; [Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
+- SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
+- BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
+- ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) C)
+- Low ledges, holes and rocky bottom. Cut bait works better for reds than for gag. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
+
+### Best light, tide and moon
+
+- PAN, BIGBEND, SW: Morning or midday on commercial hook lines, and slightly better between new and full moon than on either one. ([NOAA](https://repository.library.noaa.gov/view/noaa/59593) A)
+
+### Bigger fish
+
+- SW: From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
+- KEYS: Go deeper: divers saw fish of 18.5 in on average in 60-100 ft, against 13.6 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- PAN, BIGBEND, SW: Head south: commercial fish averaged about 25 in south of Clearwater and 23.5 in north of it. Depth made no difference. ([SEDAR12-DW03 1979](https://sedarweb.org/documents/s12dw03-temporal-and-spatial-trends-in-red-grouper-epinephelus-morio-age-and-growth-from-the-northeastern-gulf-of-mexico-1979-2005) A)
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- Tip, SE: Vent undersized reef fish before release. ([Josh Jorgensen](https://www.youtube.com/watch?v=aT9Wt4ijra8) C)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_grouper.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -29,7 +130,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence.
 
-### Where and when in Florida (by region)
+### Where and when in Florida
 - **SW / BIGBEND:** core. Calls in every month, peaking Jul-Aug and Nov-Dec, so a flat season is fine [wall2014].
 - **PAN:** moderate. **NE / ECF / SE / KEYS:** a small Atlantic presence on ledges (estimate [current_values]).
 - Red tide and low-oxygen bottom water on the West Florida Shelf hit this fish hard [fwc_redtide].
@@ -44,7 +145,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Drift wide areas of low karst and solution-hole bottom at roughly 60-300 ft on the West Florida Shelf, rather than only tall wrecks [wall2014, bacheler2016].
 - Steer clear of active red tide or low-oxygen bottom water [fwc_redtide].
-
 
 ### Sources
 - [wall2014] Wall CC, Simard P, Lindemuth M, et al. 2014. Temporal and spatial mapping of red grouper sound production. J Fish Biol 85. https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/ (peer_reviewed; verified this round: yes)
@@ -109,34 +209,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 
 NE: peak none; shown 12/12 months; ECF: peak none; shown 12/12 months; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak all year; BIGBEND: peak all year; PAN: peak none; shown 12/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - A hole. They dig pits in low, flat limestone and live in them. ([NOAA](https://oceanexplorer.noaa.gov/explorations/14pulleyridge/logs/august18/august18.html) A)
-  - Fish, octopus, shrimp, lobster and mantis shrimp. ([NOAA](https://www.fisheries.noaa.gov/species/red-grouper) B)
-- **What to look for:**
-  - Low hard bottom, about 50-305 ft on the West Florida shelf. It does not need to be tall. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
-  - Tagged fish mostly stayed in one area, so return to a good one. ([Friess 2021](https://sharkresearch.earth.miami.edu/wp-content/uploads/2021/04/Friess-et-al.-2021_egional-scale-variability-in-the-movement-ecology-of-marine-fishes.pdf) A)
-- **How to catch it:**
-  - SW: A knocker rig (sinker sliding down to the hook) with 60 lb leader, 3-4 oz and a 7/0 circle hook, two crews say. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) B; [Alex Applefield](https://www.youtube.com/watch?v=ErqDBcOZalE) B)
-  - SW: In 90 ft and deeper, 6-8 oz keeps the line straight down. Leave slack for a live bait, then reel on the thump. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [George (Reel Time Florida Sportsman)](https://www.youtube.com/watch?v=ErqDBcOZalE) C)
-  - BIGBEND: Frozen squid on a circle hook with a sliding sinker. ([NickeeGee](https://www.youtube.com/watch?v=hU3KRQ9zQoI) C)
-  - ECF: Strong current in 180 ft: a crew needs 20 oz of lead on a sliding rig. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=h-85bWy8hj0) C)
-- **Best time:** no good source found yet.
-- **Bigger ones:**
-  - SW: From about 100 ft and deeper, a crew says. They live on hard bottom from 60 to 340 ft. ([Fisher Family Adventures](https://www.youtube.com/watch?v=oTKgqoBrDOA) C)
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - Feb, Mar, Apr, May, Jun: SW, BIGBEND, PAN: Spawning on low hard bottom with a thin layer of sand, averaging about 230 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Red%20Grouper/) B)
-  - May, Jun: KEYS: A captain finds them around 30 ft in May. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
-  - Jul, Aug, Nov, Dec: SW, BIGBEND, PAN: Their calls peak now. They are heard on the shelf in every month. ([Wall 2014](https://pure.lib.usf.edu/en/publications/temporal-and-spatial-mapping-of-red-grouper-emepinephelus-morioem-2/) A)
-  - Apr, May, Jun, Jul, Aug, Sep: NE, ECF: Scarce. Survey traps caught them on about 1 set in 100. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 23-33% of dives there and 3% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:**
-  - Heat and cold limits are not known. Red tide and low-oxygen bottom water hit them hard, so check the red tide map first. ([FWC](https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 1.0, front 0, chlorophyll 0, slope 0.
 

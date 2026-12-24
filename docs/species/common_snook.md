@@ -2,6 +2,105 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It holds near shore by mangroves, seagrass, beaches and structure. It can't handle water colder than about 60°F. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook/) A)
+- The app: Often feeds around concrete rubble and bridge spans, rock piles and sunken ships, so nearby structure adds a little. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+
+### Depth
+
+- The app: best in 1-20 ft, found in 0-60 ft. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A; [NSF](https://www.nsf.gov/news/world-oceans-day-how-do-snook-survive-cold-spells) C)
+
+### Water temperature
+
+- Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A)
+- The app: surface water best at 75.2-86 °F, found at 60.1-93.2 °F. (Shafland 1983 B; [Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Purtlebaugh 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307751) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A; [Bonefish & Tarpon Trust](https://www.bonefishtarpontrust.org/blog/2026-02-06-cold-snap-impacts-south-floridas-fisheries/) B)
+
+### Where it is by month and area
+
+- Sep-Nov. SW: A captain says big ones work the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Dec-Feb. SW: A captain says they move deep into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
+- Aug. SW: A captain fishes them at night under lights. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Aug. SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
+- Sep-Oct. BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Jun-Oct. ECF: In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
+- **Still missing:** NE all year; ECF Nov-May; SE Sep-Jul; KEYS all year; SW Mar-Jul.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Fish, shrimp and crabs, from the time it is about 2 in long. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/common-snook/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Live bait under a small float, Knocker rig (light), Jupiter (current) rig, Jig head and soft plastic. Rods: Inshore spinning, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### Bait and lures
+
+- Bait: Live mullet, pilchards, pinfish, croakers, shrimp. Lures: Jigs and swimbaits, Topwater at dawn. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### How to fish it
+
+- Aug. SE: Live sardines at the inlet on strong moving tides, in or out, a forum report says. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
+- Jun. SW: A live threadfin on a 4/0 circle hook around nearshore reefs. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Aug. SW: At night under lights, a 3 in soft plastic on a 3/8 oz jig. Count it down to find their depth. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Sep-Oct. BIGBEND: Topwater at creek mouths, at first light and on the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+- Passes, inlets, docks and beach troughs on moving tides and at night. Nose-hook baits in current so they don't drown. In cold snaps leave them alone: they are stressed in deep canals and creeks. ([Florida](https://www.floridasportsman.com/editorial/best-live-bait-rigs-for-snook-how-to-use-them/481138) C; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+
+### Best light, tide and moon
+
+- Aug. SE: Strong moving tides, in or out. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
+- Sep-Oct. BIGBEND: First light, and the high outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
+
+### Bigger fish
+
+- Jun. SW: Nearshore reefs held fish of 30-40 in in June. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+
+### Letting it go
+
+- 98% lived in a Florida study. If the hook is deep, cut the line and leave it in. ([FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Nov-Feb. SW: When the water drops into the low 60s they are weak. A captain leaves them alone. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+
+## Checks
+
+### Studies from elsewhere
+
+- Howells 1990 B, from outside the region, used for sst: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/snook/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/common_snook.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -43,7 +142,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Summer: passes, inlets and beach troughs near them.
 - Winter: deep canals, creeks, rivers and the deep lower estuary. After a hard freeze, leave cold-stunned fish alone.
 - A day or two of water under 50°F is what kills, not one cold morning [blewett2014].
-
 
 ### Sources
 - [blewett2014] Blewett DA, Stevens PW 2014. Temperature variability in a subtropical estuary and implications for common snook, a cold-sensitive fish. Gulf of Mexico Science 32(1):44-54. https://core.ac.uk/download/301291618.pdf (peer_reviewed; verified this round: yes)
@@ -103,27 +201,6 @@ Sub-areas: Pasco to Cedar Key (south of the Suwannee) (BIGBEND): common.
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: peak none; shown 6/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 9/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; SW: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; BIGBEND: peak none; shown 6/12 months; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Passes and mangrove edges at high tide. In cool months, canals, creeks and deep warm water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
-  - A captain fishes creek mouths at first light and on the outgoing tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Sep, Oct, Nov: SW: A captain says big ones work the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-  - Jan, Feb, Dec: SW: A captain says they move deep into the backcountry. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-  - Aug: SW: A captain fishes them at night under lights. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Aug: SE: One Stuart Inlet trip caught 35-40 on live sardines in strong tides. ([BooDreaux, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/day-of-snook-fishingstuart-florida/64619533/) C)
-  - Sep, Oct: BIGBEND: A captain finds them at creek mouths south of Homosassa. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-  - Jun, Jul, Aug, Sep, Oct: ECF: In the Indian River Lagoon, FWC nets had them in 14 to 16% of hauls in these months, 3 to 6% in December to February. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
-- **Water temperature:**
-  - Cold is the danger. In January 2010 about 479 died at one Charlotte Harbor site that stayed below 50°F most of the day. ([Blewett 2014](https://doi.org/10.18785/goms.3201.04) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0.85, structure 0.8, front 0.95, chlorophyll 0, slope 0.
 

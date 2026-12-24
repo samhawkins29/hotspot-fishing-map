@@ -2,6 +2,93 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- Patch reef and rubble. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- The app: Lives on coral reef, patch reefs, ledges and hard bottom; spots near mapped structure score higher. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+### Depth
+
+- The app: best in 30-150 ft, found in 10-330 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+### Water temperature
+
+- In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+- The app: surface water best at 73.9-84.9 °F, found at 68-89.1 °F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks matter little for this fish. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+### Where it is by month and area
+
+- May-Nov. KEYS: Past 40 ft: survey divers saw them on 4-6% of dives there and almost none shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Still missing:** SE all year; KEYS Dec-Apr.
+
+### Spawning
+
+- The app: Dec-Feb. USVI aggregations on shelf-edge reef at about 98-197 ft (30-60 m), Dec 20 to about Feb 20, as water cools to 79-81°F (nemeth2007). No Florida aggregation is documented; Keys timing is assumed to be similar. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+## What it's looking for
+
+### Food
+
+- Crabs, small fish and mantis shrimp. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+- Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
+
+### Stays put or follows
+
+- The reef keeps producing. Survey divers find them on the same reefs again and again. ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B; Our 2016 A)
+
+## What to look for
+
+### Signs to look for
+
+- Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Rigs: Chicken (two-hook dropper) rig, Knocker rig (light). Rods: Medium bottom conventional. ([Florida](https://www.floridasportsman.com/editorial/tips-for-targeting-triggerfish/397790) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+
+### Bait and lures
+
+- **Gap:** no source graded C or better yet.
+
+### How to fish it
+
+- **Gap:** no source graded C or better yet.
+
+### Best light, tide and moon
+
+- **Gap:** no source graded C or better yet.
+
+### Bigger fish
+
+- **Gap:** no source graded C or better yet.
+
+### Letting it go
+
+- From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- [Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B, from elsewhere in the US Atlantic, used for sst, depth, structure, front, spawning, guide temp, guide look: matches ours on surface temp f part (Bottom water at 130 ft while they spawned, December to February. Ours is the winter surface.); depth ft yes (Spawning reefs at 98-115 and 115-148 ft.); bottom yes (The same kind of reef, with less living coral here.). Stock: Same species, US Virgin Islands fish.
+- [Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B, from elsewhere in the US Atlantic, used for guide wants: **not compared with our water yet.**
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/groupers/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/red_hind.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -24,7 +111,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - USVI spawning coincided with slack currents of about 1-1.4 in/s (2.5-3.5 cm/s) [nemeth2007]. Not tested in Florida.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Mainly KEYS and SE. Uncommon in ECF, rare to absent in NE and on the Gulf shelf (SW, BIGBEND, PAN) (unsourced, from the research agent's memory).
 - Resident year-round, so the season weights below mostly reflect range.
 - No Florida spawning aggregation is documented (unsourced).
@@ -41,22 +128,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fishing implications
 - Winter shelf-edge reefs in the Keys are the most likely place for spawning groups, if the Caribbean pattern holds (inference from [nemeth2007]).
 - Red hind fall under the Atlantic shallow-water grouper seasonal spawning closure, which covers Monroe County state waters too (confirmed by [backcheck2026]). Show "check current rules".
-
-### What the app uses (new entry this round)
-- Group: reef_bottom. Zones: nearshore, offshore.
-- SST °F: min 68 / opt 74-85 / max 89 (estimate, low).
-- Depth ft: min 10 / opt 30-150 / max 330 (medium; aggregation depth from [nemeth2007]).
-- Structure: coral_reef, patch_reef, ledge, hardbottom_polygon, rock.
-- Spawning months 12, 1, 2 (USVI timing assumed for the Keys).
-- Season weights (Jan-Dec; range-based estimates):
-  - NE 0,0,0,0,0.05,0.05,0.05,0.05,0.05,0,0,0
-  - ECF 0.1,0.1,0.1,0.15,0.2,0.2,0.2,0.2,0.2,0.15,0.1,0.1
-  - SE 0.6 all months
-  - KEYS 1,1,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9,1
-  - SW 0.1,0.1,0.1,0.1,0.15,0.15,0.15,0.15,0.15,0.1,0.1,0.1
-  - BIGBEND 0.05 all months
-  - PAN 0.02 all months
-- Regulatory: subject to the Atlantic shallow-water grouper seasonal closure [backcheck2026]. Related note: warsaw grouper and speckled hind are NOT prohibited in Florida state waters; they are prohibited in federal Atlantic waters. Nassau grouper is prohibited in state waters [backcheck2026].
 
 ### Sources
 - [nemeth2007] Nemeth RS, Blondeau J, Herzlieb S, Kadison E. 2007. Spatial and temporal patterns of movement and migration at spawning aggregations of red hind, Epinephelus guttatus, in the US Virgin Islands. Environ Biol Fishes. https://doi.org/10.1007/s10641-006-9161-x. (peer_reviewed; verified this round: yes)
@@ -110,23 +181,6 @@ Sub-areas: Treasure Coast (Sebastian Inlet to St. Lucie) (ECF): occasional.
 | PAN | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: not shown; BIGBEND: not shown; PAN: not shown.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Crabs, small fish, mantis shrimp and shrimp (Caribbean study). ([Randall 1967](https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf) B)
-- **What to look for:**
-  - Reef along the shelf edge (Virgin Islands study). ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:**
-  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
-- **Where by month:**
-  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Past 40 ft: survey divers saw them on 4-6% of dives there and almost none shallower. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
-- **Water temperature:**
-  - In the Virgin Islands they spawn as water cools to about 79-81°F. ([Nemeth 2007](https://doi.org/10.1007/s10641-006-9161-x) B)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.87, depth 1.0, structure 0.87, front 0.87, chlorophyll 0, slope 0.
 

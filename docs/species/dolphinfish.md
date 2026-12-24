@@ -2,6 +2,124 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- It lives near floating things and sargassum mats. Flyingfish are about a quarter of what grown ones eat. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
+- The app: Not tied to the bottom; floating weed and debris hold them, and the map can't see those yet. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+
+### Depth
+
+- Tip, Sep. KEYS: Late summer: blackfin 400+ ft on small squid; mahi in a few hundred feet. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- **Still missing:** a source for the depth value the score uses.
+
+### Water temperature
+
+- Florida-tagged fish spent 95% of their time in 77-84°F water. ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A)
+- Longline boats off the Atlantic side had them most when and where the surface averaged 78-84°F: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- The app: surface water best at 77-84.2 °F, found at 66.2-89.6 °F. ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A; [Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+
+### Breaks, color and drop-offs
+
+- The app: Temperature breaks and current edges pile up bait, and this fish hunts along them. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A; [FWRI](https://ocean.floridamarine.org/efh_coral/metadata/dolphin_wahoo_efh.htm) C)
+- The app: Clear blue water scores best; a nearby edge between blue and greener water adds a bonus. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+- The app: The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher. (South Atlantic Council B)
+
+### Where it is by month and area
+
+- Mar-May. NE: The spring run. A few show in 400 ft and beyond in late March, and the main push comes in late April and May. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) A; [Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
+- Sep-Oct. ECF: A captain looks for weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- May-Jul. SE: A captain's peak months. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
+- Jul-Aug. KEYS: A captain finds them around 300 ft, on grass mats and weed lines. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
+- Apr-Jun, Sep-Oct. KEYS: Marathon charters target them heavily from late April through October. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- Jan. KEYS: A captain caught some in 250 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Sep-Oct. SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Apr-Jun. NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- May-Jun. SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Jun-Jul. SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
+- Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
+- Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
+- Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
+- Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
+- Tip, Dec-Jan. NE: Wahoo bite hot in early winter, some dolphin mixed in. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2020/12/01-JOSFC-Jamuary-2021.pdf) B)
+- Tip, KEYS: Yesterday's spot means little for dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- Tip, Apr. NE: April: cobia on nearshore wrecks, dolphin run starts. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
+- **Still missing:** NE Jul-Feb; ECF Jul-Aug, Nov-Mar; SE Aug-Apr; KEYS Feb-Mar, Nov-Dec; SW Aug, Nov-May; BIGBEND all year; PAN Aug-May.
+
+### Spawning
+
+- The app: Jun-Jul, Sep. Offshore in the Gulf Stream off Florida's Atlantic coast, at night near the surface (~17 m), mostly near the new moon, at 27.5-30 C (predicted from tags). ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A)
+
+## What it's looking for
+
+### Food
+
+- Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
+- A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
+- Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+
+## How to catch it
+
+### Rigs and tackle
+
+- **Source not rated yet:** Rigs: Rigged ballyhoo (trolling), Small trolling lures and feathers, Live bait flat line, Chunk bait. Rods: 30-50 lb trolling, Medium-heavy spinning. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Tip, SE: Dolphin lures at 5-8 mph on 50-80 lb leader, long-shank 8/0. ([George Poveromo](https://georgepoveromo.com/content.php?pid=146) C)
+
+### Bait and lures
+
+- **Source not rated yet:** Bait: Medium ballyhoo (horse ballyhoo for bigger fish), Whole squid for school fish, Live pilchards to pitch, Bonito or sardine chunks. Lures: Feathers (hot pink, bright green), Small chuggers, Sea witch skirts (blue/white, green/pink/chartreuse). ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+- Tip, Jul. PAN: Troll a live hardtail with its tail fins clipped on a store-bought king rig; small dolphin and bonito hit Chug Bug topwaters. ([Capt ST, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/kayak-fishing-off-the-beach-30a/97166948/) B)
+- Tip, SE: Free-swim live pilchards; chum with bonito chunks. ([Bar Jacks](https://www.youtube.com/watch?v=sdBdqsIYZ8I) C)
+- Tip, SE: Live sardines thrown to fish around the boat. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+
+### How to fish it
+
+- Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) B)
+- KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
+- NE: Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
+- Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
+- **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
+
+### Best light, tide and moon
+
+- Mostly daytime: it hunts by sight. It may also feed at night under a bright moon. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/dolphinfish/) B)
+
+### Bigger fish
+
+- SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
+
+### Letting it go
+
+- Wet your hands, hold it level and put it back head first. If it is hooked deep, cut the line close and leave the hook. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/dolphinfish/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/dolphinfish.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -26,7 +144,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Essential fish habitat is the Gulf Stream, Florida Current and pelagic Sargassum [fwri_efh].
 - Farrell 2014 shows **no bottom-depth or shelf-break effect** [backcheck]. The shelf-break link is inference: the Gulf Stream front runs along the break (unverified source, [bane_brooks1979]).
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Agency habitat areas of particular concern off Florida: the Point off Jupiter Inlet (SE), the Hump off Islamorada, Marathon Hump and the Wall off the Keys (KEYS) [safmc_dw_hapc].
 - Florida's east coast took ~47% of South Atlantic recreational dolphin landings (2011-2015 average) [safmc2017].
 - South Atlantic-wide, Nov-Dec is only ~3% of landings vs 47% in May-Jun, but that figure is dominated by NC/SC [mrip_prior].
@@ -42,7 +160,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Run along weedlines and color/temperature breaks rather than over a set depth.
 - In water below 77 °F, expect fish tight to the surface [schlenker2021].
 - Off NE Florida, the shelf-break wall is a sensible start point, but this rests on inference, not a dolphinfish study.
-
 
 ### Sources
 - [schlenker2021] Schlenker LS et al. 2021. Dolphinfish satellite tagging, Florida Straits and northern Gulf. Front Mar Sci 8:626082. https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full (peer_reviewed; verified this round: no, confirmed 2026-12-17)
@@ -100,34 +217,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.4 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.4 | 0.1 | 0.1 |
 
 NE: peak Apr, May, Jun; shown 6/12 months; ECF: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SE: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; KEYS: peak Apr, May, Jun, Jul, Aug; shown 7/12 months; SW: peak none; shown 4/12 months; BIGBEND: peak none; shown 5/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 5/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:**
-  - Floating weed. Most fish anglers caught in one East Coast study (73%) came with Sargassum. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
-- **What to look for:**
-  - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
-  - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
-  - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:**
-  - Mar, Apr, May: NE: The spring run. A few show in 400 ft and beyond in late March, and the main push comes in late April and May. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/03/04-JOSFC-April-2021.pdf) A; [Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
-  - Sep, Oct: ECF: A captain looks for weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-  - May, Jun, Jul: SE: A captain's peak months. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
-  - Jul, Aug: KEYS: A captain finds them around 300 ft, on grass mats and weed lines. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) A)
-  - Apr, May, Jun, Sep, Oct: KEYS: Marathon charters target them heavily from late April through October. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
-  - Jan: KEYS: A captain caught some in 250 ft and shallower. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
-  - Sep, Oct: SW: A captain finds them at 140-160 ft. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
-  - Apr, May, Jun: NE, ECF: Longline boats far offshore had them on 66 to 93% of sets in these months, 25 to 57% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - May, Jun: SE, KEYS: Offshore longline boats had them on 48 to 59% of sets in these months, 15 to 46% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-  - Jun, Jul: SW, PAN: Longline boats far out in the Gulf had them on 58 to 76% of sets in these months, 7 to 50% the rest of the year. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
-- **Water temperature:**
-  - Florida-tagged fish spent 95% of their time in 77-84°F water. ([Schlenker 2021](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.626082/full) A)
-  - Longline boats off the Atlantic side had them most when and where the surface averaged 78-84°F: 40 to 54% of sets, against 23 to 33% at 72-78°F and 30% above 84°F. ([Longline logbooks 1992-2005](https://obis.org/dataset/0ca901d4-bdc3-4136-8a66-6028f4c3ba40) A)
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 1.0, depth 0, structure 0.8, front 0.85, chlorophyll 0.8, slope 0.7.
 

@@ -2,6 +2,89 @@
 
 [All fish](INDEX.md) · Fishing aid only. Not for navigation. Season values mean when the fish are around, not legal seasons; check FWC and NOAA Fisheries rules.
 
+<!-- card:start -->
+Same sections in every fish file, filled from `data/` by `tools/build_species_docs.py`. Do not edit here. Letters are source grades, A best ([SOURCE-RATINGS.md](../SOURCE-RATINGS.md)). "The app" means the value the score uses. Gaps are left open on purpose ([all gaps](GAPS.md)).
+
+## Why it's there
+
+### Bottom and structure
+
+- A warm-water coastal shark, mostly inside about 260 ft. Some move toward cooler water in summer. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
+
+### Depth
+
+- The app: best in 10-100 ft, found in 3-260 ft. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+
+### Water temperature
+
+- **Gap:** no source graded C or better yet.
+
+### Breaks, color and drop-offs
+
+- **Gap:** no source graded C or better yet.
+
+### Where it is by month and area
+
+- **Gap:** no source graded C or better yet.
+
+### Spawning
+
+- **Gap:** no source graded C or better yet.
+
+## What it's looking for
+
+### Food
+
+- Stingrays first, then fish and other sharks. ([Florida Museum](https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/great-hammerhead/) B)
+
+### Stays put or follows
+
+- **Gap:** no source graded C or better yet.
+
+## What to look for
+
+### Signs to look for
+
+- Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
+- SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
+
+## How to catch it
+
+### Rigs and tackle
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bait and lures
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### How to fish it
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Best light, tide and moon
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Bigger fish
+
+- Not a target: see it and let it be. Prohibited from harvest in Florida state waters.
+
+### Letting it go
+
+- Have it beside the boat within 20 minutes and keep it in the water. Cut the line close to the hook if you can't unhook it. ([FWC](https://myfwc.com/fishing/saltwater/recreational/fish-handling/) A)
+
+## Checks
+
+### Studies from elsewhere
+
+- None used. Everything above comes from Florida, the southeast, or reviews of the fish across its whole range.
+
+### Size, bag and season rules
+
+- On file from [FWC](https://myfwc.com/fishing/saltwater/recreational/sharks/), checked daily (`data/fish-rules.json`). Confirm in the FWC Fish Rules app or with FWC/NOAA.
+<!-- card:end -->
+
 ## What we've learned
 
 Hand-kept: edit freely. Seeded from the science summary (project files `hotspots/science/species/great_hammerhead.md`, 2026-12-18). Bracketed ids are sources listed at the end; values here can differ from the live values below where the review chose otherwise.
@@ -21,12 +104,14 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 ### Fronts, water color, current
 - No evidence found.
 
-### Where and when in Florida (by region: NE, ECF, SE, KEYS, SW, BIGBEND, PAN)
+### Where and when in Florida
 - Individuals return to Jupiter (SE) and Bimini every year; some stayed in one area up to 5 months, and round trips reached about 1,880 miles (3,030 km) [guttridge2017].
 - SE: mainly winter, roughly Dec-Apr, with the blacktip aggregations (unsourced timing; site fidelity from [guttridge2017]).
 - KEYS and SW (Boca Grande): spring-summer peak during the tarpon run, May-Jul (unsourced).
 
-### Spawning (pupping)
+### Spawning
+Pupping, for this shark.
+
 - Pupping roughly May-Jun (unsourced, low).
 
 ### Forage
@@ -36,23 +121,6 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 - Not a target species. Expect encounters near tarpon and blacktip concentrations (unsourced).
 - Post-release mortality is reported to be high (Gallagher et al. 2014, from memory; not verified this round). Keep fights short. The shark must stay in the water and be released without delay [fwc2026sharks].
 - ID: the Carolina hammerhead is now prohibited too, and it looks like a scalloped hammerhead [backcheck2026].
-
-### What the app uses (new entry this round): see and release, not a target
-- Show as "see and release, not a target". Do not rank it as a target species.
-- Group: coastal_pelagic. Zones: nearshore, inshore, offshore.
-- SST °F: min 66 / opt 72-86 / max 90 (estimate, low).
-- Depth ft: min 3 / opt 10-100 / max 260 (medium; [drymon2010]).
-- Structure: none.
-- Pupping months 5, 6 (low).
-- Season weights (Jan-Dec; for encounter likelihood only):
-  - NE 0.05,0.05,0.1,0.2,0.4,0.5,0.5,0.5,0.4,0.2,0.1,0.05
-  - ECF 0.2,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.3,0.3,0.2,0.2
-  - SE 0.8,0.9,0.9,0.7,0.4,0.3,0.3,0.3,0.3,0.4,0.5,0.7
-  - KEYS 0.4,0.4,0.6,0.8,1,1,0.8,0.5,0.4,0.4,0.4,0.4
-  - SW 0.2,0.2,0.4,0.6,0.9,1,0.8,0.5,0.4,0.3,0.2,0.2
-  - BIGBEND 0.05,0.05,0.1,0.2,0.4,0.5,0.5,0.5,0.4,0.2,0.1,0.05
-  - PAN 0.05,0.05,0.1,0.2,0.4,0.5,0.5,0.5,0.4,0.2,0.1,0.05
-- Regulatory: PROHIBITED from harvest in Florida state waters; keep in the water [fwc2026sharks; confirmed by backcheck2026]. Scalloped, smooth and Carolina hammerheads are prohibited too.
 
 ### Sources
 - [guttridge2017] Guttridge TL, Van Zinnicq Bergmann MPM, Bolte C, et al. 2017. Philopatry and regional connectivity of the great hammerhead shark, Sphyrna mokarran, in the U.S. and Bahamas. Front Mar Sci 4:3. https://doi.org/10.3389/fmars.2017.00003. (peer_reviewed; verified this round: yes, abstract only)
@@ -105,20 +173,6 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 | PAN | 0.1 | 0.1 | 0.1 | 0.2 | 0.4 | 0.5 | 0.5 | 0.5 | 0.4 | 0.2 | 0.1 | 0.1 |
 
 NE: peak none; shown 3/12 months; ECF: peak none; shown 6/12 months; SE: peak Jan, Feb, Mar; shown 6/12 months; KEYS: peak Apr, May, Jun, Jul; shown 6/12 months; SW: peak May, Jun, Jul; shown 5/12 months; BIGBEND: peak none; shown 3/12 months; PAN: peak none; shown 3/12 months.
-
-### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
-
-- **Why it's there:** no good source found yet.
-- **What it's looking for:** no good source found yet.
-- **What to look for:**
-  - Northern Gulf surveys caught them inside 98 ft and none deeper. ([Drymon 2010](https://doi.org/10.1577/C09-061.1) A)
-  - SE: The same sharks come back to Jupiter each year. ([Guttridge 2017](https://doi.org/10.3389/fmars.2017.00003) A)
-- **How to catch it:** no good source found yet.
-- **Best time:** no good source found yet.
-- **Bigger ones:** no good source found yet.
-- **Letting it go:** no good source found yet.
-- **Where by month:** no good source found yet.
-- **Water temperature:** no good source found yet.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.9, structure 0, front 0, chlorophyll 0, slope 0.
 
