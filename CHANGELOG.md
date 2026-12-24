@@ -37,7 +37,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### pending merge — Simpler layers and updated map views (PR pending)
+### pending merge — Simpler layers and updated map views ([#115](https://github.com/samhawkins29/hotspot-fishing-map/pull/115))
 
 - **What:** **Layers** is in four groups: Color the map, Edges and currents, Depth, reefs and waypoints, Fish hot spots. **Color the map** holds water temperature, water color, bottom temperature and bottom depth, and shows **one at a time**: turn one on and the other goes off, turn it off and the one you had comes back. The one that is on shows its color key. Fish havens and the 1963 grounds wait behind More. Satellite dates and colors start folded. **Nothing covers what matters:** depth lines and weed now draw over the hot spot colors, and your boat is always on top. **Map views** say in plain words what each shows and why. Wahoo adds weed. Mahi shows water color, or water temp when clouds hide it, and says so. Kingfish adds hard bottom and drops water color. Bottom fishing drops the permit zones and will add shaded relief when that layer arrives. On a phone, a view opens with the cards folded so you see the map. Tapping the map reads the water temp whichever picture is showing. Saved views still work; one saved with two color pictures now shows one. New `js/stack.js`, `docs/LAYERS.md`, `dev/layers-check.mjs`. SW v94-layers-1.
 - **Why:** Samuel (voice, Dec 24): get the layering right so things can be toggled, update the views for the new charts, and "make it simple for everybody". With several color layers on, the map was unreadable, and the mahi view had water color hidden under water temp.
