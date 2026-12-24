@@ -98,7 +98,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Nov. NE: Drop a jigging spoon on offshore wrecks in November. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Nov. KEYS: On Gulf wrecks, anchor up-current and chum back to the wreck. Live or dead bait both work. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 - Nov-Dec. SW: Keep a jig or a live bait rigged and ready from November: they show up nearshore. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
-- Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- Tip, Oct-Nov. ECF: Pitch baits to cobia riding on rays. ([Blair Wiggins](https://www.youtube.com/watch?v=AAQjsrrBHdw) A)
 - Tip, Mar-May. ECF: When the ray sounds, drop a bucktail, count five, sweep. ([Capt. Glyn Austin](https://www.saltwatersportsman.com/?p=54868) C)
 - Tip, Mar-Apr. ECF: Cast 10 ft to the side of a ray or turtle, never over it. ([Capt. Willy Le](https://www.floridasportfishing.com/offshore/cape-canaveral-s-cobia-countdown/article_f906749a-9df9-564d-a414-494f3f1eb8f8.html) C)
 - Spring: sight-cast to fish cruising the beach and on manta rays; someone high up spotting. Summer: anchor up-current of a wreck, chum and free-line live bait. Have a big net or gaff ready; cobia go crazy at the boat. ([Florida](https://www.floridasportsman.com/editorial/the-jig-and-switch-for-cobia/400296) C)

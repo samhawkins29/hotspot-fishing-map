@@ -138,6 +138,14 @@ _GULF = {
 }
 for _sid, _txt in _GULF.items():
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-23", 93, "merged", _txt))
+# Billfish round, 2026-12-23: tools/billfish_2026_12/README.md.
+_BILLFISH = {
+    "sailfish": "Best depth 90-400 -> 90-600 ft. Summer raised off NE, ECF and SE; NE now to December; Panhandle Jul-Oct 0.6; now shown in SW Apr-Sep. Why: 1,173 longline sets watched by NOAA observers, plus captains. The winter peak is unchanged.",
+    "blue_marlin": "ECF all year 0.5, SE from May, now shown in SW Jun-Oct. Depth unchanged and now sourced. Why: NOAA observer sets and captains.",
+    "white_marlin": "ECF Feb-Dec 0.5, Panhandle through October, now shown in SW Jun-Oct. Why: NOAA observer sets and captains.",
+}
+for _sid, _txt in _BILLFISH.items():
+    MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-24", 108, "merged", _txt))
 # Survey catches in the score, 2026-12-23: docs/FOOD-WEB.md, dev/survey-history-check.mjs.
 _SURVEY = {
     "red_snapper": "Score now uses survey catches near the spot. Held-back rank: NE 0.46 -> 0.76; East-central 0.44 -> 0.66. Helps only on reefs with a survey close by. Depth, season and other values unchanged.",

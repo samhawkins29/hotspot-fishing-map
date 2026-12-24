@@ -148,3 +148,4 @@ Project files are the project's shared folder, outside this repo.
 - **Sandbar shark**: On Florida's prohibited shark list (verify on FWC). Do not show as a target; if caught, keep it in the water and release.
 - **Atlantic bonito**: Rare in Florida and not researched. Locals call little tunny 'bonito'; see little_tunny.
 - **Striped bass**: River fish in Florida (St. Johns, a few Panhandle rivers); outside this saltwater model. Does not tolerate water above 75 F for long (FWC).
+- **Black marlin**: No confirmed Florida record found. It lives in the Pacific and Indian Oceans; the few in the Atlantic are strays from around South Africa, and old Atlantic reports may be other marlin misnamed.

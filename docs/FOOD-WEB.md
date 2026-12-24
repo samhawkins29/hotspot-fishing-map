@@ -127,7 +127,7 @@ Source of truth, edited by hand.
 - `fish`: `eats` (food, `main` / `some` / `little`, optional `ft` range), `diet`, `diet_basis` (where the stomachs came from),
   `moves` (`stays`, `moves`, `follows`), `follows_food`, `finds_its_rock`, `bottom_temp`, `feeds`, `src`.
 
-27 reef fish are in, plus kingfish and wahoo as a start. To add a fish, add its entry and any new food, then run
+27 reef fish are in, plus kingfish, wahoo, sailfish, blue marlin and white marlin. To add a fish, add its entry and any new food, then run
 `node dev/food-web-check.mjs`. No size, bag or season limits go in this file.
 
 Weak spots: many month levels outside NE Florida are estimates (each food's `note` says which). Several diets come from

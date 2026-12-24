@@ -8,22 +8,22 @@ Built by `tools/build_species_docs.py` from the same sections as every fish file
 
 | Question | Section | ✓ | part | not rated | gap | n/a |
 |---|---|---|---|---|---|---|
-| Why it's there | Bottom and structure | 72 | 12 | 0 | 21 | 0 |
-| Why it's there | Depth | 73 | 2 | 0 | 30 | 0 |
+| Why it's there | Bottom and structure | 74 | 13 | 0 | 18 | 0 |
+| Why it's there | Depth | 75 | 2 | 0 | 28 | 0 |
 | Why it's there | Water temperature | 43 | 12 | 0 | 50 | 0 |
 | Why it's there | Breaks, color and drop-offs | 22 | 10 | 0 | 73 | 0 |
 | Why it's there | Where it is by month and area | 3 | 86 | 0 | 16 | 0 |
 | Why it's there | Spawning | 68 | 0 | 0 | 37 | 0 |
-| What it's looking for | Food | 96 | 0 | 0 | 9 | 0 |
-| What it's looking for | Stays put or follows | 26 | 0 | 0 | 79 | 0 |
+| What it's looking for | Food | 98 | 0 | 0 | 7 | 0 |
+| What it's looking for | Stays put or follows | 29 | 0 | 0 | 76 | 0 |
 | What to look for | Signs to look for | 99 | 0 | 0 | 6 | 0 |
 | How to catch it | Rigs and tackle | 85 | 0 | 1 | 14 | 5 |
 | How to catch it | Bait and lures | 76 | 0 | 1 | 23 | 5 |
 | How to catch it | How to fish it | 76 | 0 | 0 | 24 | 5 |
-| How to catch it | Best light, tide and moon | 26 | 0 | 0 | 74 | 5 |
-| How to catch it | Bigger fish | 26 | 0 | 0 | 74 | 5 |
-| How to catch it | Letting it go | 102 | 0 | 0 | 3 | 0 |
-| Checks | Studies from elsewhere | 93 | 0 | 0 | 12 | 0 |
+| How to catch it | Best light, tide and moon | 28 | 0 | 0 | 72 | 5 |
+| How to catch it | Bigger fish | 28 | 0 | 0 | 72 | 5 |
+| How to catch it | Letting it go | 104 | 0 | 0 | 1 | 0 |
+| Checks | Studies from elsewhere | 94 | 0 | 0 | 11 | 0 |
 | Checks | Size, bag and season rules | 105 | 0 | 0 | 0 | 0 |
 
 ## By fish
@@ -55,7 +55,6 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Weakfish](weakfish.md) | 8 | **gap** | **gap** | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Yellowfin grouper](yellowfin_grouper.md) | 8 | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | 7 |
 | [Atlantic croaker](atlantic_croaker.md) | 7 | part | **gap** | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 7 |
-| [Blue marlin](blue_marlin.md) | 7 | **gap** | **gap** | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | ✓ | ✓ | 3 |
 | [Bluefish](bluefish.md) | 7 | part | **gap** | ✓ | **gap** | part | **gap** | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Bonnethead](bonnethead.md) | 7 | ✓ | **gap** | part | **gap** | **gap** | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 10 |
 | [Gafftopsail catfish](gafftopsail_catfish.md) | 7 | ✓ | **gap** | **gap** | **gap** | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
@@ -73,9 +72,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Gulf flounder](gulf_flounder.md) | 6 | ✓ | **gap** | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 9 |
 | [Northern kingfish](northern_kingfish.md) | 6 | **gap** | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 5 |
 | [Queen snapper](queen_snapper.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
-| [Sailfish](sailfish.md) | 6 | **gap** | **gap** | ✓ | part | part | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 2 |
 | [Schoolmaster](schoolmaster.md) | 6 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | ✓ | ✓ | ✓ | 3 |
-| [White marlin](white_marlin.md) | 6 | **gap** | ✓ | ✓ | part | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | **gap** | **gap** | ✓ | 3 |
 | [Almaco jack](almaco_jack.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 1 |
 | [Bluestriped grunt](bluestriped_grunt.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 6 |
 | [Cubera snapper](cubera_snapper.md) | 5 | ✓ | ✓ | **gap** | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | **gap** | ✓ | 4 |
@@ -127,6 +124,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Scamp](scamp.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 4 |
 | [Spotted seatrout](spotted_seatrout.md) | 2 | part | ✓ | ✓ | **gap** | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 13 |
 | [Tarpon](tarpon.md) | 2 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | 6 |
+| [White marlin](white_marlin.md) | 2 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | **gap** | ✓ | ✓ | ✓ | 3 |
 | [Black sea bass](black_sea_bass.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Dolphinfish (mahi-mahi)](dolphinfish.md) | 1 | ✓ | part | ✓ | ✓ | part | ✓ | ✓ | **gap** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 4 |
 | [Gray triggerfish](gray_triggerfish.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
@@ -135,5 +133,7 @@ Most gaps first. The last column counts lines in the hand-kept research notes th
 | [Vermilion snapper (beeliner)](vermilion_snapper.md) | 1 | ✓ | ✓ | ✓ | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Wahoo](wahoo.md) | 1 | ✓ | part | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | **gap** | ✓ | 4 |
 | [Yellowtail snapper](yellowtail_snapper.md) | 1 | ✓ | ✓ | part | **gap** | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
+| [Blue marlin](blue_marlin.md) | 0 | ✓ | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |
 | [Red snapper](red_snapper.md) | 0 | ✓ | ✓ | ✓ | ✓ | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 |
+| [Sailfish](sailfish.md) | 0 | part | ✓ | ✓ | part | part | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2 |
 | [Swordfish](swordfish.md) | 0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3 |

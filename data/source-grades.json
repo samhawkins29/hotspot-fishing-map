@@ -474,8 +474,8 @@
    "score": 0
   },
   "lead_destin": {
-   "grade": "F",
-   "score": 0
+   "grade": "C",
+   "score": 55
   },
   "fwc_handling": {
    "grade": "A",
@@ -527,7 +527,7 @@
   },
   "kerstetter2011": {
    "grade": "A",
-   "score": 85
+   "score": 95
   },
   "iccatwhm2013": {
    "grade": "B",
@@ -1398,8 +1398,8 @@
    "score": 40
   },
   "orbesen2008": {
-   "grade": "C",
-   "score": 50
+   "grade": "A",
+   "score": 90
   },
   "bacheler2018scamp": {
    "grade": "D",
@@ -1471,7 +1471,7 @@
   },
   "satoh2004": {
    "grade": "B",
-   "score": 60
+   "score": 65
   },
   "sedar85": {
    "grade": "D",
@@ -2196,12 +2196,120 @@
   "woa23": {
    "grade": "A",
    "score": 80
+  },
+  "noaa_observer_log": {
+   "grade": "A",
+   "score": 100
+  },
+  "jolley1977": {
+   "grade": "A",
+   "score": 90
+  },
+  "mather1972": {
+   "grade": "A",
+   "score": 90
+  },
+  "andrzejaczek2023": {
+   "grade": "B",
+   "score": 75
+  },
+  "iccatbum": {
+   "grade": "B",
+   "score": 70
+  },
+  "andrzejaczek2024": {
+   "grade": "B",
+   "score": 65
+  },
+  "ncsg_moon_tourn": {
+   "grade": "C",
+   "score": 55
+  },
+  "marrari2023": {
+   "grade": "B",
+   "score": 65
+  },
+  "orbesen2017": {
+   "grade": "A",
+   "score": 90
+  },
+  "fishbase_black": {
+   "grade": "C",
+   "score": 55
+  },
+  "scdnr_billfish": {
+   "grade": "B",
+   "score": 75
+  },
+  "noaa_hms_release": {
+   "grade": "B",
+   "score": 60
+  },
+  "mm_david_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_spring_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "sf_keys_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_fathom_sails": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_sail_north": {
+   "grade": "C",
+   "score": 55
+  },
+  "mm_staug": {
+   "grade": "C",
+   "score": 55
+  },
+  "ol_sail_coast": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_right_blues": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_destin_slam": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_out_panhandle": {
+   "grade": "C",
+   "score": 55
+  },
+  "sws_gulf_marlin": {
+   "grade": "C",
+   "score": 50
+  },
+  "mm_west_coast": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_blue_marlin": {
+   "grade": "C",
+   "score": 55
+  },
+  "fs_canaveral_offshore": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {
   "abecassis2012 / swordfish": {
    "bottom_temp_f": "part",
    "surface_temp_f": "yes"
+  },
+  "andrzejaczek2023 / blue_marlin": {
+   "surface_temp_f": "yes",
+   "season": "yes"
   },
   "demartini2000 / swordfish": {
    "bottom_temp_f": "part",
@@ -2265,16 +2373,16 @@
    "slope": 0.75
   },
   "sailfish": {
-   "sst": 0.86,
-   "depth": 0,
+   "sst": 1.0,
+   "depth": 1.0,
    "structure": 0,
    "front": 1.0,
    "chlorophyll": 0,
-   "slope": 0
+   "slope": 0.65
   },
   "blue_marlin": {
-   "sst": 0.95,
-   "depth": 0,
+   "sst": 1.0,
+   "depth": 1.0,
    "structure": 0,
    "front": 0.95,
    "chlorophyll": 0,
@@ -2282,9 +2390,9 @@
   },
   "white_marlin": {
    "sst": 0.7,
-   "depth": 0.7,
+   "depth": 1.0,
    "structure": 0,
-   "front": 0.95,
+   "front": 1.0,
    "chlorophyll": 0,
    "slope": 0.7
   },

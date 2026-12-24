@@ -1395,11 +1395,11 @@
    "depth_ft": {
     "min": 60,
     "opt_min": 90,
-    "opt_max": 400,
+    "opt_max": 600,
     "max": 1500,
     "gate_max": false
    },
-   "depth_confidence": "low",
+   "depth_confidence": "medium",
    "structure": {
     "weight": 0.05,
     "preferred_types": [
@@ -1410,12 +1410,12 @@
     "max_distance_nm": 3.0,
     "decay_nm": 1.0,
     "floor": 0.3,
-    "notes": "SE Florida fish often bite along the outer reef edge; weak, estimate."
+    "notes": "Estimate, no study found. Southeast Florida fish often bite along the outer reef edge."
    },
    "front": {
     "weight": 0.35,
     "side": "any",
-    "notes": "Tagged billfish spent much time near fronts and eddy edges (Luo 2015: 65 of 124 fish, zones ~18% of habitat).",
+    "notes": "Tagged billfish spent much time near fronts and eddy edges (Luo 2015: all 8 sailfish over 60% of the time). Observer sets off Florida show only a weak link (tools/billfish_2026_12).",
     "floor": 0.35
    },
    "chlorophyll": {
@@ -1442,25 +1442,25 @@
      0.4,
      0.5,
      0.6,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
      0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.6,
-     0.5,
-     0.4
+     0.5
     ],
     "ECF": [
      0.9,
      0.9,
      0.9,
      0.9,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.9,
      0.9
     ],
@@ -1469,12 +1469,12 @@
      1.0,
      1.0,
      1.0,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
+     0.8,
+     0.6,
+     0.6,
+     0.6,
+     0.5,
+     0.5,
      1.0,
      1.0
     ],
@@ -1496,12 +1496,12 @@
      0.15,
      0.15,
      0.15,
-     0.15,
-     0.15,
-     0.15,
      0.5,
      0.5,
-     0.15,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.15,
      0.15,
      0.15
@@ -1527,10 +1527,10 @@
      0.7,
      0.7,
      0.7,
-     0.4,
-     0.4,
-     0.4,
-     0.1,
+     0.6,
+     0.6,
+     0.6,
+     0.6,
      0.1,
      0.1
     ]
@@ -1540,31 +1540,25 @@
    "forage": [
     {
      "months": [
-      11,
-      12,
       1,
       2,
       3,
-      4
-     ],
-     "items": [
-      "ballyhoo",
-      "goggle-eyes",
-      "pilchards (scaled sardines)",
-      "flyingfish"
-     ]
-    },
-    {
-     "months": [
+      4,
       5,
       6,
       7,
       8,
       9,
-      10
+      10,
+      11,
+      12
      ],
      "items": [
-      "sardines and herrings",
+      "small tunas and mackerels",
+      "flyingfish",
+      "jacks",
+      "needlefish and ballyhoo",
+      "herrings",
       "squid"
      ]
     }
@@ -1577,7 +1571,7 @@
      8,
      9
     ],
-    "where": "Straits of Florida along Florida Current fronts and Keys frontal eddies, peak mid-July (larval surveys); West Florida Shelf and Straits used in Jul-Aug.",
+    "where": "Straits of Florida along the Florida Current and Keys eddies, peak mid-July (larval surveys), and close to shore off southeast Florida from late May to early September (ripe fish).",
     "protected_sites_note": "None."
    },
    "techniques": [
@@ -1612,7 +1606,7 @@
      "regions": [
       "NE"
      ],
-     "text": "Slow-troll live baits around offshore reefs and wrecks while king fishing; sailfish often show up along the way.",
+     "text": "Troll ballyhoo behind a dredge along the ledge in 100-300 ft, or slow-troll live baits around reefs and wrecks. Look for cigar minnow schools and flyingfish.",
      "confidence": "low"
     },
     {
@@ -1621,7 +1615,9 @@
       5,
       6,
       7,
-      8
+      8,
+      9,
+      10
      ],
      "regions": [
       "PAN",
@@ -1637,20 +1633,26 @@
     "sst": "Usually found in about 76-84°F water, and tagged sailfish spent most of their time in that range.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Most often found in about 90-1500 ft of water.",
+    "depth": "Best along the edge in about 90-600 ft. Captains fish 90-250 ft; past 300 ft, observed longline sets had them more often in the shallower water.",
     "structure": "Often bites along the outer reef edge, so a nearby reef or ledge adds a little.",
-    "season": "Peak off SE and east-central Florida from late fall to early spring; late spring to fall off NE Florida; Apr-Jun off the Panhandle and Jul-Aug on the west coast shelf.",
+    "season": "Best along the reef edge off southeast and east-central Florida and the Keys in winter and early spring. Off northeast Florida, June to December. In the Panhandle, spring to fall.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "medium",
-   "caveats": "The temperature range now comes from satellite-tagged sailfish in the Gulf and Florida Straits rather than a small catch study, but monthly patterns by region are rough.",
+   "caveats": "The winter run is what captains and tags show. Summer comes from longline boats, which set farther out than most anglers fish. No study says what water color sailfish like.",
    "sources": [
     "rooker2016_sailfish",
     "luo2015",
     "um_floridacurrent",
     "crosscheck_r1",
     "kerstetter2011",
-    "richardson2009"
+    "richardson2009",
+    "noaa_observer_log",
+    "jolley1977",
+    "orbesen2008",
+    "sf_winter_sails",
+    "fs_sail_north",
+    "mm_david_sails"
    ],
    "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.",
    "slope": {
@@ -1696,7 +1698,7 @@
     "max": 15000,
     "gate_max": false
    },
-   "depth_confidence": "low",
+   "depth_confidence": "medium",
    "structure": {
     "weight": 0.0,
     "preferred_types": [],
@@ -1745,25 +1747,25 @@
      0.05
     ],
     "ECF": [
-     0.1,
-     0.1,
-     0.1,
-     0.1,
-     0.1,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.1,
-     0.1,
-     0.1
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.2,
      0.2,
      0.2,
      0.2,
-     0.2,
+     0.5,
      0.5,
      0.5,
      0.5,
@@ -1792,11 +1794,11 @@
      0.1,
      0.1,
      0.1,
-     0.4,
-     0.4,
-     0.4,
-     0.4,
-     0.1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.1,
      0.1
     ],
@@ -1848,7 +1850,7 @@
       12
      ],
      "items": [
-      "small tunas",
+      "small tunas and mackerels",
       "dolphinfish",
       "squid"
      ]
@@ -1878,7 +1880,7 @@
      "regions": [
       "PAN"
      ],
-     "text": "Trolling big lures along the 100-fathom curve and canyon edges off Destin.",
+     "text": "Troll big lures at about 7 knots, or live-bait small tuna, along the 100-fathom curve, the Nipple, the Elbow and the DeSoto Canyon walls.",
      "confidence": "low"
     },
     {
@@ -1895,7 +1897,7 @@
       "SE",
       "KEYS"
      ],
-     "text": "Troll large lures or rigged baits along the Gulf Stream edge and drop-offs in 600 ft or more; often a bonus fish while trolling for dolphin or tuna.",
+     "text": "Troll large lures or rigged baits along the Gulf Stream edge and drop-offs. Off southeast Florida, 200-800 ft in May and June.",
      "confidence": "low"
     }
    ],
@@ -1904,20 +1906,26 @@
     "sst": "Likes the warmest water around, about 79°F and up; rarely in water below about 66°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.",
+    "depth": "Needs open water: best over about 400-4,000 ft. In the Gulf, observed longline sets had them more often in deeper water.",
     "structure": "Not tied to bottom structure in this map.",
-    "season": "On the northern Gulf shelf edge (including off the Panhandle) in summer, and in smaller numbers along the Gulf Stream off the Atlantic coast; moves south in fall and winter.",
+    "season": "Best off the Panhandle in summer. Off east-central Florida longline boats had them all year; off northeast and southwest Florida mostly in summer.",
     "slope": "The shelf edge, where the bottom starts dropping off, is a gathering line; water near it scores higher."
    },
    "overall_confidence": "medium",
-   "caveats": "The 66°F lower limit comes from a Gulf tagging study; the best range and the Atlantic-coast months are rough.",
+   "caveats": "The Atlantic months come from longline boats far offshore, so they show when the fish are out there, not how often anglers catch one. No study says what water color they like.",
    "sources": [
     "kraus2011",
     "luo2015",
     "lead_destin",
     "crosscheck_r1",
     "richardson2009",
-    "rooker2012"
+    "rooker2012",
+    "noaa_observer_log",
+    "orbesen2008",
+    "andrzejaczek2023",
+    "iccatbum",
+    "fs_right_blues",
+    "fs_se_marlin"
    ],
    "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.",
    "slope": {
@@ -1953,7 +1961,7 @@
    },
    "sst_confidence": "low",
    "sst_source_ids": [
-    "horodysky2004"
+    "iccatwhm2013"
    ],
    "uses_sst_for_scoring": true,
    "depth_ft": {
@@ -2013,17 +2021,17 @@
     ],
     "ECF": [
      0.17,
-     0.17,
-     0.17,
-     0.17,
      0.5,
      0.5,
      0.5,
      0.5,
      0.5,
-     0.17,
-     0.17,
-     0.17
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
     ],
     "SE": [
      0.19,
@@ -2059,11 +2067,11 @@
      0.05,
      0.05,
      0.05,
-     0.15,
-     0.15,
-     0.15,
-     0.15,
-     0.05,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
      0.05,
      0.05
     ],
@@ -2091,13 +2099,13 @@
      0.6,
      0.6,
      0.6,
-     0.05,
+     0.5,
      0.05,
      0.05
     ]
    },
    "season_confidence": "low",
-   "season_basis": "estimate",
+   "season_basis": "mixed",
    "forage": [
     {
      "months": [
@@ -2137,11 +2145,13 @@
       6,
       7,
       8,
-      9
+      9,
+      10
      ],
      "regions": [
       "PAN",
-      "NE"
+      "NE",
+      "ECF"
      ],
      "text": "Troll small lures and rigged ballyhoo along current edges.",
      "confidence": "low"
@@ -2152,17 +2162,21 @@
     "sst": "Best in about 75-84°F water and seldom where the surface is below about 72°F.",
     "front": "Temperature breaks and current edges pile up bait, and this fish hunts along them.",
     "chlorophyll": "Water color counts a little: edges between clear and green water often hold bait.",
-    "depth": "Needs open water: best over bottom deeper than about 600 ft, rarely over less than 300 ft.",
+    "depth": "Needs open water: best past about 330 ft, over canyons and drop-offs.",
     "structure": "Not tied to bottom structure in this map.",
-    "season": "Florida season pattern is not well known; summer is best off the Panhandle.",
+    "season": "Best off the Panhandle June to October. Off east-central Florida longline boats had them most in spring and fall. Southeast and Keys: spring.",
     "slope": "Drop-offs, humps and canyon walls gather bait; water near steep bottom scores higher."
    },
    "overall_confidence": "low",
-   "caveats": "Little Florida data: the temperature range comes from Atlantic tagging summarized by ICCAT, and the months are rough. Mostly in warm surface water, with dives to about 500-700 ft.",
+   "caveats": "Florida months now rest on longline boats far offshore and a few captains' reports. No study says what water color they like. Mostly in warm surface water, with dives to about 500-700 ft.",
    "sources": [
     "horodysky2004",
     "luo2015",
-    "iccatwhm2013"
+    "iccatwhm2013",
+    "noaa_observer_log",
+    "mather1972",
+    "orbesen2008",
+    "fs_out_panhandle"
    ],
    "regulatory_note": "Highly migratory species: a federal HMS permit is needed from a private boat; check current NOAA HMS and FWC rules before keeping one.",
    "slope": {
@@ -27787,6 +27801,16 @@
    "sources": [
     "fwc_duval_guide"
    ]
+  },
+  {
+   "id": "black_marlin",
+   "common_name": "Black marlin",
+   "scientific_name": "Istiompax indica",
+   "reason": "No confirmed Florida record found. It lives in the Pacific and Indian Oceans; the few in the Atlantic are strays from around South Africa, and old Atlantic reports may be other marlin misnamed.",
+   "sources": [
+    "fishbase_black",
+    "mather1972"
+   ]
   }
  ],
  "regional_species": {
@@ -28291,6 +28315,9 @@
     "occasional": [
      "dolphinfish",
      "wahoo",
+     "sailfish",
+     "blue_marlin",
+     "white_marlin",
      "swordfish",
      "blackfin_tuna",
      "bluefish",
@@ -28325,9 +28352,6 @@
      "whitebone_porgy"
     ],
     "rare": [
-     "sailfish",
-     "blue_marlin",
-     "white_marlin",
      "yellowfin_tuna",
      "skipjack_tuna",
      "bluefin_tuna",
@@ -31426,6 +31450,84 @@
    "citation": "Sedberry et al. 2006, Spawning locations for Atlantic reef fishes off the southeastern U.S., Proc. Gulf and Caribbean Fisheries Institute 57:463-514 (SEDAR24-RD37)",
    "url": "https://sedarweb.org/documents/s24rd37-spawning-locations-for-atlantic-reef-fishes-off-the-southeastern-u-s/",
    "type": "peer-reviewed"
+  },
+  {
+   "id": "noaa_observer_log",
+   "citation": "NOAA SEFSC Pelagic Observer Program, 1992-2005: 1,173 longline sets off Florida watched by trained observers (OBIS). Areas and months worked out in tools/billfish_2026_12",
+   "url": "https://obis.org/dataset/7aee17f1-d6e8-4204-a4b2-eafdf89563cf",
+   "type": "agency"
+  },
+  {
+   "id": "jolley1977",
+   "citation": "Jolley JW. 1977. The biology and fishery of Atlantic sailfish from southeast Florida. Florida Marine Research Publications 28 (about 1,300 fish, 778 stomachs)",
+   "url": "https://core.ac.uk/download/11016907.pdf",
+   "type": "agency_report"
+  },
+  {
+   "id": "orbesen2008",
+   "citation": "Orbesen ES, Hoolihan JP, Serafy JE, Snodgrass D, Peel EM, Prince ED. 2008. Transboundary movement of Atlantic istiophorid billfishes among international and U.S. waters inferred from mark-recapture studies. Marine Fisheries Review 70(1)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/MFR/mfr701/mfr7012.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "sf_winter_sails",
+   "citation": "Sport Fishing: Winter sailfish tips from top captains (Dudas, Doll, Dana, Hunt)",
+   "url": "https://sportfishingmag.com/story/howto/winter-sailfish-tips-from-top-captains/",
+   "type": "magazine"
+  },
+  {
+   "id": "fs_sail_north",
+   "citation": "Florida Sportsman: Sailfish North (St. Augustine to Ponce)",
+   "url": "https://www.floridasportsman.com/editorial/sailfish-north/399804",
+   "type": "magazine"
+  },
+  {
+   "id": "mm_david_sails",
+   "citation": "Marlin Magazine: South Florida sailfish tactics (Capt. Jimmy David)",
+   "url": "https://www.marlinmag.com/south-florida-sailfish-tactics-jimmy-david/",
+   "type": "magazine"
+  },
+  {
+   "id": "andrzejaczek2023",
+   "citation": "Andrzejaczek S et al. 2023. Blue marlin tracked across the North Atlantic (66 satellite tags)",
+   "url": "https://repository.library.noaa.gov/view/noaa/58935/noaa_58935_DS1.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "iccatbum",
+   "citation": "ICCAT Manual, chapter 2.1.6: description of blue marlin",
+   "url": "https://iccat.int/Documents/SCRS/Manual/CH2/2_1_6_BUM_ENG.pdf",
+   "type": "agency_report"
+  },
+  {
+   "id": "fs_right_blues",
+   "citation": "Florida Sportsman: The Right Kind of Blues (Panhandle blue marlin)",
+   "url": "https://www.floridasportsman.com/editorial/the-right-kind-of-blues/396520",
+   "type": "magazine"
+  },
+  {
+   "id": "fs_se_marlin",
+   "citation": "Florida Sportsman: Southeast Florida blue marlin how-to",
+   "url": "https://floridasportsman.com/editorial/southeast-florida-blue-marlin-how-to/499798",
+   "type": "magazine"
+  },
+  {
+   "id": "mather1972",
+   "citation": "Mather FJ, Jones AC, Beardsley GL. 1972. Migration and distribution of white marlin and blue marlin in the Atlantic Ocean. Fishery Bulletin 70(2)",
+   "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/702/mather.pdf",
+   "type": "peer_reviewed"
+  },
+  {
+   "id": "fs_out_panhandle",
+   "citation": "Florida Sportsman: Out of the Panhandle, Into the Fire (Dave Lear)",
+   "url": "https://www.floridasportsman.com/editorial/regions_ph_rs_9805_out/400121",
+   "type": "magazine"
+  },
+  {
+   "id": "fishbase_black",
+   "citation": "FishBase: Istiompax indica, black marlin",
+   "url": "https://fishbase.se/summary/217",
+   "type": "academic_other"
   },
   {
    "id": "noaa_longline_log",

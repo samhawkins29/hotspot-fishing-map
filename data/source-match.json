@@ -360,6 +360,33 @@
      "here_src": "woa23"
     }
    }
+  },
+  {
+   "source": "andrzejaczek2023",
+   "fish": "blue_marlin",
+   "florida": [
+    "NE",
+    "ECF",
+    "SE",
+    "KEYS"
+   ],
+   "stock": "Same Atlantic fish, tagged across the western North Atlantic",
+   "conditions": {
+    "surface_temp_f": {
+     "there": [
+      77.5,
+      83.3
+     ],
+     "how": "Surface where the tagged fish swam averaged 26.9 C, give or take 1.6."
+    },
+    "season": {
+     "there": "North in summer, south in winter",
+     "here": "Longline observers off northeast Florida had them most June to August",
+     "match": "yes",
+     "how": "The same summer push north.",
+     "here_src": "noaa_observer_log"
+    }
+   }
   }
  ]
 }
