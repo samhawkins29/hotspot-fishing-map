@@ -135,3 +135,15 @@
 }
 .db-end input::-webkit-inner-spin-button { display: none; }
 .db-step { width: var(--touch); height: var(--touch); flex: none; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 1.6rem; font-weight: 800; cursor: pointer; }
+
+/* Rain radar and lightning (js/radar.js): how old the picture is, on the map and under the row */
+/* clear of the left rail (0 wide on a phone) */
+.maplibregl-ctrl-bottom-left { left: calc(var(--rail-w) + env(safe-area-inset-left)); }
+.radar-chip { padding: 6px 10px; border-radius: var(--radius); background: var(--surface-glass); color: var(--text); font-size: .95rem; font-weight: 600; max-width: min(24em, calc(100vw - var(--rail-w) - 90px)); box-shadow: var(--shadow-1); pointer-events: none; }
+.radar-chip[hidden] { display: none; }
+.radar-chip.bad { background: var(--danger); color: var(--danger-fg); }
+.rd-box { padding: 4px 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rd-box[hidden], .rd-play[hidden] { display: none; }
+.rd-box p { margin: 0; }
+.rd-now { font-weight: 600; }
+.rd-now.bad, .rd-old { color: var(--danger); font-weight: 700; }

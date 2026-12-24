@@ -20,6 +20,7 @@ import { ledgeBreaksForScoring } from './ledge.js';
 import { initGulfStream } from './gulfstream.js';
 import { initBottomTemp, bottomHTML } from './bottomtemp.js';
 import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
+import { initRadar } from './radar.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
@@ -425,7 +426,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null, radar = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 whenReady(map, () => {
@@ -585,6 +586,9 @@ function initBreaksAndRoute() {
   setDim();
   // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
   ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
+  // over the hot spot colors, under the breaks and the route
+  radar = initRadar(map, { beforeId: () => ['breaks-casing', 'breaks-ledge-glow', 'lightning', 'tap-point'].find((id) => map.getLayer(id)), lightningBeforeId: () => 'tap-point' });
+  radar.start();
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -605,7 +609,7 @@ function initBreaksAndRoute() {
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, radar, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -931,6 +935,11 @@ function buildPanel() {
     hint: 'How warm the water is down on the reefs', alert: bottomTemp.alert || undefined,
     note: 'Water temperature at the sea floor, 40 to 600 ft deep. This is an estimate from NOAA\'s RTOFS ocean model, not a reading. Use it to spot cold water sliding in under a warm surface, which a satellite can\'t see. Survey traps caught red snapper, vermilion, triggerfish and white grunt more readily in warmer bottom water, and black sea bass in cooler (Bacheler and Shertzer 2020). Nautical charts have no symbol for water temperature. Checked against 142 thermometer drops off northeast Florida in 40 to 200 ft, it was off by 1.5°F on average, but about 3°F too warm when the bottom was cold. Deeper water and the rest of Florida have had few checks. It does not change the hot spots. Turning it on hides surface temperature and water color, so the colors don\'t mix.' }));
   const sections = [{ id: 'water', title: 'Water', limit: 10, items: water }];
+  if (radar) sections.unshift({ id: 'weather', title: 'Weather now', items: [satItem(radar.item, {
+    attach: radar.item.attach, swatches: radar.swatches, keywords: 'radar rain storm storms thunderstorm lightning weather live squall precipitation',
+    hint: 'Where it is raining and where lightning hit',
+    note: 'Rain and storms seen by NOAA weather radar, a new picture about every 5 minutes. Green is light rain, yellow is moderate, red is heavy and may hold hail. A bolt marks where lightning hit the ground or water in the last 30 minutes. Tap the map to read the rain at a spot and how far the nearest strike was. Marine charts do not show weather.',
+  })] });
   if (hotspots) {
     const c = map.getCenter();
     const seas = hotspots.seasonAt(c.lng, c.lat);
@@ -1733,6 +1742,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       ${bottom.row}
       ${chlTxt}
       ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
+      ${radar?.tapRow(at.lon, at.lat) || ''}
     </dl>${bottom.notes}`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
