@@ -1,4 +1,4 @@
-// Rigs (Tools > Rigs): pick a fish and see every rig for it, what to tie and how to tie it, without planning a trip.
+// Rigs (Plan > Rigs): pick a fish and see every rig for it, what to tie and how to tie it, without planning a trip.
 //
 // Same rigs, drawings and size drop-downs as Trip prep (cards come from js/tripprep.js): data/tackle.json,
 // Samuel's Rig Book (data/rigbook.json) and the knot drawings (data/rig-knots.json). Nothing is stored here.

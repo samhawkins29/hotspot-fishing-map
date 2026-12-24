@@ -64,19 +64,20 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/ASSESSMENT-PAPERS.md](docs/ASSESSMENT-PAPERS.md) | What the red snapper assessment papers say next to our settings, the 1963 fishing grounds layer, mapped reef fill in the score |
 | [docs/SWORDFISH.md](docs/SWORDFISH.md) | Swordfish scoring: where each number comes from, the test on NOAA longline catches, what is still unknown |
 | [docs/ROUTE.md](docs/ROUTE.md) | Trolling breaks and the trolling route ("wahoo line") rules |
-| [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Tools > Before you go) |
+| [docs/BEFORE-YOU-GO.md](docs/BEFORE-YOU-GO.md) | Boat checklist and float plan (Plan > Get ready) |
 | [docs/LONG-TRIPS.md](docs/LONG-TRIPS.md) | Long trip page (Dry Tortugas, Bahamas): how the fuel figure is worked out, sources, what to re-read and when |
 | [docs/ON-THE-WATER.md](docs/ON-THE-WATER.md) | Today card (NWS marine forecast, go / no-go guide), Go To, man overboard, anchor alarm, My spots, share by link, first-run tips |
 | [docs/TIDES.md](docs/TIDES.md) | Tides and solunar table: NOAA tide times, how solunar times are worked out, how weak the evidence is |
 | [docs/CATCH-LOG.md](docs/CATCH-LOG.md) | Catch log ("Fish on!"): record format, shared Drive log, merge/check tool, open item on public catches |
+| [docs/MENUS.md](docs/MENUS.md) | The left bar and its menus: what goes in Plan, Tools, Me, Layers, Views and Settings, and how to add a row |
 | [docs/CARDS.md](docs/CARDS.md) | Which cards and sheets may be open together (no piling up), tap card size, water temp legend fold |
 | [docs/HELP-NOTES.md](docs/HELP-NOTES.md) | Helpful notes: the Settings switch, the "!" button, how to write a note, what must never be hidden |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/CURRENTS.md](docs/CURRENTS.md) | Currents and Sea surface height layers: NOAA RTOFS model, how close it is to radar and satellite readings, sources for the notes |
 | [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
 | [docs/RAMPS.md](docs/RAMPS.md) | Best ramp for a fish: data, scoring, washdown, barriers, gaps |
-| [docs/GUIDES.md](docs/GUIDES.md) | Guides (Tools > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
-| [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip, Tools > Rigs |
+| [docs/GUIDES.md](docs/GUIDES.md) | Guides (Plan > Guides): one JSON file per how-to guide, block format, live bait guide and its science verdict |
+| [docs/TRIP-PREP.md](docs/TRIP-PREP.md) | Trip prep: tackle knowledge base (rods, rigs, bait, focus per fish), sources, saved trip, Plan > Rigs |
 | [docs/FISH-RULES.md](docs/FISH-RULES.md) | Daily FWC/NOAA fishing rules job: what it reads, what it can't, how to fix it |
 | [docs/TIP-TRUST.md](docs/TIP-TRUST.md) | Forum, club and store tips (`data/community-tips.json`), zero-trust grading of every tip and poster (`data/tip-grades.json`), blocked sites |
 | [docs/EXPERT-TIPS.md](docs/EXPERT-TIPS.md) | Captain and expert tips library (`data/expert-tips.json`): schema, credit rules, captain roster by city, ongoing back-check |
@@ -92,8 +93,8 @@ store/     Play store icon, files for the samhawkins29.github.io repo (Android a
 js/        app.js (map, layers, tap-to-read), map-ready.js (add layers without waiting for the NOAA chart), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
            inshore.js, topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js + spots.js (My spots: saved places, typed coordinates), measure.js,
            cobia-run.js, relief.js (shaded relief of the bottom), views.js (map views), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), close-calls.js (within 3 points the shorter run goes first), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
-           tripprep.js + tripprep-engine.js (Tools > Trip prep rundown), longtrip.js + longtrip-engine.js (Tools > Long trip: fuel, gear and permits for the Tortugas and Bahamas), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Tools > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Tools > Guides), rigs.js (Tools > Rigs),
-           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Tools > Tides and solunar)
+           tripprep.js + tripprep-engine.js (Plan > Trip prep rundown), longtrip.js + longtrip-engine.js (Plan > Long trip: fuel, gear and permits for the Tortugas and Bahamas), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Plan > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Plan > Guides), rigs.js (Plan > Rigs),
+           onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), tidetable.js + solunar.js (Plan > Tides and solunar)
 css/       app.css, panel.css, route.css, satellite.css, tides.css
 data/      hotspot-rules.json, reef-survey.json (built, survey catches per cell), reef-fill.json (built, mapped reef points for scoring), old-grounds.json (built, 1963 grounds layer), food-web.json (hand-kept), fish-guide.json (hand-kept, every line sourced), source-reviews.json + value-sources.json (hand-kept, every source and which value it backs) + source-match.json (hand-kept, how a study from elsewhere compares with our water) + florida-waters.json (built) + source-grades.json (built), inshore-rules.json, structures.json, hardbottom.json, reef_zones.json, depth.bin/json, bathy/ (fine depth tiles), relief/ (shaded relief pictures),
            contours.json, regulations.json, fish-rules.json (daily job), rig-parts.json (tap-a-part text) + rig-premium.json (premium parts, sizes, brands) + rig-sizing.json (swivel/crimp charts from the Rig Book) + rig-knots.json (how-to-tie drawings from the Rig Book), expert-tips.json (captain tips library), community-tips.json + tip-grades.json (forum/club tips, zero-trust grades), angler-odds.json (built, how often boats after a fish caught one), ramps.json + ramps-sea.bin + ramp-extras.json + ramp-barriers.json (best ramp), tackle.json (trip prep), rigbook.json (Rig Book rigs, imported), long-trip.json (long trip page, hand-kept, every line sourced), guides/ (one JSON per how-to guide + index.json), water/ (water outline), cobia-run.json/png, inshore/ tiles, sample-waypoints.gpx
@@ -126,8 +127,9 @@ node dev/catchlog-check.mjs                     # catch log exports and merge to
 node dev/trip-check.mjs                         # float plan message and boat checklist
 node dev/longtrip-check.mjs                     # long trip page: fuel math, every line sourced, sheet and day plan card (Playwright)
 node dev/tackle-check.mjs                       # trip prep tackle knowledge base and rundowns
-node dev/cards-rigs-check.mjs                    # cards never pile up, nothing hides under the Go To bar, Tools > Rigs (Playwright)
-node dev/guides-check.mjs                       # Tools > Guides (sources, rig ids, no typed limits)
+node dev/menus-check.mjs                         # left bar: every row in one home, menus fit the tablet, old pins still work (Playwright)
+node dev/cards-rigs-check.mjs                    # cards never pile up, nothing hides under the Go To bar, Plan > Rigs (Playwright)
+node dev/guides-check.mjs                       # Plan > Guides (sources, rig ids, no typed limits)
 node dev/toggle-check.mjs                       # turning a tool or map view off puts back what it turned on
 node dev/offline-check.mjs                      # every data file saved for offline, area download tile addresses
 node dev/rig-art-check.mjs                      # rig drawings: every part explained, matched sizes, parts in order

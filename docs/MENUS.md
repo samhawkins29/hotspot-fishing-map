@@ -1,0 +1,39 @@
+# The left bar and its menus
+
+Samuel (Dec 24, 2026, voice): check the whole interface against everything we have added, add a second tools button on
+the side if it needs one, and "make sure that it's organized correctly and nicely and seamlessly".
+
+By then Tools held 21 rows and was two screens tall on the tablet, and **Man overboard was below the fold**. So Tools was
+split in two, and every row now has one home. The question each button answers:
+
+| Button | It answers | What is in it |
+|---|---|---|
+| Search | Where is it? | Fish, layers, plan and tools rows, views, places, reefs, my spots, coordinates |
+| Maps | What is under everything? | NOAA chart, Satellite, Today, Roads and towns |
+| Layers | What is drawn on top? | Fish, water, edges, bottom |
+| Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
+| **Plan** | What do I do **before I go**? | Trip prep on top; *Where and when*: Today, Fish to target now, Tides and solunar, Best ramp; *Get ready*: Boat checklist, Float plan, Download this area, Long trip; *Learn*: Rigs, Guides |
+| **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
+| Pins and + | My own shortcuts | Up to 8 fish, layers, views or rows |
+| Me | What have I saved? | My spots, My catches, My map views, Load waypoints, pins, Install the app |
+| Settings (gear, top right) | How does the app look and work? | Day / Night / Sunlight, GPS, Keep screen on, Helpful notes, Safety note, tips, terms |
+
+## Rules
+
+- **One home each.** Don't list the same thing in two menus. Search finds a row wherever it is and says which menu it is in.
+- **A map layer goes in Layers**, never in Plan or Tools. That is why Temperature breaks left Tools (it was in both).
+- **Man overboard is the first row of Tools**, in sight without scrolling on every screen held upright and on the tablet.
+- **Plan and Tools fit the tablet without scrolling**, sideways (1280 x 800) and upright. If a new row breaks that, regroup.
+- Every menu has its name and an X at the top. Tapping the map or the same button again also closes it.
+- One icon per meaning (js/icons.js). No colored emoji in the menus.
+- On a phone the bar runs along the bottom; "+ Pin" is in Me there, because the seven buttons fill the bar.
+
+## Adding a row
+
+Put a `<button id="..." class="tm-item">` in the right group in `index.html`, with `data-kw` for extra search words. Search
+and "+ Pin" find it by its id (`railTools()` in js/app.js). If a row moves, keep its id, or old pins stop working. If it goes
+away, add it to `MOVED` in js/rail.js so a saved pin turns into whatever replaced it.
+
+What left Tools on Dec 24: Temperature breaks (it is in Layers) and Save route as GPX (the GPX button is on the route card).
+
+Check: `node dev/menus-check.mjs`.

@@ -247,7 +247,7 @@ NE: peak Jan, Feb, Aug, Sep, Oct, Nov, Dec; shown 12/12 months; ECF: peak Jan, J
 
 ### Techniques in the app
 
-- all year, NE, ECF, SE, KEYS, SW, PAN (medium): By day, one bait 50-100 ft off the bottom in about 1,200-1,800 ft. At night, drift the same water with baits spread from about 100 to 400 ft, deeper under a bright moon. Full guide: Tools > Guides > Swordfish.
+- all year, NE, ECF, SE, KEYS, SW, PAN (medium): By day, one bait 50-100 ft off the bottom in about 1,200-1,800 ft. At night, drift the same water with baits spread from about 100 to 400 ft, deeper under a bright moon. Full guide: Plan > Guides > Swordfish.
 
 **Release tip:** Keep billfish in the water, aim to release within 20 minutes of the hookup, and cut the leader close to the hook if it will not come out easily.
 

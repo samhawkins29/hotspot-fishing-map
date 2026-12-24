@@ -142,7 +142,7 @@ ok(oneLine, 'phone: label and button share one line');
 if (SHOTS) { const c = await open({ width: 800, height: 1280 }); await until(c.page, /8 h old/, 30000); await shot(c.page, 'portrait'); await c.ctx.close(); }
 
 // 5. Reopen on weak signal: a new list arrives but only the old picture is on the device. Keep its old age.
-await wait(4000); // saved for offline
+for (let i = 0; i < 80 && await temp(b.page) !== 66; i++) await wait(250); // saved for offline (takes 4 to 7 s)
 publish({ built: 60000, ageH: 1, f: 77 });
 stuck = /sst_latest/;
 await b.page.reload();

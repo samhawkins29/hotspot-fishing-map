@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the boat ramp data for Tools > Best ramp (js/ramps.js).
+"""Build the boat ramp data for Plan > Best ramp (js/ramps.js).
 
 What it makes:
   data/ramps.json    saltwater trailer ramps from the FWC Florida Boat Ramp Inventory, with a ramp

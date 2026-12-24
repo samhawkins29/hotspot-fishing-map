@@ -5,7 +5,7 @@
 const KEY = 'hotspot.tour.v1';
 
 const TIPS = [
-  { sel: '#rail', title: 'Everything is on the left', text: 'Search, Maps, Layers, Views and Tools live on this bar. Tap one to open it, tap again to close. On a phone held upright it sits along the bottom.' },
+  { sel: '#rail', title: 'Everything is on the left', text: 'Search, Maps, Layers and Views change the map. Plan is for before you go, Tools is for on the water. Tap one to open it, tap again to close. On a phone held upright it sits along the bottom.' },
   { sel: '#btn-layers', title: 'Pick a fish', text: 'Open Layers and switch on a fish (or tap Views for a one-tap setup). The map lights up where that fish should be this month, with the best spots numbered.' },
   { sel: '#map', title: 'Tap the map', text: 'Tap any spot, reef or wreck for depth, water temp, why fish hold there, and buttons to log a catch, go to it or share it.' },
 ];

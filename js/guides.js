@@ -1,4 +1,4 @@
-// Guides (Tools > Guides): plain-language how-to guides kept as data, one file per guide.
+// Guides (Plan > Guides): plain-language how-to guides kept as data, one file per guide.
 //
 // data/guides/index.json lists the guides; data/guides/<id>.json holds one guide. See docs/GUIDES.md for the
 // format. Guides are read-only text plus small pickers (area, fish): no settings. They work offline once cached.
