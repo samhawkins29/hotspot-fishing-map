@@ -1,9 +1,10 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
-import { loadDepthGrid, depthAt, depthInfo, getDepthGrid } from './depth.js';
+import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
 import { closureFor, cardDate } from './closed-seasons.js';
-import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { makeLUT, rgba } from './raster.js';
 import { initWaterMask } from './watermask.js';
 import { initSatellite } from './satellite.js';
 import { initHotspots } from './hotspots.js';
@@ -46,6 +47,7 @@ import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
 
 hydrateIcons(); // line icons for every button, before anything else draws
+let infoTap = 0; // counts taps and closes, so a tap card waiting for its depth knows it is out of date
 let onWater = null; // js/onwater.js, set up after GPS below
 const safetyShown = showSafetyNote(); // true when the start screen is up (first-run tips and Today wait for it)
 
@@ -113,19 +115,16 @@ const CATEGORY_LABELS = {
 const DEPTH_SHADE_KEY = [[10, '#d7191c'], [30, '#f46d43'], [60, '#fdae61'], [100, '#e6f598'], [150, '#66c2a5'], [200, '#26a6c9'], [300, '#3a7bd5'], [600, '#3f3fb8'], [1500, '#5a1f9a'], [3000, '#2b0a4f']];
 const DS_MIN = Math.log10(10), DS_MAX = Math.log10(3000);
 const depthShadeLUT = makeLUT(DEPTH_SHADE_KEY.map(([ft, c]) => [(Math.log10(ft) - DS_MIN) / (DS_MAX - DS_MIN), c]), 255);
-async function renderDepthShade() {
+function depthShadeColor(ft, shade) {
+  const t = (Math.log10(Math.max(10, Math.min(3000, ft))) - DS_MIN) / (DS_MAX - DS_MIN);
+  const c = depthShadeLUT[Math.round(t * 255)];
+  // slopes facing the light get lighter, slopes facing away darker
+  const lit = (v) => (shade > 0 ? v + (255 - v) * 0.6 * shade : v * (1 + 0.65 * shade));
+  return rgba(lit(c & 255), lit((c >> 8) & 255), lit((c >> 16) & 255));
+}
+function renderDepthShade() {
   if (map.getLayer('depthshade')) return;
-  let g = getDepthGrid();
-  if (!g) g = await loadDepthGrid().catch(() => null);
-  if (!g || map.getLayer('depthshade')) return;
-  const color = (i) => {
-    const d = g.values[i];
-    if (!d) return 0;
-    const t = (Math.log10(Math.max(10, Math.min(3000, d))) - DS_MIN) / (DS_MAX - DS_MIN);
-    return depthShadeLUT[Math.round(t * 255)];
-  };
-  const rendered = renderMercator({ north: g.north, south: g.south, west: g.west, east: g.east, width: g.width, height: g.height }, color);
-  showCanvas(map, 'depthshade', rendered, map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined, { 'raster-resampling': 'linear', 'raster-fade-duration': 0 });
+  addBathyLayer(maplibregl, map, 'depthshade', depthShadeColor, map.getLayer('hardbottom-fill') ? 'hardbottom-fill' : undefined);
   const l = LAYERS.find((x) => x.id === 'depthshade');
   if (l) applyLayer(l);
 }
@@ -153,14 +152,15 @@ const LAYERS = [
   {
     id: 'contours', label: 'Depth contours', on: true, opacity: 1,
     hint: 'Find ledges and drop-offs',
-    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
+    note: 'Each line joins spots with the same depth: 100, 200, 600, 1000 and 1500 ft, plus thin 30, 60, 150, 300 and 400 ft lines when you zoom in. Lines close together mean a steep drop; far apart means flat bottom. Anglers use them to find ledges and to stay in the depth a fish likes. Marine charts show depth so a captain can see where the water gets shallow and not run aground.',
     get swatches() { return Object.entries({ day: CONTOUR_COLORS, night: CONTOUR_COLORS_NIGHT, sun: CONTOUR_COLORS_HC }[getTheme()]).map(([d, c]) => ({ label: `${d} ft`, color: c, line: true })); },
-    parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1]],
+    parts: [['contours-casing', 'line-opacity', 0.8], ['contours-line', 'line-opacity', 1], ['contours-label', 'text-opacity', 1],
+      ['contours-minor', 'line-opacity', 0.9], ['contours-minor-label', 'text-opacity', 1]],
   },
   {
-    id: 'depthshade', label: 'Rainbow depth shading', on: false, opacity: 0.5,
-    hint: 'The bottom colored by depth, shallow to deep',
-    note: 'Colors the bottom by depth: red and yellow shallow, green around 100-200 ft, blue and purple deep. Use it to spot humps, holes and the edge of the shelf at a glance. Marine charts tint shallow water blue. This rainbow is made for reading the bottom, not for judging safe water. Off by default; the depth lines stay on.',
+    id: 'depthshade', label: 'Bottom depth (bathymetry)', on: false, opacity: 0.7,
+    hint: 'The shape of the bottom, in color',
+    note: 'Bathymetry is a map of the sea floor, like the hills and valleys on land. Red and yellow are shallow, green is around 100-200 ft, blue and purple are deep, and the shading shows slopes. Use it to spot ledges, humps, holes and the edge of the shelf at a glance. Marine charts show depth so boats do not run aground; they only tint the shallow water blue. This one is made for reading the bottom, not for judging safe water. It comes from NOAA surveys in squares about 200 yards wide out to 1,200 ft and half a mile wide past that, so a small ledge or a single wreck will not show.',
     swatches: DEPTH_SHADE_KEY.map(([ft, c]) => ({ label: `${ft} ft`, color: c })),
     parts: [['depthshade', 'raster-opacity', 1]],
     render: renderDepthShade,
@@ -275,17 +275,31 @@ const map = new maplibregl.Map({
         paint: { 'text-color': '#4a148c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
       },
       {
-        id: 'contours-casing', type: 'line', source: 'contours',
+        id: 'contours-minor', type: 'line', source: 'contours', minzoom: 8.5, filter: ['has', 'minor'],
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': '#4d6a78', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.8, 13, 1.4] },
+      },
+      {
+        id: 'contours-casing', type: 'line', source: 'contours', filter: ['!', ['has', 'minor']],
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3, 9, 4.2, 13, 5.6] },
       },
       {
-        id: 'contours-line', type: 'line', source: 'contours',
+        id: 'contours-line', type: 'line', source: 'contours', filter: ['!', ['has', 'minor']],
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: { 'line-color': contourColorExpr(CONTOUR_COLORS), 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 9, 1.8, 13, 2.6] },
       },
       {
-        id: 'contours-label', type: 'symbol', source: 'contours', minzoom: 6.5,
+        id: 'contours-minor-label', type: 'symbol', source: 'contours', minzoom: 10, filter: ['has', 'minor'],
+        layout: {
+          'symbol-placement': 'line', 'symbol-spacing': 450,
+          'text-field': ['concat', ['to-string', ['get', 'depth_ft']], ' ft'],
+          'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-max-angle': 35,
+        },
+        paint: { 'text-color': '#37505c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 },
+      },
+      {
+        id: 'contours-label', type: 'symbol', source: 'contours', minzoom: 6.5, filter: ['!', ['has', 'minor']],
         layout: {
           'symbol-placement': 'line', 'symbol-spacing': 350,
           'text-field': ['concat', ['to-string', ['get', 'depth_ft']], ' ft'],
@@ -1298,6 +1312,7 @@ initCards({
     shut('catch-sheet', () => catchLog?.close());
   },
   closeTap() {
+    infoTap++; // a card still waiting for its depth stays closed too
     if ($('#info-sheet').hidden) return;
     togglePanel('info-sheet', false);
     map.getSource('tap')?.setData(emptyFC);
@@ -1307,6 +1322,7 @@ initCards({
 document.querySelectorAll('[data-close]').forEach((b) =>
   b.addEventListener('click', () => {
     togglePanel(b.dataset.close, false);
+    if (b.dataset.close === 'info-sheet') infoTap++;
     if (b.dataset.close === 'info-sheet') map.getSource('tap')?.setData(emptyFC);
   }));
 
@@ -1347,6 +1363,8 @@ function appMapTheme() {
   return {
     'contours-line': { 'line-color': contour, 'line-width': T(thin, thin, ['interpolate', ['linear'], ['zoom'], 5, 2, 9, 3.5, 13, 5]) },
     'contours-label': { 'text-color': contour, 'text-halo-color': halo, 'text-halo-width': T(2, 2, 3), 'layout:text-size': T(14, 14, 17) },
+    'contours-minor': { 'line-color': T('#4d6a78', '#9fb6c2', '#22343d'), 'line-width': T(['interpolate', ['linear'], ['zoom'], 9, 0.8, 13, 1.4], ['interpolate', ['linear'], ['zoom'], 9, 0.8, 13, 1.4], ['interpolate', ['linear'], ['zoom'], 9, 1.4, 13, 2.4]) },
+    'contours-minor-label': { 'text-color': T('#37505c', '#b9ccd6', '#000000'), 'text-halo-color': halo, 'text-halo-width': T(1.6, 1.6, 2.4), 'layout:text-size': T(12, 12, 15) },
     'land-road': { 'line-color': road, 'line-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)) },
     'land-road-casing': { 'line-color': T('#ffffff', '#111417', '#ffffff'), 'line-gap-width': T(roadWidthExpr(1), roadWidthExpr(1), roadWidthExpr(1.4)), 'line-width': T(1.5, 1.5, 2.5) },
     'land-road-label': { 'text-color': road, 'text-halo-color': halo, 'text-halo-width': T(2.2, 2.2, 3) },
@@ -1410,9 +1428,9 @@ function nearestStructure(lon, lat, maxNM = 1) {
 
 async function catchContext(lon, lat, speciesId) {
   const c = {};
-  const grid = depthAt(lon, lat);
+  const { ft: grid, fine } = await depthFine(lon, lat);
   const chartFt = inshore?.chartDepthAt(lon, lat) ?? null;
-  if (grid && !(grid < 40 && chartFt != null)) { c.depth_ft = grid; c.depth_source = 'depth grid (~500 m)'; }
+  if (grid && (fine || !(grid < 40 && chartFt != null))) { c.depth_ft = grid; c.depth_source = fine ? 'NOAA depth surveys (~200 yd grid)' : 'depth grid (~0.5 nm)'; }
   else if (chartFt != null) { c.depth_ft = Math.max(1, Math.round(chartFt)); c.depth_source = 'chart (low tide)'; }
   const v = sat ? sat.valueAt(lon, lat) : {};
   if (v?.sstF != null) { c.sst_f = v.sstF; c.sst_source = v.sstProduct || 'satellite'; c.sst_age_h = v.sstAgeH; }
@@ -1536,7 +1554,7 @@ function onFix(pos) {
 
   const sog = kn === null ? '--' : kn.toFixed(1);
   const cog = showHdg === null ? '---' : String(Math.round(showHdg)).padStart(3, '0');
-  const d = depthAt(lon, lat);
+  const d = depthNow(lon, lat);
   // position box: latitude and longitude on their own lines, then speed, heading and depth
   const [latTxt, lonTxt] = formatLatLon(lat, lon).split(/\s{2,}/);
   $('#gps-readout').innerHTML =
@@ -1554,7 +1572,7 @@ onWater = initOnWater({
   onFix: (fn) => { fixListeners.add(fn); return () => fixListeners.delete(fn); },
   holdGPS, releaseGPS, holdWake, releaseWake, gpsOn: () => watchId !== null,
   getManifest: () => sat?.manifest || null,
-  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); togglePanel('info-sheet', false); },
+  closeAll: () => { closeMenus(); for (const p of Object.keys(PANELS)) togglePanel(p, false); views.close(); ramps.close(); closeTrip(); infoTap++; togglePanel('info-sheet', false); },
   openTides: () => openTrip(tideTable),
   onChange: syncQuick,
   safetyShown,
@@ -1613,8 +1631,13 @@ const fmtAgeH = (h) => (h == null ? '' : h < 1 ? 'fresh' : h < 48 ? `${Math.roun
 const SHALLOW_SST_FT = 6;
 
 async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds = []) {
-  const depth = depthAt(at.lon, at.lat);
-  const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null; // finer chart depth in bays and rivers
+  const tap = ++infoTap;
+  const { ft: depth, fine: fineDepth } = await depthFine(at.lon, at.lat);
+  if (tap !== infoTap) return; // another tap, or closed, came first
+  const chartFt = inshore?.chartDepthAt(at.lon, at.lat) ?? null;
+  // shallow water with no fine depth: the chart's depth area beats the half-mile grid. (Where there is a fine depth it wins:
+  // Dec 2026 check against divers in under 40 ft, typically 3 ft off, the chart's areas 7 ft.)
+  const useChart = chartFt != null && !(depth && (fineDepth || depth >= 40));
   const v = sat ? sat.valueAt(at.lon, at.lat) : {};
   // Under clouds a spot keeps an older clear reading: say so, so it doesn't read like the top label is wrong
   const sstAge = v?.sstAgeH != null ? (v.sstFilled && v.sstAgeH >= 1 ? `cloudy here, last clear reading ${fmtAgeH(v.sstAgeH).replace(' old', ' ago')}` : fmtAgeH(v.sstAgeH)) : '';
@@ -1627,14 +1650,14 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   const bottom = bottomHTML(bottomTemp?.at(at.lon, at.lat));
   let html = `<dl class="kv big">
       <dt>Position</dt><dd>${esc(formatLatLon(at.lat, at.lon))}</dd>
-      <dt>Depth</dt><dd>${depth && !(depth < 40 && chartFt != null) ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
+      <dt>Depth</dt><dd>${depth && !useChart ? `~${depth.toLocaleString()} ft` : chartFt != null ? `~${Math.max(1, Math.round(chartFt))} ft <span class="small muted">(chart, low tide)</span>` : 'Land or no data'}</dd>
       <dt>Water temp</dt><dd>${sstTxt}</dd>
       ${bottom.row}
       ${chlTxt}
       ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
     </dl>${bottom.notes}`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
-  const shallowFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+  const shallowFt = useChart ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {
     html += `<p class="hs-small sst-warn">Satellite water temps in water under about ${SHALLOW_SST_FT} ft can be well off (Florida Bay read 10 °F too warm on Dec 21, 2026). Use a thermometer here.</p>`;
   }
@@ -1666,7 +1689,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   }
   if (grounds.length) html += oldGroundsHTML(grounds);
   if (cobiaRun) html += cobiaRun.describeAt(at.lon, at.lat);
-  html += `<p class="small muted">Depth is an estimate from a ~500 m grid. Use your sounder.</p>`;
+  html += `<p class="small muted">Depth is at low tide, an average over ${fineDepth ? 'about 200 yards' : 'about half a mile'}. Use your sounder.</p>`;
   $('#info-body').innerHTML = html;
   onWater?.wireCardButtons($('#info-body'), { lon: at.lon, lat: at.lat, name: structure?.properties?.name || wpt?.properties?.name || '' });
   $('#btn-catch-here')?.addEventListener('click', () => {
@@ -1676,7 +1699,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
   togglePanel('info-sheet', true);
   const buoySlot = $('#info-body .buoy-wtmp');
   if (buoySlot) {
-    const openFt = chartFt != null && !(depth >= 40) ? chartFt : depth;
+    const openFt = useChart ? chartFt : depth;
     buoyTempHTML(at.lon, at.lat, v?.sstF ?? null, openFt)
       .then((h) => { if (h && buoySlot.isConnected) buoySlot.innerHTML = h; }) // skip if another tap replaced the card
       .catch(() => {});
