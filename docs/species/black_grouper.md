@@ -94,6 +94,26 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: peak none; shown 7/12 months; SE: peak all year; KEYS: peak all year; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Mainly fish and squid. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B)
+- **What to look for:**
+  - Drop-offs, walls, ledges and rocky bottom deeper than about 60 ft. Bigger fish are deeper. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B; [FWC](https://gis.myfwc.com/boating_guides/FLORIDA_KEYS/pages/sport_fish.html) A)
+  - Tagged Dry Tortugas fish kept to a home area, so a reef that held one is worth another try. ([Dry Tortugas tagging](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3914607/) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- **Where by month:**
+  - Jan, Feb, Mar, Apr: SE, KEYS: Spawning peak, in large groups. ([NOAA](https://www.fisheries.noaa.gov/species/black-grouper) B)
+  - May, Jun, Jul, Aug, Sep, Oct, Nov: KEYS: Survey divers saw them on about 1 dive in 10 past 60 ft and 1 in 50 inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 1.0, structure 0.85, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 64-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

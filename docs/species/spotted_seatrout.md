@@ -105,6 +105,32 @@ Sub-areas: Martin and Palm Beach (SE): common; Broward and Miami-Dade (SE): hidd
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak all year; SW: peak all year; BIGBEND: peak all year; PAN: peak all year.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Seagrass, above all. Also sand and mud. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+  - Deeper water in the hottest and coldest months. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+  - A captain targets big ones at first light, at sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Nov: NE: A captain works creek mouths on the ICW. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+  - Jun: NE: A captain throws topwater around docks and seawalls at first light. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
+  - Jan, Feb: ECF: A captain works a shrimp lure slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
+  - Nov, Dec: SW: A captain finds them over grass in 2-4 ft, better as the water cools into the 60s°F. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
+  - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct: SW, KEYS: Spawning season, in the lower bays or just outside inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+  - Jan, Feb, Dec: BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
+  - Mar, Apr: BIGBEND: A captain's winter trough pattern still holds. ([Capt. Matt (Georgia Outdoor News)](https://www.youtube.com/watch?v=pxPh0xUlJPQ) C)
+  - Jul, Aug, Sep, Oct, Nov: ECF: In the Indian River Lagoon, FWC nets had them in 33 to 42% of hauls in these months, 9 to 13% in February to April. Sizes were not listed, so many may be young fish. ([Lagoon net hauls 1997-2017](https://doi.org/10.17882/70325) A)
+- **Water temperature:**
+  - Below 50°F they move to deep channels. Long cold snaps kill them (Carolina data). ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_SpottedSeatrout.pdf) B)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.75, depth 0.85, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best around 64-82°F on the grass flats; below 50°F they head for deep channels.

@@ -22,7 +22,7 @@ export function start(rules, survey = null) {
     const data = Uint16Array.from({ length: hdr.width * hdr.height }, (_, i) => buf.readUInt16LE(i * 2));
     fixed = { depth: { hdr, data }, structures: packStructures({ features: json('data/structures.json').features.filter((f) => !(f.properties.survey_years?.[0] >= 2021)) }, json('data/reef-fill.json')), closedAreas: json('data/closed-areas.json') };
   }
-  send({ type: 'init', rules, ...fixed, survey });
+  send({ type: 'init', rules: { trust: json('data/source-grades.json').trust, ...rules }, ...fixed, survey });
   send({ type: 'inputs', chlAgeDays: 0, sst: null, front: null, chl: null, edge: null });
 }
 

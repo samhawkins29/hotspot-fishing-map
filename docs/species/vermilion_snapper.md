@@ -97,6 +97,35 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak all year; ECF: peak all year; SE: peak none; shown 12/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: peak all year; PAN: peak all year.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:**
+  - NE: Spread over the whole shelf from about 80 ft out: survey traps caught them on 22 to 28% of sets at every depth from 80 to 400 ft. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **What it's looking for:**
+  - Small drifting food: shrimp, squid and plankton. They feed up off the bottom, mostly at night. ([Sedberry 1993](https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1993/914/sedberry.pdf) A)
+- **What to look for:**
+  - Big areas of hard bottom matter more than one tall piece. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+  - A captain keeps one bait halfway up, not only on the bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- **How to catch it:**
+  - NE: Tiny bits of squid on a chicken rig (small hooks above the weight). ([Sea-Squatch Fishing](https://www.youtube.com/watch?v=y1XrCWQwLXk) C)
+  - ECF: Small squid and cut bait, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+  - Sep, Oct, Nov: PAN: Whole 4-6 in squid in fall. Try halfway up too, a captain says. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
+- **Best time:** no good source found yet.
+- **Bigger ones:**
+  - NE: Go deeper: 0.8 lb on average in 120-200 ft and 0.9 lb in 200-400 ft, against 0.5 lb in 80-100 ft, in survey traps. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+  - Have the descending device rigged before you drop. ([Nick Haddad](https://www.saltwatersportsman.com/howto/when-to-descend-bottom-fish/) A)
+- **Where by month:**
+  - Jun, Jul, Aug: Main spawning months. ([NOAA](https://www.fisheries.noaa.gov/species/vermilion-snapper) B)
+  - Sep: NE, ECF: The best survey month: 34% of trap sets caught them. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - Apr, May: NE, ECF: From about 70 ft out. Survey traps caught them on 7% of sets inside 70 ft and about 1 in 5 deeper. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+- **Water temperature:**
+  - Not fussy. Survey traps caught them on 15% of sets below 64°F on the bottom and 17-25% in everything warmer. ([Trap survey 2016-2022](https://gis.myfwc.com/hosting/rest/services/SEAMAP) A)
+  - In bottom water near 57°F they hardly enter traps, so a slow bite does not mean an empty reef. ([Bacheler 2020](https://int-res.com/abstracts/meps/v642/p179-190) A)
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.9, depth 1.0, structure 0.95, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Surface water of about 61-86°F suits them; surface temperature says little about the bottom, so it counts only a little.

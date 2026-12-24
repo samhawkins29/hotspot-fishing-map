@@ -118,6 +118,15 @@ const fc = JSON.parse(readFileSync(new URL('./samples/forecast_latest.json', imp
   const mia = datePeriods(P(['Tonight', 'Thu', 'Thu Night', 'Christmas Day', 'Fri Night', 'Sat Through Sun Night']), '2026-12-23T14:41:00-05:00', Date.parse('2026-12-23T20:00:00Z'));
   ok(mia.map((x) => x.date.slice(8)).join() === '23,24,24,25,25,27', `short names, a holiday and a range (${mia.map((x) => x.date.slice(8)).join()})`);
   ok(datePeriods(P(['Today']), null)[0].date === null, 'no issue time: kept, without a date');
+  const both = datePeriods(P(['Friday', 'Friday Night and Saturday', 'Saturday Night']), '2026-12-25T10:00:00-05:00', Date.parse('2026-12-27T00:00:00Z'));
+  ok(both.length === 1 && both[0].name === 'Saturday Night', '"Friday Night and Saturday" is over by 7 pm Saturday');
+  // word for word from NWS, Dec 23 2026
+  const k = parsePeriod('South to southwest near 15 knots, becoming northwest to north 25 to 30 knots, then increasing to near 30 knots with frequent gusts to near 35 knots after midnight. Seas 2 to 4 feet, occasionally to 5 feet.');
+  ok(k.dir === 'S' && k.windLo === 15 && k.windHi === 30 && k.gust === 35, `Key West wind with no word "winds" (${periodLine(k)})`);
+  const fb = parsePeriod('South to southwest winds 10 to 15 knots, becoming northwest to north near 25 knots with frequent gusts to near 35 knots. Bay waters a light to moderate chop, becoming extremely rough.');
+  ok(fb.bay === 'extremely rough' && fb.seasHi === 8, `Florida Bay: the worst water in the period counts (${periodLine(fb)})`);
+  const bb = parsePeriod('S winds 10 to 15 kt with gusts up to 20 kt. A moderate chop.');
+  ok(bb.bay === 'moderate chop' && bb.seasHi === 2, `Biscayne Bay: "A moderate chop." alone (${periodLine(bb)})`);
   const w = parsePeriod('Northeast winds 5 to 10 knots. Waves 1 foot or less. Wave Detail: Northwest 1 foot at 3 seconds. Protected waters a light chop.');
   ok(w.seasHi === 1, 'NWS Tallahassee writes "Waves 1 foot or less"');
 }

@@ -87,6 +87,25 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak Apr, May, Jun, Jul, Aug, Sep, Oct, Nov; shown 8/12 months; SE: peak none; shown 7/12 months; KEYS: peak none; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 7/12 months; PAN: peak none; shown 7/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Anything floating: buoys, channel markers and debris. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+  - A captain picks the buoys with the most growth and bait. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Sep, Oct: NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
+  - Aug, Sep, Oct: SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
+  - Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.8, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 75-86°F water; below about 68°F they thin out or move on.

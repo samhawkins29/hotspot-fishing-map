@@ -88,6 +88,23 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: not shown; ECF: not shown; SE: not shown; KEYS: peak none; shown 12/12 months; SW: peak none; shown 12/12 months; BIGBEND: not shown; PAN: peak none; shown 12/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Burrows in firm mud, rocky pinnacles and sinkholes on the upper slope, about 525-985 ft. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:**
+  - From about 50 ft and deeper they can bloat. If one has a swollen belly, bulging eyes or can't swim down, send it back with a descending device. ([FWC](https://myfwc.com/fishing/saltwater/outreach/barotrauma/) A)
+- **Where by month:**
+  - Mar, Apr, May, Jun, Jul, Aug, Sep: SW, BIGBEND, PAN: Peak spawning on shelf-edge and upper-slope reefs. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Yellowedge%20Grouper/) B)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.7, structure 0.7, front 0, chlorophyll 0, slope 0.7.
+
 ### What the card says (why)
 
 - **sst:** A deep bottom fish, so surface temperature is not used.

@@ -105,6 +105,22 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; ECF: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; SE: not shown; KEYS: not shown; SW: peak Apr, May, Jun, Jul, Aug, Sep, Oct; shown 9/12 months; BIGBEND: peak May, Jun, Jul, Aug, Sep; shown 7/12 months; PAN: peak May, Jun, Jul, Aug, Sep; shown 7/12 months.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:** no good source found yet.
+- **What to look for:**
+  - Near the bottom around jetties, piers and pilings. ([Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Mar, Apr, May: Spawning in spring. Males carry the eggs in their mouths and do not eat. ([Texas Parks and Wildlife](https://tpwd.texas.gov/huntwild/wild/species/gafftop) B; [Louisiana Wildlife and Fisheries](https://www.wlf.louisiana.gov/species/detail/85) B)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0, structure 0.75, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** A warm-water fish, best in about 72-88°F; they leave the shallows when it turns cold.

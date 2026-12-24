@@ -101,6 +101,24 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 
 NE: peak Apr, May, Oct, Nov; shown 12/12 months; ECF: peak none; shown 5/12 months; SE: not shown; KEYS: not shown; SW: not shown; BIGBEND: not shown; PAN: not shown.
 
+### Where, when and what to look for (`data/fish-guide.json`, sources graded A to C)
+
+- **Why it's there:** no good source found yet.
+- **What it's looking for:**
+  - Small shrimp, crabs, worms and small fish. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
+- **What to look for:**
+  - Surf and estuaries over sand or hard bottom. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
+- **How to catch it:** no good source found yet.
+- **Best time:** no good source found yet.
+- **Bigger ones:** no good source found yet.
+- **Letting it go:** no good source found yet.
+- **Where by month:**
+  - Apr, May, Jun, Jul, Aug: NE, ECF: Spawning in bays and sounds. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
+  - Jan, Feb, Dec: NE, ECF: Some move to deeper water offshore. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/drums/northern-kingfish) A)
+- **Water temperature:** no good source found yet.
+
+**How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0, depth 0.8, structure 0, front 0, chlorophyll 0, slope 0.
+
 ### What the card says (why)
 
 - **sst:** Best in about 59-80°F water; more of a cool-season fish than the Gulf kingfish.
