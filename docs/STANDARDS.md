@@ -5,6 +5,13 @@ ask the owner first.
 
 ## Purpose
 
+**★ More fish, less time (Samuel, 2026-12-24).** The main point of the app is to put people on fish fast. The line at the top of
+Settings says it: "More fish, less time. We use real data to put you on your best shot, fast." (wording still a draft). In practice:
+
+- Judge a feature or a ranking by it: does it get someone on fish sooner? Check rankings against real catches where they exist.
+- A longer run has to buy something: spots within 3 points of each other go by the shorter run ([SCORING.md](SCORING.md#close-calls)).
+- It is about time and fish, not fuel. Don't ask for fuel prices, burn or boat numbers.
+
 Help people catch fish and learn why fish are where they are, all over Florida: offshore, reef, nearshore and inshore.
 The app educates (why a spot scores well, what the fish eat, how to fish it, how to release it) as much as it predicts.
 It started as a Jacksonville/Mayport offshore map (out to about 80 nm) and now covers the whole state.

@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v94-spots-1';
+const VERSION = 'v97-spots-2';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -27,6 +27,7 @@ const SHELL_FILES = [
   'js/geo.js',
   'js/depth.js',
   'js/bathy.js',
+  'js/relief.js',
   'js/map-ready.js',
   'js/raster.js',
   'js/basemap.js',
@@ -86,6 +87,7 @@ const SHELL_FILES = [
   'js/ramps-engine.js',
   'js/fishrank.js',
   'js/fishrank-engine.js',
+  'js/close-calls.js',
   'js/tripprep.js',
   'js/tripprep-engine.js',
   'js/rig-art.js',
@@ -140,6 +142,7 @@ const CORE_DATA = [
   'data/source-grades.json',
   'data/inshore/index.json',
   'data/ramps.json',
+  'data/angler-odds.json',
   'data/ramps-sea.bin',
   'data/tackle.json',
   'data/rig-parts.json',

@@ -93,14 +93,49 @@ Method, results, limits: [FOOD-WEB.md](FOOD-WEB.md).
   depth near the middle of the core band, nearness to steep bottom, distinct reefs within 0.25 nm). The shown score stays
   0–100. When the best fish at a listed spot scores on structure, the pin moves onto that reef or wreck (within ~0.6 nm).
 
+## Close calls
+
+`js/close-calls.js`, used by Top spots, Fish to target now and Best ramp. **Spots within 3 points of the best count as equal, and the
+shortest run goes first.** Then the next 3 points, and so on. The scores themselves are not touched. Each spot, fish and ramp also says
+why it goes ahead of the next one (`whyFirst`), and says "about even" when there is no real reason.
+
+Why: a few points of score don't mean more fish, but they used to send people much farther. Test on trap catches the score had
+not seen (SERFS 2021 and 2022, six reef fish, eight ports, `node dev/close-calls-check.mjs`):
+
+| Which spot to pick | Best tenth: caught | run | Best 10 sites: caught | run |
+|---|---|---|---|---|
+| Highest score | 35.3% | 36.5 nm | 41.2% | 37.2 nm |
+| **Close calls (3 points)** | 34.8% | 32.0 nm | 36.7% | 29.3 nm |
+| 1 point off per 1.5 nm (the old rule in Best ramp and Fish to target now) | 31.0% | 27.2 nm | 32.6% | 25.1 nm |
+| Nearest | 23.1% | 16.4 nm | 21.4% | 13.4 nm |
+
+So it beats the old per-mile charge on catch. Against always taking the highest score it gives up little on a long list and maybe 4 to 5
+points on a short one, for a run 12 to 21% shorter. Ten picks are few, so that gap could be from about 10 worse to 3 better. A 5 point
+margin was tried first and gave up more on short lists (32.8%).
+**Limits:** the margin was chosen on these same trap sets, all of them off northeast and east-central Florida. It is not tested on
+trolling fish or in the Gulf.
+
+- **Top spots:** the run is by water from your GPS, else from the inlet picked in "Leaving from" (Fish to target now or Best ramp), else from the nearest inlet.
+  The highest score always stays in the list, and the first spot says how many points it gives up and how many miles it saves.
+
 ## Fish to target now
 
 Tools > **Fish to target now** (`js/fishrank.js`, `js/fishrank-engine.js`, `rank()` in `js/hotspot-worker.js`) orders every
 fish in reach of one inlet for today. It adds no new science: it uses the same cell scores, season gate, caps and closed
 areas as the map.
 
-- **Best trip per fish:** the highest `score - run / k` over the cells in reach. `k` (nm of run per point) and the longest run
-  come from Best ramp ([RAMPS.md](RAMPS.md)), so the two tools agree. Ties go to the fish more in season.
+- **Best trip per fish:** the closest spot within 3 points of the best one in reach ([Close calls](#close-calls)). The longest run
+  comes from Best ramp ([RAMPS.md](RAMPS.md)).
+- **Order of the fish:** by score, with the same 3 point rule. Among fish within 3 points, those with angler numbers trade places, the
+  one caught most often first (`orderFish`). Never across groups: sorting everything by catch rate buried tarpon at Boca Grande in May
+  under easy fish.
+- **Angler numbers** (`data/angler-odds.json`): on what share of boat trips after that fish did someone on the boat catch one, kept or
+  let go. From NOAA's dockside interviews (MRIP) 2015 to 2025, by region and three-month window, 30 boats or more each
+  (`tools/angler_odds_2026_12/build.py`). Counted per boat party, not per interview: NOAA books a group's kept fish on one member, so
+  counting interviews made Panhandle red snapper in July 57% instead of 70%. They cover a whole region, not the spot; they are shares of
+  the interviews, not NOAA's weighted estimates; and people who go for a hard fish are often better at it. Few swordfish or tilefish
+  trips are met at the dock, so those often show no number. How steady they are: the 2015-2019 order of fish matches 2020-2025 well (rank
+  match 0.82), with a typical change of 6 points.
 - **Run** is measured by water over the depth grid from the inlet (or its `exit`), so it never crosses land.
 - **Inlet:** the one nearest the middle of the map, or the one picked (saved on the device). Month is always today's.
 - **Closed to keeping today** goes in its own fold. It is judged for the water the fish's best spot is in (`watersOf`, then
@@ -108,9 +143,9 @@ areas as the map.
   state season counts; anywhere else a state or a federal closure closes it. Gulf-side federal water off the Keys goes by
   Gulf rules. Red drum may never be kept from federal waters, so only state-water spots count for it. When NOAA gives special terms instead of dates (Atlantic red snapper in 2026: declared trips only), the fish
   stays in the list with a "special rules" warning. Rules more than 3 days old: the sheet says closed fish may be listed.
-- **Sharks, bait and small fish** go in a fold too. The list (`SIDE_FISH` in `js/fishrank.js`) is a judgment call.
-- **Limits:** scores say how well the water suits each fish. They are not catch rates, so comparing two different fish is a
-  rough guide. Wind and seas are not in it. With no satellite data, offshore fish can come out of order (sailfish lean on
+- **Sharks, bait and small fish** go in a fold too. The list (`SIDE_FISH` in `js/fishrank-engine.js`) is a judgment call.
+- **Limits:** scores say how well the water suits each fish. They are not catch rates, so a fish with no angler number is still a
+  rough guess next to another fish. Wind and seas are not in it. With no satellite data, offshore fish can come out of order (sailfish lean on
   temperature breaks), and the sheet says so.
 - Check: `node dev/fishrank-check.mjs [--sat DIR] [--show mayport --month 12]`.
 
@@ -157,6 +192,7 @@ node dev/engine-check.mjs                                    # season gate/badge
 node dev/modifiers-check.mjs                                 # written modifiers and the x0.7-x1.3 cap
 node dev/survey-history-check.mjs                            # survey catches in the score vs later years (6 s)
 node dev/reef-survey-check.mjs                               # reef spots vs held-back survey catches (4 s)
+node dev/close-calls-check.mjs                               # shorter run first within 3 points, on held-back trap sets
 node dev/closed-areas-check.mjs                              # federal closed areas and Keys no-take zones
 node dev/species-audit.mjs --month 1,2,3,4,5,6,7,8,9,10,11,12 --mode ideal
 node dev/species-audit.mjs --month 12 --mode real --sat DIR  # with downloaded data/sat
