@@ -59,6 +59,18 @@ export function initGoTo(ctx) {
   bar.hidden = true;
   bar.setAttribute('aria-live', 'polite');
   document.body.appendChild(bar);
+  // sheets and panels open below the bar, so neither hides the other (css/onwater.css, --goto-b)
+  const place = () => {
+    const b = bar.hidden ? 0 : Math.round(bar.getBoundingClientRect().bottom);
+    document.body.classList.toggle('goto-on', b > 0);
+    document.documentElement.style.setProperty('--goto-b', `${b}px`);
+  };
+  const later = () => requestAnimationFrame(place);
+  const ro = new ResizeObserver(later);
+  ro.observe(bar); // fires when it shows, hides, grows or wraps
+  const box = document.getElementById('top-right');
+  if (box) ro.observe(box); // upright, the bar sits under the position box and moves when that grows
+  window.addEventListener('resize', later);
 
   function ensureLayers() {
     if (!map.getSource(SRC)) map.addSource(SRC, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
