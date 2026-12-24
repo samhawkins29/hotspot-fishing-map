@@ -56,6 +56,7 @@ Not sourced? Leave it out. Checked line by line on 2026-12-23. "Rating" is how s
 | Wahoo and mahi on Gulf Stream edges; low chlorophyll = clearer water; fish have temperature ranges; a break moved 15 miles in six hours | [Salt Water Sportsman](https://www.saltwatersportsman.com/satellite-data-and-fishing-eyes-in-sky/) | Magazine |
 | Mahi and jacks under Sargassum | [Casazza 2008](https://core.ac.uk/download/149230643.pdf) (off North Carolina) | Thesis |
 | Cobia beach run | sources in `data/cobia-run.json` | Mixed |
+| Radar colors and rain strength; lightning = ground strikes in 30 minutes; what warnings mean | [WEATHER-NOW.md](WEATHER-NOW.md) | Agency |
 | 1963 grounds | [ASSESSMENT-PAPERS.md](ASSESSMENT-PAPERS.md) | Agency |
 | Bottom temperature: which reef fish traps caught more readily in warmer or cooler bottom water | [Bacheler and Shertzer 2020](https://int-res.com/abstracts/meps/v642/p179-190) | Peer reviewed |
 | Bottom temperature: how far off the model is | Our own check against GTSPP casts, [BOTTOM-TEMP.md](BOTTOM-TEMP.md) | Own test |

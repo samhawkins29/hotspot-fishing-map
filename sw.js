@@ -44,7 +44,7 @@ const SHELL_FILES = [
   'js/gulfstream.js',
   'js/bottomtemp.js',
   'js/ocean.js',
-  'js/radar.js', 'js/radar-worker.js', 'js/radar-colors.js', 'js/mrms.js',
+  'js/radar.js', 'js/radar-worker.js', 'js/radar-colors.js', 'js/mrms.js', 'js/warnings.js',
   'js/ledge.js',
   'js/refresh.js', 'js/route.js',
   'js/route-plan.js',

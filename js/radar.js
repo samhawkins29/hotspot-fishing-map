@@ -178,7 +178,7 @@ export function initRadar(map, opts = {}) {
 
   // ---- words: on the map, and under the row in Layers ----
   const chip = document.createElement('div');
-  chip.className = 'maplibregl-ctrl radar-chip'; chip.hidden = true; chip.setAttribute('role', 'status');
+  chip.className = 'maplibregl-ctrl map-chip radar-chip'; chip.hidden = true; chip.setAttribute('role', 'status');
   map.addControl({ onAdd: () => chip, onRemove: () => chip.remove() }, 'bottom-left');
   const el = document.createElement('div');
   el.className = 'rd-box';

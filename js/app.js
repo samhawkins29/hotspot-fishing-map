@@ -21,6 +21,7 @@ import { initGulfStream } from './gulfstream.js';
 import { initBottomTemp, bottomHTML } from './bottomtemp.js';
 import { initOcean, HEIGHT_SWATCHES } from './ocean.js';
 import { initRadar } from './radar.js';
+import { initWarnings } from './warnings.js';
 import { initRoute } from './route.js';
 import { initTopSpots } from './topspots.js';
 import { initInshore } from './inshore.js';
@@ -426,7 +427,7 @@ let catchLog = null;
 let tripSheets = []; // Before you go sheets (float plan, checklist): closed when another panel opens
 let topSpots = null; // Top spots card API (js/topspots.js)
 let satSeen = null; // satellite update the breaks and Gulf Stream were loaded from
-let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null, radar = null;
+let sat = null, hotspots = null, inshore = null, gpx = null, spots = null, measure = null, panel = null, breaks = null, route = null, cobiaRun = null, gulfStream = null, bottomTemp = null, ocean = null, radar = null, warnings = null;
 
 // Phone width: the data credits start folded behind the ⓘ instead of wrapping over the map (tap ⓘ to read them)
 whenReady(map, () => {
@@ -587,8 +588,10 @@ function initBreaksAndRoute() {
   // the Currents layer already shows the flow inside the stream (and for the day picked), so only one set of arrows is up
   ocean = initOcean(map, { beforeLayerId: ['breaks-ledge-glow', 'tap-point'], onShow: (on) => gulfStream.setArrows(!on) });
   // over the hot spot colors, under the breaks and the route
-  radar = initRadar(map, { beforeId: () => ['breaks-casing', 'breaks-ledge-glow', 'lightning', 'tap-point'].find((id) => map.getLayer(id)), lightningBeforeId: () => 'tap-point' });
+  radar = initRadar(map, { beforeId: () => ['breaks-casing', 'breaks-ledge-glow', 'warnings-fill', 'lightning', 'tap-point'].find((id) => map.getLayer(id)), lightningBeforeId: () => 'tap-point' });
   radar.start();
+  warnings = initWarnings(map, { getMyPosition: () => myPosition, beforeId: () => (map.getLayer('lightning') ? 'lightning' : 'tap-point') });
+  warnings.start();
   route = initRoute(map, {
     beforeLayerId: 'tap-point',
     breaks,
@@ -609,7 +612,7 @@ function initBreaksAndRoute() {
   };
   check();
   setInterval(check, 3000);
-  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, radar, route, getHotspots: () => hotspots, getInshore: () => inshore });
+  Object.assign(window.hotspot, { breaks, gulfStream, bottomTemp, ocean, radar, warnings, route, getHotspots: () => hotspots, getInshore: () => inshore });
 }
 
 let structuresData = null, landData = null; // kept for the rail search
@@ -938,7 +941,11 @@ function buildPanel() {
   if (radar) sections.unshift({ id: 'weather', title: 'Weather now', items: [satItem(radar.item, {
     attach: radar.item.attach, swatches: radar.swatches, keywords: 'radar rain storm storms thunderstorm lightning weather live squall precipitation',
     hint: 'Where it is raining and where lightning hit',
-    note: 'Rain and storms seen by NOAA weather radar, a new picture about every 5 minutes. Green is light rain, yellow is moderate, red is heavy and may hold hail. A bolt marks where lightning hit the ground or water in the last 30 minutes. Tap the map to read the rain at a spot and how far the nearest strike was. Marine charts do not show weather.',
+    note: 'Rain and storms seen by NOAA weather radar, a new picture about every 5 minutes. Green is light rain, yellow is moderate, red is heavy and may hold hail. A bolt marks where lightning hit the ground or water in the last 30 minutes. Tap the map to read the rain at a spot and how far the nearest strike was.',
+  }), satItem(warnings.item, {
+    attach: warnings.item.attach, swatches: warnings.swatches, keywords: 'storm warning warnings alert alerts special marine thunderstorm tornado waterspout gale small craft advisory wind weather nws',
+    hint: 'Danger areas from the National Weather Service',
+    note: 'Red: a storm warning is in effect inside that outline, for danger that is short and close, usually up to 2 hours. Orange: a gale warning (34 to 47 knots of wind) or stronger for that whole stretch of water. Tap the map to read what covers a spot, including small craft advisories and watches, which are too common to color in.',
   })] });
   if (hotspots) {
     const c = map.getCenter();
@@ -1743,7 +1750,7 @@ async function showInfo(at, structure, zone, hard, wpt, brk, gs, caught, grounds
       ${chlTxt}
       ${ocean?.tapRows(at.lon, at.lat, depth) || ''}
       ${radar?.tapRow(at.lon, at.lat) || ''}
-    </dl>${bottom.notes}`;
+    </dl>${warnings?.tapHTML(at.lon, at.lat) || ''}${bottom.notes}`;
   // a note where satellite temps are known to be off (same depth rule as the Depth row)
   const shallowFt = useChart ? chartFt : depth;
   if (v?.sstF != null && shallowFt != null && shallowFt > 0 && shallowFt < SHALLOW_SST_FT) {

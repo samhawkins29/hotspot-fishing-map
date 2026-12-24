@@ -64,6 +64,7 @@ panning away doesn't change what is saved.
 
 Shown in the Download sheet ("What needs internet") and where each is used:
 
+- Rain radar, lightning and new storm warnings ([WEATHER-NOW.md](WEATHER-NOW.md)). The map says how old they are.
 - Satellite photo and Today base maps: only places viewed with signal. The Maps menu says so when offline.
 - New water temp, water color, weed and Gulf Stream pictures. The last saved ones keep working; the badge shows their age.
 - Sending the float plan or catch log: the float plan and Fish on! sheets say the email or text app sends it when signal comes back.

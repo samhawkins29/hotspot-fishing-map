@@ -1,0 +1,150 @@
+// Storm warnings on the map (Layers > Weather now), live from the National Weather Service (api.weather.gov), checked every
+// 5 minutes while the app is on screen. On by default: it is small (about 60 KB) and draws nothing when there is nothing.
+//   red    storm warnings, drawn exactly as NWS drew them (special marine, severe thunderstorm, tornado, extreme wind)
+//   orange wind warnings for whole marine zones (gale, storm, tropical storm, hurricane), zone outlines from
+//          data/sat/forecast_latest.json
+// Small craft advisories (most of the coast on a windy winter day), watches and statements aren't drawn; a tap lists them. No signal never reads as "no warnings".
+//
+// parseAlerts(json, zones) -> [{ id, event, level: 2|1|0, from, until, rings, text }]   activeAt(list, lon, lat, now) (pure)
+// const w = initWarnings(map, { getMyPosition(), beforeId() }) -> { item, tapHTML(lon, lat), start() }
+import { inRing } from './forecast.js';
+
+export const URL_ALERTS = 'https://api.weather.gov/alerts/active?area=FL,AM,GM'; // Florida and the Atlantic and Gulf marine zones
+const KEY = 'hotspot.warnings.v1', MIN = 60000;
+const EVERY_MIN = 5, RETRY_MIN = 1, LATE_MIN = 15;
+const STORM = /^(special marine|severe thunderstorm|tornado|extreme wind) warning$/i;
+const WIND = /^(gale|storm|hurricane|hurricane force wind|tropical storm|hazardous seas|heavy freezing spray) warning$/i;
+const OTHER = /small craft advisory|brisk wind advisory|marine weather statement|special weather statement|dense fog advisory|(gale|storm|hurricane force wind|hurricane|tropical storm|tornado|severe thunderstorm|hazardous seas) watch/i;
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const until = (t, now = Date.now()) => (new Date(t).toDateString() === new Date(now).toDateString() ? clock(t) : new Date(t).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }));
+
+const levelOf = (event) => (STORM.test(event) ? 2 : WIND.test(event) ? 1 : OTHER.test(event) ? 0 : -1);
+
+/** NWS alerts -> the ones a boat cares about, each with its outline (its own, or its marine zones'). Throws if it isn't an alert list. */
+export function parseAlerts(json, zones = []) {
+  if (!Array.isArray(json?.features)) throw new Error('not an alert list');
+  const byId = new Map(zones.map((z) => [z.id, z.rings || []])), out = [];
+  for (const f of json.features) {
+    const p = f.properties || {}, level = levelOf(p.event || '');
+    if (level < 0 || p.status !== 'Actual' || p.messageType === 'Cancel') continue;
+    const g = f.geometry, own = g?.type === 'Polygon' ? [g.coordinates[0]] : g?.type === 'MultiPolygon' ? g.coordinates.map((c) => c[0]) : null;
+    const rings = own || (p.geocode?.UGC || []).flatMap((id) => byId.get(id) || []);
+    const end = Date.parse(p.ends || p.expires);
+    out.push({ id: p.id || f.id, event: p.event, level, from: Date.parse(p.onset || p.effective || p.sent) || 0, until: Number.isFinite(end) ? end : Infinity, rings, text: [p.description, p.instruction].filter(Boolean).join('\n\n') });
+  }
+  return out;
+}
+const live = (a, now) => a.until > now;
+const begun = (a, now) => a.from <= now;
+/** Alerts covering a spot, the most serious first; ones that start later are included. */
+export const activeAt = (list, lon, lat, now = Date.now()) => list.filter((a) => live(a, now) && a.rings.some((r) => inRing(lon, lat, r))).sort((a, b) => b.level - a.level || a.from - b.from);
+
+/** What to draw now: storms as they are, and each marine zone once, under its strongest wind alert. */
+export function shapes(list, now = Date.now()) {
+  const rank = (a) => (/hurricane/i.test(a.event) ? 4 : /tropical|^storm/i.test(a.event) ? 3 : /gale/i.test(a.event) ? 2 : 1);
+  const zone = new Map(), out = [];
+  const feature = (a, ring) => ({ type: 'Feature', properties: { event: a.event, level: a.level }, geometry: { type: 'Polygon', coordinates: [ring] } });
+  for (const a of list) {
+    if (!live(a, now) || !begun(a, now) || !a.level) continue;
+    for (const r of a.rings) {
+      if (a.level === 2) { out.push(feature(a, r)); continue; }
+      const k = JSON.stringify([r.length, r[0], r[r.length >> 1]]), had = zone.get(k);
+      if (!had || rank(a) > rank(had.a)) zone.set(k, { a, r });
+    }
+  }
+  return { type: 'FeatureCollection', features: [...[...zone.values()].map(({ a, r }) => feature(a, r)), ...out] };
+}
+
+export function initWarnings(map, opts = {}) {
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+  const st = { on: saved.on ?? true, opacity: saved.opacity ?? 1, list: null, zones: [], checked: 0, failed: false, busy: false, nextAt: 0, drawn: '' };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: st.on, opacity: st.opacity })); } catch { /* storage blocked */ } };
+  const PAINT = [['warnings-fill', 'fill-opacity', ['match', ['get', 'level'], 2, 0.25, 0.07]], ['warnings-line', 'line-opacity', 1], ['warnings-label', 'text-opacity', 1]];
+
+  async function check() {
+    if (!st.on || st.busy) return;
+    st.busy = true;
+    try {
+      if (!st.zones.length) st.zones = await fetch('data/sat/forecast_latest.json').then((r) => (r.ok ? r.json() : null)).then((d) => d?.zones || [], () => []);
+      const r = await fetch(URL_ALERTS, { cache: 'no-store', signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      st.list = parseAlerts(await r.json(), st.zones);
+      st.checked = Date.now(); st.failed = false;
+    } catch (e) { st.failed = true; console.warn('storm warnings unavailable:', e?.message); }
+    st.busy = false;
+    st.nextAt = Date.now() + (st.failed ? RETRY_MIN : EVERY_MIN) * MIN;
+    draw();
+  }
+
+  function draw() {
+    const fc = shapes(st.on && st.list ? st.list : []), sig = JSON.stringify(fc);
+    if (!map.getSource('warnings') && fc.features.length) {
+      map.addSource('warnings', { type: 'geojson', data: fc });
+      const color = ['match', ['get', 'level'], 2, '#e00000', '#e87500'];
+      map.addLayer({ id: 'warnings-fill', type: 'fill', source: 'warnings', paint: { 'fill-color': color } });
+      map.addLayer({ id: 'warnings-line', type: 'line', source: 'warnings', layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': ['match', ['get', 'level'], 2, 3.5, 2.5] } });
+      map.addLayer({ id: 'warnings-label', type: 'symbol', source: 'warnings', filter: ['any', ['==', ['get', 'level'], 2], ['>=', ['zoom'], 7]],
+        layout: { 'text-field': ['get', 'event'], 'text-font': ['Noto Sans Regular'], 'text-size': ['match', ['get', 'level'], 2, 17, 13], 'text-max-width': 8, 'symbol-sort-key': ['-', 0, ['get', 'level']] },
+        paint: { 'text-color': ['match', ['get', 'level'], 2, '#a80000', '#8a4500'], 'text-halo-color': '#ffffff', 'text-halo-width': 2.2 } });
+      st.drawn = sig;
+    } else if (map.getSource('warnings') && sig !== st.drawn) { st.drawn = sig; map.getSource('warnings').setData(fc); }
+    const before = opts.beforeId?.();
+    for (const [id, prop, v] of PAINT) {
+      if (!map.getLayer(id)) continue;
+      map.setPaintProperty(id, prop, typeof v === 'number' ? v * st.opacity : ['*', st.opacity, v]);
+      map.setLayoutProperty(id, 'visibility', st.on ? 'visible' : 'none');
+      if (before) map.moveLayer(id, before); // stays on top of breaks and the route
+    }
+    ui();
+  }
+
+  // ---- words: under the row in Layers, and on the map when it matters where you are ----
+  const chip = document.createElement('div');
+  chip.className = 'maplibregl-ctrl map-chip warn-chip'; chip.hidden = true; chip.setAttribute('role', 'alert');
+  map.addControl({ onAdd: () => chip, onRemove: () => chip.remove() }, 'bottom-left');
+  const el = document.createElement('div');
+  el.className = 'rd-box';
+  el.innerHTML = '<p class="rd-now"></p><p class="small muted">Needs signal: without it, new warnings can\'t show here. Keep a VHF radio on a weather channel.</p>';
+
+  const late = () => !st.checked || Date.now() - st.checked > LATE_MIN * MIN;
+  function ui() {
+    const now = Date.now(), says = el.querySelector('.rd-now');
+    el.hidden = !st.on;
+    const cur = (st.list || []).filter((a) => live(a, now) && begun(a, now) && a.rings.length);
+    const n = cur.filter((a) => a.level === 2).length, wind = cur.filter((a) => a.level === 1).length;
+    says.textContent = !st.checked ? (st.failed ? 'Warnings could not be checked: no signal, or the Weather Service is not answering.' : 'Checking for warnings…')
+      : late() ? `Not checked since ${until(st.checked)}. There may be new warnings.`
+        : `${n ? `${n} storm warning${n > 1 ? 's' : ''} now` : 'No storm warnings now'}${wind ? `, ${wind} wind warning${wind > 1 ? 's' : ''}` : ''}. Checked ${clock(st.checked)}.${st.zones.length ? '' : ' Wind warnings could not be drawn.'}`;
+    says.classList.toggle('bad', st.checked ? late() || n > 0 : st.failed);
+    const me = st.on && opts.getMyPosition?.(), here = me && st.list ? activeAt(st.list, me.lon, me.lat, now).find((a) => a.level === 2 && begun(a, now)) : null;
+    const text = here ? `⚠ ${here.event} where you are, until ${until(here.until)}` : me && st.failed && late() ? `Storm warnings not checked${st.checked ? ` since ${until(st.checked)}` : ''}: no signal` : '';
+    chip.hidden = !text; chip.classList.toggle('bad', !!here);
+    if (chip.textContent !== text) chip.textContent = text;
+  }
+
+  setInterval(() => { if (st.on) { if (!document.hidden && Date.now() >= st.nextAt) check(); else draw(); } }, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && st.on) { draw(); if (Date.now() >= st.nextAt) check(); } });
+  window.addEventListener('online', () => { if (st.on && st.failed) check(); });
+  ui();
+
+  return {
+    start: check,
+    swatches: [{ label: 'Storm warning', color: '#e00000' }, { label: 'Gale warning or stronger', color: '#e87500', line: true }],
+    item: {
+      id: 'warnings', label: 'Storm warnings', attach: el,
+      get on() { return st.on; },
+      get opacity() { return st.opacity; },
+      setOn(v) { st.on = !!v; save(); draw(); if (st.on && Date.now() >= st.nextAt) check(); },
+      setOpacity(v) { st.opacity = Math.max(0.2, Math.min(1, v)); save(); draw(); },
+    },
+    /** Tap card: every warning, advisory, watch and statement covering a spot. */
+    tapHTML(lon, lat) {
+      if (!st.on || !st.list) return '';
+      const now = Date.now();
+      return activeAt(st.list, lon, lat, now).map((a) => `<div class="warn wx-alert${a.level === 2 ? ' wx-storm' : ''}">⚠ <b>${esc(a.event)}</b>${begun(a, now) ? '' : ` from ${esc(until(a.from))}`}${Number.isFinite(a.until) ? ` until ${esc(until(a.until))}` : ''}
+        <details><summary>What the Weather Service says</summary><p class="small wx-text">${esc(a.text)}</p></details></div>`).join('')
+        + (late() ? `<p class="small sst-warn">Storm warnings not checked since ${esc(until(st.checked))}.</p>` : '');
+    },
+  };
+}

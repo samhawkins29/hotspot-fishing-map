@@ -112,7 +112,7 @@ async function run(name, viewport) {
   await page.locator('button:has-text("I agree")').first().click();
   await page.waitForFunction(() => window.hotspot?.radar && document.querySelector('.sp-item[data-id="radar"]'), null, { timeout: 40000 });
   await page.evaluate(() => window.hotspot.map.jumpTo({ center: [-80.2, 29.5], zoom: 7.4 }));
-  const chip = page.locator('.radar-chip'), row = page.locator('#layers-panel .sp-item[data-id="radar"]'), now = page.locator('.rd-now');
+  const chip = page.locator('.radar-chip'), row = page.locator('#layers-panel .sp-item[data-id="radar"]'), now = row.locator('.rd-now');
   const vis = (id) => page.evaluate((i) => { const m = window.hotspot.map; return !!m.getLayer(i) && m.getLayoutProperty(i, 'visibility') !== 'none'; }, id);
   const says = (re) => page.waitForFunction((s) => new RegExp(s).test(document.querySelector('.radar-chip')?.textContent || ''), re.source);
   ok(NOAA.asked === 0 && !(await chip.isVisible()), `${name}: off to start, nothing downloaded`);
