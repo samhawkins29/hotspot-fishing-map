@@ -4084,6 +4084,62 @@
    "kind": "agency",
    "read": "yes",
    "area": "elsewhere"
+  },
+  "fsftv_wahoo": {
+   "title": "Florida Sport Fishing TV: Hot new wahoo tactics seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_mutton": {
+   "title": "Florida Sport Fishing TV: Mutton snapper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_snook": {
+   "title": "Florida Sport Fishing TV: South Florida snook seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_deep": {
+   "title": "Florida Sport Fishing TV: Fishing deep seminar, planers and downriggers (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_jig": {
+   "title": "Florida Sport Fishing TV: Slow pitch jigging seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=qDA-94qRBGA",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_grouper": {
+   "title": "Florida Sport Fishing TV: Grouper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_queen": {
+   "title": "Florida Sport Fishing TV: Queen snapper and snowy grouper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=-TtdYQ6OZpE",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. The same talk as the Deep Drop Duo seminar on the CHAOS channel."
   }
  }
 }

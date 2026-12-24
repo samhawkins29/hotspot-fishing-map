@@ -76,6 +76,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bait and lures
 
 - Bait: Live crabs, mullet, pinfish, threadfins. Lures: Jigs, Swimbaits. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
+- Tip, KEYS: Flarehawk jig: white or chartreuse/red. ([Tank Diaz](https://www.youtube.com/watch?v=8JZV7lKE3KA) C)
+- Tip, SW: Flarehawks at night for tarpon/snook. ([Badfish TV](https://www.youtube.com/watch?v=INmqUZ8Zw58) C)
 
 ### How to fish it
 

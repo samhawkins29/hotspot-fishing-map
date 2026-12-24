@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Dec-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
 
 ### Spawning

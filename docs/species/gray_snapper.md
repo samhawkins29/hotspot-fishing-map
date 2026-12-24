@@ -17,8 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 5-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
 
 ### Water temperature
@@ -72,6 +72,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Tip, ECF: Fish-finder rig, 6-10 ft fluoro: 20 lb clear water, up to 80 lb murky. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 
 ### Bait and lures
 

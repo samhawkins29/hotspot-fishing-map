@@ -54,15 +54,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig, Two-hook deep-drop rig for big snowies (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- Tip: Deeper water wants thinner line, not heavier. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### How to fish it
 
-- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- KEYS, SW: Two 9/0 circle hooks on 3-4 ft branches: one near the lead, one 10 ft higher. A captain gets most of his snowies on the high one. ([Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
+- SE, KEYS: Clean squid with fresh fish: a captain uses bonito, or kingfish where sharks are bad. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) C)
+- Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Ledges and rough bottom on the upper slope; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Best light, tide and moon
 

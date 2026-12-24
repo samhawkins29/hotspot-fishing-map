@@ -55,15 +55,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Rigs and tackle
 
-- Rigs: Deep-drop dropper rig. Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Rigs: Deep-drop dropper rig, Slow-pitch jig rig (Capt. Mike Genoun). Rods: Deep drop (electric). ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Bait and lures
 
-- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- Bait: Squid, Fresh barracuda, bonito or bluefish strips, 6-8 in. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### How to fish it
 
-- Ledges and rubble in about 250-700 ft. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
+- SE: A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Ledges and rubble in about 250-700 ft. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
 

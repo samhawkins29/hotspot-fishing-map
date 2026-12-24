@@ -73,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. BIGBEND: Live shrimp on the bottom in 18-25 ft in fall. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
 - KEYS: Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
 - Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
 
 ### Best light, tide and moon
