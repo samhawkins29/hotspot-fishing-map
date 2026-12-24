@@ -166,7 +166,7 @@ export function makeWaterGraph(isWater, endSlackNm = 0.8, segOk = isWater, opts 
       const a = out[k - 1], b = out[k + 1];
       let best = null;
       for (let r = 0.1; r <= 3.05 && !best; r += 0.1) {
-        for (let deg = 0; deg < 360; deg += 22.5) {
+        for (let deg = 0; deg < 360; deg += 7.5) { // the wahoo strip off Jupiter is under half a mile wide
           const q = offset(p, deg, r);
           if (!prefer(q.lon, q.lat) || !isWater(q.lon, q.lat)) continue;
           if (crossesLand(a, q, segOk, slackAt(k - 1, k, out.length - 1)) || crossesLand(q, b, segOk, slackAt(k, k + 1, out.length - 1))) continue;
