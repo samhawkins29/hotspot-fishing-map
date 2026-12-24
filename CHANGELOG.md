@@ -14,7 +14,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-24
 
-### 3:25 PM — Long trip page: how far short your boat is, in the same miles as the range you need
+### 3:25 PM — Long trip page: how far short your boat is, in the same miles as the range you need ([#124](https://github.com/samhawkins29/hotspot-fishing-map/pull/124))
 
 - **What:** On **Long trip**, when your boat can't make it, the shortfall now matches the figure above it. For the Dry Tortugas with a 200 nm boat, the page said to have 285 nm and then "57 nm short"; it now says "200 nm range is 85 nm short of that". Whether a trip fits was right before and hasn't changed. `dev/longtrip-check.mjs` checks it. SW v105-longtrip-2.
 - **Why:** The 57 left out the third kept in reserve, so someone could have carried too little extra range. Found while checking the live page after the day planner's boat range was connected.
