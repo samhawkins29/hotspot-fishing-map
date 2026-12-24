@@ -4,7 +4,7 @@
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
-const VERSION = 'v104-layers-1';
+const VERSION = 'v105-charttext-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -14,7 +14,8 @@ const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (b
 const MAX_IMAGERY_TILES = 3000;
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
-const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: give up after this (the map waits for its first tiles)
+const TILE_WAIT_MS = 5000;    // a chart or photo tile that isn't saved: tell the map "not here" after this
+const TILE_GIVE_UP_MS = 60000; // but keep asking this long, and save it for when the map asks again (js/chart-tiles.js)
 const IMAGERY_HOSTS = new Set(['tiles.maps.eox.at', 'imagery.nationalmap.gov', 'gibs.earthdata.nasa.gov']);
 
 const SHELL_FILES = [
@@ -29,6 +30,7 @@ const SHELL_FILES = [
   'js/bathy.js',
   'js/relief.js',
   'js/map-ready.js',
+  'js/chart-tiles.js',
   'js/raster.js',
   'js/basemap.js',
   'js/satellite.js',
@@ -227,11 +229,11 @@ self.addEventListener('fetch', (event) => {
   // let those go straight to the network so they don't also fill (and trim) the viewed-tiles cache.
   if (req.cache === 'no-store' && url.origin !== self.location.origin) return;
   if (url.hostname === 'gis.charttools.noaa.gov') {
-    event.respondWith(chartTile(req));
+    event.respondWith(chartTile(req, event));
     return;
   }
   if (IMAGERY_HOSTS.has(url.hostname)) {
-    event.respondWith(chartTile(req, IMAGERY, MAX_IMAGERY_TILES));
+    event.respondWith(chartTile(req, event, IMAGERY, MAX_IMAGERY_TILES));
     return;
   }
   if (url.origin !== self.location.origin) return;
@@ -309,37 +311,81 @@ async function staleWhileRevalidate(req, cacheName) {
 }
 
 // After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for
-// tiles 16 at a time and waits for its first view, so waiting 5 s per wave kept the map (and every layer
-// drawn after it loads) empty for 15 s or more on weak signal. One tile per wave still tries the network.
-let tilesSlowUntil = 0;
-async function chartTile(req, cacheName = CHARTS, max = MAX_CHART_TILES) {
-  // area downloads (step 4) live in caches named area-*
-  const hit = await caches.match(req);
-  if (hit) return hit;
-  const cache = await caches.open(cacheName);
-  const tryNet = async () => {
-    const started = Date.now();
-    // weak signal: a tile that never answers would hold up the whole map (it waits for its first tiles)
-    const res = await fetch(req, { signal: AbortSignal.timeout?.(TILE_WAIT_MS) });
-    if (Date.now() - started < TILE_WAIT_MS / 2) tilesSlowUntil = 0; // signal is back
-    if (res.ok) {
-      // storage full: still show the tile, just don't save it
-      try { await cache.put(req, res.clone()); trimCache(cache, max); } catch { /* quota */ }
-    }
-    return res;
-  };
-  if (Date.now() < tilesSlowUntil) {
-    if (!probing) { probing = true; tryNet().catch(() => {}).finally(() => { probing = false; }); }
-    return new Response('', { status: 504 });
-  }
+// tiles 16 at a time, and slow ones hold up the rest. One tile per wave still tries the network. For the chart,
+// js/chart-tiles.js asks again for each missing tile with cache: 'reload', and that request waits for the answer.
+let tilesSlowUntil = 0, probing = false;
+const tilesOnTheWay = new Map(); // address -> promise, so a tile is never asked for twice at the same time
+const isPicture = (res) => res.ok && (res.headers.get('Content-Type') || '').startsWith('image/');
+
+// When it is overloaded, NOAA's chart server answers with a see-through empty picture (seen Dec 24, for places that do
+// have a chart). Real chart pieces are never see-through, so an empty one counts as "didn't come". Same test in js/offline.js.
+async function isEmpty(blob) {
+  if (blob.size > 1500) return false; // the empty ones are 363 and 1,125 bytes
   try {
-    return await tryNet();
+    const g = new OffscreenCanvas(8, 8).getContext('2d');
+    g.drawImage(await createImageBitmap(blob), 0, 0, 8, 8);
+    return g.getImageData(0, 0, 8, 8).data.every((v) => v === 0);
+  } catch { return false; } // can't look inside here: take it as it is
+}
+/** A saved piece, unless it is an error page or an empty picture saved by an earlier version. */
+async function savedTile(url) {
+  const hit = await caches.match(url);
+  if (!hit || !isPicture(hit)) return null;
+  return url.includes('/NOAAChartDisplay/') && await isEmpty(await hit.clone().blob()) ? null : hit;
+}
+
+function tileFromNet(req, cacheName, max) {
+  const going = tilesOnTheWay.get(req.url);
+  if (going) return going;
+  const started = Date.now();
+  const p = (async () => {
+    const res = await fetch(req, { signal: AbortSignal.timeout?.(TILE_GIVE_UP_MS) });
+    // the chart server sometimes answers 200 with an error page: never save that as if it were the chart
+    if (!isPicture(res)) return new Response('', { status: 502 });
+    const copy = res.clone(), body = await res.blob(); // all of it, or this throws
+    if (cacheName === CHARTS && await isEmpty(body)) return new Response('', { status: 502 });
+    if (Date.now() - started < TILE_WAIT_MS / 2) tilesSlowUntil = 0; // signal is back
+    // storage full: still show the tile, just don't save it
+    try { const cache = await caches.open(cacheName); await cache.put(req.url, copy); trimCache(cache, max); } catch { /* quota */ }
+    return new Response(body, { headers: { 'Content-Type': res.headers.get('Content-Type') } });
+  })().finally(() => tilesOnTheWay.delete(req.url));
+  tilesOnTheWay.set(req.url, p);
+  return p;
+}
+
+// Areas saved before Dec 24 hold the plain chart picture, not the sharp one phones and tablets ask for now.
+// It shows the same place at the same zoom, so it stands in when the sharp one can't be had.
+async function smallChart(url) {
+  const plain = url.replace('&WIDTH=512&HEIGHT=512&DPI=192&', '&WIDTH=256&HEIGHT=256&');
+  return plain !== url ? savedTile(plain) : null;
+}
+
+async function chartTile(req, event, cacheName = CHARTS, max = MAX_CHART_TILES) {
+  // area downloads (step 4) live in caches named area-*
+  const hit = await savedTile(req.url);
+  if (hit) return hit;
+  const notHere = async () => (await smallChart(req.url)) || new Response('', { status: 504 });
+  // a copy each: two requests can share one answer
+  const net = () => { const p = tileFromNet(req, cacheName, max); return p.then((r) => r.clone()); };
+  const patient = req.cache === 'reload';
+  if (!patient && Date.now() < tilesSlowUntil) {
+    if (!probing) { probing = true; event.waitUntil(net().catch(() => {}).finally(() => { probing = false; })); }
+    return notHere();
+  }
+  const answer = net();
+  event.waitUntil(answer.catch(() => {})); // finish and save it even if the map stopped waiting
+  let timer;
+  try {
+    const res = patient ? await answer
+      : await Promise.race([answer, new Promise((_, no) => { timer = setTimeout(no, TILE_WAIT_MS, new Error('slow')); })]);
+    return res.ok ? res : (await smallChart(req.url)) || res;
   } catch {
-    tilesSlowUntil = Date.now() + 30000;
-    return new Response('', { status: 504 });
+    if (!patient) tilesSlowUntil = Date.now() + 30000;
+    return patient ? new Response('', { status: 504 }) : notHere();
+  } finally {
+    clearTimeout(timer);
   }
 }
-let probing = false;
 
 let trimming = false;
 async function trimCache(cache, max) {

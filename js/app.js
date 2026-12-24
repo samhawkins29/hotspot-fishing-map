@@ -1,6 +1,7 @@
 import * as maplibregl from '../vendor/maplibre/maplibre-gl.mjs';
 import { formatLatLon, circlePolygon, MS_TO_KN, distanceNM, bearingDeg } from './geo.js';
 import { loadDepthGrid, depthAt, depthInfo } from './depth.js';
+import { chartTemplate, initChartRetry } from './chart-tiles.js';
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { addReliefLayer, surveyAt } from './relief.js';
@@ -42,7 +43,7 @@ import { mountNotesSwitch } from './notes.js'; // the "!" notes and their switch
 import { initRamps } from './ramps.js';
 import { initFishRank } from './fishrank.js';
 import { initTideTable } from './tidetable.js';
-import { initOffline } from './offline.js';
+import { initOffline, tileURL } from './offline.js';
 import { initInstall } from './install.js';
 import { initFloatPlan } from './floatplan.js';
 import { initChecklist } from './checklist.js';
@@ -72,11 +73,6 @@ const START_BOUNDS = [[-83.4, 29.45], [-79.4, 31.35]];
 // instead of the landscape box that zoomed out to Hilton Head - Daytona (Samuel's back-check, Dec 21)
 const START_BOUNDS_UPRIGHT = [[-81.6, 30.05], [-79.7, 30.75]];
 const FLORIDA_BOUNDS = [[-90.5, 22.5], [-76.5, 32.5]];
-
-const CHART_WMS =
-  'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer' +
-  '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=false&STYLES=' +
-  '&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}';
 
 // Roads and towns over land (data/land.json, FDOT open data). Neutral slate grays so the land context
 // reads clearly but never competes with the colored fishing layers on the water.
@@ -422,7 +418,8 @@ whenReady(map, () => {
   a?.removeAttribute('open');
 });
 map.on('load', async () => {
-  map.getSource('chart').setTiles([CHART_WMS]); // nothing below waits for the chart (js/map-ready.js)
+  initChartRetry(map, tileURL); // chart pieces that don't come are asked for again
+  map.getSource('chart').setTiles([chartTemplate()]); // nothing below waits for the chart (js/map-ready.js)
   map.addImage('me-arrow', makeArrowImage(), { pixelRatio: 2 });
   basemap = initBasemap(map, { beforeId: 'chart', mode: settings.basemap.mode, onChange: () => { syncChart(); syncQuick(); renderMapsMenu(); } });
   if (basemap.mode !== 'chart') basemap.set(basemap.mode);
