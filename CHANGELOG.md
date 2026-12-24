@@ -13,10 +13,15 @@ Move each one into its date below, with the merge time, when it merges.
 
 ### pending merge — Fishing piers, all of them
 
-- **What:** new **Plan > Fishing piers**, for a day without the boat: all 640 public piers, jetties and fishing bridges on the state's list, nearest first, or search by pier, town or county. A pier card says if it is **really open** (the big ones were checked on Dec 24 and link the page; the rest say Not checked), what it costs, hours, if you need your own license, tides, and directions. **What anglers catch there this month** comes from 52,422 anglers NOAA interviewed on Florida piers, jetties and bridges: tap a fish for how to catch it, its rigs and its rules. Below that: how to fish a pier, what to bring, the shark permit, and how to free a hooked pelican. Piers are also a map layer (Layers > Fishing piers, off at first) and in Search. Works offline. New `js/piers.js`, `css/piers.css`, `data/piers.json`, `tools/piers/`, `dev/piers-check.mjs`, [docs/PIERS.md](docs/PIERS.md). SW v106-piers-1.
+- **What:** new **Plan > Fishing piers**, for a day without the boat: all 640 public piers, jetties and fishing bridges on the state's list, nearest first, or search by pier, town or county. A pier card says if it is **really open** (the big ones were checked on Dec 24 and link the page; the rest say Not checked), what it costs, hours, if you need your own license, tides, and directions. **What anglers catch there this month** comes from 52,422 anglers NOAA interviewed on Florida piers, jetties and bridges: tap a fish for how to catch it, its rigs and its rules. Below that: how to fish a pier, what to bring, the shark permit, and how to free a hooked pelican. Piers are also a map layer (Layers > Fishing piers, off at first) and in Search. Works offline. New `js/piers.js`, `css/piers.css`, `data/piers.json`, `tools/piers/`, `dev/piers-check.mjs`, [docs/PIERS.md](docs/PIERS.md). SW v107-piers-1.
 - **Why:** Samuel sent a pier fishing video and asked for a pier section with all Florida piers. The state's list calls every pier open, even ones hurricanes destroyed, so the app checks for itself and says when it hasn't.
 
 ## 2026-12-24
+
+### 4:45 PM — Long trip page: how far short your boat is, in the same miles as the range you need ([#124](https://github.com/samhawkins29/hotspot-fishing-map/pull/124))
+
+- **What:** On **Long trip**, when your boat can't make it, the shortfall now matches the figure above it. For the Dry Tortugas with a 200 nm boat, the page said to have 285 nm and then "57 nm short"; it now says "200 nm range is 85 nm short of that". Whether a trip fits was right before and hasn't changed. `dev/longtrip-check.mjs` checks it. SW v106-longtrip-2.
+- **Why:** The 57 left out the third kept in reserve, so someone could have carried too little extra range. Found while checking the live page after the day planner's boat range was connected.
 
 ### 4:34 PM — Chart numbers keep a readable size when you zoom ([#125](https://github.com/samhawkins29/hotspot-fishing-map/pull/125))
 
