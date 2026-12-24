@@ -1,3 +1,4 @@
+import { whenReady } from './map-ready.js';
 import { IS_IOS } from './geo.js';
 // GPX waypoint import (Garmin ActiveCaptain style), saved in IndexedDB for offline use.
 // initGPX(map, { onChange }) -> { importFile, clear, getWaypoints, item, renderImportButton, ready }
@@ -181,7 +182,7 @@ export function initGPX(map, { onChange } = {}) {
       : 'No waypoints yet. Export a GPX file from ActiveCaptain or your Garmin, then import it here.';
   }
 
-  if (map.isStyleLoaded()) ensureLayers(); else map.once('load', ensureLayers);
+  whenReady(map, ensureLayers);
 
   const ready = dbGet().then((saved) => { if (saved?.features?.length) setData(saved); }).catch(() => {});
 

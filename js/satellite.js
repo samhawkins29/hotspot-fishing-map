@@ -1,6 +1,7 @@
 // Sea surface temperature, chlorophyll and weedline (Sargassum) layers.
 // Data come from data/sat/ (built by tools/fetch_satellite.py in GitHub Actions),
 // so the browser never talks to NOAA directly and everything works offline once cached.
+import { whenReady } from './map-ready.js';
 import { refreshBtnHTML, clockText } from './refresh.js';
 import { fetchArray, cellIndex, renderMercator, makeLUT, showCanvas, rgba } from './raster.js';
 import { satFiles } from './offline.js';
@@ -945,7 +946,7 @@ export function initSatellite(map, opts = {}) {
   };
 
   const start = () => refreshManifest();
-  if (map.isStyleLoaded()) start(); else map.once('load', start);
+  whenReady(map, start);
   return controller;
 }
 

@@ -6,8 +6,9 @@
 // const go = initGoTo(ctx);  go.start({ lon, lat, name }, { kind: 'mob' | 'spot' }); go.stop(); go.active
 // ctx: { map, getMyPosition, getMotion() -> { kn, hdg }, onFix(fn) -> off, holdGPS(tag), releaseGPS(tag),
 //        holdWake(tag), releaseWake(tag), onStop?(target) }
+import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, bearingDeg } from './geo.js';
-import { beep, boatOnTop } from './beep.js';
+import { beep } from './beep.js';
 
 export const ARRIVE_NM = 0.1;
 const R_NM = 3440.065;
@@ -72,9 +73,8 @@ export function initGoTo(ctx) {
     }
   }
   function draw(pos) {
-    if (!map.isStyleLoaded() && !map.getSource(SRC)) { map.once('idle', () => draw(pos)); return; }
+    if (!isReady(map)) { whenReady(map, () => draw(pos)); return; }
     ensureLayers();
-    boatOnTop(map);
     const f = [];
     if (target) {
       f.push({ type: 'Feature', properties: { kind }, geometry: { type: 'Point', coordinates: [target.lon, target.lat] } });

@@ -61,7 +61,7 @@ reading 29 h ago" so it doesn't look like it disagrees with the top label.
 ## Water temp legend
 
 The water temperature legend, the 7-day date chips, Single pass / Cloud-free and the color range (Adjust colors) sit
-in a fold right under **Sea surface temperature** in Layers. The fold is open by default. Tap its header to hide it;
+in the **Colors and dates** fold, right under the satellite picture that is on in Layers. The fold is closed by default. Tap its header to hide it;
 the app remembers that on the device (`hotspot.layers.satfold.v1`). `js/panel.js` supports this with `item.attach`: a live
 element kept under its row through every redraw.
 

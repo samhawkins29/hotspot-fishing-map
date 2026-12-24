@@ -1,5 +1,4 @@
-// Loud short beeps (WebAudio) and a buzz (Vibration API) for the arrival, man overboard and anchor alarms,
-// plus boatOnTop() so the on-the-water marks never hide your own boat.
+// Loud short beeps (WebAudio) and a buzz (Vibration API) for the arrival, man overboard and anchor alarms.
 // Browsers only allow sound after a tap, so the first tap on the page unlocks it.
 let ctx = null;
 function audio() {
@@ -27,9 +26,4 @@ export function beep({ n = 3, hz = 1760, ms = 180, gap = 120 } = {}) {
     g.gain.setValueAtTime(0.5, e - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, e);
     o.connect(g).connect(a.destination); o.start(s); o.stop(e + 0.01);
   }
-}
-
-/** Keep your own boat (blue dot and arrow) drawn above marks the on-the-water tools add. */
-export function boatOnTop(map) {
-  for (const id of ['me-acc', 'me-dot', 'me-arrow']) if (map.getLayer(id)) map.moveLayer(id);
 }
