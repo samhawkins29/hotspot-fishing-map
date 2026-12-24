@@ -6,8 +6,8 @@ GPX file carry that line.
 
 | Tool | Where | Works offline? |
 |---|---|---|
-| Today card | Tools > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
-| My spots | **Tools > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
+| Today card | Plan > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| My spots | **Me > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
 | Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
 | Anchor alarm | Tools > Anchor alarm | Yes |

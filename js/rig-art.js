@@ -1,4 +1,4 @@
-// Rig drawings you can tap (trip prep rundowns and Tools > Guides).
+// Rig drawings you can tap (trip prep rundowns and Plan > Guides).
 //
 // rigArtHTML(rig, opts) draws one rig as a clean SVG, top (rod end) to bottom, with each part's name and size beside
 // it. Every part and every knot or crimp is a tap target: tap it and a card under the drawing says what it is, why
@@ -650,7 +650,7 @@ function tieHTML(f, onCable, onTitanium) {
     <p class="ra-src">Drawings from the Rig Book. Sources: ${src}</p></details>`;
 }
 
-/** One knot guide on its own (Tools > Rigs lists them all). */
+/** One knot guide on its own (Plan > Rigs lists them all). */
 export function knotGuideHTML(knot) { return tieHTML({ knot }); }
 
 function srcLinks(ids, extraUrl) {

@@ -105,6 +105,17 @@ body.tap-beside #info-sheet {
 }
 .tools-menu[hidden] { display: none; }
 .tm-group { display: flex; flex-direction: column; gap: 6px; }
+/* title row with an X, the same on every rail menu */
+.tm-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 0 6px; }
+.tm-title h2 { margin: 0; font-size: 1.25rem; }
+/* Plan and Pin: rows two by two, so the whole menu fits on the tablet without scrolling */
+.tools-menu.tm-wide { width: min(38em, calc(100% - var(--rail-w) - 16px)); }
+.tm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tm-grid .tm-item { gap: 10px; padding: 6px 10px; height: 100%; }
+.tm-lead { border-color: var(--accent); }
+.tm-title .close-btn { width: var(--touch-sm); height: var(--touch-sm); min-width: 0; min-height: 0; }
+/* the map scale starts right of the bar, not under it */
+.maplibregl-ctrl-bottom-left { left: var(--rail-w); }
 #measure-slot, #maps-extra { display: contents; }
 .tm-gpx { display: flex; flex-direction: column; gap: 4px; }
 .tm-gpx .gpx-status:empty { display: none; }

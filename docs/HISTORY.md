@@ -49,7 +49,7 @@ The full timeline of every change (when, what, why) is in [CHANGELOG.md](../CHAN
 - Summer not tested with real summer satellite data.
 - Single-pass SST (ACSPO) dataset is gone since the S-NPP retirement; Latest (GOES) and the blend still work.
 - AWOIS wreck names and history not obtained.
-- Inshore: tides are shown (Tools > Tides and solunar) but don't change the inshore score; Big Bend depths coarse. Narrow channels and charted rivers were added in the water outline PR;
+- Inshore: tides are shown (Plan > Tides and solunar) but don't change the inshore score; Big Bend depths coarse. Narrow channels and charted rivers were added in the water outline PR;
   creeks the NOAA charts don't draw are still missing.
 - Roads and towns layer: only numbered state, US and interstate roads (no county or city streets); GNIS communities have no
   population, so all show from zoom 11 and collisions decide which appear. Rebuild `data/land.json` once or twice a year.

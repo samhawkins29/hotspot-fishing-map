@@ -1,4 +1,4 @@
-# Long trips (Tools > Long trip)
+# Long trips (Plan > Long trip)
 
 Fuel to plan for, gear, weather, permits and entry papers for the Dry Tortugas, the Bahamas (Bimini, West End) and other long
 runs. Code: `js/longtrip.js` (page and card), `js/longtrip-engine.js` (fuel). Words, sources and boat tests: `data/long-trip.json`.

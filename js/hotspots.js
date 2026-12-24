@@ -504,7 +504,7 @@ export async function initHotspots(map, opts = {}) {
       const sp = C.byId[id], reg = regionOf(C, lon, lat);
       return sp && reg >= 0 ? sp.peak[reg] : 1;
     },
-    /** Score fish over all of Florida without changing the map (Tools > Best ramp). Returns { score, ids } or null. */
+    /** Score fish over all of Florida without changing the map (Plan > Best ramp). Returns { score, ids } or null. */
     async scoreOnly(ids, month = state.month) {
       const ok = ids.filter((id) => C.byId[id] && !C.byId[id].infoOnly);
       if (!ok.length) return null;

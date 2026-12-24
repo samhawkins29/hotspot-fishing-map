@@ -17,6 +17,7 @@ const H = 3600e3, iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z';
 // ---- made-up site ----
 const G = { north: 31.5, south: 23.5, west: -88.5, east: -78.5, width: 101, height: 81, step: 0.1 };
 let site = null, mode = 'good', stuck = null;
+const asked = []; // every file the app asks for, in order
 /** Publish an update built `built` ms ago whose picture is `age` hours old and reads `f` °F everywhere. */
 function publish({ built, ageH, f }) {
   const at = Date.now() - built, time = iso(Date.now() - ageH * H);
@@ -34,6 +35,7 @@ function publish({ built, ageH, f }) {
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(1) || 'index.html';
+  asked.push(p);
   try {
     if (p.startsWith('data/sat/')) {
       const name = p.slice(9), s = stuck?.test(name) ? null : site;
@@ -142,7 +144,7 @@ ok(oneLine, 'phone: label and button share one line');
 if (SHOTS) { const c = await open({ width: 800, height: 1280 }); await until(c.page, /8 h old/, 30000); await shot(c.page, 'portrait'); await c.ctx.close(); }
 
 // 5. Reopen on weak signal: a new list arrives but only the old picture is on the device. Keep its old age.
-await wait(4000); // saved for offline
+for (let i = 0; i < 80 && await temp(b.page) !== 66; i++) await wait(250); // saved for offline (takes 4 to 7 s)
 publish({ built: 60000, ageH: 1, f: 77 });
 stuck = /sst_latest/;
 await b.page.reload();
@@ -151,6 +153,20 @@ ok(/SST 8 h/.test(s5), `a leftover picture is not passed off as the new one (lab
 stuck = null;
 ok(/SST 1 h/.test(await until(b.page, /SST 1 h/, 40000)) && await temp(b.page) === 77, 'and it is replaced once signal allows');
 await b.ctx.close();
+
+// 5b. Offline pack: today's satellite files are saved before the hundreds of shaded relief pictures, so a quick look
+// at the dock is enough. Water color is a file nothing on screen asks for here, only the offline pack.
+publish({ built: 1 * H, ageH: 3, f: 70 });
+const man = JSON.parse(site.files['manifest.json']);
+man.products.chl_latest = { items: [{ ...man.products.sst_latest.items[0], file: 'chl_latest.bin', age: 'chl_latest_age.bin' }] };
+Object.assign(site.files, { 'manifest.json': JSON.stringify(man), 'chl_latest.bin': site.files['sst_latest.bin'], 'chl_latest_age.bin': site.files['sst_latest_age.bin'] });
+asked.length = 0;
+const p5 = await open();
+const isRelief = (f) => /^data\/relief\/.*\.webp$/.test(f);
+for (let t = 0; t < 60 && !asked.some(isRelief); t++) await wait(500);
+const sat5 = asked.indexOf('data/sat/chl_latest_age.bin'), relief5 = asked.findIndex(isRelief);
+ok(sat5 >= 0 && relief5 > sat5, `newest satellite files are saved before the relief pictures (asked for as no. ${sat5} and ${relief5})`);
+await p5.ctx.close();
 }
 
 if (PART !== 'label') {

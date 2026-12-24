@@ -1,4 +1,4 @@
-// My spots (Tools > My spots): save a place by name, type in coordinates, edit, delete, save as GPX.
+// My spots (Me > My spots): save a place by name, type in coordinates, edit, delete, save as GPX.
 // Spots live in the same on-device list as waypoints loaded from a GPX file (js/gpx.js), so there is one list.
 // Works offline. Nothing is uploaded.
 //

@@ -1,4 +1,4 @@
-// Offline: Tools > Download this area, the background "offline pack", and the Offline badge.
+// Offline: Plan > Download this area, the background "offline pack", and the Offline badge.
 //
 // initOffline({ map, getManifest, beforeOpen }) -> { open(), close(), toggle(), warm(), isOpen() }
 //   getManifest() -> data/sat/manifest.json (from the satellite layer) or null
@@ -139,15 +139,30 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
   navigator.storage?.persist?.().catch(() => {});
 
   // ---------- offline pack ----------
+  const fetchOK = async (u) => { try { const r = await fetch(u); if (r.ok) await r.arrayBuffer(); return r.ok; } catch { return false; } };
+  // Newest satellite files: again only when the data job has made new ones. They change every few hours and the rest
+  // of the pack hardly ever does, so they go first: someone may open the app at the dock and lose signal a minute later.
+  let satSaving = Promise.resolve({ tried: 0, ok: 0 });
+  function saveSat(force) {
+    satSaving = satSaving.then(async () => {
+      const manifest = getManifest();
+      if (!manifest || (!force && loadWarm().generated === manifest.generated)) return { tried: 0, ok: 0 };
+      const files = [...satFiles(manifest, { latestOnly: true }), ...PACK_SAT_FIXED];
+      let ok = 0;
+      await poolRun(files, async (f) => { if (await fetchOK(SAT_BASE + f)) ok++; }, { parallel: 3 });
+      saveWarm({ ...loadWarm(), ...(ok === files.length && { generated: manifest.generated }), at: Date.now() });
+      return { tried: files.length, ok };
+    });
+    return satSaving;
+  }
   let warming = null, warmAgain = false;
   async function warm({ force = false } = {}) {
-    if (warming) { warmAgain = true; return warming; } // e.g. the satellite list arrived mid-way: run once more after
+    // e.g. the satellite list arrived mid-way: save those files now (the pack waits for them), and run once more after
+    if (warming) { saveSat(force); warmAgain = true; return warming; }
     if (!hasCaches() || !online() || !navigator.serviceWorker?.controller) return null;
     warming = (async () => {
-      const state = loadWarm();
-      const manifest = getManifest();
+      const sat = await saveSat(force);
       const missing = async (u) => !(await caches.match(abs(u), { ignoreSearch: true }).catch(() => null));
-      const fetchOK = async (u) => { try { const r = await fetch(u); if (r.ok) await r.arrayBuffer(); return r.ok; } catch { return false; } };
       // index files tell us which guides and inshore tiles exist
       const list = [...PACK_STATIC];
       const idx = async (u, f) => { try { const r = await fetch(u); if (r.ok) list.push(...f(await r.json())); } catch { /* next time */ } };
@@ -157,16 +172,11 @@ export function initOffline({ map, getManifest = () => null, beforeOpen = () => 
       await idx('data/relief/index.json', (j) => [...(j.files || []).filter((f) => !f.startsWith('14_')), j.survey.file].map((f) => `data/relief/${f}`));
       const todo = [];
       for (const u of new Set(list)) if (force || await missing(u)) todo.push(u);
-      // newest satellite files: again only when the data job has made new ones
-      if (manifest && (force || state.generated !== manifest.generated)) {
-        for (const f of [...satFiles(manifest, { latestOnly: true }), ...PACK_SAT_FIXED]) todo.push(SAT_BASE + f);
-      }
       let ok = 0;
-      await poolRun(todo, async (u) => { if (await fetchOK(u)) ok++; }, { parallel: 3 });
-      if (manifest && ok === todo.length) saveWarm({ ...state, generated: manifest.generated, at: Date.now() });
-      else if (manifest) saveWarm({ ...state, at: Date.now() });
-      await pruneSat(manifest);
-      return { tried: todo.length, ok };
+      await poolRun(todo, async (u) => { await satSaving; if (await fetchOK(u)) ok++; }, { parallel: 3 });
+      await satSaving;
+      await pruneSat(getManifest());
+      return { tried: sat.tried + todo.length, ok: sat.ok + ok };
     })().finally(() => {
       warming = null;
       render();
