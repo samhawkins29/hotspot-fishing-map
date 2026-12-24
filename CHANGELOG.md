@@ -11,7 +11,7 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Fishing piers, all of them
+### pending merge — Fishing piers, all of them ([#127](https://github.com/samhawkins29/hotspot-fishing-map/pull/127))
 
 - **What:** new **Plan > Fishing piers**, for a day without the boat: all 640 public piers, jetties and fishing bridges on the state's list, nearest first, or search by pier, town or county. A pier card says if it is **really open** (the big ones were checked on Dec 24 and link the page; the rest say Not checked), what it costs, hours, if you need your own license, tides, and directions. **What anglers catch there this month** comes from 52,422 anglers NOAA interviewed on Florida piers, jetties and bridges: tap a fish for how to catch it, its rigs and its rules. Below that: how to fish a pier, what to bring, the shark permit, and how to free a hooked pelican. Piers are also a map layer (Layers > Fishing piers, off at first) and in Search. Works offline. New `js/piers.js`, `css/piers.css`, `data/piers.json`, `tools/piers/`, `dev/piers-check.mjs`, [docs/PIERS.md](docs/PIERS.md). SW v107-piers-1.
 - **Why:** Samuel sent a pier fishing video and asked for a pier section with all Florida piers. The state's list calls every pier open, even ones hurricanes destroyed, so the app checks for itself and says when it hasn't.
