@@ -6,7 +6,8 @@
 // const fp = initFloatPlan({ map, getMyPosition, getRoute, getTrip });
 //   getMyPosition() -> { lon, lat } | null
 //   getRoute() -> route plan ({ points:[{lon,lat,name}], totalNm, stops, runIn }) when the trolling route is on, else null
-//   getTrip() -> trip prep plan from localStorage 'hotspot.tripprep.v1' ({ date, regionName, fishNames, kind }) or null
+//   getTrip() -> trip prep plan from localStorage 'hotspot.tripprep.v1' ({ date, regionName, fishNames, kind, day }) or null;
+//     day (js/dayplan.js) = { text, leaveAt, backAt, fromName, fish } fills the times, where and the hour by hour plan
 //   fp.open(), fp.close(), fp.toggle()
 //
 // Boat, crew and contact are remembered on this device; the trip part (times, where) is kept until its
@@ -67,7 +68,7 @@ export function buildMessage(p, { now = new Date(), position = null, back = fals
   L.push('');
   L.push(`LEAVING: ${leave ? niceTime(leave) : '(time not set)'}${p.from ? ` from ${p.from}` : ''}`);
   L.push(`BACK BY: ${ret ? niceTime(ret) : '(time not set)'}${p.from ? ` at ${p.from}` : ''}`);
-  if (p.where) { L.push(''); L.push('WHERE WE ARE GOING:'); L.push(p.where.trim()); }
+  if (p.where) { L.push(''); L.push(p.fromDay ? 'OUR PLAN FOR THE DAY:' : 'WHERE WE ARE GOING:'); L.push(p.where.trim()); }
   if (p.target) L.push(`Fishing for: ${p.target}`);
   L.push('');
   L.push(`PEOPLE ABOARD (${aboard.length || '?'}):`);
@@ -116,7 +117,7 @@ function loadPlan() {
   // the trip part (times, where) is kept until its day has passed, so you can fill it in the night before
   const today = toLocalInput(new Date()).slice(0, 10);
   const back = String(p.back || p.leave || '').slice(0, 10);
-  if (!back || back < today) Object.assign(p, tripDefaults(), { sentAt: null, backAt: null, target: '' });
+  if (!back || back < today) Object.assign(p, tripDefaults(), { sentAt: null, backAt: null, target: '', dayStamp: '', fromDay: false });
   return p;
 }
 function readTrip(getTrip) {
@@ -139,7 +140,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
   function field([k, label, ph, type = 'text']) {
     const big = k === 'where' || k === 'crew';
     const input = big
-      ? `<textarea data-k="${k}" rows="${k === 'where' ? 4 : 2}" placeholder="${esc(ph)}">${esc(p[k] || '')}</textarea>`
+      ? `<textarea data-k="${k}" rows="${k === 'where' ? (p.fromDay ? 7 : 4) : 2}" placeholder="${esc(ph)}">${esc(p[k] || '')}</textarea>`
       : `<input data-k="${k}" type="${type}" value="${esc(p[k] || '')}" placeholder="${esc(ph)}"${type === 'email' ? ' autocomplete="email" inputmode="email"' : type === 'tel' ? ' inputmode="tel"' : ''}>`;
     return `<label class="cl-field">${esc(label)}${input}</label>`;
   }
@@ -147,8 +148,19 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const s = keys.map((k) => p[k]).filter(Boolean).join(' · ');
     return s ? esc(s.length > 70 ? `${s.slice(0, 69)}…` : s) : '<span class="fp-todo">Fill in once, the app remembers</span>';
   }
+  let changed = false; // the day plan moved on from what this message says
   function fillTrip() {
     const trip = readTrip(getTrip);
+    // A day planned in Trip prep fills this in, and later changes to it come through. Not once you typed over the plan or
+    // sent it: then the sheet says the day changed and you choose.
+    const day = trip?.day?.text && trip.date >= toLocalInput(new Date()).slice(0, 10) ? trip.day : null;
+    const stamp = day ? [day.leaveAt, day.backAt, day.fromName, day.text].join('|') : '';
+    changed = false;
+    if (day && p.dayStamp !== stamp) {
+      if (!p.sentAt && (p.fromDay || !p.dayStamp)) {
+        Object.assign(p, { where: day.text, fromDay: true, leave: day.leaveAt, back: day.backAt, from: day.fromName, target: (day.fish || []).join(', '), dayStamp: stamp, tripDay: trip.date });
+      } else changed = true;
+    }
     if (trip?.fishNames?.length && !p.target) p.target = trip.fishNames.join(', ');
     // a trip planned for a later day (Trip prep): default to that morning, once
     const today = toLocalInput(new Date()).slice(0, 10);
@@ -180,11 +192,12 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
         <div class="cl-row">
           ${canShare ? '<button type="button" class="cl-small" data-act="share">Share another way</button>' : ''}
           <button type="button" class="cl-small" data-act="copy">Copy the text</button>
-          <button type="button" class="cl-small" data-act="preview" aria-expanded="false">Preview</button>
+          <button type="button" class="cl-small" data-act="preview" aria-expanded="${!!p.fromDay}">Preview</button>
         </div>
         ${haveTo ? '' : '<p id="fp-need" class="small muted">Add their email or mobile number above, or use Share.</p>'}
         ${typeof navigator !== 'undefined' && navigator.onLine === false ? '<p class="small fp-offline" role="note">You\'re offline. Sending needs signal: your email or text app keeps the message and sends it when you get signal. Send it at the dock if you can.</p>' : ''}
-        <pre class="fp-preview" hidden></pre>
+        ${p.fromDay ? '<p class="fp-spots">This message has your fishing spots in it. Read it before you send it, and take out anything you want to keep to yourself.</p>' : ''}
+        <pre class="fp-preview"${p.fromDay ? '' : ' hidden'}>${p.fromDay ? esc(msg().body) : ''}</pre>
         ${note ? `<p class="fp-note" role="status">${esc(note)}</p>` : ''}`;
   }
 
@@ -195,14 +208,15 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
       <h2>Float plan</h2>
       <help-note class="small muted">Tell someone ashore where you're going and when you'll be back. If you're late, they know where the Coast Guard should look.</help-note>
 
+      ${changed ? `<p class="warn">Your day in Trip prep has changed since this was ${p.sentAt ? 'sent' : 'filled in'}. ${p.sentAt ? 'Fill it in again and send the new one, so they look in the right place.' : 'Fill it in again to use the new plan.'}</p><button type="button" class="wide-btn" data-act="fill">↻ Fill in from my day in Trip prep</button>` : ''}
       <h3 class="fp-h">Who gets it</h3>
       ${FIELDS.contact.map(field).join('')}
 
       <h3 class="fp-h">This trip</h3>
       <div class="fp-two">${field(['leave', 'Leaving', '', 'datetime-local'])}${field(['back', 'Back by', '', 'datetime-local'])}</div>
       ${field(['from', 'Leaving from (ramp, marina or inlet)', 'e.g. Mayport boat ramp'])}
-      ${field(['where', 'Where you\'re going', 'Area, spots, how far out'])}
-      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from the map${getRoute?.() ? ' and trolling route' : ''}</button>
+      ${field(['where', p.fromDay ? 'Your plan for the day' : 'Where you\'re going', 'Area, spots, how far out'])}
+      <button type="button" class="cl-small fp-fill" data-act="fill">↻ Fill in from ${readTrip(getTrip)?.day?.text ? 'my day in Trip prep' : `the map${getRoute?.() ? ' and trolling route' : ''}`}</button>
       ${field(['target', 'Fishing for (optional)', 'e.g. wahoo, blackfin tuna'])}
 
       <details class="fp-more"${p.boatName ? '' : ' open'}><summary><strong>Boat</strong><small>${summary(['boatName', 'boatDesc', 'boatReg'])}</small></summary>
@@ -226,7 +240,7 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
 
   async function act(a, btn) {
     note = '';
-    if (a === 'fill') { p.where = ''; p.target = p.target || ''; p.from = ''; fillTrip(); save(); render(); return; }
+    if (a === 'fill') { p.where = ''; p.target = p.target || ''; p.from = ''; p.dayStamp = ''; p.fromDay = false; p.sentAt = null; fillTrip(); save(); render(); return; }
     if (a === 'preview') {
       const pre = sheet.querySelector('.fp-preview');
       pre.textContent = msg().body;
@@ -260,7 +274,11 @@ export function initFloatPlan({ map, getMyPosition, getRoute, getTrip } = {}) {
     const k = e.target.dataset?.k;
     if (!k) return;
     p[k] = e.target.value;
+    if (k === 'where') p.fromDay = false; // yours now: a change to the day plan won't write over it
     save();
+    // the message on screen is always the one that would be sent
+    const pre = sheet.querySelector('.fp-preview');
+    if (pre && !pre.hidden) pre.textContent = msg().body;
     if (k === 'toEmail' || k === 'toPhone' || k === 'toName') renderSend();
   });
 

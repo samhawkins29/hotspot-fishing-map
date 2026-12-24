@@ -1,0 +1,57 @@
+# Day planner (Plan > Trip prep, steps 1 to 4)
+
+Why: Samuel (Dec 24, 2026) asked for "a timetable": wahoo first, then work back toward the dock for snapper, grouper, beeliners,
+triggerfish or cobia, what to do when it's slow, a range check, and all of it sent with the float plan.
+
+| Step | What you do |
+|---|---|
+| 1 Fish | Day, inlet you leave from, ramp (optional), up to 4 fish or **Pick good fish for me**. Saved days are here |
+| 2 Spots | One spot per fish with why it was picked, other good spots, **Pick on the map**, or a trolling line |
+| 3 My day | Forecast and call for that date, times, order, best hours, "If it's slow", miles against the boat's range, then float plan, checklist, save, clear |
+| 4 Gear | The tackle rundown ([TRIP-PREP.md](TRIP-PREP.md)) |
+
+Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (steps 2 and 3), `js/tripprep.js` (steps 1 and 4, saved days), `js/boat.js` (cruising
+speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `data/slow-bite.json`. Check: `node dev/dayplan-check.mjs`. Works offline.
+
+## How it decides
+
+- **Spots** use the map's own scores and closed areas for that month. Within `CLOSE` points of the best score, the shorter run wins (`js/close-calls.js`).
+  The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+- **Order**: a minute in a fish's best hours counts for one, a minute of running counts against one. Orders within 15 minutes of the best are
+  a tie, and then the farthest spot goes first. The 15 minutes is our choice, about as fine as these times are. Working back in from the
+  farthest spot is how a Louisiana captain does it (FishingBooker, graded C). You can move any stop.
+- **Hours**: leave at sunrise and back by 3 PM until you change them. Fishing time is split evenly, because no source says how long to give each fish.
+- **Times need your cruising speed**, asked once. Without it you get the order and miles, never made-up times.
+- **Miles** are rough distances by water on the depth grid, plus trolling at the top speed in our sourced trolling notes. Where no speed is
+  sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
+- **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the worst one makes the call. A stop with no forecast can't be a Go.
+  NOAA's model days show wind and seas but no call.
+- **Closed fish**: today's rules for today, the closed-season calendar for other dates. **Pick good fish for me** leaves out anything closed or unclear,
+  swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
+
+## Range check (off until you turn it on)
+
+You type the **full-tank** range. The app plans on two thirds of it, so the reserve is taken off once, in `js/boat.js` and nowhere else. Source: the
+Coast Guard Auxiliary one-third rule as given by the Pennsylvania Fish and Boat Commission. It compares the whole day (dock to spots, between them, trolling, home), says if it
+fits and which stop to drop. While it is on, **Fish to target now** leaves out spots past half of the usable
+miles too (Top spots and Best ramp's own spots do not). It is a check, not a guarantee. On a long day ([LONG-TRIPS.md](LONG-TRIPS.md)) the extra miles for
+current and a slow run home are added first, through `setLongTrip()` and the `dayplan` event (see the top of `js/dayplan.js`).
+
+## data/slow-bite.json (hand-kept)
+
+`slow`: what to do when it's slow, per fish. `general`: the same for bottom and inshore fishing, shown only when a fish has no line of its own, and
+labeled general. `hours`: best hours as clock times, from the same sources as the fish guide's `when` lines ("late afternoon" is read as the last two hours of light).
+`moveMin`: minutes with no bite before the source moves; it must be in the line's own words. The same lines show on the fish card and in `docs/species/`.
+After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slow_bite.py`, `python3 -I tools/build_species_docs.py --cards`, then the check.
+
+## Gaps
+
+- Only 11 fish have their own slow-bite line, and 16 have best hours. Amberjack, sheepshead, blue marlin and most others say no good source yet.
+- Most slow-bite lines are magazine articles and captains (grade C), not tests.
+- Times leave out no-wake zones, waiting at the ramp and finding the spot. Range leaves out wind, current, sea state and load.
+- Best hours come from other days and places than yours. They have not been tested against catches.
+
+## Storage (this device only)
+
+`hotspot.tripprep.v1` (the trip; the day is its `day`), `hotspot.days.v1` (up to 20 saved days), `hotspot.boat.v1`. A planned day that has passed moves to
+saved days by itself. Opening an old day moves it to tomorrow and works out weather, tides and times again.

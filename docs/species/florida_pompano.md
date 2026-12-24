@@ -60,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Pompano jig, Two-hook surf (pompano) rig. Rods: Light spinning, Surf rod. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
+- Tip, Sep. SW: Pompano: 1/2-oz Doc's Goofy Jig with a teaser. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 
 ### Bait and lures
 

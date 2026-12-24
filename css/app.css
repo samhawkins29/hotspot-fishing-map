@@ -203,7 +203,8 @@ body.tap-beside #info-sheet {
 .vw-card:active { border-color: var(--accent); background: var(--accent-soft); }
 .vw-card.is-on { border-color: var(--accent); background: var(--row-sel, var(--accent-soft)); }
 .vw-on { font-size: .8rem; font-weight: 800; color: var(--accent); }
-.vw-why { font-size: .88rem; margin: 0; }
+.vw-shows { font-size: .92rem; }
+.vw-why { font-size: .85rem; margin: 0; color: var(--muted); }
 .vw-what { font-size: .8rem; color: var(--muted); }
 /* preset cards: the list of layers a view turns on shows only on the view that is on (keeps the cards short) */
 .vw-card[data-preset]:not(.is-on) .vw-what { display: none; }
@@ -310,7 +311,7 @@ help-note .hn-btn { display: none; }
   [data-notes="off"] .sheet :is(h2, h3, h4) + help-note + * { clear: right; } /* clear of the round X */
   [data-notes="off"] .vw-card:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }
   [data-notes="off"] .vw-card > b { flex: 1; }
-  [data-notes="off"] .vw-card > :is(.vw-on, .vw-what) { width: 100%; }
+  [data-notes="off"] .vw-card > :is(.vw-on, .vw-what, .vw-shows) { width: 100%; }
   [data-notes="off"] .vw-card > help-note { display: contents; }
   [data-notes="off"] .vw-card .hn-text { width: 100%; margin-top: 0; }
   [data-notes="off"] .tm-txt:has(help-note) { flex-direction: row; flex-wrap: wrap; align-items: center; }

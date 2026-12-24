@@ -10,7 +10,7 @@
 //      gpsOn(), getFreshPosition(ms, { gpsWasOn }) -> Promise<{lon, lat, acc} | null>, closeAll()
 import { isReady, whenReady } from './map-ready.js';
 import { distanceNM, circlePolygon, formatLatLon } from './geo.js';
-import { beep, boatOnTop } from './beep.js';
+import { beep } from './beep.js';
 
 export const FT_PER_NM = 6076.12;
 export const ANCHOR_DEFAULT_FT = 150;
@@ -68,7 +68,6 @@ export function initMOB(ctx, goTo) {
   function drawMarks() {
     if (!isReady(map)) { whenReady(map, drawMarks); return; }
     ensureLayers();
-    boatOnTop(map);
     const f = [];
     if (mobMark) f.push({ type: 'Feature', properties: { k: 'mob' }, geometry: { type: 'Point', coordinates: [mobMark.lon, mobMark.lat] } });
     if (anchor) {

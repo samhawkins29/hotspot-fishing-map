@@ -10,7 +10,7 @@ split in two, and every row now has one home. The question each button answers:
 |---|---|---|
 | Search | Where is it? | Fish, layers, plan and tools rows, views, places, reefs, my spots, coordinates |
 | Maps | What is under everything? | NOAA chart, Satellite, Today, Roads and towns |
-| Layers | What is drawn on top? | Fish, water, edges, bottom |
+| Layers | What is drawn on top? | Color the map; edges and currents; depth, reefs and waypoints; fish hot spots ([LAYERS.md](LAYERS.md)) |
 | Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
 | **Plan** | What do I do **before I go**? | Trip prep on top; *Where and when*: Today, Fish to target now, Tides and solunar, Best ramp; *Get ready*: Boat checklist, Float plan, Download this area, Long trip; *Learn*: Rigs, Guides |
 | **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
