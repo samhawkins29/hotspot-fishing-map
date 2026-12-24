@@ -11,14 +11,19 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 | Card | Where | What it is |
 |---|---|---|
-| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Long trip, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
+| Side sheets | beside the rail | Layers, Search, Views, Trip prep, Long trip, Rigs, Guides, Boat checklist, Float plan, Best ramp, Fish to target now, My spots, Tides and solunar, Download this area, Install the app |
 | Rules sheet | middle | Fishing rules reminder |
 | Fish on! | bottom | Catch log sheet |
+| Today, Anchor alarm | bottom middle | Marine forecast card; anchor alarm settings. Same rules as the rules sheet |
 | Tap card | bottom middle | What's at the spot you tapped (`#info-sheet`) |
 | Top spots | bottom left | Best spots list for the fish on the map (folds to its title line, X closes it to a chip) |
 | Route card | bottom right | Trolling route (folds to its one-line header) |
 
 The ramp banner (after Best ramp > Show on map, or a tap on a fish in Fish to target now) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open. On a phone or upright tablet, where the banner shares a column with Top spots, Top spots folds while the banner shows and opens again when you Clear it.
+
+The Today card that opens by itself once a day stays shut when something else is already open. While the Go To or man
+overboard bar is up, every sheet and side panel starts below it (`--goto-b`, set in js/goto.js), so the X and the top
+rows stay in reach. Check: `node dev/cards-rigs-check.mjs`.
 
 Menus (Maps, Tools, Me, Pin, Settings) already close when anything else is tapped. The measure box sits at the top and
 isn't part of these rules.
