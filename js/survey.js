@@ -115,7 +115,7 @@ export function surveyTerm(V, id, region, lon, lat, depth) {
   if (!near.length) return null;
   const { visits, rate, usual } = rateFrom(A, near, f);
   const good = goodRate(V, A, f), mark = (r) => 0.25 + 0.75 * Math.min(1, r / good);
-  return { s: TYPICAL_HABITAT * mark(rate) / mark(usual), trust: MAX_TRUST * visits / (visits + PRIOR_VISITS), onReef: Math.max(0, Math.min(1, 2 - 2 * Math.min(...near.map((x) => x.d)))) };
+  return { s: TYPICAL_HABITAT * mark(rate) / mark(usual), trust: MAX_TRUST * visits / (visits + PRIOR_VISITS), rate: Math.min(1, rate / good), onReef: Math.max(0, Math.min(1, 2 - 2 * Math.min(...near.map((x) => x.d)))) };
 }
 
 /** Mix the survey into a habitat score (0..1). `onStructure` (0..1) keeps open sand beside a good reef from being lifted. */

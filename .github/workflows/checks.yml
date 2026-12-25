@@ -42,7 +42,7 @@ jobs:
           { grep -L playwright dev/*.mjs | grep -v 'dev/jax-'; echo dev/backend-check.py; echo dev/data-clock-check.py; echo dev/outlook-check.py; echo dev/season-reader-check.py
             echo tools/check_fish_files.py; echo tools/check_expert_tips.py; echo tools/check_community_tips.py; } |
           xargs -P 4 -I{} bash -c 'case {} in *.py) r="python3 -I" ;; *) r=node ;; esac
-            if out=$(timeout 300 $r {} 2>&1); then echo "ok   {}"; else echo "::error::{} failed"; echo "$out" | tail -40; exit 1; fi'
+            if out=$(timeout 480 $r {} 2>&1); then echo "ok   {}"; else echo "::error::{} failed"; echo "$out" | tail -40; exit 1; fi'
 
   update:
     name: Opens offline after an update

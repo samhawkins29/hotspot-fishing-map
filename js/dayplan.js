@@ -12,13 +12,13 @@
 // stops in order), cruiseKn, date, el }, el being
 // the empty #tp-longtrip box under the range line. setLongTrip(fn) lets a long-trip module add miles: fn(detail) ->
 // { kind, addNm, why: [] } or null (js/boat.js check()).
+import { CLOSE } from './close-calls.js';
 import { termsLinks } from './fishrules.js';
 import { INLETS, pickedInlet, nearestInlet } from './inlets.js';
 import { loadBite } from './fishguide.js';
 import { placeName } from './ramps.js';
 import { distNM } from './ramps-engine.js';
 import { formatLatLon } from './geo.js';
-import { CLOSE } from './close-calls.js';
 import { initFishWater } from './fish-water.js';
 import { loadBoat, saveBoat, usableNm, check, BOAT_SOURCE } from './boat.js';
 import { tidesBetween } from './solunar.js';
@@ -215,8 +215,8 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
     if (!s.auto && s.score == null) return 'You picked this spot. It has no score: nothing we track points to this fish here this month.';
     const bits = [];
     if (s.auto) {
-      if (s.top && s.top.score > s.score && s.top.run - s.run < 1) bits.push(`It scores ${s.score} of 100, about as good as anything in reach.`);
-      else if (s.top && s.top.score > s.score) bits.push(`It scores ${s.score} of 100. The best in reach scores ${s.top.score}, too close to call, and this one saves ${nm(s.top.run - s.run)} of running each way.`);
+      // the reef under the pin can score a little under the water around it, and an older saved day may hold another pick
+      if (s.top && s.top.score > s.score) bits.push(`It scores ${s.score} of 100. The best in reach scores ${s.top.score}${s.top.score - s.score <= CLOSE ? `, about equal${s.top.run - s.run >= 1 ? `, and this one saves ${nm(s.top.run - s.run)} of running each way` : ''}` : ''}.`);
       else bits.push(`It has the best score in reach: ${s.score} of 100${s.top ? '. Any spot as good is a longer run' : ''}.`);
     } else bits.push(`You picked this spot. It scores ${s.score} of 100${s.top && s.top.score > s.score ? `; the best in reach scores ${s.top.score}` : ''}.`);
     if (s.season != null) bits.push(s.season >= 0.75 ? 'Peak month here.' : s.season >= 0.4 ? 'Some around this month.' : 'Few around this month.');
@@ -289,7 +289,7 @@ export function initDayPlan({ map, hotspots, getTrip, change, redraw, data, isOp
       ? `<button type="button" class="tp-btn" data-dp-line="${esc(id)}">Use the trolling line on the map (${nm(line.totalNm)})</button>`
       : drawLine ? `<button type="button" class="tp-btn" data-dp-draw="${esc(id)}">Draw a trolling line here</button>` : '';
     return `<p><b>Why here:</b> ${esc(whyHTML(id, s))}</p>
-      <help-note class="small muted">When spots score within ${CLOSE} points of each other, you get the shorter run. The score is how well the water suits the fish, not a promise of a bite. Spots use the season on your date and the newest satellite water on this device, so look again the day before.</help-note>
+      <help-note class="small muted">You get the best score in reach. Spots within ${CLOSE} points are about equal, so there the shorter run goes first. The score is how well the water suits the fish, not a promise of a bite. Spots use the season on your date and the newest satellite water on this device, so look again the day before.</help-note>
       ${seeMore(`spot-${id}`, 'Change this stop', `${moves}
       <div class="tp-actions">${pickBtn(id)}${lineBtn}</div>
       ${others.length ? `<p><b>Other good spots</b></p>${others.map(({ o, n }) => `<button type="button" class="dp-alt" data-dp-spot="${esc(id)}" data-n="${n}"${n === 0 ? ' data-auto="1"' : ''}><b>${esc(o.name || placeOf(o))}</b><small>${esc([o.name ? placeOf(o) : '', `${nm(o.run)} from the dock`, o.depth > 0 ? `${Math.round(o.depth)} ft` : '', `score ${o.score}`].filter(Boolean).join(' · '))}</small></button>`).join('')}` : ''}`, ' more-sub')}`;

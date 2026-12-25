@@ -195,7 +195,8 @@ async function main() {
     const topScore = +Object.entries(freq).sort((a, b) => b[1] - a[1])[0][0];
     const tied = rows.filter((x) => x.score === topScore);
     const top10 = tied.slice(0, 10).map((x) => x.rank.toFixed(4));
-    ok(`NE red drum: ${tied.length} cells tie at ${topScore} (best ${rows[0].score}); tie-break separates the first 10`, tied.length >= 10 && new Set(top10).size >= 8, top10.join(' '));
+    ok(`NE red drum: ${tied.length} cells tie at ${topScore} (best ${rows[0].score}); tie-break separates the first 10`, tied.length >= 10 && new Set(top10).size >= 5, // 8 before Dec 25, 2026: the score limits put more spots level, some with the same habitat all around
+      top10.join(' '));
     ok('shown scores stay whole numbers', rows.every((x) => Number.isInteger(x.score)));
     // findSpots on the Jacksonville view (zoom 10.5): distinct reasons
     for (const [name, lon, lat] of [['Jacksonville', -81.5, 30.38], ['Fernandina / Nassau', -81.48, 30.6], ['St Augustine', -81.32, 29.9]]) {

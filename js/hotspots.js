@@ -24,6 +24,7 @@ import { fishCardHTML, loadTackle } from './fishcard.js';
 import { moreHTML } from './more.js';
 import { bottomBite } from './bottomtemp.js';
 import { HEAT_STOPS } from './map-theme.js';
+import { TOP_SCORE } from './score-scale.js';
 
 const LAYER_ID = 'hotspots';
 const REEF_MIN_VISITS = 3, REEF_FISH = 5, REEF_BAIT = 'tomtate'; // "This reef" card: visits before counts mean much, fish listed
@@ -80,8 +81,8 @@ export async function initHotspots(map, opts = {}) {
     fetch(base + 'food-web.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // points spread over mapped reef and hard bottom: optional
     fetch(base + 'reef-fill.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    // how good the source behind each rule value is: optional, without it every value counts in full
-    fetch(base + 'source-grades.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    // how good the source behind each rule value is: without it nothing counts as well sourced, so no score passes 74
+    readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null),
     loadGuide(base), // what to look for by month (cards only, never the score)
     // bays, rivers and beaches: optional, without them the half-mile grid scores that water too
     fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -138,7 +139,7 @@ export async function initHotspots(map, opts = {}) {
   // Reefs, wrecks and hard bottom that score well get a heat-colored ring, because a
   // reef fish hot spot is often a single structure, too small to see in the heat map.
   const STRUCT_ID = 'hotspot-structs';
-  const heatExpr = ['interpolate', ['linear'], ['get', 's'], ...HEAT_STOPS.flatMap(([t, c]) => [C.minScore + t * (100 - C.minScore), c])];
+  const heatExpr = ['interpolate', ['linear'], ['get', 's'], ...HEAT_STOPS.flatMap(([t, c]) => [C.minScore + t * (TOP_SCORE - C.minScore), c])];
   // Display only: the reef fish score is on the grid; the ring marks the reefs that earn it.
   // r.ring[k] (from the worker) = the cell score when structure k is a candidate for the fish that
   // scores best there, else 0, so no-take reefs and wrong-type structures never get a ring.
@@ -175,7 +176,7 @@ export async function initHotspots(map, opts = {}) {
     const color = (i) => {
       const s = score[i];
       if (!s) return 0;
-      const t = Math.max(0, Math.min(1, (Math.min(100, s) - C.minScore) / (100 - C.minScore)));
+      const t = Math.max(0, Math.min(1, (s - C.minScore) / (TOP_SCORE - C.minScore)));
       const c0 = lut[Math.round(t * 255)];
       const c = ((c0 & 0x00ffffff) | (Math.round(140 + 115 * t) << 24)) >>> 0;
       const lvl = conf[i];

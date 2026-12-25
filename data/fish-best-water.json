@@ -113,8 +113,6 @@
 "KEYS":{"best":"near","near":[471,4250],"off":[31,3438],"not_in":[11]},
 "SW":{"best":"near","near":[511,4018],"off":[21,3269]},
 "PAN":{"best":"near","near":[29,3004],"off":[1,2151],"not_in":[1,12]}}},
-"tarpon":{"areas":{"ECF":{"best":"near","near":[36,1169],"off":[4,3193]},
-"SW":{"best":"near","near":[90,4018],"off":[4,3269]}}},
 "bonefish":{"areas":{"SE":{"best":"near","near":[21,5563],"off":[2,4792],"not_in":[1]},
 "KEYS":{"best":"near","near":[149,4250],"off":[4,3438]}}},
 "florida_pompano":{"areas":{"ECF":{"best":"near","near":[16,1169],"off":[5,3193],"not_in":[11,12]},

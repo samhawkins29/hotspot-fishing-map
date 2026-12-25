@@ -1,11 +1,12 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
-import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, buildStructIndex, evalCell, scoreCeiling, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
 import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
 import { pickClose, CLOSE } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
+import { isOld } from './score-scale.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { createInshoreModel } from './inshore-model.js';
 
@@ -18,7 +19,7 @@ let CA = null, areaCell = null; // federal closed areas (js/closed-areas.js); In
 let areaStruct = null; // closed area holding each structure point, -1 = none
 let dSteep = null, dBreak = null; // nm to the nearest steep-bottom / shelf-break cell (slope factor)
 let lonCol = null, latRow = null;
-const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
+const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, sstOld: false, sarg: null, sargDate: '', chlBack: null, chlTime: 0 };
 // nearest temperature break that crosses the shelf-edge ledge: distance (nm), strength, °F change
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
@@ -222,6 +223,7 @@ function setInputs(msg) {
     inputs[k] = g ? { g, map: mapGrid(g) } : null;
   }
   inputs.chlAgeDays = msg.chlAgeDays || 0;
+  inputs.sstOld = !!msg.sst && isOld(msg.sstDate);
   // cloud gaps in today's chlorophyll: newest older daily per spot (lag = hours before today's image)
   const cb = msg.chlBack;
   inputs.chlBack = inputs.chl && cb?.data && cb.lag?.length === cb.data.length
@@ -329,7 +331,7 @@ function envAt(i, x, y, env) {
   env.dSteep = dSteep ? dSteep[i] : NaN; env.dBreak = dBreak ? dBreak[i] : NaN;
   env.sstF = NaN; env.front = NaN; env.chl = NaN; env.edge = NaN; env.sarg = NaN; env.sargDate = inputs.sargDate;
   // an image is loaded, so a missing reading here is a cloud gap (engine: neutral, not dropped)
-  env.hasSst = !!inputs.sst; env.hasChl = !!inputs.chl;
+  env.sstOld = inputs.sstOld; env.hasSst = !!inputs.sst; env.hasChl = !!inputs.chl;
   env.sstBackF = hist.backMap && (j0 = hist.backMap[i]) >= 0 ? hist.back.data[j0] : NaN;
   env.dLB = ledgeD ? ledgeD[i] : Infinity; env.sLB = ledgeS ? ledgeS[i] : 0; env.dTLB = ledgeT ? ledgeT[i] : 0;
   let j;
@@ -416,7 +418,7 @@ function score(msg) {
 
 // Top spots: move each listed spot onto the reef or wreck that earns its score, when the best
 // fish there scores on structure and the reef is close (within about one cell).
-const SNAP_NM = 0.6;
+const SNAP_NM = 0.6, SNAP_SLACK = 3; // nm, and how many points the reef may score under the cell it lifts
 /** Can the pin for cell i go on the reef or wreck behind its score (r from evalCell)? The reef can sit just over the line in the
  *  next cell, and its card shows that cell's score. -> { b, score } with the reef's own score, or null: leave the pin where the
  *  score is, because the reef is closed to this fish, in inshore water (its own score), or more than 3 points worse. */
@@ -430,7 +432,7 @@ function onReef(sp, r, i, month) {
   if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height || !(depthCell[j] > 0) || regionCell[j] < 0) return null;
   if (areaCell[j] >= 0 && areaCloses(CA, areaCell[j], sp.id, month)) return null;
   const own = evalCell(C, sp, envAt(j, x, y, {}), month, structIdx(sp, month), S);
-  return own && own.score >= C.minScore && own.score >= r.score - CLOSE ? { b, score: Math.min(100, own.score) } : null;
+  return own && own.score >= C.minScore && own.score >= r.score - SNAP_SLACK ? { b, score: Math.min(100, own.score) } : null;
 }
 function snap(msg) {
   const out = (msg.points || []).map((p) => {
@@ -514,7 +516,7 @@ function runField(msg) {
 }
 
 // Fish to target now (js/fishrank.js): the best trip for each fish from one inlet, using the same scores
-// and closed areas as the map: the shortest run to a spot within 3 points of the best in reach
+// and closed areas as the map: the shortest run to a spot about equal to the best in reach
 // (js/close-calls.js). Only fish that make the map's cut (minScore) come back.
 // limitNm: farthest run to consider (the boat's range check, js/boat.js), Infinity when it is off.
 function rank(msg) {
@@ -524,6 +526,7 @@ function rank(msg) {
     sp, p: runParams(sp.group), idx: structIdx(sp, msg.month),
     closed: CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [],
     near: new Map(), // whole score -> the closest cell with it
+    best: 0, // highest score so far
   }));
   for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
     const i = y * GRID.width + x, d = D[i];
@@ -532,12 +535,15 @@ function rank(msg) {
     const k = areaCell[i];
     for (const s of sps) {
       if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
-      if (s.near.get(100)?.run <= d) continue; // a perfect spot is already closer
+      // only the best score and those about equal to it matter: skip water that can't be one, or can't beat a closer spot (inshore water has its own scoring)
+      const most = inshore?.covers(s.sp.id, i) ? 100 : scoreCeiling(C, s.sp, env, msg.month);
+      if (most < s.best - CLOSE || (most <= s.best && s.near.get(s.best)?.run <= d)) continue;
       const r = cellScore(s.sp, i, env, msg.month, s.idx);
       if (!r || !(r.score >= C.minScore)) continue;
       const score = Math.min(100, r.score);
-      if (s.near.get(score)?.run <= d) continue;
+      if (score < s.best - CLOSE || s.near.get(score)?.run <= d) continue;
       if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+      s.best = Math.max(s.best, score);
       s.near.set(score, { id: s.sp.id, group: s.sp.group, score, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
         season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id });
     }
@@ -546,15 +552,16 @@ function rank(msg) {
     const all = [...s.near.values()], b = pickClose(all);
     if (!b) return null;
     // the pin and the number its card shows, on the reef or the best inshore water (as in snap)
-    const i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, on = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
+    const best = s.best, i = b.y * GRID.width + b.x, bay = inshore?.covers(b.id, i) ? inshore.bestIn(b.id, i, msg.month, true) : null, reef = bay ? null : onReef(s.sp, evalCell(C, s.sp, envAt(i, b.x, b.y, env), msg.month, s.idx, S, true), i, msg.month);
+    const on = reef && reef.score >= best - CLOSE ? reef : null; // a reef that isn't about equal to the best leaves the pin where the score is
     const pin = bay ? { lon: bay.lon, lat: bay.lat, spot: '' } : on ? { lon: S.lon[on.b], lat: S.lat[on.b], spot: S.names?.[on.b] || '', score: on.score } : { spot: '' };
-    return { ...b, ...pin, depth: depthCell[i], best: Math.max(...all.map((r) => r.score)), shore: shoreNm(depthCell, b.x, b.y) };
+    return { ...b, ...pin, depth: depthCell[i], best, shore: shoreNm(depthCell, b.x, b.y) };
   }).filter(Boolean);
   postMessage({ type: 'ranked', reqId: msg.reqId, rows, ms: Math.round(performance.now() - t0) });
 }
 
 // Day planner (js/dayplan.js): for each fish, the spot to run to from one inlet, the best-scoring spot in reach and other
-// choices well apart from both. Same scores and closed areas as the map; the pick is the close-call rule (js/close-calls.js).
+// choices well apart from both. Same scores and closed areas as the map; the pick is the shortest run among those about equal to the best (js/close-calls.js).
 const APART_NM = 3;
 function daySpots(msg) {
   const { D } = runFrom([msg.start], MAX_RUN), env = {};
@@ -594,7 +601,7 @@ function daySpots(msg) {
       }
       const r = evalCell(C, sp, e, msg.month, idx, S, true);
       // on the reef or wreck behind the score when it is close and open to this fish
-      const on = onReef(sp, r, i, msg.month), b = on?.b;
+      const reef = onReef(sp, r, i, msg.month), on = reef && reef.score >= Math.min(c.score, top.score - CLOSE) ? reef : null, b = on?.b;
       return { score: Math.round(on ? on.score : c.score), run: c.run, lon: on ? S.lon[b] : lonCol[c.x], lat: on ? S.lat[b] : latRow[c.y], name: on ? S.names?.[b] || '' : '', onReef: !!on,
         depth: e.depth, region: C.regions[e.region].id, season: sp.season[e.region][msg.month - 1] || 0, shore: shoreNm(depthCell, c.x, c.y) };
     }) };

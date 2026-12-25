@@ -14,7 +14,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
 
 ## How it decides
 
-- **Spots** use the map's own scores and closed areas for that month. Within `CLOSE` points of the best score, the shorter run wins (`js/close-calls.js`).
+- **Spots** use the map's own scores and closed areas for that month. The best score in reach wins, and within 3 points (about equal) the shorter run does (`js/close-calls.js`).
   The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
 - **How far will you run?** (step 1, any distance until you pick): miles one way from the inlet, with minutes once your cruising speed is set. It works with the range check: the shorter one
   counts. A fish with nothing in reach "isn't realistic", one whose best spot inside scores under 60 and at least 10 below the water past it "is a long shot", with how far the better water is and up to four open

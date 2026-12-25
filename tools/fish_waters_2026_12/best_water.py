@@ -15,7 +15,7 @@ from scipy.stats import fisher_exact
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build import DATA, RULES, UNHEARD  # noqa: E402
+from build import DATA, KEEP, RULES, UNHEARD  # noqa: E402
 from offshore import SPLIT, rows, survey_names  # noqa: E402
 
 AREAS = ["NE", "ECF", "SE", "KEYS", "SW", "BIGBEND", "PAN"]
@@ -137,7 +137,7 @@ def main(folder):
         monthly = collections.Counter(month[i] for i in by_name.get(survey_names(fid)[0], ()))
         cell = lambda g, w: [[caught[g, w, h], n[g, w, h]] for h in (0, 1)]
         areas = {}
-        if fid not in QUIET and not any(u in fid for u in UNHEARD):
+        if fid not in QUIET and fid not in KEEP and not any(u in fid for u in UNHEARD):
             for g in AREAS:
                 near, off, joined = cell(g, "near"), cell(g, "off"), False
                 call = side(near, off)

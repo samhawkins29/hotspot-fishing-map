@@ -81,7 +81,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) jobs.push(async () => {
 jobs.push(async () => { // one start for every run
   const page = await open();
   await pick(page, 'wahoo');
-  const from = [...new Set((await settled(page)).map((z) => z.where.match(/run.* from (.+)$/)?.[1]).filter(Boolean))];
+  const from = [...new Set((await settled(page)).map((z) => z.where.match(/run.* from ([^·]+?)( ·.*)?$/)?.[1]).filter(Boolean))];
   ok(from.length === 1 && from[0] === 'Mayport', `no inlet picked: every run is from the inlet by the opening map (${from.join(', ')})`);
 
   // Search

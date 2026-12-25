@@ -8,7 +8,7 @@
 //   spots: [{ lat, lon, depth (ft), score? }], what is being looked at. All of it must be in the wrong water, or there is no line.
 //   A spot the map itself calls very good (75 or more) also means no line: the screen must not say two things at once.
 //   kind: 'close' (too near shore), 'far', 'shallow', 'deep' or 'ok' (inside the usual edge, but fine now)
-//   src: ids of the sources behind it (source-reviews.json, or tip:id)
+//   src: ids of the sources behind it (the graded source list, or tip:id)
 
 const GULF = new Set(['SW', 'BIGBEND', 'PAN', 'KEYS']); // the interviews ask "past 10 miles?" here, "past 3 miles?" on the Atlantic
 export const stateLine = (area) => (GULF.has(area) ? 9 : 3);
