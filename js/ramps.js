@@ -29,9 +29,10 @@ function loadMarks() { try { return new Set(JSON.parse(localStorage.getItem(WASH
 function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringify([...s])); } catch { /* storage blocked */ } }
 
 /** "about 52 nm east of Mayport" for a point. */
-export function placeName(pt) {
+/** "about 40 nm east of Mayport": from the nearest inlet, or from the one you name. */
+export function placeName(pt, from = null) {
   let best = null, bd = Infinity;
-  for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  for (const it of from ? [from] : INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
   if (!best) return formatLatLon(pt.lat, pt.lon);
   const name = best.name.replace(/\s*\(.*\)$/, '');
   if (bd < 3) return `near ${name}`;
@@ -135,7 +136,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
         : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
     const down = (result?.bestReach ?? 0) - c.score;
     const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `within ${CLOSE} points of the best in reach (${result.bestReach}), a close call` : `${down} points under the best in reach (${result.bestReach})`}`;
-    const beat = next ? whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q }) : '';
+    const beat = !next ? '' : next.far && !c.far && next.group === c.group ? `no long drive from ${shortInlet(from)}` : whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q });
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
     const marked = marks.has(r.id);
     return `<div class="rp-card">
@@ -143,6 +144,7 @@ export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLa
         <span class="rp-where">${esc([r.city, r.county ? r.county + ' County' : ''].filter(Boolean).join(', '))}${r.water ? ' · ' + esc(r.water) : ''}</span></div></div>
       <ul class="rp-why">
         <li>🎣 ${esc(sp.name)} water <b>${c.score}/100</b>, ${esc(runTxt)}.</li>
+        ${c.far ? `<li class="rp-warn">🚗 A drive first: about ${Math.round(c.away * 1.15)} miles from ${esc(shortInlet(from))} in a straight line, longer by road.</li>` : ''}
         ${cautionAt(c) ? `<li class="rp-warn">⚠ ${esc(cautionAt(c))}</li>` : ''}
         ${r.keysBay && sp.group !== 'inshore' && data?.keys_bayside_text ? `<li class="rp-warn">⚠ ${esc(data.keys_bayside_text)}</li>` : ''}
         ${r.note2 ? `<li class="rp-warn">⚠ ${esc(r.note2)}</li>` : ''}

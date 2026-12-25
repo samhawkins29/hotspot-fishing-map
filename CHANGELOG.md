@@ -11,12 +11,18 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — One score per spot in bays, rivers and along beaches ([#140](https://github.com/samhawkins29/hotspot-fishing-map/pull/140))
+### pending merge — Plan: Go to on every stop, days that are more fishing than running
+
+- **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
+- **Why:** A back-check of the new Plan menu found them. From Mayport, the picked day was 148 miles for 2 hours 15 minutes of fishing over three fish, and tapping beside a stop's pin could be 3 miles off.
+
+
+## 2026-12-24
+
+### 8:58 PM — One score per spot in bays, rivers and along beaches ([#140](https://github.com/samhawkins29/hotspot-fishing-map/pull/140))
 
 - **What:** For 15 inshore fish (trout, redfish, sheepshead, snook, flounder and others), the map color, Top spots, Fish to target now and the day plan now use the same score as the spot's card. George Holt Reef in the St. Johns River now says 49 for sheepshead everywhere; the list used to say 91. Many river and bay spots that looked great from far out drop, and others come up. Pins sit on the best 200 yards or so, and say what is there ("Oyster bar, drop-off, ~5 ft"). A card never shows more than 100. Offshore scores are unchanged, but a pin no longer moves onto a reef or wreck that is closed to the fish or scores more than 3 points worse than the spot (some opened a card with no score, like wahoo on a wreck too shallow for them). New check: `node dev/one-score-check.mjs`. SW v111-onescore-1.
 - **Why:** Found Dec 24 while simplifying the cards. That water was scored twice, and the list used the rougher score, which knows depth, temperature and reefs but not how far a spot is from the inlet or what habitat is mapped there. From Mayport the app picked a trout spot scored 89 that was 4 on its own card.
-
-## 2026-12-24
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
 

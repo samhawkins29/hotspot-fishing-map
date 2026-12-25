@@ -8,6 +8,7 @@
 import { skyEvents, solunarPeriods, solunarStrength, tideHeight, tidesBetween, floridaZone, dayBounds } from './solunar.js';
 import { moonPhase, nextMoon } from './moon.js';
 import { distNM, TIDE_MAX_NM } from './conditions.js';
+import { pickedInlet, shortInlet } from './inlets.js';
 
 const PLACE_KEY = 'hotspot.tides.place.v1';
 const DAYS = 15; // today and the next two weeks: as far as the saved NOAA predictions go
@@ -72,10 +73,11 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   function pickStation() {
     const me = !near && gpsOn() ? getMyPosition() : null;
     const useMe = !!(me && Number.isFinite(me.lat) && Number.isFinite(me.lon));
-    const c = near ? { lat: near.lat, lng: near.lon } : map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
+    const port = near || useMe || place === 'map' ? null : pickedInlet(), at = near || port;
+    const c = at ? { lat: at.lat, lng: at.lon } : map.getCenter(), lat = useMe ? me.lat : c.lat, lon = useMe ? me.lon : c.lng;
     const list = data.stations.map((s) => ({ s, nm: distNM(lat, lon, s.lat, s.lon) })).sort((a, b) => a.nm - b.nm);
     const saved = !near && place && list.find((x) => x.s.id === place);
-    return { ...(saved || list[0]), auto: !saved, useMe, nearest: list[0], list };
+    return { ...(saved || list[0]), auto: !saved, useMe, port, nearest: list[0], list };
   }
 
   const clock = (t, tz) => new Date(t).toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' });
@@ -211,7 +213,8 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
     const top = sheet.scrollTop;
     view = null;
     sheet.innerHTML = `${head}
-      <label class="fk-from"><span>Place</span><select data-place><option value="">Nearest to ${pick.useMe ? 'you' : 'the map'}: ${esc(stationName(pick.nearest.s.name))}</option>
+      <label class="fk-from"><span>Place</span><select data-place><option value="">Nearest to ${pick.useMe ? 'you' : pick.port || (place === 'map' && pickedInlet()) ? esc(shortInlet(pickedInlet())) : 'the map'}${place === 'map' && pickedInlet() ? '' : `: ${esc(stationName(pick.nearest.s.name))}`}</option>
+        ${pickedInlet() && !pick.useMe ? `<option value="map"${place === 'map' ? ' selected' : ''}>Nearest to the map${place === 'map' ? `: ${esc(stationName(pick.nearest.s.name))}` : ''}</option>` : ''}
         <optgroup label="Close by">${near.map((x) => opt(x.s, x.nm)).join('')}</optgroup><optgroup label="All of Florida">${byName.filter((s) => !near.some((x) => x.s === s)).map((s) => opt(s)).join('')}</optgroup></select></label>
       ${far ? `<p class="small muted">The nearest tide station is ${Math.round(pick.nm)} nm away. These are the tides there, at the coast, not out here.</p>` : ''}
       ${nowLine(st, now, tz)}
@@ -243,10 +246,10 @@ export function initTideTable({ map, getMyPosition = () => null, gpsOn = () => f
   sheet.addEventListener('change', (e) => {
     if (!e.target.matches('[data-place]')) return;
     place = e.target.value;
-    try { if (place) localStorage.setItem(PLACE_KEY, place); else localStorage.removeItem(PLACE_KEY); } catch { /* storage blocked: kept until the app closes */ }
+    try { if (place && place !== 'map') localStorage.setItem(PLACE_KEY, place); else localStorage.removeItem(PLACE_KEY); } catch { /* storage blocked: kept until the app closes */ }
     render();
   });
-  map.on('moveend', () => { if (!sheet.hidden && !place) render(); });
+  map.on('moveend', () => { if (!sheet.hidden && (!place || place === 'map')) render(); });
 
   function open(at = null) {
     near = at;
