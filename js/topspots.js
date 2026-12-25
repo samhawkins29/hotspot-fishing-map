@@ -19,6 +19,7 @@ const OUTLINE = 'topspots-outline';
 const PTS = 'topspots-pts';
 const MAX_LIST = 5;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const lonOf = (x) => GRID.west + x * GRID.step;
 const latOf = (y) => GRID.north - y * GRID.step;
 
@@ -61,7 +62,7 @@ export function initTopSpots(map, opts) {
   // where they happen to sit in the grid.
   const SEP_NM = 3, PEAK_R = 3, MIN_SHOW_MAX = 55, MIN_SHOW_MIN = 40;
   let minShow = MIN_SHOW_MAX;
-  let snapSeq = 0;
+  let snapSeq = 0, snapping = null; // snapping: the pins are still moving to their reef or best water
   // The list stays put once shown (Samuel, Dec 21): panning doesn't re-rank it. It is picked for `listBox`
   // (the view when it was made); "Refresh for this view" shows once the map has moved well away from
   // `seenBox` (the list's view, or where a tap on a spot flew to). A new fish pick refreshes on its own.
@@ -160,11 +161,11 @@ export function initTopSpots(map, opts) {
     // zoomed in on a bay or river: the detailed inshore spots come first
     const bb = listBox;
     const extra = (opts.extraSpots?.() || []).filter((z) => z.lon >= bb.w && z.lon <= bb.e && z.lat >= bb.s && z.lat <= bb.n);
-    if (extra.length) shown = [...extra, ...shown].slice(0, MAX_LIST);
+    if (extra.length) shown = [...extra, ...shown.filter((z) => !extra.some((x) => distanceNM(x, z) < 1))].slice(0, MAX_LIST);
     shown = shown.map((z, k) => ({ ...z, n: k + 1 }));
     setPins();
     renderCard();
-    snapToReefs();
+    snapping = snapToReefs();
   }
 
   // Say why each spot goes before the next one, and which one has the highest score when that isn't the first.
@@ -203,13 +204,15 @@ export function initTopSpots(map, opts) {
     let res;
     try { res = await hotspots.snapSpots(off); } catch { return; }
     if (my !== snapSeq) return;
-    let moved = false;
+    let moved = false, rescored = false;
     off.forEach((z, k) => {
       const p = res[k];
       if (!p) return;
-      z.lon = p.lon; z.lat = p.lat; z.reef = p.name || '';
+      z.lon = p.lon; z.lat = p.lat; z.reef = p.name || ''; z.label = p.label || '';
+      if (p.score && p.score !== z.peak) { z.peak = z.score = p.score; rescored = true; }
       moved = true;
     });
+    if (rescored) { off.forEach((z) => { delete z.why; }); why(off); }
     if (moved) { setPins(); renderCard(); }
   }
 
@@ -252,7 +255,7 @@ export function initTopSpots(map, opts) {
         const pill = (z) => { const id = z.fishId || (fishNames.length === 1 ? hotspots.selected[0] : null); return id && !z.inshore && hotspots.seasonOf ? seasonPillHTML(hotspots.seasonOf(id, z.lon, z.lat), hotspots.peakOf ? hotspots.peakOf(id, z.lon, z.lat) : 1) : ''; };
         if (moved()) h += '<button type="button" class="ts-refresh">Refresh for this view</button>';
         h += '<ol class="ts-list">' + shown.map((z) => `<li><button type="button" data-n="${z.n}"><b class="ts-n">${z.n}</b>
-          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''} ${pill(z)}<small>${z.inshore ? esc(z.label || 'inshore habitat') : `${z.reef ? `${esc(z.reef)} · ` : ''}${esc(whereOf(z))}`}</small>${z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span></button></li>`).join('') + '</ol>';
+          <span>${z.peak}/100${z.fish && fishNames.length > 1 ? ` · ${esc(z.fish)}` : ''} ${pill(z)}<small>${z.inshore ? esc(z.label || 'inshore habitat') : `${z.reef || z.label ? `${esc(cap(z.reef || z.label))} · ` : ''}${esc(whereOf(z))}`}</small>${z.why ? `<small class="ts-why">${esc(z.why)}</small>` : ''}</span></button></li>`).join('') + '</ol>';
         h += moved() ? '<p class="ts-note">This list is for where the map was. Tap a spot to go there.</p>'
           : `<help-note class="ts-note">Best spots for this view. When scores are within ${CLOSE} points, the shorter run goes first. Tap one to go there.</help-note>`;
       }
@@ -263,7 +266,7 @@ export function initTopSpots(map, opts) {
   // You opened the list: tell the card rules (js/cards.js) so cards that would cover it fold away
   const announceOpen = () => document.dispatchEvent(new CustomEvent('cardopen', { detail: { id: 'top-card' } }));
 
-  cardEl?.addEventListener('click', (e) => {
+  cardEl?.addEventListener('click', async (e) => {
     if (e.target.closest('.ts-close')) { setHidden(true); return; }
     if (e.target.closest('.ts-show')) { open = true; setHidden(false); announceOpen(); return; }
     if (e.target.closest('.ts-toggle')) { open = !open; renderCard(); if (open) announceOpen(); return; }
@@ -271,9 +274,11 @@ export function initTopSpots(map, opts) {
     if (e.target.closest('.ts-refresh')) { pickVisible(true); return; }
     const b = e.target.closest('button[data-n]');
     if (!b) return;
-    const z = shown.find((s) => s.n === Number(b.dataset.n));
+    const n = Number(b.dataset.n);
+    await snapping; // so the card opens on the exact spot the score is for
+    const z = shown.find((s) => s.n === n);
     if (!z) return;
-    map.flyTo({ center: [z.lon, z.lat], zoom: Math.max(map.getZoom(), z.inshore ? 12.5 : 9.5), duration: 1200 });
+    map.flyTo({ center: [z.lon, z.lat], zoom: Math.max(map.getZoom(), z.inshore || z.label ? 12.5 : 9.5), duration: 1200 });
     flying = true;
     map.once('moveend', () => { flying = false; seenBox = viewBoxOf(map); renderCard(); onPick?.(z.lon, z.lat); });
   });

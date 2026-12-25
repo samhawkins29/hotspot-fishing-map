@@ -7,6 +7,7 @@ import { INLETS } from './inlets.js';
 import { pickClose } from './close-calls.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
+import { createInshoreModel } from './inshore-model.js';
 
 let C = null;          // compiled rules
 let S = null;          // packed structures
@@ -22,6 +23,21 @@ const inputs = { sst: null, front: null, chl: null, edge: null, chlAgeDays: 0, s
 let ledgeD = null, ledgeS = null, ledgeT = null;
 const LEDGE_REACH_NM = 3;
 const structCache = new Map();
+// Bays, rivers and beaches: for the inshore fish, the inshore score (js/inshore-model.js) is the only score there, the same
+// one the card shows. null when the page sent no inshore data: then the half-mile grid scores that water too.
+let inshore = null, inshoreTides = null;
+const REACH_DEG = 1; // tiles to load around a start point for the plan tools (inshore fish run 8 nm at most)
+async function readyInshore(ids, at = null) {
+  if (!inshore || !ids.some((id) => inshore.ids.has(id))) return;
+  if (at) await inshore.load(at.lon - REACH_DEG, at.lat - REACH_DEG, at.lon + REACH_DEG, at.lat + REACH_DEG);
+  else await inshore.load();
+}
+/** A fish's score on a cell: inshore water by the inshore rules, the rest by the grid. */
+function cellScore(sp, i, env, month, idx) {
+  if (inshore?.covers(sp.id, i)) return inshore.bestIn(sp.id, i, month, true);
+  return evalCell(C, sp, env, month, idx, S);
+}
+const cellFine = (r) => (r.lon != null ? r.score * 100 + r.fine * 99 : r.fine * 100);
 // written modifiers (js/modifiers.js): yesterday's SST and the 1-3 day SST drop (daily blend
 // history), the red tide bloom footprint and the fall mullet run zone (inlets and beaches)
 const hist = { prev: null, prevMap: null, drop: null, dropMap: null, back: null, backMap: null };
@@ -50,6 +66,7 @@ function init(msg) {
   C = compileRules(msg.rules);
   C.survey = compileSurvey(msg.survey); // what survey crews caught, null without the file
   S = msg.structures;
+  inshore = null;
   lonCol = new Float64Array(GRID.width);
   latRow = new Float64Array(GRID.height);
   for (let x = 0; x < GRID.width; x++) lonCol[x] = GRID.west + x * GRID.step;
@@ -104,6 +121,7 @@ function init(msg) {
       }
     });
   }
+  if (msg.inshore) inshore = createInshoreModel({ ...msg.inshore, C, CA, maxTiles: Infinity });
   areaStruct = new Int8Array(S.n).fill(-1);
   if (CA) for (let k = 0; k < S.n; k++) areaStruct[k] = areaIndexAt(CA, S.lon[k], S.lat[k]);
   structCache.clear();
@@ -192,6 +210,8 @@ function fillGaps(g, radius = 2) {
 }
 
 function setInputs(msg) {
+  // the raw satellite grid, before the gaps are filled for the half-mile grid (as in js/inshore.js)
+  inshore?.setInputs({ sst: msg.sst ? { ...msg.sst } : null, modInputs: { sstHist: msg.sstHist, sstDate: msg.sstDate, redTide: msg.redTide }, tides: msg.tides });
   if (msg.sst) msg.sst = fillGaps(msg.sst);
   for (const k of ['sst', 'front', 'chl', 'edge']) {
     const g = msg[k];
@@ -363,9 +383,9 @@ function score(msg) {
       const k = areaCell[i];
       for (let s = 0; s < sps.length; s++) {
         if (k >= 0 && closedBy[s][k]) continue;
-        const r = evalCell(C, sps[s], env, msg.month, idxs[s], S);
+        const r = cellScore(sps[s], i, env, msg.month, idxs[s]);
         if (!r || !(r.score > 0)) continue;
-        const f = Math.min(65535, Math.round(r.fine * 100));
+        const f = Math.min(65535, Math.round(cellFine(r)));
         if (r.score > out[i] || (r.score === out[i] && f > fine[i])) { out[i] = Math.min(100, r.score); conf[i] = r.conf; best[i] = s; fine[i] = f; }
       }
     }
@@ -380,7 +400,10 @@ function score(msg) {
       const x = Math.round((S.lon[k] - GRID.west) / GRID.step), y = Math.round((GRID.north - S.lat[k]) / GRID.step);
       if (x < 0 || y < 0 || x >= GRID.width || y >= GRID.height) continue;
       const i = y * GRID.width + x;
-      if (best[i] === s && out[i] > ring[k]) ring[k] = out[i];
+      if (inshore?.covers(sps[s].id, i)) { // the reef's own score, as on its card
+        const v = inshore.detailAt(S.lon[k], S.lat[k], sps[s].id, msg.month)?.score || 0;
+        if (v >= C.minScore && v > ring[k]) ring[k] = Math.min(100, v);
+      } else if (best[i] === s && out[i] > ring[k]) ring[k] = out[i];
     }
   });
   postMessage({ type: 'scored', reqId: msg.reqId, score: out, conf, best, fine, ring, ids: sps.map((s) => s.id), ms: Math.round(performance.now() - t0) },
@@ -390,6 +413,8 @@ function score(msg) {
 // Top spots: move each listed spot onto the reef or wreck that earns its score, when the best
 // fish there scores on structure and the reef is close (within about one cell).
 const SNAP_NM = 0.6;
+// a reef in inshore water has its own inshore score: a spot next to that water keeps its place instead of moving there
+const reefInshore = (id, b) => !!(inshore?.ids.has(id) && inshore.cellAt(S.lon[b], S.lat[b]));
 function snap(msg) {
   const out = (msg.points || []).map((p) => {
     const x = Math.round((p.lon - GRID.west) / GRID.step), y = Math.round((GRID.north - p.lat) / GRID.step);
@@ -401,19 +426,29 @@ function snap(msg) {
     const ids = p.fishId && msg.ids.includes(p.fishId) ? [p.fishId] : msg.ids;
     for (const id of ids) {
       const sp = C.byId[id];
-      if (!sp || sp.infoOnly || !(sp.w.struct > 0)) continue;
+      if (!sp || sp.infoOnly) continue;
       const k = areaCell[i];
       if (k >= 0 && areaCloses(CA, k, id, msg.month)) continue;
+      if (inshore?.covers(id, i)) { // the best 200 m of this cell
+        const b = inshore.bestIn(id, i, msg.month, true), d = b.score > 0 && inshore.detailAt(b.lon, b.lat, id, msg.month);
+        if (d && (!bestR || b.score > bestR.score)) bestR = { score: b.score, inshore: { lon: b.lon, lat: b.lat, name: '', label: inshore.shortReason(d) } };
+        continue;
+      }
+      if (!(sp.w.struct > 0)) continue;
       const r = evalCell(C, sp, env, msg.month, structIdx(sp, msg.month), S, true);
-      if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM) continue;
+      if (!r || !(r.structBest >= 0) || r.structDist > SNAP_NM || reefInshore(id, r.structBest)) continue;
       // the reef itself must be open to this fish this month (seasonal closures included)
       const kr = areaStruct[r.structBest];
       if (kr >= 0 && areaCloses(CA, kr, id, msg.month)) continue;
-      if (!bestR || r.score > bestR.score) bestR = r;
+      if (!bestR || r.score > bestR.score) bestR = Object.assign(r, { sp });
     }
     if (!bestR) return null;
+    if (bestR.inshore) return bestR.inshore;
     const b = bestR.structBest;
-    return { lon: S.lon[b], lat: S.lat[b], name: S.names?.[b] || '' };
+    // the reef can sit just over the line in the next cell: give the score its own card will show
+    const rx = Math.round((S.lon[b] - GRID.west) / GRID.step), ry = Math.round((GRID.north - S.lat[b]) / GRID.step), j = ry * GRID.width + rx;
+    const own = j === i || !(depthCell[j] > 0) || regionCell[j] < 0 ? bestR : evalCell(C, bestR.sp, envAt(j, rx, ry, env), msg.month, structIdx(bestR.sp, msg.month), S);
+    return { lon: S.lon[b], lat: S.lat[b], name: S.names?.[b] || '', score: Math.min(100, own?.score || 0) || null };
   });
   postMessage({ type: 'snapped', reqId: msg.reqId, points: out });
 }
@@ -437,6 +472,12 @@ function explain(msg) {
     const sp = C.byId[id];
     if (!sp) continue;
     if (closed && areaCloses(CA, k, id, msg.month)) { closed.ids.push(id); continue; }
+    const near = inshore?.ids.has(id) && inshore.cellAt(msg.lon, msg.lat); // the exact spot, as on the card
+    if (near) {
+      const d = inshore.detailAt(msg.lon, msg.lat, id, msg.month);
+      if (d) results.push({ id, inshore: true, score: d.score, season: d.season, structName: '', structDist: Infinity });
+      continue;
+    }
     const r = evalCell(C, sp, env, msg.month, structIdx(sp, msg.month), S, true);
     if (r) results.push({ id, ...r, structName: r.structBest >= 0 ? S.names?.[r.structBest] || '' : '' });
   }
@@ -484,7 +525,7 @@ function rank(msg) {
     for (const s of sps) {
       if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
       if (s.near.get(100)?.run <= d) continue; // a perfect spot is already closer
-      const r = evalCell(C, s.sp, env, msg.month, s.idx, S);
+      const r = cellScore(s.sp, i, env, msg.month, s.idx);
       if (!r || !(r.score >= C.minScore)) continue;
       const score = Math.min(100, r.score);
       if (s.near.get(score)?.run <= d) continue;
@@ -513,7 +554,7 @@ function daySpots(msg) {
     for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
       const i = y * GRID.width + x, d = D[i];
       if (!(d <= p.maxRun) || regionCell[i] < 0 || (areaCell[i] >= 0 && closed[areaCell[i]])) continue;
-      const r = evalCell(C, sp, envAt(i, x, y, env), msg.month, idx, S);
+      const r = cellScore(sp, i, envAt(i, x, y, env), msg.month, idx);
       if (!r || !(r.score >= C.minScore)) continue;
       if (d > msg.limitNm) { past = past == null ? d : Math.min(past, d); continue; }
       if (STATE_WATERS_ONLY.has(sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
@@ -531,9 +572,15 @@ function daySpots(msg) {
       picks.push(next);
     }
     return { id: sp.id, group: sp.group, pastNm: past, top: top && { score: top.score, run: top.run }, spots: picks.map((c) => {
-      const i = c.y * GRID.width + c.x, e = envAt(i, c.x, c.y, {}), r = evalCell(C, sp, e, msg.month, idx, S, true);
+      const i = c.y * GRID.width + c.x, e = envAt(i, c.x, c.y, {});
+      if (inshore?.covers(sp.id, i)) {
+        const b = inshore.bestIn(sp.id, i, msg.month, true), d = inshore.detailAt(b.lon, b.lat, sp.id, msg.month);
+        return { score: Math.round(c.score), run: c.run, lon: b.lon, lat: b.lat, name: '', onReef: false, depth: Number.isFinite(d?.cell.depth) ? d.cell.depth : e.depth,
+          region: C.regions[e.region].id, season: d?.season ?? 0, shore: shoreNm(depthCell, c.x, c.y) };
+      }
+      const r = evalCell(C, sp, e, msg.month, idx, S, true);
       // on the reef or wreck behind the score when it is close and open to this fish
-      const b = sp.w.struct > 0 && r?.structBest >= 0 && r.structDist <= SNAP_NM ? r.structBest : -1;
+      const b = sp.w.struct > 0 && r?.structBest >= 0 && r.structDist <= SNAP_NM && !reefInshore(sp.id, r.structBest) ? r.structBest : -1;
       const reef = b >= 0 && !(areaStruct[b] >= 0 && areaCloses(CA, areaStruct[b], sp.id, msg.month));
       return { score: Math.round(c.score), run: c.run, lon: reef ? S.lon[b] : lonCol[c.x], lat: reef ? S.lat[b] : latRow[c.y], name: reef ? S.names?.[b] || '' : '', onReef: reef,
         depth: e.depth, region: C.regions[e.region].id, season: sp.season[e.region][msg.month - 1] || 0, shore: shoreNm(depthCell, c.x, c.y) };
@@ -565,19 +612,23 @@ function legs(msg) {
   postMessage({ type: 'legs', reqId: msg.reqId, nm });
 }
 
-onmessage = (e) => {
-  const m = e.data;
+const HANDLE = {
+  inputs: (m) => { setInputs(m); postMessage({ type: 'inputs-ok', reqId: m.reqId }); },
+  score, explain, snap, rank, dayspots: daySpots, legs, run: runField,
+};
+function handle(m) {
   try {
-    if (m.type === 'init') { init(m); postMessage({ type: 'ready' }); }
-    else if (m.type === 'inputs') { setInputs(m); postMessage({ type: 'inputs-ok', reqId: m.reqId }); }
-    else if (m.type === 'score') score(m);
-    else if (m.type === 'explain') explain(m);
-    else if (m.type === 'snap') snap(m);
-    else if (m.type === 'rank') rank(m);
-    else if (m.type === 'dayspots') daySpots(m);
-    else if (m.type === 'legs') legs(m);
-    else if (m.type === 'run') runField(m);
+    if (m.type === 'init') { init(m); postMessage({ type: 'ready' }); return; }
+    if (m.ids) inshore?.refreshTideNow(m.month);
+    HANDLE[m.type]?.(m);
   } catch (err) {
     postMessage({ type: 'error', reqId: m.reqId, message: String(err && err.stack || err) });
   }
+}
+// One at a time and in order: inshore water is read from a file the first time an inshore fish needs it.
+let queue = null;
+onmessage = (e) => {
+  const m = e.data;
+  if (!inshore) return handle(m);
+  queue = (queue || Promise.resolve()).then(() => (m.ids ? readyInshore(m.ids, m.start || (m.type === 'explain' ? m : null)) : null)).catch(() => {}).then(() => handle(m));
 };
