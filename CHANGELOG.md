@@ -13,7 +13,7 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### pending merge — 218 facts from research papers on the fish cards ([#170](https://github.com/samhawkins29/hotspot-fishing-map/pull/170))
+### pending merge — 218 facts from research papers on the fish cards ([#171](https://github.com/samhawkins29/hotspot-fishing-map/pull/171))
 
 - **What:** 76 fish gain sourced lines under **See more**: water temperature, where the bigger ones are, best light and moon, and a new line, **Does it stay or move**. For example, a reef camera off Georgia was 2 to 4 times
   more likely to see amberjack when scad were there, and gray triggerfish come to bait mostly from down-current. Corrected where papers disagreed with us: spawning months for cobia, barracuda, black drum, red hind and gulf
