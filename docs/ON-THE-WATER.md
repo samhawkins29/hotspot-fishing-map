@@ -6,7 +6,7 @@ GPX file carry that line.
 
 | Tool | Where | Works offline? |
 |---|---|---|
-| Today card | Plan > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| Today card | Plan > Today; also opens once a day on the first open | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
 | My spots | **Me > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
 | Man overboard | Red button on the map while GPS is on; also Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
@@ -43,7 +43,7 @@ Checks: `node dev/onwater-check.mjs`.
 - **Buoy now**, **Tide** (next high and low) and **Moon**: same data as the tap cards (`js/conditions.js`, `js/moon.js`).
 - **Water temp**: how old the newest satellite reading is (from `data/sat/manifest.json`).
 - Moves with the map: pan to the water you plan to fish and the card updates.
-- Shown once a day: after the start screen ("I agree") on the first open of the day, after the first-run tips on
+- Shown once a day: on the first open of the day, after the first-run tips on
   the very first run. Not shown when the app was opened from a shared link or a Go To was running.
 
 ### Data: `data/sat/forecast_latest.json`

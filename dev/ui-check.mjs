@@ -113,6 +113,27 @@ async function zoom(browser) {
   await page.context().close();
 }
 
+// "I agree" once, then only when the terms change; "Not for navigation" stays on the Today card
+async function agreeOnce(browser) {
+  const page = await open(browser, 1280, 800);
+  const again = async () => { await page.reload(); await page.waitForFunction(() => window.hotspot?.map, null, { timeout: 40000 }); await page.waitForTimeout(500); return page.locator('.safety-wrap').count(); };
+  ok(await again() === 1, 'closing the app without agreeing: the note comes back');
+  await page.click('.safety-ok');
+  const set = (o) => page.evaluate((x) => { const k = 'hotspot.terms.accepted'; localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), ...x })); }, o);
+  await set({ at: '2026-01-01T12:00:00Z' });
+  await page.addInitScript(() => localStorage.removeItem('hotspot.today.seen'));
+  ok(await again() === 0, 'agreed on an earlier day: no note');
+  await page.waitForFunction(() => { const e = document.getElementById('today-sheet'); return e && !e.hidden && e.textContent.length > 40; }, null, { timeout: 15000 });
+  ok(await page.locator('#today-sheet').getByText('Fishing aid only. Not for navigation.').isVisible(), 'the Today card still opens, with "Not for navigation"');
+  await press(page, 'btn-safety'); await page.waitForTimeout(200);
+  ok(await page.locator('.safety-wrap').count() === 1, 'Settings > Safety note still opens it');
+  await page.click('.safety-ok');
+  await set({ version: '0' });
+  ok(await again() === 1, 'new terms: the note comes back');
+  ok(!page.errs.length, `no page errors ${page.errs.join(' | ')}`);
+  await page.context().close();
+}
+
 async function bigText(browser, name, w, h) {
   const page = await open(browser, w, h);
   await page.click('.safety-ok'); await page.waitForTimeout(400);
@@ -132,6 +153,7 @@ async function bigText(browser, name, w, h) {
 const [a, b] = await Promise.all([chromium.launch(OPTS), chromium.launch({ ...OPTS, args: ['--blink-settings=defaultFontSize=32'] })]);
 await Promise.all([sheets(a, 'tablet sideways', 1280, 800), sheets(a, 'phone', 393, 660)]);
 await Promise.all([zoom(a), bigText(b, 'phone', 393, 660), bigText(b, 'tablet', 1280, 800)]);
+await agreeOnce(a);
 await a.close(); await b.close(); server.close();
 console.log(fails ? `\n${fails} failed` : '\nAll good');
 process.exit(fails ? 1 : 0);

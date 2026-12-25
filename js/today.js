@@ -80,6 +80,7 @@ export function initToday({ map, getManifest = () => null, getMyPosition = () =>
 
     let h = `<button class="close-btn" data-act="close" aria-label="Close">✕</button><h2>☀ Today</h2>`;
     h += `<p class="small muted td-where">${useMe ? 'For the water where you are (GPS).' : 'For the water at the map center. Turn on GPS to use where you are.'}</p>`;
+    h += '<p class="small"><b>Fishing aid only. Not for navigation.</b></p>'; // the start note no longer shows every day
     // the call
     const lvl = call.level || 'none';
     h += `<div class="td-call td-${lvl}" role="status"><b>${esc(call.label)}</b><span>${esc(call.reason)}</span></div>`;

@@ -1,5 +1,5 @@
-// Safety and rules note shown once a day when the app opens.
-const KEY = 'hotspot.safety.seen';
+// Safety and rules note: shown until you agree, then again only when the terms change (Samuel, Dec 25).
+// Raise TERMS_VERSION when terms.html changes in a way people must agree to again. Settings > Safety note opens it any time.
 const TERMS_KEY = 'hotspot.terms.accepted';
 const TERMS_VERSION = '1';
 const LINKS = [
@@ -11,10 +11,9 @@ const LINKS = [
 ];
 
 export function showSafetyNote({ force = false } = {}) {
-  const today = new Date().toLocaleDateString('en-CA');
   try {
     const t = JSON.parse(localStorage.getItem(TERMS_KEY) || 'null');
-    if (!force && localStorage.getItem(KEY) === today && t?.version === TERMS_VERSION) return false;
+    if (!force && t?.version === TERMS_VERSION) return false;
   } catch { /* private mode: show it */ }
   if (document.querySelector('.safety-wrap')) return false;
   const wrap = document.createElement('div');
@@ -36,7 +35,6 @@ export function showSafetyNote({ force = false } = {}) {
   document.body.appendChild(wrap);
   const close = () => {
     try {
-      localStorage.setItem(KEY, today);
       localStorage.setItem(TERMS_KEY, JSON.stringify({ version: TERMS_VERSION, at: new Date().toISOString() }));
     } catch { /* ignore */ }
     wrap.remove();

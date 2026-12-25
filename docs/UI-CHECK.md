@@ -18,7 +18,7 @@ moving boat find what they need right away? No tricks that push people into thin
 | 3 to 5 places in a bottom bar | [Android navigation patterns](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns) | The phone bar has 7. Merging Maps, Layers and Views is Samuel's call |
 | Under time pressure, broad shallow menus were faster with fewer errors than deep ones | [Wallace, Anderson and Shneiderman 1987](https://lccd.umiacs.umd.edu/node/17428) | One "See more" per card, not folds in folds |
 | Too many choices hurt when they are complex, the task is hard and people don't know what they want | [Chernev, BÃ¶ckenholt and Goodman 2015](https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/), 99 observations | That is a newcomer here. Lead with one answer or one question |
-| People stop seeing a warning that always looks the same: after 15 days, 55% heeded an unchanging one against 76% for one that changed | [Vance and others 2018](https://aisel.aisnet.org/misq/vol42/iss2/3), [figures](https://www.eurekalert.org/pub_releases/2018-05/byu-soa052318.php) | The daily "I agree" note (open question below) |
+| People stop seeing a warning that always looks the same: after 15 days, 55% heeded an unchanging one against 76% for one that changed | [Vance and others 2018](https://aisel.aisnet.org/misq/vol42/iss2/3), [figures](https://www.eurekalert.org/pub_releases/2018-05/byu-soa052318.php) | The "I agree" note shows once, then only when the terms change (Samuel, Dec 25) |
 | Saying how unsure a number is costs little trust | [van der Bles and others 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7149229), five experiments | Keep showing data age and low confidence |
 
 **Not used, because they don't hold up as rules.** "More choices is always worse": across 50 experiments the average effect was
@@ -39,6 +39,5 @@ remembered](https://stephaniewalter.design/blog/your-menu-doesnt-need-millers-7Â
 
 ## Open
 
-- The start note asks for "I agree" every day.
 - Phone bar: 7 buttons.
 - Layers, Views, Top spots, the Plan screens and the first-run tips were sent to the threads that were rebuilding them.

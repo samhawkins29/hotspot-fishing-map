@@ -13,7 +13,7 @@ rankings by it. See [docs/STANDARDS.md](docs/STANDARDS.md#purpose).
 fishing, so it has what a newcomer wants to see; as he learns, it gains what experienced people want. Add the advanced
 material without burying the simple view a newcomer needs. See [docs/STANDARDS.md](docs/STANDARDS.md#purpose).
 
-**Fishing aid only. Not for navigation.** This line stays on the start screen (the "I agree" note), in Settings > Safety note, on the terms page and in every GPX export. There is no always-on footer on the map (Samuel's call, Dec 20).
+**Fishing aid only. Not for navigation.** This line stays on the start screen (the "I agree" note), in Settings > Safety note, on the Today card, on the terms page and in every GPX export. There is no always-on footer on the map (Samuel's call, Dec 20).
 
 ## The non-negotiables
 
