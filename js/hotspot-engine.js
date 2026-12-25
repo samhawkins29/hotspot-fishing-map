@@ -465,6 +465,14 @@ const SURVEY_CONF_TRUST = 0.5; // survey trust (about 10 visits right here) that
 const SURVEY_FULL_STRUCT = 0.5; // structure match at which survey catches count in full; less on barer bottom no crew has worked
 const CHL_GAP_NEUTRAL = 0.7; // chlorophyll gaps cover over half the water on most days: a gap only
                              // beats measured water that is a poor color match, and costs good water little
+/** Limit for the time of year: no spot scores past it in a slow month or where the fish is uncommon. */
+const seasonMax = (season, peak) => (peak < SEASON_SLOW_BELOW ? UNCOMMON_MAX : season < SEASON_SLOW_BELOW ? SLOW_MONTH_MAX : TOP_SCORE);
+/** No spot here can score higher for this fish this month (0 = not shown), whatever the water: lets a search for the best spot skip cells. */
+export function scoreCeiling(C, sp, env, month) {
+  const season = localSeason(C, sp, env.region, env.lon, env.lat, month);
+  if (!(season >= SEASON_GATE)) return 0;
+  return holdScore(Math.min(sp.sourceMax, sp.main.length < 2 ? ONE_FACTOR_MAX : TOP_SCORE) * seasonWeight(season), seasonMax(season, sp.peak?.[env.region] ?? 1));
+}
 export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   if (sp.infoOnly || !(env.region >= 0)) return null;
   const season = localSeason(C, sp, env.region, env.lon, env.lat, month);
@@ -622,8 +630,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   }
   // the season, a penalty (red tide, upwelling) and cold-kill water take their share after the limit, so they always show
   const lift = 100 * Math.max(1, extras), take = seasonW * gateLethal * Math.min(1, extras);
-  const most = peak < SEASON_SLOW_BELOW ? UNCOMMON_MAX : season < SEASON_SLOW_BELOW ? SLOW_MONTH_MAX : TOP_SCORE;
-  const score = holdScore(Math.min(lift * hsi, cap) * take, most);
+  const score = holdScore(Math.min(lift * hsi, cap) * take, seasonMax(season, peak));
   // tie-break (under 1 point, never shown): taller relief past full credit (log scale), depth
   // near the middle of the core band, close to steep bottom, more distinct reefs within 0.25 nm
   let tb = 0;
@@ -636,7 +643,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (Number.isFinite(env.dSteep)) tb += 0.2 * Math.exp(-env.dSteep);
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
-  const fine = score > 0 ? holdFine(holdFine(lift * hsiFine, cap) * take + tb, most) : 0;
+  const fine = score > 0 ? holdFine(holdFine(lift * hsiFine, cap) * take + tb, seasonMax(season, peak)) : 0;
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));

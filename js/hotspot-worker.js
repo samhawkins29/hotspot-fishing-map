@@ -1,11 +1,10 @@
 // Module worker: scores every 0.01° cell over Florida for the selected species.
-import { GRID, compileRules, regionOf, buildStructIndex, evalCell, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
+import { GRID, compileRules, regionOf, buildStructIndex, evalCell, scoreCeiling, CHL_BACK_MAX_READ_H } from './hotspot-engine.js';
 import { compileSurvey } from './survey.js';
 import { breakStrength } from './ledge.js';
 import { redTideMask, mulletZone, sstHistoryFields } from './modifiers.js';
 import { INLETS } from './inlets.js';
 import { pickClose } from './close-calls.js';
-import { TOP_SCORE } from './score-scale.js';
 import { waterRun, shoreNm, watersOf, STATE_WATERS_ONLY, runParams, MAX_RUN } from './fishrank-engine.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
 import { createInshoreModel } from './inshore-model.js';
@@ -525,6 +524,7 @@ function rank(msg) {
     sp, p: runParams(sp.group), idx: structIdx(sp, msg.month),
     closed: CA ? CA.areas.map((_, k) => areaCloses(CA, k, sp.id, msg.month)) : [],
     near: new Map(), // whole score -> the closest cell with it
+    best: 0, // highest score so far
   }));
   for (let y = 0; y < GRID.height; y++) for (let x = 0; x < GRID.width; x++) {
     const i = y * GRID.width + x, d = D[i];
@@ -533,12 +533,15 @@ function rank(msg) {
     const k = areaCell[i];
     for (const s of sps) {
       if (d > s.p.maxRun || (k >= 0 && s.closed[k])) continue;
-      if (s.near.get(TOP_SCORE)?.run <= d) continue; // a perfect spot is already closer
+      // only the best score matters: skip water that can't beat what we have (inshore water has its own scoring)
+      const most = inshore?.covers(s.sp.id, i) ? 100 : scoreCeiling(C, s.sp, env, msg.month);
+      if (most < s.best || (most === s.best && s.near.get(most)?.run <= d)) continue;
       const r = cellScore(s.sp, i, env, msg.month, s.idx);
       if (!r || !(r.score >= C.minScore)) continue;
       const score = Math.min(100, r.score);
-      if (s.near.get(score)?.run <= d) continue;
+      if (score < s.best || s.near.get(score)?.run <= d) continue;
       if (STATE_WATERS_ONLY.has(s.sp.id) && !watersOf({ region: C.regions[env.region].id, lon: lonCol[x], lat: latRow[y], shore: shoreNm(depthCell, x, y) }).inState) continue;
+      s.best = score;
       s.near.set(score, { id: s.sp.id, group: s.sp.group, score, run: d, conf: r.conf, x, y, lon: lonCol[x], lat: latRow[y],
         season: s.sp.season[env.region][msg.month - 1] || 0, region: C.regions[env.region].id });
     }
