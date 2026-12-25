@@ -223,6 +223,7 @@ NE: not shown; ECF: not shown; SE: peak none; shown 12/12 months; KEYS: peak Mar
 - 2026-12-18 [#14](https://github.com/samhawkins29/hotspot-fishing-map/pull/14): Species audit FAIL → PASS: fixed structure, weights, why text, techniques, caveats, release tip, rules note, forage. Why: every fish must show heat-map water and Top spots wherever it is in season (all months: 21/24 before, 24/24 after).
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): spawning.where filled with offshore deep-dive spawning (Bahamas; lombardo2020); months left empty because the Nov-Apr timing rests on unverified danylchuk2011.
 - 2026-12-25 [#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152): No score past state waters where boats out there don't catch it: KEYS 6 of 8,886 boats (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: SE 2 of about 4,790 boats, against 21 of about 5,560 closer in; KEYS 4 of about 3,440 boats, against 149 of about 4,250 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 
 ## Where the data lives
 

@@ -42,6 +42,48 @@ async function settled(page) {
 const pick = (page, id) => page.evaluate((f) => hotspot.getHotspots().setSelected([f]), id);
 
 const jobs = [];
+// clearly better water just past the edge of the screen (Samuel, Dec 25: wahoo picks inside the ledge, which was off screen).
+// No satellite data here, so the ledge doesn't stand out for wahoo: red snapper has the clear steps, wahoo tests the line.
+jobs.push(async () => {
+  const page = await open();
+  await page.evaluate(() => hotspot.route.item.setOn(false));
+  await pick(page, 'red_snapper');
+  await settled(page);
+  // a view off northeast Florida whose best is 5+ points under the best within 15 nm east of it
+  const view = await page.evaluate(() => {
+    const { score, grid: G } = hotspot.getHotspots().scoreGrid();
+    const best = (w, e, s, n) => { let m = 0; for (let y = Math.ceil((G.north - n) / G.step); y <= (G.north - s) / G.step; y++) for (let x = Math.ceil((w - G.west) / G.step); x <= (e - G.west) / G.step; x++) m = Math.max(m, score[y * G.width + x]); return m; };
+    hotspot.map.jumpTo({ center: [-81, 29.9], zoom: 9.5 });
+    const b = hotspot.map.getBounds(), w = b.getEast() - b.getWest(), h = b.getNorth() - b.getSouth();
+    for (let s = 29.2; s < 30.6; s += 0.1) for (let e = -81; e < -80.1; e += 0.04) { const a = best(e - w, e, s, s + h), c = best(e + 0.03, e + 0.25, s, s + h); if (a >= 55 && c >= a + 5) return [e - w / 2, s + h / 2]; }
+    return null;
+  });
+  ok(view, 'better water past the edge: found a view to test it on');
+  await page.evaluate((v) => { hotspot.getHotspots().setSelected([]); if (v) hotspot.map.jumpTo({ center: v }); }, view);
+  await page.waitForTimeout(500);
+  await pick(page, 'red_snapper');
+  const was = await settled(page), top = (l) => Math.max(...l.map((z) => +z.score)), text = await page.locator('#top-card .ts-past').innerText({ timeout: 3000 }).catch(() => '');
+  const [, score, nm] = text.match(/screen: (\d+), about (\d+) nm/) || [];
+  ok(+score > top(was) + 3 && +nm <= 20, `better water past the edge: Top spots says so ("${text.replace(/\n/g, ' ')}")`);
+  if (text) {
+    await page.locator('#top-card .ts-go').click();
+    await page.waitForTimeout(2500);
+    const now = await settled(page);
+    ok(top(now) > top(was), `Show me: the list now has better water (${was.map((z) => z.score)} / ${now.map((z) => z.score)})`);
+  }
+  const inside = [[-81.5, 29.5], [-80.9, 30.0]]; // the beach: no ledge on screen
+  await pick(page, 'wahoo');
+  await page.evaluate((v) => { hotspot.map.fitBounds(v, { duration: 0 }); hotspot.route.item.setOn(true); }, inside);
+  await page.waitForSelector('#route-card .rt-show', { timeout: 20000 }).catch(() => {});
+  const line = () => page.evaluate(() => { const b = hotspot.map.getBounds(), p = hotspot.route.plan; return { n: p?.points?.length || 0, on: (p?.points || []).filter((q) => b.contains([q.lon, q.lat])).length }; });
+  const a = await line();
+  ok(a.n > 1 && a.on === 0, `a new trolling line goes to the best water in reach, off the screen (${a.n} points, ${a.on} on screen)`);
+  await page.locator('#route-card .rt-show').click();
+  await page.waitForTimeout(2500);
+  const b = await line();
+  ok(b.on === b.n && b.n === a.n, `Show the line: all ${b.on} of ${b.n} points on screen`);
+  await page.context().close();
+});
 for (const id of ['red_snapper', 'wahoo', 'spotted_seatrout']) jobs.push(async () => { // every row, one after the other
   const page = await open();
   await pick(page, id);
@@ -105,6 +147,37 @@ jobs.push(async () => { // Fish to target now, leaving from Destin with the map 
   const l = await settled(page), c = await page.evaluate(() => hotspot.map?.getCenter?.().lng);
   ok(l.length && l.every((z) => /Destin/.test(z.where)), `Fish to target now from Destin lists Destin's water (${l.map((z) => z.where).join(' | ')}; map at ${c})`);
   await page.context().close();
+});
+jobs.push(async () => { // right after opening, on a slow device: no "Nothing scores" before the scores are in, no rows that change
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => localStorage.setItem('hotspot.tour.v1', 'done'));
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => ok(false, `page error: ${e.message}`));
+  await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 3 });
+  await page.goto(URL0);
+  await page.locator('button:has-text("I agree")').first().click({ timeout: 90000 });
+  await page.waitForFunction(() => window.hotspot?.getHotspots?.(), null, { timeout: 90000 });
+  const watch = (fish) => page.evaluate(async (f) => {
+    const seen = [], card = document.querySelector('#top-card');
+    const look = () => {
+      const t = card.querySelector('.ts-finding') ? 'finding' : /Nothing scores|Not their season/.test(card.innerText) ? 'nothing'
+        : [...card.querySelectorAll('.ts-list li')].map((l) => l.innerText).join('/');
+      if (!card.hidden && t && t !== seen.at(-1)) seen.push(t);
+    };
+    const mo = new MutationObserver(look); mo.observe(card, { childList: true, subtree: true, attributes: true });
+    const hs = hotspot.getHotspots();
+    for (const id of hs.selected) hs.toggleSpecies(id, false);
+    hs.toggleSpecies(f, true);
+    for (let i = 0; i < 100 && !(seen.length && seen.at(-1) !== 'finding'); i++) await new Promise((r) => setTimeout(r, 200));
+    await new Promise((r) => setTimeout(r, 5000));
+    mo.disconnect();
+    return seen;
+  }, fish);
+  for (const [fish, when] of [['wahoo', 'just opened'], ['cobia', 'after wahoo']]) {
+    const s = await watch(fish);
+    ok(s.length === 2 && s[0] === 'finding' && s[1].length > 20, `${fish}, ${when}: "Finding spots…", then the list once (${s.map((t) => t.slice(0, 30).replace(/\n/g, ' ')).join(' > ')})`);
+  }
+  await ctx.close();
 });
 // three pages at a time
 await Promise.all([0, 1, 2].map(async () => { while (jobs.length) { const j = jobs.shift(); await j().catch((e) => ok(false, e.message.split('\n')[0])); } }));

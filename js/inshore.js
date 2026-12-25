@@ -15,7 +15,7 @@
 // Data: data/inshore/index.json + t_<tx>_<ty>.bin tiles (tools/build_inshore.py) and
 // data/inshore-rules.json (per-species habitat affinities, depth and seasonal shifts).
 // Scores are relative habitat suitability, not catch predictions.
-import { compileRules, SEASON_GATE } from './hotspot-engine.js';
+import { compileRules, SEASON_GATE, rareText } from './hotspot-engine.js';
 import { createInshoreModel, FEATURE_LABEL } from './inshore-model.js';
 import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
 import { tideHTML } from './conditions.js';
@@ -44,17 +44,19 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export async function initInshore(map, opts) {
   const { hotspots } = opts;
   const base = opts.base || 'data/';
-  const [index, R, rules, guide, salt, waters, grades] = await Promise.all([
+  const [index, R, rules, guide, salt, waters, best, grades] = await Promise.all([
     fetch(base + 'inshore/index.json').then((r) => r.json()),
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     loadGuide(base),
     readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null), // fresh, mixed and salty water
     readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null), // bay and beach fish far offshore
+    readTwice(base + 'fish-best-water.json', (r) => r.json()).catch(() => null), // which side of the state line boats catch each fish on
     readTwice(base + 'source-grades.json', (r) => r.json()).catch(() => null), // how good each source is: a limit on the score
   ]);
   if (salt) rules.salt = salt;
   if (waters) rules.waters = waters;
+  if (best) rules.bestWater = best;
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   // federal and sanctuary closed areas (e.g. Keys no-take zones, Dry Tortugas Research Natural Area):
@@ -250,6 +252,7 @@ export async function initInshore(map, opts) {
       if (r.depthR < 0.6 && Number.isFinite(cell.depth)) lim.push(cell.depth < r.params.depth.opt_min ? `shallower than they like right now (chart depth band about ${Math.max(1, Math.round(cell.depth))} ft)` : `deeper than they like right now (chart depth band about ${Math.round(cell.depth)} ft)`);
       if (r.season < SEASON_GATE) lim.push('not their season in this area');
       else if (r.season < 0.6 && spRule.season_by_region?.[r.region]) lim.push('most of these fish are somewhere else this time of year');
+      if (r.rare) lim.push(rareText(r.rare));
       if (r.pull < 0.85 && r.params.inletPull?.why) lim.push(r.params.inletPull.why);
       if (r.temp < 0.7 && Number.isFinite(r.sstF)) lim.push(`water near ${Math.round(r.sstF)}°F is outside their comfort range`);
       // tiles keep one depth per cell, mostly the middle of the chart's depth band (e.g. 12-18 ft -> ~15 ft)

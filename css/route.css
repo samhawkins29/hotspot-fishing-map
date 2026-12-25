@@ -19,6 +19,8 @@
   border: var(--border-w) solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-fg);
   font: inherit; font-weight: 700; cursor: pointer;
 }
+.rt-pair { display: flex; flex-wrap: wrap; gap: 0 6px; }
+.rt-pair .rt-replan { flex: 1 1 130px; width: auto; }
 .rt-replan:focus-visible { outline: none; box-shadow: var(--focus); }
 .rt-toggle::after { content: '▴'; color: var(--muted); flex: none; margin-left: auto; }
 .rt-toggle[aria-expanded="false"]::after { content: '▾'; }

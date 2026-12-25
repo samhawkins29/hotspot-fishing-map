@@ -3,8 +3,8 @@
 // your inlet (or your position); the run out to it is drawn dashed and is not part
 // of the GPX. Waypoints sit in the target fish's core depth band (wahoo 120-300 ft,
 // preferring 150-250) and legs never go under its safety floor (wahoo 110 ft) and within a max distance of the nearest inlet (60 nm default).
-// Stays put once drawn: panning doesn't re-plan it; "Re-plan for this view" on the card does (and a new fish
-// pick or a settings change re-plans for the view on screen). "Line settings" (the ⚙ button on the card) lets you turn the home port
+// A new line looks past the screen: it goes to the best water in reach of the inlet (reachBox), and the card offers "Show the line" when
+// that is off screen. Stays put once drawn: panning doesn't re-plan it; "Re-plan for this view" and the refresh button plan for the view on screen. "Line settings" (the ⚙ button on the card) lets you turn the home port
 // off (then the line is simply the best water on screen, with no run out: you run to it yourself),
 // pick straight runs or S-turns (and their size), set one waypoint depth band for the whole line,
 // the start point, max distance from port, line length and number of stops; Reset puts the defaults back.
@@ -17,10 +17,11 @@
 import { whenReady } from './map-ready.js';
 import { planRoute, makeWaterGraph, distNm, bearing, offset } from './route-plan.js';
 import { INLETS, DEFAULT_INLET } from './inlets.js';
+import { usableNm } from './boat.js';
 import { buildLedge } from './ledge.js';
 import { getDepthGrid } from './depth.js';
 import { compileClosedAreas, areaIndexAt, areaCloses } from './closed-areas.js';
-import { toDM, viewMoved } from './geo.js';
+import { toDM, viewMoved, viewBoxOf } from './geo.js';
 import { refreshBtnHTML, resultText, stampHTML } from './refresh.js';
 
 const SRC = 'route';
@@ -100,7 +101,10 @@ export function initRoute(map, opts) {
   // the view the line was planned for: new data (breaks, SST, GPS) re-plans inside it, panning doesn't
   let planBox = null, fishKey = null;
   let plannedAt = 0, refreshing = false, flash = '', flashTimer = null; // refresh button on the card
+  // useView: plan for what is on screen (you asked for this view). Off = the best water in reach of the inlet, wherever the map is.
+  let useView = false, anchor = null;
   const replanHere = () => { planBox = null; };
+  const planView = () => { useView = true; replanHere(); };
 
   const deeper = (ft) => (lon, lat) => { const d = depthAt(lon, lat); return d != null && d >= ft; };
   const nearMouth = (lon, lat) => INLETS.some((i) => Math.abs(i.lat - lat) < MOUTH_NM / 60 && distNm(i, { lon, lat }) <= MOUTH_NM);
@@ -284,6 +288,29 @@ export function initRoute(map, opts) {
   }
   const inBox = (p, bx) => p.lon >= bx.w && p.lon <= bx.e && p.lat >= bx.s && p.lat <= bx.n;
 
+  /** Where to plan when you didn't ask for this view: around the best-scoring water a boat can reach from the inlet for this view, the
+   *  same way Plan my trip picks (js/dayplan.js). { box, start }; null = plan for the view (it already holds that water, or there is none). */
+  let boxSeq = 0;
+  async function reachBox(ids) {
+    const hs = getHotspots();
+    if (!s.runout || !hs?.daySpots || !hs.scoreGrid?.() || !ids.length) return null; // home port off = the best water on screen
+    const v = viewBox(), start = pickStart(v), range = usableNm();
+    if (!start) return null;
+    let rows;
+    try { rows = await hs.daySpots(start.exit || start, ids, hs.month, Math.min(REACH[s.reach] || AUTO_REACH_MAX, range == null ? Infinity : range / 2)); }
+    catch (e) { console.warn('route: best water in reach', e); return null; }
+    const top = rows.flatMap((r) => r.spots.slice(0, 1)).reduce((a, b) => (!a || b.score > a.score ? b : a), null);
+    if (!top || inBox(top, v)) return null;
+    // the size of the view, kept between 24 and 60 nm across, so the line is as long as it would be on screen
+    const kx = Math.cos(top.lat * Math.PI / 180), h = clamp((v.n - v.s) / 2, 0.2, 0.5), w = clamp((v.e - v.w) / 2, 0.2 / kx, 0.5 / kx);
+    return { box: { w: top.lon - w, e: top.lon + w, s: top.lat - h, n: top.lat + h }, start };
+  }
+  const offScreen = () => { const v = viewBoxOf(map); return !!plan && plan.stops > 1 && !plan.points.some((p) => inBox(p, v)); };
+  function showLine() {
+    const lons = plan.points.map((p) => p.lon), lats = plan.points.map((p) => p.lat);
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: { top: 90, bottom: 240, left: 60, right: 60 }, maxZoom: 11, duration: 1200 });
+  }
+
   function hotspotCandidates(bx, sepNm) {
     const hs = getHotspots()?.scoreGrid?.();
     if (!hs) return [];
@@ -380,11 +407,16 @@ export function initRoute(map, opts) {
     if (hiddenForFish) { plan = null; draw(); renderCard(); return; }
     // a different set of trolled fish: plan for the view on screen
     const key = tr.ids.slice().sort().join(',');
-    if (key !== fishKey) { fishKey = key; planBox = null; }
+    if (key !== fishKey) { fishKey = key; planBox = null; useView = false; }
     if (s.sturns && !sst) { try { sst = await getSST(); } catch { sst = null; } }
     ex = await loadExtras();
     plannedAt = Date.now();
-    const bx = planBox || (planBox = viewBox());
+    if (!planBox) {
+      const my = ++boxSeq, b = (!useView && await reachBox(tr.ids)) || { box: viewBox(), start: null };
+      if (my !== boxSeq) return; // a newer plan took over while this one looked for water
+      planBox = b.box; anchor = b.start;
+    }
+    const bx = planBox;
     const diag = distNm({ lon: bx.w, lat: bx.s }, { lon: bx.e, lat: bx.n });
     const budget = LENGTHS[s.len] || autoLen(diag);
     const maxStops = STOPS[s.stops] || clamp(Math.round(3 + diag / 50), 3, 10);
@@ -427,7 +459,7 @@ export function initRoute(map, opts) {
     let reach = REACH[s.reach] || AUTO_REACH;
     let cands = all.filter((c) => c.port <= reach);
     if (!REACH[s.reach] && cands.length < 2) { reach = AUTO_REACH_MAX; cands = all.filter((c) => c.port <= reach); }
-    let start = pickStart(bx);
+    let start = anchor || pickStart(bx);
     // Auto starts from Mayport whenever it is on screen. If all the good water is farther than a normal run from there
     // (yellowfin off Ponce Inlet are 90 nm from Mayport), start from the inlet nearest the best of it instead.
     if (s.start === 'auto' && start.id === DEFAULT_INLET && cands.length && cands.every((c) => distNm(c, start) > AUTO_REACH)) {
@@ -514,7 +546,7 @@ export function initRoute(map, opts) {
     const plan1 = async () => { clearTimeout(timer); await replan(); };
     let res = { how: 'fail', age: '' };
     try {
-      replanHere(); renderCard(null, true);
+      planView(); renderCard(null, true);
       await plan1();
       res = (await opts.refreshData?.()) || res;
       await plan1();
@@ -642,6 +674,7 @@ ${pts}
       ? `<span class="rt-title"><strong>${esc(from)} · ${plan.totalNm.toFixed(1)} nm</strong><small>${plan.stops} stops${s.sturns ? ', S-turns' : ''}</small></span>`
       : `<span class="rt-title"><strong>Trolling route</strong><small>${plan && plan.stops === 1 ? '1 spot, no line' : 'No route'}</small></span>`;
     const movedAway = plan && plan.stops > 1 && planBox && viewMoved(planBox, viewBox());
+    const off = offScreen();
     const ri = s.runout ? plan?.runIn : null;
     const runLi = ri ? `<li class="rt-run"><span>Run out from ${esc(ri.from)}${ri.via ? `, ${esc(ri.via)},` : ''} → ${esc(ri.to)}</span><b>${Number.isFinite(ri.nm) ? `${ri.nm.toFixed(1)} nm  ${brg3(ri.brg)}` : 'no water route'}</b></li>` : '';
     const legs = runLi + (plan ? plan.legs.map((l) => (l.kind === 'sturns'
@@ -659,7 +692,8 @@ ${pts}
       </div>
       <p class="rt-note rt-upd" role="status">${flash ? esc(flash) : stampHTML(plannedAt)}</p>
       ${note ? `<p class="rt-note">${esc(note)}</p>` : ''}
-      ${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}
+      ${off ? `<p class="rt-note rt-off">The line is off your screen${useView ? '' : ', on the best water in reach'}.</p>` : ''}
+      ${off || movedAway ? `<div class="rt-pair">${off ? '<button type="button" class="rt-replan rt-show" data-act="showline">Show the line</button>' : ''}${movedAway ? '<button type="button" class="rt-replan" data-act="replan">Re-plan for this view</button>' : ''}</div>` : ''}
       <div class="rt-body" ${s.open ? '' : 'hidden'}>
         ${lastInfo ? `<p class="rt-from">Waypoints in ${esc(lastInfo.floor.label)} water, legs never shallower than ${legFt(lastInfo.floor.ft)} ft, within ${lastInfo.reach} nm of an inlet${s.runout ? '' : '. Home port off: best water on screen, no run out'}</p>` : ''}
         <button type="button" class="rt-settings" data-act="settings" aria-expanded="${s.setOpen}">⚙ Line settings${changed() ? ' <span class="rt-dot">changed</span>' : ''}</button>
@@ -691,7 +725,8 @@ ${pts}
     else if (act === 'pattern') { const v = btn.dataset.v === 's'; if (v !== s.sturns) setAndReplan('sturns', v); }
     else if (act === 'ssize') { if (btn.dataset.v !== s.ssize) setAndReplan('ssize', btn.dataset.v); }
     else if (act === 'reset') { Object.assign(s, DEFAULTS); save(); replanHere(); renderCard(null, true); replan(); }
-    else if (act === 'replan') { replanHere(); replan(); }
+    else if (act === 'replan') { planView(); replan(); }
+    else if (act === 'showline') showLine();
     else if (act === 'refresh') refreshNow();
     else if (act === 'gpx') download();
     else if (act === 'share') share();
@@ -721,7 +756,7 @@ ${pts}
   // panning keeps the line; with no line yet, try again for the new view
   map.on('moveend', () => {
     if (!s.on || hiddenForFish) return;
-    if (!plan || plan.stops < 2) { replanHere(); schedule(); } else renderCard();
+    if (!plan || plan.stops < 2) { planView(); schedule(); } else renderCard();
   });
   breaks?.onChange?.(() => schedule(100));
   setInterval(() => {
@@ -735,7 +770,7 @@ ${pts}
     id: 'route', label: 'Trolling route (wahoo line)',
     get on() { return s.on; },
     get opacity() { return s.opacity; },
-    setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) replanHere(); apply(); if (s.on) schedule(0); renderCard(); },
+    setOn(v) { s.on = !!v; save(); ensureLayers(); if (s.on) { useView = false; replanHere(); } apply(); if (s.on) schedule(0); renderCard(); },
     setOpacity(v) { s.opacity = clamp(v, 0, 1); save(); apply(); },
   };
   whenReady(map, () => { ensureLayers(); schedule(300); });

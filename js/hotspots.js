@@ -69,7 +69,7 @@ export async function initHotspots(map, opts = {}) {
   const base = opts.base || 'data/';
   // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
   const firstInputs = readInputs();
-  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt, waters] = await Promise.all([
+  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt, waters, best] = await Promise.all([
     readTwice(base + 'hotspot-rules.json', (r) => r.json()),
     opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
     loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
@@ -91,9 +91,11 @@ export async function initHotspots(map, opts = {}) {
     readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null),
     // bay and beach fish that aren't caught far offshore: optional, without it they score out there on depth alone
     readTwice(base + 'fish-waters.json', (r) => r.json()).catch(() => null),
+    readTwice(base + 'fish-best-water.json', (r) => r.json()).catch(() => null), // which side of the state line boats catch each fish on
   ]);
   if (salt) rules.salt = salt;
   if (waters) rules.waters = waters;
+  if (best) rules.bestWater = best;
   if (grades) rules.trust = grades.trust;
   const C = compileRules(rules);
   const S = packStructures(structFC, fill);
@@ -128,6 +130,7 @@ export async function initHotspots(map, opts = {}) {
     on: true,
     opacity: 0.75,
     last: null, // last scored result
+    lastFor: '', // the fish and month `last` is for
   };
   const listeners = new Set();
   const emit = () => listeners.forEach((fn) => { try { fn(controller); } catch (e) { console.error(e); } });
@@ -240,19 +243,25 @@ export async function initHotspots(map, opts = {}) {
   }
 
   let scoring = null, again = false;
+  const wanted = () => `${[...state.selected].sort().join()}|${state.month}`;
   async function recompute() {
     if (scoring) { again = true; return scoring; }
     scoring = (async () => {
       do {
         again = false;
         await inputsReady();
-        if (!state.selected.size) { state.last = null; draw(); break; }
+        if (!state.selected.size) { state.last = null; state.lastFor = ''; draw(); break; }
+        const want = wanted();
         const res = await call({ type: 'score', ids: [...state.selected], month: state.month });
         state.last = res;
+        state.lastFor = want;
         draw();
       } while (again);
     })();
-    try { await scoring; } finally { scoring = null; emit(); }
+    try { await scoring; } catch (e) {
+      if (state.lastFor !== wanted()) { state.last = null; state.lastFor = wanted(); } // nobody is left waiting, or shown another fish's scores
+      throw e;
+    } finally { scoring = null; emit(); }
   }
 
   // ---- explanation HTML ----
@@ -505,6 +514,8 @@ export async function initHotspots(map, opts = {}) {
       if (!r || !state.selected.size || !state.on) return null;
       return { grid: GRID, score: r.score, fine: r.fine || null, best: r.best, ids: r.ids, names: r.ids.map((id) => C.byId[id]?.common || id), minScore: C.minScore };
     },
+    /** Are the scores for the fish and month picked now still being worked out? (New water data for the same fish doesn't count.) */
+    get waiting() { return state.on && state.selected.size > 0 && state.lastFor !== wanted(); },
     /** For Top spots: the reef or wreck behind each point's score ([{lon, lat, name} | null]), when the
      *  best fish there scores on structure and the reef is within about one cell. */
     async snapSpots(points) {

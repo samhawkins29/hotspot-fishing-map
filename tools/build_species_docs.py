@@ -124,6 +124,14 @@ for _sid, _n in {"southern_flounder": ["SW"], "atlantic_croaker": ["SW"], "black
                  "sand_seatrout": ["SW", "PAN"], "spot": ["SW"], "southern_kingfish": ["SW", "BIGBEND", "PAN"], "gulf_kingfish": ["BIGBEND"], "common_snook": ["NE"], "bonefish": ["KEYS"]}.items():
     _t = "; ".join(f"{g} {_FAR[_sid][g]['caught']} of {_FAR[_sid][g]['trips']:,} boats" for g in _n)
     MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", FAR_PR, "merged", f"No score past state waters where boats out there don't catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Bay and beach fish far offshore)."))
+# Fish boats catch closer in, 2026-12-25: fair at best past state waters (tools/fish_waters_2026_12/best_water.py).
+HELD_PR = 164
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fish-best-water.json"), encoding="utf-8") as _f:
+    _BEST = json.load(_f)["species"]
+for _sid, _v in _BEST.items():
+    _t = "; ".join(f"{g} {a['off'][0]} of about {round(a['off'][1], -1):,} boats, against {a['near'][0]} of about {round(a['near'][1], -1):,} closer in" for g, a in {**_v.get("areas", {}), **_v.get("also", {})}.items() if a.get("fair"))
+    if _t:
+        MANUAL_CHANGES.setdefault(_sid, []).append(("2026-12-25", HELD_PR, "merged", f"Fair at best (59) past state waters, where boats rarely catch it: {_t} (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in)."))
 # "Uncommon here" review, 2026-12-21 (PR 75): raised only where a public source backs a regular catch.
 MANUAL_CHANGES.setdefault("lane_snapper", []).append(("2026-12-21", 75, "open", "SW season May-Sep 0.5 -> 0.6 (other months stay 0.5), so it is no longer badged Uncommon here in summer and SW now sits above Big Bend. Why: Gulf Council lane snapper paper: about 98% of Gulf landings are in Florida, most in May-Aug; FWC: most common in south Florida. The SW vs Keys split is not published, so 0.6 is an estimate."))
 MANUAL_CHANGES.setdefault("gag", []).append(("2026-12-21", 75, "open", "ECF season 0.5 -> 0.6 all year (same as NE), so gag off Canaveral and Fort Pierce lose the Uncommon here badge. Why: SEDAR 71-WP05 puts east Florida far above every other South Atlantic state for gag recreational landings; NOAA notes gag spawning aggregations on the Oculina reefs from Fort Pierce to Cape Canaveral. Month shape is an estimate."))
