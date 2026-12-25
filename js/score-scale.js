@@ -1,0 +1,40 @@
+// What a hot spot score is allowed to be. The factors (hotspot-engine.js, inshore-model.js) say how well the water suits the
+// fish; the limits here say how sure and how complete that is. The lowest limit wins, so one weak point can't be averaged away:
+//   weakest factor   the 90s need every main factor to be strong at the spot itself
+//   not seen today   a main factor nobody could read (clouds, no satellite, no chart depth) can't count as good
+//   sources          a score resting on values without a cited source stays out of the top bands
+//   real catches     reef fish: habitat alone doesn't find the best reefs (docs/SCORING.md), so the 90s need survey catches there
+// The bands and the numbers below are judgment calls, checked on held-back catches: docs/SCORING.md, "How high a score can go".
+
+/** No spot scores higher. Even the best reefs come up empty on many trips, so 100 would promise too much. */
+export const TOP_SCORE = 95;
+/** Bands as shown: fair, good, very good, prime. */
+export const PRIME = 90;
+/** A factor counts as a main one from this share of the fish's weights. */
+export const MAIN_SHARE = 0.15;
+/** Smaller factors, from this share up, can't hold a spot down much, but the 90s need them at least this good, and seen today. */
+export const MINOR_SHARE = 0.1, MINOR_MIN = 0.7;
+/** A fish scored on one main factor (swordfish: depth) covers wide water: nothing says which part of it is best. */
+export const ONE_FACTOR_MAX = 89;
+/** A main factor not read today (clouds, no image, no chart depth): just under "very good". */
+export const UNSEEN_MAX = 74;
+/** A main factor known only from an older day, or one satellites can't read near the coast: just under "prime". */
+export const OLD_MAX = 89;
+/** A reef nobody surveyed, a fish the surveys can't tell us about, or too few visits. On held-back catches these reefs did no better than the usual. */
+export const UNPROVEN_MAX = 84;
+
+const line = (x, pts) => {
+  if (!(x > pts[0][0])) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+  return pts[pts.length - 1][1];
+};
+/** Highest score with a main factor this good (0..1): 90 needs 0.9, "very good" just over half. */
+export const weakestMax = (v) => line(v, [[0, 40], [0.2, 59], [0.5, 74], [0.9, PRIME], [1, TOP_SCORE]]);
+/** Highest score when this share (0..1) of what is scored rests on good cited sources. */
+export const sourceMax = (share) => line(share, [[0, 74], [0.5, 85], [0.75, PRIME], [1, TOP_SCORE]]);
+/** Highest score where survey crews worked: catch rate next to the area's best tenth of reefs (0..1). */
+export const catchMax = (rate) => line(rate, [[0, 59], [0.5, 79], [0.9, PRIME], [1, TOP_SCORE]]);
+
+/** Hold a score under its limit. Ranking values are squeezed, not cut, so spots at the same limit keep their order. */
+export const holdScore = (s, max) => Math.min(Math.round(s), Math.floor(max + 1e-9));
+export const holdFine = (f, max) => { const m = Math.floor(max + 1e-9); return f > m ? m + 0.99 * (1 - Math.exp((m - f) / 30)) : f; };

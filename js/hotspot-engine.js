@@ -9,6 +9,7 @@
 
 import { compileModifiers, modMult, capExtras } from './modifiers.js';
 import { surveyTerm, surveyNear, blendSurvey } from './survey.js';
+import { TOP_SCORE, MAIN_SHARE, MINOR_SHARE, MINOR_MIN, ONE_FACTOR_MAX, UNSEEN_MAX, OLD_MAX, UNPROVEN_MAX, weakestMax, sourceMax, catchMax, holdScore, holdFine } from './score-scale.js';
 
 export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
 
@@ -103,10 +104,16 @@ export function compileRules(rules) {
     const infoOnly = !!sp.info_only_note;
     // caught-here tier per region (2 common, 1 occasional, 0 rare = hidden and not scored); 1 if no list
     const tier = regions.map((r) => localTierOf(rules.regional_species?.regions?.[r.id], sp.id));
+    const wRaw = { sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0, slope: sp.slope?.target ? (w.slope || 0) : 0 };
+    const wSum = FACTOR_KEYS.reduce((a, k) => a + wRaw[k], 0) || 1, trust = rules.trust?.[sp.id];
     return {
       id: sp.id, raw: sp, common: sp.common_name, group: sp.group, zones: sp.zones || [],
       inshore: (sp.zones || []).includes('inshore'),
-      w: bySource({ sst: usesSst ? (w.sst || 0) : 0, front: w.front || 0, chl: sp.chlorophyll?.preferred_mg_m3 ? (w.chl || 0) : 0, depth: w.depth || 0, struct: w.struct || 0, slope: sp.slope?.target ? (w.slope || 0) : 0 }, rules.trust?.[sp.id]),
+      w: bySource(wRaw, trust),
+      // factors that can hold the score down on their own, by the fish's own weights (before the source ratings lighten them)
+      main: FACTOR_KEYS.filter((k) => wRaw[k] / wSum >= MAIN_SHARE),
+      minor: FACTOR_KEYS.filter((k) => wRaw[k] / wSum >= MINOR_SHARE - 1e-9 && wRaw[k] / wSum < MAIN_SHARE),
+      sourceMax: trust ? sourceMax(FACTOR_KEYS.reduce((a, k) => a + wRaw[k] * (trust[TRUST_KEY[k]] || 0), 0) / wSum) : TOP_SCORE,
       sst: usesSst ? sp.sst_c : null,
       lethal: sp.sst_c?.lethal_min ?? null,
       coldRule: !!sp.cold_rule,
@@ -338,7 +345,7 @@ export function buildStructIndex(C, sp, S, skip = null) {
  *  (tie-break) and out.near = distinct candidates within 0.25 nm of the cell centre. */
 const NEAR_NM = 0.25;
 export function structK(idx, S, lon, lat, out) {
-  out.k = 0; out.best = -1; out.d = Infinity; out.kFine = 0; out.near = 0;
+  out.k = 0; out.kOne = 0; out.best = -1; out.d = Infinity; out.kFine = 0; out.near = 0;
   if (!idx) return 0;
   const cosl = Math.cos(lat * Math.PI / 180);
   const rLat = (idx.maxNm + CELL_HALF_NM) / 60, rLon = rLat / cosl;
@@ -396,6 +403,7 @@ export function structK(idx, S, lon, lat, out) {
   const bonus = Math.min(idx.dCap, idx.dPer * (count - 1));
   const K = Math.min(1, kmax + bonus);
   out.k = K;
+  out.kOne = kmax; // the best single reef or wreck, without the bonus for others around it
   out.kFine = kmaxRaw + bonus;
   return K;
 }
@@ -477,6 +485,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   }
   let conf = sp.conf;
   let dropped = false;
+  const how = {}; // factors not measured here today: 'unseen' or 'old'
   const S_ = { sst: NaN, front: NaN, chl: NaN, depth: NaN, struct: NaN, slope: NaN };
   const sstC = Number.isFinite(env.sstF) ? (env.sstF - 32) * 5 / 9 : NaN;
 
@@ -494,10 +503,10 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
       // bottom fish deeper than ~60 ft sit below the cold surface layer
       if (sp.group === 'reef_bottom' && depth > 60) s = Math.max(s, 0.4);
       S_.sst = s;
-      if (!Number.isFinite(sstC)) dropped = true;
+      if (!Number.isFinite(sstC)) { dropped = true; how.sst = 'old'; }
     } else {
-      if (env.hasSst) S_.sst = GAP_NEUTRAL;
-      dropped = true;
+      S_.sst = GAP_NEUTRAL; // unknown water is never better than measured, merely fair water
+      how.sst = 'unseen'; dropped = true;
     }
   }
   if (sp.w.front > 0) {
@@ -508,19 +517,20 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     } else {
       // unknown (cloud gap): the old neutral 0.5, so a gap never beats water measured with no front
       S_.front = Math.max(sp.frontFloor, 0.5);
-      dropped = true;
+      how.front = 'unseen'; dropped = true;
     }
   }
   // weedline seen by satellite at/near this cell (env.sarg 0..1, NaN = none/cloud): no weed = no effect
   let weedLift = false;
   if (sp.weed && sp.w.front > 0 && env.sarg > 0) {
     const s = 0.5 + 0.5 * env.sarg;
-    if (s > S_.front) { S_.front = s; weedLift = true; }
+    if (s > S_.front) { S_.front = s; weedLift = true; how.front = null; }
   }
   let inMask = false, chlFrom = '';
   if (sp.w.chl > 0) {
     if (depth < C.chlMaskFt) {
       inMask = true; // coastal mask: chlorophyll not trusted, term dropped
+      how.chl = 'old';
       if (sp.chlEdgeW > 0) conf--;
     } else if ((Number.isFinite(env.chl) && env.chl > 0) || (env.hasChl && env.chlBack > 0)) {
       // cloud gap in today's image: the newest older daily (up to 7 days back) that saw this spot,
@@ -531,10 +541,10 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
       const e = sp.chlEdgeW;
       S_.chl = Number.isFinite(env.edge) ? (1 - e) * lvl + e * env.edge : lvl;
       if (sp.w.chl >= 0.1 && (back ? env.chlBackAgeDays : env.chlAgeDays) > 3) conf--;
-      if (back) chlFrom = env.chlBackDate || '?';
+      if (back) { chlFrom = env.chlBackDate || '?'; how.chl = 'old'; }
     } else {
-      if (env.hasChl) S_.chl = CHL_GAP_NEUTRAL; // cloud gap in a chlorophyll image we have
-      dropped = true;
+      S_.chl = CHL_GAP_NEUTRAL;
+      how.chl = 'unseen'; dropped = true;
     }
   }
   let opt = D;
@@ -552,7 +562,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
       S_.slope = sp.slope.floor + (1 - sp.slope.floor) * K;
     } else S_.slope = sp.slope.floor;
   }
-  const so = { k: 0, best: -1, d: Infinity, kFine: 0, near: 0 };
+  const so = { k: 0, kOne: 0, best: -1, d: Infinity, kFine: 0, near: 0 };
   let structFine = NaN;
   if (sp.w.struct > 0) {
     const K = structK(structIdx, S, env.lon, env.lat, so);
@@ -573,9 +583,11 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   // what survey crews really caught around here (js/survey.js), for the reef fish it was shown to help
   const habitat = hsi;
   const rid = C.regions[env.region].id;
+  let sure = 0; // how far catches stand in for the map's guess at the reef, 0..1
   const caught = C.survey ? surveyTerm(C.survey, sp.id, rid, env.lon, env.lat, depth) : null;
   if (caught) {
     const on = sp.w.struct > 0 ? Math.max(caught.onReef, Math.min(1, so.k / SURVEY_FULL_STRUCT)) : 1;
+    sure = caught.trust * on;
     hsi = blendSurvey(hsi, caught, on);
     hsiFine = blendSurvey(hsiFine, caught, on);
   }
@@ -593,10 +605,25 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   // extras (written modifiers x ledge-break bonus) move the score at most 30% either way
   const extras = capExtras((1 + (lb ? lb.bonus : 0) * ledgeK) * modK);
   const base = 100 * seasonW * gateLethal * extras;
-  let score = Math.min(100, Math.round(base * hsi));
   const peak = sp.peak?.[env.region] ?? 1;
-  const cap = peak < SEASON_SLOW_BELOW ? UNCOMMON_MAX : season < SEASON_SLOW_BELOW ? SLOW_MONTH_MAX : 100;
-  if (score > cap) score = cap;
+  // the lowest limit wins (js/score-scale.js); extras and good neighbors can't lift a spot past it
+  let cap = sp.sourceMax, capBy = 'source';
+  const limit = (m, why) => { if (m < cap) { cap = m; capBy = why; } };
+  // fish caught here outweigh a weak guess about the bottom, by the same share as in the score
+  for (const k of sp.main) {
+    if (how[k]) limit(how[k] === 'unseen' ? UNSEEN_MAX : OLD_MAX, `${how[k]}:${k}`);
+    const v = k === 'struct' ? sp.struct.floor + (1 - sp.struct.floor) * so.kOne : S_[k];
+    if (Number.isFinite(v)) limit(weakestMax(v ** (1 - sure)), k);
+  }
+  for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, k);
+  if (sp.main.length < 2) limit(ONE_FACTOR_MAX, 'one');
+  if (sp.group === 'reef_bottom') {
+    if (caught && caught.trust >= SURVEY_CONF_TRUST) limit(catchMax(caught.rate), 'catch');
+    else limit(UNPROVEN_MAX, 'unproven');
+  }
+  if (season < SEASON_SLOW_BELOW) limit(SLOW_MONTH_MAX, 'slow');
+  if (peak < SEASON_SLOW_BELOW) limit(UNCOMMON_MAX, 'uncommon');
+  const score = holdScore(base * hsi, cap);
   // tie-break (under 1 point, never shown): taller relief past full credit (log scale), depth
   // near the middle of the core band, close to steep bottom, more distinct reefs within 0.25 nm
   let tb = 0;
@@ -610,14 +637,13 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
     if (so.near > 0) tb += 0.15 * Math.min(1, so.near / 5);
   }
   let fine = score > 0 ? Math.max(0, base * hsiFine + tb) : 0;
-  // squeeze (not clamp) the ranking value under the cap so capped spots keep their order
-  if (fine > cap) fine = cap + 0.99 * (1 - Math.exp((cap - fine) / 30));
+  fine = holdFine(fine, cap);
   if (dropped) conf--;
   if (sp.seasonEstimate) conf--;
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, cap, capBy, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
