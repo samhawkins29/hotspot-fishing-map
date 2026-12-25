@@ -11,12 +11,24 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### pending merge — Plan my trip says why red snapper isn't picked, and links to where you declare the trip
+## 2026-12-24
+
+### 10:25 PM — Plan my trip says why red snapper isn't picked, and links to where you declare the trip ([#146](https://github.com/samhawkins29/hotspot-fishing-map/pull/146))
 
 - **What:** A fish that is in season but left out of our picks now says why. **Red snapper** on the Atlantic side shows the last open day, that you must declare the trip with FWC before leaving the dock, a **Declare your trip** link and an **Add** button. The link is also on the red snapper card, on its stop in **My day**, in **Get ready** and in **Fishing rules**. Closed fish are folded under **Also not picked**, with the day they open.
 - **Why:** Samuel (Dec 24, voice), planning from St. Augustine: "Why doesn't it show red snapper?" and "if you just have to declare for it, it should tell the user and it should offer a link". The planner skipped any fish with special terms and never said so. The terms are from FWC's Atlantic red snapper page, read Dec 24.
 
-## 2026-12-24
+### 10:18 PM — The nautical chart fills in much faster when NOAA is slow ([#147](https://github.com/samhawkins29/hotspot-fishing-map/pull/147))
+
+- **What:** a chart piece that is late is asked for again after 2.5 seconds instead of waited for. At the spot in Samuel's phone picture (St. Johns River, zoomed in) the screen filled in 10 to 15 seconds in three tries; before, it was not full after 75. Still no stretched pictures, and pieces are still saved for offline. With GPS on, the "Chart loading…" note no longer sits on the corner of the **Man overboard** button on phones: it stands beside it, with large text too.
+- **Why:** Samuel (Dec 24, 8:52 PM): "Rendering is slow". NOAA's server left about 4 in 10 requests hanging for 42 seconds and answered the others almost at once, and the app waited for the hanging ones. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Chart pictures".
+
+### 10:05 PM — Our own sharp chart, as a second choice ([#135](https://github.com/samhawkins29/hotspot-fishing-map/pull/135))
+
+- **What:** **Maps > Sharp chart (new)**: a nautical chart the app draws itself from NOAA's chart data, for all of Florida. Lines and numbers stay sharp at every zoom, and more detail opens up as you go in. It is calmer to look at: soft blues for depth, thin zone outlines, red and green marks that look like the real buoys, with Day, Night and Sunlight looks. Three switches for less on screen (depth numbers, zones and rules, names and bottom type); dangers, buoys and lights always show. Tap anything to see in plain words what it is. Works offline and with Download this area. It updates itself from NOAA every week, after checking every buoy, danger and depth against NOAA's data. The **NOAA chart stays the default**. New `js/chart-sharp.js`, `js/chart-draw.js`, `js/chart-tilefiles.js`, `js/chart-explain.js`, `tools/chart/`, `.github/workflows/chart.yml`, `dev/sharp-chart-check.mjs`, [docs/SHARP-CHART.md](docs/SHARP-CHART.md). Replaces the test page of [#26](https://github.com/samhawkins29/hotspot-fishing-map/pull/26). SW v111-sharpchart-1.
+- **Easy to read:** NOAA's dangers, lights and buoys are drawn over our own reef and wreck dots, never under them. Depths and buoy numbers are bigger, and white marks are dimmed at night. On both charts, words like "Charted obstruction" are no longer written on the map: tap the dot.
+- **Offline:** a saved area is never spoiled by losing signal in the middle of a chart update, a spot that isn't saved says so on grey instead of looking like open water, a half-finished download says so, and downloading again only gets what is missing.
+- **Why:** Samuel (Dec 24): the nautical chart should be "almost like a GIS chart that can open and close and expand and be nice", with "no stretched pictures". NOAA's chart is a picture made on a slow server, so it can only be stretched or waited for.
 
 ### 9:57 PM — Picking a spot: one start, a list that stays put, names on the cards ([#145](https://github.com/samhawkins29/hotspot-fishing-map/pull/145))
 
