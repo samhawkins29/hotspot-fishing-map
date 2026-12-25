@@ -107,6 +107,9 @@ that much, read the list in the failed run and start the workflow by hand with *
 list of each layer. `whole.py` checks that every file arrived, before the chart goes on the release and on the site. The release keeps
 the last three charts: delete the newest file there to go back one. The feed alarm opens an issue when the chart is over 10 days old.
 
+The depth lines, tapped depths and charted dangers are built in the same run, with their own comparison ([DEPTHS.md](DEPTHS.md#every-week)).
+If either is refused, neither is published. The failed step says which one.
+
 What it can't catch: one harbor chart missing somewhere in Florida may be too small a change to notice, and so is a slow loss of under 10% a week. The limits are
 our own judgment; adjust them if a normal Sunday is refused.
 

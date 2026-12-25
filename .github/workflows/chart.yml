@@ -1,7 +1,8 @@
 name: Update the sharp chart from NOAA
 
-# NOAA refreshes its chart data weekly. This rebuilds data/chart/ (docs/SHARP-CHART.md), checks it against NOAA's data and
-# keeps it as a download on the "chart-data" release, where pages.yml picks it up. The files are too big for the repository.
+# NOAA refreshes its chart data weekly. This rebuilds data/chart/ (docs/SHARP-CHART.md) and the depths that go with it (depth lines,
+# tapped depths, charted dangers: docs/DEPTHS.md, "Every week"), checks them against NOAA's data and
+# keeps them as a download on the "chart-data" release, where pages.yml picks it up. The files are too big for the repository.
 on:
   schedule:
     - cron: "40 7 * * 0"   # Sundays, 2:40 or 3:40 AM Eastern
@@ -13,9 +14,17 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["tools/chart/**", ".github/workflows/chart.yml"]
+    paths: &paths
+      - "tools/chart/**"
+      - ".github/workflows/chart.yml"
+      - "tools/chart_caps.py"
+      - "tools/build_contours.py"
+      - "tools/cap_depths.py"
+      - "tools/build_dangers.py"
+      - "tools/bathy.py"
+      - "data/bathy/b_*"
   pull_request:            # builds and checks, publishes nothing
-    paths: ["tools/chart/**", ".github/workflows/chart.yml"]
+    paths: *paths
 
 permissions:
   contents: write
@@ -37,7 +46,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install shapely numpy scipy
+      - run: pip install shapely numpy scipy rasterio contourpy==1.4.0
 
       - name: Get tippecanoe
         uses: actions/cache@v4
@@ -97,6 +106,16 @@ jobs:
       - name: Check it against NOAA's data
         run: python tools/chart/check_chart.py raw data/chart
 
+      # The repository's own depths are what to compare with until the release has a set
+      - name: Build the depths and check them against NOAA's data
+        run: |
+          python3 -I tools/chart/depths.py pack data repo-depths
+          python tools/build_contours.py raw
+          python tools/cap_depths.py raw
+          python tools/build_dangers.py raw
+          node dev/contours-check.mjs
+          python3 -I tools/chart/depths.py pack data depths
+
       # check_chart.py can't see what NOAA's service left out or renamed: the download lacks it too. So compare with last time.
       # Not reaching GitHub stops the job, and so does having no last chart (then look at the new one and run this by hand with "accept").
       - name: Get the last good chart
@@ -121,6 +140,14 @@ jobs:
           if [ -d last/chart ]; then python tools/chart/check_last.py data/chart --last last/chart $ACCEPT
           elif [ -z "$ACCEPT" ]; then echo "::error::no last good chart to compare with"; exit 1; fi
 
+      - name: Compare the depths with the last good ones
+        env:
+          ACCEPT: ${{ (inputs.accept || github.event_name == 'pull_request') && '--accept' || '' }}
+        run: |
+          last=repo-depths
+          if [ -d last/depths ]; then python3 -I tools/chart/depths.py whole last/depths; last=last/depths; fi
+          python tools/chart/check_depths.py depths --last "$last" $ACCEPT || { echo "::error::the depths were refused, not the chart: read the list above"; exit 1; }
+
       # Under a new name, so the last chart is there until the new one is up. Three are kept: deleting the newest one goes back.
       - name: Publish
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -129,7 +156,7 @@ jobs:
         run: |
           set -o pipefail
           new="chart-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.tar"
-          tar -cf "$new" -C data chart
+          tar -cf "$new" -C data chart -C "$PWD" depths
           gh release view chart-data >/dev/null 2>&1 || gh release create chart-data --title "Sharp chart data" --latest=false \
             --notes "Built from NOAA's public chart data by .github/workflows/chart.yml. Not for navigation."
           gh release upload chart-data "$new"
