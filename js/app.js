@@ -6,7 +6,9 @@ import { chartTemplate, initChartRetry, neverStretch, addChartUnder } from './ch
 import { BLANK_TILE, isReady, watchReady, whenReady } from './map-ready.js';
 import { depthFine, depthNow, addBathyLayer } from './bathy.js';
 import { addReliefLayer, surveyAt } from './relief.js';
-import { fishRulesReady, rulesSheetHTML, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { fishRulesReady, closedNow, keepAt, rulesStale } from './fishrules.js';
+import { initRulesSheet } from './rules-sheet.js';
+import { initA11y } from './a11y.js';
 import { closureFor, cardDate, keepOnDate, isoDate, opensAfter } from './closed-seasons.js';
 import { watersOf, STATE_WATERS_ONLY } from './fishrank-engine.js';
 import { buoyNow, userLimits } from './today.js';
@@ -728,7 +730,7 @@ async function refreshFromMaps() {
 function renderMapsMenu() {
   const mode = basemap?.mode || settings.basemap.mode;
   $('#maps-choices').innerHTML = BASEMAP_CHOICES.map((c) =>
-    `<button type="button" class="tm-item" role="menuitemradio" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}" aria-checked="${c.id === mode}">` +
+    `<button type="button" class="tm-item" data-map="${esc(c.id)}" aria-pressed="${c.id === mode}">` +
     `<span class="tm-ico">${MAP_ICONS[c.id] || '▦'}</span><span class="tm-txt">${esc(c.id === 'chart' ? 'NOAA chart' : c.label)}` +
     `${c.id !== 'chart' && navigator.onLine === false ? '<small>Needs internet: only places you looked at with signal show</small>'
       : c.id === 'today' && mode === 'today' && basemap ? `<small>${esc(basemap.hint())}</small>` : `<help-note>${esc(MAP_HELP[c.id] || '')}</help-note>`}</span></button>`).join('');
@@ -1405,13 +1407,8 @@ document.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.tools-menu, [aria-haspopup]')) return;
   closeMenus();
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  closeMenus();
-  for (const p of Object.keys(PANELS)) togglePanel(p, false);
-  views.close();
-  closeTrip();
-});
+// Escape, focus and screen reader names for every sheet and menu: js/a11y.js
+initA11y();
 // Rail pins and search-everything (js/rail.js)
 const GENERIC_STRUCT = /^(charted|mapped|survey-confirmed|foul ground|fish haven)/i;
 let reefIndex = null;
@@ -1564,18 +1561,16 @@ function alertMsg(text) {
   togglePanel('info-sheet', true);
 }
 
-// Rules reminder
+// Fishing rules (js/rules-sheet.js): "Can I keep it?" for the water on screen, then where each rule book applies
+const rulesSheet = initRulesSheet({
+  fetchJSON,
+  species: () => (hotspots?.species || []).filter((x) => !x.infoOnly).map((x) => ({ id: x.id, name: x.common_name })).sort((x, y) => x.name.localeCompare(y.name)),
+  // the point too, not just the area: redfish, snook and trout rules change along the coast
+  water: () => { const c = map.getCenter(), id = hotspots?.species?.[0]?.id, region = id && hotspots.fishSeasonAt(id, c.lng, c.lat)?.region; return region ? { region, lon: c.lng, lat: c.lat } : null; },
+  onMap: () => (hotspots?.item.on ? hotspots.selected : []),
+});
 $('#btn-rules').addEventListener('click', async () => {
-  try {
-    const r = await fetchJSON('data/regulations.json');
-    $('#rules-text').textContent = r.text;
-    $('#rules-links').innerHTML = (r.links || []).map((l) =>
-      `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
-    await fishRulesReady;
-    $('#rules-live').innerHTML = rulesSheetHTML();
-  } catch {
-    $('#rules-text').textContent = 'Check current FWC rules for state waters and NOAA Fisheries rules for federal waters before you fish.';
-  }
+  await rulesSheet.open();
   togglePanel('layers-panel', false);
   closeMenus();
   togglePanel('rules-sheet', true);
@@ -1744,6 +1739,7 @@ function startGPS() {
   $('#btn-gps').setAttribute('aria-pressed', 'true');
   watchId = navigator.geolocation.watchPosition(onFix, onGpsError, { enableHighAccuracy: true, maximumAge: 1000, timeout: 30000 });
   settings.gps = true; saveSettings();
+  document.dispatchEvent(new CustomEvent('gpschange'));
   holdWake('gps'); // web apps lose GPS when the screen sleeps
 }
 function stopGPS() {
@@ -1756,6 +1752,7 @@ function stopGPS() {
   map.getSource('meAcc')?.setData(emptyFC);
   settings.gps = false; saveSettings();
   gpsByTools = false;
+  document.dispatchEvent(new CustomEvent('gpschange'));
   releaseWake('gps');
 }
 function onGpsError(err) {

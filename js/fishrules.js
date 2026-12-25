@@ -294,19 +294,23 @@ export function rulesBlock(id, water) {
   return h;
 }
 
-// Extra content for the "Check the rules" sheet: freshness, recent notices, app links
-export function rulesSheetHTML() {
-  if (!data) return '';
-  let h = disclaimerHTML();
-  // open now, but only after you do something first (red snapper on the Atlantic side: declare the trip)
-  for (const [id, name, water] of [['red_snapper', 'Red snapper, Atlantic side', 'NE']]) {
-    const t = termsFor(id, water);
-    if (t?.links) h += `<h3>${name}: open${t.until ? ` through ${esc(t.until)}` : ''}, with terms</h3><p class="hs-warn">${esc(t.text)} ${termsLinks(t)}</p>`;
+/** Fish open today only after you do something first (declare the trip), for the rules sheet: [{ id, coast, short, until, links }]. */
+export function termsNow() {
+  const out = [];
+  for (const [id, rec] of Object.entries(data?.species || {})) {
+    for (const p of rec.places || []) {
+      if (!p.terms?.links) continue;
+      const region = Object.keys(data.region_coast || {}).find((r) => p.coasts.includes(data.region_coast[r].coast));
+      const t = termsFor(id, region);
+      if (t) out.push({ id, coast: p.coasts.length > 1 ? '' : p.coasts[0] === 'gulf' ? 'Gulf side' : 'Atlantic side', ...t });
+    }
   }
-  const n = [...(data.notices?.fwc_executive_orders || []).slice(0, 4).map((e) => ({ ...e, t: `FWC ${e.id}: ${e.title}` })),
+  return out;
+}
+
+// Recent rule change notices for the rules sheet (js/rules-sheet.js), newest first in each list: [{ url, t }]
+export function rulesNotices() {
+  if (!data) return [];
+  return [...(data.notices?.fwc_executive_orders || []).slice(0, 4).map((e) => ({ ...e, t: `FWC ${e.id}: ${e.title}` })),
     ...(data.notices?.noaa_bulletins || []).slice(0, 4).map((b) => ({ ...b, t: `NOAA ${b.date}: ${b.title}` }))];
-  if (n.length) {
-    h += '<h3>Recent rule change notices</h3><ul>' + n.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('') + '</ul>';
-  }
-  return h;
 }

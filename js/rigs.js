@@ -48,6 +48,7 @@ export function initRigs({ hotspots, onTripPrep } = {}) {
   document.body.appendChild(sheet);
 
   let data = null, knots = [], err = '', fish = null, list = [];
+  const openKinds = new Set(); // unfolded groups in the "all rigs" list
   const openRigs = new Set(); // unfolded rigs, so a size change redraws in place
   const close = '<button type="button" class="close-btn" data-rg-close aria-label="Close">✕</button>';
 
@@ -78,20 +79,20 @@ export function initRigs({ hotspots, onTripPrep } = {}) {
     const groups = fishWithRigs(kb, rules, book);
     const cmp = fish === ALL ? null : compareFor(kb, rules, fish);
     const body = fish === ALL
-      ? KINDS.map(([k, label]) => { const xs = list.filter((x) => x.kind === k); return xs.length ? `<h4 class="rg-kind">${esc(label)}</h4>${xs.map(fold).join('')}` : ''; }).join('')
+      ? KINDS.map(([k, label]) => { const xs = list.filter((x) => x.kind === k); return xs.length ? `<details class="gd-sec rg-group" data-rg-kind="${k}"${openKinds.has(k) ? ' open' : ''}><summary>${esc(label)}<span class="rg-n">${xs.length}</span></summary><div class="gd-sec-body">${xs.map(fold).join('')}</div></details>` : ''; }).join('')
       : list.map(fold).join('');
     sheet.innerHTML = `${close}<h3>Rigs</h3>
       <help-note class="gd-muted">Pick a fish, open a rig, then tap any part of the drawing to see what it is, why it's there and how to tie it. Works offline.</help-note>
-      <label class="gd-pick-lbl">Fish<select class="gd-select" data-rg-fish>
-        <option value="${ALL}"${fish === ALL ? ' selected' : ''}>Every rig</option>
+      <label class="gd-pick-lbl">What are you fishing for?<select class="gd-select" data-rg-fish>
+        <option value="${ALL}"${fish === ALL ? ' selected' : ''}>All fish</option>
         ${groups.map((g) => `<optgroup label="${esc(g.label)}">${g.fish.map((f) => `<option value="${esc(f.id)}"${f.id === fish ? ' selected' : ''}>${esc(f.name)}</option>`).join('')}</optgroup>`).join('')}
       </select></label>
-      <p class="gd-muted">${list.length} rig${list.length === 1 ? '' : 's'}. A fish that isn't listed has no published rig we could find yet.</p>
+      ${fish === ALL ? '<h4 class="rg-kind">Or browse by how you fish</h4>' : `<p class="gd-muted">${list.length} rig${list.length === 1 ? '' : 's'}</p>`}
       ${body}
       ${compareHTML(cmp).replace('<details class="tp-cmp" open>', '<details class="tp-cmp">')}
-      ${knots.length ? `<h4 class="rg-kind">Knots, step by step</h4>${knots.map((k) => knotGuideHTML(k)).join('')}` : ''}
+      ${knots.length ? `<details class="gd-sec rg-group" data-rg-kind="knots"${openKinds.has('knots') ? ' open' : ''}><summary>Knots, step by step<span class="rg-n">${knots.length}</span></summary><div class="gd-sec-body">${knots.map((k) => knotGuideHTML(k)).join('')}</div></details>` : ''}
       <p><button type="button" class="gd-link" data-rg-trip>Plan the whole trip ›</button></p>
-      <p class="gd-muted">Rigs and sizes are a starting point from the sources listed on each one. Captains named on a rig have not reviewed or endorsed this app. Fishing aid only. Not for navigation.</p>`;
+      <p class="gd-muted">A fish that isn't in the list has no published rig we could find yet. Rigs and sizes are a starting point from the sources listed on each one. Captains named on a rig have not reviewed or endorsed this app. Fishing aid only. Not for navigation.</p>`;
     sheet.scrollTop = top;
   }
 
@@ -124,6 +125,8 @@ export function initRigs({ hotspots, onTripPrep } = {}) {
     sheet.scrollTop = 0;
   });
   sheet.addEventListener('toggle', (e) => {
+    const kind = e.target.dataset?.rgKind;
+    if (kind) { if (e.target.open) openKinds.add(kind); else openKinds.delete(kind); return; }
     const key = e.target.dataset?.rgRig;
     if (!key) return;
     if (!e.target.open) { openRigs.delete(key); return; }
