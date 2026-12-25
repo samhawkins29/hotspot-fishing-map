@@ -16,6 +16,7 @@
 //   coords(text)       -> { lon, lat, label } when the text is a position, else null
 //   goTo(hit)          -> fly to a place / reef / waypoint and show what's there
 //   closeAll()         -> close the rail menus and panels
+//   inSeason()         -> [ids] fish in season where the map is, for the empty search
 //   showingFish()      -> ids of the fish showing on the map now ([] when none)
 //   fishName(id)       -> common name of a fish
 //   switchFish(id)     -> show only this fish (Search: "Switch to ...")
@@ -184,8 +185,12 @@ export function initRail(actions) {
     const words = queryWords(input.value);
     if (!words.length) {
       hits = [];
-      results.innerHTML = `<p class="srch-empty">Type a fish (mahi, sheepshead), a layer (water temp), a tool (measure), a view (wahoo), a town or inlet, a reef or wreck by name, one of your spots, or coordinates (30 12.5 N 80 45.0 W).</p>` +
-        (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
+      // nothing typed yet: the fish that are around, one tap away
+      hits = (actions.inSeason?.() || []).map((id) => ({ g: 'fish', id, label: actions.fishName?.(id) || id, on: (actions.showingFish?.() || []).includes(id) }));
+      results.innerHTML = (hits.length ? `<section class="srch-group"><h3>In season here now</h3><div class="srch-fish">${hits.map((h, i) => `<button type="button" class="srch-go" data-hit="${i}" aria-pressed="${h.on}">${esc(short(h.label, 30))}</button>`).join('')}</div></section>`
+        : '<p class="srch-empty">Fish are still loading.</p>')
+        + '<help-note class="srch-empty">Or type any fish, reef, wreck, town, inlet, tool, or coordinates (30 12.5 N 80 45.0 W).</help-note>'
+        + (actions.reefs() ? '' : '<p class="srch-empty small">Reefs and wrecks are still loading.</p>');
       return;
     }
     const at = actions.coords?.(input.value); // typed coordinates: go straight there
@@ -255,6 +260,8 @@ export function initRail(actions) {
     renderPinMenu,
     isPinned,
     togglePin,
+    /** The fish list or the reefs finished loading while Search is open. */
+    refreshSearch() { if (!$('#search-panel').hidden && !askHit) renderResults(); },
     onSearchOpen() { actions.piers?.(); renderResults(); setTimeout(() => input.focus(), 50); },
   };
 }

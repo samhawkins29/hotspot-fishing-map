@@ -2,7 +2,7 @@
   --radius: 10px;
   /* Sizes. The defaults suit a phone or a small window; the @media blocks at the end of this file
      make them bigger on the tablet (landscape and portrait). Everything else reads these. */
-  --fs: 17px;          /* base text size; rem sizes scale from this */
+  --fs: 106.25%;       /* 17 px; in % so a bigger text size set in the browser counts */ /* base text size; rem sizes scale from this */
   --touch: 52px;       /* standard button / row height */
   --touch-sm: 44px;    /* small secondary buttons */
   --touch-lg: 60px;    /* menu rows and list rows */
@@ -64,7 +64,7 @@ button { font: inherit; }
   overflow-y: auto; background: var(--panel); color: var(--panel-fg); border-radius: var(--radius);
   padding: 8px 16px 14px; box-shadow: var(--shadow-2); border: var(--border-w) solid var(--border);
 }
-.sheet .close-btn { position: sticky; float: right; top: 0; }
+.sheet .close-btn { position: sticky; float: right; top: 0; z-index: 2; background: var(--panel); border-radius: var(--radius); } /* text scrolls under it */
 /* Tap card: never taller than about 60% of the screen, so the spot you tapped stays in sight (js/cards.js pans
    the map up if the card would cover it). Beside an open Layers or Search panel when there is room. */
 #info-sheet { max-height: min(calc(100% - var(--bottom-h) - 24px - env(safe-area-inset-top)), 60vh); }
@@ -74,11 +74,21 @@ button { font: inherit; }
 body.tap-beside #info-sheet {
   left: calc(var(--side-w) + (100% - var(--side-w)) / 2); width: min(40em, calc(100% - var(--side-w) - 16px));
 }
+.sheet :is(p, li) { max-width: 70ch; } /* longer lines are hard to read */
 .sheet h3 { margin: 10px 0 4px; font-size: 1.1rem; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.big { font-size: 1.25rem; }
+/* Tap card (#info-sheet): name, then depth and temps side by side, then the position */
+.sc-head { min-height: var(--touch); display: flex; flex-direction: column; justify-content: center; } /* as tall as the X beside it */
+.sc-head h3 { margin: 0; font-size: 1.2rem; }
+.sc-head h3.sc-pos { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.sc-head p { margin: 2px 0 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.sc-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0; }
+.sc-facts > div { flex: 1 1 5em; min-width: 0; }
+.sc-facts dt { font-size: .85rem; }
+.sc-facts dd { font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.sc-facts small { display: block; font-size: .85rem; font-weight: var(--weight-body); color: var(--muted); }
 .small { font-size: .85rem; }
 .muted { color: var(--muted); }
 .warn { background: var(--warn-bg); color: var(--warn-fg); border-left: 4px solid var(--warn-line); border-radius: 0 6px 6px 0; padding: 6px 10px; margin: 8px 0; }
@@ -298,6 +308,8 @@ body.sheet-open .rp-banner { display: none; }
 .more > summary::after { content: ''; flex: none; width: .5em; height: .5em; margin: -.25em 4px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .more[open] > summary::after { margin-top: .25em; transform: rotate(-135deg); }
 .more > summary:focus-visible { outline: none; box-shadow: var(--focus); }
+/* straight on the card (a reef with no fish picked) it looks like the card's other rows */
+.sc-fish > .more-sub > summary { padding: 4px 12px; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); color: var(--link); }
 .more-body { padding: 4px 2px; overflow-wrap: anywhere; }
 .more-sub { margin: 0; }
 .more-sub > summary { padding: 4px 2px; border: none; border-bottom: var(--border-w) solid var(--border); border-radius: 0; color: var(--text); }

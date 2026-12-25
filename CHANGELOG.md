@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — Pick a fish and go: less to read, bigger map ([#PRNUM](https://github.com/samhawkins29/hotspot-fishing-map/pull/PRNUM))
+
+- **What:** The card for a spot now leads with the fish: score, why here, what to look for, how, and the rig and bait, with a button to the rig drawing. Everything else is still there under **See more**. Closures, warnings and today's rules stay in view. Go to, Save spot, Log catch and Share stay at the bottom of the card. **Top spots** gives name, run and score on each line. **Search** opens with the fish in season near you. Phones open on Mayport instead of half of Florida. The first run has two tips instead of three. Cards and text fit from a small phone with large text to a big screen. Advice written for your area and month comes first. Hot spot scores are unchanged. SW v108-simple-1.
+- **Why:** Samuel (Dec 24): the app got clunky and too detailed, and "we need to make sure we're not losing our simplicity". On a phone, the fish advice started below the bottom of the card.
+
 ### pending merge — More Florida captain videos: amberjack, sheepshead, mangrove snapper, tripletail, tarpon and more ([#128](https://github.com/samhawkins29/hotspot-fishing-map/pull/128))
 
 - **What:** What Florida captains and hosts teach in 18 more videos is in the app, credited to them (Capts. Jimbo Thomas, Rick and Ridge Murphy, Roger Bump, Dave Sipler and Mike Genoun, and Dave Ferrell). 76 tips, 27 of which pass the trust grade and can show in Trip prep. 22 new lines on the fish cards and 6 on what to do when it's slow: 20 fish have their own now, up from 14, with amberjack, sheepshead, mangrove snapper, tripletail, tarpon and seatrout new. Hot spot scores are unchanged.

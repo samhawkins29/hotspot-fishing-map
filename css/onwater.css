@@ -51,8 +51,14 @@
 .rail-pin[title="Man overboard"] { background: var(--danger); color: var(--danger-fg); }
 
 /* ---- tap card buttons (Go to, Share link) ---- */
-.onw-card-btns { display: flex; gap: 8px; margin: 8px 0; }
-.onw-card-btns .wide-btn { flex: 1; padding: 0 4px; }
+/* the tap card's buttons stay at its bottom edge while the text scrolls */
+.onw-card-btns { position: sticky; bottom: -14px; z-index: 1; display: flex; gap: 6px; margin: 10px -16px -14px; padding: 8px 16px 10px; background: var(--panel); border-top: var(--border-w) solid var(--border); }
+.onw-card-btns button {
+  flex: 1 1 0; min-width: 0; min-height: var(--touch); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px;
+  border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; font-size: .9rem; font-weight: 700; line-height: 1.1; cursor: pointer;
+}
+.onw-card-btns svg { width: 1.4rem; height: 1.4rem; }
+.onw-card-btns .is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
 /* ---- sheets (Today, anchor, shared route) ---- */
 .onw-sheet { z-index: 8; }
