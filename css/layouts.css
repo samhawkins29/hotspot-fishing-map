@@ -1,0 +1,148 @@
+/* One arrangement per kind of screen (docs/UI-CHECK.md, "One arrangement per screen"). Loaded last.
+   js/layout-boot.js sets <html data-layout>: phone, phone-side, tablet or desktop. The tablet is what the other style files
+   draw; this file only says what the phone and the desktop do differently. Colors only from css/theme.css tokens.
+   #_ matches nothing: it only makes these rules win over the ones by id in the other files. */
+
+/* ---- Every screen ---- */
+/* the title of a sheet lines up with its X */
+.sheet .close-btn + h2 { margin: 0 0 4px; padding-block: calc((var(--touch) - 1.35em) / 2); line-height: 1.35; }
+/* Layers rows and chips are 20% tighter than the rest, but never under the 44 px a thumb needs */
+.sp { --sp-touch: max(44px, var(--touch-lg) * .8); --sp-chip: max(44px, var(--touch) * .8); }
+.sp-more, .sp-showall { min-height: 44px; }
+/* all five spots in sight, and the route's title on one line */
+#top-card { max-height: 66%; }
+#route-card { width: min(27em, 100% - 16px); }
+body.goto-on #top-card { max-height: min(66%, 100% - var(--goto-b) - var(--bottom-h) - 72px); }
+.sp-input { min-width: 0; } /* large text: the search box stays inside its panel */
+/* four kinds of trip in two even rows where they don't fit in one */
+@media (max-width: 1000px) { .tp-kinds button { flex-basis: 40%; } }
+
+#btn-map, .map-tabs { display: none; }
+
+/* ---- Phones, both ways: one Map button for Maps, Layers and Views ---- */
+:root[data-layout^="phone"] #btn-map { display: flex; }
+:root[data-layout^="phone"] :is(#btn-maps, #btn-layers, #btn-views) { display: none; }
+:root[data-layout^="phone"] .map-tabs:not([hidden]) {
+  position: absolute; z-index: 10; bottom: var(--bottom-h); left: var(--rail-w); right: 0; display: flex; gap: 6px; padding: 6px 8px;
+  background: var(--panel); color: var(--panel-fg); border-top: var(--border-w) solid var(--border);
+}
+:root[data-layout^="phone"] .map-tabs button {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px; padding: 0 6px;
+  border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text);
+  font: inherit; font-size: min(.95rem, 18px); font-weight: 700; cursor: pointer;
+}
+:root[data-layout^="phone"] .map-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+:root[data-layout^="phone"] .map-tabs .rail-lbl { position: static; width: auto; height: auto; clip: auto; font-size: inherit; }
+:root[data-layout^="phone"] .map-tabs .rail-ico { font-size: min(1.2rem, 21px); }
+/* rows of choices slide sideways, so they take one line and not four */
+:root[data-layout^="phone"] :is(.sp-chips, #fishrank-sheet .rp-fishes) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; }
+:root[data-layout^="phone"] :is(.sp-chips, #fishrank-sheet .rp-fishes) > * { flex: none; }
+
+/* ---- Phone held upright: sheets sit on the bar, edge to edge, and grow up from there ---- */
+:root[data-layout="phone"] body :is(#_, .sheet, .panel, .tools-menu) {
+  left: 0; right: 0; top: auto; bottom: var(--bottom-h); transform: none; width: auto; max-width: none;
+  max-height: calc(100% - var(--bottom-h) - env(safe-area-inset-top)); border-width: var(--border-w) 0 0; border-radius: 16px 16px 0 0;
+}
+:root[data-layout="phone"] body :is(#_, #layers-panel, #views-sheet, #maps-menu) { bottom: calc(var(--bottom-h) + 61px); max-height: calc(100% - var(--bottom-h) - 61px - env(safe-area-inset-top)); }
+/* the results change with every letter: a fixed height, so the box you type in stays put */
+:root[data-layout="phone"] body :is(#_, #search-panel, #layers-panel) { top: env(safe-area-inset-top); }
+/* Settings opens from the gear at the top; under the position box, so that stays in sight */
+:root[data-layout="phone"] body :is(#_, #settings-menu) { max-height: calc(100% - var(--bottom-h) - var(--top-h) - 8px); }
+/* the spot card leaves the spot in sight */
+:root[data-layout="phone"] body :is(#_, #info-sheet) { max-height: min(60vh, 100% - var(--bottom-h) - var(--top-h) - 8px); }
+:root[data-layout="phone"] .rail-top { flex: 4 1 0; }
+:root[data-layout="phone"] .rail-top .rail-btn:not(.rail-pin) { min-width: 52px; }
+:root[data-layout="phone"] .rail-me { flex: 1 1 0; max-width: none; min-width: 48px; }
+:root[data-layout="phone"] .rail-top .rail-pin { flex: 1 0 60px; }
+
+/* Top spots and the trolling route line up as one stack */
+:root[data-layout="phone"] :is(#top-card, #route-card) { left: 8px; right: 8px; width: auto; }
+:root[data-layout="phone"] #top-card.is-hidden { right: auto; }
+/* one short title line for the route: Line settings is a row inside the card, and so is refresh while it is folded */
+:root[data-layout^="phone"] :is(#route-card .rt-gear, #route-card:has(.rt-toggle[aria-expanded="false"]) .rt-refresh) { display: none; }
+:root[data-layout^="phone"] .rt-title { font-size: .95rem; }
+:root[data-layout^="phone"] .rt-gpx { min-width: 68px; }
+/* the numbers you steer by never run into each other, whatever the text size */
+:root[data-layout="phone"] .onw-cell b { font-size: min(1.2rem, 5.4vw); }
+:root[data-layout="phone"] .onw-cell span { font-size: min(.7rem, 3vw); }
+/* one thing at a time: nothing shows around the edges of an open sheet */
+:root[data-layout^="phone"] body.any-sheet :is(#top-card, #route-card) { visibility: hidden; }
+:root[data-layout="phone"] .rt-title { flex-flow: row wrap; gap: 0 8px; align-items: baseline; }
+
+/* ---- Phone on its side: panels down the left from top to bottom, the spot card down the right, the map between ---- */
+:root[data-layout="phone-side"] body :is(#_, .sheet, .panel, .tools-menu) {
+  left: var(--rail-w); right: auto; top: 0; bottom: 0; transform: none; width: min(27em, 100% - var(--rail-w)); max-height: none;
+  border-width: 0 var(--border-w) 0 0; border-radius: 0;
+}
+:root[data-layout="phone-side"] body :is(#_, #trip-sheet, #tides-sheet, #longtrip-sheet, #rigs-sheet, #guides-sheet, #plan-menu) { width: min(34em, 100% - var(--rail-w)); }
+:root[data-layout="phone-side"] .map-tabs:not([hidden]) { right: auto; width: min(27em, 100% - var(--rail-w)); }
+:root[data-layout="phone-side"] body :is(#_, #layers-panel, #views-sheet, #maps-menu) { bottom: 61px; }
+:root[data-layout="phone-side"] body :is(#_, #settings-menu) { left: auto; right: 0; border-width: 0 0 0 var(--border-w); }
+:root[data-layout="phone-side"] body :is(#_, #info-sheet) { left: auto; right: 0; width: min(24rem, 50%); border-width: 0 0 0 var(--border-w); }
+:root[data-layout="phone-side"] body :is(#_, #info-sheet) .sc-facts { gap: 4px 12px; }
+/* the red button moves beside the card, never under it */
+:root[data-layout="phone-side"] body:has(#info-sheet:not([hidden])) #mob-quick { right: calc(min(24rem, 50%) + 8px); top: max(8px + env(safe-area-inset-top), var(--goto-b, 0px) + 8px); }
+:root[data-layout="phone-side"] body:has(#info-sheet:not([hidden])) .chart-wait { display: none; }
+
+/* five buttons leave room for their names */
+:root[data-layout="phone-side"] .rail-top { flex: 1; }
+:root[data-layout="phone-side"] .rail-top .rail-btn:not(.rail-pin) { flex: 1 0 48px; max-height: 68px; }
+:root[data-layout="phone-side"] :is(.rail-top, .rail-me) .rail-lbl { position: static; width: auto; height: auto; clip: auto; font-size: min(.7rem, 12px); }
+:root[data-layout="phone-side"] .rail-me { min-height: 52px; }
+:root[data-layout="phone-side"] .rail-avatar { width: 1.5rem; height: 1.5rem; font-size: .9rem; }
+/* the left side is free from top to bottom: more than one spot in sight */
+:root[data-layout="phone-side"] #top-card { bottom: 34px; width: min(19rem, (100% - var(--rail-w)) / 2 - 12px); max-height: calc(100% - 42px); }
+:root[data-layout="phone-side"] body.goto-on #top-card { max-height: calc(100% - var(--goto-b) - 50px); }
+:root[data-layout="phone-side"] #top-card.is-hidden { width: auto; }
+:root[data-layout="phone-side"] #route-card { width: min(21rem, (100% - var(--rail-w)) / 2 - 12px); }
+/* the Go To bar sits beside the position box, not under it: there is no height to spare */
+:root[data-layout="phone-side"] body .onw-bar:not(#_) { top: 4px; right: calc(var(--ro-w) + 8px); }
+:root[data-layout="phone-side"] .onw-lost { padding: 3px 6px; font-size: min(.8rem, 13.5px); line-height: 1.2; }
+:root[data-layout="phone-side"] .onw-cell b { font-size: min(1.2rem, 2.4vw); }
+:root[data-layout="phone-side"] .onw-cell span { font-size: min(.7rem, 1.4vw); }
+:root[data-layout="phone-side"] .onw-alarm.is-mob { padding: 6px 10px; }
+:root[data-layout="phone-side"] .onw-alarm.is-mob :is(b, .mob-do, .mob-at) { font-size: min(1.1rem, 18px); }
+:root[data-layout="phone-side"] body.goto-on .chart-wait { z-index: 4; } /* behind the cards: the bar leaves it no line of its own */
+:root[data-layout="phone-side"] body.goto-on.spot-open #top-card { visibility: hidden; }
+/* "Chart loading" sits right of the list, not on it */
+:root[data-layout="phone-side"] body:has(#top-card:not([hidden], .is-hidden)) .chart-wait { left: calc((var(--rail-w) + min(19rem, 46%) + 100% - var(--map-btn)) / 2); }
+
+/* ---- Desktop: more at once. Panels down the left, the spot card down the right, Top spots stays open.
+        A mouse is steady, so buttons and text are smaller than on the boat. ---- */
+:root[data-layout="desktop"] {
+  --fs: 106.25%; --touch: 46px; --touch-sm: 44px; --touch-lg: 52px; --check: 30px; --rail-btn: 58px; --map-btn: 44px; --rail-size: 78px;
+  --side: 36em; --spot: 26rem;
+}
+:root[data-layout="desktop"] .rail-btn { font-size: .74rem; }
+:root[data-layout="desktop"] .rail-ico { font-size: 1.45rem; }
+:root[data-layout="desktop"] .sp { --sp-check: 24px; }
+
+:root[data-layout="desktop"] body :is(#_, .sheet, .panel) {
+  left: var(--rail-w); right: auto; top: 0; bottom: 0; transform: none; width: min(var(--side), 100% - var(--rail-w)); max-height: none;
+  border-width: 0 var(--border-w) 0 0; border-radius: 0;
+}
+:root[data-layout="desktop"] body :is(#_, .panel) { width: 26em; }
+:root[data-layout="desktop"] body :is(#_, #info-sheet) {
+  left: auto; right: 8px; top: auto; bottom: 34px; width: var(--spot); border-width: var(--border-w); border-radius: var(--radius);
+  max-height: calc(100% - var(--top-h) - var(--map-btn) * 2 - 62px);
+}
+/* the red button stands beside the card, so neither covers the other */
+:root[data-layout="desktop"] body:has(#info-sheet:not([hidden])) #mob-quick { right: calc(var(--spot) + 16px); }
+:root[data-layout="desktop"] #route-card { bottom: 34px; width: 24em; }
+:root[data-layout="desktop"] #route-card .rt-gear { display: none; } /* Line settings is a row inside the card */
+/* room for the route beside the spot card on a wide window */
+:root[data-layout="desktop"] body.spot-open #route-card { right: calc(var(--spot) + 16px); }
+:root[data-layout="desktop"] .tp-kinds button { flex-basis: 40%; }
+@media (max-width: 1340px) { :root[data-layout="desktop"] body.spot-open #route-card { visibility: hidden; } } /* no room for all three */
+@media (max-width: 1700px) { :root[data-layout="desktop"] body.spot-open.any-sheet #route-card { visibility: hidden; } }
+:root[data-layout="desktop"] .vw-grid { grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); }
+@media (min-width: 1700px) and (min-height: 850px) { :root[data-layout="desktop"] { --fs: 112.5%; --rail-size: 84px; --rail-btn: 64px; } }
+@media (min-width: 2300px) and (min-height: 1150px) { :root[data-layout="desktop"] { --fs: 125%; --touch: 50px; --touch-lg: 58px; --rail-size: 92px; } }
+
+/* While the Go To bar is up, everything starts under it, so Stop and the numbers stay in sight (css/onwater.css does the
+   same for the tablet; those rules lose to the ones above) */
+:root:is([data-layout="desktop"], [data-layout="phone-side"]) body.goto-on :is(#_#_, .sheet:not(#info-sheet), .panel) { top: calc(var(--goto-b) + 8px); }
+:root[data-layout="phone-side"] body.goto-on :is(#_#_, #info-sheet, .tools-menu) { top: calc(var(--goto-b) + 8px); }
+:root[data-layout="phone"] body.goto-on :is(#_#_, .sheet, .panel, .tools-menu) { max-height: calc(100% - var(--goto-b) - var(--bottom-h) - 8px); }
+:root[data-layout="phone"] body.goto-on :is(#_#_, #layers-panel, #views-sheet, #maps-menu) { max-height: calc(100% - var(--goto-b) - var(--bottom-h) - 69px); }
+:root[data-layout="phone"] body.goto-on :is(#_#_, #search-panel, #layers-panel) { top: calc(var(--goto-b) + 8px); }

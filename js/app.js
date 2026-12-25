@@ -60,6 +60,7 @@ import { initTripPrep } from './tripprep.js';
 import { initGuides } from './guides.js';
 import { initRigs } from './rigs.js';
 import { initCards } from './cards.js';
+import { initMapTabs } from './map-tabs.js';
 import { moreHTML } from './more.js';
 import { restoreState } from './restore.js';
 import { initOnWater } from './onwater.js';
@@ -1355,6 +1356,11 @@ $('#me-install')?.addEventListener('click', () => install.open());
 // Left rail, its panels and menus
 // ---------------------------------------------------------------------------
 // Panels slide out beside the rail (one at a time); menus pop out next to their button.
+// `Map` on phones: Layers, Views and Maps behind one button (js/map-tabs.js)
+initMapTabs({
+  open: (id) => (id === 'maps-menu' ? toggleMenu(id) : id === 'views-sheet' ? openViews() : togglePanel(id, true)),
+  close: (id) => (id === 'maps-menu' ? closeMenus() : id === 'views-sheet' ? views.close() : togglePanel(id, false)),
+});
 const PANELS = { 'layers-panel': '#btn-layers', 'search-panel': '#btn-search' };
 const MENUS = { 'maps-menu': '#btn-maps', 'plan-menu': '#btn-plan', 'tools-menu': '#btn-tools', 'me-menu': '#btn-me', 'pin-menu': '#btn-pin-add', 'settings-menu': '#btn-settings' };
 
@@ -1395,6 +1401,7 @@ function syncChromeSize() {
   const tr = $('#top-right').getBoundingClientRect();
   root.setProperty('--top-h', `${Math.round(tr.bottom)}px`);
   root.setProperty('--ro-w', `${Math.round(W - tr.left)}px`);
+  document.dispatchEvent(new CustomEvent('mobquick')); // the red button hangs under this box: the cards move clear of it
 }
 syncChromeSize();
 if ('ResizeObserver' in window) {
@@ -1442,6 +1449,7 @@ function placeMenu(el, btn) {
   const railW = parseFloat(cs.getPropertyValue('--rail-w')) || 0;
   const bottomH = parseFloat(cs.getPropertyValue('--bottom-h')) || 0;
   el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.maxHeight = '';
+  if (document.documentElement.dataset.layout.startsWith('phone')) return; // css/layouts.css: they sit on the bar
   const w = el.offsetWidth, h = el.offsetHeight;
   let left, top;
   if (btn.id === 'btn-settings') {
