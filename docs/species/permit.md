@@ -58,6 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
+- Tip, KEYS: Permit: circle hook through the corner of the crab, 3/0 to 5/0. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 
 ### Bait and lures
 
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
 - KEYS: On the flats, land the crab right in front of the fish and leave it still. Leading it by 10 ft gives it time to say no, a captain says. ([Florida](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
+- Mar-May. KEYS: On wrecks and reefs: a silver-dollar live crab on a 3/4 oz jighead and 20 lb line, dropped from up-current. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=Qz0ErasEuqQ) B)
 - Wrecks in spring and summer when they school; flats on the tide. Drift the crab to the fish naturally. ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
 
 ### Best light, tide and moon

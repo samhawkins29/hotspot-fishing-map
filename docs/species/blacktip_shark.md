@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Very close in: counts were made within 200 yards of the beach, much of it under 13 ft deep. ([Kajiura 2016](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0150911) A)
+- KEYS: Flats 3-5 ft deep beside a deep channel, while the water moves. Chum with fresh barracuda or jack and wait until you see one to cast. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=FummKqprg1w) C)
 
 ## How to catch it
 

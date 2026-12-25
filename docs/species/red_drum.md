@@ -29,7 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug-Sep. NE, ECF: Peak spawning near inlets. ([ASMFC](https://asmfc.org/wp-content/uploads/2025/02/AtlanticSciaenidHabitat_RedDrum.pdf) B)
 - Oct-Nov. NE: A captain starts at the inlet and works up the river, following shrimp and mullet. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-23-weekend-fishing-report) C)
-- Jan-Apr. NE: A captain rates April among the best months and the cold months strong too, in the river. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
+- Jan-Apr. NE: A captain rates April among the best months and the cold months strong too, in the river. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
 - Aug-Nov. SW: Big schools in the nearshore Gulf between Tampa Bay and Charlotte Harbor. ([FWC](https://myfwc.com/research/saltwater/fish/red-drum/red-drum-spawning/) A)
 - Dec-Feb. BIGBEND: A captain finds them piled up in deep pools on very low tides. ([Capt. Greg DeVault](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-greg-devault-of-angling-adventures/article_61586b70-bd9d-4544-abd6-19a61fbde04a.html) B)
 - Nov. PAN: A captain finds menhaden schools first to find big ones. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
@@ -39,9 +39,10 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Nov. ECF: Best in Sep-Nov: anglers caught them on 16% of trips in bays and rivers, against 10% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Aug-Nov. PAN: Best in Aug-Nov: anglers caught them on 16% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - Sep-Oct. SW: Best in Sep-Oct: anglers caught them on 17% of trips in bays and rivers, against 9% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Dec-Feb. SW: Winter: snook push far back; switch to reds, pompano and trout. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
-- Tip, Aug-Oct. NE: Bull reds on both downslopes of the 40-ft shipping channel. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 - Tip, Sep-Dec. KEYS: Who lives where on the Marathon bridges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-back-to-the-bridges-this-fall/) C)
+- Tip, Sep-Oct. ECF: The mullet run starts around September 1, on a front or storm. ([Capt. Jim Ross](https://www.youtube.com/watch?v=A-ecT76kMeM) B)
 - Tip, Apr. SW: Late April: Boca Grande tarpon, snook, reds and big trout biting. ([Hog Zealot, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) C)
 - Tip, Sep-Nov. SW: Fall: big snook and reds around the mullet run. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - **Still missing:** NE May-Jul, Dec; ECF Mar-Jul; SE all year; KEYS all year; SW Dec-Jul; BIGBEND Mar-Sep; PAN Feb-Jul.
@@ -74,9 +75,9 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Rigs: Jig head and soft plastic, Weedless gold spoon, Popping cork rig, Cut bait on the bottom (drum). Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C; [Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
 - Tip, Nov. NE: Fiddlers on a size 2 hook, 1/8 oz or less, paused on bottom. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Oct. SW: Dull a weedless spoon with flat black paint or steel wool. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) B)
 - Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - Tip, Jan-Mar. PAN: In winter fish deep docks, jetties and bridges near the pass for sheepshead, black drum and reds, using the lightest tackle practical. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
-- Tip, Aug-Oct. NE: Three-way rig, 50-lb mono, 6/0 circle, 10-16 oz bank sinker. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 
 ### Bait and lures
 
@@ -92,6 +93,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Oct. SW: Live pilchards or shrimp on the flats on the first of the incoming tide. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Jun-Jul. BIGBEND: Cut pinfish on a 3/0 hook, no cork, tight under the mangroves on the incoming tide. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Apr. PAN: 1/2 oz silver or gold spoons in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
+- Sep-Nov. NE: Bull reds: three-way rig with a 7/0 circle hook on 60 lb leader, cut mullet or half a blue crab, on heavy tackle. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B)
 - Tip, May-Jun. NE: Reds, trout and sheepshead on the rocks: shrimp on a jig head. ([Capt. Robert (Rob) Vermillion, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2021/05/06-JOSFC-June-2021.pdf) B)
 - Tip, Feb-Mar. BIGBEND: Winter: 1/8-oz jig worked in short 5-10 in hops. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Grass edges, oyster bars and docks on the incoming tide; tailing fish on flooded marsh at spring tides. Loop knot on jigs, snap swivel on spoons. Bull reds: heavier tackle and a big circle hook in the surf and inlets. ([Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
@@ -100,11 +102,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Aug. NE: The incoming tide. ([Capt. Chris Cockerham](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-14-weekend-fishing-report) A)
 - Oct-Nov. SW: The first of the incoming tide. Oyster bars at low water, mangroves at high. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A; [Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) C)
+- Tip, Aug-Oct. NE: Many spots produce best as the current slows near the top or bottom of the tide; some spots favor incoming and others outgoing. ([Capt. Don Dingman](https://www.saltwatersportsman.com/giant-florida-redfish-tips/) C)
 
 ### Bigger fish
 
-- Sep-Dec. NE: Blue crab on the bottom along river drop-offs, with 6-20 oz of lead to hold. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) B)
+- Sep-Dec. NE: Blue crab on the bottom along river drop-offs, with 6-20 oz of lead to hold. ([Capt. Chad Starling](https://jax-media-ditm.squarespace.com/weekend-fishing-report/october-2-weekend-fishing-report) A)
 - Nov. PAN: Find the menhaden schools in November. ([Capt. Gabrielle Barnes](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- Sep-Nov. NE: Fall bull reds: the edge of the river channel inside Mayport in 30-50 ft, best as the tide slacks. Mark them first. Don't anchor in the channel. ([Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) B; [Steve Crowder](https://www.youtube.com/watch?v=-oG5CjbrFzo) C)
 
 ### Letting it go
 

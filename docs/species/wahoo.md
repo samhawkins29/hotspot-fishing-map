@@ -78,6 +78,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Near the surface: tagged fish swam at about 60 ft on average, so bottom depth is only a guide. ([Sepulveda 2011](https://doi.org/10.1007/s00227-010-1618-y) B)
 - NE: A Jacksonville club looks for color changes and weed lines near the Ledge. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) A)
 - SE, KEYS: A captain works one line along the edge, wreck to wreck: about 130-150 ft deep off Broward, 180-190 ft off the Keys. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3CJIeIJvSdc) B)
+- NE: Watch the temperature gauge. A Jacksonville captain stops to fish a change of even half a degree. ([Steve Grant (C&H Lures)](https://www.youtube.com/watch?v=dR1un5tunBs) C)
 
 ## How to catch it
 
@@ -108,11 +109,13 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - May. PAN: High-speed troll at 14 to 18 mph with large, heavy baits in May. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) B)
 - Sep-Oct. SW: Slow-troll live baits as slowly as you can. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
 - SE, KEYS: A captain's best way: four big deep-diving plugs at about 10 mph, 180 to 330 ft back, with the deepest one closest to the boat. ([Florida](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
+- NE: Zigzag across the depths where bottom structure meets a temperature or color edge, not north and south along one depth. ([Reel](https://www.youtube.com/watch?v=dR1un5tunBs) C)
 - If it's slow: NE: After an hour with no more strikes, a captain out of Mayport moved in to where the water changed by a couple of degrees. ([Florida](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
 - If it's slow: SE: Speed up to cover more ground, or pick up and move, a captain says. Mix up the lures. ([Sport](https://www.sportfishingmag.com/wahoo-fishing-techniques/) C)
 - If it's slow: SE: After a strike, pass over the same place from a different direction before you leave. ([Florida](https://www.floridasportfishing.com/offshore/wahoo-highway/article_70a5be18-8a73-5729-b1a7-ef49d9e82bc7.html) C)
 - If it's slow: SE: If one lure color gets more than one bite, switch the others to it. ([Coastal](https://coastalanglermag.com/tips-for-winter-wahoo/) C)
 - If it's slow: SE, KEYS: Check for grass: one strand on a plug stops the bites. If it is everywhere, move, or slow-troll live blue runners. ([Florida](https://www.youtube.com/watch?v=3CJIeIJvSdc) C)
+- If it's slow: NE: Fast lures not working? Slow to about 8 knots and pull ballyhoo. Be on your best spot for the hour before slack tide. ([Reel](https://www.youtube.com/watch?v=dR1un5tunBs) C)
 - Tip, Nov. NE: Late fall: high-speed troll skirted lures just inside the ledge. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Jun-Sep. SE: Summer or midday: get baits deep once the sun is up. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=YIyyIRVAmGc) B)
 - Tip, NE: 16.5 kn straight line, five lures at 50-250 ft. ([Corey Maire (team Florida Girl)](https://www.floridasportsman.com/editorial/high-speed-wahoo-tactics/397950) C)

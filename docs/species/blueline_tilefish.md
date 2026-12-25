@@ -50,6 +50,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Rough bottom with ledges, boulders or rubble. ([NOAA](https://www.fisheries.noaa.gov/species/blueline-tilefish) B)
+- SE: Mud in 400-600 ft. They stay within about 10 ft of the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 
 ## How to catch it
 
@@ -64,6 +65,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - SE: A captain jigs them on the mud in 375-425 ft with a slow-pitch jig on 10 ft of 30 lb fluorocarbon. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- SE, KEYS: Squid on small circle hooks. Feed line so the rig sits still on the mud. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
+- If it's slow: SE, KEYS: No bite in 3 to 5 minutes? Wind up 50 ft and let it back down on new mud. ([Florida](https://www.youtube.com/watch?v=__COXZkLwuU) C)
 - Ledges and rubble in about 250-700 ft. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C; [Florida](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
 
 ### Best light, tide and moon
