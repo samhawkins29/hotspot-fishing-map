@@ -70,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Popping cork rig, Jig head and soft plastic, Topwater plug. Rods: Inshore spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.floridasportsman.com/editorial/10-best-redfish-baits-lures-right-now/400747) C)
+- Tip, Oct-May. NE: Float rig with live shrimp from fall to Mother's Day. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
 - Tip, May-Jun, Aug. BIGBEND: Summer trout move to 8-10 ft: MirrOlure Lil John on 1/8-oz red head. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) B)
 - Tip, Nov. NE: Live shrimp on a size 2 hook, 3/16 oz or less, falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 
@@ -82,7 +83,6 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- Oct-May. NE: Live shrimp under a float, drifted with the tide along structure. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/utehq018yq43aa24dip98hjkj1mq9l) B)
 - Jun. NE: Topwater at first light around docks. An hour after sunrise, go lower with a jerkbait or soft plastic. ([Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) B; [Capt. John Eggers](https://jax-media-ditm.squarespace.com/weekend-fishing-report/june-12-weekend-fishing-report) C)
 - Jan-Feb. ECF: In cold water, work a plastic shrimp or small jig slowly along the bottom. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) B)
 - Nov-Dec. SW: Live shrimp under a popping cork over grass in 2-4 ft as the water cools. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
@@ -102,7 +102,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - ECF: First light, sunset or after dark. ([Capt. Tom Van Horn](https://floridasportfishing.com/mosquito-coast-fishing) C)
-- Oct-Nov. SW: Channels to 10 ft held fish of 20 in and more. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Oct-Nov. SW: Deeper channels, to 10 ft, held fish near the top of the slot. Reel a hooked one slowly: others follow it. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - Right after first light, in inches of water along the shoreline. Stay quiet and cast far. ([Dave Ferrell](https://www.youtube.com/watch?v=bx6TUSxftuA) C)
 
 ### Letting it go

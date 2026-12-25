@@ -19,7 +19,7 @@ Numbers marked Dec 25 come from that night's back-checks; the reports are in the
 
 | What went wrong | The rule | What catches it |
 |---|---|---|
-| Of 60 random card and tip lines read against their source, 47 matched, 7 partly and 6 were wrong (Dec 25). Usual faults: advice for one fish given to another, one captain credited with another's words, an old memory written as today, the wrong month. Mostly magazine, club and captain lines | Find the sentence in the source. It must name that fish, place and month | By hand. `dev/fish-guide-check.mjs` only proves a source is listed and graded |
+| Of 60 random card and tip lines read against their source, 47 matched, 7 partly and 6 were wrong (Dec 25, [what was fixed](../tools/advice_check_2026_12/README.md)). Usual faults: advice for one fish given to another, one captain credited with another's words, an old memory written as today, the wrong month. Mostly magazine, club and captain lines | Find the sentence in the source. It must name that fish, place and month | By hand. `dev/fish-guide-check.mjs` only proves a source is listed and graded |
 | Forecast pages get rewritten, and then the source for a line is gone | Note the date and the sentence when you cite one | By hand |
 | A paper was cited for silk snapper depth and gives none | Read it before citing it. Not opened means not cited | By hand. `tools/grade_sources.py` only holds back sources marked as not read |
 | About 30 lines in these pages were wrong or outdated, such as old menu names, "bump VERSION" and "tides don't change the score" (Dec 25) | A change that makes a page untrue fixes that page in the same pull request | Part: `dev/docs-check.mjs`, for links, file and menu names and a few counts. Not for what a sentence says |

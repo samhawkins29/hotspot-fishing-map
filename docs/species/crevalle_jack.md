@@ -60,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Live mullet for big jacks, Topwater plug, Jig head and soft plastic. Rods: Medium-heavy spinning, Heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/jack-crevalle/396467) C)
+- Tip, Sep. KEYS: Start on 30-lb fluoro; add wire only if cut off. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
 
 ### Bait and lures
 

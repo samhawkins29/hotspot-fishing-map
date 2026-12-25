@@ -268,6 +268,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `tools/assessment_papers_2026_12/`: spawning months
 - `tools/billfish_2026_12/`: sailfish and marlin, tested on observer sets
 - `tools/bottom_temp_2026_12/`: how good the bottom temperature is
+- `tools/advice_check_2026_12/`: Dec 25 re-read of the sourced fish advice, what was wrong and why (applied once)
 - `tools/captain_tests_2026_12/`: captains' claims tested on real catches
 - `tools/catch_records_2026_12/`: catches by month, longliners and lagoon nets
 - `tools/food_web_2026_12/`: builds the survey catches
