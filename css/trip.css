@@ -31,7 +31,7 @@
 .ck-n { flex: none; min-width: 1.6em; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ck-txt { flex: 1; }
 .ck-req {
-  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: .75rem; font-weight: 700;
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: .85rem; font-weight: 700;
   background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); text-decoration: none; vertical-align: middle;
 }
 .ck-edit-row {

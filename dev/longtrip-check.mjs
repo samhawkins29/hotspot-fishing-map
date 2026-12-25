@@ -96,7 +96,7 @@ for (const [name, opts] of [['tablet', { viewport: { width: 1280, height: 800 },
   await page.goto(`http://localhost:${server.address().port}/`);
   await page.waitForFunction(() => document.querySelectorAll('.sp-item').length > 20, null, { timeout: 60000 });
   await page.locator('button:has-text("I agree")').first().click({ timeout: 8000 });
-  await page.click('#btn-plan'); await page.click('#tm-longtrip');
+  await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-longtrip');
   await page.waitForSelector('#longtrip-sheet .lt-big');
   const txt = () => page.innerText('#longtrip-sheet');
   ok(/small craft should not try/i.test(await txt()) && /No fuel, water or food/.test(await txt()), `${name}: Tortugas opens with NOAA's warning and "no fuel" in plain view`);

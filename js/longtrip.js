@@ -5,8 +5,9 @@
 // initLongTrip({ map, getBoat, checkRange, onFloatPlan, onDownload }) -> { open(), close() }
 //   getBoat() -> { cruiseKn, rangeOn, rangeNm }   the boat saved in the day plan (read only here)
 //   checkRange(dayNm, { addNm, why }) -> { fits, needNm, usableNm } or null when the range switch is off
-import { INLETS } from './inlets.js';
+import { INLETS, pickedInlet } from './inlets.js';
 import { distanceNM } from './geo.js';
+import { moreHTML } from './more.js';
 import { longTripExtra, fullTankFor, SLOW_KN, RESERVE } from './longtrip-engine.js';
 
 const STORE = 'hotspot.longtrip.v1';
@@ -34,7 +35,7 @@ const srcHTML = (data, ids = []) => ids.map((id) => {
 const ACTIONS = { floatplan: 'Open the float plan', offline: 'Download this area' };
 
 /** Fuel lines: what to plan for, whether the boat covers it, and why. */
-export function fuelHTML(dayNm, extra, check, data) {
+export function fuelHTML(dayNm, extra, check, data, whyOpen = false) {
   const need = dayNm + extra.addNm;
   // Both numbers are full-tank range, so the shortfall is the difference between the two the person sees.
   const range = check && Math.round(check.usableNm / (1 - RESERVE));
@@ -44,11 +45,11 @@ export function fuelHTML(dayNm, extra, check, data) {
   return `<div class="lt-fuel">
     <p class="lt-big">Plan on a full-tank range of at least <b>${fullTankFor(need)} nm</b></p>
     ${verdict}
-    <ul class="tp-list"><li>${Math.round(dayNm)} nm of running, there and back.</li>${extra.why.map((w) => `<li>Plus ${esc(w)}</li>`).join('')}
-      <li>Plus a third of the tank left in reserve.${srcHTML(data, ['thirds'])}</li></ul>
     <p>If you have to run home at ${SLOW_KN} knots, it takes ${hours(extra.homeHours)}. Leave enough daylight for that.</p>
     <p>This is an estimate, not a promise that the trip is safe. Wind, seas and a heavy load can use more. If you've burned a third of your fuel and you aren't there, turn back.</p>
-    <p class="lt-srcs">Sources:${srcHTML(data, ['yamaha', 'cp4'])}</p>
+    ${moreHTML('How we got that number', `<ul class="tp-list"><li>${Math.round(dayNm)} nm of running, there and back.</li>${extra.why.map((w) => `<li>Plus ${esc(w)}</li>`).join('')}
+      <li>Plus a third of the tank left in reserve.${srcHTML(data, ['thirds'])}</li></ul>
+      <p class="lt-srcs">Sources:${srcHTML(data, ['yamaha', 'cp4'])}</p>`, { open: whyOpen, cls: 'lt-why' })}
   </div>`;
 }
 
@@ -79,7 +80,7 @@ export function initLongTrip({ map, getBoat = () => null, checkRange = () => nul
   function trip() {
     const place = data.places.find((p) => p.id === st.place) || data.places[0];
     const starts = place.start.map((id) => INLETS.find((i) => i.id === id)).filter(Boolean);
-    const from = starts.find((i) => i.id === st.from) || starts[0];
+    const from = starts.find((i) => i.id === st.from) || starts.find((i) => i.id === pickedInlet()?.id) || starts[0];
     const straight = Math.ceil(distanceNM(from, place));
     // a distance you typed belongs to that place and start only
     const typed = st.oneWay?.key === `${from.id}>${place.id}` ? st.oneWay.nm : null;
@@ -90,7 +91,7 @@ export function initLongTrip({ map, getBoat = () => null, checkRange = () => nul
 
   function resultHTML(t) {
     const extra = longTripExtra({ dayNm: t.dayNm, farthestNm: t.oneWay, points: [t.from, t.place, t.from], cruiseKn: getBoat()?.cruiseKn });
-    return fuelHTML(t.dayNm, extra, checkRange(t.dayNm, extra), data);
+    return fuelHTML(t.dayNm, extra, checkRange(t.dayNm, extra), data, !!sheet.querySelector('.lt-why[open]'));
   }
 
   function render() {
