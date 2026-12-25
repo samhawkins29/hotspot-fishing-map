@@ -1,7 +1,7 @@
 # Standards
 
-The rules and preferences set for this project, with the reason for each. When a change would break one of these,
-ask the owner first.
+The rules and preferences set for this project, with the reason for each. When a change would break one of these, ask Samuel first.
+The short version, and what to do before calling a change done, is in [CLAUDE.md](../CLAUDE.md). What went wrong before is in [LESSONS.md](LESSONS.md).
 
 ## Purpose
 
@@ -10,7 +10,8 @@ Settings says it: "More fish, less time. We use real data to put you on your bes
 
 - Judge a feature or a ranking by it: does it get someone on fish sooner? Check rankings against real catches where they exist.
 - A longer run has to buy something: spots within 3 points of each other go by the shorter run ([SCORING.md](SCORING.md#close-calls)).
-- It is about time and fish, not fuel. Don't ask for fuel prices, burn or boat numbers.
+- It is about time and fish, not fuel. Don't ask for fuel prices or burn. Two things a boat needs are asked for, and only for safety or timing: cruising speed
+  and full-tank range (off until you turn it on, [DAY-PLAN.md](DAY-PLAN.md)). The [long trip](LONG-TRIPS.md) page adds up the range to plan for.
 
 Help people catch fish and learn why fish are where they are, all over Florida: offshore, reef, nearshore and inshore.
 The app educates (why a spot scores well, what the fish eat, how to fish it, how to release it) as much as it predicts.
@@ -41,6 +42,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 - **Protected and closed areas are information only.** Spawning aggregations, no-take zones, Madison-Swanson and
   Steamboat Lumps (closed to fishing year-round) and the like are never ranked as fishing spots.
 - **Release tips** for every species, including descending devices for deep reef fish as best practice.
+- **Weather lines say who issued them and when**, and the go / no-go call uses the roughest forecast zone on the whole run (Dec 25).
 - Prohibited species (for example sandbar shark) are not targets.
 - Privacy: GPS never leaves the device. No accounts, no tracking, no backend. GPX files stay on the device.
 
@@ -67,6 +69,9 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
   unknown. Older values marked as estimates (`season_basis`, `*_confidence`, `caveats`) stay until Samuel decides on them.
 - **Every source is rated A to F and the rating counts in the score** ([SOURCE-RATINGS.md](SOURCE-RATINGS.md)). Source types:
   peer reviewed, agency, academic, magazine, forum.
+- **Where a fish lives comes first** (Dec 25, after cobia showed far up the St. Johns). Before a scoring change ships, every fish it touches is
+  compared with where it lives (fresh, brackish or salt water, depth, area, month) and with real catches. An entry marked as a guess or an
+  inference is not proof. Samuel hears what will change before it goes live.
 - **Check against the real world.** Compare output with FWC/NOAA data, tagging studies, MRIP catch where reachable,
   charter reports and forums (The Hull Truth, Florida Sportsman reader reports). Use an independent back-check for
   big rule changes. Save the evidence in project files.
@@ -92,16 +97,17 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 - **Helpful notes can be turned off** (Samuel, 2026-12-23): Settings > Helpful notes hides the explanations and leaves a
   small "!" to tap. On by default, for newcomers. Every map layer says what it is for and why it is, or isn't, on marine
   charts. Safety, rules, closures and data age always show. How to write one: [HELP-NOTES.md](HELP-NOTES.md).
-- **Large touch targets** (at least 48 px), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). **Auto Night** (from Samuel's Dec 21 list; off by default since the calm map change, because Night turns the chart black): with Day picked, Night after sunset and Day after sunrise at the map center; never replaces Sunlight; a manual pick holds until the next sunrise or sunset. Hot spot heat uses its own warm ramp (pale yellow to deep red); the blue-to-red rainbow is for water temperature only. Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
+- **Essentials first** (Samuel, 2026-12-24): a card shows what matters and the rest is under **See more**. Nothing is deleted. Text and boxes fit and grow from a
+  phone to a large screen. [CARDS.md](CARDS.md#essentials-first-see-more-for-the-rest), [UI-CHECK.md](UI-CHECK.md).
+- **Samuel sees before and after pictures** before a change of look goes live.
+- **Large touch targets** (44 px is the floor, `--touch` at 52 to 60 px the normal size), readable in direct sun, with three looks in Settings: Day (clean light), Night (dark, dimmed chart) and Sunlight (black on white, bold, for direct sun). **Auto Night** (from Samuel's Dec 21 list; off by default since the calm map change, because Night turns the chart black): with Day picked, Night after sunset and Day after sunrise at the map center; never replaces Sunlight; a manual pick holds until the next sunrise or sunset. Hot spot heat uses its own warm ramp (pale yellow to deep red); the blue-to-red rainbow is for water temperature only. Colors come only from the tokens in `css/theme.css` and map colors from `js/map-theme.js`; never hardcode a UI color, and keep `node dev/theme-contrast.mjs` passing. Sizes step up by
   screen: tablet landscape biggest (60 px buttons, 19 px text), tablet portrait next, phone smallest. All sizes are CSS
   variables (`--touch`, `--touch-sm`, `--touch-lg`, `--check`, `--rail-btn`, `--fs`) set at the end of `css/rail.css`;
   use them instead of fixed px for anything tappable.
-- **Layout (Samuel, 2026-12-20):** a left icon rail like the Claude app: Search, Maps, Layers, Views, Tools, your pinned
+- **Layout (Samuel, 2026-12-20):** a left icon rail like the Claude app: Search, Maps, Layers, Views, Plan, Tools, your pinned
   icons, "+" to pin more, and Me at the bottom. Each opens its panel beside the rail. Top right: settings gear and the
   blue position box. On phones held upright the rail becomes a bottom bar. No top bar. New controls go into one of the
-  rail panels or the gear, never as loose buttons on the map.
-- Colors come from theme variables (`--surface`, `--text`, `--border`, `--accent`, `--readout-bg`...) so Day / Night
-  themes can restyle everything; no hard-coded colors in new CSS.
+  rail panels or the gear ([MENUS.md](MENUS.md)), never as loose buttons on the map. The one exception is Man overboard, on the map while GPS is on.
 - One searchable panel for every layer and fish, with filter chips (Offshore blue water, Reef/bottom, Nearshore,
   Inshore and flats) and season dots (green peak, yellow fair, gray slow).
 - Each layer has an on/off switch and a see-through slider. Sub-layers sit under their parent (trolling route under
@@ -110,7 +116,7 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
   and decimal minutes.
 - Starts centered on Mayport (30.4 N, 81.4 W) with the view out to the Gulf Stream.
 - Plain angler language everywhere: "kingfish", "the ledge", "breaks". No code names in the UI.
-- Updates must reach the tablet: bump `VERSION` in `sw.js`; the app reloads itself on a new version.
+- Updates reach the tablet by themselves: the deploy adds a code made from the app files to `VERSION` in `sw.js`, so nobody bumps it by hand ([OFFLINE.md](OFFLINE.md#app-updates)).
 
 ## Platform
 
@@ -123,11 +129,10 @@ is full of what a new person wants to see. As he learns more, he adds what an ex
 ## Working in the repo
 
 - **GitHub account: `samhawkins29` only** for commits, pushes and PRs. Do not use any other account.
-- Work on a branch and open a PR. The owner merges.
-- Run `node dev/hotspot-checks.mjs`, `node dev/route-check.mjs` and the species audit before a PR; smoke-test in headless
-  Chrome with no console errors.
+- Work on a branch and open a PR. It is merged only after Samuel's typed Ok or card tap in that PR's own thread. Something said on a call is not an Ok.
+- Run the checks for what you changed ([CHECKS.md](CHECKS.md)); smoke-test in headless Chrome with no console errors.
 - PR descriptions: what the person on the boat will see, the reason, what was tested, what is not done.
-- Several pieces of work run at once. Keep PRs focused, merge `main` before pushing, and don't rewrite other people's files
+- Several pieces of work run at once. Keep PRs focused, add lines to lists rather than rewriting them, merge `main` before pushing, and don't rewrite other people's files
   without need.
 - Update `terms.html` credits when a data source changes and its privacy section when data handling changes.
 - **Every change adds an entry to [CHANGELOG.md](../CHANGELOG.md) in the same PR**: when it was made, what changed, and why.

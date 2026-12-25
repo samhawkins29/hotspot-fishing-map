@@ -36,7 +36,7 @@ Keep this stable: the shared log merges files by `id`, and old files must keep w
 | `conditions.depth_ft`, `depth_source` | NOAA depth surveys (~200 yd grid), the half-mile grid in deep water, or chart depth at low tide in bays and rivers. An estimate, not your sounder |
 | `conditions.sst_f`, `sst_source`, `sst_age_h`, `chl_mg_m3` | Satellite water temp and chlorophyll at the spot (from the hot spot inputs when the SST layer is off) |
 | `conditions.moon_phase`, `moon_lit_pct` | Worked out on the device |
-| `conditions.tide_stage`, `tide`, `wind` | Nearest NOAA tide station within 25 nm and buoy within 60 nm, from the 2-hour data files |
+| `conditions.tide_stage`, `tide`, `wind` | Nearest NOAA tide station within 25 nm and buoy within 60 nm, from the site's tide and buoy files |
 | `structure` | Nearest mapped reef, wreck or hard bottom point within 1 nm: `name`, `type`, `dist_nm` |
 | `hotspot` | `score` (0-100) the hot spot engine gives *that fish* at that spot this month, whether or not it was picked on the map; `region`, `month`, `fish_on_map` (fish picked at the time), `struct_match` |
 | `updated_utc` | Last edit; the newest edit wins when files are merged |
@@ -49,7 +49,7 @@ saves with what is known (position, time, moon).
 
 Decided 2026-12-20: a **shared Google Drive folder**, private to Samuel and Ben, free, no backend.
 
-1. In the app: **Tools > Fish on! > My catches**, type your name once, tap **Send to our catch log**.
+1. In the app: **Me > My catches** (or My catches in the Fish on! sheet), type your name once, tap **Send to our catch log**.
 2. In the Android share list pick **Drive**, then the shared catch log folder. (On a computer the button saves the file
    to Downloads; drag it into the Drive folder.)
 3. Each file holds every catch on that device, so sending again later is safe: the merge keeps one copy of each.

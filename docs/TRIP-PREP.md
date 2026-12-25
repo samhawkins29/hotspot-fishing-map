@@ -232,10 +232,8 @@ trip date. A saved trip older than today is ignored and the planner starts on to
 
 ## Known gaps
 
-- No weather or sea forecast in the rundown (no offline source); the night-before list says to check it.
-- Rig Book rigs have no size options yet; only the 7 trip prep rigs with sources for several sizes do.
-- Knots are named and explained in the tap card but not illustrated here. The Rig Book has step-by-step knot drawings (`data/knots.json`
-  there); "Step through in Rig Book" reaches them.
+- The gear rundown has no weather in it; the forecast is in step 2, My day.
+- Most rigs have one size only: 18 of the 60 trip prep rigs and 14 of the 38 Rig Book rigs have size sets with a source.
 - Tackle is not yet split by region beyond the trolling library and technique notes (for example Panhandle vs Keys
   grouper leaders). Add `regions` notes on a fish when a source shows a real difference.
 - Fish added later to the hot spot rules need a tackle entry (the check fails until they have one).
