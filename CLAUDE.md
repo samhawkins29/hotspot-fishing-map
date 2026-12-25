@@ -74,6 +74,7 @@ Full list with reasons: [docs/STANDARDS.md](docs/STANDARDS.md).
 | [docs/UI-CHECK.md](docs/UI-CHECK.md) | Best practices for every screen with sources: button and text size, how much shows at once, keyboard and screen reader, what was measured |
 | [docs/HELP-NOTES.md](docs/HELP-NOTES.md) | Helpful notes: the Settings switch, the "!" button, how to write a note, what must never be hidden |
 | [docs/LAYERS.md](docs/LAYERS.md) | What is drawn on top of what, one full-color picture at a time, how the Layers list is grouped, how to add a layer |
+| [docs/SHARP-CHART.md](docs/SHARP-CHART.md) | Our own chart drawn from NOAA's chart data (Maps > Sharp chart): what shows when, safe rounding, weekly update, offline, checks |
 | [docs/VIEWS.md](docs/VIEWS.md) | Map views: one-tap presets per kind of fishing and saved views |
 | [docs/CURRENTS.md](docs/CURRENTS.md) | Currents and Sea surface height layers: NOAA RTOFS model, how close it is to radar and satellite readings, sources for the notes |
 | [docs/OFFLINE.md](docs/OFFLINE.md) | Offline: what is saved and when, Download this area, weak-signal timeout, what needs internet, how to test offline |
@@ -96,6 +97,7 @@ index.html, terms.html, privacy.html, manifest.webmanifest, sw.js   app shell, t
 store/     Play store icon, files for the samhawkins29.github.io repo (Android app link), see docs/STORE.md
 js/        app.js (map, layers, tap-to-read), more.js (the one "See more" fold), fishcard.js (fish part of the tap card), map-ready.js (add layers without waiting for the NOAA chart), chart-tiles.js (chart picture size, asks again for missing pieces, never stretches one, plain land and water underneath), calm.js (calm start: turns old layer switches off once), satellite.js + gapmap.js (cloud gaps and their age), bottomtemp.js (bottom temperature), hotspots.js + hotspot-engine.js + hotspot-worker.js, ocean.js (Currents and Sea surface height layers), survey.js (survey catches in the reef fish score), foodweb.js (what fish eat, bait now), fishguide.js (where, when and what to look for on the fish card),
            inshore.js + inshore-model.js (inshore card and layer, and the scoring they share with the worker), topspots.js, breaks.js, route.js + route-plan.js, inlets.js, panel.js, gpx.js + spots.js (My spots: saved places, typed coordinates), measure.js,
+           chart-sharp.js + chart-draw.js + chart-tilefiles.js + chart-explain.js (the sharp chart: on/off and taps, look, files, words),
            cobia-run.js, relief.js (shaded relief of the bottom), views.js (map views), stack.js (drawing order of every layer, one picture at a time), restore.js (tools and views put back what they turned on), cards.js (which cards may share the screen), more.js (the shared "See more" fold), catchlog.js (catch log), ramps.js + ramps-engine.js (best ramp for a fish), fishrank.js + fishrank-engine.js (fish to target now), close-calls.js (within 3 points the shorter run goes first), floatplan.js + checklist.js (before you go), safety.js, depth.js + bathy.js (depth grid, fine depths and the Bottom depth layer), raster.js, watermask.js (clips color layers to water), geo.js, fishrules.js (size/bag/season block on fish cards),
            tripprep.js + tripprep-engine.js (Plan > Plan my trip, gear rundown), dayplan.js + dayplan-engine.js (its spots and hour by hour day), boat.js (cruising speed, range check), piers.js (Plan > Fishing piers, pier dots), longtrip.js + longtrip-engine.js (Plan > Long trip: fuel, gear and permits for the Tortugas and Bahamas), refresh.js (round-arrow refresh button, "Updated" line), rig-art.js (tappable rig drawings + size drop-down), rig-premium.js (Everyday / Premium switch), offline.js (Plan > Download this area, offline pack, Offline badge), install.js (Me > Install the app), guides.js (Plan > Guides), rigs.js (Plan > Rigs),
            onwater.js + forecast.js + today.js + goto.js + mob.js + share.js + tour.js + beep.js (on the water: Today, Go To, man overboard, anchor alarm, share by link, first-run tips), sun.js (auto Night), notes.js (helpful notes switch and the "!" button), a11y.js (names, focus, Escape and zoom for every sheet), rules-sheet.js (Tools > Fishing rules), tidetable.js + solunar.js (Plan > Tides and solunar)
@@ -110,6 +112,7 @@ dev/       Node checks and test pages (not deployed)
 vendor/    MapLibre GL JS (ESM) and Noto Sans glyphs
 .github/workflows/pages.yml   builds data when NOAA has a new satellite hour (asked 4x an hour, GitHub skips many) and deploys Pages
 .github/workflows/data-clock.yml   starts pages.yml on time (tools/data_clock.py), see docs/DATA-SOURCES.md
+.github/workflows/chart.yml   weekly: tools/chart/ rebuilds data/chart/ (the sharp chart, gitignored) from NOAA, checks it, puts it on the chart-data release
 .github/workflows/checks.yml   runs the checks that need no browser, plus dev/update-check.mjs, on every pull request
 .github/workflows/feed-alarm.yml   twice a day: opens an issue while any data feed is overdue (tools/check_feeds.py)
 .github/workflows/fish-rules.yml   daily FWC/NOAA rules check: commits data/fish-rules.json, opens an issue on changes
@@ -153,6 +156,8 @@ node dev/rig-premium-check.mjs                  # premium version of every rig: 
 node dev/freshness-check.mjs                     # new satellite data reaches an open app, weak signal, refresh buttons on the cards, label and Maps menu (Playwright)
 node dev/chart-text-check.mjs --part zooms        # chart text keeps its size at every zoom; --part slow: slow or dead chart server (Playwright)
 node dev/chart-wait-check.mjs                    # hot spots and layers start while the NOAA chart server hangs (Playwright)
+node dev/sharp-chart-check.mjs                   # sharp chart: safety rules of the drawing, switches, tap, offline (Playwright)
+python3 tools/chart/check_chart.py raw data/chart   # sharp chart vs NOAA's data (if tools/chart/ changed; CI runs it too)
 node dev/gaps-check.mjs                          # cloud gaps layer, water temp label folds / opens / X (Playwright)
 node dev/bottomtemp-check.mjs                    # bottom temperature: file, layer switch, tap and reef card (Playwright)
 node dev/help-notes-check.mjs                       # Helpful notes switch and "!" buttons, no safety text can be hidden (Playwright)

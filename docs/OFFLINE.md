@@ -13,6 +13,8 @@ Offline badge). Checks: `node dev/offline-check.mjs`.
 | **Offline pack** (`PACK_STATIC` in `js/offline.js`): hard bottom, fish havens, ramp barriers, every guide in `data/guides/index.json`, every inshore tile in `data/inshore/index.json`, every fine depth tile in `data/bathy/index.json` (4 MB), the shaded relief pictures in `data/relief/index.json` except the closest-in level (15 MB) | A few seconds after the app opens with signal (also on a first visit, once the service worker takes over). Files already saved are skipped | `data-v1` |
 | Newest satellite files: latest SST + age (also draws the cloud gaps), fronts, breaks, Gulf Stream, chlorophyll edge, newest chlorophyll, weedlines, last 4 daily SST blends (hot spots use them), red tide, wind, tides, bottom temperature | Same time, again only when the data job has made new ones (`manifest.generated` changed) | `sat-v1` |
 | **Download this area**: NOAA chart tiles for the box, map zoom 5 to 12 (Normal) or 13 (Close-in) | When you press Download | `area-<id>` (one per area) |
+| The **sharp chart** for the box, all its zooms, instead of those tiles when that is the chart in use ([SHARP-CHART.md](SHARP-CHART.md)) | When you press Download; updates itself later | `area-<id>` |
+| Sharp chart pieces you look at | As you look | `sharp-v1` (500 max) |
 | Closest-in shaded relief pictures (level 14) in the box, usually under 2 MB | When you press Download, or as you look | `data-v1` |
 | All 7 days of every satellite product | When you press Download | `sat-v1` |
 | Chart tiles and photo tiles you look at | As you look | `charts-v1` (4,000 max), `imagery-v1` (3,000 max), oldest dropped first |

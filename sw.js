@@ -15,6 +15,9 @@ const CHARTS = 'charts-v1'; // chart tiles viewed so far
 const MAX_CHART_TILES = 4000;
 const IMAGERY = 'imagery-v1'; // satellite / aerial photo tiles viewed so far (base map picker)
 const MAX_IMAGERY_TILES = 3000;
+const SHARP = 'sharp-v1';     // sharp chart files looked at so far (data/chart/); downloaded areas keep their own
+const MAX_SHARP_FILES = 500;
+const SHARP_GIVE_UP_MS = 180000; // a sharp chart file that has started to come: this long for all of it
 const NET_WAIT_MS = 3500;   // weak signal: use the saved copy after this long
 const NET_GIVE_UP_MS = 20000; // nothing saved and still no answer: give up so the app can say so
 const SHELL_GIVE_UP_MS = 60000; // an app file in an update that started and then hangs: ask again after this
@@ -38,6 +41,7 @@ const SHELL_FILES = [
   'js/relief.js',
   'js/map-ready.js',
   'js/chart-tiles.js',
+  'js/chart-sharp.js', 'js/chart-draw.js', 'js/chart-tilefiles.js', 'js/chart-explain.js',
   'js/calm.js',
   'js/raster.js',
   'js/basemap.js',
@@ -254,7 +258,7 @@ async function cacheWaterOutline(cache) {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keep = new Set([SHELL, DATA, SAT, CHARTS, IMAGERY]);
+    const keep = new Set([SHELL, DATA, SAT, CHARTS, SHARP, IMAGERY]);
     for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('area-')) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -286,6 +290,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(req.cache === 'force-cache' ? savedFirst(req, SAT, event) : networkFirst(req, SAT, event));
     return;
   }
+  if (/\/data\/chart\/.+\.[0-9a-f]{8}\.(bin|json)$/.test(url.pathname)) {
+    event.respondWith(sharpFile(req, event));
+    return;
+  }
   if (url.pathname.includes('/data/')) {
     event.respondWith(ALWAYS_ASK.test(url.pathname) ? networkFirst(req, DATA, event) : dataFile(req, event));
     return;
@@ -307,7 +315,7 @@ async function savedFirst(req, cacheName, event) {
 //   - it doesn't, or there is no list: network first, as for everything else
 //   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
 // Closed areas and size, bag and season rules never take the short way.
-const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files)\.json$/;
+const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files|chart\/index)\.json$/;
 // Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
 const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
 const LIST = new URL('data/files.json', self.location.href).href;
@@ -438,6 +446,47 @@ async function appFile(req) {
   return new Response('Offline', { status: 503 });
 }
 
+// Sharp chart files have a hash of their contents in the name: a saved one is always right, so never ask the network for it.
+// No signal, and only the same place from before a chart update is saved: that one beats a hole in the chart. It is marked
+// X-Older-Chart (js/chart-tilefiles.js reads that), and never given to an area download, which would save it as the new one.
+const chartPlace = (url) => url.replace(/[0-9a-f]{8}\.(bin|json)$/, '');
+async function sharpFile(req, event) {
+  const hit = await caches.match(req.url);
+  if (hit) return hit;
+  // the area download (js/offline.js) saves it itself and has its own time limit
+  if (req.cache === 'no-store') return fetch(req.url, { cache: 'no-store', signal: req.signal }).catch(() => new Response('', { status: 504 }));
+  const older = await olderPiece(chartPlace(req.url));
+  // no answer at all: give up soon. Once it is coming, the big files (1.6 MB) get time on a slow signal
+  const ctrl = new AbortController();
+  let timer = setTimeout(() => ctrl.abort(), older ? NET_WAIT_MS : NET_GIVE_UP_MS);
+  try {
+    const res = await fetch(req.url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      timer = setTimeout(() => ctrl.abort(), SHARP_GIVE_UP_MS);
+      const copy = res.clone();
+      event.waitUntil(saveSharp(req.url, copy).catch(() => {}).finally(() => clearTimeout(timer)));
+      return res;
+    }
+    if (res.status !== 404) return older || res;
+  } catch { clearTimeout(timer); /* no signal */ }
+  return older || new Response('', { status: 504 });
+}
+async function olderPiece(place) {
+  for (const name of await caches.keys()) {
+    if (name !== SHARP && !name.startsWith('area-')) continue;
+    const c = await caches.open(name), old = (await c.keys()).find((k) => k.url.startsWith(place));
+    if (old) return new Response(await (await c.match(old)).blob(), { headers: { 'X-Older-Chart': '1' } });
+  }
+  return null;
+}
+async function saveSharp(url, res) {
+  const c = await caches.open(SHARP);
+  await c.put(url, res);
+  for (const k of await c.keys()) if (k.url !== url && k.url.startsWith(chartPlace(url))) await c.delete(k); // the one it replaces
+  await trimCache(c, MAX_SHARP_FILES, /\/(0-0-0|zones)\./); // the whole-state piece and the zone notes always stay
+}
+
 // After a tile times out, tiles that aren't saved answer "not here" at once for a while: MapLibre asks for
 // tiles 16 at a time, and slow ones hold up the rest. One tile per wave still tries the network. For the chart,
 // js/chart-tiles.js asks again for each missing tile with cache: 'reload', and that request waits for the answer.
@@ -535,11 +584,11 @@ async function chartTile(req, event, cacheName = CHARTS, max = MAX_CHART_TILES) 
 }
 
 let trimming = false;
-async function trimCache(cache, max) {
+async function trimCache(cache, max, keep) {
   if (trimming) return;
   trimming = true;
   try {
-    const keys = await cache.keys();
+    const keys = (await cache.keys()).filter((k) => !keep?.test(k.url));
     for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
   } finally {
     trimming = false;
