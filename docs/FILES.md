@@ -98,6 +98,7 @@ At the top of the repo: `index.html` and `sw.js` (the app page and the service w
 - `js/catchlog.js`: Fish on! and My catches
 - `js/spots.js`: My spots
 - `js/gpx.js`: stored waypoints and GPX files
+- `js/dots.js`: which reef and wreck dots show at each zoom
 - `js/share.js`: share a spot or route by link
 
 ### Screens

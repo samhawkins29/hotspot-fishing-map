@@ -67,8 +67,8 @@ export const MAP_THEME = {
   'structures-circle': {
     'circle-stroke-color': T('#ffffff', '#0d1418', '#000000'),
     'circle-stroke-width': T(['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.5], ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6], 2),
-    'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 2, 8, 3.5, 11, 6, 14, 9],
-      ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 7, 14, 10]),
+    'circle-radius': T(['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9], ['interpolate', ['linear'], ['zoom'], 5, 3, 8, 4.5, 11, 6, 14, 9],
+      ['interpolate', ['linear'], ['zoom'], 5, 3.5, 8, 5, 11, 7, 14, 10]),
   },
   'structures-label': {
     'text-color': INK, 'text-halo-color': HALO, 'text-halo-width': T(1.8, 1.8, 3), 'layout:text-size': T(13, 13, 16),

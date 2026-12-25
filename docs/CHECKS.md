@@ -111,6 +111,7 @@ Run when: anything people see.
 | `dev/cards-rigs-check.mjs` | Cards never pile up, nothing hides under the Go To bar, Plan > Rigs. **Browser.** |
 | `dev/menus-check.mjs` | Left bar: every row in one home, menus fit the tablet, old pins still work. **Browser.** |
 | `dev/layers-check.mjs` | Every layer has its place, one picture at a time, map views, old saved views. **Browser.** |
+| `dev/dots-check.mjs` | Reef and wreck dots: some at every zoom, never crowded, all of them close in, your own spots are the only pins. |
 | `dev/toggle-check.mjs` | Turning a tool or map view off puts back what it turned on. |
 | `dev/help-notes-check.mjs` | Helpful notes switch and "!" buttons, no safety text can be hidden. **Browser.** |
 | `dev/theme-contrast.mjs` | Text contrast in Day, Night and Sunlight. |

@@ -52,6 +52,7 @@ const SHELL_FILES = [
   'js/hotspot-worker.js',
   'js/panel.js',
   'js/gpx.js',
+  'js/dots.js',
   'js/spots.js',
   'js/measure.js',
   'js/breaks.js',

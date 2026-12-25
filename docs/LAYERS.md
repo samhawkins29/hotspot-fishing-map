@@ -13,6 +13,9 @@ are one tap away, off until you want them. What you turn on stays on the next ti
 - **Never turn off or fold away** closed areas, storm warnings or safety alerts to tidy up.
 - People who already had the app get this once (`js/calm.js`, key `hotspot.calm.v1`): layers they had on go off. Their
   waypoints, saved views, fish, see-through settings and catches stay.
+- **A switch that is on always shows something.** Reef and wreck dots thin out as you zoom out, they never all vanish
+  (`js/dots.js`): each dot needs about 24 px of its own, named reefs and wrecks go first, and all of them show from zoom 9.
+  From Dec 19 to 25 none showed below zoom 9, and the app opens at about 7 to 8, so the switch looked broken.
 - Lines and dots thin out when you zoom out: the thin in-between depth lines start at zoom 11, small obstructions at 11,
   state roads at 9.5. Slope shading in Bottom depth is softer the farther out you are.
 
