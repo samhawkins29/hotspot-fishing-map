@@ -59,7 +59,7 @@ export function initSatellite(map, opts = {}) {
 
   const layerState = {
     // v2: more see-through default so contours, reefs and chart detail show through
-    sst: { on: saved.sst?.on ?? true, opacity: saved.v === 2 ? (saved.sst?.opacity ?? 0.55) : 0.55 },
+    sst: { on: saved.sst?.on ?? false, opacity: saved.v === 2 ? (saved.sst?.opacity ?? 0.55) : 0.55 },
     chl: { on: saved.chl?.on ?? false, opacity: saved.v === 2 ? (saved.chl?.opacity ?? 0.55) : 0.55 },
     filled: { on: saved.filled?.on ?? false, opacity: saved.filled?.opacity ?? 1 },
     sarg: { on: saved.sarg?.on ?? false, opacity: saved.sarg?.opacity ?? 1 },
@@ -583,9 +583,9 @@ export function initSatellite(map, opts = {}) {
       // instead of "2 h old" (Dec 21 2026 back-check: 99% of the map was 2 days old, 1-8 F warm).
       parts.push(productId === 'sst_latest'
         ? (fi && fi.share >= 0.5
-          ? `SST: ${Math.floor(fi.share * 100)}% filled in for clouds, about ${fmtAge(fi.median + ageH)} · newest ${fmtAge(ageH)}`
-          : `SST: Latest hourly · ${fmtAge(ageH)}${fi ? ` · gaps ${fmtAge(fi.oldest + ageH)}` : ''}`)
-        : `SST: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
+          ? `Water temp about ${fmtAge(fi.median + ageH)}`
+          : `Water temp ${fmtAge(ageH)}`)
+        : `Water temp: ${fmtDay(item.date)} ${SST_NAMES[productId]} · ${fmtAge(ageH)}${ageH > 72 ? ' · out of date' : ''}`);
     }
     if (layerState.chl.on && state.chlPick) {
       const ageH = (Date.now() - Date.parse(state.chlPick.time)) / 3600000;
@@ -598,7 +598,7 @@ export function initSatellite(map, opts = {}) {
   // The hourly picture when clouds hid at least half of it: its real age is the age of the fill
   const mostlyFill = () => { const fi = state.sstPick?.productId === 'sst_latest' ? fillInfo() : null; return fi?.share >= 0.5 ? fi : null; };
 
-  // Short form for narrow screens (phones): "SST 8 h · Chl 2 d" so it never cuts off to "SST: Latest..."
+  // Short form for narrow screens (phones): "Temp 8 h · Color 2 d" so it never cuts off
   const ageShort = (h) => (h == null || !isFinite(h) ? '' : h < 1 ? '<1 h' : h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} d`);
   function badgeShort() {
     if (!state.manifest) return '';
@@ -606,9 +606,9 @@ export function initSatellite(map, opts = {}) {
     if (layerState.sst.on && state.sstPick) {
       const ageH = (Date.now() - Date.parse(state.sstPick.item.time)) / 3600000;
       const fi = mostlyFill();
-      parts.push(fi ? `SST ~${ageShort(fi.median + ageH)}` : `SST ${ageShort(ageH)}${ageH > 72 ? ' (old)' : ''}`);
+      parts.push(fi ? `Temp ~${ageShort(fi.median + ageH)}` : `Temp ${ageShort(ageH)}${ageH > 72 ? ' (old)' : ''}`);
     }
-    if (layerState.chl.on && state.chlPick) parts.push(`Chl ${ageShort((Date.now() - Date.parse(state.chlPick.time)) / 3600000)}`);
+    if (layerState.chl.on && state.chlPick) parts.push(`Color ${ageShort((Date.now() - Date.parse(state.chlPick.time)) / 3600000)}`);
     if (layerState.sarg.on) {
       const sp = state.sargPick;
       parts.push(!sp ? 'Weed: none yet' : sp.cloudy ? 'Weed: cloudy' : `Weed ${ageShort((sp.ageDays || 0) * 24) || fmtDay(sp.date)}`);
@@ -644,7 +644,7 @@ export function initSatellite(map, opts = {}) {
   const sstRealAgeH = () => (sstAgeH() ?? 0) + (mostlyFill()?.median ?? 0);
   function chipText() {
     const rest = badgeShort().split(' · ');
-    if (!layerState.sst.on || !state.sstPick) return rest.join(' · ');
+    if (!layerState.sst.on || !state.sstPick) return rest.join(' · ').replace(/^Color /, 'Water color ');
     return [`Water temp ${mostlyFill() ? 'about ' : ''}${fmtAge(sstRealAgeH())}`, ...rest.slice(1)].join(' · ');
   }
   function setBadgeMode(m) {

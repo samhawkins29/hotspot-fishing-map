@@ -5,8 +5,7 @@
 //               filters?: [{ id, label }],    // optional category chips; items without filterKey always show
 //               legend? }                     // optional one-line text under the chips (season dot key)
 //   item.hint: one short line on what it is for; item.note: the full explanation (what it shows, what anglers use it
-//     for, why it is on marine charts). Both are helpful notes: with Settings > Helpful notes on, the hint shows under
-//     the label and the note is behind ⋯; off, both wait behind a small "!" on the row (js/notes.js).
+//     for, why it is on marine charts). Both are helpful notes: with Settings > Helpful notes on, they are behind ⋯; off, both wait behind a small "!" on the row (js/notes.js).
 //   item.alert: a line that always shows (closed season, safety, old data); item.facts: plain info behind ⋯, not a note
 //   item.parent: id of the item this one sits under (indented, kept together)
 //   item.choices: [{ id, label }] + item.value + item.onChoose(id, item) -> segmented one-of picker instead of a checkbox
@@ -86,6 +85,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   let query = '';
   const expanded = new Set();   // sections with "show all"
   const collapsed = new Set(data.filter((s) => s.collapsed).map((s) => s.id));
+  const seen = new Set(data.map((s) => s.id)); // a section starts folded once; after that it stays the way you left it
   const openMore = new Set();   // items with opacity row open
   const openNote = new Set();   // items with their "!" note open (Helpful notes off)
   const FILTER_KEY = 'hotspot.panel.filters.v1';
@@ -122,8 +122,8 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
     const inline = inlineOp ? opRow(' sp-inline-op') : '';
     const notes = notesOn();
     const help = !!(it.hint || it.note);
-    const lines = (notes && it.hint ? `<small class="sp-hint">${esc(it.hint)}</small>` : '') + (it.alert ? `<small class="sp-hint sp-alert">${esc(it.alert)}</small>` : '');
-    const inMore = [it.facts, notes ? it.note : ''].filter(Boolean);
+    const lines = (it.alert ? `<small class="sp-hint sp-alert">${esc(it.alert)}</small>` : '');
+    const inMore = [it.facts, notes && it.hint ? `${it.hint}.` : '', notes ? it.note : ''].filter(Boolean);
     const keyRow = sw && it.keyOpen ? `<div class="sp-swatches sp-key">${sw}</div>` : '';
     const hasMore = (hasOpacity && !inlineOp) || (sw && !keyRow) || inMore.length;
     const extra = more && hasMore ? `<div class="sp-extra">
@@ -285,8 +285,7 @@ export function createSearchPanel(containerEl, { sections = [] } = {}) {
   return {
     setSections(next) {
       data = next;
-      for (const s of data) if (s.collapsed && !collapsed.has(s.id) && !s._seen) collapsed.add(s.id);
-      data.forEach((s) => { s._seen = true; });
+      for (const s of data) { if (s.collapsed && !seen.has(s.id)) collapsed.add(s.id); seen.add(s.id); }
       render();
     },
     updateItem(id, patch) {

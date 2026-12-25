@@ -6,6 +6,7 @@ import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 import { STACK, PICTURES, sortStack, unlisted, switchPicture, onePicture } from '../js/stack.js';
 import { PRESET_VIEWS } from '../js/views.js';
+import { calmOnce } from '../js/calm.js';
 import { easternDate } from '../js/ocean.js';
 
 let fails = 0;
@@ -30,6 +31,22 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const n = p.on.filter((id) => PICTURES.includes(id)).length;
     ok(n <= 1 && p.shows && p.why, `${p.id}: at most one picture, says what it shows and why`);
   }
+}
+
+{
+  // js/calm.js: an update opens the map calm once, and keeps everything that is not a layer switch
+  const m = new Map(Object.entries({
+    'hotspot.settings.v1': { hc: true, layers: { relief: { on: true, opacity: 0.6 }, structures: { on: true, opacity: 1 }, contours: { on: false, opacity: 1 }, gpx: { on: true } } },
+    'hotspot.sat.v1': { v: 2, daily: 'blend', sst: { on: true, opacity: 0.8 }, sarg: { on: true } }, 'hotspot.breaks.v1': { on: true, opacity: 1 },
+    'hotspot.ocean.v1': { currents: { on: true, opacity: 1 }, height: { on: true } }, 'hotspot.views.active.v1': { id: 'reef' }, 'hotspot.views.v1': [{ id: 'v1', state: { layers: { sst: { on: true } } } }],
+  }).map(([k, v]) => [k, JSON.stringify(v)]));
+  const store = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }, get = (k) => JSON.parse(m.get(k) || 'null');
+  const mine = m.get('hotspot.views.v1');
+  ok(calmOnce(store) === true && get('hotspot.sat.v1').sst.on === false && get('hotspot.sat.v1').sarg.on === false && get('hotspot.breaks.v1').on === false && get('hotspot.ocean.v1').height.on === false && get('hotspot.settings.v1').layers.relief.on === false, 'calm: extra layers go off');
+  ok(get('hotspot.settings.v1').layers.structures.on && get('hotspot.settings.v1').layers.contours.on && get('hotspot.settings.v1').layers.gpx.on, 'calm: depth lines, reefs and your spots are on');
+  ok(get('hotspot.settings.v1').hc === true && get('hotspot.sat.v1').sst.opacity === 0.8 && get('hotspot.sat.v1').daily === 'blend' && m.get('hotspot.views.v1') === mine && !m.has('hotspot.views.active.v1'), 'calm: settings, opacity and saved views are kept');
+  store.setItem('hotspot.breaks.v1', JSON.stringify({ on: true }));
+  ok(calmOnce(store) === false && get('hotspot.breaks.v1').on === true, 'calm: only once, so what you turn on after stays on');
 }
 
 // made-up satellite files, so every layer has something to draw
@@ -57,14 +74,14 @@ const server = http.createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, r));
 const browser = await chromium.launch();
-async function open(viewport, sat, storage = {}) {
-  const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion: 'reduce' });
+async function open(viewport, sat, storage = {}, more = {}) {
+  const ctx = await browser.newContext({ ...more, viewport, serviceWorkers: 'block', reducedMotion: 'reduce' });
   await ctx.addInitScript((s) => {
     if (localStorage.getItem('hotspot.tour.v1')) return; // a reload keeps what the app saved
-    localStorage.setItem('hotspot.tour.v1', 'done');
+    localStorage.setItem('hotspot.tour.v1', 'done'); localStorage.setItem('hotspot.calm.v1', '1'); // js/calm.js has its own check below
     localStorage.setItem('hotspot.today.seen', new Date().toLocaleDateString('en-CA'));
     for (const [k, v] of Object.entries(s)) localStorage.setItem(k, JSON.stringify(v));
-  }, storage);
+  }, { 'hotspot.sat.v1': { v: 2, sst: { on: true } }, ...storage });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route((u) => u.hostname !== 'localhost', (r) => r.abort());
@@ -77,6 +94,8 @@ async function open(viewport, sat, storage = {}) {
 const ready = (page) => page.waitForFunction(() => window.hotspot?.ocean && window.hotspot.getHotspots() && window.hotspot.getInshore() && window.hotspot.viewState().layers['cobia-run'], null, { timeout: 40000 });
 const on = (page) => page.evaluate((ids) => { const L = window.hotspot.viewState().layers; return ids.filter((id) => L[id]?.on); }, PICTURES);
 const order = (page) => page.evaluate(() => window.hotspot.map.getLayersOrder());
+// the groups below Most used and Fish start folded
+const unfold = async (page) => { for (const id of ['water', 'map']) { const h = page.locator(`.sp-section[data-sid="${id}"] .sp-head[aria-expanded="false"]`); if (await h.count()) await h.click(); } };
 // a view is on once its message shows; scoring the fish can take a second or two
 const useView = async (page, id, how = 'usePreset') => {
   await page.evaluate(([x, h]) => { document.querySelector('.vw-toast').hidden = true; window.hotspot.views[h](x); }, [id, how]);
@@ -100,13 +119,14 @@ async function tablet() {
 
   const box = (id) => page.locator(`#layers-panel .sp-item[data-id="${id}"] input[type=checkbox]`).first();
   await page.evaluate(() => window.hotspot.applyViewState({ layers: { sst: { on: true } } }));
-  await page.click('#btn-layers');
+  const layers = async () => { await page.click('#btn-layers'); await unfold(page); };
+  await layers();
   await box('chl').check();
   ok(same(await on(page), ['chl']) && !(await box('sst').isChecked()), 'Layers: water color on, water temp off by itself');
   await box('depthshade').check();
   ok(same(await on(page), ['depthshade']), 'bottom depth takes over from water color');
   await page.reload(); await ready(page); await page.waitForTimeout(800);
-  await page.click('#btn-layers');
+  await layers();
   ok(same(await on(page), ['depthshade']), 'still so after a restart');
   await box('depthshade').uncheck();
   ok(same(await on(page), ['sst']), 'off brings back the picture from the start');
@@ -126,6 +146,16 @@ async function tablet() {
   ok(!errors.length, `no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
+async function firstOpen() {
+  // a new install: the chart with depth lines, nothing colored over it, in the Day look even on a phone in dark mode
+  const { ctx, page, errors } = await open({ width: 1280, height: 800 }, files(true), { 'hotspot.sat.v1': { v: 2 } }, { colorScheme: 'dark' });
+  await page.waitForTimeout(800);
+  const s = await page.evaluate(() => { const v = window.hotspot.viewState(), m = window.hotspot.map; return { on: Object.keys(v.layers).filter((id) => v.layers[id].on).sort(), look: document.documentElement.dataset.theme, under: m.getLayoutProperty('chart-under', 'visibility') !== 'none' }; });
+  ok(same(s.on.filter((id) => id !== 'gpx' && id !== 'route' && id !== 'land'), ['contours', 'structures']), `opens calm: depth lines and reefs only (${s.on})`);
+  ok(s.look === 'day' && s.under, `opens in the Day look (${s.look}), with plain land and water under the chart`);
+  ok(!errors.length, `no page errors ${errors.join(' | ')}`);
+  await ctx.close();
+}
 async function phone() {
   // a view saved before Dec 24, 2026 with two pictures on, and settings with two on
   const saved = [{ id: 'v1', name: 'Old one', state: { basemap: 'chart', overlay: 0, species: ['wahoo'], layers: { sst: { on: true, opacity: 0.8 }, chl: { on: true, opacity: 0.6 }, reefzones: { on: true, opacity: 0.8 } }, camera: { center: [-80, 29.5], zoom: 9 } } }];
@@ -140,7 +170,7 @@ async function phone() {
   ok(!errors.length, `no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
-await Promise.all([tablet(), phone()]);
+await Promise.all([tablet(), phone(), firstOpen()]);
 await browser.close();
 server.close();
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll layer checks passed');
