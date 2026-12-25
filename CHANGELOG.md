@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### pending merge — A bad NOAA download can't replace a good sharp chart
+
+- **What:** The weekly rebuild now compares the new chart with the last good one and refuses to publish when a lot is missing or depths jumped. It asks NOAA for a count of everything it downloads, checks that every file arrived, keeps the last three charts, and an alarm opens when the chart is over 10 days old. Zones keep their number between updates, so a tap can't name the wrong zone after a half-finished update, and phones only download what changed. New `tools/chart/check_last.py` and `tools/chart/whole.py`.
+- **Why:** An independent check fed the rebuild damaged downloads: without wrecks, without buoys, with feet instead of meters. All of them passed the old check and would have gone live.
+
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.

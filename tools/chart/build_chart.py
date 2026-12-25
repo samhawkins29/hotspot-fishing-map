@@ -184,6 +184,8 @@ def load(raw, only=None):
             if g.is_empty:
                 continue
             if name == 'Coverage_area':
+                if not m or not re.search(r'coverage|^[12]$', str(p.get('CATCOV'))):
+                    sys.exit(f'NOAA changed how it says what a chart covers: {p}')
                 if 'no coverage' not in str(p.get('CATCOV', '')) and str(p.get('CATCOV', '1')) != '2':
                     cover[band].append(g)
                 continue
@@ -501,8 +503,11 @@ def main():
         zones = [(cls, items, cover) for (out, cls), items in data.items() if out == 'zone']
         for cls, parts in pool.starmap(join_zones, zones, chunksize=1):
             for g, lo, p in parts:
-                zid = len(details) + 1
                 q = enrich('zone', cls, p)
+                # Numbered by what it says, not in order: a new zone must not renumber the others. Phones mix saved pieces from before
+                # an update with the new zone list (a tap would name the wrong zone), and every file would change its name.
+                zid = int(hashlib.sha1(json.dumps([cls, q], sort_keys=True).encode()).hexdigest()[:12], 16)
+                assert details.get(zid, q) == q
                 details[zid] = q
                 lo = max(lo, min(MAXZOOM, math.floor(size_zoom(g, 8))))  # smaller than a fingertip: wait
                 t = {'c': cls, 'id': zid, 'sz': round(size_zoom(g, 90), 1)}
@@ -518,7 +523,7 @@ def main():
             for i in range(0, len(items), 1500):
                 jobs.append(((out, cls), items[i:i + 1500], cover, starts if out in ('haza', 'hazl') else {}))
             report[f'{out}.{cls}'] = {'noaa': dict(Counter(i[0] for i in items))}
-        for (out, cls), res in pool.imap_unordered(clip_job, jobs):
+        for (out, cls), res in pool.imap(clip_job, jobs):  # in order: the same data must give the same files
             for geom, lo, hi, p in res:
                 q = enrich(out, cls, p)
                 if out == 'name':  # only the word is drawn: one spot inside is enough, the outline would be a tenth of the download
