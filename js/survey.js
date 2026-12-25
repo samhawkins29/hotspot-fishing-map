@@ -19,6 +19,8 @@ export const TYPICAL_HABITAT = 0.8;
 const CUT = 3 * REACH_NM;
 
 const cellKey = (la, lo) => la * 100000 - lo; // one number per 0.01 degree cell (Florida: lat > 0, lon < 0)
+// Rough 0.1 degree squares: most of the water has no survey in reach, and this says so without looking at every cell around.
+const SQ = 10, squareKey = (la, lo) => Math.floor(la * SQ) * 100000 - Math.floor(lo * SQ);
 const cosd = (d) => Math.cos(d * Math.PI / 180);
 
 /** Totals per 0.01 degree cell from single visits: rows of { area, lat, lon, depth (ft), fish: [ids] }. */
@@ -40,13 +42,16 @@ export function packVisits(rows, fish) {
 /** Prepare the data for look-ups, or null when there is none. */
 export function compileSurvey(raw) {
   if (!raw?.cells?.length) return null;
-  const areas = raw.areas.map((a) => ({ ...a, cells: [], at: new Map(), visits: 0, hits: new Float64Array(raw.fish.length), good: new Map() }));
+  const areas = raw.areas.map((a) => ({ ...a, cells: [], at: new Map(), squares: new Set(), visits: 0, hits: new Float64Array(raw.fish.length), good: new Map() }));
   for (const [a, la, lo, n, d0, d1, h] of raw.cells) {
     const A = areas[a], c = { lat: la / 100, lon: lo / 100, n, d0, d1, hits: new Map() };
     for (let i = 0; i < h.length; i += 2) { c.hits.set(h[i], h[i + 1]); A.hits[h[i]] += h[i + 1]; }
     A.visits += n;
     A.cells.push(c);
     A.at.set(cellKey(la, lo), c);
+    // every square a spot in reach can be in: CUT is well under one square, so its box touches at most four
+    const ry = CUT / 60 + 0.001, rx = CUT / 60 / cosd(c.lat + ry) + 0.001;
+    for (const y of [c.lat - ry, c.lat + ry]) for (const x of [c.lon - rx, c.lon + rx]) A.squares.add(squareKey(y, x));
   }
   const areaOf = {};
   areas.forEach((A) => A.regions.forEach((r) => { areaOf[r] = A; }));
@@ -54,7 +59,9 @@ export function compileSurvey(raw) {
 }
 
 // surveyed cells within reach of a spot, with their weights; remembered for the last spots asked about
+const NONE = [];
 function nearCells(V, A, lon, lat) {
+  if (!A.squares.has(squareKey(lat, lon))) return NONE;
   const key = `${A.id}|${Math.round(lon * 1000)}|${Math.round(lat * 1000)}`;
   if (V.near.has(key)) return V.near.get(key);
   const out = [], k = cosd(lat), ry = Math.ceil(CUT / 0.6), rx = Math.ceil(CUT / 0.6 / k);

@@ -524,7 +524,8 @@
    "url": "https://myfwc.com/research/redtide/monitoring/historical-events/offshore-associated-mortalities/",
    "kind": "agency",
    "read": "yes",
-   "area": "florida"
+   "area": "florida",
+   "note": "Names goliath grouper, not red grouper."
   },
   "gcoos_cubera": {
    "title": "GCOOS species profile: Cubera snapper (regulation text on page unreliable)",
@@ -1198,7 +1199,7 @@
    "kind": "paper",
    "read": "part",
    "area": "atlantic",
-   "url": "https://repository.library.noaa.gov/view/noaa/5496/noaa_5496_DS1.pdf"
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/024/024596.pdf"
   },
   "scdnr_spade": {
    "title": "SC DNR marine species profile: Atlantic spadefish (citing Hayse 1987/1990, Fish Bull 88:67-83; Bell 2005)",
@@ -4284,6 +4285,13 @@
    "read": "yes",
    "area": "florida",
    "note": "Video: captions read in full Dec 24."
+  },
+  "sedar61_redtide": {
+   "title": "Chagaris D, Sinnickson D. 2018. An index of red tide mortality on red grouper in the eastern Gulf of Mexico. SEDAR61-WP-06",
+   "url": "https://sedarweb.org/documents/sedar-61-wp-06-an-index-of-red-tide-mortality-on-red-grouper-in-the-eastern-gulf-of-mexico",
+   "kind": "report",
+   "read": "part",
+   "area": "florida"
   },
   "pod_nowicki_904": {
    "title": "904 Unfiltered podcast: Kris Nowicki on the winning day (video)",

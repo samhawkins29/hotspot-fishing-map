@@ -25,7 +25,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Where it is by month and area
 
-- all year. KEYS: Captains catch them all year, mostly in 500-1,000 ft and deeper. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
+- all year. KEYS: Captains fish 500-1,000 ft and deeper, and name no season. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A; [Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-panfish-of-the-florida-keys/) B)
 - all year. SE: A captain says strong Gulf Stream current keeps anglers off them here. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=DK0SKqZwKRo) A)
 - **Still missing:** ECF all year.
 

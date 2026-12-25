@@ -90,7 +90,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep. SW: Cut blue crab or menhaden on the bottom at the Tampa Bay bridges in late September. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
 - If it's slow: KEYS: Start with 60 lb leader, then go lighter. If they still refuse, use a smaller lure or fly. ([Florida](https://www.youtube.com/watch?v=XOiFQ1Tznm4) C)
 - Tip, Jun. KEYS: Key West June tarpon: hooked 5, landed 1 in six hours. ([LSUCouyon, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/florida-keys-help/57979173/) B)
-- Tip: Slow-troll and flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
+- Tip: Flatline live baits for tarpon and kings. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-giant-tarpon-and-kingfish/) C)
 - Passes, bridges, channels and beaches; live bait beat jigs at Boca Grande. Keep tarpon in the water: FWC rules limit taking them out (check the rules block). Circle hooks and short fights help them survive. ([FWRI 2002](https://myfwc.com/research/saltwater/tarpon/catch-release/gear/) A; [FWRI](https://myfwc.com/research/saltwater/fish/snook/reduce-catch-release-mortality/) A)
 
 ### Best light, tide and moon

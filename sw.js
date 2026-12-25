@@ -1,11 +1,13 @@
 // Service worker: keeps the app and its data working offline.
-// Data files: network first, but if the network has not answered in NET_WAIT_MS and a saved copy exists,
-// the saved copy is used (weak signal offshore used to leave the map empty for a minute or more).
+// Data files that only change when we change them (reefs, depths, rules for scoring...): the saved copy at once, and
+// only files whose fingerprint changed are downloaded again (dataFile() below, data/files.json from the deploy).
+// Everything else (satellite, forecasts, FWC rules): network first, but if the network has not answered in NET_WAIT_MS
+// and a saved copy exists, the saved copy is used (weak signal offshore used to leave the map empty for a minute or more).
 // "Download this area" (js/offline.js) saves chart tiles in caches named area-*; chartTile() reads them first.
 // js/offline.js also saves the optional data (hard bottom, fish havens, inshore tiles, latest satellite)
 // in the background after the app opens with signal, through networkFirst() below.
 // The deploy adds a code made from the app files to VERSION, e.g. 'v115-screens-1-3f9a2c41' (tools/stamp_sw.py).
-const VERSION = 'v116-yellowfin-1';
+const VERSION = 'v117-advice-1';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';     // data files: network first, cached copy when offline
 const SAT = 'sat-v1';       // satellite grids (data/sat): network first, cached copy when offline
@@ -224,9 +226,16 @@ async function saveShell() {
   if (failed.length) throw new Error(`${failed.length} app files did not download; keeping the version that works`);
 }
 
+// A data file that hangs must not hold up the update.
+const getData = (u) => fetch(u, { cache: 'no-cache', signal: AbortSignal.timeout?.(SHELL_GIVE_UP_MS) });
+// An update downloads only the data files that changed since they were saved here.
 async function saveCoreData() {
   const data = await caches.open(DATA);
-  await Promise.allSettled(CORE_DATA.map((u) => data.add(u)));
+  await checkFiles({ force: true, refresh: false });
+  const core = CORE_DATA.map((u) => new URL(u, self.location.href).href);
+  await Promise.allSettled(core.map(async (u) => {
+    if (!await isCurrent(data, u)) await saveData(data, u, await getData(u));
+  }));
   await cacheWaterOutline(data);
 }
 
@@ -234,12 +243,11 @@ async function saveCoreData() {
 // rivers and lagoons look right offline anywhere in Florida.
 async function cacheWaterOutline(cache) {
   try {
-    const res = await fetch('data/water/index.json', { cache: 'reload' });
-    if (!res.ok) return;
-    const idx = await res.clone().json();
-    await cache.put('data/water/index.json', res);
-    const files = [idx.coarse?.f, ...idx.tiles.map((t) => t.f)].filter(Boolean).map((f) => 'data/water/' + f);
-    await Promise.allSettled(files.map((u) => cache.add(u)));
+    const at = (f) => new URL('data/water/' + f, self.location.href).href;
+    const get = async (u) => { if (!await isCurrent(cache, u)) await saveData(cache, u, await getData(u)); };
+    await get(at('index.json'));
+    const idx = await (await cache.match(at('index.json'))).json();
+    await Promise.allSettled([idx.coarse?.f, ...idx.tiles.map((t) => t.f)].filter(Boolean).map((f) => get(at(f))));
   } catch { /* optional: layers show unclipped without it */ }
 }
 
@@ -273,15 +281,103 @@ self.addEventListener('fetch', (event) => {
     // cache: 'no-store' = js/satellite.js asking "is there anything newer?": only a live answer will do,
     // never the saved copy. The page saves the files itself once it has the whole set.
     if (req.cache === 'no-store') { event.respondWith(fetch(req.url, { cache: 'no-cache', signal: req.signal })); return; }
-    event.respondWith(networkFirst(req, SAT, event));
+    // cache: 'force-cache' = js/satellite.js opening with the set saved on this device; its live check follows
+    event.respondWith(req.cache === 'force-cache' ? savedFirst(req, SAT, event) : networkFirst(req, SAT, event));
     return;
   }
   if (url.pathname.includes('/data/')) {
-    event.respondWith(networkFirst(req, DATA, event));
+    event.respondWith(ALWAYS_ASK.test(url.pathname) ? networkFirst(req, DATA, event) : dataFile(req, event));
     return;
   }
   event.respondWith(appFile(req));
 });
+
+async function savedFirst(req, cacheName, event) {
+  return (await (await caches.open(cacheName)).match(req.url, { ignoreSearch: true })) || networkFirst(req, cacheName, event);
+}
+
+// ---------------------------------------------------------------------------
+// Data files that change only when we change them
+// ---------------------------------------------------------------------------
+// The site is published again every hour or so for new satellite pictures, and GitHub Pages then calls every file new.
+// Asking the network first meant downloading over 2 MB of reefs, depths and rules again on most opens, and waiting for
+// it. The deploy lists a fingerprint of each file (data/files.json, tools/data_files.py), so:
+//   - fingerprint matches the saved copy: use the saved copy, no network
+//   - it doesn't, or there is no list: network first, as for everything else
+//   - the list itself is looked at once per open, behind the map; files that changed are saved for next time
+// Closed areas and size, bag and season rules never take the short way.
+const ALWAYS_ASK = /\/data\/(fish-rules|closed-seasons|closed-areas|regulations|files)\.json$/;
+// Relief pictures and depth tiles have a fingerprint in the name: a saved one is always right.
+const NAMED = /\/data\/(relief|bathy)\/\w+_[0-9a-f]{6}\.(webp|bin)$/;
+const LIST = new URL('data/files.json', self.location.href).href;
+const SITE = new URL('./', self.location.href).href;
+const MARK = 'X-Fingerprint';
+const LIST_EVERY_MS = 10000;
+let list = null, listAt = 0, listJob = null; // { 'data/contours.json': '3f9a2c41d0', ... }
+const keyOf = (url) => decodeURIComponent(url.split('?')[0].slice(SITE.length));
+
+async function fingerprint(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  return Array.from(h.subarray(0, 5), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+/** Save a data file with the fingerprint of what actually arrived (the site can be mid-switch, so never trust the list). */
+async function saveData(cache, url, res) {
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const body = await res.arrayBuffer(), headers = new Headers(res.headers);
+  headers.delete('Content-Encoding'); headers.delete('Content-Length'); // the body here is already unpacked
+  headers.set(MARK, await fingerprint(body));
+  await cache.put(url.split('?')[0], new Response(body, { headers }));
+}
+/** Is the saved copy the one in the list? A copy saved before Dec 25 2026 has no mark yet: work it out once. */
+async function isCurrent(cache, url, hit) {
+  const want = list?.[keyOf(url)];
+  if (!want) return false;
+  hit ||= await cache.match(url, { ignoreSearch: true });
+  if (!hit) return false;
+  if (hit.headers.has(MARK)) return hit.headers.get(MARK) === want;
+  await saveData(cache, url, hit.clone());
+  return (await cache.match(url)).headers.get(MARK) === want;
+}
+async function loadList() {
+  if (!list) list = await (await caches.open(DATA)).match(LIST).then((r) => r?.json()).catch(() => null) || null;
+  return list;
+}
+/** Look at the site's list; when it changed, download the saved files that are out of date. */
+function checkFiles({ force = false, refresh = true } = {}) {
+  if (listJob) return force ? listJob.then(() => checkFiles({ force, refresh })) : listJob;
+  if (!force && Date.now() - listAt < LIST_EVERY_MS) return Promise.resolve();
+  listAt = Date.now();
+  listJob = (async () => {
+    const old = await loadList();
+    const res = await fetch(LIST, { cache: 'no-cache', signal: AbortSignal.timeout?.(NET_GIVE_UP_MS) });
+    const cache = await caches.open(DATA);
+    if (res.status === 404) { list = null; await cache.delete(LIST); return; } // a site without a list: network first
+    if (!res.ok) return;
+    const now = await res.clone().json();
+    await cache.put(LIST, res);
+    list = now;
+    if (!refresh || !old) return;
+    for (const f of Object.keys(now)) {
+      if (now[f] === old[f] || f.startsWith('data/sat/')) continue;
+      const url = SITE + f;
+      if (await cache.match(url)) await getData(url).then((r) => saveData(cache, url, r)).catch(() => {}); // asked for again when it is next used
+    }
+  })().catch(() => {}).finally(() => { listJob = null; });
+  return listJob;
+}
+
+async function dataFile(req, event) {
+  const cache = await caches.open(DATA);
+  if (NAMED.test(req.url)) return (await cache.match(req.url)) || networkFirst(req, DATA, event);
+  const known = await loadList();
+  // behind the map, and never before the files the map is waiting for
+  event.waitUntil(new Promise((r) => { setTimeout(r, 3000); }).then(() => checkFiles()));
+  if (known) {
+    const hit = await cache.match(req.url, { ignoreSearch: true });
+    if (hit && await isCurrent(cache, req.url, hit)) return hit;
+  }
+  return networkFirst(req, DATA, event);
+}
 
 // After one slow answer, the next requests use saved copies right away for a while (each one would
 // otherwise wait NET_WAIT_MS again), still refreshing them in the background.
@@ -292,7 +388,8 @@ async function networkFirst(req, cacheName, event) {
   const saved = async () => (await cache.match(req, { ignoreSearch: true })) || caches.match(req, { ignoreSearch: true });
   const started = Date.now();
   const net = fetch(req, { cache: 'no-cache' }).then((res) => {
-    if (res.ok) cache.put(req, res.clone()).catch(() => {}); // storage full: still return the data
+    // storage full: still return the data
+    if (res.ok) (cacheName === DATA ? saveData(cache, req.url, res.clone()) : cache.put(req, res.clone())).catch(() => {});
     if (Date.now() - started < NET_WAIT_MS) slowUntil = 0; // signal is back
     return res;
   });

@@ -16,6 +16,7 @@
 .tp-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; box-shadow: 0 0 0 1px var(--dot-ring); vertical-align: middle; flex: none; }
 .tp-dot-peak { background: var(--dot-peak); }
 .tp-dot-fair { background: var(--dot-fair); }
+.tp-dot-slow { background: transparent; border: 3px solid var(--dot-fair); box-sizing: border-box; }
 .tp-dot-off { background: var(--dot-off); }
 .tp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .tp-btn {

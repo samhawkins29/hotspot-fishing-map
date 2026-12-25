@@ -147,6 +147,7 @@ jobs:
           echo "$GITHUB_SHA" > _site/build.txt
           python3 -I tools/stamp_sw.py --site _site
           ls -la _site/data/sat | head -20 || true
+          python3 -I tools/data_files.py _site
 
       - uses: actions/configure-pages@v6
 
