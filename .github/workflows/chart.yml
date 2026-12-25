@@ -47,6 +47,25 @@ jobs:
           make -C /tmp/tip -j4 tippecanoe
           mkdir -p ~/tippecanoe && cp /tmp/tip/tippecanoe ~/tippecanoe/
 
+      # All of NOAA's data takes 40 minutes or more. When only our code changed, this week's download is used again. The
+      # Sunday run and a run started by hand always ask NOAA. The name changes with fetch_enc.py, so new code means new data.
+      # Downloads made by a pull request from someone else's copy of the repository are never used.
+      - name: Take this week's download if there is one
+        id: week
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="noaa-$(sha1sum tools/chart/fetch_enc.py | cut -c1-8)"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          case "$GITHUB_EVENT_NAME" in push | pull_request) ;; *) exit 0 ;; esac
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=100" \
+            -q '[.artifacts[] | select(.expired == false and .workflow_run.head_repository_id == .workflow_run.repository_id)] | max_by(.created_at) | .workflow_run.id // empty')
+          if [ -n "$run" ] && gh run download "$run" -n "$name" -D dl && tar -xzf dl/raw.tar.gz; then
+            rm -rf dl
+            echo "have=1" >> "$GITHUB_OUTPUT"
+            echo "NOAA's data as downloaded by run $run"
+          fi
+
       # Finished layers are kept, so each try goes on where the last one stopped (NOAA's server has slow days)
       - name: Download NOAA's chart data
         run: |
@@ -55,6 +74,17 @@ jobs:
             sleep 300
           done
           exit 1
+
+      - if: steps.week.outputs.have != '1'
+        run: tar -czf raw.tar.gz raw
+      - name: Keep the download for a week
+        if: steps.week.outputs.have != '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.week.outputs.name }}
+          path: raw.tar.gz
+          retention-days: 7
+          compression-level: 0
 
       - name: Build
         run: python tools/chart/build_chart.py raw data/chart --tippecanoe ~/tippecanoe/tippecanoe --work work

@@ -373,8 +373,34 @@ def join_zones(cls, items, cover):
 
 
 # ---------------------------------------------------------------------------------------------------------------- writing
+UNITS = 2 ** (MAXZOOM + 12)  # a zoom 13 tile is 4096 steps wide, a step is about 1 m
+
+
+def off_seam(v):
+    """v = place across the world in steps. tippecanoe rounds half a step away from zero, so at a wider zoom a point half a
+    step before a tile's edge became 4096 in that tile and -1 in the next one: outside both, and never drawn. Move it to the nearest step where that can't happen."""
+    def lost(n):
+        return any((n + 2 ** (MAXZOOM - z - 1)) % 2 ** (MAXZOOM - z + 12) == 0 for z in range(MAXZOOM))
+    n = math.floor(v)
+    if not lost(n) and not lost(n + 1):
+        return v
+    return min((k + 0.25 for k in range(n - 4, n + 6) if not lost(k)), key=lambda k: abs(k - v))
+
+
+def no_seam(g):
+    """The point, moved a meter or two if it would fall between two tiles at some zoom."""
+    x, r = (g.x + 180) / 360 * UNITS, math.radians(g.y)
+    y = (1 - math.asinh(math.tan(r)) / math.pi) / 2 * UNITS
+    a, b = off_seam(x), off_seam(y)
+    if (a, b) == (x, y):
+        return g
+    return type(g)(a / UNITS * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * b / UNITS)))))
+
+
 def write(files, work, layer, geom, a, z, props):
     """One feature for tippecanoe. mz = zoom to show from, for the few things that wait until after MAXZOOM."""
+    if geom.geom_type == 'Point':
+        geom = no_seam(geom)
     if a > MAXZOOM:
         props = props | {'mz': a}
     tc = {'minzoom': min(a, MAXZOOM)}

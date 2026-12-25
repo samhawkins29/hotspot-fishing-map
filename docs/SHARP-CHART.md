@@ -15,6 +15,7 @@ It is a choice next to **NOAA chart**, which stays the default until Samuel says
 - **Dangers, buoys and lights can't be switched off** and never give way to other marks or words. They sit on top of water temperature and
   hot spot colors. From far out (below zoom 7) they are left off, as they would only be a carpet of dots.
 - **Nothing blinks out**: a danger, buoy or light on the wider chart stays until the detailed chart shows its own.
+  Where the detailed chart covers the spot and has none within 500 m, it goes when the detailed chart takes over: NOAA left it out there.
 - **Wrecks** get the danger mark unless NOAA calls them harmless and they stay under water. NOAA's service cuts words off at 30 letters, so
   the drawing never depends on a danger's exact wording.
 - **Depth numbers**: when two would collide the shallower one is kept. Under 7 ft is red.
@@ -67,6 +68,7 @@ No signal and nothing saved: the NOAA chart shows instead, with a message.
 
 ## Updating
 
+A change to our own code uses that week's NOAA download again (kept 7 days), the Sunday run always asks NOAA.
 `chart.yml` runs on Sundays: download, build, check against NOAA, and only if all of that passes, publish to the `chart-data`
 release and redeploy the site. When NOAA adds a kind of thing we have no rule for, or a check fails, the last good chart stays. A
 pull request that touches `tools/chart/` runs the same build without publishing.

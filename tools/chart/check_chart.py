@@ -7,7 +7,8 @@ build_chart.py except the list of layers, so a mistake there shows up here.
 1. Every danger, buoy, beacon, light and depth number of the most detailed chart of its place is there at zoom 13,
    within 3 m, and its depth is never deeper than NOAA's.
 2. Zooming in from chart to chart (zoom 8 to 16), no danger or mark goes away and comes back.
-3. At random spots, the depth area, land and zones are the ones NOAA has there.
+3. No point falls between two tiles: the app only draws a point in the tile it lies in, not in the margin around it.
+4. At random spots, the depth area, land and zones are the ones NOAA has there.
 """
 import argparse
 import gzip
@@ -84,8 +85,8 @@ def value(b):
         return v.decode() if f == 1 else zig(v) if f == 6 else bool(v) if f == 7 else v
 
 
-def layers(tile):
-    """{layer: [(type, [part, ...], props)]}, coordinates 0..1 in the tile."""
+def layers(tile, only=None):
+    """{layer: [(type, [part, ...], props)]}, coordinates 0..1 in the tile. only = just these layers."""
     out = {}
     for f, lb in fields(tile):
         if f != 3:
@@ -102,6 +103,8 @@ def layers(tile):
                 vals.append(value(v))
             elif g == 5:
                 ext = v
+        if only and name not in only:
+            continue
         res = []
         for fb in feats:
             tags, typ, geo = [], 0, []
@@ -151,6 +154,43 @@ class Chart:
         return layers(gzip.decompress(b[at + t[0]:at + t[0] + t[1]])) if t else {}
 
 
+def drawn(pt):
+    """The app draws a point only in the tile it lies in. In the margin around a tile it is a copy that is never drawn."""
+    return 0 <= pt[0] < 1 and 0 <= pt[1] < 1
+
+
+POINTS = ('haz', 'aid', 'snd', 'mark', 'bot', 'name', 'zpt')
+
+
+def edge_points(path):
+    """Points of one file within a few steps of a tile's edge: (zoom, layer, properties, x, y in steps, drawn)."""
+    b, res = open(path, 'rb').read(), []
+    ln = struct.unpack('<I', b[:4])[0]
+    for k, (start, size) in json.loads(gzip.decompress(b[4:4 + ln])).items():
+        z, x, y = map(int, k.split('/'))
+        for lay, feats in layers(gzip.decompress(b[4 + ln + start:4 + ln + start + size]), POINTS).items():
+            for typ, parts, p in feats:
+                for (u, v), in parts if typ == 1 else []:
+                    if min(u, v) >= -3 / 4096 and max(u, v) <= 1 + 3 / 4096 and not (8 / 4096 < min(u, v) and max(u, v) < 1 - 8 / 4096):
+                        res.append((z, lay, json.dumps(p, sort_keys=True), round((x + u) * 4096), round((y + v) * 4096), drawn((u, v))))
+    return res
+
+
+def between_tiles(folder):
+    """Copies in the margin of a tile whose original is not drawn in the tile next to it."""
+    index = json.load(open(os.path.join(folder, 'index.json')))['files']
+    with mp.Pool() as pool:
+        pts = [p for r in pool.imap_unordered(edge_points, [os.path.join(folder, f'{n}.{v[0]}.bin') for n, v in index.items()], 16) for p in r]
+    there = defaultdict(list)
+    for z, lay, p, x, y, ok in pts:
+        if ok:
+            there[(z, lay, p)].append((x, y))
+    lost = {(z, lay, p, x // 4, y // 4) for z, lay, p, x, y, ok in pts
+            if not ok and not any(abs(a - x) <= 2 and abs(b - y) <= 2 for a, b in there[(z, lay, p)])}
+    print(f'{len(pts)} points at tile edges, {len(lost)} never drawn', dict(Counter((i[1], i[0]) for i in lost).most_common(12)))
+    return len(lost)
+
+
 def merc(lon, lat):
     return (lon + 180) / 360, (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2
 
@@ -181,6 +221,8 @@ def shown_near(job):
                     lo, hi = p.get('mz', 0), p.get('xz', 30)
                     b = sum(1 << k for k in ([z] if z < Z else range(Z, 17)) if lo <= k <= hi)
                     for part in parts:
+                        if typ == 1 and not drawn(part[0]):
+                            continue
                         ring = [((x + u) / n, (y + v) / n) for u, v in part]
                         geoms.append(Polygon(ring) if typ == 3 and len(ring) > 2 else LineString(ring) if len(ring) > 1 else Point(ring[0]))
                         bits.append(b)
@@ -278,7 +320,7 @@ def main():
         for lay, feats in chart.tile(Z, x, y).items():
             if lay in ('haz', 'aid', 'snd'):
                 for _, parts, p in feats:
-                    for part in parts:
+                    for part in filter(lambda q: drawn(q[0]), parts):
                         got[lay].append(((x + part[0][0]) / 2 ** Z, (y + part[0][1]) / 2 ** Z, p))
     for lay, want in sorted(expect.items()):
         tree = cKDTree([(g[0], g[1]) for g in got[lay]])
@@ -297,7 +339,9 @@ def main():
         print(f'{lay}: {len(want)} on NOAA\'s best chart, {sum(miss.values())} missing, {sum(deep.values())} with a wrong depth', dict(miss.most_common(5)), dict(deep))
         bad[lay] = sum(miss.values()) + sum(deep.values())
 
-    # 2. areas at random spots, where there is a detailed chart
+    bad['between tiles'] = between_tiles(a.chart)
+
+    # areas at random spots, where there is a detailed chart
     rnd = random.Random(7)
     areas = {}
     for out in ('water', 'land', 'zone', 'haza'):
