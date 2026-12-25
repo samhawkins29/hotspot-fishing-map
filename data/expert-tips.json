@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generated": "2026-12-25",
+ "generated": "2026-12-24",
  "status": "research draft: paraphrased tips from public sources, not checked against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Tips are what named captains and anglers have said in public sources, paraphrased. They are expert opinions, not rules; size, bag and season limits come only from data/fish-rules.json.",
  "policy": {
@@ -3539,6 +3539,321 @@
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
    },
    "owner_review": null
+  },
+  {
+   "id": "kris_nowicki",
+   "name": "Capt. Kris Nowicki",
+   "role": "tournament captain",
+   "home_port": "Mayport, Jacksonville, FL",
+   "known_for": [
+    "wahoo"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "The tournament's own site names Captain Kris Nowicki and his crew as its 2026 champions.",
+   "city": "jacksonville",
+   "wins": [
+    {
+     "event": "Northeast Florida Wahoo Shootout",
+     "year": 2026,
+     "species": "wahoo",
+     "url": "https://www.wahooshootout.com/",
+     "note": "Named as 2026 champion on the event's own site."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "frank_vining",
+   "name": "Frank Vining",
+   "role": "tournament angler",
+   "home_port": "Jacksonville Beach, FL",
+   "known_for": [
+    "wahoo",
+    "southern_flounder",
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as the 2024 winner by the man who runs the event.",
+   "city": "jacksonville",
+   "wins": [
+    {
+     "event": "Northeast Florida Wahoo Shootout",
+     "year": 2024,
+     "species": "wahoo",
+     "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+     "note": "311 lb for three fish, by the event's founder. His flounder and kingfish wins are his own word and not checked."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "rob_rowe",
+   "name": "Rob Rowe",
+   "role": "tournament angler",
+   "home_port": "Northeast Florida",
+   "known_for": [
+    "wahoo"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Quoted by the man who runs the event.",
+   "city": "jacksonville",
+   "wins": [
+    {
+     "event": "Northeast Florida Wahoo Shootout",
+     "year": 2011,
+     "species": "wahoo",
+     "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+     "note": "By the event's founder."
+    },
+    {
+     "event": "Northeast Florida Wahoo Shootout",
+     "year": 2012,
+     "species": "wahoo",
+     "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+     "note": "By the event's founder."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "paul_dozier",
+   "name": "Capt. Paul Dozier",
+   "role": "founder and director of the Northeast Florida Wahoo Shootout",
+   "home_port": "Jacksonville, FL",
+   "known_for": [
+    "wahoo",
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Byline of the InTheBite article. Runs the event, so he has an interest in it. Not a winner of it.",
+   "city": "jacksonville",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "art_sapp",
+   "name": "Capt. Art Sapp",
+   "role": "charter and sailfish tournament captain (Native Son)",
+   "home_port": "Hillsboro Inlet, FL",
+   "known_for": [
+    "sailfish"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=Z9dv36mesyA"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as captain of Native Son in published tournament results.",
+   "city": "fort_lauderdale_miami",
+   "wins": [
+    {
+     "event": "Silver Sailfish Derby",
+     "year": 2026,
+     "species": "sailfish",
+     "url": "https://www.marlinmag.com/tournaments/silver-sailfish-derby-2026-results/",
+     "note": "8 releases, 50 boats."
+    },
+    {
+     "event": "Silver Sailfish Derby",
+     "year": 2024,
+     "species": "sailfish",
+     "url": "https://inthebite.com/2024/01/native-son-wins-87th-silver-sailfish-derby/",
+     "note": "11 releases."
+    },
+    {
+     "event": "Sailfish Challenge",
+     "year": 2021,
+     "species": "sailfish",
+     "url": "https://www.marlinmag.com/story/tournaments/sailfish-challenge-2021-results-native-son/",
+     "note": "13 releases."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "ray_rosher",
+   "name": "Capt. Ray Rosher",
+   "role": "charter captain (Miss Britt); tackle maker",
+   "home_port": "Miami, FL",
+   "known_for": [
+    "sailfish"
+   ],
+   "region_ids": [
+    "SE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=3PQ9kuE-MZ8"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as winning captain in published tournament results. Sells tackle.",
+   "city": "fort_lauderdale_miami",
+   "wins": [
+    {
+     "event": "Sailfish Challenge",
+     "year": 2017,
+     "species": "sailfish",
+     "url": "https://www.marlinmag.com/sailfish-challenge-2017-quest-for-crest/",
+     "note": "16 releases in two days."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "clayton_kirby",
+   "name": "Clayton Kirby",
+   "role": "king mackerel tournament angler (team Vengeance)",
+   "home_port": "Fishes the Jacksonville tournament; home port not given",
+   "known_for": [
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://coastalanglermag.com/kingfish-tactics/"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "The magazine credits him with five Jacksonville kingfish tournament wins and two SKA Angler of the Year titles. SKA's own list confirms his team's 2014 title; the others were not found in results.",
+   "city": "jacksonville",
+   "wins": [
+    {
+     "event": "SKA National Championship, Open Class",
+     "year": 2014,
+     "species": "king_mackerel",
+     "url": "https://www.fishska.com/competitors/ska-top-lists.php",
+     "note": "Listed by team name, Vengeance."
+    }
+   ],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "weston_bedell",
+   "name": "Weston Bedell",
+   "role": "charter fishing guide",
+   "home_port": "Naples, FL",
+   "known_for": [
+    "permit"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.tomrowlandpodcast.com/episodes/wes-weston-perry-bedell-3-generations-of-keys-charter-fishing-tom-rowland-podcas"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Interviewed with his father Wes and brother Perry. They say the family won a local Naples tournament ten years running; not checked.",
+   "city": "naples_fort_myers",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "brandon_simmons",
+   "name": "Capt. Brandon Simmons",
+   "role": "charter and sailfish tournament captain",
+   "home_port": "Hawks Cay, Duck Key, FL",
+   "known_for": [
+    "sailfish"
+   ],
+   "region_ids": [
+    "KEYS"
+   ],
+   "links": [
+    {
+     "label": "source",
+     "url": "https://www.youtube.com/watch?v=awVKeEcDgAA"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Marlin Magazine lists him in the crew that released 76 sailfish in a day in 2020. No tournament win found.",
+   "city": "keys",
+   "wins": [],
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
   }
  ],
  "sources": [
@@ -6926,6 +7241,163 @@
    "date": "2018-06-24",
    "read": "full",
    "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "pod_wj_nowicki",
+   "expert_ids": [
+    "kris_nowicki"
+   ],
+   "type": "podcast",
+   "title": "Wahoo Fishing with Capt. Kris Nowicki | Six-Line Spread, S-Turns & Temp Breaks",
+   "url": "https://www.youtube.com/watch?v=SSeTn3DDIrM",
+   "publisher": "Wahoo Junkies",
+   "date": "2026-12-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. Sponsored by a tackle shop, and he praises the lures and rods he uses."
+  },
+  {
+   "id": "pod_904_nowicki",
+   "expert_ids": [
+    "kris_nowicki"
+   ],
+   "type": "podcast",
+   "title": "904 UNFILTERED LIVE - Episode 17 - Guests Chris Nowicki and Chad Stidham",
+   "url": "https://www.youtube.com/watch?v=wutusoTgwN8",
+   "publisher": "904 Unfiltered",
+   "date": "2026-04-03",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. They thank a lure maker, a tackle shop and a boat maker."
+  },
+  {
+   "id": "pod_904_vining",
+   "expert_ids": [
+    "frank_vining"
+   ],
+   "type": "podcast",
+   "title": "904 Unfiltered LIVE - Episode 12 - Guest Frank Vining",
+   "url": "https://www.youtube.com/watch?v=lZ7B6u3KS34",
+   "publisher": "904 Unfiltered",
+   "date": "2026-02-25",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute."
+  },
+  {
+   "id": "pod_friel_sapp",
+   "expert_ids": [
+    "art_sapp"
+   ],
+   "type": "podcast",
+   "title": "Tournament Talk Sailfish Season Wrap Up | Podcast 80",
+   "url": "https://www.youtube.com/watch?v=Z9dv36mesyA",
+   "publisher": "D. Friel - Connected by Water",
+   "date": "2021-04-16",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. The captions don't label speakers; his parts are told apart by what is said. Strong language."
+  },
+  {
+   "id": "pod_code_sapp",
+   "expert_ids": [
+    "art_sapp"
+   ],
+   "type": "podcast",
+   "title": "The Captain's Code with Art Sapp & Robert Diaz",
+   "url": "https://www.youtube.com/watch?v=GkiArhfmhUM",
+   "publisher": "Casey Graves",
+   "date": "2025-08-25",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. Strong language."
+  },
+  {
+   "id": "pod_taco_rosher",
+   "expert_ids": [
+    "ray_rosher"
+   ],
+   "type": "youtube",
+   "title": "Pro Kite Fishing Advice",
+   "url": "https://www.youtube.com/watch?v=3PQ9kuE-MZ8",
+   "publisher": "TACO Marine",
+   "date": "2020-08-16",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. The channel sells kite and outrigger gear and he sells tackle."
+  },
+  {
+   "id": "pod_itb_ne_wahoo",
+   "expert_ids": [
+    "rob_rowe",
+    "paul_dozier"
+   ],
+   "type": "article",
+   "title": "Epic Northeast Florida Wahoo Fishing: Move Over San Salvador",
+   "url": "https://inthebite.com/2026/03/northeast-florida-wahoo-fishing/",
+   "publisher": "InTheBite",
+   "date": "2026-03",
+   "read": "full",
+   "note": "Written by Capt. Paul Dozier, who founded and runs the Northeast Florida Wahoo Shootout. Same article as src_inthebite_ne_fl_wahoo_2026 in the forum and club tips."
+  },
+  {
+   "id": "pod_cam_kirby",
+   "expert_ids": [
+    "clayton_kirby"
+   ],
+   "type": "article",
+   "title": "The Kingfish Tactics of Clayton Kirby",
+   "url": "https://coastalanglermag.com/kingfish-tactics/",
+   "publisher": "Coastal Angler",
+   "date": "2014-08-12",
+   "read": "full",
+   "note": "Magazine interview, read in full."
+  },
+  {
+   "id": "pod_rowland_bedell",
+   "expert_ids": [
+    "weston_bedell"
+   ],
+   "type": "podcast",
+   "title": "Wes, Weston & Perry Bedell: 3 generations of charter fishing",
+   "url": "https://www.tomrowlandpodcast.com/episodes/wes-weston-perry-bedell-3-generations-of-keys-charter-fishing-tom-rowland-podcas",
+   "publisher": "Tom Rowland Podcast",
+   "date": "2026-03-24",
+   "read": "summary",
+   "note": "The page carries the full transcript; read through a page summary, twice."
+  },
+  {
+   "id": "pod_rowland_simmons",
+   "expert_ids": [
+    "brandon_simmons"
+   ],
+   "type": "podcast",
+   "title": "HOW 2 TUESDAY - Setting the Florida Keys Record For Most Sailfish In A Day Ft. Capt. Brandon Simmons",
+   "url": "https://www.youtube.com/watch?v=awVKeEcDgAA",
+   "publisher": "Tom Rowland Podcast",
+   "date": "2020-08-04",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. He calls the 76-fish day an unofficial record. Marlin Magazine says it was April 22, 2020, with Capt. Sam Milazzo running the boat and Simmons in the crew."
+  },
+  {
+   "id": "pod_904_stuart",
+   "expert_ids": [
+    "nathan_stuart"
+   ],
+   "type": "podcast",
+   "title": "904 Unfiltered Jax - Episode 36 - w/Nathan Stuart",
+   "url": "https://www.youtube.com/watch?v=HXhlMbtXLPY",
+   "publisher": "904 Unfiltered",
+   "date": "2026-11-20",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. His wins are his own word and not checked. His rods are made for him by a tackle shop and he praises brands, so none is named here."
+  },
+  {
+   "id": "pod_904_henninger",
+   "expert_ids": [
+    "john_henninger"
+   ],
+   "type": "podcast",
+   "title": "904 Unfiltered Jax - Episode 26 - w/ Redfish Champion John Henninger",
+   "url": "https://www.youtube.com/watch?v=9FRgpVpuURU",
+   "publisher": "904 Unfiltered",
+   "date": "2026-09-15",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; timestamps are to about a minute. His wins (mostly about 2006) are his own word and not checked. He was sponsored by the maker of the bait he praises."
   }
  ],
  "tips": [
@@ -19079,8 +19551,8 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "differs",
-    "note": "He calls December to February prime. The app rates tripletail low off Canaveral in winter, from what anglers there reported to NOAA's dockside survey.",
+    "status": "agrees",
+    "note": "He calls December to February prime. NOAA dockside interviews 2005-2025 back him in the ocean, not in the lagoon, and the app's ocean season now peaks November to January.",
     "last_checked": "2026-12-25"
    }
   },
@@ -19437,7 +19909,7 @@
    "evidence": "reported",
    "review": {
     "status": "new_info",
-    "note": "Wind shelter and manners, not a claim about the bite. The app now rates tripletail low here in winter.",
+    "note": "Wind shelter and manners, not a claim about the bite. The app rates winter the best time for tripletail in the ocean here.",
     "last_checked": "2026-12-25"
    }
   },
@@ -52416,9 +52888,9 @@
    "depth_ft": null,
    "evidence": "first_hand",
    "review": {
-    "status": "differs",
-    "note": "A second captain also says December to February at Canaveral, but the app has winter as the slow time there and FWC says spring to fall.",
-    "last_checked": "2026-12-24"
+    "status": "agrees",
+    "note": "A second captain also says December to February at Canaveral. NOAA dockside interviews 2005-2025 back them in the ocean, and the app's ocean season now peaks November to January. FWC says spring to fall for Florida as a whole.",
+    "last_checked": "2026-12-25"
    },
    "verification": {
     "science_support": [],
@@ -58586,6 +59058,1628 @@
     "supported_by": [
      "joel_brandenburg_bridge_live_shrimp",
      "joel_brandenburg_bridge_jig_weight_and_cast"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_run_to_the_jump",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_wj_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Wahoo: keep running until the water jumps to 67-69 F",
+   "claim": "On the winning day the water inshore was cold, so they kept running until the gauge jumped, and put lines in there. Most of that day's fish came in 67 to 69 F.",
+   "quote": null,
+   "timestamp": "21:08",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "His two talks give different temperatures for the cold side (62 F at 100 ft, and 52 F out to 110 ft), so only the warm side is used. Inside the app's wahoo range (63.5-87.8 F), a little under its best band.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "steve_grant_yt_wahoo_half_degree",
+     "lacovara_wahoo_temp_break"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_back_through_the_bite",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_wj_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Got bit? Turn round and go back through the same water",
+   "claim": "Got bit? Turn round and go back through the same water. The first three passes through one patch of bait gave three fish, two of them over 70 lb. They also went back late in the day to where the early bites were and caught another big one about 4 PM.",
+   "quote": null,
+   "timestamp": "22:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The app's slow-bite advice for southeast Florida says the same.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josfc_club_wahoo_packs_circle_back"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_six_line_spread",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_wj_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Six-line spread: 75, 200, 300, 375, 450 and 600 ft back",
+   "claim": "One very short line, one very long one and four in the middle that look like a small school. The middle four get most of the bites. The distances suit a boat with a 12 1/2 ft beam and long rods, so a narrower boat has to work out its own.",
+   "quote": null,
+   "timestamp": "31:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "130 lb hollow-core braid",
+    "leader": "Premade shock leader, about 20-30 ft, no wire line",
+    "hook": null,
+    "weight": "24-96 oz trolling leads",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Longer than the spreads other Jacksonville crews describe (50-250 ft). He names the lure brand he likes; left out.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_heavy_short_line",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_wj_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "The short line: a 96 oz lure behind a 96 oz lead",
+   "claim": "For high-speed wahoo he runs one short line: a 96 oz lure behind a 96 oz lead. It runs deep close to the boat and draws fish in. It is rarely bitten, but when it is, it is usually a big one.",
+   "quote": null,
+   "timestamp": "30:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "96 oz lead",
+    "lure_or_bait": "96 oz lure",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_highspeed_rig"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_hard_turns",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_904_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "High-speed trolling: turn hard and often",
+   "claim": "At 20 to 22 mph he makes turns of 90 to 120 degrees. From his own video, about 60% of hookups come as the boat comes out of a hard turn. He learned it when a boat making S-turns caught nine beside him while he caught none.",
+   "quote": null,
+   "timestamp": "39:07",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "20-22 mph is 17-19 knots, the usual speed here. Other Jacksonville crews troll in a straight line.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [
+     "maire_wahoo_spread"
+    ]
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_stay_in_gear",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_904_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "boat_handling",
+   "summary": "Hooked up: go straight, stay in gear, leave the other rods alone",
+   "claim": "Hooked up at high speed? Leave the other rods alone. If you stop, the heavy leads sink and pull the hooks. Straighten out and keep the speed on, and more bites often follow.",
+   "quote": null,
+   "timestamp": "38:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Capt. Tim Altman zigzags after a hookup instead, and says he has no data for it.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_on_a_strike_don_t_touch_the_throttle",
+     "steve_grant_yt_wahoo_keep_going_30_s"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_water_that_held",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_904_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Pick water that has held for days, not today's prettiest picture",
+   "claim": "He looks at three days of satellite water. He wants a mix of blue and green that has stayed put long enough for bait to gather, and he sets up on the clean side of the green.",
+   "quote": null,
+   "timestamp": "29:03",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_not_yesterdays_spot",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_904_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Don't go back to yesterday's spot just because you caught there",
+   "claim": "He believes they can swim 40 to 50 miles in a day, so he goes where the good water is now.",
+   "quote": null,
+   "timestamp": "28:05",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "The distance is his belief. Not checked.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_downsea_in_rough",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_wj_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "boat_handling",
+   "summary": "Steep seas: troll fast down-sea only, idle back up",
+   "claim": "In a steep sea only the leg running with the waves can be fished at speed. Idle back up and run down again.",
+   "quote": null,
+   "timestamp": "24:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "kris_nowicki_pod_wahoo_new_moon",
+   "expert_id": "kris_nowicki",
+   "source_ids": [
+    "pod_904_nowicki"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "His favorite moon: the three days before new, and the days after full",
+   "claim": "He likes the three days up to the new moon and the days after the full moon, but says a good moon does not save bad water.",
+   "quote": null,
+   "timestamp": "31:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Steve Grant prefers the days before the full moon, and Frank Vining puts water and bait ahead of the moon.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": [
+     "steve_grant_yt_wahoo_days_before_full_moon"
+    ]
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_switch_to_live_bait",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "technique",
+   "summary": "Fish on the screen that won't hit lures? Switch to live bait",
+   "claim": "When many boats are trolling over marked fish that won't bite, slow-troll live bait instead. His first try took until mid afternoon, then gave four or five fish. The next winter he won the Wahoo Shootout that way.",
+   "quote": null,
+   "timestamp": "26:07",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live blue runner or bonito",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The event's founder tells the same story in InTheBite.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "strike_zone_dave_workman_hs_plus_live_bait",
+     "tim_altman_wahoo_live_baits"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_inshore_of_ledge_120_130",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "depth",
+   "summary": "Winter wahoo: 120-130 ft, well inside the ledge, on bait and bottom",
+   "claim": "You don't have to run to the ledge. They are caught inshore of it in 120 to 130 feet, around bait and bottom.",
+   "quote": null,
+   "timestamp": "24:03",
+   "gear": null,
+   "depth_ft": {
+    "min": 120,
+    "max": 130,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's range (100 ft and deeper).",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge",
+     "steve_grant_yt_wahoo_start_short_of_ledge"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_bait_first",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Spend the first 30-60 minutes catching bait",
+   "claim": "Spend the first 30 to 60 minutes catching bait. Load up on blue runners and put any small bonito in tuna tubes. Bait often stops biting around midday, so have it by then.",
+   "quote": null,
+   "timestamp": "41:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live blue runners, bonito in tuna tubes",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_altman_wahoo_live_baits"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_live_bait_tackle",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Live-bait wahoo: 25-30 lb line, 20-size reels, wire at the end",
+   "claim": "For live-baiting wahoo: mono main line of 25 to 30 lb, a fluorocarbon top shot, then wire. The rod is heavier than a kingfish rod, on a 20-size reel that winds fast.",
+   "quote": null,
+   "timestamp": "40:04",
+   "gear": {
+    "rod": "Heavier than a kingfish rod",
+    "reel": "20 size",
+    "main_line": "25-30 lb mono",
+    "leader": "Fluorocarbon top shot, then wire",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lighter than Capt. Tim Altman's 50-60 lb.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "strike_zone_dave_workman_live_bait_wahoo_outfit"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_slow_troll_always_moving",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Live bait: bump along on one or two engines, always moving a little",
+   "claim": "Bump-troll live baits on one or two engines, always moving a little. Never sit still.",
+   "quote": null,
+   "timestamp": "28:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "reel_hazardous_yt_troll_live_bonita_at_2_5_3_mph_for_wahoo"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "frank_vining_pod_wahoo_back_side_of_front",
+   "expert_id": "frank_vining",
+   "source_ids": [
+    "pod_904_vining"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "timing",
+   "summary": "Go on the back side of a front, as the sea lies down",
+   "claim": "He likes the back side of a front: the day that starts rough at dawn and calms down later. He says one of his wins came that way. Water and bait matter more to him than the moon.",
+   "quote": null,
+   "timestamp": "46:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Check the marine forecast first.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "rob_rowe_pod_wahoo_130_ft_live_bottom",
+   "expert_id": "rob_rowe",
+   "source_ids": [
+    "pod_itb_ne_wahoo"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "location",
+   "summary": "Winter wahoo: live bottom with bait in 130 ft, 15 miles inside the ledge",
+   "claim": "He won the first two Wahoo Shootouts by high-speed trolling live bottom that held bait, in about 130 feet, some 15 miles inshore of the ledge and the rest of the fleet.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 130,
+    "max": 130,
+    "of": "bottom"
+   },
+   "evidence": "reported",
+   "review": {
+    "status": "agrees",
+    "note": "Told by the event's founder, with a quote from him.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge",
+     "steve_grant_yt_wahoo_start_short_of_ledge"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "paul_dozier_pod_wahoo_winter_100_125_ft",
+   "expert_id": "paul_dozier",
+   "source_ids": [
+    "pod_itb_ne_wahoo"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "category": "depth",
+   "summary": "November to March, the wahoo bite is in about 100-125 ft",
+   "claim": "The cold-season bite off northeast Florida runs from November to March in about 100 to 125 feet. In recent winters that water has bottomed out near 68 to 70 F, and blue runners now stay all year.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": {
+    "min": 100,
+    "max": 125,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge",
+     "tim_altman_wahoo_season"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clayton_kirby_pod_kings_top_half_of_the_water",
+   "expert_id": "clayton_kirby",
+   "source_ids": [
+    "pod_cam_kirby"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Beach and inlet kings are in the top half of the water",
+   "claim": "Along beaches and inlets he seldom sets a bait deeper than 10 feet, and runs downrigger baits at 5 to 7 feet. Offshore he sets them at the depth where he marks fish.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Captains who fish 75 ft and deeper set downriggers at 30 ft and more, which fits his second half.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clayton_kirby_pod_kings_fresh_chum",
+   "expert_id": "clayton_kirby",
+   "source_ids": [
+    "pod_cam_kirby"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Grind fresh pogies every five minutes while you slow-troll",
+   "claim": "A mesh bag of fresh-ground menhaden hangs from a cleat, topped up about every five minutes, on about 20 lb of iced bait for the day. Frozen chum has done poorly for his team.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Live menhaden; fresh-ground menhaden for chum",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_smoker_presentation"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clayton_kirby_pod_kings_work_one_small_area",
+   "expert_id": "clayton_kirby",
+   "source_ids": [
+    "pod_cam_kirby"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Work one small area and build a slick",
+   "claim": "He slow-trolls the same small area where a big king is likely instead of covering ground, so the chum builds up. He keeps changing the steering so baits sink, then come up and skitter.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "clayton_kirby_pod_kings_big_baits_deep",
+   "expert_id": "clayton_kirby",
+   "source_ids": [
+    "pod_cam_kirby"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Deeper water: large blue runners or goggle-eyes",
+   "claim": "For kings in deep water he uses large blue runners and goggle-eyes, set at the depth where he marks fish.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Large live blue runner or goggle-eye",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "randy_keys_yt_tb_kings_big_bait"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "art_sapp_pod_sail_leave_the_other_baits",
+   "expert_id": "art_sapp",
+   "source_ids": [
+    "pod_friel_sapp"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Hooked a sail? Leave the other baits out",
+   "claim": "Don't rush to clear the lines. One bite can turn into three to six, because the jumping fish brings others.",
+   "quote": null,
+   "timestamp": "45:08",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Josh Jorgensen clears every rod once two are hooked.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "art_sapp_pod_sail_change_to_what_they_eat",
+   "expert_id": "art_sapp",
+   "source_ids": [
+    "pod_friel_sapp"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Watch which bait they pick, then change the rest",
+   "claim": "Watch which bait the sailfish pick, then change the rest. Fish swam past goggle-eyes on the long lines to eat herring and sardines. He should have changed the long baits, he says. Carry more than one kind.",
+   "quote": null,
+   "timestamp": "1:44:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Goggle-eyes, herring and sardines",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jimbo_kite_season_bait"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "art_sapp_pod_sail_run_to_free_jumpers",
+   "expert_id": "art_sapp",
+   "source_ids": [
+    "pod_friel_sapp"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "See one jump? Run over and get baits in front of it",
+   "claim": "See one sailfish jump? Run over and get baits in front of it. There are often more with it, even while you are fighting one.",
+   "quote": null,
+   "timestamp": "1:11:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_sem_sail_80_180_blue"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "art_sapp_pod_sail_liveliest_bait",
+   "expert_id": "art_sapp",
+   "source_ids": [
+    "pod_friel_sapp"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Put out the liveliest bait in the well",
+   "claim": "Pick the one that looks ready to be eaten, not the first one you net.",
+   "quote": null,
+   "timestamp": "1:53:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "art_sapp_pod_sail_summer_stuart",
+   "expert_id": "art_sapp",
+   "source_ids": [
+    "pod_code_sapp"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [
+    7,
+    8
+   ],
+   "category": "timing",
+   "summary": "Summer sailfish off Stuart, in flat calm",
+   "claim": "There is a July and August sailfish bite off Stuart, in calm seas. He says he had just won an event there with more than 20 releases in two days.",
+   "quote": null,
+   "timestamp": "3:05",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "That win is his own word and not checked.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "scott_fawcett_summer_sails"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ray_rosher_pod_sail_get_ahead_of_a_jumper",
+   "expert_id": "ray_rosher",
+   "source_ids": [
+    "pod_taco_rosher"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Fish jumping inshore of you? Lift the baits, move, and drop them in front",
+   "claim": "Drifting in 150 feet, his kite baits cover about 140 to 160. If one jumps shallower, he lifts the baits out with the kites, runs in and ahead of it at 45 degrees and sets them down in front.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": null,
+   "depth_ft": {
+    "min": 120,
+    "max": 160,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "art_sapp_pod_sail_run_to_free_jumpers",
+     "mike_genoun_yt_sem_sail_80_180_blue"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ray_rosher_pod_sail_face_into_the_current",
+   "expert_id": "ray_rosher",
+   "source_ids": [
+    "pod_taco_rosher"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Sails swim into the current: with north current, look for them heading south",
+   "claim": "They usually face and travel into the current, like trout in a river. Get ahead of them, not behind.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A captain quoted by Marlin Magazine says the same; it is already on the sailfish card.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "ray_rosher_pod_kite_start_with_one",
+   "expert_id": "ray_rosher",
+   "source_ids": [
+    "pod_taco_rosher"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "New to kites? One kite, one bait",
+   "claim": "Start with one kite and one bait, with a balloon on the kite so it floats. Add baits, then a second kite, once you can handle it. Rinse kites: dried salt makes them spin.",
+   "quote": null,
+   "timestamp": "2:07",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "The channel sells kite gear. Nothing here needs a brand.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_simmons_pod_sail_powder_edge_80_200",
+   "expert_id": "brandon_simmons",
+   "source_ids": [
+    "pod_rowland_simmons"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Keys sails: the powder-blue edge in 80-200 ft",
+   "claim": "For Keys sailfish, work both sides of the line between green water, powder-blue water and clear blue. Most fish are on the powder side, in 80 to 200 feet depending on the current.",
+   "quote": null,
+   "timestamp": "1:04",
+   "gear": null,
+   "depth_ft": {
+    "min": 80,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_sailfish_kite_or_bump",
+     "jamie_connell_sabiki_goggle_eyes_sails"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_simmons_pod_sail_belly_hook_pilchard",
+   "expert_id": "brandon_simmons",
+   "source_ids": [
+    "pod_rowland_simmons"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Big live pilchard, hooked in the belly, on 15 ft of 30 lb fluoro",
+   "claim": "For casting at sails you can see: a hand-size pilchard hooked in the belly so it stays up, 20 lb mono and at least 15 feet of 30 lb fluorocarbon to a circle hook.",
+   "quote": null,
+   "timestamp": "18:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb mono",
+    "leader": "15 ft of 30 lb fluorocarbon",
+    "hook": "Circle",
+    "weight": null,
+    "lure_or_bait": "Hand-size live pilchard",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_simmons_pod_sail_come_from_the_side",
+   "expert_id": "brandon_simmons",
+   "source_ids": [
+    "pod_rowland_simmons"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Tailing sail: come from the side or behind, cast downwind ahead of it",
+   "claim": "Don't run up on a tailing fish or it sinks out. Ease in from the side, nearly behind, and cast downwind out in front. Open the bail, count about seven seconds, then close it and wind.",
+   "quote": null,
+   "timestamp": "5:03",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "brandon_simmons_pod_sail_tailing_east_wind",
+   "expert_id": "brandon_simmons",
+   "source_ids": [
+    "pod_rowland_simmons"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [
+    2,
+    3
+   ],
+   "category": "timing",
+   "summary": "Tailing sails: strong east wind with the current running into it",
+   "claim": "After winter, about February and March, look for a strong east wind blowing against the current. Sailfish come up and surf down the waves. Run into the waves: you see them coming from further off.",
+   "quote": null,
+   "timestamp": "1:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathan_stuart_pod_kings_kites_with_wind",
+   "expert_id": "nathan_stuart",
+   "source_ids": [
+    "pod_904_stuart"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE",
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Wind enough for a kite? Hang the bait from it instead of trolling",
+   "claim": "A kite holds the bait from above, so the fish sees no line in the water and he can use big hooks and titanium leader. Two baits a kite, three at most. He trolls only when there is no wind.",
+   "quote": null,
+   "timestamp": "55:08",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "Titanium wire",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Bluefish, large blue runner or large menhaden",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "His wins are his own word and not checked.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "josh_jorgensen_yt_kite_rig_50_lb_fluoro_50_lb_titanium_5_0",
+     "carl_torsen_yt_summer_kings_eat_goggle_eyes_off_the_kit"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathan_stuart_pod_kings_stay_on_marked_bait",
+   "expert_id": "nathan_stuart",
+   "source_ids": [
+    "pod_904_stuart"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE",
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Know big kings are there? Stay",
+   "claim": "Off West Palm his crew sat on marked bait from 7 AM to 1 PM with nothing, then caught all their big fish in the last three hours, day after day. Off Jacksonville a mid-40s fish came the same way after they nearly left.",
+   "quote": null,
+   "timestamp": "52:03",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "randy_keys_yt_tb_kings_stay_midday"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathan_stuart_pod_kings_bait_care",
+   "expert_id": "nathan_stuart",
+   "source_ids": [
+    "pod_904_stuart"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Dip live baits one at a time, and keep the slime on",
+   "claim": "He keeps several kinds of bait in pens and dips them one at a time with a net that doesn't knock off scales or slime. He credits this as a main edge.",
+   "quote": null,
+   "timestamp": "57:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathan_stuart_pod_kings_boat_over_the_fish",
+   "expert_id": "nathan_stuart",
+   "source_ids": [
+    "pod_904_stuart"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE",
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Sharks around? Put the boat over the king and pull hard",
+   "claim": "After the hookup he runs the boat over the fish and tightens the drag, to land it before the sharks get there. That needs strong hooks and leader.",
+   "quote": null,
+   "timestamp": "56:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Others fight kings on a soft drag, which suits small hooks.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "nathan_stuart_pod_kings_january_west_palm",
+   "expert_id": "nathan_stuart",
+   "source_ids": [
+    "pod_904_stuart"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [
+    1,
+    2,
+    3
+   ],
+   "category": "timing",
+   "summary": "West Palm has the best king fishing from January to March",
+   "claim": "He rates West Palm the best king fishing now, January to March. In January the fish are to the south and moving north.",
+   "quote": null,
+   "timestamp": "1:12:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "john_henninger_pod_reds_slow_in_clear_potholes",
+   "expert_id": "john_henninger",
+   "source_ids": [
+    "pod_904_henninger"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Clear water: slow down, and leave the bait still in a pothole",
+   "claim": "In clear water around Sarasota he fishes slowly on light line, in potholes and small cuts with moving water, and lets a soft shrimp sit. A pothole that was white yesterday and dark today can be the school.",
+   "quote": null,
+   "timestamp": "47:07",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "Soft plastic shrimp on a jig head",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "weston_bedell_pod_permit_wreck_drive_away",
+   "expert_id": "weston_bedell",
+   "source_ids": [
+    "pod_rowland_bedell"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5
+   ],
+   "category": "technique",
+   "summary": "Wreck permit: hold the rod, and drive off the wreck when it bites",
+   "claim": "Don't leave the rod in the holder. When the line bounces or flicks, wind fast while the boat drives away from the wreck.",
+   "quote": null,
+   "timestamp": null,
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "He guides this with his brother and father.",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "weston_bedell_pod_permit_wreck_tackle",
+   "expert_id": "weston_bedell",
+   "source_ids": [
+    "pod_rowland_bedell"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    4,
+    5
+   ],
+   "category": "tackle",
+   "summary": "Naples wreck permit: crab on a 3/0-5/0 circle, 25 lb leader",
+   "claim": "A live crab on a 3/0 to 5/0 circle hook and an 8 ft tarpon-style rod with braid. 25 lb leader most of the time, 40 or 50 lb around big wrecks.",
+   "quote": null,
+   "timestamp": null,
+   "gear": {
+    "rod": "8 ft tarpon-style",
+    "reel": null,
+    "main_line": "Braid",
+    "leader": "25 lb, 40-50 lb on big wrecks",
+    "hook": "3/0-5/0 circle",
+    "weight": null,
+    "lure_or_bait": "Live crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "",
+    "last_checked": "2026-12-24"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "greg_stamper_permit_crabs_circle",
+     "ridge_murphy_yt_permit_hook_size_to_the_crab"
     ],
     "contradicted_by": []
    }
