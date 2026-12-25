@@ -1,10 +1,11 @@
 // "You're looking in the wrong water for this fish" (js/fish-water.js): the facts are sound, the words come out right at places
 // people know, and no line calls water wrong where the map calls it very good. Why: docs/SCORING.md, "Wrong water for this fish".
 //
-// Run: node dev/fish-water-check.mjs [--table] [--clash]     --clash: fish that score high in water the catches call wrong
+// Run: node dev/fish-water-check.mjs [--table] [--clash] [--held]     --clash: fish that score high in water the catches call wrong
+//       --held: before and after for the fish held at fair past state waters
 //       --table: the line for each fish in each kind of water off St. Augustine
 import { readFileSync } from 'node:fs';
-import { GRID, compileRules, packStructures, regionOf } from '../js/hotspot-engine.js';
+import { GRID, compileRules, packStructures, regionOf, rareOut } from '../js/hotspot-engine.js';
 import { initFishWater, stateLineAt } from '../js/fish-water.js';
 import { inshoreHarness, sstGrid } from './inshore-check.mjs';
 
@@ -15,7 +16,7 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
 
 const harness = await inshoreHarness({ sstF: 72 }); // also lets the worker read data files
 const facts = json('data/fish-best-water.json'), waters = json('data/fish-waters.json'), rules = json('data/hotspot-rules.json');
-rules.trust = json('data/source-grades.json').trust; rules.salt = json('data/salinity-zones.json'); rules.waters = waters;
+rules.trust = json('data/source-grades.json').trust; rules.salt = json('data/salinity-zones.json'); rules.waters = waters; rules.bestWater = facts;
 const C = compileRules(rules), { waterNote } = initFishWater({ facts, rules, waters }), past = stateLineAt(waters);
 
 // ---- the facts ----
@@ -67,8 +68,9 @@ const send = (m) => new Promise((done, fail) => {
   globalThis.onmessage({ data: { ...m, reqId } });
 });
 const dh = json('data/depth.json'), db = readFileSync(new URL('data/depth.bin', root)), depth = Uint16Array.from({ length: dh.width * dh.height }, (_, i) => db.readUInt16LE(i * 2));
-await send({ type: 'init', rules, depth: { hdr: dh, data: depth }, structures: packStructures(json('data/structures.json'), json('data/reef-fill.json')), closedAreas: json('data/closed-areas.json'), survey: null,
+const init = (r) => send({ type: 'init', rules: r, depth: { hdr: dh, data: depth }, structures: packStructures(json('data/structures.json'), json('data/reef-fill.json')), closedAreas: json('data/closed-areas.json'), survey: null,
   inshore: { index: json('data/inshore/index.json'), R: json('data/inshore-rules.json'), base: 'data/' } });
+await init(rules);
 const step = (dh.north - dh.south) / (dh.height - 1), N = GRID.width * GRID.height, cell = new Array(N);
 const clash = [];
 let silent = true, good = 0, deepKnown = 0;
@@ -100,6 +102,46 @@ if (process.argv.includes('--clash')) for (const c of clash) console.log('     '
 ok(good > 100000 && deepKnown > 0.98 * good, `looked at ${good.toLocaleString('en-US')} good squares, nearly all with a known depth`);
 console.log(`note ${clash.length} fish and areas score 75 or more in water boats or depths call wrong. No line shows there; the score may need a look (docs/SCORING.md).`);
 ok(silent, 'no line shows on a spot the map calls very good');
+
+// ---- fish boats catch closer in: fair at best past the line, and nothing else moves ----
+const held = C.species.filter((sp) => sp.rareOut?.some(Boolean) && !sp.infoOnly);
+async function scores() {
+  const out = {};
+  for (const sp of held) {
+    await send({ type: 'inputs', chlAgeDays: 0, sst: sstGrid(sp.sst ? (sp.sst.opt_min + sp.sst.opt_max) * 0.9 + 32 : 72), front: null, chl: null, edge: null });
+    for (const m of [4, 10]) out[`${sp.id}|${m}`] = (await send({ type: 'score', ids: [sp.id], month: m })).score.slice();
+  }
+  return out;
+}
+const now = await scores();
+await init({ ...rules, bestWater: undefined });
+const was = await scores();
+const EDGE = 40; // a square with inshore scoring shows the best small cell in it, which can sit just inside the line
+const pastFor = (sp, r, m, i) => { // is grid square i past the line for this fish?
+  const lon = GRID.west + (i % GRID.width) * GRID.step, lat = GRID.north - Math.floor(i / GRID.width) * GRID.step;
+  const x = Math.round((lon - dh.west) / step), y = Math.round((dh.north - lat) / step);
+  return !!rareOut(C, sp, r, m, Math.max(depth[y * dh.width + x], 100), lon, lat);
+};
+const onLine = (sp, r, m, i) => [-1, 1, -GRID.width, GRID.width].some((d) => !pastFor(sp, r, m, i + d));
+let leaks = 0, others = 0, inBay = 0;
+const table = {};
+for (const [k, a] of Object.entries(now)) {
+  const [id, m] = k.split('|'), sp = C.byId[id], b = was[k];
+  for (let i = 0; i < N; i++) {
+    if (!(b[i] >= 40)) continue;
+    const lon = GRID.west + (i % GRID.width) * GRID.step, lat = GRID.north - Math.floor(i / GRID.width) * GRID.step, r = regionOf(C, lon, lat);
+    const x = Math.round((lon - dh.west) / step), y = Math.round((dh.north - lat) / step), rare = r >= 0 && rareOut(C, sp, r, Number(m), depth[y * dh.width + x], lon, lat);
+    if (rare) {
+      if (a[i] >= 60) { leaks++; if (harness.ins.speciesIds.includes(id) && onLine(sp, r, Number(m), i)) inBay++; }
+      const t = table[`${id} ${C.regions[r].id}`] ||= { very: 0, good: 0, fair: 0, best: 0, now: 0 };
+      if (b[i] >= 75) t.very++; else if (b[i] >= 60) t.good++; else t.fair++;
+      t.best = Math.max(t.best, b[i]); t.now = Math.max(t.now, a[i]);
+    } else if (a[i] !== b[i]) others++;
+  }
+}
+if (process.argv.includes('--held')) for (const [k, t] of Object.entries(table).sort()) console.log(`      ${k}: best ${t.best} -> ${t.now}, squares very good ${t.very}, good ${t.good}, fair ${t.fair}`);
+ok(Object.keys(table).length > 5 && leaks === inBay && inBay <= EDGE, `fish boats catch closer in are fair at best past state waters (${leaks} squares are not, ${inBay} of them on the line itself, for fish with inshore scoring)`);
+ok(others <= EDGE, `no other water changed (${others} squares did)`);
 
 console.log(fails ? `${fails} fish water checks failed` : 'all fish water checks passed');
 process.exit(fails ? 1 : 0);

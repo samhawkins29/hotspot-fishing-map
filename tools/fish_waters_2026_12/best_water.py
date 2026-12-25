@@ -23,10 +23,16 @@ JOIN = {"NE": "ECF", "ECF": "NE"}   # the same wide shelf: counted together wher
 # Our cut-offs, not NOAA's. Boats on the better side catch it at least 5 times as often, in the earlier and the later years
 # both (2.5 times), and chance alone would do that less than 1 time in 1,000.
 MIN_TRIPS, MIN_CAUGHT, TIMES, TIMES_HALF, CHANCE = 300, 15, 5, 2.5, 0.001
-MIN_AFTER, AFTER_SHARE = 15, 0.6     # boats that went for the fish on the poor side: with this many, doing this well next to the good side, no message
+MIN_AFTER, MIN_AFTER_ALL, AFTER_SHARE = 15, 5, 0.6     # boats that went for the fish on the poor side: with this many, doing this well next to the good side, no message
+MAX_NETTED = 0.05                    # caught in this share of NOAA's trawl hauls past state waters: it lives there, so its score is left alone
+NETS_LIKE = {"ECF": "NE"}           # no hauls there, so go by the same coast to the north
+NETS_TO_FT = {"NE": 40, "ECF": 40}
+#            # every haul off northeast Florida was in under 40 ft, so nets speak for that strip only: hold the score past it
 MIN_DEPTH_TRUST = 0.7               # source grade a depth needs before the app calls water too shallow or too deep
 # The interviews know a fish is out of place, but not why: people dive for these, or the name covers several fish
 # a run can bring a fish to the other side for part of the year: no message in months when boats on that side did at least this share as well
+MIN_MONTH = 30                      # boats asked on each side before a single month counts on its own
+ALSO_SHARE = 0.7                    # the same for areas held only because their neighbors are
 RUN_SHARE, RUN_CAUGHT = 0.4, 2      # over three months in a row, with this many caught there
 QUIET = {"hogfish": "speared more than hooked", "striped_mullet": "hardly takes a hook"}
 
@@ -70,7 +76,7 @@ def side(near, off):
     return None
 
 
-def run_months(caught, n, g, best):
+def run_months(caught, n, g, best, share=RUN_SHARE):
     """Months when the other side of the line does well too, or has too few trips to say (under 100 in three months)."""
     other, out = "near" if best == "off" else "off", []
     for m in range(1, 13):
@@ -81,9 +87,9 @@ def run_months(caught, n, g, best):
             for w in ("near", "off"):
                 c[w] += sum(caught[JOIN[g], w, x] for x in three)
                 t[w] += sum(n[JOIN[g], w, x] for x in three)
-        if t[other] < 100 or (c[other] >= RUN_CAUGHT and c[other] * t[best] >= RUN_SHARE * c[best] * t[other]):
+        if t[other] < 100 or (c[other] >= RUN_CAUGHT and c[other] * t[best] >= share * c[best] * t[other]):
             out.append(m)
-        elif caught[g, other, m] >= RUN_CAUGHT and caught[g, other, m] * n[g, best, m] >= RUN_SHARE * caught[g, best, m] * n[g, other, m]:
+        elif min(n[g, other, m], n[g, best, m]) >= MIN_MONTH and caught[g, other, m] >= RUN_CAUGHT and caught[g, other, m] * n[g, best, m] >= share * caught[g, best, m] * n[g, other, m]:
             out.append(m)   # one good month counts too
     return out
 
@@ -103,15 +109,15 @@ def boats(folder):
     return of, boat
 
 
-def sought(fish, caught, boat, g, best):
-    """Do boats that went for this fish on the poor side do about as well as those on the good side? Then the count above says who fishes where, not where the fish is."""
+def sought(fish, caught, boat, g, best, least=MIN_AFTER):
+    """g: one or more areas. Do boats that went for this fish on the poor side do about as well as those on the good side? Then the count above says who fishes where, not where the fish is."""
     n, c = collections.Counter(), collections.Counter()
     for b, (r, after) in boat.items():
-        if r["region"] == g and fish in after:
+        if r["region"] in g and fish in after:
             n[r["water"]] += 1
             c[r["water"]] += b in caught
     poor = "near" if best == "off" else "off"
-    return n[poor] >= MIN_AFTER and n[best] >= MIN_AFTER and c[poor] * n[best] >= AFTER_SHARE * c[best] * n[poor]
+    return n[poor] >= least and n[best] >= least and c[poor] * n[best] >= AFTER_SHARE * c[best] * n[poor]
 
 
 def main(folder):
@@ -130,13 +136,15 @@ def main(folder):
         species = json.load(f)["species"]
     with open(os.path.join(DATA, "source-grades.json"), encoding="utf-8") as f:
         trust = json.load(f)["trust"]
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "offshore.json"), encoding="utf-8") as f:
+        trawl = json.load(f)
     out, tally = {}, collections.Counter()
     for s in species:
         fid = s["id"]
         caught = collections.Counter(trips[i] for i in by_name.get(survey_names(fid)[0], ()))
         monthly = collections.Counter(month[i] for i in by_name.get(survey_names(fid)[0], ()))
         cell = lambda g, w: [[caught[g, w, h], n[g, w, h]] for h in (0, 1)]
-        areas = {}
+        areas, also = {}, {}
         if fid not in QUIET and fid not in KEEP and not any(u in fid for u in UNHEARD):
             for g in AREAS:
                 near, off, joined = cell(g, "near"), cell(g, "off"), False
@@ -150,22 +158,42 @@ def main(folder):
                         joined = True
                     else:
                         call = None
-                if call and sought(survey_names(fid)[0], by_name.get(survey_names(fid)[0], set()), boat, g, call):
+                if call == "near" and sought(survey_names(fid)[0], by_name.get(survey_names(fid)[0], set()), boat, AREAS, call, MIN_AFTER_ALL):
+                    # so few boats go for these far out that one area can't show it: take all of Florida together
+                    print("boats after it do as well far out, all of Florida together:", fid, g)
+                    call = None
+                if call and sought(survey_names(fid)[0], by_name.get(survey_names(fid)[0], set()), boat, [g], call):
                     print("boats after it do as well on the poor side:", fid, g)
                     call = None
                 if call:
                     flat = lambda x: [x[0][0] + x[1][0], x[0][1] + x[1][1]]
                     skip = run_months(monthly, by_month, g, call)
                     areas[g] = {"best": call, "near": flat(near), "off": flat(off), **({"with": JOIN[g]} if joined else {}), **({"not_in": skip} if skip else {})}
+                    # the score: past the line, a fish boats catch close in is "fair" at best (rareOut in js/hotspot-engine.js)
+                    t = NETS_LIKE.get(g, g)
+                    netted, hauls = trawl["netted"].get(fid, {}).get(t, 0), trawl["hauls"].get(t, 0)
+                    lives = netted >= MAX_NETTED * max(hauls, 1)
+                    if call == "near" and (not lives or g in NETS_TO_FT):
+                        areas[g]["fair"] = NETS_TO_FT[g] if lives else 1
+        # held in some areas: the ones beside them that lean the same way, only less, are held too, so the map has no odd steps
+        for g in AREAS:
+            near, off = [sum(x) for x in zip(*cell(g, "near"))], [sum(x) for x in zip(*cell(g, "off"))]
+            netted = trawl["netted"].get(fid, {}).get(g, 0)
+            if g not in areas and sum(1 for a in areas.values() if a.get("fair")) >= 2 and all(a["best"] == "near" for a in areas.values()) \
+                    and near[0] >= MIN_CAUGHT and near[0] / near[1] >= TIMES_HALF * (off[0] + 0.5) / off[1] and netted < MAX_NETTED * max(trawl["hauls"].get(g, 0), 1) \
+                    and all(cell(g, "near")[h][0] / cell(g, "near")[h][1] >= 1.5 * (cell(g, "off")[h][0] + 0.5) / cell(g, "off")[h][1] for h in (0, 1)) \
+                    and not sought(survey_names(fid)[0], by_name.get(survey_names(fid)[0], set()), boat, [g], "near"):
+                skip = run_months(monthly, by_month, g, "near", ALSO_SHARE)
+                also[g] = {"near": near, "off": off, "fair": 1, **({"not_in": skip} if skip else {})}
         # bay fish: channels, passes and flats differ too much for one depth. Sharks: their depths mostly come from nursery studies of young ones, so they don't tell where a grown one is wrong
         depth = trust.get(fid, {}).get("depth", 0) >= MIN_DEPTH_TRUST and "inshore" not in s.get("zones", []) \
             and "shark" not in fid and "hammerhead" not in fid
         grade = "boats" if areas else "depth" if depth else "none"
         tally[grade] += 1
-        row = {**({"areas": areas} if areas else {}), **({"depth": 1} if depth else {}), **({"notes": NOTES[fid]} if fid in NOTES else {}), **({"quiet": QUIET[fid]} if fid in QUIET else {})}
+        row = {**({"areas": areas} if areas else {}), **({"also": also} if also else {}), **({"depth": 1} if depth else {}), **({"notes": NOTES[fid]} if fid in NOTES else {}), **({"quiet": QUIET[fid]} if fid in QUIET else {})}
         if row:
             out[fid] = row
-    doc = {"about": "Which side of the state waters line (3 nm Atlantic, 9 nm Gulf) boats catch each fish, by area: [boats that caught one, boats asked; people off one boat counted once, as near as the interviews allow]. best: the side with at least 5 times the catch rate. with: too thin alone, so the neighboring area was counted in to decide. not_in: months with no message, because the other side does well then or too few boats were asked. depth: its usual depth has a graded source. Built by tools/fish_waters_2026_12/best_water.py.",
+    doc = {"about": "Which side of the state waters line (3 nm Atlantic, 9 nm Gulf) boats catch each fish, by area: [boats that caught one, boats asked; people off one boat counted once, as near as the interviews allow]. best: the side with at least 5 times the catch rate. with: too thin alone, so the neighboring area was counted in to decide. not_in: months with no message, because the other side does well then or too few boats were asked. also: areas that lean the same way, only less, held in the score with the others but with no message. fair: past the line, in at least this many feet, its score stays at fair. depth: its usual depth has a graded source. Built by tools/fish_waters_2026_12/best_water.py.",
            "sources": ["mrip"], "species": out}
     with open(os.path.join(DATA, "fish-best-water.json"), "w", encoding="utf-8") as f:
         f.write(json.dumps(doc, separators=(",", ":")).replace('},"', '},\n"') + "\n")

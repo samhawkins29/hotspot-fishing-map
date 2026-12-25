@@ -202,6 +202,7 @@ NE: peak Jun, Jul, Aug, Sep; shown 8/12 months; ECF: peak May, Jun, Jul, Aug, Se
 ## Changes made to this fish
 
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: BIGBEND Feb 0.3, Nov 0.5; ECF Jan 0.4, Feb 0.4, Mar 0.6, Dec 0.4; NE Jan 0.3, May 0.7, Nov 0.55, Dec 0.4; PAN Jan 0.3, Feb 0.3, Nov 0.6, Dec 0.3; SW Feb 0.4, Dec 0.45. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164): Fair at best (59) past state waters, where boats rarely catch it: NE 4 of about 1,310 boats, against 30 of about 540 closer in; ECF 10 of about 3,190 boats, against 38 of about 1,170 closer in; SW 10 of about 3,270 boats, against 109 of about 4,020 closer in; BIGBEND 10 of about 980 boats, against 494 of about 7,010 closer in; KEYS 13 of about 3,440 boats, against 76 of about 4,250 closer in; PAN 2 of about 2,150 boats, against 16 of about 3,000 closer in (NOAA dock interviews, 2015-2025; docs/SCORING.md, Fish boats catch closer in).
 
 ## Where the data lives
 
