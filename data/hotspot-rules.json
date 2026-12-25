@@ -5253,8 +5253,8 @@
     "ECF": [
      0.7,
      0.6,
-     0.55,
-     0.5,
+     0.7,
+     0.6,
      0.5,
      0.5,
      0.5,
@@ -5400,7 +5400,7 @@
     "chlorophyll": "Water color is not used for this fish.",
     "depth": "Most often found in about 3-40 ft of water.",
     "structure": "Hangs beside floating things like buoys, markers and trap floats; this map can't see those yet.",
-    "season": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean and slow in summer. Some stay through winter in the Keys and south Florida."
+    "season": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida."
    },
    "overall_confidence": "low",
    "caveats": "They are known to hang around floating objects, mostly spring to fall, and most tagged fish stayed within about 20 nm. Temperature and how common it is in each region are estimates. Tagged tripletail next door in Georgia left the estuary in early October when water fell to about 75°F, were gone by about 70°F, and came back from late March.",

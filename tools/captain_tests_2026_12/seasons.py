@@ -14,6 +14,8 @@ How a month gets its value:
   5. Never lowered under 0.5: slow, not gone.
   6. LEVEL: months that share one value, their average. NOAA trap crews off northeast Florida, April to September, caught sea bass as well in late
      summer as in spring, and triggerfish best in April and May, so the boats' ups and downs inside those months are not used. No traps are set in winter.
+  7. BY_HAND: tripletail in March and April. In 1990-2004, years not used above, spring was the best time (3.8% and 5.1% of ocean boats), so
+     March gets January's value and April stays out of the slow months. April has been poor since 2015 (0.3%), so it goes no higher.
 Also prints a test: months worked out from one set of years, scored on the other.
 """
 import json
@@ -28,6 +30,7 @@ import run as R  # noqa: E402
 WHERE = [("tripletail", "ECF", ["near+off"]), ("black_sea_bass", "NE", ["off"]), ("gray_triggerfish", "NE", ["off"]), ("blackfin_tuna", "KEYS", ["off"]),
          ("gag", "SW", ["near", "off"]), ("little_tunny", "SE", ["near+off"]), ("common_snook", "SW", ["inland"]), ("red_drum", "SW", ["inland"])]
 LEVEL = {"black_sea_bass": range(4, 11), "gray_triggerfish": range(4, 9)}
+BY_HAND = {"tripletail": {3: 0.7, 4: 0.6}}
 ALL, EARLY, LATE = (2005, 2025), (2005, 2014), (2015, 2025)
 SMALL, FLOOR, MIN_AIMED = 0.1, 0.5, 60
 
@@ -92,6 +95,8 @@ def main():
     for sp, reg, waters in WHERE:
         now = np.array(old.get(sp, {}).get(reg, {}).get("was") or R.SPEC[sp]["season"][reg], float)
         new = correct(now, sp, reg, waters, ALL, (EARLY, LATE))
+        for m, v in BY_HAND.get(sp, {}).items():
+            new[m - 1] = v
         h, n = np.sum([shares(sp, reg, w, ALL) for w in waters], axis=0)
         out.setdefault(sp, {})[reg] = {"was": now.tolist(), "now": new.tolist(), "water": "/".join(waters), "caught": int(h.sum()), "pct": [round(float(x), 1) for x in 100 * h / n]}
         print(sp, reg, "\n  was", now, "\n  now", new)

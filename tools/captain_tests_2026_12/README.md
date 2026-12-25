@@ -193,7 +193,7 @@ Test: months worked out from one set of years, scored on the other. Boats that c
 
 | Fish | Area | New best months | 2015-2025 (set from 2005-2014) | 2005-2014 (set from 2015-2025) |
 |---|---|---|---|---|
-| tripletail | off Canaveral, ocean | Nov-Jan | 1.0% to 2.1% | 1.0% to 2.0% |
+| tripletail | off Canaveral, ocean | Nov-Jan, Mar | 1.0% to 2.1% | 1.0% to 2.0% |
 | black sea bass | Jacksonville | Nov-Mar | 22.2% to 30.0% | 38.7% to 53.0% |
 | gray triggerfish | Jacksonville | Sep-Oct | 11.3% to 14.6% | 8.5% to 13.5% |
 | blackfin tuna | Keys | Aug-Oct | 12.7% to 17.0% | 7.6% to 11.1% |
@@ -201,6 +201,15 @@ Test: months worked out from one set of years, scored on the other. Boats that c
 | little tunny | southeast | Jun-Aug | 21.1% to 22.0% | 21.1% to 22.5% |
 | snook | southwest | Apr-Jun, Sep-Oct | 18.8% to 20.2% | 9.4% to 10.3% |
 | red drum | southwest | no change | 14.7% | 14.4% |
+
+Second test, on 1990-2004: years used neither by the app nor above (ps_1990_1994, ps_1995_1999 and ps_2000_2004 from the same NOAA folder). Another session ran it with its own code and it was
+repeated here. Catch in the new four best months over the old ones, 90% range: sea bass 1.71 (1.58 to 1.87), gag 1.32 (1.28 to 1.36), blackfin 1.25 (1.13 to 1.38), snook 1.13 (1.10 to 1.16), bonito 1.09 (1.07 to 1.11).
+Two are less sure:
+
+- **Tripletail: winter being best is recent.** The months first proposed gave 0.98 (0.79 to 1.19) there, on 490 catches: March to June was best then, above all inside 3 miles. By month, 1990-2004:
+  1.2 2.3 3.8 5.1 3.7 3.2 0.7 0.6 1.2 2.5 3.3 2.9%. In every period July and August are poor and November to March is not slow, and past 3 miles the new months win throughout. Recent years count most, so November to January stays
+  on top, but March went up from 0.55 to 0.7 and April from 0.5 to 0.6 by hand after seeing this. With that the ocean ratio is 1.11 (0.89 to 1.37) in 1990-2004, 2.11 in 2005-2014 and 2.50 in 2015-2025; inside 3 miles the old spring run still favors the old months (0.73).
+- **Triggerfish: thin.** Past 3 miles 1.22 (0.95 to 1.53) on 106 catches. With the water inside 3 miles added there is no gain in the old years (0.94) and little since 2005 (1.08 and 1.09).
 
 - **Red drum stayed as it was.** The app already has August to November as best. The dip the rest of the year mostly goes away among boats that were after redfish.
 - **Gag:** the captain's October and November held in the bays, where the fish are mostly small. Past the passes, where the app scores gag, November to March is best, so that is what was set. Keeping them is closed for part of that, and the app's closed season notes still apply.

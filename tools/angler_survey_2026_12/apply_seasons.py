@@ -43,7 +43,7 @@ TEXT = {  # the season line on the card, where the old one no longer fits
 }
 
 CAPTAIN_TEXT = {
-    "tripletail": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean and slow in summer. Some stay through winter in the Keys and south Florida.",
+    "tripletail": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida.",
     "black_sea_bass": "Year-round; most common off NE Florida, where November to March is best.",
     "gray_triggerfish": "On offshore hard bottom year-round; off NE Florida anglers do best September and October.",
     "blackfin_tuna": "Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.",
