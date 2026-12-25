@@ -12,7 +12,8 @@
 //     sargDate: YYYY-MM-DD of the Sargassum image (shown on the card)
 import { GRID, compileRules, regionOf, localSeason, localTier, subareaOf, packStructures, explainParts, SURVEY_CARD_NM, confName, SEASON_GATE, seasonBadge, SEASON_BADGE_TEXT } from './hotspot-engine.js';
 import { areaLabel } from './closed-areas.js';
-import { renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
+import { loadDepthGrid } from './depth.js';
+import { readTwice, renderMercator, showCanvas, makeLUT, rgba } from './raster.js';
 import { preloadConditions, speciesNotesHTML } from './conditions.js';
 import { preloadClosedSeasons, closedSeasonHTML, closureFor, cardDate, isoDate } from './closed-seasons.js';
 import { rulesBlock, rulesFold, keepAt, CHECK_LABEL } from './fishrules.js';
@@ -65,11 +66,12 @@ function drawClosedAreas(map, data) {
 export async function initHotspots(map, opts = {}) {
   const getInputs = opts.getInputs || (async () => ({}));
   const base = opts.base || 'data/';
-  const [rules, structFC, depthHdr, depthBuf, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt] = await Promise.all([
-    fetch(base + 'hotspot-rules.json').then((r) => r.json()),
-    opts.structures ? Promise.resolve(opts.structures) : fetch(base + 'structures.json').then((r) => r.json()),
-    fetch(base + 'depth.json').then((r) => r.json()),
-    fetch(base + 'depth.bin').then((r) => r.arrayBuffer()),
+  // the water data takes the longest, so it is asked for first; nothing below waits for it until a score is wanted
+  const firstInputs = readInputs();
+  const [rules, structFC, grid, closedAreas, survey, web, fill, grades, guide, inshoreIndex, inshoreRules, salt] = await Promise.all([
+    readTwice(base + 'hotspot-rules.json', (r) => r.json()),
+    opts.structures || readTwice(base + 'structures.json', (r) => r.json()),
+    loadDepthGrid(base), // the copy js/depth.js already reads for tapped depths
     // federal closed areas (MPAs, Oculina, Madison-Swanson...): optional, the map still works without them
     fetch(base + 'closed-areas.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // what survey crews caught on and around each reef: optional, reef fish fall back to habitat alone
@@ -85,7 +87,7 @@ export async function initHotspots(map, opts = {}) {
     fetch(base + 'inshore/index.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch(base + 'inshore-rules.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
     // fresh, mixed and salty water: optional, without it sea fish score up the rivers
-    fetch(base + 'salinity-zones.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null),
   ]);
   if (salt) rules.salt = salt;
   if (grades) rules.trust = grades.trust;
@@ -93,9 +95,7 @@ export async function initHotspots(map, opts = {}) {
   const S = packStructures(structFC, fill);
   preloadConditions(base); // wind and tide files, cached for offline use
   preloadClosedSeasons(base); // closed-season notes (kept current by the daily FWC rules check)
-  const dv = new DataView(depthBuf);
-  const depthData = new Uint16Array(depthHdr.width * depthHdr.height);
-  for (let i = 0; i < depthData.length; i++) depthData[i] = dv.getUint16(i * 2, true);
+  const { values: depthData, ...depthHdr } = grid;
 
   const worker = new Worker(new URL('./hotspot-worker.js', import.meta.url), { type: 'module' });
   let reqSeq = 0;
@@ -111,8 +111,9 @@ export async function initHotspots(map, opts = {}) {
     pending.set(reqId, { resolve, reject });
     worker.postMessage({ ...msg, reqId }, transfer);
   });
-  await call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey,
-    inshore: inshoreIndex && inshoreRules ? { index: inshoreIndex, R: inshoreRules, base: new URL(base, document.baseURI).href } : null });
+  // messages are handled in order, so nothing has to wait for the worker to finish setting up
+  call({ type: 'init', rules, depth: { hdr: depthHdr, data: depthData }, structures: S, closedAreas, survey,
+    inshore: inshoreIndex && inshoreRules ? { index: inshoreIndex, R: inshoreRules, base: new URL(base, document.baseURI).href } : null }).catch(() => {});
   drawClosedAreas(map, closedAreas);
   const V = compileSurvey(survey);
 
@@ -187,10 +188,30 @@ export async function initHotspots(map, opts = {}) {
     map.setPaintProperty(LAYER_ID, 'raster-opacity', state.opacity);
   }
 
-  let inputsLoaded = false;
-  async function pushInputs() {
-    let inp = {};
-    try { inp = (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); }
+  async function readInputs() {
+    try { return (await getInputs()) || {}; } catch (e) { console.warn('hot spot inputs unavailable', e); return {}; }
+  }
+  // The water data the scores use. Asked for once and shared; every score, tap and ranking waits for it, so none is
+  // ever worked out without it. Two refreshes at the same time: the later one's data ends up in the worker.
+  let inputsJob = null, reading = firstInputs;
+  function pushInputs() {
+    const mine = sendInputs(reading || readInputs()).catch((e) => { if (inputsJob === mine) inputsJob = null; throw e; });
+    reading = null;
+    return (inputsJob = mine);
+  }
+  const inputsReady = async () => { let j; do { j = inputsJob || pushInputs(); await j; } while (inputsJob !== j); };
+  let sent = Promise.resolve();
+  async function sendInputs(from) {
+    const before = sent;
+    let done;
+    sent = new Promise((r) => { done = r; });
+    try {
+      const inp = await from;
+      await before; // in the order asked
+      await giveInputs(inp);
+    } finally { done(); }
+  }
+  async function giveInputs(inp) {
     const msg = { type: 'inputs', chlAgeDays: inp.chlAgeDays || 0, ledgeBreaks: inp.ledgeBreaks || [], sargDate: inp.sargDate || '' };
     const transfer = [];
     for (const k of ['sst', 'front', 'chl', 'edge', 'sarg']) {
@@ -212,7 +233,6 @@ export async function initHotspots(map, opts = {}) {
     // tide times for the inshore score, the same file the inshore card reads
     msg.tides = await fetch(base + 'sat/tides_latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     await call(msg, transfer);
-    inputsLoaded = true;
   }
 
   let scoring = null, again = false;
@@ -221,7 +241,7 @@ export async function initHotspots(map, opts = {}) {
     scoring = (async () => {
       do {
         again = false;
-        if (!inputsLoaded) await pushInputs();
+        await inputsReady();
         if (!state.selected.size) { state.last = null; draw(); break; }
         const res = await call({ type: 'score', ids: [...state.selected], month: state.month });
         state.last = res;
@@ -278,6 +298,7 @@ export async function initHotspots(map, opts = {}) {
     const month = state.month, near = surveyNear(V, region, lon, lat, depth, SURVEY_CARD_NM);
     if (!onReef && !near) return '';
     const ids = Object.keys(web.fish).filter((id) => id !== REEF_BAIT && C.byId[id]?.group === 'reef_bottom' && !C.byId[id].infoOnly);
+    await inputsReady();
     const res = await call({ type: 'explain', lon, lat, ids, month });
     // caught here first (share of visits), then the fish whose habitat fits best
     const seen = (id) => (near?.visits >= REEF_MIN_VISITS ? (near.fish[id] || 0) / near.visits : 0);
@@ -327,6 +348,7 @@ export async function initHotspots(map, opts = {}) {
     if (!state.selected.size || !state.on) return null;
     const ids = [...state.selected].filter((id) => !skip || !skip.includes(id));
     if (!ids.length) return null;
+    await inputsReady();
     const res = await call({ type: 'explain', lon, lat, ids, month: state.month });
     const shown = res.results.filter((r) => !r.inshore && (r.score >= C.minScore || r.gateLethal < 1 || r.coldStress)).slice(0, rules.scoring.display?.max_species_per_cell_in_list || 5);
     const info = ids.map((id) => C.byId[id]).filter((sp) => sp?.infoOnly);
@@ -438,7 +460,7 @@ export async function initHotspots(map, opts = {}) {
     return { region: C.regions[reg].id, regionName: C.regions[reg].name, areaName: sub ? sub.name : C.regions[reg].name, month, values, local, names };
   }
 
-  let debounce = null;
+  let debounce = null, quiet = null;
   const controller = {
     species, groups, item, speciesItems, minScore: C.minScore, suggestedSpecies, explainAt, reefHTML, seasonAt, fishSeasonAt,
     regions: C.regions.map((r) => ({ id: r.id, name: r.name })),
@@ -465,6 +487,7 @@ export async function initHotspots(map, opts = {}) {
      */
     async scoreAt(lon, lat, ids, month = state.month) {
       const ok = (ids || []).filter((id) => C.byId[id]);
+      await inputsReady();
       const res = await call({ type: 'explain', lon, lat, ids: ok, month });
       return {
         region: res.region, month, env: res.env || null, closed: res.closed || null,
@@ -482,6 +505,7 @@ export async function initHotspots(map, opts = {}) {
      *  best fish there scores on structure and the reef is within about one cell. */
     async snapSpots(points) {
       if (!points?.length || !state.selected.size) return points ? points.map(() => null) : [];
+      await inputsReady();
       const res = await call({ type: 'snap', points: points.map((p) => ({ lon: p.lon, lat: p.lat, fishId: p.fishId || null })), ids: [...state.selected], month: state.month });
       return res.points || [];
     },
@@ -499,21 +523,21 @@ export async function initHotspots(map, opts = {}) {
     async scoreOnly(ids, month = state.month) {
       const ok = ids.filter((id) => C.byId[id] && !C.byId[id].infoOnly);
       if (!ok.length) return null;
-      if (!inputsLoaded) await pushInputs();
+      await inputsReady();
       const res = await call({ type: 'score', ids: ok, month });
       return { score: res.score, ids: res.ids };
     },
     /** Fish to target now: each fish's best trip from a start point { lat, lon } (js/fishrank.js), unordered.
      *  limitNm: farthest run to consider (the boat's range), or null. */
     async rankFish(start, month, limitNm = null) {
-      if (!inputsLoaded) await pushInputs();
+      await inputsReady();
       const ids = C.species.filter((sp) => !sp.infoOnly).map((sp) => sp.id);
       return (await call({ type: 'rank', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
     },
     /** Day planner: spots to choose from for each fish, [{ id, top, pastNm, spots: [{ score, run, lat, lon, name, ... }] }], best pick first.
      *  limitNm: farthest run to consider (the boat's range), or null. */
     async daySpots(start, ids, month, limitNm = null) {
-      if (!inputsLoaded) await pushInputs();
+      await inputsReady();
       return (await call({ type: 'dayspots', ids, month, start: { lat: start.lat, lon: start.lon }, limitNm: limitNm ?? Infinity })).rows;
     },
     /** Rough miles by water between points: nm[i][j], null where no water route is found. */
@@ -533,11 +557,18 @@ export async function initHotspots(map, opts = {}) {
       emit();
     },
     setMonth(m) { state.month = Math.min(12, Math.max(1, m | 0)); return recompute(); },
-    async refresh() { inputsLoaded = false; await pushInputs(); return recompute(); },
+    async refresh() {
+      if (state.selected.size) { await pushInputs(); return recompute(); }
+      // no fish picked: nothing to score, so several updates in a row (as the app opens) are read once
+      inputsJob = null;
+      clearTimeout(quiet);
+      quiet = setTimeout(() => { if (!inputsJob) pushInputs().catch(() => {}); }, 400);
+      emit();
+    },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     confName,
     destroy() { worker.terminate(); if (map.getLayer(LAYER_ID)) map.removeLayer(LAYER_ID); if (map.getSource(LAYER_ID)) map.removeSource(LAYER_ID); },
   };
-  await pushInputs();
+  pushInputs().catch(() => {}); // the fish list doesn't wait for the water data
   return controller;
 }

@@ -11,11 +11,6 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
-### Sea fish no longer score up the rivers
-
-- **What:** Cobia, Spanish mackerel, bluefish, kingfish, sharks and other sea fish get no hot spots where the water is too fresh for them, such as Palatka and Lake George, and offshore and reef fish get none in the upper bays. NOAA's records of which fish live in fresh, mixed and salty water in each bay decide it, and where NOAA only guessed, what anglers met at the dock really caught. Cobia are gone from the whole St. Johns, jetties inward, and from northeast Florida's creeks and Intracoastal: none on 14,570 bay and river trips there. Kingfish (3) and little tunny (1) go too. Red drum, trout, flounder, croaker, snook, tarpon and bull sharks keep the rivers where NOAA has them. No score changes anywhere else. How it works and its limits: [docs/SCORING.md](docs/SCORING.md#fresh-and-salt-water).
-- **Why:** A back-check found cobia rated Fair at Palatka, about 60 miles up the St. Johns. Samuel had never heard of cobia in the river, and the interviews agree. It was not just cobia: 60 fish had hot spots in river and bay water where they don't live.
-
 ### pending merge — Plan: Go to on every stop, days that are more fishing than running
 
 - **What:** Every stop in **My day** has **Go to**, and tapping its number on the map means that stop, not the water beside it. **Weather, tides, piers** and the map on opening follow the inlet you picked, with a button back to the middle of the map. The fish picked for you now fit one trip: an hour or more at each, and close enough together. A day that is still mostly running says so. **Best ramp** puts ramps near your inlet first and says when one is a drive. Stops are described from your own inlet, the weather line stays off an open spot card, and **Fish to target now** waits for the scores instead of giving up.
@@ -23,6 +18,16 @@ Move each one into its date below, with the merge time, when it merges.
 
 
 ## 2026-12-24
+
+### 9:52 PM — Sea fish no longer score up the rivers ([#149](https://github.com/samhawkins29/hotspot-fishing-map/pull/149))
+
+- **What:** Cobia, Spanish mackerel, bluefish, kingfish, sharks and other sea fish get no hot spots where the water is too fresh for them, such as Palatka and Lake George, and offshore and reef fish get none in the upper bays. NOAA's records of which fish live in fresh, mixed and salty water in each bay decide it, and where NOAA only guessed, what anglers met at the dock really caught. Cobia are gone from the whole St. Johns, jetties inward, and from northeast Florida's creeks and Intracoastal: none on 14,570 bay and river trips there. Kingfish (3) and little tunny (1) go too. Red drum, trout, flounder, croaker, snook, tarpon and bull sharks keep the rivers where NOAA has them. No score changes anywhere else. How it works and its limits: [docs/SCORING.md](docs/SCORING.md#fresh-and-salt-water).
+- **Why:** A back-check found cobia rated Fair at Palatka, about 60 miles up the St. Johns. Samuel had never heard of cobia in the river, and the interviews agree. It was not just cobia: 60 fish had hot spots in river and bay water where they don't live.
+
+### 9:45 PM — The app opens about three times faster ([#138](https://github.com/samhawkins29/hotspot-fishing-map/pull/138))
+
+- **What:** The fish list and hot spots are ready in about 7 seconds instead of 21 when you open the app again, and about 9 instead of 20 on a first visit (test computer slowed down to act like a slow tablet). The app opens with what is saved on the device and downloads only the files that changed: 0.3 MB instead of 4.6 MB after an hourly site update that has no new satellite pictures. Picking a fish takes less work too. The big background download for offline use waits while you move the map. An app update no longer reloads the screen once you have started tapping. If the reef or depth file breaks off while it downloads, the app asks again instead of leaving you without hot spots until you reopen it. Hot spot scores, offline use and safety features are the same, and closed areas and size, bag and season rules are still asked for every time. New `tools/data_files.py`, `dev/speed-check.mjs`. `dev/chart-text-check.mjs` no longer fails after sunset.
+- **Why:** Samuel (Dec 24): the app feels clunky and slow. Every hourly satellite update made devices download all the reefs, depths and rules again, and the hot spots waited for one thing after another. Details: [docs/OFFLINE.md](docs/OFFLINE.md), "Only what changed".
 
 ### 9:40 PM — Fish advice re-read at the source, and safer hooks ([#144](https://github.com/samhawkins29/hotspot-fishing-map/pull/144))
 

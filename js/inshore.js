@@ -20,7 +20,7 @@ import { createInshoreModel, FEATURE_LABEL } from './inshore-model.js';
 import { compileClosedAreas, areaIndexAt, areaCloses, areaLabel } from './closed-areas.js';
 import { tideHTML } from './conditions.js';
 import { fishCardHTML, loadTackle } from './fishcard.js';
-import { renderMercator, showCanvas, makeLUT } from './raster.js';
+import { renderMercator, showCanvas, makeLUT, readTwice } from './raster.js';
 import { HEAT_STOPS, seasonPillHTML } from './hotspots.js';
 import { loadGuide, guideParts, catchLines } from './fishguide.js';
 
@@ -48,7 +48,7 @@ export async function initInshore(map, opts) {
     fetch(base + 'inshore-rules.json').then((r) => r.json()),
     fetch(base + 'hotspot-rules.json').then((r) => r.json()),
     loadGuide(base),
-    fetch(base + 'salinity-zones.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), // fresh, mixed and salty water
+    readTwice(base + 'salinity-zones.json', (r) => r.json()).catch(() => null), // fresh, mixed and salty water
   ]);
   if (salt) rules.salt = salt;
   const C = compileRules(rules);
