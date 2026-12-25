@@ -11,6 +11,11 @@ Times are US Eastern (Jacksonville) and are when the change was merged into `mai
 
 Move each one into its date below, with the merge time, when it merges.
 
+### Gulf Stream no longer goes missing off Jacksonville
+
+- **What:** On days NOAA's satellite currents lose the Gulf Stream off north Florida, the layer is drawn from NOAA's ocean model instead, the same one the Currents layer uses. The tapped card says when that is so.
+- **Why:** A back-check of every layer (Dec 25) found the Gulf Stream layer on but empty north of Cape Canaveral, while the Currents layer had 3.6 kt off Jacksonville. Where both had the stream that day, off southeast Florida, their west edges were within 5 nm.
+
 ## 2026-12-24
 
 ### 8:35 PM — Updates can't break the app offline, and an alarm for stuck data feeds ([#129](https://github.com/samhawkins29/hotspot-fishing-map/pull/129))
