@@ -17,8 +17,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - The app: best in 5-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
-- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, Jun-Aug. NE, ECF: Many Ponce mangrove spots sit 5-10 miles out in 70-90 ft. ([Capt. Bob Stone](https://floridasportfishing.com/ponce-inlet-snapper) C)
 - Tip, BIGBEND: Middle Grounds mangroves feeding up top in 80 ft. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-epic-offshore-fishing-adventure-in-the-middle-grounds/) C)
 
 ### Water temperature
@@ -66,12 +66,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Hard bottom with cover. They are one of the shallower offshore snappers. ([Bacheler 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5031447/) A)
+- KEYS: Patch reefs with sharp ledges in 32-38 ft. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) B)
 
 ## How to catch it
 
 ### Rigs and tackle
 
 - Rigs: Long-leader three-way rig, Knocker rig (light), Free-line in the chum slick. Rods: Medium-heavy spinning, Inshore spinning. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
+- Tip, ECF: Fish finder rig, shrimp, 20 lb for mangroves. ([Dustin Lee Outdoors](https://www.youtube.com/watch?v=m-mo91AcFMM) C)
+- Tip, ECF: Fish-finder rig, 6-10 ft fluoro: 20 lb clear water, up to 80 lb murky. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) C)
 
 ### Bait and lures
 
@@ -79,16 +82,20 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
-- NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) C)
+- NE: Live shrimp on a small hook with very little weight, along oysters and pilings in 3-6 ft on a falling tide. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) B)
 - BIGBEND: Live shrimp on a 1/8 oz jighead over rock piles. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Dec-Jan. KEYS: Small pieces of cut ballyhoo over 4-8 ft grass in winter. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) C)
+- If it's slow: KEYS: Give the chum 20 to 30 minutes. If the bigger ones don't show, move a few miles up or down the reef. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 - Tip, KEYS: No current: drift; Keys patch reefs: anchor and chum. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Chunk chum for about 10 minutes up-current before dropping. Long fluorocarbon leader (10-30 ft, 40 lb offshore; 15-20 lb inshore) in clear water. Circle hook: wind and lift, don't jerk. ([Florida](https://floridasportsman.com/editorial/catch-the-biggest-mangrove-snappers/494066) C; [Florida](https://www.floridasportsman.com/editorial/florida-keys-yellowtail-snapper-fishing/460653) C)
 
 ### Best light, tide and moon
 
-- SW: At night, after about an hour of chum, for the big ones. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) B; [Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- SW: At night, after about an hour of chum, for the big ones. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A; [Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Around the July and August full moons, during the summer spawn. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/mad-for-mango/article_d4a80e0d-c0e7-5097-b819-c409aa6ae0d2.html) B)
+- Jul-Aug. KEYS: A couple of days before and after the July and August full moons, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) A)
+- KEYS: Night is best. By day the bigger ones bite from first light until 9 or 10 a.m. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
+- Tip, ECF: Big offshore mangroves bite at night on ledges and wrecks. ([Dave Ferrell](https://www.youtube.com/watch?v=AzMdm_dCbGw) C)
 
 ### Bigger fish
 
@@ -102,6 +109,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - PAN: Fish past 10 miles: kept ones averaged 17.8 inches to the fork there, against 10.9 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - SE: Fish past 3 miles: kept ones averaged 13.1 inches to the fork there, against 11.3 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
 - SW: Fish past 10 miles: kept ones averaged 14.8 inches to the fork there, against 11.2 inches in bays and rivers. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
+- KEYS: Let a whole small pinfish or ballyhoo sit still on the bottom at the back of the chum, behind the small ones. ([Florida](https://www.youtube.com/watch?v=kTJZMtLciPw) C)
 
 ### Letting it go
 

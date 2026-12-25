@@ -29,6 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. NE: A captain checks the buoys off Mayport. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Aug-Oct. SW: A captain checks crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - Mar-Nov: FWC says they are in Florida mainly in spring, summer and fall. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/tripletail/) A)
+- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - **Still missing:** NE Dec-Feb; ECF Dec-Feb; SE Dec-Feb; KEYS Dec-Feb; SW Dec-Feb; BIGBEND Dec-Feb; PAN Dec-Feb.
 
 ### Spawning
@@ -69,6 +70,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Oct. SW: Live shrimp or a plastic shrimp under a cork, by crab trap floats, markers and buoys. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - ECF: Drop live shrimp by buoys that hold bait. The dirtier the buoy, the better. ([Capt. Jim Ross](https://www.youtube.com/watch?v=AAQjsrrBHdw) B)
 - SE: Drop a small bait right in front of one by floating debris and set the hook hard. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
+- If it's slow: ECF: It dived out of sight? Drop a jig or a whole ballyhoo down after it. They will still eat. ([Florida](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 - Sight-fish: crab-trap buoys, markers, pilings and floating weed. Ease up quietly; cast past the fish and drift the bait to it. ([Florida](https://www.floridasportsman.com/editorial/tripletail-fishing/399369) C; [UF](https://blogs.ifas.ufl.edu/pascoco/2025/10/09/gulf-catchcook-tripletail/) B)
 
 ### Best light, tide and moon
@@ -77,7 +79,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- ECF: Offshore, ease up to big mats of sargassum. A longtime Florida angler caught many of his biggest there on the way in from trolling. ([Florida](https://www.youtube.com/watch?v=2CYsWeB9sYs) C)
 
 ### Letting it go
 

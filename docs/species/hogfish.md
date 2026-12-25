@@ -29,7 +29,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Mar-Apr: Peak spawning, late in the afternoon. ([FWC](https://myfwc.com/wildlifehabitats/profiles/saltwater/hogfish/) A)
 - Sep-Oct. BIGBEND: A captain finds them in 18-25 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
-- Oct. SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- Oct. SW: A captain finds them in 60-90 ft, with smaller fish shallower. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - May-Nov. KEYS: Past 40 ft: survey divers saw one of 14 in or more on 1 dive in 4 there and 9% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - May-Nov. SE: Survey divers saw one of 14 in or more on 6-8% of dives at any depth. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip: Hogfish sit on sand next to reefs, digging for crustaceans. ([DownSouthDave, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
@@ -73,6 +73,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Sep-Oct. BIGBEND: Live shrimp on the bottom in 18-25 ft in fall. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - SW: Shrimp on a knocker or hog-ball rig. ([LanierSpots, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) C)
 - KEYS: Mostly speared on 40-50 ft reefs, and rarely hooked, a forum diver says. ([BeerThirty, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/i-am-starting-to-think-hogfish-are-just-a-myth/108057560/) B)
+- Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
 - Sea fans, sponges and sand in 25-35 ft (Hawk Channel); winter from the third front to March. Chum with shrimp/shellfish chum, wait 15 minutes, then drop. Hogfish rarely eat cut bait. ([Florida](https://www.floridasportsman.com/editorial/hogfish-on-the-hook/400597) C)
 
 ### Best light, tide and moon
@@ -81,7 +82,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) B)
+- SW: Fish 60-90 ft. A captain finds more small ones on shallower spots. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) A)
 - KEYS: Go deeper: divers saw fish of 11.8 in on average in 60-100 ft, against 9.4 in at 0-15 ft (to the fork, in summer). ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 
 ### Letting it go

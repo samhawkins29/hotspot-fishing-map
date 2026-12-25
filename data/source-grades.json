@@ -2364,6 +2364,70 @@
   "pfbc_fueling": {
    "grade": "B",
    "score": 60
+  },
+  "fsftv_wahoo": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_mutton": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_snook": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_deep": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_jig": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_grouper": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_queen": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_amberjack": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_tripletail": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_permit": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_flounder": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_sheepshead": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_surf": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_tarpon": {
+   "grade": "C",
+   "score": 55
+  },
+  "fifr_shark": {
+   "grade": "C",
+   "score": 55
+  },
+  "fsftv_mangrove": {
+   "grade": "C",
+   "score": 55
   }
  },
  "matches": {

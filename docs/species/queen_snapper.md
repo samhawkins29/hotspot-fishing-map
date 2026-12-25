@@ -62,6 +62,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - SE: Whole squid on a deep-drop rig, in canyons and on ledges near 1,000 ft. ([Nick (Spot On)](https://www.youtube.com/watch?v=wOpeoz6uttI) B)
+- KEYS: Fish 50-80 ft above the bottom, a captain says: they sit higher than snowy grouper. A slim strip or one squid suits their small mouth. ([Florida](https://www.youtube.com/watch?v=-TtdYQ6OZpE) C)
 - High-relief slope bottom; electric reels. ([Florida](https://floridasportsman.com/editorial/targeting-golden-tilefish/401888) C)
 
 ### Best light, tide and moon

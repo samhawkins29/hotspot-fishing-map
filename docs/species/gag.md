@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 60-250 ft, found in 10-400 ft; NE best in 80-220 ft, found in 30-400 ft; ECF best in 80-220 ft, found in 30-400 ft. ([Collins 2017](https://gulfcouncil.org/wp-content/uploads/05aii-Background-Collins-and-LRB_Gag-MARFIN-Final-report-2017.pdf) B; [FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A)
+- Tip, Sep. BIGBEND: Early fall gags as shallow as 8 ft. ([Capt. William Toney](https://floridasportsman.com/editorial/forecasts-big-bend/402038) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -31,6 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Feb-Mar: Spawning time on shelf-edge reefs, about 165-395 ft. Several of those places are closed, so check first. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [USGS](https://pubs.usgs.gov/publication/70034342) B)
 - Nov-Jan. SW, BIGBEND, PAN: Groups of females gather on reefs inside 165 ft. ([FWC](https://myfwc.com/research/saltwater/fish/grouper/gulf-gag/) A; [Alvarez 2020](https://openscholar.uga.edu/record/5820/files/Alvarez_Thesis_submitted.11.25.20.pdf) B)
 - Sep-Oct. SW: A captain finds them past 100-120 ft until the water cools. ([Capt. Ray Markham](https://www.floridasportsman.com/editorial/west-central-weekend-fishing-forecast/402040) C)
+- Tip, Nov-Dec. BIGBEND: Cool weather brings Gulf grouper into very shallow rock. ([Dave Ferrell](https://www.youtube.com/watch?v=xI1mr8-hocE) B)
 - Tip, Dec. NE: December: snapper and grouper move onto the party grounds. ([Jeff Rodda, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/12-JOSFC-December-2006.pdf) C)
 - Tip, Jun-Oct. NE: Big mangroves June-July; muttons, grouper, triggers Aug-Oct. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - Tip, Apr. NE: April outlook: cobia should show on nearshore wrecks and a dolphin run is expected; snapper closer to shore, grouper farther out. Skip the main public numbers for smaller ledges and live bottom. ([John Moscarillo, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/newsletters/04-JOSFC-April-2008.pdf) C)
@@ -78,8 +80,12 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Jan. PAN: In winter a captain trolls big diving plugs 100 ft back, bumping bottom. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) C)
 - Oct-Nov. PAN: In fall, bonito strips and cut bait work. A captain says live bait isn't needed. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - ECF: Big live bait on the bottom, a captain says. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
+- KEYS: A live pinfish on the bottom off the bow while the crew chums yellowtail from the stern. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) B)
 - If it's slow: BIGBEND, SW: When the bite stops, move, but not far. Swap a tired bait for a lively one. ([Florida](https://www.floridasportsman.com/editorial/florida-fall-fishing-for-shallow-water-grouper/396971) C)
+- Tip, KEYS: Troll two big plugs at 5 knots around Keys patch reefs. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) A)
+- Tip, KEYS: Anchor on deeper grouper spots: they don't roam like muttons. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- Tip, SW: Troll deep plugs 5-6 mph in 50-60 ft. ([GROUPERMVP](https://www.youtube.com/watch?v=Bppww3AXaIA) C)
 - Ledges, wrecks and rocky bottom; anchor so the bait sits on the structure. Live pinfish or sardines on a 5/0-9/0 circle with 80-100 lb leader. Lock the drag and turn the fish in the first seconds. ([Florida](https://www.floridasportsman.com/editorial/_grouper_fishing_bottom_rigs_baits_by_the_pros/401790) C)
 
 ### Best light, tide and moon

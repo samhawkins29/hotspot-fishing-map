@@ -15,6 +15,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - Tip, Sep. KEYS: Late summer: blackfin 400+ ft on small squid; mahi in a few hundred feet. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
+- Tip, May-Aug. KEYS: Off Marathon, start looking at the 650 ft drop, about 13-15 miles out. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Still missing:** a source for the depth value the score uses.
 
 ### Water temperature
@@ -48,6 +49,8 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Tip, Aug. NE: August outlook: kings can be trolled from the beach outward; on the party grounds, middle grounds or Ledge expect cobia, blackfin, dolphin, amberjack, sailfish and an occasional wahoo or marlin. African pompano get caught along the way. ([Club newsletter, Jacksonville Offshore Sport Fishing Club (JOSFC)](https://jaxfish.com/wp-content/uploads/2022/07/08-JOSFC-August-2022.pdf) A)
 - Tip, Mar-Apr. NE: Spring: run farther out to temperature breaks and weed lines. ([Club column, Northeast Florida Marlin Association (NEFMA)](https://coastalanglermag.com/?p=120073) B)
 - Tip, SE: Kite the edge in 100-200 ft of clean blue water. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kGk1aOIFIck) B)
+- Tip, SE, KEYS: Debris that hangs deep beats a flat pallet. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) B)
+- Tip, SE: Check every piece of debris. ([Josh Jorgensen](https://www.youtube.com/watch?v=lFF0QyNNNZ8) C)
 - Tip, Jul. ECF: Big-snapper spots also produce cobia and mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=Eg4sA3FfJoU) C)
 - Tip, Dec. KEYS: Blackfin stack up on the Marathon Humps, best at sunup and sundown. When the mahi bite slows and there are no birds or weed lines, find a big floating object; it can hold mahi and a wahoo or two. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
 - Tip, Mar-May. NE: Spring trolling for mahi, tuna, wahoo and billfish March to May. ([Capt. Brian Spencer Middleton](https://www.floridasportfishing.com/offshore/guide-spotlight-captain-brian-spencer-middleton-of-the-legend-fishing-adventures/article_29ef2b78-e7c5-11ee-af16-0353fd51bcb2.html) B)
@@ -77,13 +80,15 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Clear blue water, with weed lines on it. ([Farrell 2014](https://scholars.duke.edu/individual/pub1020334) A)
 - A captain runs offshore and looks for birds. ([Josh Jorgensen](https://www.anglerhq.com/blacktiph-fishing-for-dinner-fish-in-miami-4k/) C)
 - Any floating debris is worth a cast, one Keys crew says. ([Bud n' Mary's Marina](https://www.youtube.com/watch?v=MG9Tt-CEPxM) C)
+- SE, KEYS: One or two frigatebirds flying low mean better fish than a flock of small birds, a captain says. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
 - **Source not rated yet:** Rigs: Rigged ballyhoo (trolling), Small trolling lures and feathers, Live bait flat line, Chunk bait. Rods: 30-50 lb trolling, Medium-heavy spinning. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
-- Tip, SE: Dolphin lures at 5-8 mph on 50-80 lb leader, long-shank 8/0. ([George Poveromo](https://georgepoveromo.com/content.php?pid=146) C)
+- Tip, SE: Dolphin lures at 5-8 mph on 50-80 lb leader, long-shank 8/0. ([George Poveromo](https://georgepoveromo.com/content.php?pid=146) B)
+- Tip, SE, KEYS: Small 4-6 in chugger on 4-5 ft of 150 lb leader, 9/0 hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 
 ### Bait and lures
 
@@ -95,11 +100,19 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### How to fish it
 
 - Sep-Oct. ECF: Small lures with small ballyhoo along weed lines in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) A)
-- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) B)
+- Feb-Apr. SE: Lost the school? Reel in and motor back to the birds. For picky fish, drop to 20 lb fluorocarbon. ([Capt. Bouncer Smith, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2012/files/inc/b49fe4e7aa.pdf) A)
 - KEYS: Troll to find them by birds and weeds, then throw live pinfish or pilchards. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=kfEKvLN1ViA) C)
 - NE: Slowing to about 8 knots, with ballyhoo under skirts on fluorocarbon, caught 25 lb fish. ([Mark Lacovara](https://www.floridasportsman.com/editorial/features_northeast_florida_wahoo_fishing/397319) C)
+- SE, KEYS: Four rods ready to pitch: a few chunks to hold the school, then a whole squid, one rod at a time. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - If it's slow: If a weed patch has no small bait under it, move on to the next one. ([Florida](https://www.floridasportsman.com/editorial/springtime-dolphin-tactics/399074) C)
+- If it's slow: SE, KEYS: No bite trolling past good debris? Stop, throw chunks and give it 15 to 20 minutes. The fish may be deep under it. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
+- If it's slow: SE, KEYS: They look but won't eat? Drop the leader from 40 lb to 30, then 20. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
+- Tip, SE, KEYS: No bite trolling past debris? Stop and chunk 15-20 minutes. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
 - Tip, ECF: Troll along a weed line for mahi. ([Hardcore Fishing of Daytona](https://www.youtube.com/watch?v=0eZoBaqtCXc) C)
+- Tip, May. SE: Mid-May big dolphin: troll, then pitch a fresh squid. ([Jay Pottlitzer, West Palm Beach Fishing Club](http://westpalmbeachfishingclub.org/tight-lines-2013/files/inc/fcbbdd5ec9.pdf) C)
+- Tip, SE, KEYS: Keep a diamond jig or bucktail on a little wire ready. Drop it to about 300 feet under floating debris and rip it back; wahoo often hang below the dolphin. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
+- Tip, SE, KEYS: Keep each lure on the front face of the wake wave. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=o0z1bJHsqHQ) C)
+- Tip, SE, KEYS: Picky fish: step the leader down 40, 30, then 20 lb. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 - **Source not rated yet:** Weedlines, floating debris and birds: most catches come near Sargassum. Leave a hooked fish in the water: the school stays with it, then pitch baits. 20 lb fluorocarbon and a 3/0 live-bait hook on spinning gear for school fish. ([In The Spread: Complete mahi-mahi fishing tackle guide](https://inthespread.com/blog/dolphin-fishing-tackle-in-the-spread-168))
 
 ### Best light, tide and moon
@@ -109,6 +122,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Bigger fish
 
 - SE, KEYS: Big lures, such as a bonito imitation, pick out bigger fish. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=3D7aRHzAkvU) C)
+- SE, KEYS: Leave the schoolies. A captain looks for a few low frigatebirds and pulls just two rods with whole big squid or ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=BMwCnTWFps8) C)
 
 ### Letting it go
 

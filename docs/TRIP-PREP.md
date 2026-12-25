@@ -27,7 +27,7 @@ directly or with a reviewed patch script, then run the check. The seed script re
 | Key | What it holds |
 |---|---|
 | `setups` | Rod and reel outfits (15): rod, reel, line, leader, use, basis, sources |
-| `rigs` | Rigs (55): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
+| `rigs` | Rigs (60): parts to buy or tie, steps, when it shines, kind (bottom, live, troll, lure, float, surf, chum, bait), basis, sources |
 | `profiles` | Shared tackle for fish that fish alike (reef_light, reef_heavy, deep, inshore, surf, shark, pelagic_troll) |
 | `species` | One entry per fish in the hot spot rules (105). Names a profile and/or lists its own setups, rigs, baits, lures, focus, variations. Species fields replace the profile's |
 | `release` | Release gear by fish group (reef fish: descending device and dehooker) |
@@ -53,6 +53,9 @@ Rig Book and our own research notes carry no letter. Not graded yet: the links i
 `seabass_dropper`, `seabass_jig`, `cubera_lobster`, `spadefish_jelly`, `crab_freeline`, `flats_jig`, `tube_lure`, `tuna_live`, `african_chunk`,
 `goliath_spin`, `jack_live`. A size or length its source doesn't give is left off the drawing. All the older sources were opened again the same day
 (three would not open or are video). Leader sizes on four older lure rigs were not in their sources and were corrected or removed.
+
+**Dec 24, 2026 seminar rigs.** `tools/genoun_seminars_2026_12/add_rigs.py` (applied once) added five of Capt. Mike Genoun's rigs from his filmed
+seminars: `wahoo_plug`, `mutton_unclip`, `slow_pitch` (3 sizes), `grouper_weak_link`, `snowy_two_hook`. Lengths he doesn't give are left off.
 
 **Never put limits here.** Size, bag and season come only from `data/fish-rules.json`; the check fails on limit-like
 text. "Peak/fair/slow" in the rundown is when the fish are around (hot spot season), not legal seasons.

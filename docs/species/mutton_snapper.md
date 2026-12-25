@@ -16,10 +16,11 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 30-120 ft, found in 0-300 ft; KEYS best in 60-120 ft, found in 0-300 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A; [GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B; [Heidmann 2024](https://int-res.com/articles/meps_oa/m739p207.pdf) B)
-- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Dec. KEYS: In December yellowtail school on reefs and wrecks from 20 to 100 ft in good numbers and size, and mutton and black grouper show up on the reef around slack or slack-ish tide. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-seasonal-bites-in-marathon/) A)
+- Tip, Nov. NE: 120-130 ft for triggers, beeliners and muttons; squid for triggers. ([Capt. Roger Bump](https://www.floridasportsman.com/editorial/forecasts-northeast/402043) A)
 - Tip, Apr. SE: South Florida yellowtail in 50-70 ft with muttons and mangroves mixed in. ([Riseupfromtherubble, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/south-florida-fishing-guide/69832826/) B)
 - Tip, Oct. KEYS: Fall: shallow Hawk Channel patch reefs in 15-35 ft. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) C)
+- Tip, May-Sep. KEYS: Warm months: mutton mostly past 150 ft. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
 
 ### Water temperature
 
@@ -33,7 +34,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Where it is by month and area
 
 - May-Jul. SE, KEYS: Spawning on outer reef points, about 33-98 ft, 2-5 days after the full moon. The main sites are closed, so check first. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
-- Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C)
+- Nov-Mar. KEYS: A captain finds them inside 150 ft as the water cools. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) B)
 - Aug-Sep. NE: A captain lists late summer for them. ([Capt. Jimmy Laidler](https://www.floridasportfishing.com/offshore/guide-spotlight-capt-jimmy-laidler-of-the-legend-fishing-adventures/article_720fa694-93a1-11ee-ad2d-73b39dcca3d2.html) B)
 - May-Nov. SE: Deeper reef first: survey divers saw one of 16 in or more on 22% of dives past 80 ft and 1% inside 20 ft. ([Diver counts 2014-2024](https://www.ncei.noaa.gov/archive/accession/NCRMP-Fish-Florida) A)
 - Tip, Nov-Jan. KEYS: Hawk Channel mounds and 20-25 ft ledges. ([Capt. Joel Brandenburg](https://keysweekly.com/42/captain-joels-fishin-holes-not-so-secret-spots-for-fall-hauls/) C)
@@ -60,21 +61,30 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Reef edges, sand beside reef, and points on the outer reef. ([GCOOS](https://geo.gcoos.org/restore/species_profiles/Mutton%20Snapper/) B)
+- SE, KEYS: The sand around a wreck. A captain fishes well down-current of it, often 300 yards or more, and loses fewer fish to sharks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ## How to catch it
 
 ### Rigs and tackle
 
-- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick. Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Rigs: Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun). Rods: Medium bottom conventional, Medium-heavy spinning. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Tip, SE: 150 g up to 450 g; slim jigs in current, wide ones when it's slack. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip, KEYS, SW: Drift rig: sliding swivel with a 20-30 lb weak link to the lead. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=zvlh2xQXmPg) C)
 
 ### Bait and lures
 
-- Bait: Live or cut ballyhoo, pilchards, Squid. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- Bait: Live or cut ballyhoo, pilchards, Squid, Fresh goggle-eye cut on a slant, or a kingfish strip folded skin to skin. ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Tip, SE, KEYS: Mutton baits: live pinfish in the Keys, goggle-eye up the coast, all fresh. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### How to fish it
 
 - KEYS: A long leader between the sinker and the hook. Anchor up-current, about 50 ft off the reef. ([Capt. Joel Brandenburg](https://keysweekly.com/?p=84856) C; [Boat Daddy](https://www.youtube.com/watch?v=4ZOQQRbckSA) C)
-- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C)
+- SE, KEYS: Drift, with 50-60 ft of 40 lb fluorocarbon and a 7/0 circle hook. A captain keeps the lead a few turns off the bottom. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C; [Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- KEYS: Too rough outside? Anchor and chum a patch reef in about 30 ft: a half-ounce jig with live pinfish or half a ballyhoo. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) B)
+- If it's slow: SE, KEYS: Marking fish near the bottom but no bites? Give them time. A captain finds they can turn on all at once. ([Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Tip: Bottom fish: stay low and go slow, using the reel, not the rod. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qDA-94qRBGA) C)
+- Tip, SE, KEYS: Work a 250 g slow-pitch jig while the bait rod soaks. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
+- Reef edge in the chum: 30 ft of 40 lb fluorocarbon on a fish-finder with an 8 oz egg sinker for deep fish. Spawning aggregations are protected (info only). ([Florida](https://www.floridasportsman.com/editorial/top-10-best-rigs-for-florida-fishing/400753) C; [Florida](https://www.youtube.com/watch?v=XS-MXCPw2Xs) C)
 
 ### Best light, tide and moon
 
@@ -180,7 +190,7 @@ Generated from `data/hotspot-rules.json` (v1.1) by `tools/build_species_docs.py`
 | Temperature breaks | weight 0.05, any side |
 | Spawning | Apr, May, Jun, Jul, Aug |
 | Trolling route | no (route hides for this fish) |
-| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick; sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
+| Trip prep tackle | Fish-finder (Carolina) rig, Long-leader three-way rig, Free-line in the chum slick, Long-leader mutton rig with a lead you unclip (Capt. Mike Genoun); sourced (`data/tackle.json`, see [TRIP-PREP.md](../TRIP-PREP.md)) |
 
 ### Where it's caught (fish list)
 

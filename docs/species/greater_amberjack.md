@@ -16,6 +16,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Depth
 
 - The app: best in 80-250 ft, found in 30-525 ft; NE best in 100-250 ft, found in 50-500 ft; ECF best in 100-250 ft, found in 50-500 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B; [MARMAP 2007](https://sedarweb.org/documents/s15rd02-a-tag-and-recapture-study-of-greater-amberjack-seriola-dumerili-from-the-southeastern-united-states) A)
+- Tip, SE: Amberjack: deep wrecks from 150 ft out to 400. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 - Tip, Sep. PAN: Grouper, AJ, almaco and beeliners from 280 to 550 ft off Destin. ([Sea Hoss, TigerDroppings Outdoor Board](https://www.tigerdroppings.com/rant/outdoor/crushed-em-on-a-72-hr-trip-out-of-destin/104313215/) C)
 
 ### Water temperature
@@ -59,6 +60,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Reefs, rock and wrecks, about 60-240 ft. ([NOAA](https://www.fisheries.noaa.gov/species/greater-amberjack) B)
 - Bait stacked over tall structure. Amberjack hunt it from above and drive it down. ([Auster 2013](https://reef.org/sites/default/files/auster_et_al_2013.pdf) A)
 - A captain's best bait is a live hardtail (blue runner). ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
+- SE: Marks above the wreck, close to bait. In a strong current they may sit behind it or ahead of it. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
 
 ## How to catch it
 
@@ -75,13 +77,16 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Aug-Sep. PAN: Live hardtails or blue runners first, a captain says. ([Capt. Mark Hotza](https://www.floridasportsman.com/editorial/forecasts-panhandle/402037) C)
 - Sep-Oct. ECF: Big bucktails or live bait in 250-300 ft. ([Capt. Chris Cameron](https://coastalanglermag.com/?p=236045) C)
 - May-Jun. SE: In spring, drift wrecks in 200 ft or more. Don't anchor. 60 lb braid, 100 lb leader, 9/0 circle hook. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
-- Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) C)
+- SE: Live blue runner, big pinfish or small bonito on 20-30 ft of leader, held at the depth where you mark them. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) C; [Florida](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- If it's slow: SE: If they are there they bite right away. No bite after two or three drifts over a wreck? Go to the next one. ([Florida](https://www.youtube.com/watch?v=SNeA6nAX19g) C)
+- Tip, SW: Shark chasing? Tighten drag and hurry. ([Fisher Family Adventures](https://www.youtube.com/watch?v=fBpj_48E4GQ) B)
 - Tip: Party boat bottom fishing: two-hook rig a few cranks off bottom, 60-200 ft. ([Capt. Mike Genoun](https://www.floridasportfishing.com/offshore/welcome-aboard/article_329bc1a5-f491-5a96-ac94-0fb63ce27492.html) C)
+- Tip, SE: Lock drag and hold on for the first 30 seconds. ([Capt. Mike Genoun](https://www.youtube.com/watch?v=qjil9X_Y3Y4) C)
 - Tall wrecks in about 120 ft: drop live bait or jig. Heavy tackle and a fighting belt; AJ dive for the wreck. Season and size are strict: check the rules block below. ([Florida](https://www.floridasportsman.com/editorial/amberjack-fishing-how-to/522067) C)
 
 ### Best light, tide and moon
 
-- **Gap:** no source graded C or better yet.
+- Mar-May. SE: March to May, a captain says, when they gather on deep wrecks to spawn. ([Capt. Jimbo Thomas](https://www.youtube.com/watch?v=SNeA6nAX19g) B)
 
 ### Bigger fish
 

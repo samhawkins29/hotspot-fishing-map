@@ -7,13 +7,13 @@ how other features should use it, and how it gets back-checked over time.
 Fishing aid only. Not for navigation. Tips are what experts have said in public, written in our own words. They are not
 rules. Size, bag and season limits come only from `data/fish-rules.json`.
 
-## What's in it (2026-12-21)
+## What's in it (2026-12-24)
 
 | | Count |
 |---|---|
-| Experts | 128 (every Florida city has at least four) |
-| Sources | 204, each with a link (72 YouTube videos) |
-| Tips | 1006 (359 pass the zero-trust grade) |
+| Experts | 134 (every Florida city has at least four) |
+| Sources | 235, each with a link (100 YouTube videos) |
+| Tips | 1170 (462 pass the zero-trust grade) |
 
 Main groups:
 
@@ -27,7 +27,7 @@ Main groups:
   tips found yet) and several Jacksonville wahoo and cobia anglers quoted in articles.
 - **Capt. Mike Genoun** (Marathon): Samuel's "Captain Mike", founder of Florida Sport Fishing magazine and host of
   Florida Sport Fishing TV and Capt. Mike's Rigging Station. Yellowtail chum and rigs, Ponce Inlet mangrove snapper,
-  party-boat basics. His filmed seminars (terminal tackle, wahoo, kite fishing, dolphin, deep dropping, wreck and reef fishing) are now in from their transcripts (110 tips).
+  party-boat basics. His filmed seminars (terminal tackle, wahoo, kite fishing, dolphin, deep dropping, wreck and reef fishing, mutton, snook, grouper, slow-pitch jigging) are in from their transcripts.
 - **Seminar speakers statewide**: George Poveromo, Harry Vernon III, Jimbo Thomas, Capt. Mike Anderson (Tampa,
   Reel Animals), John Lloyd (Ponce Inlet).
 - **Magazine captains statewide (added 2026-12-20)**: captains who write for or are profiled in Florida Sport Fishing
@@ -47,7 +47,12 @@ seminars, BlacktipH, Blair Wiggins, Hubbard's Marina, Keys party boats and regio
 timestamps. 541 are in the library (one had an unclear speaker), each source `type: youtube`, `read: full`, with the
 moment in the video in the tip's `timestamp`. They were cross-checked like every other tip; 130 pass the trust grade.
 Videos, numbers, rule conflicts and leads: [expert-tips-research/2026-12-21-youtube.md](expert-tips-research/2026-12-21-youtube.md).
-To add more videos: run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
+On Dec 24 Samuel sent nine more of Capt. Mike Genoun's seminars. They were read in the built-in browser of the Claude app on his PC
+("Show transcript" on the video page) and added by `tools/genoun_seminars_2026_12/`: 80 tips (46 pass), five rigs, and lines on the fish cards.
+The same day `tools/captain_videos_2026_12/` added 18 more Florida videos from Genoun and six other captains and hosts: 76 tips (27 pass) and 28 card and slow-bite
+lines ([notes](expert-tips-research/2026-12-24-youtube-more-captains.md)).
+Notes, disagreements and leads: [expert-tips-research/2026-12-24-youtube.md](expert-tips-research/2026-12-24-youtube.md).
+To add more videos: read them the same way in the desktop app's browser, run yt-dlp on Samuel's computer again (about 30 videos were rate-limited, mostly Big Bend and
 St. Augustine), or paste a transcript from the YouTube app ("Show transcript") into a chat with Claude.
 
 ## Trust grades and forum/club tips

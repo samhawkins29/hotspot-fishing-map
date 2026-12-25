@@ -4084,6 +4084,134 @@
    "kind": "agency",
    "read": "yes",
    "area": "elsewhere"
+  },
+  "fsftv_wahoo": {
+   "title": "Florida Sport Fishing TV: Hot new wahoo tactics seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=3CJIeIJvSdc",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_mutton": {
+   "title": "Florida Sport Fishing TV: Mutton snapper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=XS-MXCPw2Xs",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_snook": {
+   "title": "Florida Sport Fishing TV: South Florida snook seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=BnYmA-E5VIA",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_deep": {
+   "title": "Florida Sport Fishing TV: Fishing deep seminar, planers and downriggers (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=YIyyIRVAmGc",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_jig": {
+   "title": "Florida Sport Fishing TV: Slow pitch jigging seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=qDA-94qRBGA",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_grouper": {
+   "title": "Florida Sport Fishing TV: Grouper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=zvlh2xQXmPg",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. He is sponsored by some of the makers he names."
+  },
+  "fsftv_queen": {
+   "title": "Florida Sport Fishing TV: Queen snapper and snowy grouper seminar (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=-TtdYQ6OZpE",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24. The same talk as the Deep Drop Duo seminar on the CHAOS channel."
+  },
+  "fifr_amberjack": {
+   "title": "Florida Insider Fishing Report: Amberjack rigs (Capt. Jimbo Thomas, video)",
+   "url": "https://www.youtube.com/watch?v=SNeA6nAX19g",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_tripletail": {
+   "title": "Florida Insider Fishing Report: Tripletail (Dave Ferrell, video)",
+   "url": "https://www.youtube.com/watch?v=2CYsWeB9sYs",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_permit": {
+   "title": "Florida Insider Fishing Report: Permit (Capts. Ridge and Rick Murphy, video)",
+   "url": "https://www.youtube.com/watch?v=0Mt1_5ZqzX4",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_flounder": {
+   "title": "Florida Insider Fishing Report: Flounder (Dave Ferrell, video)",
+   "url": "https://www.youtube.com/watch?v=b-iSNsAAcNM",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_sheepshead": {
+   "title": "Florida Insider Fishing Report: Sheepshead rigs (Dave Ferrell, video)",
+   "url": "https://www.youtube.com/watch?v=AV3jpZfd6Qk",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_surf": {
+   "title": "Florida Insider Fishing Report: Surf fishing rigs (Dave Ferrell, video)",
+   "url": "https://www.youtube.com/watch?v=yHvU99wax74",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_tarpon": {
+   "title": "Florida Insider Fishing Report: Tarpon (Capt. Rick Murphy, video)",
+   "url": "https://www.youtube.com/watch?v=XOiFQ1Tznm4",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fifr_shark": {
+   "title": "Florida Insider Fishing Report: Shark school (Capt. Rick Murphy, video)",
+   "url": "https://www.youtube.com/watch?v=nR3HxnsczuA",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
+  },
+  "fsftv_mangrove": {
+   "title": "Florida Sport Fishing TV: Mangrove snapper rigging station (Capt. Mike Genoun, video)",
+   "url": "https://www.youtube.com/watch?v=kTJZMtLciPw",
+   "kind": "magazine",
+   "read": "yes",
+   "area": "florida",
+   "note": "Video: captions read in full Dec 24."
   }
  }
 }
