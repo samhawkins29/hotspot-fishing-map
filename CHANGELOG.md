@@ -18,6 +18,14 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
+### 7:49 AM — Fish boats catch closer in no longer score high far out ([#164](https://github.com/samhawkins29/hotspot-fishing-map/pull/164))
+
+- **What:** Hardhead and gafftopsail catfish, jack crevalle, pompano, ladyfish and five more are now **fair at best (59)** past state waters, in areas and months where boats out there rarely catch them. Hardhead catfish
+  went over 75 there before. The card gives the counts. Plan my trip also stops saying "too far out" for red drum, black drum, snook, seatrout, sheepshead and bluefish.
+- **Why:** Checking the "wrong water" lines (#159) turned up fish that still scored high where boats rarely catch them. Samuel (Dec 25, voice): "very specific on where the app will show those species at and where they actually live".
+- **Left alone:** red drum, black drum, snook, seatrout, sheepshead, bluefish and tarpon. The few boats that went for them far out did about as well as boats close in, so nothing proves they are not there.
+- **Tested:** picked on half of the years and checked on the other half, 55 of 58 fish and areas held up and none turned around.
+
 ### 7:38 AM — Top spots says "Finding spots…" while it works ([#162](https://github.com/samhawkins29/hotspot-fishing-map/pull/162))
 
 - **What:** Right after opening, or after switching fish, the list says "Finding spots…" until the scores, runs and spot names are all in, then appears once, finished. It used to say "Nothing scores 55+ in view" for a few seconds, and rows swapped between miles and names. Scores and ranking don't change. Tested in `dev/pick-check.mjs` on a slowed-down browser.

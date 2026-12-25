@@ -9,7 +9,7 @@
 
 import { compileModifiers, modMult, capExtras } from './modifiers.js';
 import { surveyTerm, surveyNear, blendSurvey } from './survey.js';
-import { TOP_SCORE, MAIN_SHARE, MINOR_SHARE, MINOR_MIN, PLACE_FACTORS, WIDE_MAX, OLD_DAYS, UNSEEN_MAX, OLD_MAX, UNPROVEN_MAX, weakestMax, sourceMax, catchMax, holdScore, holdFine } from './score-scale.js';
+import { TOP_SCORE, MAIN_SHARE, MINOR_SHARE, MINOR_MIN, PLACE_FACTORS, WIDE_MAX, OLD_DAYS, UNSEEN_MAX, OLD_MAX, UNPROVEN_MAX, RARE_MAX, weakestMax, sourceMax, catchMax, holdScore, holdFine } from './score-scale.js';
 
 export const GRID = Object.freeze({ north: 31.5, south: 23.5, west: -88.5, east: -78.5, step: 0.01, width: 1001, height: 801 });
 
@@ -147,7 +147,7 @@ export function compileRules(rules) {
     };
   });
   const ra = rules.region_assignment || {};
-  const salt = compileSalt(rules.salt, species), far = compileFar(rules.waters, regions, species);
+  const salt = compileSalt(rules.salt, species), far = compileFar(rules.waters, regions, species, rules.bestWater);
   const mods = compileModifiers(rules, regions, species); // written modifiers (js/modifiers.js), sets sp.mod
   // sub-areas override their parent region's tiers inside their bbox (e.g. Treasure Coast, Biscayne)
   const subareas = (rules.regional_species?.subareas || []).map((a) => ({
@@ -194,21 +194,36 @@ export function tooFresh(C, sp, lon, lat) {
 
 /** Water past the state line (data/fish-waters.json, given as rules.waters; optional). Unpacks the grid and sets
  *  sp.farOut[region] = 1 where boats out there don't catch the fish. How: docs/SCORING.md, "Bay and beach fish far offshore". */
-function compileFar(file, regions, species) {
+function compileFar(file, regions, species, best) {
   if (!file?.far) return null;
   const far = new Uint8Array(file.grid.width * file.grid.height);
   for (let k = 0, i = 0; k < file.far.length; i += file.far[k++]) if (k % 2) far.fill(1, i, i + file.far[k]);
   for (const sp of species) if (file.species[sp.id]) sp.farOut = Uint8Array.from(regions, (r) => (file.species[sp.id][r.id] ? 1 : 0));
+  // and sp.rareOut[region] = { near, off, not_in } where boats out there catch it far less often than closer in
+  for (const sp of species) {
+    const f = best?.species[sp.id], a = f?.areas && { ...f.areas, ...f.also };
+    if (a) sp.rareOut = regions.map((r) => (a[r.id]?.fair ? a[r.id] : null));
+  }
   return { ...file.grid, far };
+}
+
+/** Past state waters? */
+function pastLine(C, lon, lat) {
+  const g = C.far, x = Math.round((lon - g.west) / g.step), y = Math.round((g.north - lat) / g.step);
+  return x >= 0 && y >= 0 && x < g.width && y < g.height && g.far[y * g.width + x] === 1;
+}
+
+/** The catch counts that hold this fish's score down here, or null: water past the state line where boats rarely catch it.
+ *  How: docs/SCORING.md, "Fish boats catch closer in". */
+export function rareOut(C, sp, region, month, depth, lon, lat) {
+  const a = C.far && sp.rareOut?.[region];
+  return a && depth >= a.fair && !a.not_in?.includes(month) && pastLine(C, lon, lat) ? a : null;
 }
 
 /** True where this fish doesn't live, so it is never scored there: too fresh, or a bay or beach fish too far offshore. */
 export function wrongWater(C, sp, region, lon, lat) {
   if (tooFresh(C, sp, lon, lat)) return true;
-  const g = C.far;
-  if (!g || !sp.farOut?.[region]) return false;
-  const x = Math.round((lon - g.west) / g.step), y = Math.round((g.north - lat) / g.step);
-  return x >= 0 && y >= 0 && x < g.width && y < g.height && g.far[y * g.width + x] === 1;
+  return !!C.far && !!sp.farOut?.[region] && pastLine(C, lon, lat);
 }
 
 /** Region index for a point: first bbox in priority order, else the nearest bbox edge
@@ -672,6 +687,8 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   }
   for (const k of sp.minor) if (how[k] || S_[k] < MINOR_MIN) limit(OLD_MAX, 'minor', k);
   if (sp.wide) limit(WIDE_MAX, 'wide', '');
+  const rare = rareOut(C, sp, env.region, month, depth, env.lon, env.lat);
+  if (rare) limit(RARE_MAX, 'rare', '');
   if (sp.group === 'reef_bottom') {
     if (caught && caught.trust >= SURVEY_CONF_TRUST) limit(catchMax(caught.rate), 'catch', '');
     else limit(UNPROVEN_MAX, 'unproven', '');
@@ -697,7 +714,7 @@ export function evalCell(C, sp, env, month, structIdx, S, detail = false) {
   conf = Math.max(0, Math.min(sp.conf, conf));
   if (caught && caught.trust >= SURVEY_CONF_TRUST) conf = Math.max(conf, 1); // real catches nearby: at least medium
   if (!detail) return { score, conf, fine };
-  return { score, fine, conf, cap, capBy: capKey ? `${capKind}:${capKey}` : capKind, take, how, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
+  return { score, fine, conf, cap, capBy: capKey ? `${capKind}:${capKey}` : capKind, take, how, rare: capKind === 'rare' ? rare : null, season, seasonW, region: C.regions[env.region]?.id, badge: seasonBadge(season, peak), gateLethal, modK, extras, modNotes: mo.notes, coldStress: mo.cold, S: S_, sstC, depth, opt, inMask, structBest: so.best, structDist: so.d, dropped,
     ledgeK, ledgeDist: ledgeK > 0 ? env.dLB : NaN, ledgeDT: ledgeK > 0 ? env.dTLB : NaN,
     weedLift, weedDate: weedLift ? env.sargDate || '' : '',
     chlFrom, // YYYY-MM-DD of an older chlorophyll image used for a cloud gap here, '' = none
@@ -747,9 +764,14 @@ const WHY_MIN_S = 0.7;    // only give a factor as a reason when it is actually 
 const HOLD_MIN_COST = 0.03; // a factor must cut the score by 3%+ to be named as holding it back
 
 const FACTOR_NAME = { sst: 'water temperature', front: 'temperature break', chl: 'water color', depth: 'depth', struct: 'reef or wreck', slope: 'drop-off' };
+/** Why a fish is held down past the state line, for the card. n: { near: [boats that caught it, boats asked], off: [...] } */
+export const rareText = (n) => `most boats this far out don't catch them: ${n.off[0]} of about ${roundTen(n.off[1])} did, against ${n.near[0]} of about ${roundTen(n.near[1])} closer to shore. Few of those boats were after this fish`;
+const roundTen = (n) => (Math.round(n / 10) * 10).toLocaleString('en-US'); // how many boats is our count, not NOAA's
 /** What kept a good spot from scoring higher (js/score-scale.js), or null when the factors themselves say it. */
 function limitText(sp, r) {
-  if (!r.capBy || r.score < Math.floor(r.cap * r.take) - 1 || r.score < 60) return null; // the limit didn't decide this score
+  if (!r.capBy || r.score < Math.floor(r.cap * r.take) - 1) return null; // the limit didn't decide this score
+  if (r.rare) return rareText(r.rare);
+  if (r.score < 60) return null;
   const [kind, k] = r.capBy.split(':');
   if (kind === 'unseen') return `no satellite reading of the ${FACTOR_NAME[k]} here today, so it can't score as very good water`;
   if (kind === 'old') return `we have no fresh satellite reading of the ${FACTOR_NAME[k]} here`;

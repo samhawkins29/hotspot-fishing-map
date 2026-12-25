@@ -28,6 +28,8 @@ export const OLD_DAYS = 3;
 export const isOld = (date, now = Date.now()) => !(now - Date.parse(`${date}T23:59:59Z`) <= OLD_DAYS * 864e5);
 /** A reef nobody surveyed, a fish the surveys can't tell us about, or too few visits. On held-back catches these reefs did no better than the usual. */
 export const UNPROVEN_MAX = 84;
+/** Past state waters, a fish boats catch at least 5 times as often closer in: fair at best. */
+export const RARE_MAX = 59;
 
 // straight lines between points, set up once: these run for every fish on every square of the map
 const curve = (...pts) => {

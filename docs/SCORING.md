@@ -273,19 +273,38 @@ changes a score. Used by Plan my trip ([DAY-PLAN](DAY-PLAN.md)) and by Top spots
 the same line, and the reason is under See more. With nothing listed, Top spots looks at 36 points across the view. It never points to more of the same wrong water.
 
 1. **Boats on this side hardly catch it.** NOAA dock interviews 2015-2025, inside against past the state waters line (3 nm Atlantic, 9 nm Gulf and Keys). At least 300 boats on each side, 15 with
-   the fish, 5 times the rate, 2.5 times in both halves of the years. Silent in months when the poor side does at least 0.4 times as well, and where boats that **went for** the fish do 0.6 times as well there: gag inside
-   9 miles off the Big Bend looked poor only because trout boats fish there. Also silent when the depth points the other way.
+   the fish, 5 times the rate, 2.5 times in both halves of the years. Silent in months when the poor side does at least 0.4 times as well (a single month needs 30 boats on each side), and where boats that **went for** the fish do 0.6 times as well there: gag inside
+   9 miles off the Big Bend looked poor only because trout boats fish there. Few boats go for bay fish far out, so for those
+   all of Florida counts together and 5 boats are enough: that takes out red drum, black drum, snook, seatrout, sheepshead and bluefish. Also silent when the depth points the other way.
 2. **Lines written by hand**, each with its tips or data: wahoo and the ledge off northeast Florida, cobia past 600 ft.
 3. **Far outside its usual depths:** less than half, or more than twice, when the depth has a source graded about B or better. Not for fish that also live in bays, or sharks.
 
 - **People off one boat** are interviewed one after the other. We count interviews in a row with the same dock, day, water and hours as one boat, so the counts are "about".
 - **All of what is on screen must be wrong**, and no spot in it may score 75 or more, so the screen never says two things. `--clash` lists fish that do score that high where boats rarely catch them:
-  catfish, bluefish, jack crevalle and black drum past state waters are the biggest. Those scores haven't been changed.
+  catfish and jack crevalle past state waters are now held down (next section).
 - **Winter wahoo inside the ledge is not called wrong:** three captains put it at 100 to 130 ft, against one club newsletter for 200 to 500 ft.
-- **No message for 31 fish** (Spanish mackerel, gray snapper, permit, croaker and most sharks among them): too little known, or no clear side.
+- **No message for 37 fish** (red drum, seatrout, Spanish mackerel, gray snapper, permit, croaker and most sharks among them): too little known, or no clear side.
 - **Limits:** the interviews know two sides of a line, not a depth or a reef. The cut-offs are ours. Few winter boats stay close to shore off northeast Florida.
 
 Build: `python3 -I tools/fish_waters_2026_12/best_water.py FOLDER`. Check: `node dev/fish-water-check.mjs`.
+
+## Fish boats catch closer in
+
+Hardhead catfish, jack crevalle, pompano, gafftopsail catfish and ladyfish scored 60 to 85 past state waters, where boats rarely catch them. Now such a fish is **fair at best (59)** there (`rareOut` in
+`js/hotspot-engine.js`, a limit like the others in `js/score-scale.js`). No other water changes, and the card gives the counts. Weakfish, southern kingfish, gulf kingfish, sand seatrout and bonefish fall under the
+same rule but hardly scored there anyway.
+
+- **Which fish and areas:** those marked `fair` in `data/fish-best-water.json`: the rule of the section above, with the closer side better. Same silent months.
+- **Areas beside them (`also`):** when two or more areas pass, an area where the fish is caught at least 2.5 times as often closer in, and 1.5 times in both halves of the years, is held too. No "wrong water" line there.
+- **Left alone: red drum, black drum, snook, seatrout, sheepshead and bluefish.** The few boats that went for them far out did about as well as those close in (red drum 25 of 51 boats against 2,138 of 3,975, sheepshead
+  46 of 67 against 189 of 285, bluefish only 3 of 5 against 12 of 27). So the low counts say where people fish, not where the fish are. Tarpon is left alone for the same reason.
+- **Nets:** a fish in 5 of 100 NOAA trawl hauls past the line lives there, so it is left alone (Gulf flounder off the Panhandle). Off northeast Florida every haul was in under 40 ft, so weakfish, southern kingfish
+  and hardhead catfish are left alone in under 40 ft there and held past it. East-central Florida has no hauls, so it follows the northeast.
+- **Tested on years it hadn't seen:** picked on 2015-2020, 26 of 28 fish and areas were still at least 2.5 times better closer in during 2021-2025; the other way round 29 of 30. None turned around.
+- **Limits:** "boats rarely catch it" is not "it isn't there". Hardly any boats go for catfish or jack crevalle far out (4 for jacks, none caught one; none for catfish), so those can't be tested the way red drum was.
+  The state line is a legal line, so the score steps down there, and a thin month in one area (jack crevalle off the Panhandle in June and July) leaves a step beside its neighbor. 59 is our choice.
+
+Check: `node dev/fish-water-check.mjs --held` lists before and after.
 
 ## Every card explains itself
 
