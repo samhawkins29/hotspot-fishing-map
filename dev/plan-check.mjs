@@ -48,6 +48,22 @@ async function run(name, width, height, { full = false, sheets = false } = {}) {
   const first = await mine();
   ok(first.length > 0, `${name}: fish are picked for you (${first.join(', ')})`);
   await fits('step 1');
+  if (full) { // a run too short for a fish says so, and names fish that do fit
+    const said = () => page.$$eval('.tp-left[role=status]', (x) => x.map((e) => e.textContent.replace(/\s+/g, ' ')).join());
+    ok(!/isn't realistic/.test(await said()), `${name}: any distance, so nothing is called unrealistic`);
+    await page.selectOption('.tp-from', 'mayport'); await settled();
+    await page.selectOption('[data-dp-run]', '30'); await settled();
+    if (!(await mine()).includes('wahoo')) {
+      for (const id of (await mine()).slice(3)) await page.click(`.tp-mine [data-tp-fish="${id}"]`);
+      await page.evaluate(() => document.querySelector('#trip-sheet [data-tp-fish="wahoo"]').click());
+    }
+    await page.waitForFunction(() => /Wahoo (isn't realistic|is a long shot) within 30 nm|inside the ledge/.test(document.querySelector('.tp-left[role=status]')?.textContent), null, { timeout: 30000 }).catch(() => {});
+    ok(/Wahoo (isn't realistic|is a long shot) within 30 nm of Mayport|inside the ledge/.test(await said()), `${name}: wahoo with a 30 nm run from Mayport says it's too short (${(await said()).slice(0, 120)})`);
+    ok(await page.$$eval('.tp-left[role=status] [data-tp-fish]', (x) => x.length) > 0, `${name}: and offers fish that fit`);
+    await fits('step 1 with a short run');
+    await page.selectOption('[data-dp-run]', ''); await settled();
+    await page.click('[data-tp-pick]').catch(() => {}); await settled();
+  }
   await page.click('.dp-next button');
   await settled();
   ok((await page.$$('.dp-stop')).length > 0, `${name}: one tap more shows the day`);

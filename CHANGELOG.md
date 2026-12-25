@@ -13,10 +13,17 @@ Move each one into its date below, with the merge time, when it merges.
 
 ## 2026-12-25
 
-### 7:07 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
+### 7:12 AM — The map says when clouds are why the water temp is old ([#161](https://github.com/samhawkins29/hotspot-fishing-map/pull/161))
 
 - **What:** When clouds hide at least half the water, the label at the top reads, for example, "Water temp about 20 h old · clouds". Tap it and one line says why: the satellite looks every hour but can't read water temp through clouds, so cloudy spots keep an older temp until it clears. A tapped spot under cloud now says "cloudy, temp from 27 h ago" instead of "read 27 h ago", because some of those temps are NASA's daily cloud-free estimate, not a direct reading. On a phone the label stays short ("Temp ~20 h"); the line is one tap away. No data or scores changed.
 - **Why:** Samuel (Dec 25, voice) asked why the temperature map was so old and if it was clouds, and to tell people so. It was: at 5 AM NOAA's separate cloud map called only 5% of our water clear, and none of it off Jacksonville. Updates were running about hourly. The daily polar satellite files, missing from our source since Dec 16, were tried from NOAA's other server and would not have made this map noticeably fresher.
+
+### 7:06 AM — Plan my trip says when a run is too short for a fish ([#159](https://github.com/samhawkins29/hotspot-fishing-map/pull/159))
+
+- **What:** Step 1 has a new choice, **How far will you run?** It starts on any distance. Pick 10 miles from Mayport with wahoo and it says wahoo isn't realistic there, how far the nearest fair
+  water and the best water are, and which open fish do fit. The reason is under See more. The app also stops picking a fish for you in water where boats hardly catch it.
+- **Why:** Samuel (Dec 25, voice): "if they hit plan, hey, I want to fish for wahoo within 20 minutes of the beach, it's just not going to happen in Jacksonville. You've got to go out farther."
+- **Evidence:** NOAA dock interviews 2015-2025, NOAA longline observers, captains and sourced depths. 74 fish can get a line, 31 can't yet. No score changed.
 
 ### 7:10 AM — Depths follow NOAA's chart every week, and the position box warns of wrecks ([#158](https://github.com/samhawkins29/hotspot-fishing-map/pull/158))
 
@@ -53,6 +60,13 @@ Move each one into its date below, with the merge time, when it merges.
 
 - **What:** The sharp chart downloads only the pieces on screen first, and the rest quietly once the map is still. On a simulated slow phone with weak signal, Mayport is complete in 2.9 seconds instead of 8.9, Miami in 3.0 instead of 6.1. What you look at is still saved for offline. A cut-off or wrong answer is thrown away and asked for again, and a wrong file (seen on a test server only: a wifi login page) is not saved as chart when you look at a place. Nothing on the chart is left out: all 347,221 pieces come out exactly as they were.
 - **Why:** Samuel (Dec 24), about the NOAA picture chart on the phone: "Rendering is slow", and "Lasting fix". The big chart files had to arrive whole before anything showed, though a phone screen needs about a tenth of them. Not tried on a real phone yet.
+
+## 2026-12-25
+
+### 6:05 AM — Bay and beach fish no longer show far offshore ([#152](https://github.com/samhawkins29/hotspot-fishing-map/pull/152))
+
+- **What:** Southern flounder, croaker, black drum, sand seatrout, silver perch, spot, whiting, snook and bonefish get no hot spots past state waters (9 miles on the Gulf side, 3 on the Atlantic) in areas where boats out there don't catch them. Most of it was off southwest Florida. Nothing changes closer in, and no other fish changes. A new automatic check goes through every fish on every change and fails if one shows far offshore where boats and survey nets don't catch it.
+- **Why:** After cobia turned up in the St. Johns, Samuel asked where every fish really lives. The app knew which fish are bay fish, but the score never used it: croaker rated up to 82 far off southwest Florida, where 3 of 12,206 boats caught one. Details: [docs/SCORING.md](docs/SCORING.md#bay-and-beach-fish-far-offshore).
 
 ## 2026-12-24
 
