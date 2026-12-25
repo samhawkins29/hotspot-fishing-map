@@ -169,13 +169,13 @@ From `regional_species` in `data/hotspot-rules.json`. Common and occasional fish
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NE | 0.2 | 0.2 | 0.2 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.2 |
 | ECF | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 | 0.6 |
-| SE | 0.6 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.5 | 0.5 |
+| SE | 0.6 | 0.6 | 0.5 | 0.5 | 0.7 | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.5 | 0.5 |
 | KEYS | 0.8 | 0.8 | 0.8 | 0.8 | 0.8 | 0.6 | 0.6 | 0.7 | 0.8 | 0.8 | 0.5 | 0.5 |
 | SW | 0.7 | 0.7 | 0.7 | 0.7 | 0.7 | 0.4 | 0.4 | 0.4 | 0.4 | 0.7 | 0.7 | 0.7 |
 | BIGBEND | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 | 0.3 | 0.3 | 0.3 | 0.3 | 0.5 | 0.5 | 0.5 |
 | PAN | 0.3 | 0.3 | 0.3 | 0.4 | 0.4 | 0.6 | 0.7 | 0.7 | 0.8 | 0.8 | 0.8 | 0.5 |
 
-NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak May, Jun, Jul, Aug, Sep; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 7/12 months.
+NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak Jun, Jul, Aug; shown 12/12 months; KEYS: peak Jan, Feb, Mar, Apr, May, Sep, Oct; shown 12/12 months; SW: peak none; shown 8/12 months; BIGBEND: peak none; shown 8/12 months; PAN: peak Sep, Oct, Nov; shown 7/12 months.
 
 **How far each scored value is backed by a source (0 to 1, 0 = none):** sst 0.7, depth 0.4, structure 0.7, front 0.7, chlorophyll 0, slope 0.
 
@@ -186,7 +186,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak M
 - **chlorophyll:** Water color counts a little: edges between clear and green water often hold bait.
 - **depth:** Most often found in about 20-200 ft of water.
 - **structure:** Often feeds around sunken ships, artificial reef modules, concrete rubble and bridge spans and ledges, so nearby structure adds a little.
-- **season:** Year-round in south Florida; fall and early winter off the Panhandle; fall through spring on the west coast.
+- **season:** Year-round in south Florida, best June to August off SE Florida; fall and early winter off the Panhandle; fall through spring on the west coast.
 
 **Forage:**
 - all year: herrings and sardines, squid, crustaceans
@@ -208,6 +208,7 @@ NE: peak none; shown 8/12 months; ECF: peak none; shown 12/12 months; SE: peak M
 - 2026-12-18 [#17](https://github.com/samhawkins29/hotspot-fishing-map/pull/17): Trolled fish: the trolling route puts waypoints in this fish's core band (depth_ft opt_min-opt_max) and keeps legs at least halfway between min and opt_min.
 - 2026-12-18 [#18](https://github.com/samhawkins29/hotspot-fishing-map/pull/18): Science round (rules v1.1): weights {'sst': 0.35, 'front': 0.3, 'chl': 0.15, 'depth': 0.2, 'struct': 0.15} -> {'sst': 0.35, 'front': 0.2, 'chl': 0.25, 'depth': 0.1, 'struct': 0.1}; front floor 0.4
 - 2026-12-24 [#113](https://github.com/samhawkins29/hotspot-fishing-map/pull/113): Season: KEYS Jun 0.6, Jul 0.55, Aug 0.65, Nov 0.5, Dec 0.5; PAN Jun 0.6, Jul 0.65, Aug 0.65; SE Jan 0.55, Feb 0.55, Mar 0.6, Apr 0.65, Oct 0.55, Nov 0.5, Dec 0.5. Why: NOAA dockside interviews 2015-2025 show how often anglers caught them each month (docs/FISH-GUIDE.md).
+- 2026-12-25 [#131](https://github.com/samhawkins29/hotspot-fishing-map/pull/131): SE season: Mar 0.6 -> 0.5, Apr 0.65 -> 0.5, May 0.8 -> 0.65, Sep 0.8 -> 0.6. Why: captains' best months beat the app's in NOAA dockside interviews, in 2005-2014 and again in 2015-2025 (tools/captain_tests_2026_12/README.md).
 
 ## Where the data lives
 

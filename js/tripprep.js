@@ -83,11 +83,12 @@ function sourcesHTML(srcs) {
   return `<p class="tp-src">Sources: ${srcs.map((s) => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) + (s.grade ? ` <span class="tp-grade" title="Source grade, A best to F">${esc(s.grade)}</span>` : '')).join(' · ')}</p>`;
 }
 
+const won = (t) => (t.won ? ` (won the ${t.won.year} ${esc(t.won.event)})` : '');
 function tipsHTML(tips, printing) {
   if (!tips?.length) return '';
   const src = (t) => (t.source?.url ? ` <a class="tp-tip-src" href="${esc(t.source.url)}" target="_blank" rel="noopener">source</a>` : '');
-  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
-  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
+  if (printing) return `<p class="tp-inline"><b>What the captains say:</b> ${tips.slice(0, 2).map((t) => `${esc(t.who)}${won(t)}: ${esc(t.summary || t.claim)}`).join('; ')}</p>`;
+  return `<h4>What the captains say</h4><ul class="tp-list tp-tips">${tips.map((t) => `<li><b>${esc(t.who)}</b>${won(t)}<b>:</b> ${esc(t.claim || t.summary)}${t.quote ? ` <i>"${esc(t.quote)}"</i>` : ''}${t.grade ? ` <span class="tp-typ" title="${esc(t.label)}">grade ${esc(t.grade)}</span>` : ''}${src(t)}</li>`).join('')}</ul>
     <p class="tp-muted">Public advice in our own words, credited with a link. These captains have not reviewed or endorsed this app.</p>`;
 }
 
@@ -370,11 +371,14 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
         && !SIDE_FISH.has(r.id) && !SPECIAL_TRIP[r.id] && !['closed', 'check'].includes(keepOn(r.id, r, trip.date).state))).open;
       const of = (test, n) => rows.filter(test).slice(0, n).map((r) => r.id);
       const group = (g) => (r) => r.group === g;
-      trip.fish = { offshore: () => [...of((r) => hs.isTrolled(r.id) && r.group === 'offshore_pelagic', 1), ...of(group('reef_bottom'), 2)], reef: () => of(group('reef_bottom'), 3),
-        nearshore: () => of(group('coastal_pelagic'), 3), inshore: () => of(group('inshore'), 3) }[trip.kind]?.() || of(() => true, 3);
+      const big = trip.kind === 'offshore' ? of((r) => hs.isTrolled(r.id) && r.group === 'offshore_pelagic', 1) : [];
+      const from = { offshore: 'reef_bottom', reef: 'reef_bottom', nearshore: 'coastal_pelagic', inshore: 'inshore' }[trip.kind];
+      const fits = await planner.fitFish([...big, ...of(from ? group(from) : () => true, 5)], big.length > 0);
+      if (my !== pickSeq) return;
+      trip.fish = fits;
       trip.auto = true; trip.picked = key;
       if (trip.day) { trip.day.order = null; trip.day.mins = {}; }
-      pickNote = trip.fish.length ? 'We picked the best scores in reach this month that look open to keep on that day.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
+      pickNote = trip.fish.length ? 'We picked the best scores in reach this month that look open to keep on that day and fit in one trip.' : 'Nothing of this kind scores in reach and looks open to keep. Try another kind of trip.';
     } catch (e) { if (my !== pickSeq) return; console.warn('trip prep picks', e); pickNote = 'Could not check the fish just now. Tap a fish below, or try again in a moment.'; trip.auto = false; }
     picking = false; changedFish();
   }
@@ -553,5 +557,5 @@ export function initTripPrep({ map, hotspots, keepOn = () => ({ state: null, tex
     if (trip.auto && (trip.picked !== pickKey() || !trip.fish.length)) pickForMe(); else planner.compute();
   }
   function close() { sheet.hidden = true; }
-  return { open, close, toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, savedTrip: saved };
+  return { open, close, tapStop: (pt) => planner.tapStop(pt), toggle() { sheet.hidden ? open() : close(); }, get trip() { return { ...trip }; }, savedTrip: saved };
 }

@@ -58,7 +58,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Rigs and tackle
 
 - Rigs: Free-lined crab (permit), Flats jig (bonefish, permit). Rods: Medium-heavy spinning, Fly rod (optional). ([Florida](https://www.floridasportsman.com/editorial/permit-on-the-wrecks/397225) C; [Florida](https://www.floridasportsman.com/editorial/the-permit-zone/399533) C; [Florida](https://www.floridasportsman.com/editorial/spring-permit-fishing-tactics/523542) C)
-- Tip, KEYS: Permit: circle hook through the corner of the crab, 3/0 to 5/0. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
+- Tip, KEYS: Permit: circle hook through the corner of the crab, 3/0 to 5/0. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) B)
 
 ### Bait and lures
 
@@ -66,6 +66,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### How to fish it
 
+- Apr-May. SW: Wrecks off Naples: live crab on a 3/0-5/0 circle hook, 25 lb leader, 40-50 lb on big wrecks. ([Weston Bedell](https://www.tomrowlandpodcast.com/episodes/wes-weston-perry-bedell-3-generations-of-keys-charter-fishing-tom-rowland-podcas) B)
 - Jun-Jul, Sep. SW: Live crab on a 2/0 circle or 3/0 hook, on wrecks and reefs in 35-40 ft. ([Capt. Greg Stamper](https://www.floridasportsman.com/editorial/forecasts-southwest/402036) A)
 - Jun. KEYS: Live crab, a captain says. ([Capt. Jamie Connell](https://www.floridasportsman.com/editorial/keys-fishing-forecast/402041) B)
 - KEYS: On reefs to about 40 ft, let a live crab sink and feed it line. When the line speeds up, close the bail and wind. ([Capt. Ridge Murphy](https://www.youtube.com/watch?v=0Mt1_5ZqzX4) C)
@@ -146,7 +147,7 @@ Hand-kept: edit freely. Seeded from the science summary (project files `hotspots
 
 Hand-kept: forum and on-the-water notes, open questions.
 
-- None yet.
+- Captain check, 2026-12-25: Capt. Mike Genoun's March to May for Keys wrecks holds: 1.3% of boats past 3 miles caught one then, 0.2% the rest of the year (NOAA dockside interviews 2005-2014, only 54 catches). [tools/captain_tests_2026_12/README.md]
 
 <!-- live:start -->
 ## Live values in the app

@@ -4,8 +4,9 @@
     python3 -I tools/angler_survey_2026_12/apply_seasons.py             apply (safe to run again)
     python3 -I tools/angler_survey_2026_12/apply_seasons.py --check     exit 1 if a run would change anything
 
-Two sets: BY_HAND, the 18 fish and areas that were clearly off (Samuel asked for these) plus cobia, each looked at one by one, and
+Three sets: BY_HAND, the 18 fish and areas that were clearly off (Samuel asked for these) plus cobia, each looked at one by one, and
 season-changes.json, the smaller misses worked out by seasons.py. BY_HAND wins where both name a month.
+Last, on top of both: tools/captain_tests_2026_12/season-changes.json, the fish where captains beat the app (Samuel's pick, 2026-12-25).
 Adds "mrip" to the season sources of each fish changed. Run tools/grade_sources.py afterwards.
 """
 import json
@@ -14,6 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "..", "data")
+CAPTAINS = os.path.join(HERE, "..", "captain_tests_2026_12", "season-changes.json")
 SRC = "mrip"
 BY_HAND = {  # fish -> area -> month -> value
     "dolphinfish": {"SE": {9: 0.9, 10: 1.0, 11: 0.7}, "ECF": {7: 0.6, 8: 0.6, 10: 0.8, 11: 0.5}, "KEYS": {9: 0.7, 10: 0.5}},
@@ -38,6 +40,16 @@ TEXT = {  # the season line on the card, where the old one no longer fits
     "dolphinfish": "Run north through Florida in spring and early summer, peaking Apr-Jun off east-central and northeast Florida; good into October off southeast Florida; summer offshore in the Panhandle.",
     "cero": "A tropical reef mackerel found year-round in the Keys, slow June to September, and less often in SE Florida.",
     "cobia": "Winter off Cape Canaveral and in the Keys, a small spring peak off St. Lucie to Jupiter as fish run south and on into the Keys and up the Gulf coast, then summer on wrecks and reefs. Anglers catch few off southeast Florida at any time.",
+}
+
+CAPTAIN_TEXT = {
+    "tripletail": "Mainly spring through fall; off Cape Canaveral best November to January in the ocean, good again in March and slow May to September. Some stay through winter in the Keys and south Florida.",
+    "black_sea_bass": "Year-round; most common off NE Florida, where November to March is best.",
+    "gray_triggerfish": "On offshore hard bottom year-round; off NE Florida anglers do best September and October.",
+    "blackfin_tuna": "Year-round off SE Florida and the Keys: best August to October in the Keys, with bigger fish in May off SE Florida. Year-round at the Gulf Stream edge farther north, best spring to fall.",
+    "gag": "Present year-round, with females moving to the shelf edge to spawn in Feb-Mar and back to nearer reefs later. Off southwest Florida anglers find the most November to March, so check that the season is open before you keep one.",
+    "little_tunny": "Year-round in south Florida, best June to August off SE Florida; fall and early winter off the Panhandle; fall through spring on the west coast.",
+    "common_snook": "Year-round in south Florida; summer is the time for passes and inlets, winter for deep canals and creeks. Southwest Florida is best April to June and in September and October. Range is creeping north.",
 }
 
 
@@ -78,6 +90,17 @@ def main():
         backed = files["value-sources.json"]["fish"].setdefault(f, {}).setdefault("season", [])
         if SRC not in backed:
             backed.append(SRC)
+    for f, areas in load(CAPTAINS).items():
+        for r, x in areas.items():
+            if x["now"] == x["was"]:
+                continue
+            species[f]["season"][r] = x["now"]
+            species[f]["why"]["season"] = CAPTAIN_TEXT[f]
+            if species[f].get("season_basis") == "estimate":
+                species[f]["season_basis"] = "mixed"
+            backed = files["value-sources.json"]["fish"].setdefault(f, {}).setdefault("season", [])
+            if SRC not in backed:
+                backed.append(SRC)
     changed = [k for k, v in files.items() if json.dumps(v) != before[k]]
     print(sum(map(len, todo.values())), "fish and areas,", sum(len(m) for a in todo.values() for m in a.values()), "months. Files changed:", ", ".join(changed) or "none")
     if "--check" in sys.argv:
