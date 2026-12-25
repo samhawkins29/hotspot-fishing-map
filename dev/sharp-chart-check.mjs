@@ -23,6 +23,9 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) fails
   // US waters (IALA region B): CATLAM 1 green can, 2 red nun, 3 green over red can, 4 red over green nun
   const icon = JSON.stringify(by(all, 'encm-buoy').layout['icon-image']);
   ok(icon.includes('["get","CATLAM"],3]],"sc-can-GR"') && icon.includes('["get","CATLAM"],4]],"sc-nun-RG"'), 'marks where channels split: can with green on top, nun with red on top');
+  // NOAA's service cuts words off at 30 letters ("wreck showing any portion of h"), so the drawing may only trust the harmless ones
+  const haz = JSON.stringify(by(all, 'encm-danger').layout['icon-image']);
+  ok(haz.split('"sc-wreck"').length === 2 && /"non-dangerous wreck \(test\)"[^\]]*\]\]\],\["!".{0,120}"sc-wreck","?\[?/.test(haz) && !haz.includes('wreck showing'), 'a wreck is drawn as a danger unless NOAA says it is harmless and it stays under water');
   const ids = all.map((l) => l.id);
   ok(new Set(ids).size === ids.length && !unlisted(ids).length, 'every chart layer has its place in the drawing order');
   const o = sortStack([...STACK.flatMap(([, x]) => x), ...ids]), at = (id) => o.indexOf(id);
@@ -138,7 +141,7 @@ async function offline() {
   await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 });
   await page.evaluate((c) => window.hotspot.map.jumpTo(c), { ...MAYPORT, zoom: 11 });
   await drawn(page);
-  await page.click('#btn-plan'); await page.click('#tm-offline');
+  await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-offline');
   await page.click('[data-off-go-dl]');
   await page.waitForFunction(() => /^Saved/.test(document.querySelector('#offline-sheet [role=status]')?.textContent || ''), null, { timeout: 40000 });
   const area = await page.evaluate(async () => { const n = (await caches.keys()).filter((k) => k.startsWith('area-')); return (await (await caches.open(n[0])).keys()).map((r) => new URL(r.url).pathname.split('/').pop()); });

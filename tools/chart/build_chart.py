@@ -274,7 +274,7 @@ def pieces(out, cls, band, g, p, cover, starts):
         inside = rest.intersection(cover[b])
         last = TAKEOVER[b] - 1
         if out in ('haza', 'hazl') and not inside.is_empty:
-            last = max(last, hold_until(inside, b, starts) - 1)
+            last = max(last, next((z for z in (hold_until(inside, c, starts) for c in sorted(cover) if c >= b) if z), 0) - 1)
         if last >= start:
             res.append((inside, start, last, p))
         rest = rest.difference(cover[b])
@@ -300,20 +300,23 @@ def point_zooms(items, cover, within_m, starts=None):
     out, orphans = [], 0
     for band, g, p, mz in items:
         mz, last = max(TAKEOVER[band], mz), None
+        # the first detailed chart that has it takes over; if none does, the first one that covers the spot is believed
         for b in sorted(c for c in cover if c > band):
-            if cover[b].covers(g):
-                last, same = TAKEOVER[b] - 1, False
-                if b in trees:
-                    tree, v = trees[b]
-                    k = tree.nearest(g)
-                    o = v[int(k)]
-                    d = math.hypot((o[1].x - g.x) * math.cos(math.radians(g.y)), o[1].y - g.y) * 111320
-                    if d <= within_m:
-                        last, same = max(last, max(TAKEOVER[b], o[3]) - 1), True
-                    else:
-                        orphans += 1
-                if starts and not same:  # the detailed chart may call the same danger something else
-                    last = max(last, hold_until(g, b, starts) - 1)
+            if not cover[b].covers(g):
+                continue
+            shows = 0
+            if b in trees:
+                tree, v = trees[b]
+                o = v[int(tree.nearest(g))]
+                if math.hypot((o[1].x - g.x) * math.cos(math.radians(g.y)), o[1].y - g.y) * 111320 <= within_m:
+                    shows = max(TAKEOVER[b], o[3])
+            if starts and not shows:  # the detailed chart may call the same danger something else
+                shows = hold_until(g, b, starts)
+            if last is None:
+                last = TAKEOVER[b] - 1
+                orphans += not shows
+            if shows:
+                last = max(last, shows - 1)
                 break
         if last is None or last >= mz:
             out.append((g, mz, last, p))

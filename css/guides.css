@@ -54,7 +54,7 @@
   border-radius: var(--radius); background: var(--surface); color: var(--text);
 }
 .gd-muted { color: var(--text-2); font-size: .85rem; }
-.gd-src { font-size: .78rem; color: var(--text-2); margin: 4px 0 0; }
+.gd-src { font-size: .85rem; color: var(--text-2); margin: 4px 0 0; }
 .gd-src a { color: var(--link); }
 /* Rigs sheet (Tools > Rigs): each rig folds to its name and one line */
 .rg-kind { margin: 14px 0 6px; font-size: 1.05rem; }

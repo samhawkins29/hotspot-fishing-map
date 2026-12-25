@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "status": "research draft: paraphrased tips from public sources, not checked against catch data",
  "disclaimer": "Fishing aid only. Not for navigation. Tips are what named captains and anglers have said in public sources, paraphrased. They are expert opinions, not rules; size, bag and season limits come only from data/fish-rules.json.",
  "policy": {
@@ -375,15 +375,21 @@
   {
    "id": "don_dingman",
    "name": "Capt. Don Dingman",
-   "role": "offshore/inshore charter captain",
+   "role": "Jacksonville charter captain; host of Hook the Future TV",
    "home_port": "Mayport / lower St. Johns River, FL",
    "known_for": [
-    "red_drum"
+    "red_drum",
+    "king_mackerel"
    ],
    "region_ids": [
     "NE"
    ],
-   "links": [],
+   "links": [
+    {
+     "label": "channel",
+     "url": "https://www.youtube.com/@CaptDonDingman"
+    }
+   ],
    "identity_confidence": "high",
    "identity_note": "Featured in Salt Water Sportsman bull-redfish article.",
    "city": "jacksonville",
@@ -599,7 +605,7 @@
    ],
    "links": [],
    "identity_confidence": "medium",
-   "identity_note": "Quoted in FS high-speed wahoo article and FS NE forecasts.",
+   "identity_note": "Quoted in FS high-speed wahoo article and FS NE forecasts. Gave a wahoo seminar filmed by Reel Hazardous (2018). Sells lures.",
    "city": "jacksonville",
    "permission": {
     "status": "not_asked",
@@ -3345,6 +3351,189 @@
    "identity_confidence": "high",
    "identity_note": "The show's own video description names him as its Florida Keys region captain.",
    "city": "keys",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "chip_brundage",
+   "name": "Chip Brundage (The Sinker Guy)",
+   "role": "surf angler; makes and sells sinkers, floats and surf rigs",
+   "home_port": "Jacksonville Beach, FL",
+   "known_for": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=3dqhOgU1imw"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Introduced by name at the Jacksonville Offshore Sport Fishing Club surf talk, May 2026. Sells tackle.",
+   "city": "jacksonville",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "spencer_brogden",
+   "name": "Spencer Brogden (BrokenReel23)",
+   "role": "surf angler",
+   "home_port": "Jacksonville area, FL",
+   "known_for": [
+    "florida_pompano",
+    "spotted_seatrout"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=3dqhOgU1imw"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Introduced by name at the Jacksonville Offshore Sport Fishing Club surf talk, May 2026.",
+   "city": "jacksonville",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "justin_ritchey",
+   "name": "Justin Ritchey",
+   "role": "slow pitch jigging angler",
+   "home_port": "Orlando, FL (fishes out of Port Canaveral)",
+   "known_for": [
+    "gray_snapper"
+   ],
+   "region_ids": [
+    "ECF"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=HamiqfZ1RCc"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named in the club's own description of its slow pitch seminar, January 2026.",
+   "city": "space_coast",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "steve_crowder",
+   "name": "Steve Crowder",
+   "role": "Jacksonville angler, Morocco_madness on the Florida Sportsman forum",
+   "home_port": "Jacksonville, FL",
+   "known_for": [
+    "red_drum",
+    "southern_flounder"
+   ],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=-oG5CjbrFzo"
+    }
+   ],
+   "identity_confidence": "medium",
+   "identity_note": "Named as the local guide in Florida Sportsman's own description of the show.",
+   "city": "jacksonville",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "george_gozdz",
+   "name": "Capt. George Gozdz",
+   "role": "host of Reel Time Florida Sportsman",
+   "home_port": "Florida",
+   "known_for": [],
+   "region_ids": [
+    "NE"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=-oG5CjbrFzo"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Named as host in Florida Sportsman's description. Only his Jacksonville show is used here.",
+   "city": "statewide",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "randy_keys",
+   "name": "Capt. Randy Keys",
+   "role": "king mackerel tournament angler, past president of the Old Salt Fishing Foundation",
+   "home_port": "Tampa Bay area, FL",
+   "known_for": [
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=aWVyUbPWDNc"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Old Salt's description says both speakers have won its King of the Beach kingfish tournament.",
+   "city": "tampa_bay",
+   "permission": {
+    "status": "not_asked",
+    "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
+   },
+   "owner_review": null
+  },
+  {
+   "id": "jimmy_hasson",
+   "name": "Jimmy Hasson",
+   "role": "king mackerel tournament angler, past president of the Old Salt Fishing Foundation",
+   "home_port": "Tampa Bay area, FL",
+   "known_for": [
+    "king_mackerel"
+   ],
+   "region_ids": [
+    "SW"
+   ],
+   "links": [
+    {
+     "label": "video",
+     "url": "https://www.youtube.com/watch?v=aWVyUbPWDNc"
+    }
+   ],
+   "identity_confidence": "high",
+   "identity_note": "Old Salt's description says both speakers have won its King of the Beach kingfish tournament.",
+   "city": "tampa_bay",
    "permission": {
     "status": "not_asked",
     "note": "Credited by name from public sources only. No endorsement implied. Ask before using photos, video clips or long quotes."
@@ -6448,6 +6637,295 @@
    "date": "2025-05-27",
    "read": "full",
    "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. The show names its sponsors' tackle."
+  },
+  {
+   "id": "src_yt_3dqhOgU1imw",
+   "expert_ids": [
+    "chip_brundage",
+    "spencer_brogden"
+   ],
+   "type": "youtube",
+   "title": "Surf Fishing Tips To Catch More Fish",
+   "url": "https://www.youtube.com/watch?v=3dqhOgU1imw",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2026-05-08",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. Brundage sells sinkers, floats and surf rigs."
+  },
+  {
+   "id": "src_yt_HamiqfZ1RCc",
+   "expert_ids": [
+    "justin_ritchey"
+   ],
+   "type": "youtube",
+   "title": "Slow Pitch Jig Fishing 101: The Tips, Tricks, and Gear You Need For Success",
+   "url": "https://www.youtube.com/watch?v=HamiqfZ1RCc",
+   "publisher": "Jacksonville Offshore Sport Fishing Club",
+   "date": "2026-01-09",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He fishes out of Port Canaveral, not Jacksonville."
+  },
+  {
+   "id": "src_yt_A-ecT76kMeM",
+   "expert_ids": [
+    "jim_ross"
+   ],
+   "type": "youtube",
+   "title": "Catch More Fish! Captain Jim Ross Seminar | Orlando Boat Show 2026",
+   "url": "https://www.youtube.com/watch?v=A-ecT76kMeM",
+   "publisher": "52 City Walks",
+   "date": "2026-08-30",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video."
+  },
+  {
+   "id": "src_yt_dR1un5tunBs",
+   "expert_ids": [
+    "steve_grant"
+   ],
+   "type": "youtube",
+   "title": "Wahoo Seminar with Capt. Steve Grant",
+   "url": "https://www.youtube.com/watch?v=dR1un5tunBs",
+   "publisher": "Reel Hazardous",
+   "date": "2018-03-09",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He sells wahoo lures."
+  },
+  {
+   "id": "src_yt_I3p4Axgwesk",
+   "expert_ids": [
+    "don_dingman"
+   ],
+   "type": "youtube",
+   "title": "Kingfishing in Jacksonville: Hook The Future Summertime Kings",
+   "url": "https://www.youtube.com/watch?v=I3p4Axgwesk",
+   "publisher": "CaptDonDingman",
+   "date": "2025-07-14",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. Sponsored show."
+  },
+  {
+   "id": "src_yt_-oG5CjbrFzo",
+   "expert_ids": [
+    "steve_crowder",
+    "george_gozdz"
+   ],
+   "type": "youtube",
+   "title": "Reel Time Florida Sportsman - Jacksonville Redfish & Flounder",
+   "url": "https://www.youtube.com/watch?v=-oG5CjbrFzo",
+   "publisher": "Florida Sportsman",
+   "date": "2014-01-24",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. Sponsored show. Filmed in fall."
+  },
+  {
+   "id": "src_yt_aWVyUbPWDNc",
+   "expert_ids": [
+    "randy_keys",
+    "jimmy_hasson"
+   ],
+   "type": "youtube",
+   "title": "OG King Mackerel Fishing Seminar - Madeira Beach, Fl - October 19, 2023",
+   "url": "https://www.youtube.com/watch?v=aWVyUbPWDNc",
+   "publisher": "Old Salt Fishing",
+   "date": "2023-10-20",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video."
+  },
+  {
+   "id": "src_yt_QIi8yTqk_Yo",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Blackfin Tuna Fishing Seminar 2024 | Blackfin Brawl | Live seminar",
+   "url": "https://www.youtube.com/watch?v=QIi8yTqk_Yo",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2022-05-13",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt___COXZkLwuU",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Tilefish Time - Live Seminar May 2023",
+   "url": "https://www.youtube.com/watch?v=__COXZkLwuU",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2023-08-15",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle. States seasons. None were copied."
+  },
+  {
+   "id": "src_yt_n7sT5UiS19k",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Deep Drop Seminar - Florida Sport Fishing TV - Tilefish Feeding Frenzy",
+   "url": "https://www.youtube.com/watch?v=n7sT5UiS19k",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2018-01-15",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_gXe_1fNz4ZE",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Snapper Seminar - Florida Sport Fishing TV - Vermillion, Mutton, yellowtail Snapper Secrets",
+   "url": "https://www.youtube.com/watch?v=gXe_1fNz4ZE",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2019-03-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_mBxaKjYw_yc",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Vermilion Snapper Seminar - Florida Sport Fishing TV - Tips For Florida's Most Underrated Snapper",
+   "url": "https://www.youtube.com/watch?v=mBxaKjYw_yc",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2021-08-23",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_QWG7PzH52Tc",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Patch Reef Fishing FL Keys | Grouper Guaranteed FL Keys Tips",
+   "url": "https://www.youtube.com/watch?v=QWG7PzH52Tc",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2024-01-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_VH1PdUc-qgk",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Yellowtail Snapper | Live Seminar Series | Florida Keys Fishing Videos | Tackle & Techniques",
+   "url": "https://www.youtube.com/watch?v=VH1PdUc-qgk",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2024-11-30",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_WORnhYZ4ej0",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Super-Size Snapper...Here's What You're Missing | New Seminar | Capt.Mike's Rigging Station",
+   "url": "https://www.youtube.com/watch?v=WORnhYZ4ej0",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2025-02-26",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_R85vxlWIm80",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "King Mackerel Seminar - Florida Sport Fishing TV - Tackle, Baits, Rigs, Kite Fishing, Trolling",
+   "url": "https://www.youtube.com/watch?v=R85vxlWIm80",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2018-07-15",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_uXxEjsIHKSI",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Sailfish Seminar - Florida Sport Fishing TV - Kite Fishing, Tackle Selection, Baits",
+   "url": "https://www.youtube.com/watch?v=uXxEjsIHKSI",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2018-05-13",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_vVF9JHhtCR4",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Daytime Swordfish Seminar - Florida Sport Fishing TV - A-Z on Daytime Swording",
+   "url": "https://www.youtube.com/watch?v=vVF9JHhtCR4",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2017-11-14",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_rfKWug-38LE",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Barrelfish Exposed | New Seminar | Capt. Mike's Rigging Station",
+   "url": "https://www.youtube.com/watch?v=rfKWug-38LE",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2025-08-31",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle. Captions stop at 15:04; only that part was read."
+  },
+  {
+   "id": "src_yt_Qz0ErasEuqQ",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Pursuing Permit | New Seminar | Capt.Mike's Rigging Station | Florida Keys Fishing Videos",
+   "url": "https://www.youtube.com/watch?v=Qz0ErasEuqQ",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2025-04-15",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle. States a closed season. Not copied."
+  },
+  {
+   "id": "src_yt_FummKqprg1w",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Shark Fishing Seminar | Florida Keys | Florida Sport Fishing TV",
+   "url": "https://www.youtube.com/watch?v=FummKqprg1w",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2024-04-10",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
+  },
+  {
+   "id": "src_yt_0VlYi1rXeR4",
+   "expert_ids": [
+    "mike_genoun"
+   ],
+   "type": "youtube",
+   "title": "Pier/Bridge/Surf Seminar - Florida Sport Fishing TV - Tackle Tips, Rigging Techniques, Best Baits",
+   "url": "https://www.youtube.com/watch?v=0VlYi1rXeR4",
+   "publisher": "Florida Sport Fishing TV",
+   "date": "2018-06-24",
+   "read": "full",
+   "note": "Captions read in full on YouTube, Dec 24, 2026. Tips are paraphrased; each tip's timestamp points to the moment in the video. He names his sponsors' tackle."
   }
  ],
  "tips": [
@@ -18601,9 +19079,9 @@
    },
    "evidence": "reported",
    "review": {
-    "status": "agrees",
-    "note": "Auto back-check vs data/hotspot-rules.json: tripletail months fit app season in ECF.",
-    "last_checked": "2026-12-20"
+    "status": "differs",
+    "note": "He calls December to February prime. The app rates tripletail low off Canaveral in winter, from what anglers there reported to NOAA's dockside survey.",
+    "last_checked": "2026-12-25"
    }
   },
   {
@@ -18959,8 +19437,8 @@
    "evidence": "reported",
    "review": {
     "status": "new_info",
-    "note": "Gear or technique detail the scoring rules do not cover; for trip prep. Not independently verified. Season/depth check: tripletail months fit app season in ECF.",
-    "last_checked": "2026-12-20"
+    "note": "Wind shelter and manners, not a claim about the bite. The app now rates tripletail low here in winter.",
+    "last_checked": "2026-12-25"
    }
   },
   {
@@ -54398,6 +54876,3716 @@
     "science_support": [],
     "supported_by": [
      "greg_stamper_trout_corks_cooling"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_scout_at_low_tide",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Walk the beach at low tide and pick your spot before you fish",
+   "claim": "At low tide look for sloughs, cuts and run-outs, where the outgoing water leaves a fan of cloudy sand. Come back and fish those, not a random stretch.",
+   "quote": null,
+   "timestamp": "6:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_two_minute_ghost_shrimp",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Fresh ghost shrimp and no bite in two minutes: nobody is home",
+   "claim": "Fresh ghost shrimp gets eaten fast. If it sits two minutes untouched, there are no fish there and it is time to cast somewhere else.",
+   "quote": null,
+   "timestamp": "22:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "fresh ghost shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "chip_brundage_yt_surf_move_30_to_50_yards",
+   "expert_id": "chip_brundage",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "No bites? Move 30 to 50 yards and try each side of the run-out",
+   "claim": "The fish may be a short walk away. Move 30 to 50 yards at a time and try both sides of a run-out before you give up on the beach.",
+   "quote": null,
+   "timestamp": "14:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "chip_brundage_yt_surf_crab_knuckle_bigger_fish",
+   "expert_id": "chip_brundage",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "red_drum",
+    "black_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Bigger pompano, reds and drum: a blue crab knuckle",
+   "claim": "Halve a blue crab, take the legs off and run the hook through the hard side. He gets bigger pompano, redfish and black drum on it than on sand fleas. He finds fish with ghost shrimp first, then throws crab.",
+   "quote": null,
+   "timestamp": "10:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "blue crab knuckle",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Barnes and Cockerham use crab for drum too. The bigger-pompano part rests on him alone.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "cockerham_black_drum_rig"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_sand_flea_hooking",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Sand fleas: point just showing, and small ones for small mouths",
+   "claim": "Press the egg flap down and bring the hook out so just the point shows. Pick smaller fleas for whiting and pompano, which have small mouths.",
+   "quote": null,
+   "timestamp": "4:06",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "sand flea",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_circle_hook_let_it_bend",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Circle hook and a sputnik sinker: leave the rod alone",
+   "claim": "Do not swing. The fish hooks itself against the sinker; wait until the rod stays bent, then wind.",
+   "quote": null,
+   "timestamp": "16:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "circle",
+    "weight": "sputnik sinker",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Dave Ferrell teaches the same for the surf.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dave_ferrell_yt_surf_tight_line_sputnik"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_cast_up_current",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Strong current along the beach: cast up-current",
+   "claim": "Casting up-current leaves less line for the water to push. 4 to 5 oz holds on most days, 6 near the river mouth.",
+   "quote": null,
+   "timestamp": "12:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "4-5 oz, 6 oz near the river",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_dropper_18_inches",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano",
+    "southern_kingfish"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Too many catfish and rays? Raise the bottom hook to 18 inches",
+   "claim": "With the lowest dropper about 18 inches above the sinker, he gets fewer catfish and rays.",
+   "quote": null,
+   "timestamp": "14:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_surf_trout_west_wind_mornings",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "spotted_seatrout"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7
+   ],
+   "category": "timing",
+   "summary": "June and July: trout from the beach on west-wind mornings",
+   "claim": "A west wind leaves the surf calm and clean. He puts a live shrimp under a slip float, 2 1/2 to 3 ft down on 12 lb leader, just behind the breakers. At dawn he throws a topwater near the rocks at Fernandina.",
+   "quote": null,
+   "timestamp": "24:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "12 lb, 2.5-3 ft",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live shrimp under a slip float",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Eggers fishes topwater at dawn too, but in the river. Nobody else here describes the beach.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "spencer_brogden_yt_pompano_jetty_rocks_inlet",
+   "expert_id": "spencer_brogden",
+   "source_ids": [
+    "src_yt_3dqhOgU1imw"
+   ],
+   "species": [
+    "florida_pompano"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "location",
+   "summary": "Spring pompano pass the inlets along the jetty rocks",
+   "claim": "They travel close to the rocks on both sides, not down the middle of the channel. From a boat use a pompano jig, or a float over the bars at high tide.",
+   "quote": null,
+   "timestamp": "36:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "pompano jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_crowder_yt_bull_reds_channel_edge_mayport",
+   "expert_id": "steve_crowder",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "location",
+   "summary": "Fall bull reds: the edge of the river channel inside Mayport, 30-50 ft",
+   "claim": "The big fish work along the ledge of the ship channel in the lower St. Johns in 30 to 50 feet, best around 40. Find them on the sounder first.",
+   "quote": null,
+   "timestamp": "3:05",
+   "gear": null,
+   "depth_ft": {
+    "min": 30,
+    "max": 50,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Dingman and Starling put them on the same channel slopes. Deeper than the app's usual redfish depth, which is set for the smaller inshore fish.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dingman_bull_red_where",
+     "starling_bull_reds_river"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_crowder_yt_bull_reds_three_way_cut_bait",
+   "expert_id": "steve_crowder",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "rig",
+   "summary": "Bull reds: three-way rig, cut mullet or half a blue crab",
+   "claim": "80 lb braid, 60 lb fluorocarbon, a 7/0 circle hook and enough lead to hold bottom. Mix cut mullet steaks and halved blue crab in the spread, with the crab hooked through a leg joint.",
+   "quote": null,
+   "timestamp": "3:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "80 lb braid",
+    "leader": "60 lb fluorocarbon",
+    "hook": "7/0 circle",
+    "weight": null,
+    "lure_or_bait": "cut mullet, half blue crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Same rig and bait as Dingman and Starling.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dingman_bull_red_rig",
+     "starling_bull_reds_river"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_crowder_yt_bull_reds_as_tide_slacks",
+   "expert_id": "steve_crowder",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "red_drum"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "timing",
+   "summary": "Bull reds turn on as the tide slacks",
+   "claim": "The bite picks up when the hard current eases. Stay on the edge: you can't anchor in the ship channel.",
+   "quote": null,
+   "timestamp": "9:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Dingman says many inlet spots fire as the current slows.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "dingman_slack_current"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_crowder_yt_flounder_first_cold_front",
+   "expert_id": "steve_crowder",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "category": "timing",
+   "summary": "River flounder head for the inlet after the first fall cold front",
+   "claim": "They start up the St. Johns and move toward the inlet once it cools. The big ones leave for deep water in November and early December.",
+   "quote": null,
+   "timestamp": "12:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Ross and Cockerham describe the same fall move. Satellite tags show adults offshore in January.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/southern-flounder/flounder-symposium-assessing-migration-and-spawning-habitats-southern-flounder-south-atlantic-using/open",
+      "note": "White, Loeffler, Markwith, Collins, Scharf. Migration and spawning habitats of southern flounder in the South Atlantic (satellite tags 2020-22), NCDMF Southern Flounder Symposium 2024"
+     }
+    ],
+    "supported_by": [
+     "jim_ross_yt_flounder_move_shallow_in_fall_then_into",
+     "cockerham_fall_flounder"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_crowder_yt_flounder_white_gulp_pilings",
+   "expert_id": "steve_crowder",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "River flounder: a white 4 in soft bait bounced between pilings",
+   "claim": "A 1/4 oz jighead worked slowly so it never leaves the bottom. If you can't feel bottom, you are not fishing for flounder.",
+   "quote": null,
+   "timestamp": "15:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4 oz jighead",
+    "lure_or_bait": "white 4 in soft bait",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Bump uses the same jig weight on Jacksonville docks.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "roger_bump_yt_flounder_quarter_ounce_jighead"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "george_gozdz_yt_flounder_jig_weight_by_depth",
+   "expert_id": "george_gozdz",
+   "source_ids": [
+    "src_yt_-oG5CjbrFzo"
+   ],
+   "species": [
+    "southern_flounder"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Flounder jigs: 1/8 oz in 1-2 ft, up to 3/8 oz in 4-10 ft",
+   "claim": "Pick the weight by depth and current. The bait has to drag along the bottom.",
+   "quote": null,
+   "timestamp": "18:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/8 to 3/8 oz",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_dingman_yt_summer_kings_pogy_double_hook",
+   "expert_id": "don_dingman",
+   "source_ids": [
+    "src_yt_I3p4Axgwesk"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "rig",
+   "summary": "Jacksonville summer kings: pogy with one hook in the nose, one in the back",
+   "claim": "Net pogies off the beach. The front hook goes through the nose only, so the bait can still open and close its mouth; the second goes in the back. Both are strong number 4 trebles.",
+   "quote": null,
+   "timestamp": "0:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": "two #4 4x trebles",
+    "weight": null,
+    "lure_or_bait": "live pogy",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Kosiba hooks them the same way, and Eggers and Starling fish pogies here in summer.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kyle_kosiba_kings_two_treble",
+     "eggers_kings_beach_pogy"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_dingman_yt_kings_spoon_behind_planer",
+   "expert_id": "don_dingman",
+   "source_ids": [
+    "src_yt_I3p4Axgwesk"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "technique",
+   "summary": "No live bait? Pull a number 4 drone spoon behind a planer",
+   "claim": "A planer takes the spoon down where the summer kings are.",
+   "quote": null,
+   "timestamp": "12:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "No. 4 drone spoon",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Rodriguez also likes drone spoons for kings.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "carlos_rodriguez_kings_spoons"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "don_dingman_yt_kings_ribbonfish_rigging",
+   "expert_id": "don_dingman",
+   "source_ids": [
+    "src_yt_I3p4Axgwesk"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "category": "bait",
+   "summary": "Ribbonfish: head down on a heavier jig, mouth shut",
+   "claim": "Pin the mouth closed on the jig so it doesn't spin, and space the hooks to the length of the bait.",
+   "quote": null,
+   "timestamp": "15:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "ribbonfish",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Tampa Bay tournament anglers rate ribbonfish poor there; it is a different coast.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_half_degree",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Wahoo: stop and fish a change of even half a degree",
+   "claim": "He fishes water from 68 to 85 degrees and treats half a degree as enough to work. In winter cold water inshore stacks them on the warm side.",
+   "quote": null,
+   "timestamp": "3:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lacovara works breaks as small as 2 degrees, and the club gives 68-80 degrees.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "lacovara_wahoo_temp_break",
+     "josfc_club_wahoo_ledge_depth_temp"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_troll_across_depths",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Troll across the depths, not north and south along one",
+   "claim": "Find where bottom structure meets a temperature or color edge, then zigzag across it. West wind smears the edge into a wide band.",
+   "quote": null,
+   "timestamp": "9:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_start_short_of_ledge",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Don't run past fish: start in about 120 ft and link spots out to the ledge",
+   "claim": "Start short of the ledge and connect wrecks and bottom from about 120 feet out to it.",
+   "quote": null,
+   "timestamp": "6:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Bump trolls just inside the ledge too.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "bump_wahoo_inside_ledge"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_700_1100_can_be_good",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Ledge quiet? 700 to 1,100 ft can hold wahoo too",
+   "claim": "Some of his good days came well past the ledge, in 700 to 1,100 feet.",
+   "quote": null,
+   "timestamp": "6:01",
+   "gear": null,
+   "depth_ft": {
+    "min": 700,
+    "max": 1100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Past the app's best wahoo depth (130-600 ft) but inside its range. Worth testing on longline catches.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_days_before_full_moon",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Best wahoo days: from 7 to 2 days before the full moon",
+   "claim": "He plans trips for the five days that end two days before the full moon.",
+   "quote": null,
+   "timestamp": "1:03:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Genoun likes the days around the full moon off southeast Florida. The app does not score wahoo by moon.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_hour_before_slack",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "The bite is best in the last hour before slack, through slack",
+   "claim": "Be on your best piece of bottom for that hour.",
+   "quote": null,
+   "timestamp": "57:11",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_keep_going_30_s",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "fight",
+   "summary": "Hooked up? Keep the boat going 30 seconds",
+   "claim": "Hold speed for 30 seconds to draw a second fish, then ease from 14 knots to 10, then to 6 to 8.",
+   "quote": null,
+   "timestamp": "24:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Genoun also leaves the throttle alone on a strike.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_on_a_strike_don_t_touch_the_throttle"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "steve_grant_yt_wahoo_ballyhoo_8_knots",
+   "expert_id": "steve_grant",
+   "source_ids": [
+    "src_yt_dR1un5tunBs"
+   ],
+   "species": [
+    "wahoo"
+   ],
+   "regions": [
+    "NE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "High speed not working? Ballyhoo at about 8 knots",
+   "claim": "High-speed lures run 10 to 20 knots, 14.5 his favorite. On a tough day he slows to 4.5 to 9.5 knots with ballyhoo, 8 best.",
+   "quote": null,
+   "timestamp": "45:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "ballyhoo",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Jacksonville club speaker gives the same two methods.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "nefma_scott_stanley_wahoo_slow_vs_fast"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_ritchey_yt_slow_pitch_gram_per_foot",
+   "expert_id": "justin_ritchey",
+   "source_ids": [
+    "src_yt_HamiqfZ1RCc"
+   ],
+   "species": [
+    "red_snapper",
+    "gag",
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Slow pitch: 1 gram per foot of water, 1.5 when it drifts faster than 2 knots",
+   "claim": "In 200 feet that is a 200 g jig, or 300 g in a fast drift. Slim jigs for fast current, short wide ones when it is slow.",
+   "quote": null,
+   "timestamp": "6:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "1-1.5 g of jig per foot of water",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Genoun matches jig shape to current the same way.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mike_genoun_yt_jig_weight_and_shape"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_ritchey_yt_slow_pitch_change_shape_first",
+   "expert_id": "justin_ritchey",
+   "source_ids": [
+    "src_yt_HamiqfZ1RCc"
+   ],
+   "species": [
+    "red_snapper",
+    "gag",
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Fish there but not biting the jig? Change its shape before its color",
+   "claim": "Most bites come on the fall or the pause. A different shape falls differently, which matters more than paint. If the hooks foul the line, you are working it too fast.",
+   "quote": null,
+   "timestamp": "4:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_ritchey_yt_slow_pitch_calm_or_choppy",
+   "expert_id": "justin_ritchey",
+   "source_ids": [
+    "src_yt_HamiqfZ1RCc"
+   ],
+   "species": [
+    "red_snapper",
+    "gag",
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Slow lifts on flat hot days, faster in choppy fall water",
+   "claim": "Cast up-current, make four or five lifts near the bottom, then drop again.",
+   "quote": null,
+   "timestamp": "18:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "justin_ritchey_yt_micro_jigs_70_100",
+   "expert_id": "justin_ritchey",
+   "source_ids": [
+    "src_yt_HamiqfZ1RCc"
+   ],
+   "species": [
+    "gray_snapper",
+    "lane_snapper",
+    "black_sea_bass"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Small jigs, 20-60 g, in 70-100 ft for mangrove and lane snapper and sea bass",
+   "claim": "Fish them on light spinning tackle.",
+   "quote": null,
+   "timestamp": "28:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "20-60 g jig",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 70,
+    "max": 100,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jim_ross_yt_mullet_run_after_first_front",
+   "expert_id": "jim_ross",
+   "source_ids": [
+    "src_yt_A-ecT76kMeM"
+   ],
+   "species": [
+    "tarpon",
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "timing",
+   "summary": "The mullet run starts around September 1, on a front or storm",
+   "claim": "The first drop in temperature or pressure sets it off. They turn south about September 5 to 10 and it lasts six to eight weeks.",
+   "quote": null,
+   "timestamp": "2:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Drogue and Jorgensen fish the fall mullet run too. FWC describes the fall migration.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "agency",
+      "url": "https://myfwc.com/wildlifehabitats/profiles/fish/saltwater/mullet/striped-mullet/",
+      "note": "FWC species profile: Striped mullet"
+     }
+    ],
+    "supported_by": [
+     "josh_jorgensen_tarpon_mullet_run"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jim_ross_yt_mullet_run_get_ahead",
+   "expert_id": "jim_ross",
+   "source_ids": [
+    "src_yt_A-ecT76kMeM"
+   ],
+   "species": [
+    "tarpon",
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "location",
+   "summary": "Find the diving birds, then set up south of them",
+   "claim": "Drive past the birds to the next beach access and walk back. The schools move south, so they come to you.",
+   "quote": null,
+   "timestamp": "12:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jim_ross_yt_mullet_run_jig_with_mullet",
+   "expert_id": "jim_ross",
+   "source_ids": [
+    "src_yt_A-ecT76kMeM"
+   ],
+   "species": [
+    "tarpon",
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "bait",
+   "summary": "Under the mullet: a bucktail with a finger mullet on it, on the bottom",
+   "claim": "Snook, reds and tarpon wait below the school for the easy ones.",
+   "quote": null,
+   "timestamp": "28:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "bucktail jig with a finger mullet",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jim_ross_yt_mullet_run_free_line",
+   "expert_id": "jim_ross",
+   "source_ids": [
+    "src_yt_A-ecT76kMeM"
+   ],
+   "species": [
+    "tarpon",
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [
+    9,
+    10
+   ],
+   "category": "rig",
+   "summary": "Free-line a live finger mullet: 4/0 to 6/0 circle, 50 lb leader",
+   "claim": "No weight, on 30 lb braid and a rod of 7 1/2 ft or more so you can reach fish that shy from the boat.",
+   "quote": null,
+   "timestamp": "18:01",
+   "gear": {
+    "rod": "7.5 ft or longer",
+    "reel": null,
+    "main_line": "30 lb braid",
+    "leader": "50 lb",
+    "hook": "4/0-6/0 circle",
+    "weight": null,
+    "lure_or_bait": "live finger mullet",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "jim_ross_yt_pier_fish_along_the_pilings",
+   "expert_id": "jim_ross",
+   "source_ids": [
+    "src_yt_A-ecT76kMeM"
+   ],
+   "species": [
+    "common_snook",
+    "red_drum"
+   ],
+   "regions": [
+    "ECF"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "On a pier, cast along it, not out",
+   "claim": "The fish sit under and right beside the pier. Work a light jighead or a live bait along the pilings.",
+   "quote": null,
+   "timestamp": "16:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Genoun says the same about southeast Florida piers.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_find_mackerel",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "category": "location",
+   "summary": "Tampa Bay kings: no bait, no kings",
+   "claim": "Look for schools of Spanish mackerel and bait; the big kings are on them. Muddy water along the beach means none. Don't leave fish to find fish.",
+   "quote": null,
+   "timestamp": "12:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one. Workman finds Jacksonville kings by bait and water color too.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "strike_zone_dave_workman_kings_finding_fish"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_slow_with_current",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "Troll with the current, as slowly as the boat will go",
+   "claim": "Baits should swim, not drag. Use trim tabs or a bucket over the side if you have to.",
+   "quote": null,
+   "timestamp": "15:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "hog_squad_fishing_yt_bump_troll_live_bait_around_1_5_mph",
+     "ray_markham_slow_troll_live"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_big_bait",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "category": "bait",
+   "summary": "Big kings want a bait a foot long or more",
+   "claim": "Ladyfish and big blue runners. A ladyfish lasts about an hour on top but half a day on a downrigger. Ribbonfish do poorly there.",
+   "quote": null,
+   "timestamp": "6:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live ladyfish or blue runner, 12 in or more",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "hog_squad_fishing_yt_blue_runners_or_ladyfish_are_top_king_ba"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_three_up_one_down",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "category": "technique",
+   "summary": "Three baits on top, one on a downrigger",
+   "claim": "Hook the deep one through the nose. Leave one bait out when you hook up; another king may be with it.",
+   "quote": null,
+   "timestamp": "30:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_light_drag",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "fight",
+   "summary": "Kings: 2 to 4 lb of drag, and follow the fish",
+   "claim": "The small trebles pull out under more. Keep steady pressure and chase it with the boat.",
+   "quote": null,
+   "timestamp": "21:06",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "2-4 lb drag"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "just_fishing_in_florida_yt_fight_kings_on_a_soft_drag"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "randy_keys_yt_tb_kings_stay_midday",
+   "expert_id": "randy_keys",
+   "source_ids": [
+    "src_yt_aWVyUbPWDNc"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SW"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Don't go in early: many winning kings came at 2 to 3 in the afternoon",
+   "claim": "Stay on the bait through the solunar major period, and keep swapping in fresh baits late in the day.",
+   "quote": null,
+   "timestamp": "51:03",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Randy Keys and Jimmy Hasson spoke together; the captions do not say which one. Evidence for solunar periods is weak (docs/TIDES.md).",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blackfin_may_june",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QIi8yTqk_Yo"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "timing",
+   "summary": "Biggest blackfin off Broward and Palm Beach: May and June",
+   "claim": "The run of bigger fish starts about the first of May.",
+   "quote": null,
+   "timestamp": "15:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lewis also fishes them in spring and early summer.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_lewis_blackfin_live_chum"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blackfin_low_light_edge",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QIi8yTqk_Yo"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Blackfin at first and last light: 100-180 ft, best 120-160",
+   "claim": "For the first two and last two hours of the day they come up on the edge, in clean blue water. If the blue water starts at 250 or 300 feet, go there.",
+   "quote": null,
+   "timestamp": "21:05",
+   "gear": null,
+   "depth_ft": {
+    "min": 100,
+    "max": 180,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Brandenburg finds them best at sunup and sundown in the Keys. Shallower than the app's best depth (150 ft and out).",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_december_blackfin_humps_floaters"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blackfin_predawn_chum",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QIi8yTqk_Yo"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "technique",
+   "summary": "Before dawn, anchor in 130 ft and throw live pilchards",
+   "claim": "He starts chumming about 5:30 with 300 or more baits. The bite may last only 30 to 45 minutes.",
+   "quote": null,
+   "timestamp": "18:03",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live pilchards",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lewis live-chums the same way.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "tim_lewis_blackfin_live_chum"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blackfin_midday_350_500",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QIi8yTqk_Yo"
+   ],
+   "species": [
+    "blackfin_tuna"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "10 to 4: jig the bottom 50 ft in 350-500 ft",
+   "claim": "Look for a fuzzy layer of squid just off the bottom. Use a long 250 g silver or glow jig, and only while the drift is about 1.2 knots or less.",
+   "quote": null,
+   "timestamp": "39:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "250 g long jig, silver or glow",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 350,
+    "max": 500,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Connell finds Keys blackfin deep on small squid.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_blackfin_deep_squid"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blueline_se_400_600",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Blueline tilefish off southeast Florida: 400-600 ft",
+   "claim": "On mud, within 10 feet of the bottom, on squid with a 20 oz sinker. An earlier talk of his narrows it to 400 to 450 feet from Miami to Palm Beach.",
+   "quote": null,
+   "timestamp": "24:01",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "20 oz",
+    "lure_or_bait": "squid",
+    "other": null
+   },
+   "depth_ft": {
+    "min": 400,
+    "max": 600,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's best depth (250-700 ft).",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_blueline_keys_600_800",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Blueline tilefish in the Keys: 600-800 ft, biggest at 750-800",
+   "claim": "They live deeper in the Keys than off Broward.",
+   "quote": null,
+   "timestamp": "1:12:06",
+   "gear": null,
+   "depth_ft": {
+    "min": 600,
+    "max": 800,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Deeper than the app's best (250-700 ft) and up to its limit of 774 ft. Brandenburg also catches them around 650 ft in the Keys. Worth testing.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_deep_drop_tilefish_queen"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_golden_flat_contours",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Golden tilefish: look where the depth lines are far apart",
+   "claim": "Wide gaps between depth lines mean flat mud. Off southeast Florida his best band is 825 to 860 feet. Stay on the flat: when the bottom drops away the bites stop, so run back and drift it again.",
+   "quote": null,
+   "timestamp": "30:07",
+   "gear": null,
+   "depth_ft": {
+    "min": 825,
+    "max": 860,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's best depth (490-950 ft). Papers describe burrows in soft mud.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [
+     {
+      "kind": "paper",
+      "url": "https://www.usgs.gov/publications/temporal-and-spatial-variation-habitat-characteristics-tilefish-lopholatilus",
+      "note": "Able, Grimes, Jones & Twichell 1993. Tilefish habitat off east-central Florida. Bull. Mar. Sci. (USGS record)"
+     }
+    ],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_golden_keys_800_1200",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Golden tilefish in the Keys: 800-1,200 ft",
+   "claim": "Deeper than off Broward and Palm Beach.",
+   "quote": null,
+   "timestamp": "1:12:06",
+   "gear": null,
+   "depth_ft": {
+    "min": 800,
+    "max": 1200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Runs deeper than the app's best (490-950 ft). Worth testing.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_tile_hop_the_rig",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish",
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "No bite in 3 to 5 minutes? Wind up 50 ft and drop again",
+   "claim": "Feed line as you drift so the rig sits still on the bottom. After a few minutes lift it 50 feet and let it down on new mud.",
+   "quote": null,
+   "timestamp": "1:00:07",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_tile_feed_then_wind",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Tilefish bite: feed line 10 to 30 seconds, then wind slowly",
+   "claim": "Don't jerk on the first tap. Give it line, then come tight with the reel.",
+   "quote": null,
+   "timestamp": "45:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_tile_daylight_only",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish",
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Tilefish stop at dark, and sunny days beat gray ones",
+   "claim": "He has never had a tilefish bite after dark.",
+   "quote": null,
+   "timestamp": "1:21:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Not yet checked against catch data. The test thread can check the hour of longline sets.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_golden_fresh_meat_big_bait",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt___COXZkLwuU"
+   ],
+   "species": [
+    "golden_tilefish"
+   ],
+   "regions": [
+    "SE",
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "bait",
+   "summary": "Goldens: squid plus a strip of fresh fish, and go big to skip small ones",
+   "claim": "Bonito, dolphin or a small butterflied rosefish. Leave off beads and glow.",
+   "quote": null,
+   "timestamp": "1:03:06",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "squid with a fresh fish strip",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_deep_drop_lead_by_current",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_n7sT5UiS19k"
+   ],
+   "species": [
+    "golden_tilefish",
+    "blueline_tilefish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "tackle",
+   "summary": "Deep-drop lead: 16-20 oz under 2 knots, 2 lb at 3 to 4 knots",
+   "claim": "For goldens past 1,000 feet he uses an 8 to 10 lb downrigger ball, which hangs up less.",
+   "quote": null,
+   "timestamp": "18:06",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "16-20 oz; 2 lb at 3-4 kn",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_squid_flat_line_dolphin",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_n7sT5UiS19k"
+   ],
+   "species": [
+    "dolphinfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Drifting for bottom fish past 300 ft? Put a whole squid on a flat line",
+   "claim": "He says it catches a dolphin on more than half of his deep-drop trips.",
+   "quote": null,
+   "timestamp": "54:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "whole squid",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_barrelfish_humps",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_rfKWug-38LE"
+   ],
+   "species": [],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Barrelfish in the Keys: tops of humps in 800-1,200 ft",
+   "claim": "Barrelfish (not in the app's list) school over the tops of deep humps and plateaus with broken bottom, best in 900 to 1,100 feet, from the bottom to 20 feet up. They are there all year.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "30 lb braid",
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": {
+    "min": 800,
+    "max": 1200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Species not in the app. Captions end at 15:04, so only the first part was read.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_vermilion_se_300_500",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_gXe_1fNz4ZE"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Bigger vermilion off Broward and Miami: 300-500 ft",
+   "claim": "Wrecks and rock piles. Inside 200 feet off Hillsboro they are mostly small, and they get bigger farther south.",
+   "quote": null,
+   "timestamp": "57:01",
+   "gear": null,
+   "depth_ft": {
+    "min": 300,
+    "max": 500,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Deeper than the app's best (90-250 ft) and past its limit of 450 ft. Survey traps off northeast Florida also found bigger ones deeper. Worth testing.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_vermilion_read_the_drift",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_gXe_1fNz4ZE"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Stop over the wreck 5 minutes and watch which way you drift",
+   "claim": "Then set up the drift. They may all sit on one corner, so try every side with two or three drifts each. Don't chum.",
+   "quote": null,
+   "timestamp": "21:04",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_vermilion_high_low_rig",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_gXe_1fNz4ZE"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Vermilion rig: two thin 2/0 circles 3 to 4 ft apart, narrow bait strips",
+   "claim": "Short 6 to 8 inch droppers on 50 to 60 lb fluorocarbon with 8 to 24 oz of lead. They have small mouths: use narrow strips of squid or fresh fish.",
+   "quote": null,
+   "timestamp": "36:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20-30 lb braid",
+    "leader": "50-60 lb fluorocarbon",
+    "hook": "2/0 thin circle",
+    "weight": "8-24 oz",
+    "lure_or_bait": "narrow squid or fish strips",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A Jacksonville crew uses tiny squid bits on a similar rig.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "sea_squatch_fishing_yt_chicken_rig_with_tiny_squid_bits_for_b_l"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_vermilion_keys_225_275",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_mBxaKjYw_yc"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Vermilion off Marathon: 80-350 ft, best 225-275",
+   "claim": "Low wrecks and reef. The bites are often on the down-current side.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": null,
+   "depth_ft": {
+    "min": 225,
+    "max": 275,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Overlaps the app's best depth (90-250 ft) and its limit is 450 ft.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_vermilion_lift_10_ft",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_mBxaKjYw_yc"
+   ],
+   "species": [
+    "vermilion_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Touch bottom, then wind up about 10 ft",
+   "claim": "He spreads five small hooks over 10 feet of leader so the squid strips cover the depth they feed at. Hold it there. Don't feed line.",
+   "quote": null,
+   "timestamp": "9:07",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "80-100 lb",
+    "hook": "2/0 circle",
+    "weight": null,
+    "lure_or_bait": "squid strips",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lanier also finds them up off the bottom.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "kevin_lanier_beeliners_scamp_squid"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_yelloweye_300_750",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_gXe_1fNz4ZE"
+   ],
+   "species": [
+    "silk_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Yelloweye (silk) snapper: ledges in 300-750 ft",
+   "claim": "Same drift as vermilion with a larger hook. Most of the snapper come on the upper hook.",
+   "quote": null,
+   "timestamp": "48:04",
+   "gear": null,
+   "depth_ft": {
+    "min": 300,
+    "max": 750,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Close to the app's best depth (300-650 ft).",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_se_mutton_yellowtail_night",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_gXe_1fNz4ZE"
+   ],
+   "species": [
+    "mutton_snapper",
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "timing",
+   "summary": "Off Broward, muttons and yellowtail bite better at night",
+   "claim": "He puts it down to boats and divers by day.",
+   "quote": null,
+   "timestamp": "6:05",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Tagged yellowtail at the Dry Tortugas were on the reef edge least at night; that is a quiet, distant reef.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_mutton_within_300_ft",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_WORnhYZ4ej0"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Big muttons: the sand around the wreck, not the wreck",
+   "claim": "In this talk he fishes within about 300 feet of a wreck but never on it. In an earlier one he went 300 yards or more to dodge sharks.",
+   "quote": null,
+   "timestamp": "0:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Brandenburg fishes the sand beside wrecks too.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_mutton_fish_the_sand"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_mutton_slow_or_power_drift",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_WORnhYZ4ej0"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Drift under 1 mph: 6-8 oz. Faster: back into the current to slow down",
+   "claim": "In a faster drift he turns the stern into the current and uses the engines to hold the boat back. Two baits only, so they stay untangled.",
+   "quote": null,
+   "timestamp": "6:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "40-50 lb",
+    "hook": null,
+    "weight": "6-8 oz sliding sinker",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_mutton_change_depth",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_WORnhYZ4ej0"
+   ],
+   "species": [
+    "mutton_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Not finding muttons? Change depth, not just the spot",
+   "claim": "If 225 feet is empty he tries 165.",
+   "quote": null,
+   "timestamp": "21:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_yellowtail_big_80_120",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_VH1PdUc-qgk"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Flag yellowtail: 80-120 ft, where you can't see the bottom",
+   "claim": "The shallow patches hold mostly small fish.",
+   "quote": null,
+   "timestamp": "21:07",
+   "gear": null,
+   "depth_ft": {
+    "min": 80,
+    "max": 120,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Inside the app's best Keys depth (20-120 ft). Diver counts also found bigger yellowtail deeper.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_yellowtail_sand_ball",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_VH1PdUc-qgk"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Picky or deep yellowtail: hide the bait in a ball of sand, oats and chum",
+   "claim": "Make it the size of a tennis ball with 10 to 15 feet of leader wrapped around it. It breaks open down where the big ones are.",
+   "quote": null,
+   "timestamp": "24:03",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb braid",
+    "leader": "30 lb fluorocarbon",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "bait inside a sand and chum ball",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Two Keys crews do the same.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "miss_islamorada_crew_yt_wrap_bait_in_a_chum_sand_ball",
+     "capt_matt_marathon_yt_oats_mixed_with_saltwater_raise_the_scho"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_yellowtail_wind_against_current",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_VH1PdUc-qgk"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Wind against the current? Move 2 or 3 miles",
+   "claim": "You want both going the same way so the chum runs straight behind the boat. A few miles along the reef it may.",
+   "quote": null,
+   "timestamp": "12:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_yellowtail_ledge_corners",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QWG7PzH52Tc"
+   ],
+   "species": [
+    "yellowtail_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Patch reef yellowtail: the corner where the ledge makes a sharp turn",
+   "claim": "The same corners produce over and over.",
+   "quote": null,
+   "timestamp": "27:06",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "12 lb mono",
+    "leader": "15 lb fluorocarbon",
+    "hook": null,
+    "weight": "1/32-1/8 oz jighead",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_patch_reefs_winter_30_40",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QWG7PzH52Tc"
+   ],
+   "species": [
+    "yellowtail_snapper",
+    "gray_snapper",
+    "mutton_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "category": "location",
+   "summary": "Keys patch reefs in 30-40 ft are best in winter",
+   "claim": "Summer is hardest, with little current. Slightly murky water helps.",
+   "quote": null,
+   "timestamp": "9:02",
+   "gear": null,
+   "depth_ft": {
+    "min": 30,
+    "max": 40,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Connell fishes the same patches from fall on.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jamie_connell_hawk_channel_patches"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_patch_reefs_move_after_45",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QWG7PzH52Tc"
+   ],
+   "species": [
+    "yellowtail_snapper",
+    "gray_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Chum 15 to 20 minutes, start with one line, move after 30 to 45",
+   "claim": "Get the chum in while you are still circling and anchoring. A 7 lb block lasts 30 to 60 minutes; bring two cases.",
+   "quote": null,
+   "timestamp": "45:02",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Capt. Matt and Connell chum first too.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "capt_matt_marathon_yt_chum_15_30_min_before_any_line_goes_in",
+     "jamie_connell_yellowtail_chum_first"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_patch_mangroves_may_june",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QWG7PzH52Tc"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [
+    5,
+    6
+   ],
+   "category": "timing",
+   "summary": "Patch reef mangroves: May and June near the full moon, before sunrise",
+   "claim": "It is over by 8:30 or 9 in the morning. In another video he puts the peak at the July and August moons.",
+   "quote": null,
+   "timestamp": "12:06",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "His own two talks give different months.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_patch_grouper_back_of_slick",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_QWG7PzH52Tc"
+   ],
+   "species": [
+    "mutton_snapper",
+    "black_grouper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Muttons and black grouper sit on the bottom at the back of the chum",
+   "claim": "He casts a 1 oz jig with a big pinfish or whole ballyhoo well behind the boat on 30 lb leader. Hit it hard and lift.",
+   "quote": null,
+   "timestamp": "1:00:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30 lb",
+    "hook": null,
+    "weight": "1 oz jig",
+    "lure_or_bait": "big pinfish or whole ballyhoo",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_smoker_where_se",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_R85vxlWIm80"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "depth",
+   "summary": "Smoker kings off southeast Florida: 80-180 ft, best 130-135",
+   "claim": "Green water with some current. Now and then the big ones come in to 30 to 50 feet after Spanish mackerel.",
+   "quote": null,
+   "timestamp": "1:00:02",
+   "gear": null,
+   "depth_ft": {
+    "min": 80,
+    "max": 180,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Overlaps the app's best depth (30-150 ft, 50-200 in winter).",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_smoker_leave_small_ones",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_R85vxlWIm80"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Catching lots of small kings? Leave them",
+   "claim": "The giants travel alone. Use only live bait, and big ones: blue runner, goggle-eye or speedo.",
+   "quote": null,
+   "timestamp": "9:03",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "large live bait",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Tampa Bay tournament anglers also use big live baits, but say not to leave fish.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_smoker_two_downriggers",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_R85vxlWIm80"
+   ],
+   "species": [
+    "king_mackerel"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Six lines, with two on downriggers at 40 and 60 ft",
+   "claim": "He says about 9 in 10 giants eat a deep bait. Troll as slowly as you can on one engine, and try both directions.",
+   "quote": null,
+   "timestamp": "33:02",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb mono",
+    "leader": "30-35 ft of 40 lb fluorocarbon, #5 wire",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": "5 lb of drag or less"
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "A northeast Florida crew runs the same two downriggers.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "reel_hazardous_yt_five_line_king_spread_with_two_downrigge"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sail_80_180_blue",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_uXxEjsIHKSI"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "category": "location",
+   "summary": "Sailfish: 80-180 ft of clean blue water with north current",
+   "claim": "Best from December to March or April. Leave dark green water. Early in the season look north toward Jupiter, in January and February look south. Free jumpers are a good sign.",
+   "quote": null,
+   "timestamp": "42:00",
+   "gear": null,
+   "depth_ft": {
+    "min": 80,
+    "max": 180,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Lamb starts on the same green-to-blue edge, and Thomas calls January to March the traditional season, with April and May as good.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "mark_lamb_sail_edge_search",
+     "jimbo_kite_season_bait"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sail_one_drift",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_uXxEjsIHKSI"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "One drift and no bites? Move. Bites? Do the same drift again",
+   "claim": "Keep a spinning rod ready for fish tailing on top.",
+   "quote": null,
+   "timestamp": "57:01",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "john_dudas_sail_pitch_rods"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sail_no_float_light_wind",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_uXxEjsIHKSI"
+   ],
+   "species": [
+    "sailfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Light wind: no float on the kite line",
+   "claim": "Let the bait swim just under the surface. 12 to 15 feet of 40 lb fluorocarbon and a 9/0 inline circle hook, bridled.",
+   "quote": null,
+   "timestamp": "24:04",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "12-15 ft of 40 lb fluorocarbon",
+    "hook": "9/0 inline circle",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Doll skips the float too, with smaller hooks.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "david_doll_sail_small_hooks_no_float"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sword_1600_2000",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_vVF9JHhtCR4"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Day swordfish off Miami: 1,600-2,000 ft on the east side of the drop",
+   "claim": "Fish the bumps and holes past the steep wall. Start south and drift north with the Stream. Bigger fish come in winter.",
+   "quote": null,
+   "timestamp": "9:01",
+   "gear": null,
+   "depth_ft": {
+    "min": 1600,
+    "max": 2000,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Boyle fishes about 1,750 ft and Stanczyk 1,400-1,800 ft.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "stanczyk_sword_where",
+     "boyle_sword_line_to_bottom"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sword_stop_the_spool",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_vVF9JHhtCR4"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "On the way down, stop the spool 5 seconds every 300 to 400 ft",
+   "claim": "It lets the bait swing clear of the lead so it doesn't tangle.",
+   "quote": null,
+   "timestamp": "42:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "150 ft of 250 lb wind-on",
+    "hook": null,
+    "weight": "10 lb",
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_sword_bite_drop_back",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_vVF9JHhtCR4"
+   ],
+   "species": [
+    "swordfish"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Sword bite: a small change in the rod tip. Drop back 50 ft, wait, wind 100",
+   "claim": "Keep the lead 50 to 200 feet off the bottom and change it every five minutes. Sudden slack means the fish is coming up: wind fast.",
+   "quote": null,
+   "timestamp": "1:00:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Boyle drops back 30-50 ft, and Stanczyk and Rigby watch the tip for a small tap.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "boyle_sword_stall_set",
+     "stanczyk_sword_rodtips"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_permit_wrecks_100_200",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_Qz0ErasEuqQ"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "location",
+   "summary": "Spring permit on Keys wrecks and reefs in 100-200 ft",
+   "claim": "They show from the end of March on the ocean side, on the same structures each year. Look from as high as you can. Let them go: they are there to spawn.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": null,
+   "depth_ft": {
+    "min": 100,
+    "max": 200,
+    "of": "bottom"
+   },
+   "evidence": "first_hand",
+   "review": {
+    "status": "differs",
+    "note": "Deeper than the app's best (up to 100 ft) and past its limit of 150 ft. FWC puts offshore spawning at 33-100 ft. Worth testing.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_permit_crab_on_jig",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_Qz0ErasEuqQ"
+   ],
+   "species": [
+    "permit"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "category": "rig",
+   "summary": "Wreck permit: a small live crab on a 3/4 oz jighead",
+   "claim": "Silver-dollar size, hooked through the corner of the shell, on 20 lb line. Start up-current and drift over in a grid. They may sit for two or three hours, then turn on.",
+   "quote": null,
+   "timestamp": "12:03",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": "20 lb braid",
+    "leader": "50 ft of 20 lb fluorocarbon",
+    "hook": null,
+    "weight": "1/2-1 oz jighead",
+    "lure_or_bait": "silver-dollar live crab",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "The Murphys also hook the crab in the corner and set up up-current.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "ridge_murphy_yt_permit_hook_size_to_the_crab",
+     "rick_murphy_yt_permit_chum_up_current"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_flats_sharks_wait",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_FummKqprg1w"
+   ],
+   "species": [
+    "blacktip_shark",
+    "bull_shark",
+    "lemon_shark"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Keys flats sharks: 3-5 ft beside a deep channel, and don't cast until you see one",
+   "claim": "Fish while the water moves, with fresh barracuda or jack in the water as chum. Nothing in 15 to 30 minutes? Move. He uses heavy mono, not wire, and a non-stainless circle hook.",
+   "quote": null,
+   "timestamp": "0:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "3-4 ft of 300 lb mono",
+    "hook": "9/0 non-stainless circle",
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Rick Murphy chums with barracuda on the flats too, but uses wire.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "rick_murphy_yt_shark_butterflied_barracuda"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_pier_first_third",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_0VlYi1rXeR4"
+   ],
+   "species": [
+    "florida_pompano",
+    "red_drum",
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "location",
+   "summary": "Piers: the first third for pompano, reds and snook; the end for kings",
+   "claim": "They feed in the troughs close to the sand and close to the pilings. Winter is best, and a bit rough beats flat calm.",
+   "quote": null,
+   "timestamp": "3:00",
+   "gear": null,
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Ross also fishes close along the pier.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "jim_ross_yt_pier_fish_along_the_pilings"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_surf_cuts_first_trough",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_0VlYi1rXeR4"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Beach snook: live bait walked along the first trough",
+   "claim": "Look for cuts where the waves break differently. Catch bait there on a sabiki, hook it through the nose on 30 to 40 lb leader and walk it along just off the sand.",
+   "quote": null,
+   "timestamp": "42:08",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": "30-40 lb",
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": null,
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "new_info",
+    "note": "Technique the scoring does not cover.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_bridge_live_mullet",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_0VlYi1rXeR4"
+   ],
+   "species": [
+    "common_snook"
+   ],
+   "regions": [
+    "SE"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "technique",
+   "summary": "Bridge snook at night: a live mullet on the side the current runs to",
+   "claim": "Drop it so it swims in the shadow line. Or cast a jig up-current and bring it back slightly faster than the water.",
+   "quote": null,
+   "timestamp": "57:00",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": null,
+    "lure_or_bait": "live mullet, or a flare hawk jig",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Others throw flare hawk jigs at bridges at night too.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "badfish_tv_yt_flarehawks_at_night_for_tarpon_snook"
+    ],
+    "contradicted_by": []
+   }
+  },
+  {
+   "id": "mike_genoun_yt_sem_keys_bridge_shrimp",
+   "expert_id": "mike_genoun",
+   "source_ids": [
+    "src_yt_0VlYi1rXeR4"
+   ],
+   "species": [
+    "gray_snapper"
+   ],
+   "regions": [
+    "KEYS"
+   ],
+   "where_note": null,
+   "months": [],
+   "category": "rig",
+   "summary": "Keys bridges: a live shrimp on a 1/4 to 1 oz jighead",
+   "claim": "Use just enough weight for the current, and chum.",
+   "quote": null,
+   "timestamp": "1:06:05",
+   "gear": {
+    "rod": null,
+    "reel": null,
+    "main_line": null,
+    "leader": null,
+    "hook": null,
+    "weight": "1/4-1 oz jighead",
+    "lure_or_bait": "live shrimp",
+    "other": null
+   },
+   "depth_ft": null,
+   "evidence": "first_hand",
+   "review": {
+    "status": "agrees",
+    "note": "Brandenburg teaches the same.",
+    "last_checked": "2026-12-25"
+   },
+   "verification": {
+    "science_support": [],
+    "supported_by": [
+     "joel_brandenburg_bridge_live_shrimp",
+     "joel_brandenburg_bridge_jig_weight_and_cast"
     ],
     "contradicted_by": []
    }

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { compileRules } from '../js/hotspot-engine.js';
-import { lookHTML, guideHTML, nowLines, withSlow } from '../js/fishguide.js';
+import { guideParts, nowLines, withSlow } from '../js/fishguide.js';
 
 const json = (f) => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const guide = json('fish-guide.json'), rules = json('hotspot-rules.json'), grades = json('source-grades.json'), reviews = json('source-reviews.json').sources;
@@ -29,15 +29,16 @@ withSlow(guide, json('slow-bite.json')); // the cards carry the slow-bite lines 
 // the card: every fish, region and month gives clean text, and says so where nothing is known
 const broken = [];
 for (const id of ids) for (const region of regions) for (let m = 1; m <= 12; m++) {
-  const h = lookHTML(guide, id, region, m) + guideHTML(guide, id, region, m);
+  const parts = guideParts(guide, id, region, m), h = parts.how + parts.where;
   if (/undefined|null|NaN/.test(h) || !h) broken.push(`${id} ${region} ${m}`);
-  // a card without the lines in view (cold stress, see-and-release fish) must carry every line in the fold
-  const all = guideHTML(guide, id, region, m, { leadShown: false }), plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  if (nowLines(guide, id, region, m).some((e) => !all.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
+  // the line in view is only a first sentence, so "See more" must carry every line in full
+  const plainText = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f = guide.fish[id], here = (l) => (l || []).filter((e) => (!e.regions || e.regions.includes(region)) && (!e.months || e.months.includes(m)));
+  if ([...nowLines(guide, id, region, m), ...['look', 'why', 'wants', 'temp', 'catch', 'slow', 'when', 'bigger', 'release'].flatMap((k) => here(f[k]))].some((e) => !h.includes(plainText(e.text)))) broken.push(`${id} ${region} ${m} loses a line`);
   if (!nowLines(guide, id, region, m).length && !/No good source found yet/.test(h)) broken.push(`${id} ${region} ${m} hides a gap`);
 }
 check('every card reads clean and shows its gaps', broken);
-check('the card says what to do when it is slow', /If it's slow:<\/strong> If nothing bites after 15 minutes/.test(guideHTML(guide, 'vermilion_snapper', 'NE', 12)) ? [] : ['vermilion snapper line missing']);
+check('the card says what to do when it is slow', /If it's slow:<\/strong> If nothing bites after 15 minutes/.test(guideParts(guide, 'vermilion_snapper', 'NE', 12).how) ? [] : ['vermilion snapper line missing']);
 
 // the score: an unsourced value counts less, never more, and no trust at all leaves the rules as they are
 const plain = compileRules(rules), rated = compileRules({ ...rules, trust: grades.trust });

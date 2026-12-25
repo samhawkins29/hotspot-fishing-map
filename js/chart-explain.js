@@ -219,7 +219,7 @@ export function describe(cls, p = {}) {
     if (name && p.CATOBS === 'fish haven') facts.push(`Name or code: ${p.OBJNAM}`);
     else if (p.OBJNAM) facts.push(`Name: ${p.OBJNAM}`);
   }
-  if (cls.startsWith('wrecks') && p.CATWRK) facts.push(cap(String(p.CATWRK).replace(' (test)', '')));
+  if (cls.startsWith('wrecks') && p.CATWRK) facts.push(String(p.CATWRK).startsWith('wreck showing any') ? 'Part of the wreck shows above water' : cap(String(p.CATWRK).replace(' (test)', ''))) // NOAA's data cuts the longer wording off;
   if (p.ft != null && ['obstrn_p', 'obstrn_a', 'wrecks_p', 'wrecks_a', 'uwtroc'].includes(cls)) facts.push(`Least depth over it: ${p.ft} ft`);
   if (p.WATLEV && ['obstrn_p', 'obstrn_a', 'obstrn_l', 'wrecks_p', 'wrecks_a', 'uwtroc', 'slcons_l', 'slcons_a', 'marcul_p'].includes(cls)) facts.push(cap(WATLEV[p.WATLEV] || ''));
   if (p.QUASOU && ['obstrn_p', 'obstrn_a', 'wrecks_p', 'uwtroc'].includes(cls) && QUASOU[p.QUASOU]) facts.push(cap(QUASOU[p.QUASOU]));

@@ -118,11 +118,13 @@ const MARK_ICON = ['case',
   C(['bcnspp', 'bcncar']), ['concat', 'sc-post-', MARK_COLOR],
   C(['daymar']), 'sc-post-W', C(['fogsig', 'rtpbcn', 'sistat']), 'sc-post-W',
   'sc-pile'];
+const AT_SURFACE = ['match', ['to-number', ['coalesce', ['get', 'WATLEV'], 3]], [1, 2, 4, 5], true, false];
 const HAZ_ICON = ['case',
   ['all', C(['obstrn_p', 'obstrn_a']), ['==', ['get', 'CATOBS'], 'fish haven']], 'sc-haven',
-  C(['wrecks_p', 'wrecks_a', 'hulkes_p']), ['case', has('CATWRK', ['dangerous wreck', 'wreck showing mast/masts', 'wreck showing any portion of hull or superstructure']), 'sc-wreck-danger',
-    ['has', 'CATWRK'], 'sc-wreck', 'sc-wreck-danger'],
-  C(['uwtroc']), ['match', ['to-number', ['coalesce', ['get', 'WATLEV'], 3]], [2, 4, 5], 'sc-rock-awash', 'sc-rock'],
+  // only what NOAA calls harmless, and never shows at the surface, gets the plain mark; any other or unknown wording is a danger
+  ['all', C(['wrecks_p', 'wrecks_a', 'hulkes_p']), has('CATWRK', ['non-dangerous wreck (test)', 'non-dangerous wreck', 'distributed remains of wreck']), ['!', AT_SURFACE]], 'sc-wreck',
+  C(['wrecks_p', 'wrecks_a', 'hulkes_p']), 'sc-wreck-danger',
+  C(['uwtroc']), ['case', AT_SURFACE, 'sc-rock-awash', 'sc-rock'],
   C(['pilpnt', 'pylons_p', 'fshfac_p', 'slcons_p']), 'sc-pile',
   C(['ofsplf_p']), 'sc-platform',
   C(['wattur_p', 'wattur_a', 'watfal_p']), 'sc-breakers',

@@ -6,19 +6,23 @@ GPX file carry that line.
 
 | Tool | Where | Works offline? |
 |---|---|---|
-| Today card | Plan > Today; also opens once a day on the first open (after the start screen) | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
+| Weather and tides (was "Today card") | Plan > Weather and tides; the first time you open the app each day, a one-line bar on the map gives the call and opens it | Yes, from the last forecast saved on the device, with its age ("Forecast from 6 h ago, no signal"). With nothing saved yet it says "This needs a signal; it doesn't work offline." |
 | My spots | **Me > My spots**, "Save spot" on any tap card, or type coordinates in Search | Yes (saved on the device) |
 | Go To | "Go to" on any tap card (hot spot, top spot, reef or wreck, your GPX waypoint), and on a shared route or spot | Yes (GPS and math) |
 | Man overboard | Tools > Man overboard (big red row; pin it to the bar from "+") | Yes |
 | Anchor alarm | Tools > Anchor alarm | Yes |
-| Share by link | "Share link" on tap cards and on the trolling route card | Making a link: yes (it is built on the device). Sending it needs a signal for the text or email app. Opening a link: yes once the app is installed and cached. |
+| Share by link | "Share" on tap cards and on the trolling route card | Making a link: yes (it is built on the device). Sending it needs a signal for the text or email app. Opening a link: yes once the app is installed and cached. |
 | First-run tips | After "I agree" on the very first run; Settings (gear) > Show tips again | Yes |
 
 Code: `js/onwater.js` (glue), `js/forecast.js` (forecast parsing and the call), `js/today.js`, `js/goto.js`,
 `js/mob.js` (man overboard + anchor), `js/share.js`, `js/tour.js`, `js/beep.js`, `css/onwater.css`.
 Checks: `node dev/onwater-check.mjs`.
 
-## Today card
+## Weather and tides (was "Today card")
+
+It used to open by itself over the map once a day. Now that is one line (`dailyBar()` in js/today.js): the call, the reason and where it is for. A tap
+opens the rest, ✕ puts it away until tomorrow. It is skipped the very first time, when the tips show, and when there is no forecast or buoy to go by.
+The card shows the call, warnings, the next three forecast periods, buoy, tide and water temp; later days, the full NWS text and the go numbers are under See more.
 
 - **The call**: "Go", "Think twice" or "Stay in" with the reason, from the first two forecast periods (today and
   tonight), active marine alerts and the nearest buoy right now (whichever is worst wins). It is labeled a rough
@@ -112,7 +116,7 @@ the screen sleeps or you switch apps, so keep the app open and the tablet plugge
 
 ## Share by link
 
-"Share link" on a tap card shares that one spot; on the trolling route card it shares the route's waypoints. The
+"Share" on a tap card shares that one spot; on the trolling route card it shares the route's waypoints. The
 points are packed into the link after `#` (1/100000 degree, about 1 m; names and a title as UTF-8), so there is no
 server and nothing is uploaded: the link holds only what you chose to share, never your GPS track. Android's share
 sheet opens when the browser has one (`navigator.share`); otherwise the link is copied ("Link copied"). The shared
@@ -130,7 +134,7 @@ while it is lit turns it off for now (even if GPS lit it); tapping it while off 
 
 ## First-run tips
 
-Three short cards after "I agree" on the very first run: the left rail, pick a fish, tap the map. Next / Skip; never
+Two short cards after "I agree" on the very first run: pick a fish, tap a spot. Next / Skip; never
 shown again (`hotspot.tour.v1` in local storage). Settings (gear) > **Show tips again** brings them back.
 
 ## Stored on the device

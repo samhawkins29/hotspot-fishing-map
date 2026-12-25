@@ -21,7 +21,7 @@ hooks: `topSpots.isOpen / setOpen(v)` and `route.isOpen / fold() / unfold()`.
 
 The ramp banner (after Best ramp > Show on map, or a tap on a fish in Fish to target now) and the Views undo bar sit at the bottom middle. Top spots and the route card are lifted above them when they share a column, and the ramp banner steps aside while a side sheet is open. On a phone or upright tablet, where the banner shares a column with Top spots, Top spots folds while the banner shows and opens again when you Clear it.
 
-The Today card that opens by itself once a day stays shut when something else is already open. While the Go To or man
+The weather line that shows once a day at the bottom of the map (`.td-bar`) steps aside while any sheet or the ramp banner is open. While the Go To or man
 overboard bar is up, every sheet and side panel starts below it (`--goto-b`, set in js/goto.js), so the X and the top
 rows stay in reach. Check: `node dev/cards-rigs-check.mjs`.
 
@@ -54,14 +54,38 @@ card that covered it closes. A card you folded or closed yourself stays that way
 The tap card is never taller than 60% of the screen; the rest scrolls inside it. If it would cover the spot you tapped
 (or the top spot you jumped to), the map slides up so the spot sits above the card. This is checked again when the card grows as the fish text loads in, and after rotating.
 
+## Essentials first, "See more" for the rest
+
+Samuel (Dec 24, 2026): keep it simple, show what matters, and put the rest behind **See more**. Nothing is deleted.
+Every card and sheet uses the same fold, `moreHTML()` in `js/more.js` (styles: `.more` in css/app.css).
+
+- **In view:** the title, up to three facts, about 40 words, and one main button.
+- **Never folded:** warnings, closed areas and seasons, open or closed now, how old the data is, "not for navigation".
+- **Under See more:** everything else, under short headings. One See more per card.
+- **Sizes:** box widths in `em`, so they grow with the text. Lines stop at 70 characters. No text under .85rem. Look at
+  1280x800, 800x1280, 393x852, 853x533 (tablet with text at 150%) and 262x568 (phone with text at 150%).
+
 ## Tap card contents
 
-The fish part of the tap card (offshore and inshore fish alike) leads with the score, "Why here" and "Holding it back". Warnings (cold stress, red tide,
-closed area, closed season when planning another month, permit notes such as the HMS permit for wahoo) stay in view. Everything else folds:
-**Season, food and how to fish** (nearest structure, season story, notes, forage, method, release, caveats, and what the
-confidence level means) and **Rules: size, bag, season**, whose title still shows *Open now*, *Closed now: release only* or *State and federal waters differ* (same checks as the block inside, `rulesStatus` in js/fishrules.js).
-The FWC/NOAA confirm line stays at the bottom of the card. Under clouds the water temp line says "cloudy here, last clear
-reading 29 h ago" so it doesn't look like it disagrees with the top label.
+Built by `showInfo` in js/app.js; the fish part by `js/fishcard.js`, the same for offshore and inshore fish.
+
+1. The place name or position, then depth, water temperature and bottom temperature. Under clouds the water
+   temperature says how old the last clear reading is.
+2. Warnings for the spot, such as the satellite map and the nearest buoy disagreeing on water temperature.
+3. Each picked fish: score, season, closed or "Read NOAA's terms first" (red), confidence, warnings, then one line each
+   for **Why here**, **Look for**, **How** (only when a sourced line is written for this area or month) and **Use** (rig
+   and bait, with a button to the drawing). **Rules: size, bag, season** is its own row and its title shows open or closed.
+4. **See more** under the fish: Why this spot, How to catch it, Season and where to look, What it eats.
+5. **More about this spot:** the reef or wreck, tide, buoys and how the depth was made. With no fish picked, the reef
+   part sits right on the card.
+6. Buttons that stay at the bottom while the card scrolls: **Go to**, **Save spot**, **Log catch**, **Share**.
+
+With several lines to choose from, one written for this area comes first, then one that names the month.
+
+## Top spots contents
+
+Name, run and score per spot; why number 1 beats the next one. Five spots, three on a phone. The other reasons, the color
+scale and what the stripes mean are under See more.
 
 ## Water temp legend
 
