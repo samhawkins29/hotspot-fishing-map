@@ -1,8 +1,8 @@
 // Best ramp (Plan > Best ramp): pick a fish, the app finds the best water for it in Florida right
 // now and the boat ramp to launch from. Works offline (ramp file and water distances are cached).
 //
-// initRamps({ map, hotspots, showFish(id), onFrom, goodFrom(inlet, month), beforeLayerId }) -> { open(), close(), toggle() }
-//   onFrom -> a different "Leaving from" was picked; goodFrom -> the best open fish from an inlet, for when the picked one is slow
+// initRamps({ map, hotspots, showFish(id), goodFrom(inlet, month), beforeLayerId }) -> { open(), close(), toggle() }
+//   goodFrom -> the best open fish from an inlet, for when the picked one is slow
 //   hotspots() -> hot spot controller (scoreOnly, species, seasonAt, speciesName, groupOf)
 //   showFish(id) -> turns the hot spot layer on for that fish (keeps the Layers panel in step)
 //   onClear()    -> Clear on the banner: puts back the fish that were showing before (app.js)
@@ -29,9 +29,10 @@ function loadMarks() { try { return new Set(JSON.parse(localStorage.getItem(WASH
 function saveMarks(s) { try { localStorage.setItem(WASH_KEY, JSON.stringify([...s])); } catch { /* storage blocked */ } }
 
 /** "about 52 nm east of Mayport" for a point. */
-export function placeName(pt) {
+/** "about 40 nm east of Mayport": from the nearest inlet, or from the one you name. */
+export function placeName(pt, from = null) {
   let best = null, bd = Infinity;
-  for (const it of INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
+  for (const it of from ? [from] : INLETS) { const d = distNM(pt.lat, pt.lon, it.lat, it.lon); if (d < bd) { bd = d; best = it; } }
   if (!best) return formatLatLon(pt.lat, pt.lon);
   const name = best.name.replace(/\s*\(.*\)$/, '');
   if (bd < 3) return `near ${name}`;
@@ -62,11 +63,15 @@ export function rampFacts(r) {
   return f;
 }
 
-export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, beforeLayerId }) {
+export function initRamps({ map, hotspots, showFish, onClear, goodFrom, beforeLayerId }) {
   let data = null, sea = null, loading = null;
   let marks = loadMarks();
   // Starts near the inlet you leave from. "All of Florida" lasts until the app closes: as a default it sent people across the state.
   let scope = 'near', from = null, instead = null; // instead: what is good from there when the picked fish is slow
+  const folds = new Set(); // ramp cards with "See more" open
+  const CHIPS = 12; // fish shown before "More fish"
+  let planFor = null; // what "Plan this trip" on the banner hands over
+  const planBtn = '<button type="button" class="vw-undo rp-plan">Plan this trip</button>';
   let fish = null, query = '', result = null, busy = false, err = '';
 
   const sheet = document.createElement('section');
@@ -131,7 +136,7 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
         : `<li class="rp-muted">💧 Washdown: not in public records.${r.fishClean ? ' Fish cleaning station listed.' : ''}</li>`;
     const down = (result?.bestReach ?? 0) - c.score;
     const sum = kind === 'best' ? '' : `${down <= 0 ? 'best water in reach' : down <= CLOSE ? `within ${CLOSE} points of the best in reach (${result.bestReach}), a close call` : `${down} points under the best in reach (${result.bestReach})`}`;
-    const beat = next ? whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q }) : '';
+    const beat = !next ? '' : next.far && !c.far && next.group === c.group ? `no long drive from ${shortInlet(from)}` : whyFirst({ ...c, q: c.ramp.q }, { ...next, q: next.ramp.q });
     const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
     const marked = marks.has(r.id);
     return `<div class="rp-card">
@@ -139,21 +144,26 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
         <span class="rp-where">${esc([r.city, r.county ? r.county + ' County' : ''].filter(Boolean).join(', '))}${r.water ? ' · ' + esc(r.water) : ''}</span></div></div>
       <ul class="rp-why">
         <li>🎣 ${esc(sp.name)} water <b>${c.score}/100</b>, ${esc(runTxt)}.</li>
-        <li>🚤 ${esc(facts.join(' · ') || 'FWC lists few details for this ramp')}</li>
-        ${wash}
+        ${c.far ? `<li class="rp-warn">🚗 A drive first: about ${Math.round(c.away * 1.15)} miles from ${esc(shortInlet(from))} in a straight line, longer by road.</li>` : ''}
         ${cautionAt(c) ? `<li class="rp-warn">⚠ ${esc(cautionAt(c))}</li>` : ''}
         ${r.keysBay && sp.group !== 'inshore' && data?.keys_bayside_text ? `<li class="rp-warn">⚠ ${esc(data.keys_bayside_text)}</li>` : ''}
         ${r.note2 ? `<li class="rp-warn">⚠ ${esc(r.note2)}</li>` : ''}
-        ${r.approx ? `<li class="rp-muted">The creek or canal from this ramp isn't on the charts; about ${r.approx} nm was added for it.</li>` : ''}
         ${r.statusNote ? `<li class="rp-muted">FWC note: ${esc(r.statusNote)}</li>` : ''}
       </ul>
       ${closed}
-      ${sum ? `<p class="rp-sum">Why it ranks here: ${esc(sum)}.${beat ? ` Ahead of the next one: ${esc(beat)}.` : ''}</p>` : ''}
       <div class="rp-btns">
         <button type="button" class="rp-btn rp-show" data-show="${kind}:${i}">Show on map</button>
         <a class="rp-btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
-        ${r.washdown === true ? '' : `<button type="button" class="rp-btn rp-wash" data-wash="${esc(r.id)}" aria-pressed="${marked}">${marked ? '✓ Has washdown' : 'It has a washdown'}</button>`}
       </div>
+      <details class="more" data-rp-fold="${esc(r.id)}"${folds.has(r.id) ? ' open' : ''}><summary>See more about this ramp</summary><div class="more-body">
+      <ul class="rp-why">
+        <li>🚤 ${esc(facts.join(' · ') || 'FWC lists few details for this ramp')}</li>
+        ${wash}
+        ${r.approx ? `<li class="rp-muted">The creek or canal from this ramp isn't on the charts; about ${r.approx} nm was added for it.</li>` : ''}
+      </ul>
+      ${sum ? `<p class="rp-sum">Why it ranks here: ${esc(sum)}.${beat ? ` Ahead of the next one: ${esc(beat)}.` : ''}</p>` : ''}
+        ${r.washdown === true ? '' : `<button type="button" class="rp-btn rp-wash" data-wash="${esc(r.id)}" aria-pressed="${marked}">${marked ? '✓ Has washdown' : 'It has a washdown'}</button>`}
+      </div></details>
     </div>`;
   }
 
@@ -191,7 +201,9 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
   }
 
   function render() {
-    const { now, rest } = fishList();
+    // best-season fish first; the rest wait under "More fish" (a search shows every match, and the picked fish stays in sight)
+    const all = fishList(), first = query ? all.now : all.now.filter((s, i) => i < CHIPS || s.id === fish);
+    const now = first, rest = [...all.now.filter((s) => !first.includes(s)), ...all.rest];
     const scroll = sheet.scrollTop;
     sheet.innerHTML = `
       <button type="button" class="close-btn" data-rp-close aria-label="Close">✕</button>
@@ -207,7 +219,7 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
       </select></label>` : ''}
       <input type="search" class="vw-name rp-search" placeholder="Search fish (cobia, grouper, tuna…)" value="${esc(query)}" aria-label="Search fish">
       <div class="rp-fishes">${now.map(chip).join('') || (query ? '' : '<span class="small muted">Loading fish…</span>')}</div>
-      ${rest.length ? `<details class="rp-more"${query ? ' open' : ''}><summary>${now.length ? 'Fish that are scarce this month' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
+      ${rest.length ? `<details class="more" data-rp-fold="fish"${query || folds.has('fish') ? ' open' : ''}><summary>${now.length ? 'More fish' : 'Fish'} (${rest.length})</summary><div class="rp-fishes">${rest.map(chip).join('')}</div></details>` : ''}
       <div class="rp-results" aria-live="polite">${resultsHTML()}</div>
       <help-note class="small muted rp-foot">Ramp details are from the FWC Florida Boat Ramp Inventory (FWC inspections). No free public ramp ratings allow reuse, so there are no star ratings. Washdown is listed for only a few ramps: tap "It has a washdown" for ones you know (saved on this device). Runs are rough distances by water.</help-note>
       <p class="small muted">Fishing aid only. Not for navigation. Check the FWC Fish Rules app for seasons and limits.</p>`;
@@ -269,7 +281,8 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
     const pts = [[r.lon, r.lat], ...(c.spot ? [[c.spot.lon, c.spot.lat]] : [])];
     const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
     map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 90, maxZoom: 12, duration: 800 });
-    banner.innerHTML = `<span>Launch at ${esc(r.name)}${c.spot ? `, ${Math.round(c.run)} nm to ${c.score}/100 water. Tap the ring for why.` : ''}</span><button type="button" class="vw-undo rp-clear">Clear</button>`;
+    banner.innerHTML = `<span>Launch at ${esc(r.name)}${c.spot ? `, ${Math.round(c.run)} nm to ${c.score}/100 water. Tap the ring for why.` : ''}</span>${planBtn}<button type="button" class="vw-undo rp-clear">Clear</button>`;
+    planFor = { fish: [fish], ramp: r.id };
     banner.hidden = false;
   }
   // Fish to target now (js/fishrank.js): the same markers and Clear banner, from an inlet instead of a ramp
@@ -287,10 +300,14 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
       { type: 'Feature', properties: { k: 'spot', label: `${name} ${score}/100` }, geometry: { type: 'Point', coordinates: at } },
     ] });
     map.fitBounds([[Math.min(from.lon, at[0]), Math.min(from.lat, at[1])], [Math.max(from.lon, at[0]), Math.max(from.lat, at[1])]], { padding: 90, maxZoom: 12, duration: 800 });
-    banner.innerHTML = `<span>${esc(name)}: ${score}/100 water, ${nm < 1 ? 'right by' : `${Math.round(nm)} nm from`} ${esc(port)}${reef?.name ? ` at ${esc(reef.name)}` : ''}. Tap the ring for why.</span><button type="button" class="vw-undo rp-clear">Clear</button>`;
+    banner.innerHTML = `<span>${esc(name)}: ${score}/100 water, ${nm < 1 ? 'right by' : `${Math.round(nm)} nm from`} ${esc(port)}${reef?.name ? ` at ${esc(reef.name)}` : ''}. Tap the ring for why.</span>${planBtn}<button type="button" class="vw-undo rp-clear">Clear</button>`;
+    planFor = { fish: [id] };
     banner.hidden = false;
   }
-  banner.addEventListener('click', (e) => { if (e.target.closest('.rp-clear')) clearMap(); });
+  banner.addEventListener('click', (e) => {
+    if (e.target.closest('.rp-clear')) clearMap();
+    if (e.target.closest('.rp-plan')) { banner.hidden = true; document.dispatchEvent(new CustomEvent('plantrip', { detail: planFor })); }
+  });
 
   sheet.addEventListener('click', (e) => {
     if (e.target.closest('[data-rp-close]')) { close(); return; }
@@ -313,10 +330,13 @@ export function initRamps({ map, hotspots, showFish, onClear, onFrom, goodFrom, 
       if (c) show(c);
     }
   });
+  sheet.addEventListener('toggle', (e) => {
+    const id = e.target.dataset?.rpFold;
+    if (id) { if (e.target.open) folds.add(id); else folds.delete(id); }
+  }, true);
   sheet.addEventListener('change', (e) => {
     if (!e.target.matches('[data-rp-from]')) return;
     pickInlet(e.target.value);
-    onFrom?.();
     if (fish) run(); else render();
   });
   sheet.addEventListener('input', (e) => {

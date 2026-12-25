@@ -80,9 +80,9 @@ async function run(name, opts) {
   await shot('tools-off');
   await page.click('#tm-today .hn-btn');
   ok(!(await vis(page, '#tm-today .hn-text')), `${name}: tapping again folds it`);
-  await page.locator('#tm-guides .hn-btn').focus();
+  await page.locator('#tm-rigs .hn-btn').focus();
   await page.keyboard.press('Enter');
-  ok(await vis(page, '#tm-guides .hn-text') && await vis(page, '#plan-menu'), `${name}: the "!" works from a keyboard`);
+  ok(await vis(page, '#tm-rigs .hn-text') && await vis(page, '#plan-menu'), `${name}: the "!" works from a keyboard`);
   await page.click('#btn-plan');
 
   await page.click('#btn-layers');
@@ -95,7 +95,7 @@ async function run(name, opts) {
   await shot('layers-off');
   await page.click('#btn-layers');
 
-  await page.click('#btn-plan'); await page.click('#tm-guides');
+  await page.click('#btn-plan'); await page.click('#plan-more summary'); await page.click('#tm-guides');
   await page.waitForSelector('.gd-cards b');
   const off = await page.evaluate(() => {
     const n = document.querySelector('.sheet:has(.gd-cards) h3 + help-note'), mid = (e) => { const r = e.getBoundingClientRect(); return r.y + r.height / 2; };

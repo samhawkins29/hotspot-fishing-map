@@ -1,22 +1,26 @@
-# Day planner (Plan > Trip prep, steps 1 to 4)
+# Day planner (Plan > Plan my trip, steps 1 and 2)
 
 Why: Samuel (Dec 24, 2026) asked for "a timetable": wahoo first, then work back toward the dock for snapper, grouper, beeliners,
 triggerfish or cobia, what to do when it's slow, a range check, and all of it sent with the float plan.
 
 | Step | What you do |
 |---|---|
-| 1 Fish | Day, inlet you leave from, ramp (optional), up to 4 fish or **Pick good fish for me**. Saved days are here |
-| 2 Spots | One spot per fish with why it was picked, other good spots, **Pick on the map**, or a trolling line |
-| 3 My day | Forecast and call for that date, times, order, best hours, "If it's slow", miles against the boat's range, then float plan, checklist, save, clear |
-| 4 Gear | The tackle rundown ([TRIP-PREP.md](TRIP-PREP.md)) |
+| 1 Fish | Day, inlet, kind of trip. The fish are picked for you; tap to swap, up to 4. Folded: boat speed, range and ramp; saved days |
+| 2 My day | Forecast and call for that date, times, and one card per stop. **See more** on a stop: how to catch it, why this spot, "If it's slow", other good spots, **Pick on the map**, a trolling line, more or less time |
+| 3 Get ready | Float plan, checklist, maps, pack list, gear per fish ([TRIP-PREP.md](TRIP-PREP.md)) |
 
-Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (steps 2 and 3), `js/tripprep.js` (steps 1 and 4, saved days), `js/boat.js` (cruising
+Code: `js/dayplan-engine.js` (sums, no DOM), `js/dayplan.js` (step 2), `js/tripprep.js` (steps 1 and 3, saved days), `js/boat.js` (cruising
 speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `data/slow-bite.json`. Check: `node dev/dayplan-check.mjs`. Works offline.
 
 ## How it decides
 
 - **Spots** use the map's own scores and closed areas for that month. Within `CLOSE` points of the best score, the shorter run wins (`js/close-calls.js`).
   The app's own pick changes only when you change the inlet, month or range. If newer water data points elsewhere it says so and you choose.
+- **Fish that fit one trip**: the fish we pick are the best scores that fit together: up to three, an hour or more at each, and at least as much
+  fishing as running. On an offshore trip the big fish always stays; if it alone is mostly running, others join only when they add 15 minutes of
+  running or less. The hour and the 15 minutes are our choice, no source gives one (`fitStops()`). Fish you pick are never dropped. A day
+  that is mostly running says so.
+- **Go to**: every stop has its own button, and so do the numbered stops on the map. Both use the planned coordinates.
 - **Order**: a minute in a fish's best hours counts for one, a minute of running counts against one. Orders within 15 minutes of the best are
   a tie, and then the farthest spot goes first. The 15 minutes is our choice, about as fine as these times are. Working back in from the
   farthest spot is how a Louisiana captain does it (FishingBooker, graded C). You can move any stop.
@@ -26,7 +30,7 @@ speed and range), `daySpots()` and `legs()` in `js/hotspot-worker.js`. Data: `da
   sourced the card says those miles aren't counted. Ramp to inlet comes from the ramp file.
 - **Forecast**: the NWS marine forecast for the inlet and every stop on that date; the worst one makes the call. A stop with no forecast can't be a Go.
   NOAA's model days show wind and seas but no call.
-- **Closed fish**: today's rules for today, the closed-season calendar for other dates. **Pick good fish for me** leaves out anything closed or unclear,
+- **Closed fish**: today's rules for today, the closed-season calendar for other dates. The fish we pick leave out anything closed or unclear,
   swordfish, sharks and bait. You can still plan a closed fish; the card says catch and release.
 
 ## Range check (off until you turn it on)
@@ -46,7 +50,7 @@ After a change: `python3 -I tools/grade_sources.py`, `python3 -I tools/build_slo
 
 ## Gaps
 
-- Only 20 fish have their own slow-bite line, and 17 have best hours. Blue marlin and most others say no good source yet.
+- Only 25 fish have their own slow-bite line, and 17 have best hours. Blue marlin and most others say no good source yet.
 - Most slow-bite lines are magazine articles and captains (grade C), not tests.
 - Times leave out no-wake zones, waiting at the ramp and finding the spot. Range leaves out wind, current, sea state and load.
 - Best hours come from other days and places than yours. They have not been tested against catches.

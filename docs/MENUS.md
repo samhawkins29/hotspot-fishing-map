@@ -12,7 +12,7 @@ split in two, and every row now has one home. The question each button answers:
 | Maps | What is under everything? | NOAA chart, Satellite, Today, Roads and towns |
 | Layers | What is drawn on top? | Color the map; edges and currents; depth, reefs and waypoints; fish hot spots ([LAYERS.md](LAYERS.md)) |
 | Views | Set it all up for me | One-tap setups per kind of fishing, my saved views |
-| **Plan** | What do I do **before I go**? | Trip prep on top; *Where and when*: Today, Fish to target now, Tides and solunar, Best ramp, Fishing piers; *Get ready*: Boat checklist, Float plan, Download this area, Long trip; *Learn*: Rigs, Guides |
+| **Plan** | What do I do **before I go**? | **Plan my trip** on top (it says what is planned); Weather and tides, Fish to target now, Boat checklist, Float plan, Rigs, Fishing piers; under **More**: Tides and solunar, Best ramp, Long trip, Download this area, Guides |
 | **Tools** | What do I use **on the water**? | Man overboard (always first), Fish on!, Trolling route, Measure distance, Follow me, Anchor alarm, Fishing rules |
 | Pins and + | My own shortcuts | Up to 8 fish, layers, views or rows |
 | Me | What have I saved? | My spots, My catches, My map views, Load waypoints, pins, Install the app |
@@ -24,6 +24,8 @@ split in two, and every row now has one home. The question each button answers:
 - **A map layer goes in Layers**, never in Plan or Tools. That is why Temperature breaks left Tools (it was in both).
 - **Man overboard is the first row of Tools**, in sight without scrolling on every screen held upright and on the tablet.
 - **Plan and Tools fit the tablet without scrolling**, sideways (1280 x 800) and upright. If a new row breaks that, regroup.
+- **Plan shows seven rows.** Samuel found it clunky at twelve (Dec 24, 2026). A new Plan row goes under More, unless most people need it on most trips.
+- **The inlet you picked is where you are.** Weather, tides, piers and the map on opening use it (`pickedInlet()`), GPS first; each has a way back to the middle of the map.
 - Every menu has its name and an X at the top. Tapping the map or the same button again also closes it.
 - One icon per meaning (js/icons.js). No colored emoji in the menus.
 - On a phone the bar runs along the bottom; "+ Pin" is in Me there, because the seven buttons fill the bar.

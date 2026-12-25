@@ -31,7 +31,7 @@
 .tp-sub { margin: 0 0 4px; font-weight: var(--weight-strong); }
 .tp-fish, .tp-pack, .tp-night { border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 10px; background: var(--surface); }
 .tp-fish h3, .tp-pack h3, .tp-night h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 4px; font-size: 1.12rem; }
-.tp-season { font-size: .82rem; font-weight: var(--weight-body); color: var(--text-2); }
+.tp-season { font-size: .85rem; font-weight: var(--weight-body); color: var(--text-2); }
 .tp-doc h4 { margin: 10px 0 2px; font-size: .95rem; }
 .tp-facts { margin: 2px 0; color: var(--text-2); font-size: .9rem; }
 .tp-list { margin: 2px 0 4px; padding-left: 1.2em; }
@@ -39,12 +39,12 @@
 .tp-rig { border-top: var(--border-w) solid var(--border); padding: 6px 0 2px; }
 .tp-parts { font-size: .92rem; }
 .tp-how summary { min-height: var(--touch-sm); display: flex; align-items: center; cursor: pointer; color: var(--link); font-weight: var(--weight-strong); }
-.tp-grade { font-size: .72rem; font-weight: 700; padding: 0 5px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
-.tp-typ { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
+.tp-grade { font-size: .85rem; font-weight: 700; padding: 0 5px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
+.tp-typ { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); }
 .tp-muted { color: var(--text-2); font-size: .85rem; }
 .tp-gear { color: var(--warn-fg); background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: 4px 8px; margin: 4px 0; }
 .tp-rules { margin-top: 6px; }
-.tp-src { font-size: .78rem; color: var(--text-2); margin: 6px 0 0; }
+.tp-src { font-size: .85rem; color: var(--text-2); margin: 6px 0 0; }
 .tp-src a { color: var(--link); }
 .tp-inline { margin: 2px 0; }
 .tp-foot { font-size: .85rem; color: var(--text-2); }
@@ -106,11 +106,22 @@
 
 /* Day planner (js/dayplan.js): steps, spots, the timetable, the range answer and the bar over the map */
 #trip-sheet .close-btn { z-index: 3; background: var(--surface); border-radius: var(--radius); }
-.rp-scope.dp-tabs { position: sticky; top: -8px; z-index: 2; background: var(--surface); margin: 0 -16px 8px; padding: 12px calc(var(--touch) + 22px) 6px 16px; }
-.dp-tabs button { padding: 0 4px; }
+.rp-scope.dp-tabs { position: sticky; top: -8px; z-index: 2; background: var(--surface); margin: 0 -16px 8px; padding: 12px calc(var(--touch) + 22px) 6px 16px; clear: right; }
+#trip-sheet h2 { min-height: calc(var(--touch) - 16px); }
+.dp-tabs button { padding: 0 4px; white-space: nowrap; flex: 1 1 auto; }
 .dp-tabs small { font-weight: 700; margin-right: 6px; }
 @media (max-width: 640px) { .dp-tabs { gap: 5px; } .dp-tabs small { display: none; } .dp-tabs button { font-size: .95rem; } }
-.dp-next { justify-content: flex-end; }
+.dp-next { justify-content: flex-end; position: sticky; bottom: -16px; z-index: 2; background: var(--surface); margin: 0 -16px -16px; padding: 8px 16px 12px; border-top: var(--border-w) solid var(--border); }
+.dp-next .tp-btn { flex: 1; }
+.dp-tabs button:disabled { opacity: .45; cursor: default; }
+.tp-when .tp-field { flex: 1 1 8.5em; min-width: 0; }
+.tp-h { margin: 14px 0 6px; font-size: 1.08rem; }
+.tp-boat summary small { display: block; font-weight: var(--weight-body); color: var(--text-2); }
+.tp-todos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
+.tp-todo { margin: 0; }
+.tp-todo.tp-done { border-color: var(--success); }
+.tp-gearfold > summary > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tp-gearbody > h4:first-child { margin-top: 0; }
 .tp-pickme { width: 100%; margin-bottom: 6px; border-color: var(--accent); }
 .dp-list { list-style: none; margin: 8px 0; padding: 0; }
 .dp-stop { border: 2px solid var(--border-strong); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; }
@@ -126,10 +137,11 @@
 .dp-alt { display: flex; flex-direction: column; justify-content: center; gap: 2px; width: 100%; min-height: var(--touch); margin: 6px 0; padding: 6px 12px; text-align: left; font: inherit; border: var(--border-w) solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
 .dp-alt small { color: var(--text-2); }
 .dp-saved { display: flex; gap: 8px; align-items: center; }
+.dp-when { color: var(--text-2); }
 .dp-days { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px; }
 .dp-daychip { flex: none; min-height: var(--touch); min-width: 6.4em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 10px; font: inherit; border: 2px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
 .dp-daychip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-fg); }
-.dp-lv { font-size: .82rem; font-weight: 700; padding: 0 8px; border-radius: 99px; white-space: nowrap; }
+.dp-lv { font-size: .85rem; font-weight: 700; padding: 0 8px; border-radius: 99px; white-space: nowrap; }
 .dp-go { background: var(--success); color: var(--success-fg); }
 .dp-think { background: var(--warn-bg); color: var(--warn-fg); box-shadow: inset 0 0 0 1px var(--warn-line); }
 .dp-stay { background: var(--danger); color: var(--danger-fg); }
@@ -155,3 +167,7 @@
 .dp-stop .onw-step { flex-wrap: wrap; }
 .dp-stop .onw-step > span { min-width: 0; }
 .dp-stop .onw-step output { white-space: nowrap; font-size: 1.15rem; }
+
+/* Plan pages: lines short enough to read on a wide tablet, source links big enough to tap */
+:is(#trip-sheet, #longtrip-sheet, #tides-sheet, #today-sheet, #floatplan-sheet, #ramps-sheet, #fishrank-sheet) :is(p, li) { max-width: 40em; }
+.tp-src a, .lt-src, .gd-src a { display: inline-block; padding: 3px 0; }

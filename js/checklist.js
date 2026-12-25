@@ -244,5 +244,5 @@ export function initChecklist({ onOpenFloatPlan } = {}) {
     sheet.scrollTop = 0;
   }
   function close() { sheet.hidden = true; editing = false; }
-  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; } };
+  return { open, close, toggle: () => (sheet.hidden ? open() : close()), get isOpen() { return !sheet.hidden; }, get progress() { state = normalize(state); return progress(items(), state.checked); } };
 }

@@ -32,7 +32,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 - Dec-Feb. SW: A captain switches to them in winter. ([Capt. Garrett Drogue](https://www.floridasportfishing.com/inshore/guide-spotlight-captain-garrett-drogue-of-sea-drogue-charters/article_df0f910a-eb32-45a5-8538-744b986cea9d.html) C)
 - Jun-Jul. SW, BIGBEND, PAN: Spawning near beaches and passes. ([FWC](https://myfwc.com/research/saltwater/fish/pompano-permit/research/) A)
 - Dec. SE: Best in Dec: anglers caught them on 2% of trips in bays and rivers, against under 1% the rest of the year. ([Angler survey 2015-2025](https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads) A)
-- Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) C)
+- Tip, Jan-Apr, Oct. NE: October and April are the best inshore months. ([Capt. Dave Sipler](https://jax-media-ditm.squarespace.com/weekend-fishing-report/august-28-weekend-fishing-report) B)
 - **Still missing:** NE Jun-Feb; ECF Jun-Mar; SE Jan-Mar, Jun-Nov; KEYS Jun-Mar; SW Mar, Aug-Nov; BIGBEND Aug-Mar; PAN Aug-Mar.
 
 ### Spawning
@@ -54,6 +54,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 ### Signs to look for
 
 - Sandy beaches, oyster bars and grass beds, often in cloudy water. ([FWC](https://gis.myfwc.com/boating_guides/Tampa_Bay/pages/sport_fish.html) A)
+- NE: Walk the beach at low tide. Find the sloughs and run-outs, then fish those when the water comes back. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 
 ## How to catch it
 
@@ -70,6 +71,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 - Apr. PAN: Sand fleas and shrimp in the shallows in April. ([Capt. Kevin Lanier](https://www.floridasportsman.com/editorial/northwest-weekend-fishing-4cast/402039) A)
 - ECF: From the beach: a 3-4 oz sputnik sinker, a tight line, and small circle hooks with floats that keep the bait off the bottom. ([Florida](https://www.youtube.com/watch?v=yHvU99wax74) C)
+- If it's slow: NE: Fresh ghost shrimp untouched for two minutes? Nobody is home. Move 30 to 50 yards and try each side of the run-out. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 - Troughs in the surf and passes; often in slightly turbid water. 8-10 lb line, leader no heavier than 20 lb. Bump the jig to kick up sand. ([Florida](https://www.floridasportsman.com/editorial/pompano-fishing-with-jigs/401821) C; [Florida](https://www.floridasportsman.com/editorial/best-baits-rigs-for-surf-fishing-in-florida/474080) C)
 
 ### Best light, tide and moon
@@ -78,7 +80,7 @@ Same sections in every fish file, filled from `data/` by `tools/build_species_do
 
 ### Bigger fish
 
-- **Gap:** no source graded C or better yet.
+- NE: Blue crab knuckle: half a small crab, legs off, hook through the hard side. A Jacksonville surf angler gets bigger ones on it than on sand fleas. ([Jacksonville](https://www.youtube.com/watch?v=3dqhOgU1imw) C)
 
 ### Letting it go
 
